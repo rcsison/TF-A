@@ -72,6 +72,15 @@ for optional features.
    can bet set to ``0`` on the build command line, to skip the PMIC setup
    entirely. Any bootloader or OS would need to setup the PMIC on its own then.
 
+-  ``SUNXI_GENERATE_SERIAL`` : Read the SID efuse device and generate a
+   hopefully unique serial number from it, using the same algorithm that
+   U-Boot uses. This number will be written into the DTB, where U-Boot can
+   read it and use it for the MAC address generation, for instance.
+   This options helps devices with secure boot enabled to get persistent
+   MAC addresses, as U-Boot (running in non-secure world) won't be able to
+   read the (secure) SID device in this case. Should only be needed on
+   secure boot A64 devices.
+
 Installation
 ------------
 

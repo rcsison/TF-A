@@ -643,3 +643,17 @@ int fdt_set_mac_address(void *dtb, unsigned int ethernet_idx,
 
 	return fdt_setprop(dtb, node, "local-mac-address", mac_addr, 6);
 }
+
+/**
+ * fdt_set_serial() - store device serial number in device tree
+ * @dtb:       pointer to the device tree blob in memory
+ * @serial:    string containing serial number
+ *
+ * Set the "serial-number" property in the DT root node to the given string.
+ *
+ * Return: 0 on success, a negative libfdt error value otherwise.
+ */
+int fdt_set_serial(void *dtb, const char *serial)
+{
+	return fdt_setprop(dtb, 0, "serial-number", serial, strlen(serial) + 1);
+}
