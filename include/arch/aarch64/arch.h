@@ -815,8 +815,15 @@
 #define ESM_BIT			(U(1) << 12)
 #define TFP_BIT			(U(1) << 10)
 #define CPTR_EZ_BIT		(U(1) << 8)
+
+#if ENABLE_MORELLO_CAP
+#define EC_BIT			(U(1) << 9)
+#define CPTR_EL3_RESET_VAL	((TCPAC_BIT | TTA_BIT | TFP_BIT | EC_BIT) & \
+				~(CPTR_EZ_BIT | ESM_BIT))
+#else
 #define CPTR_EL3_RESET_VAL	((TCPAC_BIT | TAM_BIT | TTA_BIT | TFP_BIT) & \
 				~(CPTR_EZ_BIT | ESM_BIT))
+#endif
 
 /* CPTR_EL2 definitions */
 #define CPTR_EL2_RES1		((U(1) << 13) | (U(1) << 12) | (U(0x3ff)))

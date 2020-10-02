@@ -111,6 +111,22 @@ feat_sctlr2_not_supported\@:
 	mov_imm x0, CPTR_EL3_RESET_VAL
 	msr	cptr_el3, x0
 
+#if ENABLE_MORELLO_CAP
+	/*
+	 * Disable Morello capability traps to EL3
+	 */
+
+	/*
+	 * SETTAG: disable privileged tag-setting operations
+	 */
+	mov	x0, #1
+	msr	cscr_el3, x0
+
+	/*
+	 * Disable PCC/DCC base offset
+	 */
+	msr	cctlr_el3, xzr
+#endif
 	.endm
 
 /* -----------------------------------------------------------------------------
@@ -236,9 +252,19 @@ feat_sctlr2_not_supported\@:
 	 * Set the exception vectors.
 	 * ---------------------------------------------------------------------
 	 */
+#if !ENABLE_MORELLO_CAP
 	adr	x0, \_exception_vectors
 	msr	vbar_el3, x0
 	isb
+#else
+	/*
+	 * Set capability vector base address register
+	 */
+	adr	x0, \_exception_vectors
+	cvtp	c1, x0
+	msr	cvbar_el3, c1
+	isb
+#endif
 
 	call_reset_handler
 

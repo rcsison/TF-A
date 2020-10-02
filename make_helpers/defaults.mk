@@ -445,3 +445,6 @@ LFA_SUPPORT			:= 0
 
 # Enable support for arm DSU driver.
 USE_DSU_DRIVER			:= 0
+
+#Enable Morello capability, doesnot work for regular AARCH64 system
+ENABLE_MORELLO_CAP		:= 0

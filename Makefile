@@ -460,6 +460,15 @@ ifneq ($(filter 1 2 3,$(CRYPTO_SUPPORT)),)
 CRYPTO_LIB := $(BUILD_PLAT)/lib/libmbedtls.a
 endif
 
+ifeq ($(ENABLE_MORELLO_CAP),1)
+    ifeq ($(findstring clang,$(notdir $(CC))),)
+        $(error ENABLE_MORELLO_CAP requires Clang toolchain)
+    endif
+    $(info Morello capability is an experimental feature)
+    ASFLAGS += -march=morello
+    TF_LDFLAGS += -z notext
+endif
+
 ################################################################################
 # Process platform overrideable behaviour
 ################################################################################
@@ -662,6 +671,7 @@ $(eval $(call assert_booleans,\
 	PRESERVE_DSU_PMU_REGS \
 	HOB_LIST \
 	LFA_SUPPORT \
+        ENABLE_MORELLO_CAP \
 )))
 
 # Numeric_Flags
@@ -897,6 +907,7 @@ $(eval $(call add_defines,\
 	PRESERVE_DSU_PMU_REGS \
 	HOB_LIST \
 	LFA_SUPPORT \
+        ENABLE_MORELLO_CAP \
 )))
 
 ifeq (${PLATFORM_REPORT_CTX_MEM_USE}, 1)
