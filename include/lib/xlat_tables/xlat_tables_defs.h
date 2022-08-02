@@ -180,4 +180,14 @@
 #define XN_SHIFT			54
 #define UXN_SHIFT			XN_SHIFT
 
+#if ENABLE_MORELLO_CAP
+/* Track stores of valid capability tags */
+#define CDBM_BIT			(ULL(1) << 59)
+/* Store control for valid capabilities */
+#define SC_BIT				(ULL(1) << 60)
+/* Load control for valid capabilities */
+#define LC0_BIT				(ULL(1) << 61)
+#define LC1_BIT				(ULL(1) << 62)
+#endif
+
 #endif /* XLAT_TABLES_DEFS_H */
