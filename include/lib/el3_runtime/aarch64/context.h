@@ -164,6 +164,17 @@
 #endif /* CTX_INCLUDE_PAUTH_REGS */
 
 /*******************************************************************************
+ * Registers related to ARMv8.3-PAuth.
+ ******************************************************************************/
+#define CTX_DDC_OFFSET	(CTX_PAUTH_REGS_OFFSET + CTX_PAUTH_REGS_END)
+#if ENABLE_MORELLO_CAP
+#define CTX_DDC_EL0	U(0x0)
+#define CTX_DDC_END	U(0x10) /* Align to the next 16 byte boundary */
+#else
+#define CTX_DDC_END	U(0)
+#endif /* ENABLE_MORELLO_CAP */
+
+/*******************************************************************************
  * Registers initialised in a per-world context.
  ******************************************************************************/
 #define CTX_CPTR_EL3			U(0x0)

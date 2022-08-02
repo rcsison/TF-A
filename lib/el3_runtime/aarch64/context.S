@@ -427,7 +427,21 @@ no_mpam:
 no_pauth_\@:
 #endif /* ENABLE_PAUTH */
 #endif /* CTX_INCLUDE_PAUTH_REGS */
+#if ENABLE_MORELLO_CAP
+	/* Save DDC_EL0 */
+	mrs	c24, ddc_el0
+	str	c24, [sp, #CTX_DDC_OFFSET + CTX_DDC_EL0]
+	/* Keep a copy of DDC_EL3 for later*/
+	mrs	c26, ddc
+#endif /* ENABLE_MORELLO_CAP */
 	.endm /* save_gp_pmcr_pauth_regs */
+
+/* ---------------------------------------------------------------
+ * When sp is changed from SP_ELx to SP_EL0 in EL3 runtime as per
+ * the Morello architecture spec, ddc changes to ddc_el0 this
+ * creates capability tag fault, hence write ddc_el3 to ddc
+ * ---------------------------------------------------------------
+ */
 
 /* -----------------------------------------------------------------
  * This function saves the context and sets the PSTATE to a known
@@ -513,6 +527,13 @@ no_pauth:
 	ldr	x28, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_SP_EL0]
 	msr	sp_el0, x28
 	ldp	x28, x29, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X28]
+
+#if ENABLE_MORELLO_CAP
+	/* Restore the saved DDC_EL0 value. */
+	ldr	c24, [sp, #CTX_DDC_OFFSET + CTX_DDC_EL0]
+	msr	ddc_el0, c24
+#endif /* ENABLE_MORELLO_CAP */
+
 	ret
 endfunc restore_gp_pmcr_pauth_regs
 

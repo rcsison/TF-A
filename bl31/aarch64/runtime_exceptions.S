@@ -359,6 +359,10 @@ sync_handler64:
 	/* Switch to SP_EL0 */
 	msr	spsel, #MODE_SP_EL0
 
+#if ENABLE_MORELLO_CAP
+	use_ddc_el3_as_ddc
+#endif /* ENABLE_MORELLO_CAP */
+
 	/*
 	 * Save the SPSR_EL3 and ELR_EL3 in case there is a world
 	 * switch during SMC handling.
@@ -539,7 +543,13 @@ func handle_interrupt_exception
 	/* Switch to the runtime stack i.e. SP_EL0 */
 	ldr	x2, [sp, #CTX_EL3STATE_OFFSET + CTX_RUNTIME_SP]
 	mov	x20, sp
+
 	msr	spsel, #MODE_SP_EL0
+
+#if ENABLE_MORELLO_CAP
+	use_ddc_el3_as_ddc
+#endif /* ENABLE_MORELLO_CAP */
+
 	mov	sp, x2
 
 	/*

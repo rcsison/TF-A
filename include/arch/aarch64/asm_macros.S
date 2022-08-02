@@ -377,4 +377,11 @@
 	blr	x2
 #endif
 .endm
+
+#if ENABLE_MORELLO_CAP
+	.macro use_ddc_el3_as_ddc
+	msr     ddc, c26
+	.endm
+#endif
+
 #endif /* ASM_MACROS_S */

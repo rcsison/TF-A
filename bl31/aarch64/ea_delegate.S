@@ -53,6 +53,11 @@ func handle_lower_el_sync_ea
 
 	/* el3_exit assumes SP_EL0 on entry */
 	msr	spsel, #MODE_SP_EL0
+
+#if ENABLE_MORELLO_CAP
+	use_ddc_el3_as_ddc
+#endif /* ENABLE_MORELLO_CAP */
+
 	b	el3_exit
 endfunc handle_lower_el_sync_ea
 
@@ -80,6 +85,11 @@ func handle_lower_el_async_ea
 
 	/* el3_exit assumes SP_EL0 on entry */
 	msr	spsel, #MODE_SP_EL0
+
+#if ENABLE_MORELLO_CAP
+	use_ddc_el3_as_ddc
+#endif /* ENABLE_MORELLO_CAP */
+
 	b	el3_exit
 endfunc handle_lower_el_async_ea
 
