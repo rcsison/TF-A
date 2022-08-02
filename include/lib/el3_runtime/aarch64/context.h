@@ -87,6 +87,9 @@
  #define CTX_SAVED_GPREG_LR	U(0x58)
  #define CTX_DOUBLE_FAULT_ESR	U(0x60)
  #define CTX_EL3STATE_END	U(0x70) /* Align to the next 16 byte boundary */
+#elif ENABLE_MORELLO_CAP
+ #define CTX_DDC_EL0		U(0x50)
+ #define CTX_EL3STATE_END	U(0x60) /* Align to the next 16 byte boundary */
 #else
  #define CTX_EL3STATE_END	U(0x50) /* Align to the next 16 byte boundary */
 #endif /* FFH_SUPPORT */
@@ -369,6 +372,10 @@ CASSERT(CTX_PAUTH_REGS_OFFSET == __builtin_offsetof(cpu_context_t, pauth_ctx),
 #if CTX_INCLUDE_FPREGS
 void fpregs_context_save(simd_regs_t *regs);
 void fpregs_context_restore(simd_regs_t *regs);
+#endif
+
+#if ENABLE_MORELLO_CAP
+void save_ddc_el0(void *ctx_addr);
 #endif
 
 /*******************************************************************************

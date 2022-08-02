@@ -28,6 +28,9 @@
 	.global	prepare_el3_entry
 	.global	restore_gp_pmcr_pauth_regs
 	.global	el3_exit
+#if ENABLE_MORELLO_CAP
+	.global save_ddc_el0
+#endif
 
 /* Following macros will be used if any of CTX_INCLUDE_FPREGS or CTX_INCLUDE_SVE_REGS is enabled */
 #if CTX_INCLUDE_FPREGS || CTX_INCLUDE_SVE_REGS
@@ -670,3 +673,12 @@ func el3_exit
 	exception_return
 
 endfunc el3_exit
+
+#if ENABLE_MORELLO_CAP
+func save_ddc_el0
+	/* This function should be called only when SP is SP_EL0 */
+	mrs c1, ddc
+	str c1, [x0]
+	ret
+endfunc save_ddc_el0
+#endif
