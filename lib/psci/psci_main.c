@@ -536,6 +536,10 @@ u_register_t psci_smc_handler(uint32_t smc_fid,
 			ret = psci_system_reset2(r1, r2);
 			break;
 
+		case PSCI_CLEAN_INV_MEMREGION_ATTRIBUTES:
+			ret = psci_clean_inv_memregion_attributes((uint32_t)x1);
+			break;
+
 		default:
 			WARN("Unimplemented PSCI Call: 0x%x\n", smc_fid);
 			ret = (u_register_t)SMC_UNK;
@@ -593,6 +597,11 @@ u_register_t psci_smc_handler(uint32_t smc_fid,
 		case PSCI_SYSTEM_RESET2_AARCH64:
 			/* We should never return from psci_system_reset2() */
 			ret = psci_system_reset2((uint32_t) x1, x2);
+			break;
+
+		case PSCI_CLEAN_INV_MEMREGION:
+			ret = psci_clean_inv_memregion(x1, x2, x3,
+						       (uint32_t)x4);
 			break;
 
 		default:

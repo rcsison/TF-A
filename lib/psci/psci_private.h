@@ -40,7 +40,8 @@
 			define_psci_cap(PSCI_STAT_RESIDENCY_AARCH64) |	\
 			define_psci_cap(PSCI_STAT_COUNT_AARCH64) |	\
 			define_psci_cap(PSCI_SYSTEM_RESET2_AARCH64) |	\
-			define_psci_cap(PSCI_MEM_CHK_RANGE_AARCH64))
+			define_psci_cap(PSCI_MEM_CHK_RANGE_AARCH64) |	\
+			define_psci_cap(PSCI_CLEAN_INV_MEMREGION))
 
 /* Internally PSCI uses a uint16_t for various cpu indexes so
  * define a limit to number of CPUs that can be initialised.
@@ -372,5 +373,10 @@ u_register_t psci_stat_count(u_register_t target_cpu,
 /* Private exported functions from psci_mem_protect.c */
 u_register_t psci_mem_protect(unsigned int enable);
 u_register_t psci_mem_chk_range(uintptr_t base, u_register_t length);
+
+/* Private exported functions from psci_clean_inv.c */
+int psci_clean_inv_memregion(uintptr_t base, uintptr_t length,
+			     uint64_t timeout, uint32_t flags);
+int psci_clean_inv_memregion_attributes(uint32_t flags);
 
 #endif /* PSCI_PRIVATE_H */
