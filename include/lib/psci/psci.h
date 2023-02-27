@@ -171,6 +171,9 @@
 #define PSCI_E_NOT_PRESENT	-7
 #define PSCI_E_DISABLED		-8
 #define PSCI_E_INVALID_ADDRESS	-9
+#define PSCI_E_TIMEOUT		-10
+#define PSCI_E_RATE_LIMITED	-11
+#define PSCI_E_BUSY		-12
 
 #define PSCI_INVALID_MPIDR	~((u_register_t)0)
 
