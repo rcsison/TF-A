@@ -6,10 +6,12 @@
 
 #include <assert.h>
 #include <errno.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
-#include "ddr.h"
 #include <lib/mmio.h>
+
+#include "ddr.h"
 #include "socfpga_handoff.h"
 
 int ddr_calibration_check(void)
@@ -20,7 +22,8 @@ int ddr_calibration_check(void)
 
 	NOTICE("DDR: Access address 0x%x:...\n", IO96B_0_REG_BASE);
 	u32data_read = mmio_read_32(IO96B_0_REG_BASE);
-	NOTICE("DDR: Access address 0x%x: read 0x%04x\n", IO96B_0_REG_BASE, u32data_read);
+	NOTICE("DDR: Access address 0x%x: read 0x%04x\n", IO96B_0_REG_BASE,
+	       u32data_read);
 
 	if (u32data_read == -EPERM) {
 		status = -EPERM;
@@ -30,7 +33,8 @@ int ddr_calibration_check(void)
 	u32data_read = 0x0;
 	NOTICE("DDR: Access address 0x%x: ...\n", IO96B_1_REG_BASE);
 	u32data_read = mmio_read_32(IO96B_1_REG_BASE);
-	NOTICE("DDR: Access address 0x%x: read 0x%04x\n", IO96B_1_REG_BASE, u32data_read);
+	NOTICE("DDR: Access address 0x%x: read 0x%04x\n", IO96B_1_REG_BASE,
+	       u32data_read);
 
 	if (u32data_read == -EPERM) {
 		status = -EPERM;
@@ -47,7 +51,7 @@ int iossm_mb_init(void)
 	// Update according to IOSSM mailbox spec
 
 	// if (status) {
-		// return status;
+	// return status;
 	// }
 
 	return 0;
@@ -67,14 +71,17 @@ int wait_respond(uint16_t timeout)
 			return -ETIMEDOUT;
 		}
 
-	} while (STATUS_COMMAND_RESPONSE(data) != STATUS_COMMAND_RESPONSE_READY);
+	} while (STATUS_COMMAND_RESPONSE(data) !=
+		 STATUS_COMMAND_RESPONSE_READY);
 
-	status = (data & STATUS_GENERAL_ERROR_MASK) >> STATUS_GENERAL_ERROR_OFFSET;
+	status = (data & STATUS_GENERAL_ERROR_MASK) >>
+		 STATUS_GENERAL_ERROR_OFFSET;
 	if (status != 0) {
 		return status;
 	}
 
-	status = (data & STATUS_CMD_RESPONSE_ERROR_MASK) >> STATUS_CMD_RESPONSE_ERROR_OFFSET;
+	status = (data & STATUS_CMD_RESPONSE_ERROR_MASK) >>
+		 STATUS_CMD_RESPONSE_ERROR_OFFSET;
 	if (status != 0) {
 		return status;
 	}
@@ -95,7 +102,7 @@ int iossm_mb_read_response(void)
 	/* Read CMD_RESPONSE_STATUS and CMD_RESPONSE_DATA_* */
 	resp_data[0] = mmio_read_32(IO96B_CSR_REG(CMD_RESPONSE_STATUS));
 	resp_data[0] = (resp_data[0] & CMD_RESPONSE_DATA_SHORT_MASK) >>
-			CMD_RESPONSE_DATA_SHORT_OFFSET;
+		       CMD_RESPONSE_DATA_SHORT_OFFSET;
 	resp_param_reg = CMD_RESPONSE_STATUS;
 	for (i = 1; i < IOSSM_RESP_MAX_WORD_SIZE; i++) {
 		resp_param_reg = resp_param_reg - CMD_RESPONSE_OFFSET;
@@ -106,31 +113,31 @@ int iossm_mb_read_response(void)
 	status = wait_respond(1000);
 
 	/* Read CMD_RESPONSE_STATUS and CMD_RESPONSE_DATA_* */
-	mmio_setbits_32(STATUS_COMMAND_RESPONSE(IO96B_CSR_REG(
-			CMD_RESPONSE_STATUS)),
-			STATUS_COMMAND_RESPONSE_READY_CLEAR);
+	mmio_setbits_32(
+		STATUS_COMMAND_RESPONSE(IO96B_CSR_REG(CMD_RESPONSE_STATUS)),
+		STATUS_COMMAND_RESPONSE_READY_CLEAR);
 
 	return status;
 }
 
-int iossm_mb_send(uint32_t cmd_target_ip_type, uint32_t cmd_target_ip_instance_id,
-			uint32_t cmd_type, uint32_t cmd_opcode, uint32_t *args,
-			unsigned int len)
+int iossm_mb_send(uint32_t cmd_target_ip_type,
+		  uint32_t cmd_target_ip_instance_id, uint32_t cmd_type,
+		  uint32_t cmd_opcode, uint32_t *args, unsigned int len)
 {
 	unsigned int i;
 	uint32_t status = 0;
 	uint32_t cmd_req;
 	uint32_t cmd_param_reg;
 
-	cmd_target_ip_type = (cmd_target_ip_type & CMD_TARGET_IP_TYPE_MASK) <<
-				CMD_TARGET_IP_TYPE_OFFSET;
-	cmd_target_ip_instance_id = (cmd_target_ip_instance_id &
-				CMD_TARGET_IP_INSTANCE_ID_MASK) <<
-				CMD_TARGET_IP_INSTANCE_ID_OFFSET;
+	cmd_target_ip_type = (cmd_target_ip_type & CMD_TARGET_IP_TYPE_MASK)
+			     << CMD_TARGET_IP_TYPE_OFFSET;
+	cmd_target_ip_instance_id =
+		(cmd_target_ip_instance_id & CMD_TARGET_IP_INSTANCE_ID_MASK)
+		<< CMD_TARGET_IP_INSTANCE_ID_OFFSET;
 	cmd_type = (cmd_type & CMD_TYPE_MASK) << CMD_TYPE_OFFSET;
 	cmd_opcode = (cmd_opcode & CMD_OPCODE_MASK) << CMD_OPCODE_OFFSET;
 	cmd_req = cmd_target_ip_type | cmd_target_ip_instance_id | cmd_type |
-			cmd_opcode;
+		  cmd_opcode;
 
 	/* send mailbox request */
 	IOSSM_MB_WRITE(IO96B_CSR_REG(CMD_REQ), cmd_req);
@@ -155,7 +162,7 @@ int ddr_iossm_mailbox_cmd(uint32_t cmd_opcode)
 	// IOSSM
 	uint32_t status = 0;
 	unsigned int i = 0;
-	uint32_t payload[IOSSM_CMD_MAX_WORD_SIZE] = {0U};
+	uint32_t payload[IOSSM_CMD_MAX_WORD_SIZE] = { 0U };
 
 	switch (cmd_opcode) {
 	case CMD_INIT:
@@ -164,30 +171,28 @@ int ddr_iossm_mailbox_cmd(uint32_t cmd_opcode)
 
 	case OPCODE_GET_MEM_INTF_INFO:
 		status = iossm_mb_send(0, 0, MBOX_CMD_GET_SYS_INFO,
-		OPCODE_GET_MEM_INTF_INFO, payload, i);
+				       OPCODE_GET_MEM_INTF_INFO, payload, i);
 		break;
 
 	case OPCODE_GET_MEM_TECHNOLOGY:
 		status = iossm_mb_send(0, 0, MBOX_CMD_GET_MEM_INFO,
-		OPCODE_GET_MEM_TECHNOLOGY, payload, i);
+				       OPCODE_GET_MEM_TECHNOLOGY, payload, i);
 		break;
 
 	case OPCODE_GET_MEM_WIDTH_INFO:
 		status = iossm_mb_send(0, 0, MBOX_CMD_GET_MEM_INFO,
-		OPCODE_GET_MEM_WIDTH_INFO, payload, i);
+				       OPCODE_GET_MEM_WIDTH_INFO, payload, i);
 		break;
 
 	case OPCODE_ECC_ENABLE_STATUS:
-		status = iossm_mb_send(0, 0,
-		MBOX_CMD_TRIG_CONTROLLER_OP, OPCODE_ECC_ENABLE_STATUS,
-		payload, i);
+		status = iossm_mb_send(0, 0, MBOX_CMD_TRIG_CONTROLLER_OP,
+				       OPCODE_ECC_ENABLE_STATUS, payload, i);
 		break;
 
 	case OPCODE_ECC_INTERRUPT_MASK:
 		// payload[i] = CMD_PARAM_0 [16:0]: ECC_INTERRUPT_MASK
-		status = iossm_mb_send(0, 0,
-		MBOX_CMD_TRIG_CONTROLLER_OP, OPCODE_ECC_INTERRUPT_MASK,
-		payload, i);
+		status = iossm_mb_send(0, 0, MBOX_CMD_TRIG_CONTROLLER_OP,
+				       OPCODE_ECC_INTERRUPT_MASK, payload, i);
 		break;
 
 	case OPCODE_ECC_SCRUB_MODE_0_START:
@@ -205,9 +210,9 @@ int ddr_iossm_mailbox_cmd(uint32_t cmd_opcode)
 		//i++;
 		// payload[i] = CMD_PARAM_6 [5:0]: ECC_SCRUB_END_ADDR [36:32]
 		//i++;
-		status = iossm_mb_send(0, 0,
-		MBOX_CMD_TRIG_CONTROLLER_OP, OPCODE_ECC_SCRUB_MODE_0_START,
-		payload, i);
+		status = iossm_mb_send(0, 0, MBOX_CMD_TRIG_CONTROLLER_OP,
+				       OPCODE_ECC_SCRUB_MODE_0_START, payload,
+				       i);
 		break;
 
 	case OPCODE_ECC_SCRUB_MODE_1_START:
@@ -225,26 +230,24 @@ int ddr_iossm_mailbox_cmd(uint32_t cmd_opcode)
 		//i++;
 		// payload[i] = CMD_PARAM_6 [5:0]: ECC_SCRUB_END_ADDR [36:32]
 		//i++;
-		status = iossm_mb_send(0, 0,
-		MBOX_CMD_TRIG_CONTROLLER_OP, OPCODE_ECC_SCRUB_MODE_1_START,
-		payload, i);
+		status = iossm_mb_send(0, 0, MBOX_CMD_TRIG_CONTROLLER_OP,
+				       OPCODE_ECC_SCRUB_MODE_1_START, payload,
+				       i);
 		break;
 
 	case OPCODE_BIST_RESULTS_STATUS:
-		status = iossm_mb_send(0, 0,
-		MBOX_CMD_TRIG_CONTROLLER_OP, OPCODE_BIST_RESULTS_STATUS,
-		payload, i);
+		status = iossm_mb_send(0, 0, MBOX_CMD_TRIG_CONTROLLER_OP,
+				       OPCODE_BIST_RESULTS_STATUS, payload, i);
 		break;
 
 	case OPCODE_BIST_MEM_INIT_START:
-		status = iossm_mb_send(0, 0,
-		MBOX_CMD_TRIG_CONTROLLER_OP, OPCODE_BIST_MEM_INIT_START,
-		payload, i);
+		status = iossm_mb_send(0, 0, MBOX_CMD_TRIG_CONTROLLER_OP,
+				       OPCODE_BIST_MEM_INIT_START, payload, i);
 		break;
 
 	case OPCODE_TRIG_MEM_CAL:
 		status = iossm_mb_send(0, 0, MBOX_CMD_TRIG_MEM_CAL_OP,
-		OPCODE_TRIG_MEM_CAL, payload, i);
+				       OPCODE_TRIG_MEM_CAL, payload, i);
 		break;
 
 	default:
@@ -344,7 +347,7 @@ int ddr_init(void)
 
 int ddr_config_scrubber(phys_addr_t umctl2_base, enum ddr_type umctl2_type)
 {
-	uint32_t temp[9] = {0};
+	uint32_t temp[9] = { 0 };
 	int ret = 0;
 
 	/* Write default value to prevent scrubber stop due to lower power */
@@ -366,7 +369,7 @@ int ddr_config_scrubber(phys_addr_t umctl2_base, enum ddr_type umctl2_type)
 	if (umctl2_type != DDR_TYPE_DDR4) {
 		/* Lock ECC region, ensure this regions is not being accessed */
 		mmio_setbits_32(umctl2_base + DDR4_ECCCFG1_OFFSET,
-			     LPDDR4_ECCCFG1_ECC_REGIONS_PARITY_LOCK);
+				LPDDR4_ECCCFG1_ECC_REGIONS_PARITY_LOCK);
 	}
 	/* Disable input traffic per port */
 	mmio_clrbits_32(umctl2_base + DDR4_PCTRL0_OFFSET, DDR4_PCTRL0_PORT_EN);
@@ -388,15 +391,16 @@ int ddr_config_scrubber(phys_addr_t umctl2_base, enum ddr_type umctl2_type)
 		 * Setting all regions for protected, this is required for
 		 * srubber to init whole LPDDR4 expect ECC region
 		 */
-		mmio_write_32(((ONE_EIGHT <<
-		       LPDDR4_ECCCFG0_ECC_REGION_MAP_GRANU_SHIFT) |
-		       (ALL_PROTECTED << LPDDR4_ECCCFG0_ECC_REGION_MAP_SHIFT)),
-		       umctl2_base + DDR4_ECCCFG0_OFFSET);
+		mmio_write_32(((ONE_EIGHT
+				<< LPDDR4_ECCCFG0_ECC_REGION_MAP_GRANU_SHIFT) |
+			       (ALL_PROTECTED
+				<< LPDDR4_ECCCFG0_ECC_REGION_MAP_SHIFT)),
+			      umctl2_base + DDR4_ECCCFG0_OFFSET);
 	}
 
 	/* Scrub_burst = 1, scrub_mode = 1(performs writes) */
 	mmio_write_32(DDR4_SBRCTL_SCRUB_BURST_1 | DDR4_SBRCTL_SCRUB_WRITE,
-	       umctl2_base + DDR4_SBRCTL_OFFSET);
+		      umctl2_base + DDR4_SBRCTL_OFFSET);
 
 	/* Wipe DDR content after calibration */
 	ret = ddr_zerofill_scrubber(umctl2_base, umctl2_type);
@@ -430,9 +434,11 @@ int ddr_config_scrubber(phys_addr_t umctl2_base, enum ddr_type umctl2_type)
 	mmio_write_32(temp[8], umctl2_base + DDR4_ECCCFG1_OFFSET);
 
 	/* Enables ECC scrub on scrubber */
-	if (!(mmio_read_32(umctl2_base + DDR4_SBRCTL_OFFSET) & DDR4_SBRCTL_SCRUB_WRITE)) {
+	if (!(mmio_read_32(umctl2_base + DDR4_SBRCTL_OFFSET) &
+	      DDR4_SBRCTL_SCRUB_WRITE)) {
 		/* Enables scrubber */
-		mmio_setbits_32(umctl2_base + DDR4_SBRCTL_OFFSET, DDR4_SBRCTL_SCRUB_EN);
+		mmio_setbits_32(umctl2_base + DDR4_SBRCTL_OFFSET,
+				DDR4_SBRCTL_SCRUB_EN);
 	}
 
 	return 0;
@@ -468,12 +474,12 @@ int ddr_zerofill_scrubber(phys_addr_t umctl2_base, enum ddr_type umctl2_type)
 	return 0;
 }
 
-int poll_idle_status(uint32_t addr, uint32_t mask, uint32_t match, uint32_t delay_ms)
+int poll_idle_status(uint32_t addr, uint32_t mask, uint32_t match,
+		     uint32_t delay_ms)
 {
 	int time_out = delay_ms;
 
 	while (time_out-- > 0) {
-
 		if ((mmio_read_32(addr) & mask) == match) {
 			return 0;
 		}

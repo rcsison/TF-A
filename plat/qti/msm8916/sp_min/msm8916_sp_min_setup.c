@@ -16,8 +16,8 @@ static struct {
 	entry_point_info_t bl33;
 } image_ep_info = {
 	/* BL33 entry point */
-	SET_STATIC_PARAM_HEAD(bl33, PARAM_EP, VERSION_1,
-			      entry_point_info_t, NON_SECURE),
+	SET_STATIC_PARAM_HEAD(bl33, PARAM_EP, VERSION_1, entry_point_info_t,
+			      NON_SECURE),
 	.bl33.pc = PRELOADED_BL33_BASE,
 	.bl33.spsr = SPSR_MODE32(MODE32_hyp, SPSR_T_ARM, SPSR_E_LITTLE,
 				 DISABLE_ALL_EXCEPTIONS),

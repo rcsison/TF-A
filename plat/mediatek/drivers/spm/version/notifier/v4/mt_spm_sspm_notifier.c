@@ -4,27 +4,26 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <lib/libc/errno.h>
-
-#include <lib/mmio.h>
 #include <platform_def.h>
 
+#include <lib/libc/errno.h>
+#include <lib/mmio.h>
 #include <mtk_mmap_pool.h>
 #include <notifier/inc/mt_spm_notifier.h>
 #include <notifier/v4/mt_spm_sspm_intc.h>
 
-#define MT_SPM_SSPM_MBOX_OFF(x)		(SSPM_MBOX_3_BASE + x)
-#define MT_SPM_MBOX(slot)		MT_SPM_SSPM_MBOX_OFF((slot<<2UL))
+#define MT_SPM_SSPM_MBOX_OFF(x) (SSPM_MBOX_3_BASE + x)
+#define MT_SPM_MBOX(slot) MT_SPM_SSPM_MBOX_OFF((slot << 2UL))
 
 /* LOOKUP SSPM_MBOX_SPM_LP1 */
-#define SSPM_MBOX_SPM_LP_LOOKUP1	MT_SPM_MBOX(0)
+#define SSPM_MBOX_SPM_LP_LOOKUP1 MT_SPM_MBOX(0)
 /* LOOKUP SSPM_MBOX_SPM_LP2 */
-#define SSPM_MBOX_SPM_LP_LOOKUP2	MT_SPM_MBOX(1)
-#define SSPM_MBOX_SPM_LP1		MT_SPM_MBOX(2)
-#define SSPM_MBOX_SPM_LP2		MT_SPM_MBOX(3)
-#define SSPM_MBOX_SPM_SIZE		16
+#define SSPM_MBOX_SPM_LP_LOOKUP2 MT_SPM_MBOX(1)
+#define SSPM_MBOX_SPM_LP1 MT_SPM_MBOX(2)
+#define SSPM_MBOX_SPM_LP2 MT_SPM_MBOX(3)
+#define SSPM_MBOX_SPM_SIZE 16
 /* 4 mbox is in usage */
-#define MT_SPM_MBOX_OFFSET(slot)	MT_SPM_MBOX((slot + 4))
+#define MT_SPM_MBOX_OFFSET(slot) MT_SPM_MBOX((slot + 4))
 
 enum SSPM_SLEEP_CMD {
 	SLP_TASK_NONE = 0,
@@ -61,7 +60,7 @@ static int __mt_spm_get_available_index(void)
 	unsigned int idx = cur_mbox_index;
 	int i = 0;
 
-	for (i = 0 ; i < SSPM_MBOX_SPM_SIZE ; i++) {
+	for (i = 0; i < SSPM_MBOX_SPM_SIZE; i++) {
 		if (__mt_spm_is_available_index(idx)) {
 			cur_mbox_index = (idx + 1) % SSPM_MBOX_SPM_SIZE;
 			return idx;
@@ -95,10 +94,9 @@ void mt_spm_sspm_cmd_enqueue(int cmd)
 		while (!__mt_spm_is_available_index(cur_mbox_index))
 			;
 		idx = cur_mbox_index;
-		cur_mbox_index = (cur_mbox_index+1) % SSPM_MBOX_SPM_SIZE;
+		cur_mbox_index = (cur_mbox_index + 1) % SSPM_MBOX_SPM_SIZE;
 	}
 	__mt_spm_sspm_write_cmd_queue(idx, cmd);
-
 }
 
 int mt_spm_sspm_notify_u32(int type, unsigned int val)

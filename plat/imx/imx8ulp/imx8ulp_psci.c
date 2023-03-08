@@ -6,6 +6,8 @@
 
 #include <stdbool.h>
 
+#include <plat_imx8.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
@@ -13,8 +15,6 @@
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-
-#include <plat_imx8.h>
 #include <upower_api.h>
 
 extern void cgc1_save(void);
@@ -34,25 +34,21 @@ static uintptr_t secure_entrypoint;
 #define CLUSTER_PWR_STATE(state) ((state)->pwr_domain_state[MPIDR_AFFLVL1])
 #define SYSTEM_PWR_STATE(state) ((state)->pwr_domain_state[PLAT_MAX_PWR_LVL])
 
-#define RVBARADDRx(c)		(IMX_SIM1_BASE + 0x5c + 0x4 * (c))
-#define WKPUx(c)		(IMX_SIM1_BASE + 0x3c + 0x4 * (c))
-#define AD_COREx_LPMODE(c)	(IMX_CMC1_BASE + 0x50 + 0x4 * (c))
+#define RVBARADDRx(c) (IMX_SIM1_BASE + 0x5c + 0x4 * (c))
+#define WKPUx(c) (IMX_SIM1_BASE + 0x3c + 0x4 * (c))
+#define AD_COREx_LPMODE(c) (IMX_CMC1_BASE + 0x50 + 0x4 * (c))
 
-#define PMIC_CFG(v, m, msk)		\
-	{				\
-		.volt = (v),		\
-		.mode = (m),		\
-		.mode_msk = (msk),	\
+#define PMIC_CFG(v, m, msk)        \
+	{                          \
+		.volt = (v),       \
+		.mode = (m),       \
+		.mode_msk = (msk), \
 	}
 
-#define PAD_CFG(c, r, t)		\
-	{				\
-		.pad_close = (c),	\
-		.pad_reset = (r),	\
-		.pad_tqsleep = (t)	\
-	}
+#define PAD_CFG(c, r, t) \
+	{ .pad_close = (c), .pad_reset = (r), .pad_tqsleep = (t) }
 
-#define BIAS_CFG(m, n, p, mbias)	\
+#define BIAS_CFG(m, n, p, mbias) \
 	{				\
 		.dombias_cfg = {	\
 			.mode = (m),	\
@@ -62,17 +58,17 @@ static uintptr_t secure_entrypoint;
 		.membias_cfg = {mbias},	\
 	}
 
-#define SWT_BOARD(swt_on, msk)	\
-	{			\
-		.on = (swt_on),	\
-		.mask = (msk),	\
+#define SWT_BOARD(swt_on, msk)  \
+	{                       \
+		.on = (swt_on), \
+		.mask = (msk),  \
 	}
 
-#define SWT_MEM(a, p, m)	\
-	{			\
-		.array = (a),	\
-		.perif = (p),	\
-		.mask = (m),	\
+#define SWT_MEM(a, p, m)      \
+	{                     \
+		.array = (a), \
+		.perif = (p), \
+		.mask = (m),  \
 	}
 
 static int imx_pwr_set_cpu_entry(unsigned int cpu, unsigned int entry)
@@ -80,15 +76,18 @@ static int imx_pwr_set_cpu_entry(unsigned int cpu, unsigned int entry)
 	mmio_write_32(RVBARADDRx(cpu), entry);
 
 	/* set update bit */
-	mmio_write_32(IMX_SIM1_BASE + 0x8, mmio_read_32(IMX_SIM1_BASE + 0x8) | BIT_32(24 + cpu));
+	mmio_write_32(IMX_SIM1_BASE + 0x8,
+		      mmio_read_32(IMX_SIM1_BASE + 0x8) | BIT_32(24 + cpu));
 	/* wait for ack */
 	while (!(mmio_read_32(IMX_SIM1_BASE + 0x8) & BIT_32(26 + cpu))) {
 	}
 
 	/* clear update bit */
-	mmio_write_32(IMX_SIM1_BASE + 0x8, mmio_read_32(IMX_SIM1_BASE + 0x8) & ~BIT_32(24 + cpu));
+	mmio_write_32(IMX_SIM1_BASE + 0x8,
+		      mmio_read_32(IMX_SIM1_BASE + 0x8) & ~BIT_32(24 + cpu));
 	/* clear ack bit */
-	mmio_write_32(IMX_SIM1_BASE + 0x8, mmio_read_32(IMX_SIM1_BASE + 0x8) | BIT_32(26 + cpu));
+	mmio_write_32(IMX_SIM1_BASE + 0x8,
+		      mmio_read_32(IMX_SIM1_BASE + 0x8) | BIT_32(26 + cpu));
 
 	return 0;
 }
@@ -260,7 +259,8 @@ ps_apd_pmic_reg_data_cfgs_t dpd_pmic_reg_cfgs = {
 	},
 };
 
-struct ps_pwr_mode_cfg_t *pwr_sys_cfg = (struct ps_pwr_mode_cfg_t *)UPWR_DRAM_SHARED_BASE_ADDR;
+struct ps_pwr_mode_cfg_t *pwr_sys_cfg =
+	(struct ps_pwr_mode_cfg_t *)UPWR_DRAM_SHARED_BASE_ADDR;
 
 void imx_set_pwr_mode_cfg(abs_pwr_mode_t mode)
 {
@@ -271,11 +271,12 @@ void imx_set_pwr_mode_cfg(abs_pwr_mode_t mode)
 	}
 
 	/* apd power mode config */
-	memcpy(&pwr_sys_cfg->ps_apd_pwr_mode_cfg[mode], &apd_pwr_mode_cfgs[mode],
-		 sizeof(struct ps_apd_pwr_mode_cfg_t));
+	memcpy(&pwr_sys_cfg->ps_apd_pwr_mode_cfg[mode],
+	       &apd_pwr_mode_cfgs[mode], sizeof(struct ps_apd_pwr_mode_cfg_t));
 
 	/* apd power switch config */
-	memcpy(&pwr_sys_cfg->ps_apd_swt_cfg[mode], &apd_swt_cfgs[mode], sizeof(swt_config_t));
+	memcpy(&pwr_sys_cfg->ps_apd_swt_cfg[mode], &apd_swt_cfgs[mode],
+	       sizeof(swt_config_t));
 
 	/*
 	 * BUCK3 & LDO1 can only be shutdown when LPAV is owned by APD side
@@ -284,15 +285,17 @@ void imx_set_pwr_mode_cfg(abs_pwr_mode_t mode)
 	if (is_lpav_owned_by_apd()) {
 		/* power off the BUCK3 in DPD mode */
 		if (mode == DPD_PWR_MODE) {
-			memcpy(&pwr_sys_cfg->ps_apd_pmic_reg_data_cfg, &dpd_pmic_reg_cfgs,
-				 sizeof(ps_apd_pmic_reg_data_cfgs_t));
-		/* LDO1 should be power off in PD mode */
+			memcpy(&pwr_sys_cfg->ps_apd_pmic_reg_data_cfg,
+			       &dpd_pmic_reg_cfgs,
+			       sizeof(ps_apd_pmic_reg_data_cfgs_t));
+			/* LDO1 should be power off in PD mode */
 		} else if (mode == PD_PWR_MODE) {
 			/* overwrite the buck3 voltage setting in active mode */
 			upower_pmic_i2c_read(0x22, &volt);
 			pd_pmic_reg_cfgs[3].i2c_data = volt;
-			memcpy(&pwr_sys_cfg->ps_apd_pmic_reg_data_cfg, &pd_pmic_reg_cfgs,
-				 sizeof(ps_apd_pmic_reg_data_cfgs_t));
+			memcpy(&pwr_sys_cfg->ps_apd_pmic_reg_data_cfg,
+			       &pd_pmic_reg_cfgs,
+			       sizeof(ps_apd_pmic_reg_data_cfgs_t));
 		}
 	}
 }
@@ -367,7 +370,7 @@ void imx_domain_suspend(const psci_power_state_t *target_state)
 	}
 }
 
-#define DRAM_LPM_STATUS		U(0x2802b004)
+#define DRAM_LPM_STATUS U(0x2802b004)
 void imx_domain_suspend_finish(const psci_power_state_t *target_state)
 {
 	unsigned int cpu = MPIDR_AFFLVL0_VAL(read_mpidr_el1());
@@ -429,7 +432,8 @@ void imx_domain_suspend_finish(const psci_power_state_t *target_state)
 	}
 }
 
-void __dead2 imx8ulp_pwr_domain_pwr_down_wfi(const psci_power_state_t *target_state)
+void __dead2
+imx8ulp_pwr_domain_pwr_down_wfi(const psci_power_state_t *target_state)
 {
 	while (1) {
 		wfi();
@@ -449,7 +453,7 @@ void __dead2 imx8ulp_system_reset(void)
 }
 
 int imx_validate_power_state(unsigned int power_state,
-			 psci_power_state_t *req_state)
+			     psci_power_state_t *req_state)
 {
 	int pwr_lvl = psci_get_pstate_pwrlvl(power_state);
 	int pwr_type = psci_get_pstate_type(power_state);

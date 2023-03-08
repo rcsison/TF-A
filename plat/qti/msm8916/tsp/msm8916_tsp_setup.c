@@ -4,11 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <platform_tsp.h>
 
 #include "../msm8916_setup.h"
-#include <platform_def.h>
 
 void tsp_early_platform_setup(void)
 {

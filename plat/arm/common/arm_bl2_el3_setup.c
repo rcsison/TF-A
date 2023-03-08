@@ -1,27 +1,28 @@
 /*
- * Copyright (c) 2017-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <drivers/generic_delay_timer.h>
 #include <drivers/partition/partition.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 
 #pragma weak bl2_el3_early_platform_setup
 #pragma weak bl2_el3_plat_arch_setup
 #pragma weak bl2_el3_plat_prepare_exit
 
-#define MAP_BL2_EL3_TOTAL	MAP_REGION_FLAT(				\
-					bl2_el3_tzram_layout.total_base,	\
-					bl2_el3_tzram_layout.total_size,	\
-					MT_MEMORY | MT_RW | MT_SECURE)
+#define MAP_BL2_EL3_TOTAL                                \
+	MAP_REGION_FLAT(bl2_el3_tzram_layout.total_base, \
+			bl2_el3_tzram_layout.total_size, \
+			MT_MEMORY | MT_RW | MT_SECURE)
 
 static meminfo_t bl2_el3_tzram_layout;
 
@@ -76,7 +77,8 @@ void arm_bl2_el3_plat_config_load(void)
 	const struct dyn_cfg_dtb_info_t *fw_config_info;
 
 	/* Set global DTB info for fixed fw_config information */
-	set_config_info(PLAT_FW_CONFIG_BASE, ~0UL, PLAT_FW_CONFIG_MAX_SIZE, FW_CONFIG_ID);
+	set_config_info(PLAT_FW_CONFIG_BASE, ~0UL, PLAT_FW_CONFIG_MAX_SIZE,
+			FW_CONFIG_ID);
 
 	/* Fill the device tree information struct with the info from the config dtb */
 	ret = fconf_load_config(FW_CONFIG_ID);
@@ -109,7 +111,6 @@ void arm_bl2_el3_plat_config_load(void)
  ******************************************************************************/
 void arm_bl2_el3_plat_arch_setup(void)
 {
-
 #if USE_COHERENT_MEM
 	/* Ensure ARM platforms dont use coherent memory
 	 * in RESET_TO_BL2
@@ -117,11 +118,9 @@ void arm_bl2_el3_plat_arch_setup(void)
 	assert(BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE == 0U);
 #endif
 
-	const mmap_region_t bl_regions[] = {
-		MAP_BL2_EL3_TOTAL,
-		ARM_MAP_BL_RO,
-		{0}
-	};
+	const mmap_region_t bl_regions[] = { MAP_BL2_EL3_TOTAL,
+					     ARM_MAP_BL_RO,
+					     { 0 } };
 
 	setup_page_tables(bl_regions, plat_arm_get_mmap());
 

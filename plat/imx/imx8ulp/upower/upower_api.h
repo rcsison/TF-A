@@ -128,8 +128,8 @@
  * Context: no sleep, no locks taken/released.
  * Return: none (void)
  */
-typedef void (*upwr_callb)(upwr_sg_t sg, uint32_t func,
-			   upwr_resp_t errcode, ...);
+typedef void (*upwr_callb)(upwr_sg_t sg, uint32_t func, upwr_resp_t errcode,
+			   ...);
 
 /**---------------------------------------------------------------
  * INITIALIZATION, CONFIGURATION
@@ -200,10 +200,10 @@ typedef void (*upwr_callb)(upwr_sg_t sg, uint32_t func,
  */
 
 /* malloc function ptr */
-typedef void* (*upwr_malloc_ptr_t)(unsigned int size);
+typedef void *(*upwr_malloc_ptr_t)(unsigned int size);
 
 /* pointer->physical address conversion function ptr */
-typedef void* (*upwr_phyadr_ptr_t)(const void *addr);
+typedef void *(*upwr_phyadr_ptr_t)(const void *addr);
 
 typedef uint32_t upwr_api_state_t;
 
@@ -216,7 +216,7 @@ extern volatile upwr_api_state_t api_state;
  * Only MU interrupts must be avoided, the code may be suspended for other
  * reasons.
  */
-typedef void  (*upwr_lock_ptr_t)(int lock);
+typedef void (*upwr_lock_ptr_t)(int lock);
 
 typedef void (*upwr_isr_callb)(void);
 
@@ -268,10 +268,10 @@ int upwr_init(soc_domain_t domain, struct MU_t *muptr,
 
 extern void upwr_txrx_isr(void);
 
-typedef void (*upwr_rdy_callb)(uint32_t vmajor, uint32_t vminor, uint32_t vfixes);
+typedef void (*upwr_rdy_callb)(uint32_t vmajor, uint32_t vminor,
+			       uint32_t vfixes);
 
 int upwr_start(uint32_t launchopt, const upwr_rdy_callb rdycallb);
-
 
 /**---------------------------------------------------------------
  * EXCEPTION SERVICE GROUP
@@ -521,7 +521,6 @@ int upwr_xcp_i2c_access(uint16_t addr, int8_t data_size, uint8_t subaddr_size,
 			uint32_t subaddr, uint32_t wdata,
 			const upwr_callb callb);
 
-
 /**---------------------------------------------------------------
  * POWER MANAGEMENT SERVICE GROUP
  */
@@ -579,7 +578,7 @@ int upwr_pwm_dom_power_on(soc_domain_t domain, int boot_start,
  *        -2 if the domain passed is the same as the caller,
  *        -3 if called in an invalid API state
  */
-int upwr_pwm_boot_start(soc_domain_t domain, const upwr_callb  bootcallb);
+int upwr_pwm_boot_start(soc_domain_t domain, const upwr_callb bootcallb);
 
 /**
  * upwr_pwm_param() - Changes Power Management parameters.
@@ -934,8 +933,6 @@ int upwr_pwm_chng_switch_mem(const struct upwr_switch_board_t swt[],
 int upwr_pwm_pmode_config(soc_domain_t domain, abs_pwr_mode_t pmode,
 			  const void *config, upwr_callb callb);
 
-
-
 /**
  * upwr_pwm_reg_config() - Configures the uPower internal regulators.
  * @config: pointer to the struct defining the regulator configuration;
@@ -1150,7 +1147,6 @@ int upwr_vtm_chng_pmic_voltage(uint32_t rail, uint32_t volt, upwr_callb callb);
  * it only tells if the request was successfully sent to the uPower.
  */
 int upwr_vtm_get_pmic_voltage(uint32_t rail, upwr_callb callb);
-
 
 /**
  * upwr_vtm_power_measure() - request uPower to measure power consumption
@@ -1390,7 +1386,8 @@ int upwr_dlm_get_delay_margin(uint32_t path, uint32_t index, upwr_callb callb);
  * Note that this is not the error response from the request itself:
  * it only tells if the request was successfully sent to the uPower.
  */
-int upwr_dlm_set_delay_margin(uint32_t path, uint32_t index, uint32_t delay_margin, upwr_callb callb);
+int upwr_dlm_set_delay_margin(uint32_t path, uint32_t index,
+			      uint32_t delay_margin, upwr_callb callb);
 
 /**
  * upwr_dlm_process_monitor() - request uPower to do process monitor
@@ -1508,15 +1505,13 @@ uint32_t upwr_ram_version(uint32_t *vminor, uint32_t *vfixes);
 
 /* service request status */
 typedef enum {
-	UPWR_REQ_OK,     /* request succeeded */
-	UPWR_REQ_ERR,    /* request failed */
-	UPWR_REQ_BUSY    /* request execution ongoing */
+	UPWR_REQ_OK, /* request succeeded */
+	UPWR_REQ_ERR, /* request failed */
+	UPWR_REQ_BUSY /* request execution ongoing */
 } upwr_req_status_t;
 
-upwr_req_status_t upwr_req_status(upwr_sg_t sg,
-				  uint32_t *sgfptr,
-				  upwr_resp_t *errptr,
-				  int *retptr);
+upwr_req_status_t upwr_req_status(upwr_sg_t sg, uint32_t *sgfptr,
+				  upwr_resp_t *errptr, int *retptr);
 
 /**
  * upwr_poll_req_status() - polls the status of the service group request, and
@@ -1542,10 +1537,8 @@ upwr_req_status_t upwr_req_status(upwr_sg_t sg,
  * Context: no sleep, no locks taken/released.
  * Return: service request status: succeeded, failed, or ongoing (busy)
  */
-upwr_req_status_t upwr_poll_req_status(upwr_sg_t sg,
-				       uint32_t *sgfptr,
-				       upwr_resp_t *errptr,
-				       int *retptr,
+upwr_req_status_t upwr_poll_req_status(upwr_sg_t sg, uint32_t *sgfptr,
+				       upwr_resp_t *errptr, int *retptr,
 				       uint32_t attempts);
 
 /**

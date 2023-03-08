@@ -15,7 +15,8 @@ struct rk_scmi_rstd;
 
 struct rk_scmi_rstd_ops {
 	int (*reset_auto)(struct rk_scmi_rstd *rstd, uint32_t state);
-	int (*reset_explicit)(struct rk_scmi_rstd *rstd, bool assert_not_deassert);
+	int (*reset_explicit)(struct rk_scmi_rstd *rstd,
+			      bool assert_not_deassert);
 };
 
 typedef struct rk_scmi_rstd {

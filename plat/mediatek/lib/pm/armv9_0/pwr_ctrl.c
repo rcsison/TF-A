@@ -11,42 +11,43 @@
 #include <drivers/booker.h>
 #endif
 
-#include <common/debug.h>
-#include <drivers/arm/gicv3.h>
-#include <drivers/console.h>
-#include <lib/psci/psci.h>
-#include <lib/utils.h>
-#include <mt_gic_v3.h>
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 
+#include <common/debug.h>
+#include <drivers/arm/gicv3.h>
+#include <drivers/console.h>
 #include <lib/mtk_init/mtk_init.h>
 #include <lib/pm/mtk_pm.h>
+#include <lib/psci/psci.h>
+#include <lib/utils.h>
+#include <mt_gic_v3.h>
 #ifdef MTK_PUBEVENT_ENABLE
 #include <vendor_pubsub_events.h>
 #endif
 
 #define IS_AFFLV_PUBEVENT(_pstate) \
-	(_pstate & (MT_CPUPM_PWR_DOMAIN_MCUSYS | \
-		    MT_CPUPM_PWR_DOMAIN_CLUSTER))
+	(_pstate & (MT_CPUPM_PWR_DOMAIN_MCUSYS | MT_CPUPM_PWR_DOMAIN_CLUSTER))
 
 #ifdef MTK_PUBEVENT_ENABLE
-#define MT_CPUPM_EVENT_PWR_ON(x) ({ \
-	PUBLISH_EVENT_ARG(mt_cpupm_publish_pwr_on, \
-			  (const void *)(x)); })
+#define MT_CPUPM_EVENT_PWR_ON(x) \
+	({ PUBLISH_EVENT_ARG(mt_cpupm_publish_pwr_on, (const void *)(x)); })
 
-#define MT_CPUPM_EVENT_PWR_OFF(x) ({ \
-	PUBLISH_EVENT_ARG(mt_cpupm_publish_pwr_off, \
-			  (const void *)(x)); })
+#define MT_CPUPM_EVENT_PWR_OFF(x) \
+	({ PUBLISH_EVENT_ARG(mt_cpupm_publish_pwr_off, (const void *)(x)); })
 
-#define MT_CPUPM_EVENT_AFFLV_PWR_ON(x) ({ \
-	PUBLISH_EVENT_ARG(mt_cpupm_publish_afflv_pwr_on, \
-			  (const void *)(x)); })
+#define MT_CPUPM_EVENT_AFFLV_PWR_ON(x)                           \
+	({                                                       \
+		PUBLISH_EVENT_ARG(mt_cpupm_publish_afflv_pwr_on, \
+				  (const void *)(x));            \
+	})
 
-#define MT_CPUPM_EVENT_AFFLV_PWR_OFF(x) ({ \
-	PUBLISH_EVENT_ARG(mt_cpupm_publish_afflv_pwr_off, \
-			  (const void *)(x)); })
+#define MT_CPUPM_EVENT_AFFLV_PWR_OFF(x)                           \
+	({                                                        \
+		PUBLISH_EVENT_ARG(mt_cpupm_publish_afflv_pwr_off, \
+				  (const void *)(x));             \
+	})
 
 #else
 #define MT_CPUPM_EVENT_PWR_ON(x) ({ (void)x; })
@@ -60,15 +61,12 @@
  * [0] : The cpu require cluster power down
  * [1] : The cpu require cluster power on
  */
-#define coordinate_cluster(onoff) \
-	write_clusterpwrdn_el1(onoff)
-#define coordinate_cluster_pwron() \
-	coordinate_cluster(1)
-#define coordinate_cluster_pwroff() \
-	coordinate_cluster(0)
+#define coordinate_cluster(onoff) write_clusterpwrdn_el1(onoff)
+#define coordinate_cluster_pwron() coordinate_cluster(1)
+#define coordinate_cluster_pwroff() coordinate_cluster(0)
 
 /* default enable all function */
-#define MTK_CPU_PWR_FN_MASK_DEFAULT	(0)
+#define MTK_CPU_PWR_FN_MASK_DEFAULT (0)
 
 struct mtk_cpu_pwr_ctrl {
 	unsigned int fn_mask;
@@ -81,27 +79,30 @@ static struct mtk_cpu_pwr_ctrl imtk_cpu_pwr = {
 	.ops = NULL,
 };
 
-#define IS_CPUIDLE_FN_ENABLE(x)	(imtk_cpu_pwr.ops && (imtk_cpu_pwr.fn_mask & (x)))
-#define IS_CPUSMP_FN_ENABLE(x)	(imtk_cpu_pwr.smp && (imtk_cpu_pwr.fn_mask & (x)))
+#define IS_CPUIDLE_FN_ENABLE(x) \
+	(imtk_cpu_pwr.ops && (imtk_cpu_pwr.fn_mask & (x)))
+#define IS_CPUSMP_FN_ENABLE(x) \
+	(imtk_cpu_pwr.smp && (imtk_cpu_pwr.fn_mask & (x)))
 
 /* per-cpu power state */
 static unsigned int cpu_power_state[PLATFORM_CORE_COUNT];
 
-#define get_pwr_stateid(cpu) \
-	psci_get_pstate_id(cpu_power_state[cpu])
+#define get_pwr_stateid(cpu) psci_get_pstate_id(cpu_power_state[cpu])
 
-#define GET_MEDIATEK_PSTATE(_domain, _psci_state, _state) ({ \
-	int mret = 0; \
-	if (IS_CPUIDLE_FN_ENABLE(MTK_CPUPM_FN_CPUPM_GET_PWR_STATE)) \
-		mret = imtk_cpu_pwr.ops->get_pstate( \
-			_domain, _psci_state, _state); \
-	mret; })
+#define GET_MEDIATEK_PSTATE(_domain, _psci_state, _state)                   \
+	({                                                                  \
+		int mret = 0;                                               \
+		if (IS_CPUIDLE_FN_ENABLE(MTK_CPUPM_FN_CPUPM_GET_PWR_STATE)) \
+			mret = imtk_cpu_pwr.ops->get_pstate(                \
+				_domain, _psci_state, _state);              \
+		mret;                                                       \
+	})
 
 static inline unsigned int get_pwr_afflv(const psci_power_state_t *state)
 {
 	for (int i = PLAT_MAX_PWR_LVL; i >= PSCI_CPU_PWR_LVL; i--) {
 		if (is_local_state_run(state->pwr_domain_state[i]) == 0)
-			return (unsigned int) i;
+			return (unsigned int)i;
 	}
 
 	return PSCI_INVALID_PWR_LVL;
@@ -143,7 +144,7 @@ static void cluster_pwr_dwn_common(const struct mtk_cpupm_pwrstate *state)
 }
 
 static void cpu_pwr_on_common(const struct mtk_cpupm_pwrstate *state,
-				      unsigned int pstate)
+			      unsigned int pstate)
 {
 	coordinate_cluster_pwron();
 
@@ -151,7 +152,7 @@ static void cpu_pwr_on_common(const struct mtk_cpupm_pwrstate *state,
 }
 
 static void cpu_pwr_dwn_common(const struct mtk_cpupm_pwrstate *state,
-				       unsigned int pstate)
+			       unsigned int pstate)
 {
 	if (pstate & MT_CPUPM_PWR_DOMAIN_PERCORE_DSU)
 		coordinate_cluster_pwroff();
@@ -160,7 +161,7 @@ static void cpu_pwr_dwn_common(const struct mtk_cpupm_pwrstate *state,
 }
 
 static void cpu_pwr_resume(const struct mtk_cpupm_pwrstate *state,
-				   unsigned int pstate)
+			   unsigned int pstate)
 {
 	cpu_pwr_on_common(state, pstate);
 	if (IS_CPUIDLE_FN_ENABLE(MTK_CPUPM_FN_RESUME_CORE))
@@ -168,7 +169,7 @@ static void cpu_pwr_resume(const struct mtk_cpupm_pwrstate *state,
 }
 
 static void cpu_pwr_suspend(const struct mtk_cpupm_pwrstate *state,
-				    unsigned int pstate)
+			    unsigned int pstate)
 {
 	if (IS_CPUIDLE_FN_ENABLE(MTK_CPUPM_FN_SUSPEND_CORE))
 		imtk_cpu_pwr.ops->cpu_suspend(state);
@@ -176,7 +177,7 @@ static void cpu_pwr_suspend(const struct mtk_cpupm_pwrstate *state,
 }
 
 static void cpu_pwr_on(const struct mtk_cpupm_pwrstate *state,
-			       unsigned int pstate)
+		       unsigned int pstate)
 {
 	cpu_pwr_on_common(state, pstate);
 	if (IS_CPUSMP_FN_ENABLE(MTK_CPUPM_FN_SMP_CORE_ON))
@@ -184,7 +185,7 @@ static void cpu_pwr_on(const struct mtk_cpupm_pwrstate *state,
 }
 
 static void cpu_pwr_off(const struct mtk_cpupm_pwrstate *state,
-				unsigned int pstate)
+			unsigned int pstate)
 {
 	if (IS_CPUSMP_FN_ENABLE(MTK_CPUPM_FN_SMP_CORE_OFF))
 		imtk_cpu_pwr.smp->cpu_off(state);
@@ -212,8 +213,8 @@ static int power_domain_on(u_register_t mpidr)
 static void power_domain_on_finish(const psci_power_state_t *state)
 {
 	struct mt_cpupm_event_data nb;
-	unsigned int pstate = (MT_CPUPM_PWR_DOMAIN_CORE |
-			       MT_CPUPM_PWR_DOMAIN_PERCORE_DSU);
+	unsigned int pstate =
+		(MT_CPUPM_PWR_DOMAIN_CORE | MT_CPUPM_PWR_DOMAIN_PERCORE_DSU);
 	struct mtk_cpupm_pwrstate pm_state = {
 		.info = {
 			.cpuid = plat_my_core_pos(),
@@ -238,8 +239,8 @@ static void power_domain_on_finish(const psci_power_state_t *state)
 static void power_domain_off(const psci_power_state_t *state)
 {
 	struct mt_cpupm_event_data nb;
-	unsigned int pstate = (MT_CPUPM_PWR_DOMAIN_CORE |
-			      MT_CPUPM_PWR_DOMAIN_PERCORE_DSU);
+	unsigned int pstate =
+		(MT_CPUPM_PWR_DOMAIN_CORE | MT_CPUPM_PWR_DOMAIN_PERCORE_DSU);
 	struct mtk_cpupm_pwrstate pm_state = {
 		.info = {
 			.cpuid = plat_my_core_pos(),
@@ -277,8 +278,8 @@ static void power_domain_suspend(const psci_power_state_t *state)
 	pm_state.pwr.afflv = get_pwr_afflv(state);
 	pm_state.pwr.raw = state;
 
-	pstate = GET_MEDIATEK_PSTATE(CPUPM_PWR_OFF,
-		cpu_power_state[pm_state.info.cpuid], &pm_state);
+	pstate = GET_MEDIATEK_PSTATE(
+		CPUPM_PWR_OFF, cpu_power_state[pm_state.info.cpuid], &pm_state);
 
 	cpu_pwr_suspend(&pm_state, pstate);
 
@@ -311,8 +312,8 @@ static void power_domain_suspend_finish(const psci_power_state_t *state)
 	pm_state.pwr.afflv = get_pwr_afflv(state);
 	pm_state.pwr.raw = state;
 
-	pstate = GET_MEDIATEK_PSTATE(CPUPM_PWR_ON,
-			cpu_power_state[pm_state.info.cpuid], &pm_state);
+	pstate = GET_MEDIATEK_PSTATE(
+		CPUPM_PWR_ON, cpu_power_state[pm_state.info.cpuid], &pm_state);
 
 	if (pstate & MT_CPUPM_PWR_DOMAIN_MCUSYS)
 		mcusys_pwr_on_common(&pm_state);
@@ -331,7 +332,7 @@ static void power_domain_suspend_finish(const psci_power_state_t *state)
 }
 
 static int validate_power_state(unsigned int power_state,
-					psci_power_state_t *req_state)
+				psci_power_state_t *req_state)
 {
 	int i;
 	unsigned int pstate = psci_get_pstate_type(power_state);
@@ -370,9 +371,8 @@ static void get_sys_suspend_power_state(psci_power_state_t *req_state)
 		req_state->pwr_domain_state[lv] = PLAT_MAX_OFF_STATE;
 
 	cpu_power_state[my_core_pos] = psci_make_powerstate(
-						MT_PLAT_PWR_STATE_SUSPEND,
-						PSTATE_TYPE_POWERDOWN,
-						PLAT_MT_SYSTEM_SUSPEND);
+		MT_PLAT_PWR_STATE_SUSPEND, PSTATE_TYPE_POWERDOWN,
+		PLAT_MT_SYSTEM_SUSPEND);
 
 	flush_dcache_range((uintptr_t)&cpu_power_state[my_core_pos],
 			   sizeof(cpu_power_state[my_core_pos]));
@@ -422,17 +422,22 @@ struct plat_pm_smp_ctrl armv9_0_smp_ops = {
 	.pwr_domain_on_finish = power_domain_on_finish,
 };
 
-#define ISSUE_CPU_PM_REG_FAIL(_success) ({ \
-	_success = 0; assert(0); })
+#define ISSUE_CPU_PM_REG_FAIL(_success) \
+	({                              \
+		_success = 0;           \
+		assert(0);              \
+	})
 
-#define CPM_PM_FN_CHECK(_fns, _ops, _id, _func, _cond_ex, _result, _flag) ({ \
-	if ((_fns & _id)) { \
-		if (_ops->_func && _cond_ex) \
-			_flag |= _id; \
-		else { \
-			ISSUE_CPU_PM_REG_FAIL(_result); \
-		} \
-	} }) \
+#define CPM_PM_FN_CHECK(_fns, _ops, _id, _func, _cond_ex, _result, _flag) \
+	({                                                                \
+		if ((_fns & _id)) {                                       \
+			if (_ops->_func && _cond_ex)                      \
+				_flag |= _id;                             \
+			else {                                            \
+				ISSUE_CPU_PM_REG_FAIL(_result);           \
+			}                                                 \
+		}                                                         \
+	})
 
 int plat_pm_invoke_func(enum mtk_cpu_pm_mode mode, unsigned int id, void *priv)
 {
@@ -441,8 +446,7 @@ int plat_pm_invoke_func(enum mtk_cpu_pm_mode mode, unsigned int id, void *priv)
 	if ((mode == MTK_CPU_PM_CPUIDLE) && imtk_cpu_pwr.ops &&
 	    imtk_cpu_pwr.ops->invoke)
 		ret = imtk_cpu_pwr.ops->invoke(id, priv);
-	else if ((mode == MTK_CPU_PM_SMP) &&
-		 imtk_cpu_pwr.smp &&
+	else if ((mode == MTK_CPU_PM_SMP) && imtk_cpu_pwr.smp &&
 		 imtk_cpu_pwr.smp->invoke)
 		ret = imtk_cpu_pwr.smp->invoke(id, priv);
 
@@ -458,25 +462,24 @@ int register_cpu_pm_ops(unsigned int fn_flags, struct mtk_cpu_pm_ops *ops)
 		ERROR("[%s:%d] register cpu_pm fail !!\n", __FILE__, __LINE__);
 		return MTK_CPUPM_E_ERR;
 	}
-	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_RESUME_CORE,
-			cpu_resume, 1, success, fns);
-	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SUSPEND_CORE,
-			cpu_suspend, 1, success, fns);
+	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_RESUME_CORE, cpu_resume, 1,
+			success, fns);
+	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SUSPEND_CORE, cpu_suspend,
+			1, success, fns);
 	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_RESUME_CLUSTER,
 			cluster_resume, 1, success, fns);
 	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SUSPEND_CLUSTER,
 			cluster_suspend, 1, success, fns);
 	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_RESUME_MCUSYS,
-			mcusys_resume, 1,
-			success, fns);
+			mcusys_resume, 1, success, fns);
 	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SUSPEND_MCUSYS,
 			mcusys_suspend, 1, success, fns);
 	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_CPUPM_GET_PWR_STATE,
 			get_pstate, 1, success, fns);
 	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_PWR_STATE_VALID,
 			pwr_state_valid, 1, success, fns);
-	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_INIT,
-			init, 1, success, fns);
+	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_INIT, init, 1, success,
+			fns);
 	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_PWR_DOMAIN_POWER_DOWN_WFI,
 			pwr_domain_pwr_down_wfi, 1, success, fns);
 	if (success) {
@@ -484,10 +487,10 @@ int register_cpu_pm_ops(unsigned int fn_flags, struct mtk_cpu_pm_ops *ops)
 		imtk_cpu_pwr.fn_mask |= fns;
 		plat_pm_ops_setup_pwr(&armv9_0_pwr_ops);
 		INFO("[%s:%d] CPU pwr ops register success, support:0x%x\n",
-					__func__, __LINE__, fns);
+		     __func__, __LINE__, fns);
 	} else {
-		ERROR("[%s:%d] register cpu_pm ops fail !, fn:0x%x\n",
-		      __func__, __LINE__, fn_flags);
+		ERROR("[%s:%d] register cpu_pm ops fail !, fn:0x%x\n", __func__,
+		      __LINE__, fn_flags);
 		assert(0);
 	}
 	return MTK_CPUPM_E_OK;
@@ -503,17 +506,17 @@ int register_cpu_smp_ops(unsigned int fn_flags, struct mtk_cpu_smp_ops *ops)
 		return MTK_CPUPM_E_ERR;
 	}
 
-	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SMP_INIT,
-			init, 1, success, fns);
+	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SMP_INIT, init, 1, success,
+			fns);
 
 	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_PWR_ON_CORE_PREPARE,
 			cpu_pwr_on_prepare, 1, success, fns);
 
-	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SMP_CORE_ON,
-			cpu_on, 1, success, fns);
+	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SMP_CORE_ON, cpu_on, 1,
+			success, fns);
 
-	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SMP_CORE_OFF,
-			cpu_off, 1, success, fns);
+	CPM_PM_FN_CHECK(fn_flags, ops, MTK_CPUPM_FN_SMP_CORE_OFF, cpu_off, 1,
+			success, fns);
 
 	if (success) {
 		imtk_cpu_pwr.smp = ops;

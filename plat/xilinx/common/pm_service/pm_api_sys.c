@@ -10,19 +10,21 @@
  * IPI interrupts
  */
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <drivers/arm/gic_common.h>
 #include <lib/mmio.h>
 #include <lib/utils.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 #include <pm_api_sys.h>
 #include <pm_client.h>
 #include <pm_common.h>
 #include <pm_defs.h>
 #include <pm_ipi.h>
+
 #include "pm_svc_main.h"
 
-#define NUM_GICD_ISENABLER	((IRQ_MAX >> 5U) + 1U)
+#define NUM_GICD_ISENABLER ((IRQ_MAX >> 5U) + 1U)
 
 /* default shutdown/reboot scope is system(2) */
 static uint32_t pm_shutdown_scope = XPM_SHUTDOWN_SUBTYPE_RST_SYSTEM;
@@ -49,14 +51,16 @@ uint32_t pm_get_shutdown_scope(void)
 void pm_client_set_wakeup_sources(uint32_t node_id)
 {
 	uint32_t reg_num, device_id;
-	uint8_t pm_wakeup_nodes_set[XPM_NODEIDX_DEV_MAX] = {0U};
+	uint8_t pm_wakeup_nodes_set[XPM_NODEIDX_DEV_MAX] = { 0U };
 	uint32_t isenabler1 = PLAT_ARM_GICD_BASE + GICD_ISENABLER + 4U;
 
-	zeromem(&pm_wakeup_nodes_set, (u_register_t)sizeof(pm_wakeup_nodes_set));
+	zeromem(&pm_wakeup_nodes_set,
+		(u_register_t)sizeof(pm_wakeup_nodes_set));
 
 	for (reg_num = 0U; reg_num < NUM_GICD_ISENABLER; reg_num++) {
 		uint32_t base_irq = reg_num << ISENABLER_SHIFT;
-		uint32_t reg = mmio_read_32((uint64_t)(isenabler1 + (reg_num << 2)));
+		uint32_t reg =
+			mmio_read_32((uint64_t)(isenabler1 + (reg_num << 2)));
 
 		if (reg == 0U) {
 			continue;
@@ -80,12 +84,15 @@ void pm_client_set_wakeup_sources(uint32_t node_id)
 			if (node_idx > XPM_NODEIDX_DEV_MIN) {
 				if (pm_wakeup_nodes_set[node_idx] == 0U) {
 					/* Get device ID from node index */
-					device_id = PERIPH_DEVID((uint32_t)node_idx);
+					device_id = PERIPH_DEVID(
+						(uint32_t)node_idx);
 					ret = pm_set_wakeup_source(node_id,
-								   device_id, 1U,
+								   device_id,
+								   1U,
 								   SECURE_FLAG);
-					pm_wakeup_nodes_set[node_idx] = (ret == PM_RET_SUCCESS) ?
-										 1U : 0U;
+					pm_wakeup_nodes_set[node_idx] =
+						(ret == PM_RET_SUCCESS) ? 1U :
+									  0U;
 				}
 			}
 		}
@@ -111,7 +118,7 @@ enum pm_ret_status pm_handle_eemi_call(uint32_t flag, uint32_t x0, uint32_t x1,
 				       uint32_t x2, uint32_t x3, uint32_t x4,
 				       uint32_t x5, uint64_t *result)
 {
-	uint32_t payload[PAYLOAD_ARG_CNT] = {0};
+	uint32_t payload[PAYLOAD_ARG_CNT] = { 0 };
 	uint32_t module_id;
 
 	module_id = (x0 & MODULE_ID_MASK) >> 8U;
@@ -122,7 +129,8 @@ enum pm_ret_status pm_handle_eemi_call(uint32_t flag, uint32_t x0, uint32_t x1,
 	}
 
 	PM_PACK_PAYLOAD6(payload, module_id, flag, x0, x1, x2, x3, x4, x5);
-	return pm_ipi_send_sync(primary_proc, payload, (uint32_t *)result, RET_PAYLOAD_ARG_CNT);
+	return pm_ipi_send_sync(primary_proc, payload, (uint32_t *)result,
+				RET_PAYLOAD_ARG_CNT);
 }
 
 /**
@@ -140,10 +148,9 @@ enum pm_ret_status pm_handle_eemi_call(uint32_t flag, uint32_t x0, uint32_t x1,
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_self_suspend(uint32_t nid,
-				   uint32_t latency,
-				   uint32_t state,
-				   uintptr_t address, uint32_t flag)
+enum pm_ret_status pm_self_suspend(uint32_t nid, uint32_t latency,
+				   uint32_t state, uintptr_t address,
+				   uint32_t flag)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 	uint32_t cpuid = plat_my_core_pos();
@@ -276,13 +283,13 @@ enum pm_ret_status pm_req_wakeup(uint32_t target, uint32_t set_address,
  * Return: Returns status, either success or error.
  *
  */
-enum pm_ret_status pm_get_callbackdata(uint32_t *data, size_t count, uint32_t flag, uint32_t ack)
+enum pm_ret_status pm_get_callbackdata(uint32_t *data, size_t count,
+				       uint32_t flag, uint32_t ack)
 {
 	enum pm_ret_status ret = PM_RET_SUCCESS;
 
 	/* Return if interrupt is not from PMU */
 	if (pm_ipi_irq_status(primary_proc) != 0U) {
-
 		ret = pm_ipi_buff_read_callb(data, count);
 
 		if (ack != 0U) {
@@ -453,13 +460,13 @@ enum pm_ret_status pm_feature_check(uint32_t api_id, uint32_t *ret_payload,
 		goto exit_label;
 	}
 
-	PM_PACK_PAYLOAD2(payload, LIBPM_MODULE_ID, flag,
-			PM_FEATURE_CHECK, api_id);
-	ret = pm_ipi_send_sync(primary_proc, payload, ret_payload, RET_PAYLOAD_ARG_CNT);
+	PM_PACK_PAYLOAD2(payload, LIBPM_MODULE_ID, flag, PM_FEATURE_CHECK,
+			 api_id);
+	ret = pm_ipi_send_sync(primary_proc, payload, ret_payload,
+			       RET_PAYLOAD_ARG_CNT);
 
 exit_label:
 	return ret;
-
 }
 
 /**

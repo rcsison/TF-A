@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2024-2025, Altera Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -7,6 +7,8 @@
 
 #include <assert.h>
 #include <errno.h>
+
+#include <platform_def.h>
 
 #include <arch_helpers.h>
 #include <common/debug.h>
@@ -18,7 +20,6 @@
 #include <lib/mmio.h>
 #include <lib/utils.h>
 #include <libfdt.h>
-#include <platform_def.h>
 #include <tools_share/firmware_image_package.h>
 
 #include "socfpga_dt.h"
@@ -49,7 +50,7 @@ int socfpga_dt_open_and_check(uintptr_t dt_addr, char *compatible_str)
 	node = fdt_node_offset_by_compatible(dtb, -1, compatible_str);
 	if (node < 0) {
 		ERROR("SOCFPGA: Can't find `%s` compatible in dtb\n",
-						compatible_str);
+		      compatible_str);
 		return node;
 	}
 
@@ -58,7 +59,8 @@ int socfpga_dt_open_and_check(uintptr_t dt_addr, char *compatible_str)
 	return ret;
 }
 
-int socfpga_dt_populate_gicv3_config(uintptr_t dt_addr, gicv3_driver_data_t *plat_driver_data)
+int socfpga_dt_populate_gicv3_config(uintptr_t dt_addr,
+				     gicv3_driver_data_t *plat_driver_data)
 {
 	int err;
 	int node;
@@ -113,9 +115,8 @@ int socfpga_dt_populate_dram_layout(uintptr_t dt_addr)
 		return node;
 	}
 
-	int err = fdt_get_reg_props_by_index(
-			hw_config_dtb, node, 0,
-			&addr, (size_t *)&size);
+	int err = fdt_get_reg_props_by_index(hw_config_dtb, node, 0, &addr,
+					     (size_t *)&size);
 
 	NOTICE("SOCFPGA: Mem base 0x%lx, Mem size 0x%lx\n", addr, size);
 	if (err < 0) {

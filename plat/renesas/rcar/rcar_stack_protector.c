@@ -24,10 +24,10 @@ u_register_t plat_get_stack_protector_canary(void)
 	seed = (cnt ^ RANDOM_CANARY_VALUE) & ULONG_MAX;
 	ret = seed;
 
-	if ((ULONG_MAX/val1) > seed) {
+	if ((ULONG_MAX / val1) > seed) {
 		mul = (u_register_t)(val1 * seed);
 		if ((mul < ULONG_MAX) &&
-				((ULONG_MAX - (u_register_t)mul) > val2)) {
+		    ((ULONG_MAX - (u_register_t)mul) > val2)) {
 			ret = mul + val2;
 		}
 	}

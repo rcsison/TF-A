@@ -7,10 +7,10 @@
 #ifndef FCONF_HW_CONFIG_GETTER_H
 #define FCONF_HW_CONFIG_GETTER_H
 
+#include <plat/arm/common/arm_def.h>
+
 #include <lib/fconf/fconf.h>
 #include <services/rmm_core_manifest.h>
-
-#include <plat/arm/common/arm_def.h>
 
 /* Hardware Config related getter */
 #define hw_config__gicv3_config_getter(prop) gicv3_config.prop

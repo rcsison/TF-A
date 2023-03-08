@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,14 +8,13 @@
 #include <stddef.h>
 
 /* mbed TLS headers */
-#include <mbedtls/memory_buffer_alloc.h>
-#include <mbedtls/platform.h>
-#include <mbedtls/version.h>
+#include <plat/common/platform.h>
 
 #include <common/debug.h>
 #include <drivers/auth/mbedtls/mbedtls_common.h>
-
-#include <plat/common/platform.h>
+#include <mbedtls/memory_buffer_alloc.h>
+#include <mbedtls/platform.h>
+#include <mbedtls/version.h>
 
 static void cleanup(void)
 {

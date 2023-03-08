@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  * Copyright (c) 2024, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -8,20 +8,22 @@
 #include <stdint.h>
 #include <string.h>
 
+#include <plat/common/platform.h>
+
 #include <common/debug.h>
 #include <lib/spinlock.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
-#include "rmmd_private.h"
 #include <services/rmm_el3_token_sign.h>
 #include <smccc_helpers.h>
+
+#include "rmmd_private.h"
 
 static spinlock_t lock;
 
 /* For printing Realm attestation token hash */
-#define DIGITS_PER_BYTE				2UL
-#define LENGTH_OF_TERMINATING_ZERO_IN_BYTES	1UL
-#define BYTES_PER_LINE_BASE			4UL
+#define DIGITS_PER_BYTE 2UL
+#define LENGTH_OF_TERMINATING_ZERO_IN_BYTES 1UL
+#define BYTES_PER_LINE_BASE 4UL
 
 static void print_challenge(uint8_t *hash, size_t hash_size)
 {
@@ -33,9 +35,9 @@ static void print_challenge(uint8_t *hash, size_t hash_size)
 	 */
 	const size_t bytes_per_line = 1 << BYTES_PER_LINE_BASE;
 	char hash_text[(1 << BYTES_PER_LINE_BASE) * DIGITS_PER_BYTE +
-		LENGTH_OF_TERMINATING_ZERO_IN_BYTES];
-	const char hex_chars[] = {'0', '1', '2', '3', '4', '5', '6', '7',
-				  '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+		       LENGTH_OF_TERMINATING_ZERO_IN_BYTES];
+	const char hex_chars[] = { '0', '1', '2', '3', '4', '5', '6', '7',
+				   '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
 	unsigned int i;
 
 	for (i = 0U; i < hash_size; ++i) {
@@ -88,8 +90,7 @@ static int validate_buffer_params(uint64_t buf_pa, uint64_t buf_len)
 }
 
 int rmmd_attest_get_platform_token(uint64_t buf_pa, uint64_t *buf_size,
-				   uint64_t c_size,
-				   uint64_t *remaining_len)
+				   uint64_t c_size, uint64_t *remaining_len)
 {
 	int err;
 	uint8_t temp_buf[SHA512_DIGEST_SIZE];
@@ -99,8 +100,7 @@ int rmmd_attest_get_platform_token(uint64_t buf_pa, uint64_t *buf_size,
 		return err;
 	}
 
-	if ((c_size != SHA256_DIGEST_SIZE) &&
-	    (c_size != SHA384_DIGEST_SIZE) &&
+	if ((c_size != SHA256_DIGEST_SIZE) && (c_size != SHA384_DIGEST_SIZE) &&
 	    (c_size != SHA512_DIGEST_SIZE)) {
 		ERROR("Invalid hash size: %lu\n", c_size);
 		return E_RMM_INVAL;
@@ -113,8 +113,9 @@ int rmmd_attest_get_platform_token(uint64_t buf_pa, uint64_t *buf_size,
 	print_challenge((uint8_t *)temp_buf, c_size);
 
 	/* Get the platform token. */
-	err = plat_rmmd_get_cca_attest_token((uintptr_t)buf_pa,
-		buf_size, (uintptr_t)temp_buf, c_size, remaining_len);
+	err = plat_rmmd_get_cca_attest_token((uintptr_t)buf_pa, buf_size,
+					     (uintptr_t)temp_buf, c_size,
+					     remaining_len);
 
 	switch (err) {
 	case 0:
@@ -182,7 +183,8 @@ static int rmmd_el3_token_sign_push_req(uint64_t buf_pa, uint64_t buf_size)
 	spin_lock(&lock);
 
 	/* Call platform port to handle attestation toekn signing request. */
-	err = plat_rmmd_el3_token_sign_push_req((struct el3_token_sign_request *)buf_pa);
+	err = plat_rmmd_el3_token_sign_push_req(
+		(struct el3_token_sign_request *)buf_pa);
 
 	spin_unlock(&lock);
 
@@ -198,7 +200,6 @@ static int rmmd_el3_token_sign_pull_resp(uint64_t buf_pa, uint64_t buf_size)
 		return err;
 	}
 
-
 	if (buf_size < sizeof(struct el3_token_sign_response)) {
 		return E_RMM_INVAL;
 	}
@@ -207,7 +208,7 @@ static int rmmd_el3_token_sign_pull_resp(uint64_t buf_pa, uint64_t buf_size)
 
 	/* Pull attestation signing response from HES. */
 	err = plat_rmmd_el3_token_sign_pull_resp(
-			(struct el3_token_sign_response *)buf_pa);
+		(struct el3_token_sign_response *)buf_pa);
 
 	spin_unlock(&lock);
 
@@ -215,7 +216,7 @@ static int rmmd_el3_token_sign_pull_resp(uint64_t buf_pa, uint64_t buf_size)
 }
 
 static int rmmd_attest_get_attest_pub_key(uint64_t buf_pa, uint64_t *buf_size,
-				   uint64_t ecc_curve)
+					  uint64_t ecc_curve)
 {
 	int err;
 
@@ -232,8 +233,8 @@ static int rmmd_attest_get_attest_pub_key(uint64_t buf_pa, uint64_t *buf_size,
 	spin_lock(&lock);
 
 	/* Get the Realm attestation public key from platform port. */
-	err = plat_rmmd_el3_token_sign_get_rak_pub(
-		(uintptr_t)buf_pa, buf_size, (unsigned int)ecc_curve);
+	err = plat_rmmd_el3_token_sign_get_rak_pub((uintptr_t)buf_pa, buf_size,
+						   (unsigned int)ecc_curve);
 
 	spin_unlock(&lock);
 	if (err != 0) {
@@ -242,12 +243,11 @@ static int rmmd_attest_get_attest_pub_key(uint64_t buf_pa, uint64_t *buf_size,
 		err = E_RMM_UNK;
 	}
 
-
 	return err;
 }
 
 uint64_t rmmd_el3_token_sign(void *handle, uint64_t opcode, uint64_t x2,
-				    uint64_t x3, uint64_t x4)
+			     uint64_t x3, uint64_t x4)
 {
 	int ret;
 

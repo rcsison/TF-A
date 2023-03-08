@@ -8,18 +8,17 @@
 #include <common/debug.h>
 
 /* Vendor header */
+#include <lib/mtk_init/mtk_init.h>
+#include <mtk_sip_svc.h>
+
 #include "apusys.h"
 #include "apusys_devapc.h"
 #include "apusys_power.h"
 #include "apusys_rv.h"
 #include "apusys_security_ctrl_plat.h"
-#include <lib/mtk_init/mtk_init.h>
-#include <mtk_sip_svc.h>
 
-static u_register_t apusys_kernel_handler(u_register_t x1,
-					  u_register_t x2,
-					  u_register_t x3,
-					  u_register_t x4,
+static u_register_t apusys_kernel_handler(u_register_t x1, u_register_t x2,
+					  u_register_t x3, u_register_t x4,
 					  void *handle,
 					  struct smccc_res *smccc_ret)
 {
@@ -73,14 +72,16 @@ static u_register_t apusys_kernel_handler(u_register_t x1,
 		break;
 #ifdef CONFIG_MTK_APUSYS_LOGTOP_SUPPORT
 	case MTK_APUSYS_KERNEL_OP_APUSYS_LOGTOP_REG_DUMP:
-		ret = apusys_kernel_apusys_logtop_reg_dump((uint32_t)x2, smccc_ret);
+		ret = apusys_kernel_apusys_logtop_reg_dump((uint32_t)x2,
+							   smccc_ret);
 		break;
 	case MTK_APUSYS_KERNEL_OP_APUSYS_LOGTOP_REG_WRITE:
-		ret = apusys_kernel_apusys_logtop_reg_write((uint32_t)x2, (uint32_t)x3,
-							    smccc_ret);
+		ret = apusys_kernel_apusys_logtop_reg_write(
+			(uint32_t)x2, (uint32_t)x3, smccc_ret);
 		break;
 	case MTK_APUSYS_KERNEL_OP_APUSYS_LOGTOP_REG_W1C:
-		ret = apusys_kernel_apusys_logtop_reg_w1c((uint32_t)x2, smccc_ret);
+		ret = apusys_kernel_apusys_logtop_reg_w1c((uint32_t)x2,
+							  smccc_ret);
 		break;
 #endif
 	case MTK_APUSYS_KERNEL_OP_APUSYS_COLD_BOOT_CLR_MBOX_DUMMY:
@@ -90,7 +91,8 @@ static u_register_t apusys_kernel_handler(u_register_t x1,
 		ret = apusys_rv_setup_ce_bin();
 		break;
 	default:
-		ERROR(MODULE_TAG "%s unknown request_ops = %x\n", MODULE_TAG, request_ops);
+		ERROR(MODULE_TAG "%s unknown request_ops = %x\n", MODULE_TAG,
+		      request_ops);
 		break;
 	}
 

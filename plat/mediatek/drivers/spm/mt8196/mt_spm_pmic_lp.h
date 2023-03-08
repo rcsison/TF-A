@@ -7,10 +7,7 @@
 #ifndef MT_SPM_PMIC_LP_H
 #define MT_SPM_PMIC_LP_H
 
-enum SPM_PWR_TYPE {
-	SPM_LP_ENTER,
-	SPM_LP_RESUME
-};
+enum SPM_PWR_TYPE { SPM_LP_ENTER, SPM_LP_RESUME };
 
 enum {
 	LP_MT6363 = 0,

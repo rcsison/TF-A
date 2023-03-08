@@ -37,10 +37,9 @@
  *
  * See section 15.1.27 of the RME specification.
  */
-static const gpt_t_val_e gpt_t_lookup[] = {PPS_4GB_T, PPS_64GB_T,
-					   PPS_1TB_T, PPS_4TB_T,
-					   PPS_16TB_T, PPS_256TB_T,
-					   PPS_4PB_T};
+static const gpt_t_val_e gpt_t_lookup[] = { PPS_4GB_T, PPS_64GB_T, PPS_1TB_T,
+					    PPS_4TB_T, PPS_16TB_T, PPS_256TB_T,
+					    PPS_4PB_T };
 
 /*
  * Lookup P from PGS
@@ -54,14 +53,14 @@ static const gpt_t_val_e gpt_t_lookup[] = {PPS_4GB_T, PPS_64GB_T,
  *
  * See section 15.1.27 of the RME specification.
  */
-static const gpt_p_val_e gpt_p_lookup[] = {PGS_4KB_P, PGS_64KB_P, PGS_16KB_P};
+static const gpt_p_val_e gpt_p_lookup[] = { PGS_4KB_P, PGS_64KB_P, PGS_16KB_P };
 
 static void shatter_2mb(uintptr_t base, const gpi_info_t *gpi_info,
-				uint64_t l1_desc);
+			uint64_t l1_desc);
 static void shatter_32mb(uintptr_t base, const gpi_info_t *gpi_info,
-				uint64_t l1_desc);
+			 uint64_t l1_desc);
 static void shatter_512mb(uintptr_t base, const gpi_info_t *gpi_info,
-				uint64_t l1_desc);
+			  uint64_t l1_desc);
 
 /*
  * This structure contains GPT configuration data
@@ -110,17 +109,18 @@ static unsigned int gpt_l1_cnt_2mb;
 static uint64_t gpt_l1_index_mask;
 
 /* Number of 128-bit L1 entries in 2MB, 32MB and 512MB */
-#define L1_QWORDS_2MB	(gpt_l1_cnt_2mb / 2U)
-#define L1_QWORDS_32MB	(L1_QWORDS_2MB * 16U)
-#define L1_QWORDS_512MB	(L1_QWORDS_32MB * 16U)
+#define L1_QWORDS_2MB (gpt_l1_cnt_2mb / 2U)
+#define L1_QWORDS_32MB (L1_QWORDS_2MB * 16U)
+#define L1_QWORDS_512MB (L1_QWORDS_32MB * 16U)
 
 /* Size in bytes of L1 entries in 2MB, 32MB */
-#define L1_BYTES_2MB	(gpt_l1_cnt_2mb * sizeof(uint64_t))
-#define L1_BYTES_32MB	(L1_BYTES_2MB * 16U)
+#define L1_BYTES_2MB (gpt_l1_cnt_2mb * sizeof(uint64_t))
+#define L1_BYTES_32MB (L1_BYTES_2MB * 16U)
 
 /* Get the index into the L1 table from a physical address */
-#define GPT_L1_INDEX(_pa)	\
-	(((_pa) >> (unsigned int)GPT_L1_IDX_SHIFT(gpt_config.p)) & gpt_l1_index_mask)
+#define GPT_L1_INDEX(_pa)                                          \
+	(((_pa) >> (unsigned int)GPT_L1_IDX_SHIFT(gpt_config.p)) & \
+	 gpt_l1_index_mask)
 
 /* This variable is used during initialization of the L1 tables */
 static uintptr_t gpt_l1_tbl;
@@ -139,8 +139,8 @@ static spinlock_t gpt_lock;
  * that no more than one CPU is allowed to make changes at any
  * given time.
  */
-#define GPT_LOCK	spin_lock(&gpt_lock)
-#define GPT_UNLOCK	spin_unlock(&gpt_lock)
+#define GPT_LOCK spin_lock(&gpt_lock)
+#define GPT_UNLOCK spin_unlock(&gpt_lock)
 #else
 
 /* Base address of bitlocks array */
@@ -150,8 +150,8 @@ static bitlock_t *gpt_bitlock;
  * Access to a block of memory is controlled by a bitlock.
  * Size of block = RME_GPT_BITLOCK_BLOCK * 512MB.
  */
-#define GPT_LOCK	bit_lock(gpi_info.lock, gpi_info.mask)
-#define GPT_UNLOCK	bit_unlock(gpi_info.lock, gpi_info.mask)
+#define GPT_LOCK bit_lock(gpi_info.lock, gpi_info.mask)
+#define GPT_UNLOCK bit_unlock(gpi_info.lock, gpi_info.mask)
 #endif /* RME_GPT_BITLOCK_BLOCK */
 
 static void tlbi_page_dsbosh(uintptr_t base)
@@ -164,7 +164,7 @@ static void tlbi_page_dsbosh(uintptr_t base)
 	};
 
 	tlbi_page_lookup[gpt_config.pgs].function(
-			base & tlbi_page_lookup[gpt_config.pgs].mask);
+		base & tlbi_page_lookup[gpt_config.pgs].mask);
 	dsbosh();
 }
 
@@ -181,9 +181,10 @@ static void tlbi_page_dsbosh(uintptr_t base)
 static void fill_desc(uint64_t *l1, uint64_t l1_desc, unsigned int cnt)
 {
 	uint128_t *l1_quad = (uint128_t *)l1;
-	uint128_t l1_quad_desc = (uint128_t)l1_desc | ((uint128_t)l1_desc << 64);
+	uint128_t l1_quad_desc = (uint128_t)l1_desc |
+				 ((uint128_t)l1_desc << 64);
 
-	VERBOSE("GPT: %s(%p 0x%"PRIx64" %u)\n", __func__, l1, l1_desc, cnt);
+	VERBOSE("GPT: %s(%p 0x%" PRIx64 " %u)\n", __func__, l1, l1_desc, cnt);
 
 	for (unsigned int i = 0U; i < cnt; i++) {
 		*l1_quad++ = l1_quad_desc;
@@ -191,27 +192,27 @@ static void fill_desc(uint64_t *l1, uint64_t l1_desc, unsigned int cnt)
 }
 
 static void shatter_2mb(uintptr_t base, const gpi_info_t *gpi_info,
-				uint64_t l1_desc)
+			uint64_t l1_desc)
 {
 	unsigned long idx = GPT_L1_INDEX(ALIGN_2MB(base));
 
-	VERBOSE("GPT: %s(0x%"PRIxPTR" 0x%"PRIx64")\n",
-				__func__, base, l1_desc);
+	VERBOSE("GPT: %s(0x%" PRIxPTR " 0x%" PRIx64 ")\n", __func__, base,
+		l1_desc);
 
 	/* Convert 2MB Contiguous block to Granules */
 	fill_desc(&gpi_info->gpt_l1_addr[idx], l1_desc, L1_QWORDS_2MB);
 }
 
 static void shatter_32mb(uintptr_t base, const gpi_info_t *gpi_info,
-				uint64_t l1_desc)
+			 uint64_t l1_desc)
 {
 	unsigned long idx = GPT_L1_INDEX(ALIGN_2MB(base));
 	const uint64_t *l1_gran = &gpi_info->gpt_l1_addr[idx];
 	uint64_t l1_cont_desc = GPT_L1_CONT_DESC(l1_desc, 2MB);
 	uint64_t *l1;
 
-	VERBOSE("GPT: %s(0x%"PRIxPTR" 0x%"PRIx64")\n",
-				__func__, base, l1_desc);
+	VERBOSE("GPT: %s(0x%" PRIxPTR " 0x%" PRIx64 ")\n", __func__, base,
+		l1_desc);
 
 	/* Get index corresponding to 32MB aligned address */
 	idx = GPT_L1_INDEX(ALIGN_32MB(base));
@@ -221,21 +222,21 @@ static void shatter_32mb(uintptr_t base, const gpi_info_t *gpi_info,
 	for (unsigned int i = 0U; i < 16U; i++) {
 		/* Fill with Granules or Contiguous descriptors */
 		fill_desc(l1, (l1 == l1_gran) ? l1_desc : l1_cont_desc,
-							L1_QWORDS_2MB);
+			  L1_QWORDS_2MB);
 		l1 = (uint64_t *)((uintptr_t)l1 + L1_BYTES_2MB);
 	}
 }
 
 static void shatter_512mb(uintptr_t base, const gpi_info_t *gpi_info,
-				uint64_t l1_desc)
+			  uint64_t l1_desc)
 {
 	unsigned long idx = GPT_L1_INDEX(ALIGN_32MB(base));
 	const uint64_t *l1_32mb = &gpi_info->gpt_l1_addr[idx];
 	uint64_t l1_cont_desc = GPT_L1_CONT_DESC(l1_desc, 32MB);
 	uint64_t *l1;
 
-	VERBOSE("GPT: %s(0x%"PRIxPTR" 0x%"PRIx64")\n",
-				__func__, base, l1_desc);
+	VERBOSE("GPT: %s(0x%" PRIxPTR " 0x%" PRIx64 ")\n", __func__, base,
+		l1_desc);
 
 	/* Get index corresponding to 512MB aligned address */
 	idx = GPT_L1_INDEX(ALIGN_512MB(base));
@@ -293,8 +294,8 @@ static bool is_gpi_valid(unsigned int gpi)
  * Return
  *   True if PAS regions overlap, false if they do not.
  */
-static bool check_pas_overlap(uintptr_t base_1, size_t size_1,
-			      uintptr_t base_2, size_t size_2)
+static bool check_pas_overlap(uintptr_t base_1, size_t size_1, uintptr_t base_2,
+			      size_t size_2)
 {
 	if (((base_1 + size_1) > base_2) && ((base_2 + size_2) > base_1)) {
 		return true;
@@ -321,8 +322,9 @@ static bool does_previous_pas_exist_here(unsigned int l0_idx,
 	/* Iterate over PAS regions up to pas_idx */
 	for (unsigned int i = 0U; i < pas_idx; i++) {
 		if (check_pas_overlap((GPT_L0GPTSZ_ACTUAL_SIZE * l0_idx),
-		    GPT_L0GPTSZ_ACTUAL_SIZE,
-		    pas_regions[i].base_pa, pas_regions[i].size)) {
+				      GPT_L0GPTSZ_ACTUAL_SIZE,
+				      pas_regions[i].base_pa,
+				      pas_regions[i].size)) {
 			return true;
 		}
 	}
@@ -366,7 +368,7 @@ static int validate_pas_mappings(pas_region_t *pas_regions,
 
 		/* Initial checks for PAS validity */
 		if (((pas_regions[idx].base_pa + pas_regions[idx].size) >
-		    GPT_PPS_ACTUAL_SIZE(gpt_config.t)) ||
+		     GPT_PPS_ACTUAL_SIZE(gpt_config.t)) ||
 		    !is_gpi_valid(GPT_PAS_ATTR_GPI(pas_regions[idx].attrs))) {
 			ERROR("GPT: PAS[%u] is invalid!\n", idx);
 			return -EFAULT;
@@ -379,11 +381,11 @@ static int validate_pas_mappings(pas_region_t *pas_regions,
 		 */
 		for (unsigned int i = idx + 1U; i < pas_region_cnt; i++) {
 			if (check_pas_overlap(pas_regions[idx].base_pa,
-			    pas_regions[idx].size,
-			    pas_regions[i].base_pa,
-			    pas_regions[i].size)) {
-				ERROR("GPT: PAS[%u] overlaps with PAS[%u]\n",
-					i, idx);
+					      pas_regions[idx].size,
+					      pas_regions[i].base_pa,
+					      pas_regions[i].size)) {
+				ERROR("GPT: PAS[%u] overlaps with PAS[%u]\n", i,
+				      idx);
 				return -EFAULT;
 			}
 		}
@@ -395,10 +397,10 @@ static int validate_pas_mappings(pas_region_t *pas_regions,
 		 * initialized.
 		 */
 		for (unsigned int i =
-			(unsigned int)GPT_L0_IDX(pas_regions[idx].base_pa);
-			i <= GPT_L0_IDX(pas_regions[idx].base_pa +
-					pas_regions[idx].size - 1UL);
-			i++) {
+			     (unsigned int)GPT_L0_IDX(pas_regions[idx].base_pa);
+		     i <= GPT_L0_IDX(pas_regions[idx].base_pa +
+				     pas_regions[idx].size - 1UL);
+		     i++) {
 			if ((GPT_L0_TYPE(l0_desc[i]) == GPT_L0_TYPE_BLK_DESC) &&
 			    (GPT_L0_BLKD_GPI(l0_desc[i]) == GPT_GPI_ANY)) {
 				/* This descriptor is unused so continue */
@@ -432,17 +434,20 @@ static int validate_pas_mappings(pas_region_t *pas_regions,
 		if (GPT_PAS_ATTR_MAP_TYPE(pas_regions[idx].attrs) ==
 		    GPT_PAS_ATTR_MAP_TYPE_GRANULE) {
 			/* Make sure base and size are granule-aligned */
-			if (!GPT_IS_L1_ALIGNED(gpt_config.p, pas_regions[idx].base_pa) ||
-			    !GPT_IS_L1_ALIGNED(gpt_config.p, pas_regions[idx].size)) {
+			if (!GPT_IS_L1_ALIGNED(gpt_config.p,
+					       pas_regions[idx].base_pa) ||
+			    !GPT_IS_L1_ALIGNED(gpt_config.p,
+					       pas_regions[idx].size)) {
 				ERROR("GPT: PAS[%u] is not granule-aligned!\n",
 				      idx);
 				return -EFAULT;
 			}
 
 			/* Find how many L1 tables this PAS occupies */
-			pas_l1_cnt = (GPT_L0_IDX(pas_regions[idx].base_pa +
-				     pas_regions[idx].size - 1UL) -
-				     GPT_L0_IDX(pas_regions[idx].base_pa) + 1U);
+			pas_l1_cnt =
+				(GPT_L0_IDX(pas_regions[idx].base_pa +
+					    pas_regions[idx].size - 1UL) -
+				 GPT_L0_IDX(pas_regions[idx].base_pa) + 1U);
 
 			/*
 			 * This creates a situation where, if multiple PAS
@@ -461,16 +466,17 @@ static int validate_pas_mappings(pas_region_t *pas_regions,
 			 */
 			if (pas_l1_cnt > 1) {
 				if (does_previous_pas_exist_here(
-				    GPT_L0_IDX(pas_regions[idx].base_pa +
-				    pas_regions[idx].size - 1UL),
-				    pas_regions, idx)) {
+					    GPT_L0_IDX(pas_regions[idx].base_pa +
+						       pas_regions[idx].size -
+						       1UL),
+					    pas_regions, idx)) {
 					pas_l1_cnt--;
 				}
 			}
 
 			if (does_previous_pas_exist_here(
-			    GPT_L0_IDX(pas_regions[idx].base_pa),
-			    pas_regions, idx)) {
+				    GPT_L0_IDX(pas_regions[idx].base_pa),
+				    pas_regions, idx)) {
 				pas_l1_cnt--;
 			}
 
@@ -498,7 +504,7 @@ static int validate_pas_mappings(pas_region_t *pas_regions,
  *   Negative Linux error code in the event of a failure, 0 for success.
  */
 static int validate_l0_params(gpccr_pps_e pps, uintptr_t l0_mem_base,
-				size_t l0_mem_size)
+			      size_t l0_mem_size)
 {
 	size_t l0_alignment;
 
@@ -521,7 +527,7 @@ static int validate_l0_params(gpccr_pps_e pps, uintptr_t l0_mem_base,
 
 	/* Check base address */
 	if ((l0_mem_base == 0UL) ||
-	   ((l0_mem_base & (l0_alignment - 1UL)) != 0UL)) {
+	    ((l0_mem_base & (l0_alignment - 1UL)) != 0UL)) {
 		ERROR("GPT: Invalid L0 base address: 0x%lx\n", l0_mem_base);
 		return -EFAULT;
 	}
@@ -530,7 +536,7 @@ static int validate_l0_params(gpccr_pps_e pps, uintptr_t l0_mem_base,
 	if (l0_mem_size < GPT_L0_TABLE_SIZE(gpt_config.t)) {
 		ERROR("GPT: Inadequate L0 memory\n");
 		ERROR("      Expected 0x%lx bytes, got 0x%lx\n",
-				GPT_L0_TABLE_SIZE(gpt_config.t), l0_mem_size);
+		      GPT_L0_TABLE_SIZE(gpt_config.t), l0_mem_size);
 		return -ENOMEM;
 	}
 
@@ -550,19 +556,19 @@ static int validate_l0_params(gpccr_pps_e pps, uintptr_t l0_mem_base,
  *   Negative Linux error code in the event of a failure, 0 for success.
  */
 static int validate_l1_params(uintptr_t l1_mem_base, size_t l1_mem_size,
-				unsigned int l1_gpt_cnt)
+			      unsigned int l1_gpt_cnt)
 {
 	size_t l1_gpt_mem_sz;
 
 	/* Check if the granularity is supported */
 	if (!xlat_arch_is_granule_size_supported(
-	    GPT_PGS_ACTUAL_SIZE(gpt_config.p))) {
+		    GPT_PGS_ACTUAL_SIZE(gpt_config.p))) {
 		return -EPERM;
 	}
 
 	/* Make sure L1 tables are aligned to their size */
 	if ((l1_mem_base & (GPT_L1_TABLE_SIZE(gpt_config.p) - 1UL)) != 0UL) {
-		ERROR("GPT: Unaligned L1 GPT base address: 0x%"PRIxPTR"\n",
+		ERROR("GPT: Unaligned L1 GPT base address: 0x%" PRIxPTR "\n",
 		      l1_mem_base);
 		return -EFAULT;
 	}
@@ -579,9 +585,9 @@ static int validate_l1_params(uintptr_t l1_mem_base, size_t l1_mem_size,
 	/* Make sure enough space was supplied */
 	if (l1_mem_size < l1_gpt_mem_sz) {
 		ERROR("%sL1 GPTs%s", (const char *)"GPT: Inadequate ",
-			(const char *)" memory\n");
-		ERROR("      Expected 0x%lx bytes, got 0x%lx\n",
-			l1_gpt_mem_sz, l1_mem_size);
+		      (const char *)" memory\n");
+		ERROR("      Expected 0x%lx bytes, got 0x%lx\n", l1_gpt_mem_sz,
+		      l1_mem_size);
 		return -ENOMEM;
 	}
 
@@ -629,10 +635,12 @@ static void generate_l0_blk_desc(pas_region_t *pas)
 	/* Generate the needed block descriptors */
 	for (; idx < end_idx; idx++) {
 		l0_gpt_arr[idx] = gpt_desc;
-		VERBOSE("GPT: L0 entry (BLOCK) index %lu [%p]: GPI = 0x%"PRIx64" (0x%"PRIx64")\n",
+		VERBOSE("GPT: L0 entry (BLOCK) index %lu [%p]: GPI = 0x%" PRIx64
+			" (0x%" PRIx64 ")\n",
 			idx, &l0_gpt_arr[idx],
 			(gpt_desc >> GPT_L0_BLK_DESC_GPI_SHIFT) &
-			GPT_L0_BLK_DESC_GPI_MASK, l0_gpt_arr[idx]);
+				GPT_L0_BLK_DESC_GPI_MASK,
+			l0_gpt_arr[idx]);
 	}
 }
 
@@ -712,10 +720,9 @@ __unused static uintptr_t fill_l1_cont_desc(uint64_t *l1, uintptr_t first,
 		size_t cont_size = gpt_fill_lookup[i].size;
 
 		if (GPT_REGION_IS_CONT(length, first, cont_size)) {
-
 			/* Generate Contiguous descriptor */
-			uint64_t l1_desc = GPT_L1_GPI_CONT_DESC(gpi,
-						gpt_fill_lookup[i].desc);
+			uint64_t l1_desc = GPT_L1_GPI_CONT_DESC(
+				gpi, gpt_fill_lookup[i].desc);
 
 			/* Number of 128-bit L1 entries in block */
 			unsigned int cnt;
@@ -727,11 +734,12 @@ __unused static uintptr_t fill_l1_cont_desc(uint64_t *l1, uintptr_t first,
 			case SZ_32M:
 				cnt = L1_QWORDS_32MB;
 				break;
-			default:			/* SZ_2MB */
+			default: /* SZ_2MB */
 				cnt = L1_QWORDS_2MB;
 			}
 
-			VERBOSE("GPT: Contiguous descriptor 0x%"PRIxPTR" %luMB\n",
+			VERBOSE("GPT: Contiguous descriptor 0x%" PRIxPTR
+				" %luMB\n",
 				first, cont_size / SZ_1M);
 
 			/* Fill Contiguous descriptors */
@@ -785,11 +793,11 @@ static uintptr_t fill_l1_gran_desc(uint64_t *l1, uintptr_t first,
 
 	/* Fill out each L1 entry for this region */
 	for (i = GPT_L1_INDEX(first); i <= GPT_L1_INDEX(last); i++) {
-
 		/* Account for stopping in the middle of an L1 entry */
 		if (i == GPT_L1_INDEX(last)) {
-			gpi_mask &= (gpi_mask >> ((15U -
-				    GPT_L1_GPI_IDX(gpt_config.p, last)) << 2));
+			gpi_mask &= (gpi_mask >>
+				     ((15U - GPT_L1_GPI_IDX(gpt_config.p, last))
+				      << 2));
 		}
 
 		assert((l1[i] & gpi_mask) == (GPT_L1_ANY_DESC & gpi_mask));
@@ -829,7 +837,8 @@ static void fill_l1_tbl(uint64_t *l1, uintptr_t first, uintptr_t last,
 #if (RME_GPT_MAX_BLOCK != 0)
 	while (first <= last) {
 		/* Region length */
-		size_t length = last - first + GPT_PGS_ACTUAL_SIZE(gpt_config.p);
+		size_t length =
+			last - first + GPT_PGS_ACTUAL_SIZE(gpt_config.p);
 
 		if (length < SZ_2M) {
 			/*
@@ -852,7 +861,7 @@ static void fill_l1_tbl(uint64_t *l1, uintptr_t first, uintptr_t last,
 			 * descriptors up to the next 2MB aligned address.
 			 */
 			uintptr_t new_last = ALIGN_2MB(first + SZ_2M) -
-					GPT_PGS_ACTUAL_SIZE(gpt_config.p);
+					     GPT_PGS_ACTUAL_SIZE(gpt_config.p);
 
 			first = fill_l1_gran_desc(l1, first, new_last, gpi);
 		}
@@ -926,8 +935,7 @@ static void generate_l0_tbl_desc(pas_region_t *pas)
 
 	/* Iterate over each L0 region in this memory range */
 	for (l0_idx = (unsigned int)GPT_L0_IDX(pas->base_pa);
-	     l0_idx <= (unsigned int)GPT_L0_IDX(end_pa - 1UL);
-	     l0_idx++) {
+	     l0_idx <= (unsigned int)GPT_L0_IDX(end_pa - 1UL); l0_idx++) {
 		/*
 		 * See if the L0 entry is already a table descriptor or if we
 		 * need to create one.
@@ -943,8 +951,10 @@ static void generate_l0_tbl_desc(pas_region_t *pas)
 			l0_gpt_base[l0_idx] = GPT_L0_TBL_DESC(l1_gpt_arr);
 		}
 
-		VERBOSE("GPT: L0 entry (TABLE) index %u [%p] ==> L1 Addr %p (0x%"PRIx64")\n",
-			l0_idx, &l0_gpt_base[l0_idx], l1_gpt_arr, l0_gpt_base[l0_idx]);
+		VERBOSE("GPT: L0 entry (TABLE) index %u [%p] ==> L1 Addr %p (0x%" PRIx64
+			")\n",
+			l0_idx, &l0_gpt_base[l0_idx], l1_gpt_arr,
+			l0_gpt_base[l0_idx]);
 
 		/*
 		 * Determine the PA of the last granule in this L0 descriptor.
@@ -994,8 +1004,10 @@ static void flush_l0_for_pas_array(pas_region_t *pas, unsigned int pas_count)
 		if (GPT_L0_IDX(pas[idx].base_pa) < start_idx) {
 			start_idx = GPT_L0_IDX(pas[idx].base_pa);
 		}
-		if (GPT_L0_IDX(pas[idx].base_pa + pas[idx].size - 1UL) > end_idx) {
-			end_idx = GPT_L0_IDX(pas[idx].base_pa + pas[idx].size - 1UL);
+		if (GPT_L0_IDX(pas[idx].base_pa + pas[idx].size - 1UL) >
+		    end_idx) {
+			end_idx = GPT_L0_IDX(pas[idx].base_pa + pas[idx].size -
+					     1UL);
 		}
 	}
 
@@ -1029,8 +1041,10 @@ int gpt_enable(void)
 	}
 
 	/* Write the base address of the L0 tables into GPTBR */
-	write_gptbr_el3(((gpt_config.plat_gpt_l0_base >> GPTBR_BADDR_VAL_SHIFT)
-			>> GPTBR_BADDR_SHIFT) & GPTBR_BADDR_MASK);
+	write_gptbr_el3(
+		((gpt_config.plat_gpt_l0_base >> GPTBR_BADDR_VAL_SHIFT) >>
+		 GPTBR_BADDR_SHIFT) &
+		GPTBR_BADDR_MASK);
 
 	/* GPCCR_EL3.PPS */
 	gpccr_el3 = SET_GPCCR_PPS(gpt_config.pps);
@@ -1121,7 +1135,8 @@ int gpt_init_l0_tables(gpccr_pps_e pps, uintptr_t l0_mem_base,
 	}
 
 	/* Flush updated L0 table to memory */
-	flush_dcache_range((uintptr_t)l0_mem_base, GPT_L0_TABLE_SIZE(gpt_config.t));
+	flush_dcache_range((uintptr_t)l0_mem_base,
+			   GPT_L0_TABLE_SIZE(gpt_config.t));
 
 	/* Stash the L0 base address once initial setup is complete */
 	gpt_config.plat_gpt_l0_base = l0_mem_base;
@@ -1184,7 +1199,7 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs, uintptr_t l1_mem_base,
 	/* If L1 tables are needed then validate the L1 parameters */
 	if (l1_gpt_cnt > 0) {
 		ret = validate_l1_params(l1_mem_base, l1_mem_size,
-					(unsigned int)l1_gpt_cnt);
+					 (unsigned int)l1_gpt_cnt);
 		if (ret != 0) {
 			return ret;
 		}
@@ -1204,11 +1219,12 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs, uintptr_t l1_mem_base,
 	INFO("  PGS/P:     0x%x/%u\n", gpt_config.pgs, gpt_config.p);
 	INFO("  L0GPTSZ/S: 0x%x/%u\n", GPT_L0GPTSZ, GPT_S_VAL);
 	INFO("  PAS count: %u\n", pas_count);
-	INFO("  L0 base:   0x%"PRIxPTR"\n", gpt_config.plat_gpt_l0_base);
+	INFO("  L0 base:   0x%" PRIxPTR "\n", gpt_config.plat_gpt_l0_base);
 
 	/* Generate the tables in memory */
 	for (unsigned int idx = 0U; idx < pas_count; idx++) {
-		VERBOSE("GPT: PAS[%u]: base 0x%"PRIxPTR"\tsize 0x%lx\tGPI 0x%x\ttype 0x%x\n",
+		VERBOSE("GPT: PAS[%u]: base 0x%" PRIxPTR
+			"\tsize 0x%lx\tGPI 0x%x\ttype 0x%x\n",
 			idx, pas_regions[idx].base_pa, pas_regions[idx].size,
 			GPT_PAS_ATTR_GPI(pas_regions[idx].attrs),
 			GPT_PAS_ATTR_MAP_TYPE(pas_regions[idx].attrs));
@@ -1230,7 +1246,7 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs, uintptr_t l1_mem_base,
 	if (l1_gpt_cnt > 0) {
 		flush_dcache_range(l1_mem_base,
 				   GPT_L1_TABLE_SIZE(gpt_config.p) *
-				   (size_t)l1_gpt_cnt);
+					   (size_t)l1_gpt_cnt);
 	}
 
 	/* Make sure that all the entries are written to the memory */
@@ -1276,9 +1292,9 @@ int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size)
 	 * address since those are included in the L0 tables as needed.
 	 */
 	reg = read_gptbr_el3();
-	gpt_config.plat_gpt_l0_base = ((reg >> GPTBR_BADDR_SHIFT) &
-				      GPTBR_BADDR_MASK) <<
-				      GPTBR_BADDR_VAL_SHIFT;
+	gpt_config.plat_gpt_l0_base =
+		((reg >> GPTBR_BADDR_SHIFT) & GPTBR_BADDR_MASK)
+		<< GPTBR_BADDR_VAL_SHIFT;
 
 	/* Read GPCCR to get PGS and PPS values */
 	reg = read_gpccr_el3();
@@ -1299,18 +1315,18 @@ int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size)
 	 * with RME_GPT_BITLOCK_BLOCK * 512MB per bitlock.
 	 */
 	locks_size = GPT_PPS_ACTUAL_SIZE(gpt_config.t) /
-			(RME_GPT_BITLOCK_BLOCK * SZ_512M * 8U);
+		     (RME_GPT_BITLOCK_BLOCK * SZ_512M * 8U);
 	/*
 	 * If protected space size is less than the size covered
 	 * by 'bitlock' structure, check for a single bitlock.
 	 */
 	if (locks_size < LOCK_SIZE) {
 		locks_size = LOCK_SIZE;
-	/* Check bitlocks array size */
+		/* Check bitlocks array size */
 	} else if (locks_size > l1_bitlocks_size) {
 		ERROR("GPT: Inadequate GPT bitlocks memory\n");
-		ERROR("      Expected 0x%lx bytes, got 0x%lx\n",
-			locks_size, l1_bitlocks_size);
+		ERROR("      Expected 0x%lx bytes, got 0x%lx\n", locks_size,
+		      l1_bitlocks_size);
 		return -ENOMEM;
 	}
 
@@ -1327,10 +1343,10 @@ int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size)
 	VERBOSE("  PPS/T:     0x%x/%u\n", gpt_config.pps, gpt_config.t);
 	VERBOSE("  PGS/P:     0x%x/%u\n", gpt_config.pgs, gpt_config.p);
 	VERBOSE("  L0GPTSZ/S: 0x%x/%u\n", GPT_L0GPTSZ, GPT_S_VAL);
-	VERBOSE("  L0 base:   0x%"PRIxPTR"\n", gpt_config.plat_gpt_l0_base);
+	VERBOSE("  L0 base:   0x%" PRIxPTR "\n", gpt_config.plat_gpt_l0_base);
 #if (RME_GPT_BITLOCK_BLOCK != 0)
-	VERBOSE("  Bitlocks:  0x%"PRIxPTR"/0x%lx\n", (uintptr_t)gpt_bitlock,
-					locks_size);
+	VERBOSE("  Bitlocks:  0x%" PRIxPTR "/0x%lx\n", (uintptr_t)gpt_bitlock,
+		locks_size);
 #endif
 	return 0;
 }
@@ -1363,7 +1379,7 @@ static int get_gpi_params(uint64_t base, gpi_info_t *gpi_info)
 	gpt_l0_desc = gpt_l0_base[GPT_L0_IDX(base)];
 	if (GPT_L0_TYPE(gpt_l0_desc) != GPT_L0_TYPE_TBL_DESC) {
 		VERBOSE("GPT: Granule is not covered by a table descriptor!\n");
-		VERBOSE("      Base=0x%"PRIx64"\n", base);
+		VERBOSE("      Base=0x%" PRIx64 "\n", base);
 		return -EINVAL;
 	}
 
@@ -1392,13 +1408,15 @@ static void read_gpi(gpi_info_t *gpi_info)
 	gpi_info->gpt_l1_desc = (gpi_info->gpt_l1_addr)[gpi_info->idx];
 
 	if ((gpi_info->gpt_l1_desc & GPT_L1_TYPE_CONT_DESC_MASK) ==
-				 GPT_L1_TYPE_CONT_DESC) {
+	    GPT_L1_TYPE_CONT_DESC) {
 		/* Read GPI from Contiguous descriptor */
-		gpi_info->gpi = (unsigned int)GPT_L1_CONT_GPI(gpi_info->gpt_l1_desc);
+		gpi_info->gpi =
+			(unsigned int)GPT_L1_CONT_GPI(gpi_info->gpt_l1_desc);
 	} else {
 		/* Read GPI from Granules descriptor */
-		gpi_info->gpi = (unsigned int)((gpi_info->gpt_l1_desc >> gpi_info->gpi_shift) &
-						GPT_L1_GRAN_DESC_GPI_MASK);
+		gpi_info->gpi = (unsigned int)((gpi_info->gpt_l1_desc >>
+						gpi_info->gpi_shift) &
+					       GPT_L1_GRAN_DESC_GPI_MASK);
 	}
 }
 
@@ -1427,11 +1445,11 @@ static void flush_page_to_popa(uintptr_t addr)
  *   true if L1 all entries have the same descriptor value, false otherwise.
  */
 __unused static bool check_fuse_2mb(uint64_t base, const gpi_info_t *gpi_info,
-					uint64_t l1_desc)
+				    uint64_t l1_desc)
 {
 	/* Last L1 entry index in 2MB block */
-	unsigned int long idx = GPT_L1_INDEX(ALIGN_2MB(base)) +
-						gpt_l1_cnt_2mb - 1UL;
+	unsigned int long idx =
+		GPT_L1_INDEX(ALIGN_2MB(base)) + gpt_l1_cnt_2mb - 1UL;
 
 	/* Number of L1 entries in 2MB block */
 	unsigned int cnt = gpt_l1_cnt_2mb;
@@ -1451,7 +1469,7 @@ __unused static bool check_fuse_2mb(uint64_t base, const gpi_info_t *gpi_info,
 }
 
 __unused static void fuse_2mb(uint64_t base, const gpi_info_t *gpi_info,
-				uint64_t l1_desc)
+			      uint64_t l1_desc)
 {
 	/* L1 entry index of the start of 2MB block */
 	unsigned long idx_2 = GPT_L1_INDEX(ALIGN_2MB(base));
@@ -1459,7 +1477,8 @@ __unused static void fuse_2mb(uint64_t base, const gpi_info_t *gpi_info,
 	/* 2MB Contiguous descriptor */
 	uint64_t l1_cont_desc = GPT_L1_CONT_DESC(l1_desc, 2MB);
 
-	VERBOSE("GPT: %s(0x%"PRIxPTR" 0x%"PRIx64")\n", __func__, base, l1_desc);
+	VERBOSE("GPT: %s(0x%" PRIxPTR " 0x%" PRIx64 ")\n", __func__, base,
+		l1_desc);
 
 	fill_desc(&gpi_info->gpt_l1_addr[idx_2], l1_cont_desc, L1_QWORDS_2MB);
 }
@@ -1477,11 +1496,11 @@ __unused static void fuse_2mb(uint64_t base, const gpi_info_t *gpi_info,
  *   true if all L1 entries have the same descriptor value, false otherwise.
  */
 __unused static bool check_fuse_32mb(uint64_t base, const gpi_info_t *gpi_info,
-					uint64_t l1_desc)
+				     uint64_t l1_desc)
 {
 	/* The 1st L1 entry index of the last 2MB block in 32MB */
-	unsigned long idx = GPT_L1_INDEX(ALIGN_32MB(base)) +
-					(15UL * gpt_l1_cnt_2mb);
+	unsigned long idx =
+		GPT_L1_INDEX(ALIGN_32MB(base)) + (15UL * gpt_l1_cnt_2mb);
 
 	/* 2MB Contiguous descriptor */
 	uint64_t l1_cont_desc = GPT_L1_CONT_DESC(l1_desc, 2MB);
@@ -1509,7 +1528,7 @@ __unused static bool check_fuse_32mb(uint64_t base, const gpi_info_t *gpi_info,
 }
 
 __unused static void fuse_32mb(uint64_t base, const gpi_info_t *gpi_info,
-				uint64_t l1_desc)
+			       uint64_t l1_desc)
 {
 	/* L1 entry index of the start of 32MB block */
 	unsigned long idx_32 = GPT_L1_INDEX(ALIGN_32MB(base));
@@ -1517,7 +1536,8 @@ __unused static void fuse_32mb(uint64_t base, const gpi_info_t *gpi_info,
 	/* 32MB Contiguous descriptor */
 	uint64_t l1_cont_desc = GPT_L1_CONT_DESC(l1_desc, 32MB);
 
-	VERBOSE("GPT: %s(0x%"PRIxPTR" 0x%"PRIx64")\n", __func__, base, l1_desc);
+	VERBOSE("GPT: %s(0x%" PRIxPTR " 0x%" PRIx64 ")\n", __func__, base,
+		l1_desc);
 
 	fill_desc(&gpi_info->gpt_l1_addr[idx_32], l1_cont_desc, L1_QWORDS_32MB);
 }
@@ -1535,11 +1555,11 @@ __unused static void fuse_32mb(uint64_t base, const gpi_info_t *gpi_info,
  *   true if all L1 entries have the same descriptor value, false otherwise.
  */
 __unused static bool check_fuse_512mb(uint64_t base, const gpi_info_t *gpi_info,
-					uint64_t l1_desc)
+				      uint64_t l1_desc)
 {
 	/* The 1st L1 entry index of the last 32MB block in 512MB */
 	unsigned long idx = GPT_L1_INDEX(ALIGN_512MB(base)) +
-					(15UL * 16UL * gpt_l1_cnt_2mb);
+			    (15UL * 16UL * gpt_l1_cnt_2mb);
 
 	/* 32MB Contiguous descriptor */
 	uint64_t l1_cont_desc = GPT_L1_CONT_DESC(l1_desc, 32MB);
@@ -1575,9 +1595,11 @@ __unused static void fuse_512mb(uint64_t base, const gpi_info_t *gpi_info,
 	/* 512MB Contiguous descriptor */
 	uint64_t l1_cont_desc = GPT_L1_CONT_DESC(l1_desc, 512MB);
 
-	VERBOSE("GPT: %s(0x%"PRIxPTR" 0x%"PRIx64")\n", __func__, base, l1_desc);
+	VERBOSE("GPT: %s(0x%" PRIxPTR " 0x%" PRIx64 ")\n", __func__, base,
+		l1_desc);
 
-	fill_desc(&gpi_info->gpt_l1_addr[idx_512], l1_cont_desc, L1_QWORDS_512MB);
+	fill_desc(&gpi_info->gpt_l1_addr[idx_512], l1_cont_desc,
+		  L1_QWORDS_512MB);
 }
 
 /*
@@ -1622,8 +1644,8 @@ __unused static void fuse_block(uint64_t base, const gpi_info_t *gpi_info,
 	/* Fuse to 512MB */
 	fuse_512mb(base, gpi_info, l1_desc);
 
-#endif	/* RME_GPT_MAX_BLOCK == 32 */
-#endif	/* RME_GPT_MAX_BLOCK == 2 */
+#endif /* RME_GPT_MAX_BLOCK == 32 */
+#endif /* RME_GPT_MAX_BLOCK == 2 */
 }
 
 /*
@@ -1641,11 +1663,9 @@ __unused static void shatter_block(uint64_t base, gpi_info_t *gpi_info,
 				   uint64_t l1_desc)
 {
 	/* Look-up table for 2MB, 32MB and 512MB locks shattering */
-	static const gpt_shatter_func gpt_shatter_lookup[] = {
-		shatter_2mb,
-		shatter_32mb,
-		shatter_512mb
-	};
+	static const gpt_shatter_func gpt_shatter_lookup[] = { shatter_2mb,
+							       shatter_32mb,
+							       shatter_512mb };
 
 	/* Look-up table for invalidation TLBs for 2MB, 32MB and 512MB blocks */
 	static const gpt_tlbi_lookup_t tlbi_lookup[] = {
@@ -1708,7 +1728,7 @@ int gpt_delegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 	/* Check that base and size are valid */
 	if ((ULONG_MAX - base) < size) {
 		VERBOSE("GPT: Transition request address overflow!\n");
-		VERBOSE("      Base=0x%"PRIx64"\n", base);
+		VERBOSE("      Base=0x%" PRIx64 "\n", base);
 		VERBOSE("      Size=0x%lx\n", size);
 		return -EINVAL;
 	}
@@ -1719,7 +1739,7 @@ int gpt_delegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 	    (size == 0UL) ||
 	    ((base + size) >= GPT_PPS_ACTUAL_SIZE(gpt_config.t))) {
 		VERBOSE("GPT: Invalid granule transition address range!\n");
-		VERBOSE("      Base=0x%"PRIx64"\n", base);
+		VERBOSE("      Base=0x%" PRIx64 "\n", base);
 		VERBOSE("      Size=0x%lx\n", size);
 		return -EINVAL;
 	}
@@ -1728,7 +1748,7 @@ int gpt_delegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 	if ((src_sec_state != SMC_FROM_REALM) &&
 	    (src_sec_state != SMC_FROM_SECURE)) {
 		VERBOSE("GPT: Invalid caller security state 0x%x\n",
-							src_sec_state);
+			src_sec_state);
 		return -EINVAL;
 	}
 
@@ -1766,7 +1786,7 @@ int gpt_delegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 #if (RME_GPT_MAX_BLOCK != 0)
 	/* Check for Contiguous descriptor */
 	if ((gpi_info.gpt_l1_desc & GPT_L1_TYPE_CONT_DESC_MASK) ==
-					GPT_L1_TYPE_CONT_DESC) {
+	    GPT_L1_TYPE_CONT_DESC) {
 		shatter_block(base, &gpi_info, GPT_L1_NS_DESC);
 	}
 #endif
@@ -1803,8 +1823,8 @@ int gpt_delegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 	 * The isb() will be done as part of context
 	 * synchronization when returning to lower EL.
 	 */
-	VERBOSE("GPT: Granule 0x%"PRIx64" GPI 0x%x->0x%x\n",
-		base, gpi_info.gpi, target_pas);
+	VERBOSE("GPT: Granule 0x%" PRIx64 " GPI 0x%x->0x%x\n", base,
+		gpi_info.gpi, target_pas);
 
 	return 0;
 }
@@ -1846,7 +1866,7 @@ int gpt_undelegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 	/* Check that base and size are valid */
 	if ((ULONG_MAX - base) < size) {
 		VERBOSE("GPT: Transition request address overflow!\n");
-		VERBOSE("      Base=0x%"PRIx64"\n", base);
+		VERBOSE("      Base=0x%" PRIx64 "\n", base);
 		VERBOSE("      Size=0x%lx\n", size);
 		return -EINVAL;
 	}
@@ -1857,7 +1877,7 @@ int gpt_undelegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 	    (size == 0UL) ||
 	    ((base + size) >= GPT_PPS_ACTUAL_SIZE(gpt_config.t))) {
 		VERBOSE("GPT: Invalid granule transition address range!\n");
-		VERBOSE("      Base=0x%"PRIx64"\n", base);
+		VERBOSE("      Base=0x%" PRIx64 "\n", base);
 		VERBOSE("      Size=0x%lx\n", size);
 		return -EINVAL;
 	}
@@ -1876,11 +1896,11 @@ int gpt_undelegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 
 	/* Check that the current address is in the delegated state */
 	if ((src_sec_state == SMC_FROM_REALM) &&
-		(gpi_info.gpi == GPT_GPI_REALM)) {
+	    (gpi_info.gpi == GPT_GPI_REALM)) {
 		l1_desc = GPT_L1_REALM_DESC;
 		nse = (uint64_t)GPT_NSE_REALM << GPT_NSE_SHIFT;
 	} else if ((src_sec_state == SMC_FROM_SECURE) &&
-		(gpi_info.gpi == GPT_GPI_SECURE)) {
+		   (gpi_info.gpi == GPT_GPI_SECURE)) {
 		l1_desc = GPT_L1_SECURE_DESC;
 		nse = (uint64_t)GPT_NSE_SECURE << GPT_NSE_SHIFT;
 	} else {
@@ -1894,7 +1914,7 @@ int gpt_undelegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 #if (RME_GPT_MAX_BLOCK != 0)
 	/* Check for Contiguous descriptor */
 	if ((gpi_info.gpt_l1_desc & GPT_L1_TYPE_CONT_DESC_MASK) ==
-					GPT_L1_TYPE_CONT_DESC) {
+	    GPT_L1_TYPE_CONT_DESC) {
 		shatter_block(base, &gpi_info, l1_desc);
 	}
 #endif
@@ -1941,8 +1961,8 @@ int gpt_undelegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 	 * The isb() will be done as part of context
 	 * synchronization when returning to lower EL.
 	 */
-	VERBOSE("GPT: Granule 0x%"PRIx64" GPI 0x%x->0x%x\n",
-		base, gpi_info.gpi, GPT_GPI_NS);
+	VERBOSE("GPT: Granule 0x%" PRIx64 " GPI 0x%x->0x%x\n", base,
+		gpi_info.gpi, GPT_GPI_NS);
 
 	return 0;
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,11 +9,11 @@
 #include <bl32/tsp/tsp_el1_context.h>
 #include <common/debug.h>
 
-#define DUMMY_CTX_VALUE		ULL(0xffffffff)
-#define DUMMY_CTX_TCR_VALUE	ULL(0xffff0000)
-#define DUMMY_CTX_TRF_VALUE	ULL(0xf)
-#define DUMMY_CTX_GCS_VALUE	ULL(0xffff0000)
-#define DEFAULT_CTX_VALUE	ULL(0x0)
+#define DUMMY_CTX_VALUE ULL(0xffffffff)
+#define DUMMY_CTX_TCR_VALUE ULL(0xffff0000)
+#define DUMMY_CTX_TRF_VALUE ULL(0xf)
+#define DUMMY_CTX_GCS_VALUE ULL(0xffff0000)
+#define DEFAULT_CTX_VALUE ULL(0x0)
 
 /**
  * -------------------------------------------------------

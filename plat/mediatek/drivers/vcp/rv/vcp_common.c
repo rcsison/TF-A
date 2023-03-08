@@ -13,11 +13,11 @@
 #include <common/debug.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
+#include <mtk_mmap_pool.h>
+#include <mtk_sip_svc.h>
 #include <smccc_helpers.h>
 
 #include "mmup_common.h"
-#include <mtk_mmap_pool.h>
-#include <mtk_sip_svc.h>
 #include "vcp_helper.h"
 #include "vcp_reg.h"
 
@@ -25,14 +25,14 @@
 
 static const mmap_region_t vcp_mmap[] MTK_MMAP_SECTION = {
 	MAP_REGION_FLAT(VCP_R_CFGREG, MTK_VCP_REG_BANK_SIZE,
-		MT_DEVICE | MT_RW | MT_SECURE),
+			MT_DEVICE | MT_RW | MT_SECURE),
 	MAP_REGION_FLAT(VCP_R_CFGREG_CORE0, MTK_VCP_REG_BANK_SIZE,
-		MT_DEVICE | MT_RW | MT_SECURE),
+			MT_DEVICE | MT_RW | MT_SECURE),
 	MAP_REGION_FLAT(VCP_R_CFGREG_CORE1, MTK_VCP_REG_BANK_SIZE,
-		MT_DEVICE | MT_RW | MT_SECURE),
+			MT_DEVICE | MT_RW | MT_SECURE),
 	MAP_REGION_FLAT(VCP_R_SEC_CTRL, MTK_VCP_REG_BANK_SIZE,
-		MT_DEVICE | MT_RW | MT_SECURE),
-	{0}
+			MT_DEVICE | MT_RW | MT_SECURE),
+	{ 0 }
 };
 DECLARE_MTK_MMAP_REGIONS(vcp_mmap);
 
@@ -133,7 +133,8 @@ static bool vcp_smc_rstn_set(bool boot_ok)
 
 	/* reset sec setting */
 	mmio_clrbits_32(VCP_R_DYN_SECURE,
-			RESET_NS_SECURE_B_REGION << VCP_NS_SECURE_B_REGION_ENABLE);
+			RESET_NS_SECURE_B_REGION
+				<< VCP_NS_SECURE_B_REGION_ENABLE);
 
 	if (boot_ok) {
 		mmio_write_32(VCP_GPR_C0_H0_REBOOT, VCP_CORE_REBOOT_OK);
@@ -152,7 +153,8 @@ static bool vcp_smc_rstn_clr(void)
 	}
 
 	mmio_clrsetbits_32(VCP_R_SEC_DOMAIN,
-			   ~(VCP_DOMAIN_MASK << VCP_HWCCF_DOMAIN), VCP_DOMAIN_SET);
+			   ~(VCP_DOMAIN_MASK << VCP_HWCCF_DOMAIN),
+			   VCP_DOMAIN_SET);
 
 	/* enable IOVA Mode */
 	mmio_write_32(VCP_R_AXIOMMUEN_DEV_APC, BIT(0));
@@ -171,8 +173,7 @@ static bool vcp_smc_rstn_clr(void)
 static u_register_t tinysys_vcp_kernel_control(u_register_t arg0,
 					       u_register_t arg1,
 					       u_register_t arg2,
-					       u_register_t arg3,
-					       void *handle,
+					       u_register_t arg3, void *handle,
 					       struct smccc_res *smccc_ret)
 {
 	uint32_t request_ops;
@@ -209,7 +210,8 @@ static u_register_t tinysys_vcp_kernel_control(u_register_t arg0,
 		ret = mmup_cold_boot_reset();
 		break;
 	default:
-		ERROR("%s: %s, unknown request_ops = %x\n", MODULE_TAG, __func__, request_ops);
+		ERROR("%s: %s, unknown request_ops = %x\n", MODULE_TAG,
+		      __func__, request_ops);
 		ret = MTK_SIP_E_INVALID_PARAM;
 		break;
 	}

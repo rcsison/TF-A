@@ -20,8 +20,9 @@
 #ifdef SPD_opteed
 #include <optee_utils.h>
 #endif
-#include <marvell_def.h>
 #include <plat_marvell.h>
+
+#include <marvell_def.h>
 
 /* Data structure which holds the extents of the trusted SRAM for BL2 */
 static meminfo_t bl2_tzram_layout __aligned(CACHE_WRITEBACK_GRANULE);
@@ -55,7 +56,6 @@ void marvell_bl2_early_platform_setup(meminfo_t *mem_layout)
 	plat_marvell_io_setup();
 }
 
-
 void bl2_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 			       u_register_t arg2, u_register_t arg3)
 {
@@ -77,16 +77,13 @@ void bl2_platform_setup(void)
 void marvell_bl2_plat_arch_setup(void)
 {
 	marvell_setup_page_tables(bl2_tzram_layout.total_base,
-				  bl2_tzram_layout.total_size,
-				  BL_CODE_BASE,
-				  BL_CODE_END,
-				  BL_RO_DATA_BASE,
-				  BL_RO_DATA_END
+				  bl2_tzram_layout.total_size, BL_CODE_BASE,
+				  BL_CODE_END, BL_RO_DATA_BASE, BL_RO_DATA_END
 #if USE_COHERENT_MEM
-				, BL_COHERENT_RAM_BASE,
-				  BL_COHERENT_RAM_END
+				  ,
+				  BL_COHERENT_RAM_BASE, BL_COHERENT_RAM_END
 #endif
-			      );
+	);
 	enable_mmu_el1(0);
 }
 
@@ -144,7 +141,6 @@ int marvell_bl2_handle_post_image_load(unsigned int image_id)
 	}
 
 	return err;
-
 }
 
 /*******************************************************************************
@@ -155,4 +151,3 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 {
 	return marvell_bl2_handle_post_image_load(image_id);
 }
-

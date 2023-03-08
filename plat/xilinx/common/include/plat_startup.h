@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2023, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -18,7 +18,7 @@ enum xbl_handoff {
 	XBL_HANDOFF_TOO_MANY_PARTS
 };
 
-#define XBL_MAX_PARTITIONS		8U
+#define XBL_MAX_PARTITIONS 8U
 
 /* Structure corresponding to each partition entry */
 struct xbl_partition {
@@ -33,14 +33,13 @@ struct xbl_handoff_params {
 	struct xbl_partition partition[XBL_MAX_PARTITIONS];
 };
 
-#define HANDOFF_PARAMS_MAX_SIZE	 sizeof(struct xbl_handoff_params)
+#define HANDOFF_PARAMS_MAX_SIZE sizeof(struct xbl_handoff_params)
 
 enum xbl_handoff xbl_handover(entry_point_info_t *bl32,
-					entry_point_info_t *bl33,
-					uint64_t handoff_addr);
+			      entry_point_info_t *bl33, uint64_t handoff_addr);
 
 /* JEDEC Standard Manufacturer's Identification Code and Bank ID JEP106 */
-#define JEDEC_XILINX_MFID	U(0x49)
-#define JEDEC_XILINX_BKID	U(0)
+#define JEDEC_XILINX_MFID U(0x49)
+#define JEDEC_XILINX_BKID U(0)
 
 #endif /* PLAT_STARTUP_H */

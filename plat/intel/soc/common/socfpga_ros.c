@@ -6,8 +6,9 @@
 
 /* system header files*/
 #include <assert.h>
-#include <endian.h>
 #include <string.h>
+
+#include <endian.h>
 
 /* CRC function header */
 #include <common/tf_crc32.h>
@@ -17,7 +18,6 @@
 
 /* Mailbox driver*/
 #include <socfpga_mailbox.h>
-
 #include <socfpga_ros.h>
 
 static void swap_bits(char *const data, uint32_t len)
@@ -38,7 +38,8 @@ static void swap_bits(char *const data, uint32_t len)
 	}
 }
 
-static uint32_t get_current_image_index(spt_table_t *spt_buf, uint32_t *const img_index)
+static uint32_t get_current_image_index(spt_table_t *spt_buf,
+					uint32_t *const img_index)
 {
 	if (spt_buf == NULL || img_index == NULL) {
 		return ROS_RET_INVALID;
@@ -48,7 +49,8 @@ static uint32_t get_current_image_index(spt_table_t *spt_buf, uint32_t *const im
 	unsigned long current_image;
 	uint32_t rsu_status[RSU_STATUS_RES_SIZE];
 
-	if (spt_buf->partitions < SPT_MIN_PARTITIONS || spt_buf->partitions > SPT_MAX_PARTITIONS) {
+	if (spt_buf->partitions < SPT_MIN_PARTITIONS ||
+	    spt_buf->partitions > SPT_MAX_PARTITIONS) {
 		return ROS_IMAGE_PARTNUM_OVFL;
 	}
 
@@ -61,7 +63,7 @@ static uint32_t get_current_image_index(spt_table_t *spt_buf, uint32_t *const im
 	NOTICE("ROS: Current image is at 0x%08lx\n", current_image);
 
 	*img_index = 0U;
-	for (uint32_t index = 0U ; index < spt_buf->partitions; index++) {
+	for (uint32_t index = 0U; index < spt_buf->partitions; index++) {
 		if (spt_buf->partition[index].offset == current_image) {
 			*img_index = index;
 			break;
@@ -77,7 +79,6 @@ static uint32_t get_current_image_index(spt_table_t *spt_buf, uint32_t *const im
 
 static uint32_t load_and_check_spt(spt_table_t *spt_ptr, size_t offset)
 {
-
 	if (spt_ptr == NULL || offset == 0U) {
 		return ROS_RET_INVALID;
 	}
@@ -95,7 +96,8 @@ static uint32_t load_and_check_spt(spt_table_t *spt_ptr, size_t offset)
 		return ROS_SPT_BAD_MAGIC_NUM;
 	}
 
-	if (spt_ptr->partitions < SPT_MIN_PARTITIONS || spt_ptr->partitions > SPT_MAX_PARTITIONS) {
+	if (spt_ptr->partitions < SPT_MIN_PARTITIONS ||
+	    spt_ptr->partitions > SPT_MAX_PARTITIONS) {
 		return ROS_IMAGE_PARTNUM_OVFL;
 	}
 
@@ -133,10 +135,12 @@ static uint32_t get_spt(spt_table_t *spt_buf)
 	VERBOSE("ROS: SPT1 0x%08lx\n", ADDR_64(spt_offset[2], spt_offset[3]));
 
 	/* Load and validate SPT1*/
-	ret = load_and_check_spt(spt_buf, ADDR_64(spt_offset[2], spt_offset[3]));
+	ret = load_and_check_spt(spt_buf,
+				 ADDR_64(spt_offset[2], spt_offset[3]));
 	if (ret != ROS_RET_OK) {
 		/* Load and validate SPT0*/
-		ret = load_and_check_spt(spt_buf, ADDR_64(spt_offset[0], spt_offset[1]));
+		ret = load_and_check_spt(spt_buf,
+					 ADDR_64(spt_offset[0], spt_offset[1]));
 		if (ret != ROS_RET_OK) {
 			WARN("Both SPT tables are unusable\n");
 			return ret;
@@ -167,7 +171,7 @@ uint32_t ros_qspi_get_ssbl_offset(unsigned long *offset)
 	}
 
 	if (strncmp(spt.partition[img_index].name, FACTORY_IMAGE,
-		SPT_PARTITION_NAME_LENGTH) == 0U) {
+		    SPT_PARTITION_NAME_LENGTH) == 0U) {
 		strlcpy(ssbl_name, FACTORY_SSBL, SPT_PARTITION_NAME_LENGTH);
 	} else {
 		strlcpy(ssbl_name, spt.partition[img_index].name,
@@ -177,9 +181,10 @@ uint32_t ros_qspi_get_ssbl_offset(unsigned long *offset)
 
 	for (uint32_t index = 0U; index < spt.partitions; index++) {
 		if (strncmp(spt.partition[index].name, ssbl_name,
-			SPT_PARTITION_NAME_LENGTH) == 0U) {
+			    SPT_PARTITION_NAME_LENGTH) == 0U) {
 			*offset = spt.partition[index].offset;
-			NOTICE("ROS: Corresponding SSBL is at 0x%08lx\n", *offset);
+			NOTICE("ROS: Corresponding SSBL is at 0x%08lx\n",
+			       *offset);
 			return ROS_RET_OK;
 		}
 	}

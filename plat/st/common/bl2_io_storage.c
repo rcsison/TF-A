@@ -1,11 +1,14 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 #include <string.h>
+
+#include <plat/common/platform.h>
+#include <platform_def.h>
 
 #include <arch_helpers.h>
 #include <common/debug.h>
@@ -32,14 +35,11 @@
 #include <lib/fconf/fconf.h>
 #include <lib/mmio.h>
 #include <lib/utils.h>
-#include <plat/common/platform.h>
-#include <tools_share/firmware_image_package.h>
-
-#include <platform_def.h>
 #include <stm32cubeprogrammer.h>
 #include <stm32mp_efi.h>
 #include <stm32mp_fconf_getter.h>
 #include <stm32mp_io_storage.h>
+#include <tools_share/firmware_image_package.h>
 #include <usb_dfu.h>
 
 /* IO devices */
@@ -86,11 +86,9 @@ static io_mtd_dev_spec_t spi_nor_dev_spec = {
 
 #if STM32MP_RAW_NAND
 static io_mtd_dev_spec_t nand_dev_spec = {
-	.ops = {
-		.init = nand_raw_init,
-		.read = nand_read,
-		.seek = nand_seek_bb
-	},
+	.ops = { .init = nand_raw_init,
+		 .read = nand_read,
+		 .seek = nand_seek_bb },
 };
 
 static const io_dev_connector_t *nand_dev_con;
@@ -98,11 +96,9 @@ static const io_dev_connector_t *nand_dev_con;
 
 #if STM32MP_SPI_NAND
 static io_mtd_dev_spec_t spi_nand_dev_spec = {
-	.ops = {
-		.init = spi_nand_init,
-		.read = nand_read,
-		.seek = nand_seek_bb
-	},
+	.ops = { .init = spi_nand_init,
+		 .read = nand_read,
+		 .seek = nand_seek_bb },
 };
 #endif
 
@@ -157,14 +153,16 @@ static uint32_t get_boot_part_fip_header(void)
 {
 	io_block_spec_t emmc_boot_fip_block_spec = {
 		.offset = STM32MP_EMMC_BOOT_FIP_OFFSET,
-		.length = MMC_BLOCK_SIZE, /* We are interested only in first 4 bytes */
+		.length =
+			MMC_BLOCK_SIZE, /* We are interested only in first 4 bytes */
 	};
 	uint32_t magic = 0U;
 	int io_result;
 	size_t bytes_read;
 	uintptr_t fip_hdr_handle;
 
-	io_result = io_open(storage_dev_handle, (uintptr_t)&emmc_boot_fip_block_spec,
+	io_result = io_open(storage_dev_handle,
+			    (uintptr_t)&emmc_boot_fip_block_spec,
 			    &fip_hdr_handle);
 	assert(io_result == 0);
 
@@ -176,8 +174,7 @@ static uint32_t get_boot_part_fip_header(void)
 
 	io_close(fip_hdr_handle);
 
-	VERBOSE("%s: eMMC boot magic at offset 256K: %08x\n",
-		__func__, magic);
+	VERBOSE("%s: eMMC boot magic at offset 256K: %08x\n", __func__, magic);
 
 	return magic;
 }
@@ -286,7 +283,8 @@ static void boot_mmc(enum mmc_device_type mmc_dev_type,
 		VERBOSE("%s: FIP header found on eMMC boot partition\n",
 			__func__);
 		image_block_spec.offset = STM32MP_EMMC_BOOT_FIP_OFFSET;
-		image_block_spec.length = mmc_boot_part_size() - STM32MP_EMMC_BOOT_FIP_OFFSET;
+		image_block_spec.length =
+			mmc_boot_part_size() - STM32MP_EMMC_BOOT_FIP_OFFSET;
 	}
 #endif
 }
@@ -304,8 +302,7 @@ static void boot_spi_nor(boot_api_context_t *boot_context)
 	assert(io_result == 0);
 
 	/* Open connections to device */
-	io_result = io_dev_open(spi_dev_con,
-				(uintptr_t)&spi_nor_dev_spec,
+	io_result = io_dev_open(spi_dev_con, (uintptr_t)&spi_nor_dev_spec,
 				&storage_dev_handle);
 	assert(io_result == 0);
 }
@@ -337,8 +334,10 @@ static int try_nand_backup_partitions(unsigned int image_id)
 
 #if PSA_FWU_SUPPORT
 	if (((image_block_spec.offset < STM32MP_NAND_FIP_B_OFFSET) &&
-	     ((image_block_spec.offset + nand_block_sz) >= STM32MP_NAND_FIP_B_OFFSET)) ||
-	    (image_block_spec.offset + nand_block_sz >= STM32MP_NAND_FIP_B_MAX_OFFSET)) {
+	     ((image_block_spec.offset + nand_block_sz) >=
+	      STM32MP_NAND_FIP_B_OFFSET)) ||
+	    (image_block_spec.offset + nand_block_sz >=
+	     STM32MP_NAND_FIP_B_MAX_OFFSET)) {
 		return 0;
 	}
 #endif
@@ -390,8 +389,7 @@ static void boot_spi_nand(boot_api_context_t *boot_context)
 	assert(io_result == 0);
 
 	/* Open connections to device */
-	io_result = io_dev_open(spi_dev_con,
-				(uintptr_t)&spi_nand_dev_spec,
+	io_result = io_dev_open(spi_dev_con, (uintptr_t)&spi_nand_dev_spec,
 				&storage_dev_handle);
 	assert(io_result == 0);
 
@@ -421,7 +419,8 @@ static void stm32cubeprogrammer_uart(void)
 	uintptr_t uart_base;
 
 	uart_base = get_uart_address(boot_context->boot_interface_instance);
-	ret = stm32cubeprog_uart_load(uart_base, DWL_BUFFER_BASE, DWL_BUFFER_SIZE);
+	ret = stm32cubeprog_uart_load(uart_base, DWL_BUFFER_BASE,
+				      DWL_BUFFER_SIZE);
 	assert(ret == 0);
 }
 #endif
@@ -458,15 +457,13 @@ void stm32mp_io_setup(void)
 	io_result = register_io_dev_fip(&fip_dev_con);
 	assert(io_result == 0);
 
-	io_result = io_dev_open(fip_dev_con, (uintptr_t)NULL,
-				&fip_dev_handle);
+	io_result = io_dev_open(fip_dev_con, (uintptr_t)NULL, &fip_dev_handle);
 
 #ifndef DECRYPTION_SUPPORT_none
 	io_result = register_io_dev_enc(&enc_dev_con);
 	assert(io_result == 0);
 
-	io_result = io_dev_open(enc_dev_con, (uintptr_t)NULL,
-				&enc_dev_handle);
+	io_result = io_dev_open(enc_dev_con, (uintptr_t)NULL, &enc_dev_handle);
 	assert(io_result == 0);
 #endif
 
@@ -563,12 +560,15 @@ int bl2_plat_handle_pre_image_load(unsigned int image_id)
 #endif
 			gpt_init_done = true;
 		} else {
-			bl_mem_params_node_t *bl_mem_params = get_bl_mem_params_node(image_id);
+			bl_mem_params_node_t *bl_mem_params =
+				get_bl_mem_params_node(image_id);
 
 			assert(bl_mem_params != NULL);
 
-			mmc_block_dev_spec.buffer.offset = bl_mem_params->image_info.image_base;
-			mmc_block_dev_spec.buffer.length = bl_mem_params->image_info.image_max_size;
+			mmc_block_dev_spec.buffer.offset =
+				bl_mem_params->image_info.image_base;
+			mmc_block_dev_spec.buffer.length =
+				bl_mem_params->image_info.image_max_size;
 		}
 
 		break;
@@ -693,7 +693,7 @@ uint32_t plat_fwu_get_boot_idx(void)
 			stm32_set_max_fwu_trial_boot_cnt();
 		} else {
 			ERROR("The active bank(%u) of the platform is in Invalid State.\n",
-				boot_idx);
+			      boot_idx);
 			boot_idx = fwu_get_alternate_boot_bank();
 			stm32_clear_fwu_trial_boot_cnt();
 		}
@@ -760,7 +760,8 @@ void plat_fwu_set_images_source(const struct fwu_metadata *metadata)
 		case BOOT_API_CTX_BOOT_INTERFACE_SEL_FLASH_NOR_SPI:
 			if (guidcmp(img_guid, &STM32MP_NOR_FIP_A_GUID) == 0) {
 				image_spec->offset = STM32MP_NOR_FIP_A_OFFSET;
-			} else if (guidcmp(img_guid, &STM32MP_NOR_FIP_B_GUID) == 0) {
+			} else if (guidcmp(img_guid, &STM32MP_NOR_FIP_B_GUID) ==
+				   0) {
 				image_spec->offset = STM32MP_NOR_FIP_B_OFFSET;
 			} else {
 				ERROR("Invalid uuid mentioned in metadata\n");
@@ -773,7 +774,8 @@ void plat_fwu_set_images_source(const struct fwu_metadata *metadata)
 		case BOOT_API_CTX_BOOT_INTERFACE_SEL_FLASH_NAND_SPI:
 			if (guidcmp(img_guid, &STM32MP_NAND_FIP_A_GUID) == 0) {
 				image_spec->offset = STM32MP_NAND_FIP_A_OFFSET;
-			} else if (guidcmp(img_guid, &STM32MP_NAND_FIP_B_GUID) == 0) {
+			} else if (guidcmp(img_guid,
+					   &STM32MP_NAND_FIP_B_GUID) == 0) {
 				image_spec->offset = STM32MP_NAND_FIP_B_OFFSET;
 			} else {
 				ERROR("Invalid uuid mentioned in metadata\n");
@@ -788,8 +790,7 @@ void plat_fwu_set_images_source(const struct fwu_metadata *metadata)
 	}
 }
 
-static int set_metadata_image_source(unsigned int image_id,
-				     uintptr_t *handle,
+static int set_metadata_image_source(unsigned int image_id, uintptr_t *handle,
 				     uintptr_t *image_spec)
 {
 	struct plat_io_policy *policy;
@@ -857,8 +858,7 @@ static int set_metadata_image_source(unsigned int image_id,
 	return 0;
 }
 
-int plat_fwu_set_metadata_image_source(unsigned int image_id,
-				       uintptr_t *handle,
+int plat_fwu_set_metadata_image_source(unsigned int image_id, uintptr_t *handle,
 				       uintptr_t *image_spec)
 {
 	assert((image_id == FWU_METADATA_IMAGE_ID) ||

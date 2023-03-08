@@ -7,11 +7,12 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <drivers/gpio.h>
 #include <drivers/gpio_spi.h>
-#include <platform_def.h>
 
 static struct spi_plat gpio_spidev;
 
@@ -58,11 +59,13 @@ static void gpio_spi_get_access(void)
 	gpio_spi_sclk(0);
 }
 
-static void xfer(unsigned int bytes, const void *out, void *in, int cpol, int cpha)
+static void xfer(unsigned int bytes, const void *out, void *in, int cpol,
+		 int cpha)
 {
 	for (unsigned int j = 0U; j < bytes; j++) {
-		unsigned char in_byte  = 0U;
-		unsigned char out_byte = (out != NULL) ? *(const uint8_t *)out++ : 0xFF;
+		unsigned char in_byte = 0U;
+		unsigned char out_byte =
+			(out != NULL) ? *(const uint8_t *)out++ : 0xFF;
 
 		for (int i = 7; i >= 0; i--) {
 			if (cpha) {
@@ -115,10 +118,10 @@ static int gpio_spi_xfer(unsigned int bytes, const void *out, void *in)
 }
 
 struct spi_ops gpio_spidev_ops = {
-	.get_access	= gpio_spi_get_access,
-	.start		= gpio_spi_start,
-	.stop		= gpio_spi_stop,
-	.xfer		= gpio_spi_xfer,
+	.get_access = gpio_spi_get_access,
+	.start = gpio_spi_start,
+	.stop = gpio_spi_stop,
+	.xfer = gpio_spi_xfer,
 };
 
 struct spi_plat *gpio_spi_init(struct gpio_spi_data *gpio_spi_data)

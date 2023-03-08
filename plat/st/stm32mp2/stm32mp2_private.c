@@ -6,62 +6,44 @@
 
 #include <assert.h>
 
-#include <lib/xlat_tables/xlat_tables_v2.h>
-
 #include <platform_def.h>
 
-#define BKPR_FWU_INFO	48U
-#define BKPR_BOOT_MODE	96U
+#include <lib/xlat_tables/xlat_tables_v2.h>
+
+#define BKPR_FWU_INFO 48U
+#define BKPR_BOOT_MODE 96U
 
 #if defined(IMAGE_BL31)
 /* BL31 only uses the first half of the SYSRAM */
-#define MAP_SYSRAM	MAP_REGION_FLAT(STM32MP_SYSRAM_BASE, \
-					STM32MP_SYSRAM_SIZE / 2U, \
-					MT_MEMORY | \
-					MT_RW | \
-					MT_SECURE | \
-					MT_EXECUTE_NEVER)
+#define MAP_SYSRAM                                                     \
+	MAP_REGION_FLAT(STM32MP_SYSRAM_BASE, STM32MP_SYSRAM_SIZE / 2U, \
+			MT_MEMORY | MT_RW | MT_SECURE | MT_EXECUTE_NEVER)
 #else
-#define MAP_SYSRAM	MAP_REGION_FLAT(STM32MP_SYSRAM_BASE, \
-					STM32MP_SYSRAM_SIZE, \
-					MT_MEMORY | \
-					MT_RW | \
-					MT_SECURE | \
-					MT_EXECUTE_NEVER)
+#define MAP_SYSRAM                                                \
+	MAP_REGION_FLAT(STM32MP_SYSRAM_BASE, STM32MP_SYSRAM_SIZE, \
+			MT_MEMORY | MT_RW | MT_SECURE | MT_EXECUTE_NEVER)
 #endif
 
 #if STM32MP_DDR_FIP_IO_STORAGE
-#define MAP_SRAM1	MAP_REGION_FLAT(SRAM1_BASE, \
-					SRAM1_SIZE_FOR_TFA, \
-					MT_MEMORY | \
-					MT_RW | \
-					MT_SECURE | \
-					MT_EXECUTE_NEVER)
+#define MAP_SRAM1                                       \
+	MAP_REGION_FLAT(SRAM1_BASE, SRAM1_SIZE_FOR_TFA, \
+			MT_MEMORY | MT_RW | MT_SECURE | MT_EXECUTE_NEVER)
 #endif
 
-#define MAP_DEVICE	MAP_REGION_FLAT(STM32MP_DEVICE_BASE, \
-					STM32MP_DEVICE_SIZE, \
-					MT_DEVICE | \
-					MT_RW | \
-					MT_SECURE | \
-					MT_EXECUTE_NEVER)
+#define MAP_DEVICE                                                \
+	MAP_REGION_FLAT(STM32MP_DEVICE_BASE, STM32MP_DEVICE_SIZE, \
+			MT_DEVICE | MT_RW | MT_SECURE | MT_EXECUTE_NEVER)
 
 #if defined(IMAGE_BL2)
-static const mmap_region_t stm32mp2_mmap[] = {
-	MAP_SYSRAM,
+static const mmap_region_t stm32mp2_mmap[] = { MAP_SYSRAM,
 #if STM32MP_DDR_FIP_IO_STORAGE
-	MAP_SRAM1,
+					       MAP_SRAM1,
 #endif
-	MAP_DEVICE,
-	{0}
-};
+					       MAP_DEVICE,
+					       { 0 } };
 #endif
 #if defined(IMAGE_BL31)
-static const mmap_region_t stm32mp2_mmap[] = {
-	MAP_SYSRAM,
-	MAP_DEVICE,
-	{0}
-};
+static const mmap_region_t stm32mp2_mmap[] = { MAP_SYSRAM, MAP_DEVICE, { 0 } };
 #endif
 
 void configure_mmu(void)
@@ -74,15 +56,13 @@ void configure_mmu(void)
 
 int stm32mp_map_retram(void)
 {
-	return  mmap_add_dynamic_region(RETRAM_BASE, RETRAM_BASE,
-					RETRAM_SIZE,
-					MT_RW | MT_SECURE);
+	return mmap_add_dynamic_region(RETRAM_BASE, RETRAM_BASE, RETRAM_SIZE,
+				       MT_RW | MT_SECURE);
 }
 
 int stm32mp_unmap_retram(void)
 {
-	return  mmap_remove_dynamic_region(RETRAM_BASE,
-					   RETRAM_SIZE);
+	return mmap_remove_dynamic_region(RETRAM_BASE, RETRAM_SIZE);
 }
 
 uintptr_t stm32_get_gpio_bank_base(unsigned int bank)
@@ -123,21 +103,13 @@ unsigned long stm32_get_gpio_bank_clock(unsigned int bank)
  * UART Management
  */
 static const uintptr_t stm32mp2_uart_addresses[STM32MP_NB_OF_UART] = {
-	USART1_BASE,
-	USART2_BASE,
-	USART3_BASE,
-	UART4_BASE,
-	UART5_BASE,
-	USART6_BASE,
-	UART7_BASE,
-	UART8_BASE,
-	UART9_BASE,
+	USART1_BASE, USART2_BASE, USART3_BASE, UART4_BASE, UART5_BASE,
+	USART6_BASE, UART7_BASE,  UART8_BASE,  UART9_BASE,
 };
 
 uintptr_t get_uart_address(uint32_t instance_nb)
 {
-	if ((instance_nb == 0U) ||
-	    (instance_nb > STM32MP_NB_OF_UART)) {
+	if ((instance_nb == 0U) || (instance_nb > STM32MP_NB_OF_UART)) {
 		return 0U;
 	}
 
@@ -293,8 +265,8 @@ void stm32mp_get_soc_name(char name[STM32_SOC_NAME_SIZE])
 		break;
 	}
 
-	snprintf(name, STM32_SOC_NAME_SIZE,
-		 "STM32MP%s%s Rev.%s", cpu_s, pkg, cpu_r);
+	snprintf(name, STM32_SOC_NAME_SIZE, "STM32MP%s%s Rev.%s", cpu_s, pkg,
+		 cpu_r);
 }
 
 void stm32mp_print_cpuinfo(void)

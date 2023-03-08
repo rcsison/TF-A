@@ -7,14 +7,17 @@
 #include <assert.h>
 #include <stdint.h>
 
-#include <drivers/delay_timer.h>
-#include <lib/spinlock.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 
+#include <drivers/delay_timer.h>
 #include <lib/mtk_init/mtk_init.h>
 #include <lib/pm/mtk_pm.h>
+#include <lib/spinlock.h>
 #include <lpm_v2/mt_lp_rm.h>
+#include <mtk_mmap_pool.h>
+#include <pwr_topology.h>
+
 #include "mt_cpu_pm.h"
 #include "mt_cpu_pm_cpc.h"
 #include "mt_cpu_pm_mbox.h"
@@ -22,8 +25,6 @@
 #include "mt_lp_irqremain.h"
 #include "mt_ppu.h"
 #include "mt_smp.h"
-#include <mtk_mmap_pool.h>
-#include <pwr_topology.h>
 
 /*
  * The locker must use the bakery locker when cache turn off.
@@ -43,19 +44,15 @@ spinlock_t mt_cpu_pm_lock;
 
 #define cpu_pm_unlikely(x) __builtin_expect(!!(x), 0)
 
-enum mt_pwr_node {
-	MT_PWR_SYSTEM_MCUSYS = 0,
-	MT_PWR_SYSTEM_VCORE,
-	MT_PWR_MAX
-};
+enum mt_pwr_node { MT_PWR_SYSTEM_MCUSYS = 0, MT_PWR_SYSTEM_VCORE, MT_PWR_MAX };
 
-#define CPU_PM_DEPD_MASK		0x0000000F
-#define CPU_PM_DEPD_INIT		BIT(0)
-#define CPU_PM_DEPD_READY		BIT(1)
-#define CPU_PM_PLAT_READY		BIT(2)
+#define CPU_PM_DEPD_MASK 0x0000000F
+#define CPU_PM_DEPD_INIT BIT(0)
+#define CPU_PM_DEPD_READY BIT(1)
+#define CPU_PM_PLAT_READY BIT(2)
 
-#define CPU_PM_AFFLV_CLUSTER_ABORT	BIT(0)
-#define CPU_PM_AFFLV_MCUSYS_ABORT	BIT(4)
+#define CPU_PM_AFFLV_CLUSTER_ABORT BIT(0)
+#define CPU_PM_AFFLV_MCUSYS_ABORT BIT(4)
 
 enum cpupm_pwr_req_def {
 	CPUPM_PWR_REQ_CLUSTER,
@@ -64,11 +61,10 @@ enum cpupm_pwr_req_def {
 };
 
 #ifdef CPU_PM_TINYSYS_SUPPORT
-#define CPU_PM_LP_READY		(CPU_PM_DEPD_INIT | \
-				 CPU_PM_DEPD_READY | \
-				 CPU_PM_PLAT_READY)
+#define CPU_PM_LP_READY \
+	(CPU_PM_DEPD_INIT | CPU_PM_DEPD_READY | CPU_PM_PLAT_READY)
 #else
-#define CPU_PM_LP_READY		(CPU_PM_PLAT_READY)
+#define CPU_PM_LP_READY (CPU_PM_PLAT_READY)
 #endif /* CPU_PM_TINYSYS_SUPPORT */
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN && \
@@ -84,8 +80,8 @@ static uint64_t suspend_abort_reason;
 static struct mtk_plat_dev_config plat_dev;
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN
-#define CPUPM_ARCH_TIME_MS(_ms)	((_ms) * 1000 * SYS_COUNTER_FREQ_IN_MHZ)
-#define CPUPM_BOOTUP_TIME_THR	CPUPM_ARCH_TIME_MS(CPUPM_READY_MS)
+#define CPUPM_ARCH_TIME_MS(_ms) ((_ms) * 1000 * SYS_COUNTER_FREQ_IN_MHZ)
+#define CPUPM_BOOTUP_TIME_THR CPUPM_ARCH_TIME_MS(CPUPM_READY_MS)
 
 static unsigned int cpu_pm_status;
 
@@ -94,21 +90,25 @@ unsigned int cpupm_pwr_reqs[CPUPM_PWR_REQ_MAX];
 #endif /* CPU_PM_PWR_REQ */
 
 #ifdef CPU_PM_SUSPEND_NOTIFY
-#define IS_CPU_SUPEND_SAVE(__cid) (cpu_stage[__cid].cpu_status & \
-			   (PER_CPU_STATUS_S2IDLE | PER_CPU_STATUS_HOTPLUG))
+#define IS_CPU_SUPEND_SAVE(__cid)      \
+	(cpu_stage[__cid].cpu_status & \
+	 (PER_CPU_STATUS_S2IDLE | PER_CPU_STATUS_HOTPLUG))
 
 /* make sure all available cores have passed by s2idle flow in kernel */
-#define IS_PLAT_ALL_ONLINE_CORES_S2IDLE(__st) ({ \
-	int _res = 0; \
-	if (cpu_pm_unlikely(cpu_stage[__st->info.cpuid].cpu_status \
-			& PER_CPU_STATUS_S2IDLE)) { \
-		unsigned int i;\
-		for (i = 0, _res = 1; i < PLATFORM_CORE_COUNT; ++i) \
-			if (!IS_CPU_SUPEND_SAVE(i)) { \
-				_res = 0; \
-				break; \
-			} \
-	} _res; })
+#define IS_PLAT_ALL_ONLINE_CORES_S2IDLE(__st)                                \
+	({                                                                   \
+		int _res = 0;                                                \
+		if (cpu_pm_unlikely(cpu_stage[__st->info.cpuid].cpu_status & \
+				    PER_CPU_STATUS_S2IDLE)) {                \
+			unsigned int i;                                      \
+			for (i = 0, _res = 1; i < PLATFORM_CORE_COUNT; ++i)  \
+				if (!IS_CPU_SUPEND_SAVE(i)) {                \
+					_res = 0;                            \
+					break;                               \
+				}                                            \
+		}                                                            \
+		_res;                                                        \
+	})
 
 #else
 #define IS_PLAT_ALL_ONLINE_CORES_S2IDLE(__st) \
@@ -132,24 +132,25 @@ static void cpupm_cluster_resume_common(void)
 
 #ifndef CPU_PM_ACP_FSM
 	mt_smp_ppu_pwr_set(&cls_pwr_ctrl.pwr, PPU_PWPR_DYNAMIC_MODE,
-		(plat_dev.auto_off) ? PPU_PWPR_MEM_RET : PPU_PWPR_OFF);
+			   (plat_dev.auto_off) ? PPU_PWPR_MEM_RET :
+						 PPU_PWPR_OFF);
 #endif /* CPU_PM_ACP_FSM */
 }
 
 #ifdef CONFIG_MTK_CPU_ILDO
 
-#define read_cpupwrctlr()		read_cpupwrctlr_el3()
-#define write_cpupwrctlr(_v)		write_cpupwrctlr_el3(_v)
-#define mt_cpu_retention_enable(_ret_delay) \
-	write_cpupwrctlr((read_cpupwrctlr() & \
-			 (~(CPUPWRCTLR_EL3_WFI_RET_MASK << \
-			 CPUPWRCTLR_EL3_WFI_RET_SHIFT))) | \
-			 ((_ret_delay & CPUPWRCTLR_EL3_WFI_RET_MASK) << \
-			 CPUPWRCTLR_EL3_WFI_RET_SHIFT))
-#define mt_cpu_retention_disable() \
-	write_cpupwrctlr(read_cpupwrctlr() & \
-			 (~(CPUPWRCTLR_EL3_WFI_RET_MASK << \
-			 CPUPWRCTLR_EL3_WFI_RET_SHIFT)))
+#define read_cpupwrctlr() read_cpupwrctlr_el3()
+#define write_cpupwrctlr(_v) write_cpupwrctlr_el3(_v)
+#define mt_cpu_retention_enable(_ret_delay)                                  \
+	write_cpupwrctlr(                                                    \
+		(read_cpupwrctlr() & (~(CPUPWRCTLR_EL3_WFI_RET_MASK          \
+					<< CPUPWRCTLR_EL3_WFI_RET_SHIFT))) | \
+		((_ret_delay & CPUPWRCTLR_EL3_WFI_RET_MASK)                  \
+		 << CPUPWRCTLR_EL3_WFI_RET_SHIFT))
+#define mt_cpu_retention_disable()                      \
+	write_cpupwrctlr(read_cpupwrctlr() &            \
+			 (~(CPUPWRCTLR_EL3_WFI_RET_MASK \
+			    << CPUPWRCTLR_EL3_WFI_RET_SHIFT)))
 
 static unsigned int cpu_retention_enable[PLATFORM_CORE_COUNT];
 
@@ -228,7 +229,7 @@ static void cpupm_cpu_resume_common(const struct mtk_cpupm_pwrstate *state)
 #endif /* CONFIG_MTK_PM_SUPPORT */
 #endif /* CONFIG_MTK_CPU_SUSPEND_EN || CONFIG_MTK_SMP_EN */
 
-#define RVBARADDR_ONKEEPON_SEL		(MCUCFG_BASE + 0x388)
+#define RVBARADDR_ONKEEPON_SEL (MCUCFG_BASE + 0x388)
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_SMP_EN
 static int cpupm_cpu_smp_afflv(unsigned int cur_afflv,
@@ -270,9 +271,7 @@ void cpupm_cpu_resume_smp(const struct mtk_cpupm_pwrstate *state)
 #ifdef CPU_PM_SUSPEND_NOTIFY
 	cpu_stage[state->info.cpuid].cpu_status &= ~PER_CPU_STATUS_HOTPLUG;
 #endif /* CPU_PM_SUSPEND_NOTIFY */
-	pwr_domain_coordination(PWR_DOMAIN_SMP_ON,
-				0,
-				state,
+	pwr_domain_coordination(PWR_DOMAIN_SMP_ON, 0, state,
 				cpupm_cpu_smp_afflv);
 }
 
@@ -288,9 +287,7 @@ void cpupm_cpu_suspend_smp(const struct mtk_cpupm_pwrstate *state)
 #ifdef CPU_PM_SUSPEND_NOTIFY
 	cpu_stage[state->info.cpuid].cpu_status |= PER_CPU_STATUS_HOTPLUG;
 #endif /* CPU_PM_SUSPEND_NOTIFY */
-	pwr_domain_coordination(PWR_DOMAIN_SMP_OFF,
-				0,
-				state,
+	pwr_domain_coordination(PWR_DOMAIN_SMP_OFF, 0, state,
 				cpupm_cpu_smp_afflv);
 }
 
@@ -320,8 +317,7 @@ static void cpupm_smp_init(unsigned int cpu, uintptr_t sec_entrypoint)
 
 	PER_CLUSTER_PWR_CTRL(cls_pwr_ctrl, 0);
 
-	mt_smp_ppu_op_set(&cls_pwr_ctrl.pwr,
-			  PPU_PWPR_OP_DYNAMIC_MODE,
+	mt_smp_ppu_op_set(&cls_pwr_ctrl.pwr, PPU_PWPR_OP_DYNAMIC_MODE,
 			  PPU_PWPR_OP_ONE_SLICE_SF_ONLY);
 	cpupm_cluster_resume_common();
 	cpupm_cpu_pwr_on_prepare(cpu, sec_entrypoint);
@@ -408,8 +404,8 @@ mt_pwr_mcusysoff_break:
 	return MTK_CPUPM_E_FAIL;
 }
 
-#define RECORD_NAME_LEN		(16)
-#define RECORD_NAME_LEN_SMC	(8)
+#define RECORD_NAME_LEN (16)
+#define RECORD_NAME_LEN_SMC (8)
 void mtk_cpu_pm_mcusys_record(const struct mtk_cpupm_pwrstate *state)
 {
 	unsigned int i = 0, j = 0;
@@ -422,25 +418,25 @@ void mtk_cpu_pm_mcusys_record(const struct mtk_cpupm_pwrstate *state)
 	switch (stateid) {
 	case MT_PLAT_PWR_STATE_MCUSYS:
 	case MT_PLAT_PWR_STATE_MCUSYS_BUCK:
-		ret = snprintf(name, RECORD_NAME_LEN-1, "mcusys_off");
+		ret = snprintf(name, RECORD_NAME_LEN - 1, "mcusys_off");
 		break;
 	case MT_PLAT_PWR_STATE_SYSTEM_MEM:
-		ret = snprintf(name, RECORD_NAME_LEN-1, "system_mem");
+		ret = snprintf(name, RECORD_NAME_LEN - 1, "system_mem");
 		break;
 	case MT_PLAT_PWR_STATE_SYSTEM_PLL:
-		ret = snprintf(name, RECORD_NAME_LEN-1, "system_pll");
+		ret = snprintf(name, RECORD_NAME_LEN - 1, "system_pll");
 		break;
 	case MT_PLAT_PWR_STATE_SYSTEM_BUS:
-		ret = snprintf(name, RECORD_NAME_LEN-1, "system_bus");
+		ret = snprintf(name, RECORD_NAME_LEN - 1, "system_bus");
 		break;
 	case MT_PLAT_PWR_STATE_SYSTEM_VCORE:
-		ret = snprintf(name, RECORD_NAME_LEN-1, "system_vcore");
+		ret = snprintf(name, RECORD_NAME_LEN - 1, "system_vcore");
 		break;
 	case MT_PLAT_PWR_STATE_SUSPEND:
-		ret = snprintf(name, RECORD_NAME_LEN-1, "suspend");
+		ret = snprintf(name, RECORD_NAME_LEN - 1, "suspend");
 		break;
 	default:
-		ret = snprintf(name, RECORD_NAME_LEN-1, "Unknown_State");
+		ret = snprintf(name, RECORD_NAME_LEN - 1, "Unknown_State");
 		break;
 	}
 
@@ -454,8 +450,8 @@ void mtk_cpu_pm_mcusys_record(const struct mtk_cpupm_pwrstate *state)
 		if (i == RECORD_NAME_LEN_SMC)
 			++j;
 		tran = (uint64_t)(*(name + i) & 0xFF);
-		cpu_pm_record.name[j] |= (tran <<
-			((i - (RECORD_NAME_LEN_SMC * j)) << 3));
+		cpu_pm_record.name[j] |=
+			(tran << ((i - (RECORD_NAME_LEN_SMC * j)) << 3));
 		if (name[i] == '\0')
 			break;
 		i++;
@@ -506,8 +502,7 @@ static int mcusys_prepare_resume(unsigned int cur_afflv,
 	if (plat_mt_lp_cpu_rc < 0)
 		return MTK_CPUPM_E_FAIL;
 
-	mt_lp_rm_reset_constraint(plat_mt_lp_cpu_rc,
-				  state->info.cpuid,
+	mt_lp_rm_reset_constraint(plat_mt_lp_cpu_rc, state->info.cpuid,
 				  plat_prev_stateid);
 	mtk_cpc_mcusys_off_reflect();
 
@@ -517,8 +512,7 @@ static int mcusys_prepare_resume(unsigned int cur_afflv,
 	mmio_write_32(SPM_EXT_INT_WAKEUP_REQ_CLR, BIT(cpu));
 	if (mmio_read_32(SPM_EXT_INT_WAKEUP_REQ)) {
 		NOTICE("EXT_INT_WAKEUP_REQ(%u) is not cleared. CPU: %lu\n",
-		       mmio_read_32(SPM_EXT_INT_WAKEUP_REQ),
-		       BIT(cpu));
+		       mmio_read_32(SPM_EXT_INT_WAKEUP_REQ), BIT(cpu));
 		CPU_PM_ASSERT(0);
 	}
 
@@ -537,9 +531,9 @@ static unsigned int cpupm_do_pstate_off(const mtk_pstate_type psci_state,
 	unsigned int pstate = MT_CPUPM_PWR_DOMAIN_CORE;
 
 #ifdef CPU_PM_DOMAIN_CORE_ONLY
-	pstate &= ~(MT_CPUPM_PWR_DOMAIN_CLUSTER |
-		    MT_CPUPM_PWR_DOMAIN_PERCORE_DSU |
-		    MT_CPUPM_PWR_DOMAIN_MCUSYS);
+	pstate &=
+		~(MT_CPUPM_PWR_DOMAIN_CLUSTER |
+		  MT_CPUPM_PWR_DOMAIN_PERCORE_DSU | MT_CPUPM_PWR_DOMAIN_MCUSYS);
 #else
 	if (!state || (state->pwr.afflv > PLAT_MAX_PWR_LVL)) {
 		CPU_PM_ASSERT(state);
@@ -560,9 +554,7 @@ static unsigned int cpupm_do_pstate_off(const mtk_pstate_type psci_state,
 	default:
 		break;
 	}
-	pstate |= pwr_domain_coordination(PWR_DOMAIN_OFF,
-					  psci_state,
-					  state,
+	pstate |= pwr_domain_coordination(PWR_DOMAIN_OFF, psci_state, state,
 					  mcusys_prepare_suspend);
 
 #endif /* CPU_PM_DOMAIN_CORE_ONLY */
@@ -576,9 +568,9 @@ static unsigned int cpupm_do_pstate_on(const mtk_pstate_type psci_state,
 	unsigned int pstate = MT_CPUPM_PWR_DOMAIN_CORE;
 
 #ifdef CPU_PM_DOMAIN_CORE_ONLY
-	pstate &= ~(MT_CPUPM_PWR_DOMAIN_CLUSTER |
-		    MT_CPUPM_PWR_DOMAIN_PERCORE_DSU |
-		    MT_CPUPM_PWR_DOMAIN_MCUSYS);
+	pstate &=
+		~(MT_CPUPM_PWR_DOMAIN_CLUSTER |
+		  MT_CPUPM_PWR_DOMAIN_PERCORE_DSU | MT_CPUPM_PWR_DOMAIN_MCUSYS);
 #else
 	CPU_PM_ASSERT(state);
 
@@ -598,9 +590,7 @@ static unsigned int cpupm_do_pstate_on(const mtk_pstate_type psci_state,
 		break;
 	}
 
-	pstate |= pwr_domain_coordination(PWR_DOMAIN_ON,
-					  psci_state,
-					  state,
+	pstate |= pwr_domain_coordination(PWR_DOMAIN_ON, psci_state, state,
 					  mcusys_prepare_resume);
 #endif /* CPU_PM_DOMAIN_CORE_ONLY */
 	return pstate;
@@ -626,8 +616,7 @@ static void cpupm_cluster_suspend(const struct mtk_cpupm_pwrstate *state)
 
 #ifdef CPU_PM_PWR_REQ
 	if (cpupm_pwr_reqs[CPUPM_PWR_REQ_CLUSTER]) {
-		mt_smp_ppu_pwr_dynamic_set(&cls_pwr_ctrl.pwr,
-					   PPU_PWPR_ON);
+		mt_smp_ppu_pwr_dynamic_set(&cls_pwr_ctrl.pwr, PPU_PWPR_ON);
 		return;
 	}
 #endif /* CPU_PM_PWR_REQ */
@@ -639,13 +628,9 @@ static void cpupm_cluster_suspend(const struct mtk_cpupm_pwrstate *state)
 		DO_ACP_FSM_WAIT_TIMEOUT(timeout_cnt);
 	} while ((val & ACP_PWR_CTRL_OP_STATUS) != ACP_PWR_CTRL_OP_ST_IDLE);
 
-	mt_smp_ppu_set(&cls_pwr_ctrl.pwr,
-		       PPU_PWPR_OP_DYNAMIC_MODE,
-		       DSU_PPU_PWPR_OP_MODE_DEF,
-		       PPU_PWPR_DYNAMIC_MODE,
-		       (plat_dev.auto_off) ?
-		       PPU_PWPR_MEM_RET :
-		       PPU_PWPR_OFF);
+	mt_smp_ppu_set(&cls_pwr_ctrl.pwr, PPU_PWPR_OP_DYNAMIC_MODE,
+		       DSU_PPU_PWPR_OP_MODE_DEF, PPU_PWPR_DYNAMIC_MODE,
+		       (plat_dev.auto_off) ? PPU_PWPR_MEM_RET : PPU_PWPR_OFF);
 
 	timeout_cnt = 0;
 	do {
@@ -674,8 +659,7 @@ static void cpupm_mcusys_suspend(const struct mtk_cpupm_pwrstate *state)
 	if (plat_mt_lp_cpu_rc < 0)
 		return;
 
-	mt_lp_rm_do_constraint(plat_mt_lp_cpu_rc,
-			       state->info.cpuid,
+	mt_lp_rm_do_constraint(plat_mt_lp_cpu_rc, state->info.cpuid,
 			       plat_prev_stateid);
 
 #ifdef CPU_PM_IRQ_REMAIN_ENABLE
@@ -688,8 +672,7 @@ static void cpupm_mcusys_suspend(const struct mtk_cpupm_pwrstate *state)
 		 *
 		 */
 		PER_CLUSTER_PWR_CTRL(cls_pwr_ctrl, 0);
-		mt_smp_ppu_pwr_set(&cls_pwr_ctrl.pwr,
-				   PPU_PWPR_DYNAMIC_MODE,
+		mt_smp_ppu_pwr_set(&cls_pwr_ctrl.pwr, PPU_PWPR_DYNAMIC_MODE,
 				   PPU_PWPR_OFF);
 	}
 #endif /* CPU_PM_DOMAIN_CORE_ONLY */
@@ -731,8 +714,8 @@ static int cpupm_pwr_state_valid(unsigned int afflv, unsigned int state)
 		int status = 0;
 
 		if (!(cpu_pm_status & CPU_PM_DEPD_INIT)) {
-			status = mtk_lp_depd_condition(
-				CPUPM_MBOX_WAIT_DEV_INIT);
+			status =
+				mtk_lp_depd_condition(CPUPM_MBOX_WAIT_DEV_INIT);
 			if (status == 0) {
 				plat_cpu_pm_lock();
 				cpu_pm_status |= CPU_PM_DEPD_INIT;
@@ -764,7 +747,7 @@ static int cpupm_pwr_state_valid(unsigned int afflv, unsigned int state)
 }
 #endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN */
 
-#define CPUPM_PWR_STAT_REQ_UID_MAGIC	(0xbacd1103)
+#define CPUPM_PWR_STAT_REQ_UID_MAGIC (0xbacd1103)
 
 #define IS_VALID_CPUPM_PWR_STAT_REQ(mg) \
 	((mg & CPUPM_PWR_STAT_REQ_UID_MAGIC) == CPUPM_PWR_STAT_REQ_UID_MAGIC)
@@ -775,7 +758,8 @@ static int cpupm_invoke(unsigned int func_id, void *priv)
 	int ret = MTK_CPUPM_E_OK;
 #ifdef CPU_PM_SUSPEND_NOTIFY
 	int i, reverse = 0;
-	struct cpupm_invoke_data *save_status = (struct cpupm_invoke_data *) priv;
+	struct cpupm_invoke_data *save_status =
+		(struct cpupm_invoke_data *)priv;
 	unsigned int cpu_status;
 #endif
 	struct cpupm_pwr_req *req = (struct cpupm_pwr_req *)priv;
@@ -813,7 +797,7 @@ static int cpupm_invoke(unsigned int func_id, void *priv)
 			if (func_id == CPUPM_INVOKE_PWR_REQ_ACQUIRE) {
 				if (pwr_req & MT_CPUPM_PWR_DOMAIN_CLUSTER)
 					pwr_req |=
-					MT_CPUPM_PWR_DOMAIN_MCUSYS_BY_CLUSTER;
+						MT_CPUPM_PWR_DOMAIN_MCUSYS_BY_CLUSTER;
 
 				pwr_req = pwr_req & ~req->stat.sta_req;
 
@@ -828,25 +812,25 @@ static int cpupm_invoke(unsigned int func_id, void *priv)
 			} else {
 				if (pwr_req & MT_CPUPM_PWR_DOMAIN_CLUSTER)
 					pwr_req |=
-					MT_CPUPM_PWR_DOMAIN_MCUSYS_BY_CLUSTER;
+						MT_CPUPM_PWR_DOMAIN_MCUSYS_BY_CLUSTER;
 
 				pwr_req = pwr_req & req->stat.sta_req;
 				req->stat.sta_req &= ~pwr_req;
 
 				if (pwr_req & MT_CPUPM_PWR_DOMAIN_CLUSTER) {
-					if (cpupm_pwr_reqs[
-					   CPUPM_PWR_REQ_CLUSTER] > 0)
-						cpupm_pwr_reqs[
-						CPUPM_PWR_REQ_CLUSTER]--;
+					if (cpupm_pwr_reqs[CPUPM_PWR_REQ_CLUSTER] >
+					    0)
+						cpupm_pwr_reqs
+							[CPUPM_PWR_REQ_CLUSTER]--;
 				}
 
 				if ((pwr_req & MT_CPUPM_MCUSYS_REQ) &&
 				    !(req->stat.sta_req &
-				    MT_CPUPM_MCUSYS_REQ)) {
-					if (cpupm_pwr_reqs[
-					    CPUPM_PWR_REQ_MCUSYS] > 0)
-						cpupm_pwr_reqs[
-						CPUPM_PWR_REQ_MCUSYS]--;
+				      MT_CPUPM_MCUSYS_REQ)) {
+					if (cpupm_pwr_reqs[CPUPM_PWR_REQ_MCUSYS] >
+					    0)
+						cpupm_pwr_reqs
+							[CPUPM_PWR_REQ_MCUSYS]--;
 				}
 			}
 
@@ -907,7 +891,7 @@ static struct mtk_cpu_pm_ops cpcv5_0_mcdi = {
 static void mtk_cpu_status_init(void)
 {
 #ifdef CPU_PM_SUSPEND_NOTIFY
-	for (int i = 1 ; i < PLATFORM_CORE_COUNT; i++)
+	for (int i = 1; i < PLATFORM_CORE_COUNT; i++)
 		cpu_stage[i].cpu_status |= PER_CPU_STATUS_HOTPLUG;
 #endif /* CPU_PM_SUSPEND_NOTIFY */
 }
@@ -941,29 +925,25 @@ int mt_plat_cpu_pm_init(void)
 MTK_ARCH_INIT(mt_plat_cpu_pm_init);
 
 static const mmap_region_t cpu_pm_mmap[] MTK_MMAP_SECTION = {
-	MAP_REGION_FLAT(MT_UTILITYBUS_BASE,
-			MT_UTILITYBUS_SIZE,
+	MAP_REGION_FLAT(MT_UTILITYBUS_BASE, MT_UTILITYBUS_SIZE,
 			MT_DEVICE | MT_RW | MT_SECURE),
 #ifdef CPU_PM_TINYSYS_SUPPORT
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN
-	MAP_REGION_FLAT(CPU_EB_TCM_BASE,
-			CPU_EB_TCM_SIZE,
+	MAP_REGION_FLAT(CPU_EB_TCM_BASE, CPU_EB_TCM_SIZE,
 			MT_DEVICE | MT_RW | MT_SECURE),
 #ifdef CPU_EB_TCM_CNT_BASE
-	MAP_REGION_FLAT(CPU_EB_TCM_CNT_BASE,
-			CPU_EB_TCM_SIZE,
+	MAP_REGION_FLAT(CPU_EB_TCM_CNT_BASE, CPU_EB_TCM_SIZE,
 			MT_DEVICE | MT_RW | MT_SECURE),
 #endif /* CPU_EB_TCM_CNT_BASE */
 #endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN */
 #endif /* CPU_PM_TINYSYS_SUPPORT */
-	{0},
+	{ 0 },
 };
 DECLARE_MTK_MMAP_REGIONS(cpu_pm_mmap);
 
 static void *cpupm_core_pwr_handler(const void *arg, unsigned int act)
 {
-	struct mt_cpupm_event_data *nb =
-	(struct mt_cpupm_event_data *)arg;
+	struct mt_cpupm_event_data *nb = (struct mt_cpupm_event_data *)arg;
 
 	if (!arg || (nb->cpuid >= PLATFORM_CORE_COUNT))
 		return (void *)arg;

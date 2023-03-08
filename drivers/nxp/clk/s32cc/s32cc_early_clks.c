@@ -3,23 +3,24 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <drivers/clk.h>
 #include <platform_def.h>
+
+#include <drivers/clk.h>
 #include <s32cc-clk-drv.h>
 #include <s32cc-clk-ids.h>
 #include <s32cc-clk-utils.h>
 
-#define S32CC_FXOSC_FREQ		(40U * MHZ)
-#define S32CC_ARM_PLL_VCO_FREQ		(2U * GHZ)
-#define S32CC_ARM_PLL_PHI0_FREQ		(1U * GHZ)
-#define S32CC_A53_FREQ			(1U * GHZ)
-#define S32CC_XBAR_2X_FREQ		(800U * MHZ)
-#define S32CC_PERIPH_PLL_VCO_FREQ	(2U * GHZ)
-#define S32CC_PERIPH_PLL_PHI3_FREQ	UART_CLOCK_HZ
-#define S32CC_DDR_PLL_VCO_FREQ		(1600U * MHZ)
-#define S32CC_DDR_PLL_PHI0_FREQ		(800U * MHZ)
-#define S32CC_PERIPH_DFS_PHI3_FREQ	(800U * MHZ)
-#define S32CC_USDHC_FREQ		(400U * MHZ)
+#define S32CC_FXOSC_FREQ (40U * MHZ)
+#define S32CC_ARM_PLL_VCO_FREQ (2U * GHZ)
+#define S32CC_ARM_PLL_PHI0_FREQ (1U * GHZ)
+#define S32CC_A53_FREQ (1U * GHZ)
+#define S32CC_XBAR_2X_FREQ (800U * MHZ)
+#define S32CC_PERIPH_PLL_VCO_FREQ (2U * GHZ)
+#define S32CC_PERIPH_PLL_PHI3_FREQ UART_CLOCK_HZ
+#define S32CC_DDR_PLL_VCO_FREQ (1600U * MHZ)
+#define S32CC_DDR_PLL_PHI0_FREQ (800U * MHZ)
+#define S32CC_PERIPH_DFS_PHI3_FREQ (800U * MHZ)
+#define S32CC_USDHC_FREQ (400U * MHZ)
 
 static int setup_fxosc(void)
 {
@@ -47,7 +48,8 @@ static int setup_arm_pll(void)
 		return ret;
 	}
 
-	ret = clk_set_rate(S32CC_CLK_ARM_PLL_PHI0, S32CC_ARM_PLL_PHI0_FREQ, NULL);
+	ret = clk_set_rate(S32CC_CLK_ARM_PLL_PHI0, S32CC_ARM_PLL_PHI0_FREQ,
+			   NULL);
 	if (ret != 0) {
 		return ret;
 	}
@@ -64,12 +66,14 @@ static int setup_periph_pll(void)
 		return ret;
 	}
 
-	ret = clk_set_rate(S32CC_CLK_PERIPH_PLL_VCO, S32CC_PERIPH_PLL_VCO_FREQ, NULL);
+	ret = clk_set_rate(S32CC_CLK_PERIPH_PLL_VCO, S32CC_PERIPH_PLL_VCO_FREQ,
+			   NULL);
 	if (ret != 0) {
 		return ret;
 	}
 
-	ret = clk_set_rate(S32CC_CLK_PERIPH_PLL_PHI3, S32CC_PERIPH_PLL_PHI3_FREQ, NULL);
+	ret = clk_set_rate(S32CC_CLK_PERIPH_PLL_PHI3,
+			   S32CC_PERIPH_PLL_PHI3_FREQ, NULL);
 	if (ret != 0) {
 		return ret;
 	}
@@ -157,7 +161,8 @@ static int setup_ddr_pll(void)
 		return ret;
 	}
 
-	ret = clk_set_rate(S32CC_CLK_DDR_PLL_PHI0, S32CC_DDR_PLL_PHI0_FREQ, NULL);
+	ret = clk_set_rate(S32CC_CLK_DDR_PLL_PHI0, S32CC_DDR_PLL_PHI0_FREQ,
+			   NULL);
 	if (ret != 0) {
 		return ret;
 	}

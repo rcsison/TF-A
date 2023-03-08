@@ -6,9 +6,10 @@
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <common/debug.h>
-#include <plat/common/platform.h>
 
 #include "msm8916_config.h"
 #include "msm8916_setup.h"
@@ -18,13 +19,13 @@ static struct {
 	entry_point_info_t bl33;
 } image_ep_info = {
 	/* BL32 entry point */
-	SET_STATIC_PARAM_HEAD(bl32, PARAM_EP, VERSION_1,
-			      entry_point_info_t, SECURE),
+	SET_STATIC_PARAM_HEAD(bl32, PARAM_EP, VERSION_1, entry_point_info_t,
+			      SECURE),
 	.bl32.pc = BL32_BASE,
 
 	/* BL33 entry point */
-	SET_STATIC_PARAM_HEAD(bl33, PARAM_EP, VERSION_1,
-			      entry_point_info_t, NON_SECURE),
+	SET_STATIC_PARAM_HEAD(bl33, PARAM_EP, VERSION_1, entry_point_info_t,
+			      NON_SECURE),
 	.bl33.pc = PRELOADED_BL33_BASE,
 	.bl33.spsr = SPSR_64(MODE_EL2, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS),
 };

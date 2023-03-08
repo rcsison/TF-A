@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
+#include <platform_def.h>
+
 #include <cci.h>
 #include <common/debug.h>
 #include <ls_interconnect.h>
 #include <mmio.h>
-
-#include <platform_def.h>
 
 void erratum_a008850_early(void)
 {
@@ -20,7 +20,6 @@ void erratum_a008850_early(void)
 	/* enabling forced barrier termination on CCI400 */
 	mmio_write_32(cci_base + CTRL_OVERRIDE_REG,
 		      (val | CCI_TERMINATE_BARRIER_TX));
-
 }
 
 void erratum_a008850_post(void)

@@ -1,38 +1,35 @@
 /*
- * Copyright (c) 2020-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-#include <drivers/arm/gic600_multichip.h>
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
-#include <services/el3_spmc_ffa_memory.h>
 
+#include <common/debug.h>
+#include <drivers/arm/gic600_multichip.h>
 #include <nrd_plat.h>
 #include <rdn2_ras.h>
+#include <services/el3_spmc_ffa_memory.h>
 
 #define RT_OWNER 0
-#define A4SID_CHIP_0	0x0
-#define A4SID_CHIP_1	0x1
-#define A4SID_CHIP_2	0x2
-#define A4SID_CHIP_3	0x3
+#define A4SID_CHIP_0 0x0
+#define A4SID_CHIP_1 0x1
+#define A4SID_CHIP_2 0x2
+#define A4SID_CHIP_3 0x3
 
 #if defined(IMAGE_BL31)
 #if (NRD_PLATFORM_VARIANT == 2)
 static const mmap_region_t rdn2mc_dynamic_mmap[] = {
 #if NRD_CHIP_COUNT > 1
-	NRD_CSS_SHARED_RAM_MMAP(1),
-	NRD_CSS_PERIPH_MMAP(1),
+	NRD_CSS_SHARED_RAM_MMAP(1), NRD_CSS_PERIPH_MMAP(1),
 #endif
 #if NRD_CHIP_COUNT > 2
-	NRD_CSS_SHARED_RAM_MMAP(2),
-	NRD_CSS_PERIPH_MMAP(2),
+	NRD_CSS_SHARED_RAM_MMAP(2), NRD_CSS_PERIPH_MMAP(2),
 #endif
 #if NRD_CHIP_COUNT > 3
-	NRD_CSS_SHARED_RAM_MMAP(3),
-	NRD_CSS_PERIPH_MMAP(3),
+	NRD_CSS_SHARED_RAM_MMAP(3), NRD_CSS_PERIPH_MMAP(3),
 #endif
 };
 #endif
@@ -89,21 +86,21 @@ static struct gic600_multichip_data rdn2mc_multichip_data __init = {
 		{PLAT_ARM_GICD_BASE,
 		NRD_CHIP0_SPI_MIN,
 		NRD_CHIP0_SPI_MAX},
-	#if NRD_CHIP_COUNT > 1
+#if NRD_CHIP_COUNT > 1
 		{PLAT_ARM_GICD_BASE,
 		NRD_CHIP1_SPI_MIN,
 		NRD_CHIP1_SPI_MAX},
-	#endif
-	#if NRD_CHIP_COUNT > 2
+#endif
+#if NRD_CHIP_COUNT > 2
 		{PLAT_ARM_GICD_BASE,
 		NRD_CHIP2_SPI_MIN,
 		NRD_CHIP2_SPI_MAX},
-	#endif
-	#if NRD_CHIP_COUNT > 3
+#endif
+#if NRD_CHIP_COUNT > 3
 		{PLAT_ARM_GICD_BASE,
 		NRD_CHIP3_SPI_MIN,
 		NRD_CHIP3_SPI_MAX},
-	#endif
+#endif
 	}
 };
 #endif
@@ -124,15 +121,15 @@ static uintptr_t rdn2mc_multichip_gicr_frames[] = {
 	/* Chip 3's GICR BASE */
 	PLAT_ARM_GICR_BASE + NRD_REMOTE_CHIP_MEM_OFFSET(3),
 #endif
-	UL(0)	/* Zero Termination */
+	UL(0) /* Zero Termination */
 };
 #endif
 #endif /* IMAGE_BL31 */
 
 unsigned int plat_arm_nrd_get_platform_id(void)
 {
-	return mmio_read_32(SID_REG_BASE + SID_SYSTEM_ID_OFFSET)
-			    & SID_SYSTEM_ID_PART_NUM_MASK;
+	return mmio_read_32(SID_REG_BASE + SID_SYSTEM_ID_OFFSET) &
+	       SID_SYSTEM_ID_PART_NUM_MASK;
 }
 
 unsigned int plat_arm_nrd_get_config_id(void)
@@ -143,8 +140,8 @@ unsigned int plat_arm_nrd_get_config_id(void)
 unsigned int plat_arm_nrd_get_multi_chip_mode(void)
 {
 	return (mmio_read_32(SID_REG_BASE + SID_NODE_ID_OFFSET) &
-			     SID_MULTI_CHIP_MODE_MASK) >>
-			     SID_MULTI_CHIP_MODE_SHIFT;
+		SID_MULTI_CHIP_MODE_MASK) >>
+	       SID_MULTI_CHIP_MODE_SHIFT;
 }
 
 #if defined(IMAGE_BL31)
@@ -156,26 +153,27 @@ void bl31_platform_setup(void)
 
 	if (plat_arm_nrd_get_multi_chip_mode() == 0) {
 		ERROR("Chip Count is %u but multi-chip mode is not enabled\n",
-			NRD_CHIP_COUNT);
+		      NRD_CHIP_COUNT);
 		panic();
 	} else {
 		INFO("Enabling multi-chip support for RD-N2 variant\n");
 
 		for (i = 0; i < ARRAY_SIZE(rdn2mc_dynamic_mmap); i++) {
 			ret = mmap_add_dynamic_region(
-					rdn2mc_dynamic_mmap[i].base_pa,
-					rdn2mc_dynamic_mmap[i].base_va,
-					rdn2mc_dynamic_mmap[i].size,
-					rdn2mc_dynamic_mmap[i].attr);
+				rdn2mc_dynamic_mmap[i].base_pa,
+				rdn2mc_dynamic_mmap[i].base_va,
+				rdn2mc_dynamic_mmap[i].size,
+				rdn2mc_dynamic_mmap[i].attr);
 			if (ret != 0) {
 				ERROR("Failed to add dynamic mmap entry for"
-					" i: %d " "(ret=%d)\n", i, ret);
+				      " i: %d "
+				      "(ret=%d)\n",
+				      i, ret);
 				panic();
 			}
 		}
 
-		plat_arm_override_gicr_frames(
-			rdn2mc_multichip_gicr_frames);
+		plat_arm_override_gicr_frames(rdn2mc_multichip_gicr_frames);
 		gic600_multichip_init(&rdn2mc_multichip_data);
 	}
 #endif

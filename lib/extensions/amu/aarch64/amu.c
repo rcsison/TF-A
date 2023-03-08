@@ -5,26 +5,27 @@
  */
 
 #include <assert.h>
-#include <cdefs.h>
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stdint.h>
 
+#include <platform_def.h>
+
 #include <arch.h>
 #include <arch_features.h>
 #include <arch_helpers.h>
+#include <cdefs.h>
 #include <common/debug.h>
 #include <lib/el3_runtime/pubsub_events.h>
 #include <lib/extensions/amu.h>
 #include <lib/utils_def.h>
-#include <platform_def.h>
 
 amu_regs_t amu_ctx[PLATFORM_CORE_COUNT];
 
 static inline uint8_t read_amcgcr_el0_cg1nc(void)
 {
 	return (read_amcgcr_el0() >> AMCGCR_EL0_CG1NC_SHIFT) &
-		AMCGCR_EL0_CG1NC_MASK;
+	       AMCGCR_EL0_CG1NC_MASK;
 }
 
 void amu_enable(cpu_context_t *ctx)
@@ -65,7 +66,8 @@ void amu_init_el3(unsigned int core_pos)
 	write_amcntenset0_el0(AMCNTENSET0_EL0_Pn_MASK);
 	if (is_feat_amu_aux_supported()) {
 		/* something went wrong if we're trying to write higher bits */
-		assert((get_amu_aux_enables(core_pos) & ~AMCNTENSET1_EL0_Pn_MASK) == 0);
+		assert((get_amu_aux_enables(core_pos) &
+			~AMCNTENSET1_EL0_Pn_MASK) == 0);
 		write_amcntenset1_el0(get_amu_aux_enables(core_pos));
 	}
 
@@ -257,7 +259,6 @@ static void *amu_context_restore(const void *arg)
 			assert(0); /* something is wrong */
 		}
 	}
-
 
 	/* now enable them again */
 	write_amcntenset0_el0(AMCNTENSET0_EL0_Pn_MASK);

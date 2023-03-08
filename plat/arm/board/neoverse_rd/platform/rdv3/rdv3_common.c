@@ -4,13 +4,14 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/arm/gic600_multichip.h>
 #include <drivers/arm/mhu.h>
 #include <drivers/arm/rse_comms.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 #include <nrd_plat.h>
 #include <rdv3_mhuv3.h>
 #include <rdv3_rse_comms.h>
@@ -29,7 +30,8 @@ unsigned int plat_arm_nrd_get_config_id(void)
 unsigned int plat_arm_nrd_get_multi_chip_mode(void)
 {
 	return (mmio_read_32(SID_REG_BASE + SID_NODE_ID_OFFSET) &
-		SID_MULTI_CHIP_MODE_MASK) >> SID_MULTI_CHIP_MODE_SHIFT;
+		SID_MULTI_CHIP_MODE_MASK) >>
+	       SID_MULTI_CHIP_MODE_SHIFT;
 }
 
 /*
@@ -130,10 +132,10 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	 * +--------+----------------+--------------+
 	 */
 
-	bank_ptr = (struct memory_bank *)
-			(((uintptr_t)manifest) + sizeof(*manifest));
-	console_ptr = (struct console_info *)
-			((uintptr_t)bank_ptr + (num_banks * sizeof(*bank_ptr)));
+	bank_ptr = (struct memory_bank *)(((uintptr_t)manifest) +
+					  sizeof(*manifest));
+	console_ptr = (struct console_info *)((uintptr_t)bank_ptr +
+					      (num_banks * sizeof(*bank_ptr)));
 
 	manifest->plat_dram.banks = bank_ptr;
 	manifest->plat_console.consoles = console_ptr;
@@ -141,9 +143,9 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	/* Ensure the manifest is not larger than the shared buffer */
 	assert((sizeof(struct rmm_manifest) +
 		(sizeof(struct console_info) *
-		manifest->plat_console.num_consoles) +
-		(sizeof(struct memory_bank) * manifest->plat_dram.num_banks))
-		<= ARM_EL3_RMM_SHARED_SIZE);
+		 manifest->plat_console.num_consoles) +
+		(sizeof(struct memory_bank) * manifest->plat_dram.num_banks)) <=
+	       ARM_EL3_RMM_SHARED_SIZE);
 
 	/* Calculate checksum of plat_dram structure */
 	checksum = num_banks + (uint64_t)bank_ptr;
@@ -157,7 +159,7 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 
 	/* Update checksum */
 	checksum += checksum_calc((uint64_t *)bank_ptr,
-		sizeof(struct memory_bank) * num_banks);
+				  sizeof(struct memory_bank) * num_banks);
 
 	/* Checksum must be 0 */
 	manifest->plat_dram.checksum = ~checksum + 1UL;
@@ -167,7 +169,7 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 
 	/* Zero out the console info struct */
 	(void)memset((void *)console_ptr, '\0',
-		sizeof(struct console_info) * num_consoles);
+		     sizeof(struct console_info) * num_consoles);
 
 	console_ptr[0].map_pages = 1UL;
 	console_ptr[0].base = NRD_CSS_RMM_CONSOLE_BASE;
@@ -175,11 +177,11 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	console_ptr[0].baud_rate = NRD_CSS_RMM_CONSOLE_BAUD;
 
 	(void)strlcpy(console_ptr[0].name, NRD_CSS_RMM_CONSOLE_NAME,
-		sizeof(console_ptr[0].name));
+		      sizeof(console_ptr[0].name));
 
 	/* Update checksum */
 	checksum += checksum_calc((uint64_t *)console_ptr,
-		sizeof(struct console_info) * num_consoles);
+				  sizeof(struct console_info) * num_consoles);
 
 	/* Checksum must be 0 */
 	manifest->plat_console.checksum = ~checksum + 1UL;

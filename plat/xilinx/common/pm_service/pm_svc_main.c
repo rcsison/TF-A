@@ -13,57 +13,57 @@
 #include <errno.h>
 #include <stdbool.h>
 
-#include "../drivers/arm/gic/v3/gicv3_private.h"
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
+#include <plat_private.h>
 
 #include <common/runtime_svc.h>
 #include <drivers/arm/gicv3.h>
 #include <lib/psci/psci.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
 
-#include <plat_private.h>
+#include "../drivers/arm/gic/v3/gicv3_private.h"
 #include "pm_api_sys.h"
 #include "pm_client.h"
 #include "pm_ipi.h"
 #include "pm_svc_main.h"
 
-#define MODE				0x80000000U
+#define MODE 0x80000000U
 
-#define XSCUGIC_SGIR_EL1_INITID_SHIFT    24U
-#define INVALID_SGI    0xFFU
-#define PM_INIT_SUSPEND_CB	(30U)
-#define PM_NOTIFY_CB		(32U)
-#define EVENT_CPU_PWRDWN	(4U)
-#define MBOX_SGI_SHARED_IPI	(7U)
+#define XSCUGIC_SGIR_EL1_INITID_SHIFT 24U
+#define INVALID_SGI 0xFFU
+#define PM_INIT_SUSPEND_CB (30U)
+#define PM_NOTIFY_CB (32U)
+#define EVENT_CPU_PWRDWN (4U)
+#define MBOX_SGI_SHARED_IPI (7U)
 
 /**
  * upper_32_bits - return bits 32-63 of a number
  * @n: the number we're accessing
  */
-#define upper_32_bits(n)	((uint32_t)((n) >> 32U))
+#define upper_32_bits(n) ((uint32_t)((n) >> 32U))
 
 /**
  * lower_32_bits - return bits 0-31 of a number
  * @n: the number we're accessing
  */
-#define lower_32_bits(n)	((uint32_t)((n) & 0xffffffffU))
+#define lower_32_bits(n) ((uint32_t)((n) & 0xffffffffU))
 
 /**
  * EXTRACT_SMC_ARGS - extracts 32-bit payloads from 64-bit SMC arguments
  * @pm_arg: array of 32-bit payloads
  * @x: array of 64-bit SMC arguments
  */
-#define EXTRACT_ARGS(pm_arg, x)						\
-	for (uint32_t i = 0U; i < (PAYLOAD_ARG_CNT - 1U); i++) {	\
-		if ((i % 2U) != 0U) {					\
-			pm_arg[i] = lower_32_bits(x[(i / 2U) + 1U]);	\
-		} else {						\
-			pm_arg[i] = upper_32_bits(x[i / 2U]);		\
-		}							\
+#define EXTRACT_ARGS(pm_arg, x)                                      \
+	for (uint32_t i = 0U; i < (PAYLOAD_ARG_CNT - 1U); i++) {     \
+		if ((i % 2U) != 0U) {                                \
+			pm_arg[i] = lower_32_bits(x[(i / 2U) + 1U]); \
+		} else {                                             \
+			pm_arg[i] = upper_32_bits(x[i / 2U]);        \
+		}                                                    \
 	}
 
 /* 1 sec of wait timeout for secondary core down */
-#define PWRDWN_WAIT_TIMEOUT	(1000U)
+#define PWRDWN_WAIT_TIMEOUT (1000U)
 
 /* pm_up = true - UP, pm_up = false - DOWN */
 static bool pm_up;
@@ -130,7 +130,7 @@ static uint64_t ipi_fiq_handler(uint32_t id, uint32_t flags, void *handle,
 	(void)flags;
 	(void)handle;
 	(void)cookie;
-	uint32_t payload[4] = {0};
+	uint32_t payload[4] = { 0 };
 	enum pm_ret_status ret;
 	int ipi_status, i;
 
@@ -145,7 +145,8 @@ static uint64_t ipi_fiq_handler(uint32_t id, uint32_t flags, void *handle,
 
 		/* If any agent other than PMC has generated IPI FIQ then send SGI to mbox driver */
 		if ((uint32_t)ipi_status & IPI_MB_STATUS_RECV_PENDING) {
-			plat_ic_raise_ns_sgi(MBOX_SGI_SHARED_IPI, read_mpidr_el1());
+			plat_ic_raise_ns_sgi(MBOX_SGI_SHARED_IPI,
+					     read_mpidr_el1());
 			break;
 		}
 	}
@@ -256,7 +257,8 @@ int32_t pm_setup(void)
 	pm_up = true;
 
 	/* register SGI handler for CPU power down request */
-	ret = request_intr_type_el3(CPU_PWR_DOWN_REQ_INTR, cpu_pwrdwn_req_handler);
+	ret = request_intr_type_el3(CPU_PWR_DOWN_REQ_INTR,
+				    cpu_pwrdwn_req_handler);
 	if (ret != 0) {
 		WARN("BL31: registering SGI interrupt failed\n");
 	}
@@ -274,11 +276,13 @@ int32_t pm_setup(void)
 		WARN("BL31: registering IPI interrupt failed\n");
 	}
 
-	gicd_write_irouter(gicv3_driver_data->gicd_base, PLAT_VERSAL_IPI_IRQ, MODE);
+	gicd_write_irouter(gicv3_driver_data->gicd_base, PLAT_VERSAL_IPI_IRQ,
+			   MODE);
 
 	/* Register for idle callback during force power down/restart */
-	ret = (int32_t)pm_register_notifier(primary_proc->node_id, EVENT_CPU_PWRDWN,
-				   0x0U, 0x1U, SECURE_FLAG);
+	ret = (int32_t)pm_register_notifier(primary_proc->node_id,
+					    EVENT_CPU_PWRDWN, 0x0U, 0x1U,
+					    SECURE_FLAG);
 	if (ret != 0) {
 		WARN("BL31: registering idle callback for restart/force power down failed\n");
 	}
@@ -307,18 +311,15 @@ static uintptr_t eemi_for_compatibility(uint32_t api_id, uint32_t *pm_arg,
 	enum pm_ret_status ret;
 
 	switch (api_id) {
-
-	case (uint32_t)PM_FEATURE_CHECK:
-	{
-		uint32_t result[RET_PAYLOAD_ARG_CNT] = {0U};
+	case (uint32_t)PM_FEATURE_CHECK: {
+		uint32_t result[RET_PAYLOAD_ARG_CNT] = { 0U };
 
 		ret = pm_feature_check(pm_arg[0], result, security_flag);
 		SMC_RET2(handle, (uint64_t)ret | ((uint64_t)result[0] << 32U),
 			 (uint64_t)result[1] | ((uint64_t)result[2] << 32U));
 	}
 
-	case PM_LOAD_PDI:
-	{
+	case PM_LOAD_PDI: {
 		ret = pm_load_pdi(pm_arg[0], pm_arg[1], pm_arg[2],
 				  security_flag);
 		SMC_RET1(handle, (uint64_t)ret);
@@ -352,7 +353,6 @@ static uintptr_t eemi_psci_debugfs_handler(uint32_t api_id, uint32_t *pm_arg,
 	enum pm_ret_status ret;
 
 	switch (api_id) {
-
 	case (uint32_t)PM_SELF_SUSPEND:
 		ret = pm_self_suspend(pm_arg[0], pm_arg[1], pm_arg[2],
 				      pm_arg[3], security_flag);
@@ -363,8 +363,8 @@ static uintptr_t eemi_psci_debugfs_handler(uint32_t api_id, uint32_t *pm_arg,
 		SMC_RET1(handle, (u_register_t)ret);
 
 	case (uint32_t)PM_REQ_SUSPEND:
-		ret = pm_req_suspend(pm_arg[0], pm_arg[1], pm_arg[2],
-				     pm_arg[3], security_flag);
+		ret = pm_req_suspend(pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3],
+				     security_flag);
 		SMC_RET1(handle, (u_register_t)ret);
 
 	case (uint32_t)PM_ABORT_SUSPEND:
@@ -398,18 +398,15 @@ static uintptr_t TF_A_specific_handler(uint32_t api_id, uint32_t *pm_arg,
 				       void *handle, uint32_t security_flag)
 {
 	switch (api_id) {
-
-	case TF_A_FEATURE_CHECK:
-	{
+	case TF_A_FEATURE_CHECK: {
 		enum pm_ret_status ret;
-		uint32_t result[PAYLOAD_ARG_CNT] = {0U};
+		uint32_t result[PAYLOAD_ARG_CNT] = { 0U };
 
 		ret = eemi_feature_check(pm_arg[0], result);
 		SMC_RET1(handle, (uint64_t)ret | ((uint64_t)result[0] << 32U));
 	}
 
-	case TF_A_PM_REGISTER_SGI:
-	{
+	case TF_A_PM_REGISTER_SGI: {
 		int32_t ret;
 
 		ret = pm_register_sgi(pm_arg[0], pm_arg[1]);
@@ -420,24 +417,24 @@ static uintptr_t TF_A_specific_handler(uint32_t api_id, uint32_t *pm_arg,
 		SMC_RET1(handle, (uint32_t)PM_RET_SUCCESS);
 	}
 
-	case PM_GET_CALLBACK_DATA:
-	{
-		uint32_t result[4] = {0};
+	case PM_GET_CALLBACK_DATA: {
+		uint32_t result[4] = { 0 };
 		enum pm_ret_status ret;
 
-		ret = pm_get_callbackdata(result, ARRAY_SIZE(result), security_flag, 1U);
+		ret = pm_get_callbackdata(result, ARRAY_SIZE(result),
+					  security_flag, 1U);
 		if (ret != 0) {
 			result[0] = (uint32_t)ret;
 		}
 
 		SMC_RET2(handle,
-			(uint64_t)result[0] | ((uint64_t)result[1] << 32U),
-			(uint64_t)result[2] | ((uint64_t)result[3] << 32U));
+			 (uint64_t)result[0] | ((uint64_t)result[1] << 32U),
+			 (uint64_t)result[2] | ((uint64_t)result[3] << 32U));
 	}
 
 	case PM_GET_TRUSTZONE_VERSION:
 		SMC_RET1(handle, (uint64_t)PM_RET_SUCCESS |
-			 ((uint64_t)TZ_VERSION << 32U));
+					 ((uint64_t)TZ_VERSION << 32U));
 
 	default:
 		return (uintptr_t)0;
@@ -461,11 +458,11 @@ static uintptr_t TF_A_specific_handler(uint32_t api_id, uint32_t *pm_arg,
  * Return: If EEMI API found then, uintptr_t type address, else 0
  *
  */
-static uintptr_t eemi_handler(uint32_t api_id, uint32_t *pm_arg,
-			      void *handle, uint32_t security_flag)
+static uintptr_t eemi_handler(uint32_t api_id, uint32_t *pm_arg, void *handle,
+			      uint32_t security_flag)
 {
 	enum pm_ret_status ret;
-	uint32_t buf[RET_PAYLOAD_ARG_CNT] = {0};
+	uint32_t buf[RET_PAYLOAD_ARG_CNT] = { 0 };
 
 	ret = pm_handle_eemi_call(security_flag, api_id, pm_arg[0], pm_arg[1],
 				  pm_arg[2], pm_arg[3], pm_arg[4],
@@ -478,10 +475,12 @@ static uintptr_t eemi_handler(uint32_t api_id, uint32_t *pm_arg,
 	 */
 	if (api_id == (uint32_t)PM_QUERY_DATA) {
 		if (((pm_arg[0] == (uint32_t)XPM_QID_CLOCK_GET_NAME) ||
-		    (pm_arg[0] == (uint32_t)XPM_QID_PINCTRL_GET_FUNCTION_NAME)) &&
+		     (pm_arg[0] ==
+		      (uint32_t)XPM_QID_PINCTRL_GET_FUNCTION_NAME)) &&
 		    (ret == PM_RET_SUCCESS)) {
-			SMC_RET2(handle, (uint64_t)buf[0] | ((uint64_t)buf[1] << 32U),
-				(uint64_t)buf[2] | ((uint64_t)buf[3] << 32U));
+			SMC_RET2(handle,
+				 (uint64_t)buf[0] | ((uint64_t)buf[1] << 32U),
+				 (uint64_t)buf[2] | ((uint64_t)buf[3] << 32U));
 		}
 	}
 
@@ -509,15 +508,14 @@ static uintptr_t eemi_api_handler(uint32_t api_id, const uint32_t *pm_arg,
 				  void *handle, uint32_t security_flag)
 {
 	enum pm_ret_status ret;
-	uint32_t buf[RET_PAYLOAD_ARG_CNT] = {0U};
-	uint32_t payload[PAYLOAD_ARG_CNT] = {0U};
+	uint32_t buf[RET_PAYLOAD_ARG_CNT] = { 0U };
+	uint32_t payload[PAYLOAD_ARG_CNT] = { 0U };
 	uint32_t module_id;
 
 	module_id = (api_id & MODULE_ID_MASK) >> 8U;
 
-	PM_PACK_PAYLOAD7(payload, module_id, security_flag, api_id,
-			 pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3],
-			 pm_arg[4], pm_arg[5]);
+	PM_PACK_PAYLOAD7(payload, module_id, security_flag, api_id, pm_arg[0],
+			 pm_arg[1], pm_arg[2], pm_arg[3], pm_arg[4], pm_arg[5]);
 
 	ret = pm_ipi_send_sync(primary_proc, payload, (uint32_t *)buf,
 			       RET_PAYLOAD_ARG_CNT);
@@ -550,15 +548,16 @@ static uintptr_t eemi_api_handler(uint32_t api_id, const uint32_t *pm_arg,
  *
  */
 uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
-			uint64_t x4, const void *cookie, void *handle, uint64_t flags)
+			uint64_t x4, const void *cookie, void *handle,
+			uint64_t flags)
 {
 	(void)cookie;
 	uintptr_t ret;
-	uint32_t pm_arg[PAYLOAD_ARG_CNT] = {0};
+	uint32_t pm_arg[PAYLOAD_ARG_CNT] = { 0 };
 	uint32_t security_flag = NON_SECURE_FLAG;
 	uint32_t api_id;
 	bool status = false, status_tmp = false;
-	const uint64_t x[4] = {x1, x2, x3, x4};
+	const uint64_t x[4] = { x1, x2, x3, x4 };
 
 	/* Handle case where PM wasn't initialized properly */
 	if (pm_up == false) {
@@ -598,12 +597,12 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 	}
 
 	ret = eemi_psci_debugfs_handler(api_id, pm_arg, handle, flags);
-	if (ret !=  (uintptr_t)0) {
+	if (ret != (uintptr_t)0) {
 		return ret;
 	}
 
 	ret = TF_A_specific_handler(api_id, pm_arg, handle, security_flag);
-	if (ret !=  (uintptr_t)0) {
+	if (ret != (uintptr_t)0) {
 		return ret;
 	}
 

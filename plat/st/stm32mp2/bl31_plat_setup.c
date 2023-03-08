@@ -7,13 +7,13 @@
 #include <assert.h>
 #include <stdint.h>
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <common/bl_common.h>
 #include <drivers/generic_delay_timer.h>
 #include <drivers/st/stm32_console.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
-
-#include <platform_def.h>
 
 static entry_point_info_t bl32_image_ep_info;
 static entry_point_info_t bl33_image_ep_info;
@@ -31,15 +31,15 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	inv_dcache_range(STM32MP_SYSRAM_BASE + STM32MP_SYSRAM_SIZE / 2U,
 			 STM32MP_SYSRAM_SIZE / 2U);
 
-	mmap_add_region(BL_CODE_BASE, BL_CODE_BASE,
-			BL_CODE_END - BL_CODE_BASE,
+	mmap_add_region(BL_CODE_BASE, BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE,
 			MT_CODE | MT_SECURE);
 
 	/*
 	 * Map soc_fw_config device tree with secure property, i.e. default region.
 	 * DDR region definitions will be finalized at BL32 level.
 	 */
-	mmap_add_region(arg1, arg1, STM32MP_SOC_FW_CONFIG_MAX_SIZE, MT_RO_DATA | MT_SECURE);
+	mmap_add_region(arg1, arg1, STM32MP_SOC_FW_CONFIG_MAX_SIZE,
+			MT_RO_DATA | MT_SECURE);
 
 #if USE_COHERENT_MEM
 	/* Map coherent memory */
@@ -69,9 +69,10 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	/*
 	 * Map upper SYSRAM where bl_params_t are stored in BL2
 	 */
-	ret = mmap_add_dynamic_region(STM32MP_SYSRAM_BASE + STM32MP_SYSRAM_SIZE / 2U,
-				      STM32MP_SYSRAM_BASE + STM32MP_SYSRAM_SIZE / 2U,
-				      STM32MP_SYSRAM_SIZE / 2U, MT_RO_DATA | MT_SECURE);
+	ret = mmap_add_dynamic_region(
+		STM32MP_SYSRAM_BASE + STM32MP_SYSRAM_SIZE / 2U,
+		STM32MP_SYSRAM_BASE + STM32MP_SYSRAM_SIZE / 2U,
+		STM32MP_SYSRAM_SIZE / 2U, MT_RO_DATA | MT_SECURE);
 	if (ret < 0) {
 		ERROR("BL2 params area mapping: %d\n", ret);
 		panic();
@@ -114,7 +115,8 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 		bl_params = bl_params->next_params_info;
 	}
 
-	ret = mmap_remove_dynamic_region(STM32MP_SYSRAM_BASE + STM32MP_SYSRAM_SIZE / 2U,
+	ret = mmap_remove_dynamic_region(STM32MP_SYSRAM_BASE +
+						 STM32MP_SYSRAM_SIZE / 2U,
 					 STM32MP_SYSRAM_SIZE / 2U);
 	if (ret < 0) {
 		ERROR("BL2 params area unmapping: %d\n", ret);

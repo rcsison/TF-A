@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/bl_common.h>
 #include <platform_def.h>
+
+#include <common/bl_common.h>
 #include <services/rmm_core_manifest.h>
 #include <services/rmmd_svc.h>
 #include <services/trp/platform_trp.h>
@@ -25,7 +26,7 @@ static int qemu_trp_process_manifest(struct rmm_manifest *manifest)
 
 	/* Verify the Boot Manifest Version. Only the Major is considered */
 	if (RMMD_MANIFEST_VERSION_MAJOR !=
-		RMMD_GET_MANIFEST_VERSION_MAJOR(manifest->version)) {
+	    RMMD_GET_MANIFEST_VERSION_MAJOR(manifest->version)) {
 		return E_RMM_BOOT_MANIFEST_VERSION_NOT_SUPPORTED;
 	}
 

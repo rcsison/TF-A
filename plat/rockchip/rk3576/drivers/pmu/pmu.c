@@ -6,21 +6,21 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat/common/platform.h>
+#include <plat_pm_helpers.h>
+#include <plat_private.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
+#include <cpus_on_fixed_addr.h>
+#include <dmc_rk3576.h>
 #include <drivers/console.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
-#include <pmu.h>
-
-#include <cpus_on_fixed_addr.h>
-#include <dmc_rk3576.h>
-#include <plat_pm_helpers.h>
-#include <plat_private.h>
 #include <pm_pd_regs.h>
+#include <pmu.h>
 #include <secure.h>
 #include <soc.h>
 
@@ -31,7 +31,8 @@ struct rk3576_sleep_ddr_data {
 	uint32_t cru_mode_con, secure_cru_mode;
 	uint32_t gpio0a_iomux_l, gpio0a_iomux_h, gpio0b_iomux_l;
 	uint32_t pmu2_bisr_glb_con;
-	uint32_t pmu2_c0_ack_sel_con0, pmu2_c1_ack_sel_con0, pmu2_c2_ack_sel_con0;
+	uint32_t pmu2_c0_ack_sel_con0, pmu2_c1_ack_sel_con0,
+		pmu2_c2_ack_sel_con0;
 	uint32_t pmu2_fast_pwr_con, pmu2_pwrgt_sft_con0;
 	uint32_t pmu0grf_soc_con0, pmu0grf_soc_con1, pmu0grf_soc_con5;
 	uint32_t pmu_pd_st, bus_idle_st;
@@ -46,16 +47,15 @@ void rockchip_plat_mmu_el3(void)
 #ifdef PLAT_EXTRA_LD_SCRIPT
 	size_t sram_size;
 
-	sram_size = (char *)&__bl31_pmusram_text_end -
-		    (char *)PMUSRAM_BASE;
-	mmap_add_region(PMUSRAM_BASE, PMUSRAM_BASE,
-			sram_size, MT_MEMORY | MT_RO | MT_SECURE);
+	sram_size = (char *)&__bl31_pmusram_text_end - (char *)PMUSRAM_BASE;
+	mmap_add_region(PMUSRAM_BASE, PMUSRAM_BASE, sram_size,
+			MT_MEMORY | MT_RO | MT_SECURE);
 
 	sram_size = (char *)&__bl31_pmusram_data_end -
 		    (char *)&__bl31_pmusram_data_start;
 	mmap_add_region((unsigned long)&__bl31_pmusram_data_start,
-			(unsigned long)&__bl31_pmusram_data_start,
-			sram_size, MT_DEVICE | MT_RW | MT_SECURE);
+			(unsigned long)&__bl31_pmusram_data_start, sram_size,
+			MT_DEVICE | MT_RW | MT_SECURE);
 #endif
 }
 
@@ -63,7 +63,8 @@ static int check_cpu_wfie(uint32_t cpu)
 {
 	uint32_t loop = 0;
 
-	while ((mmio_read_32(SYS_GRF_BASE + SYSGRF_STATUS0) & BIT(cpu + 12)) == 0 &&
+	while ((mmio_read_32(SYS_GRF_BASE + SYSGRF_STATUS0) & BIT(cpu + 12)) ==
+		       0 &&
 	       (mmio_read_32(PMU_BASE + PMU2_CLUSTER_PWR_ST) & BIT(cpu)) == 0 &&
 	       (loop < WFEI_CHECK_LOOP)) {
 		udelay(1);
@@ -82,8 +83,7 @@ static int check_cpu_wfie(uint32_t cpu)
 
 static inline uint32_t cpu_power_domain_st(uint32_t cpu)
 {
-	return !!(mmio_read_32(PMU_BASE + PMU2_CLUSTER_PWR_ST) &
-		  BIT(cpu + 16));
+	return !!(mmio_read_32(PMU_BASE + PMU2_CLUSTER_PWR_ST) & BIT(cpu + 16));
 }
 
 static int cpu_power_domain_ctr(uint32_t cpu, uint32_t pd_state)
@@ -112,7 +112,8 @@ static inline uint32_t get_cpus_pwr_domain_cfg_info(uint32_t cpu_id)
 {
 	uint32_t val;
 
-	if ((mmio_read_32(PMU_BASE + PMU2_CPU_PWR_SFTCON(cpu_id)) & BIT(0)) != 0)
+	if ((mmio_read_32(PMU_BASE + PMU2_CPU_PWR_SFTCON(cpu_id)) & BIT(0)) !=
+	    0)
 		return core_pwr_pd;
 
 	val = mmio_read_32(PMU_BASE + PMU2_CPU_AUTO_PWR_CON(cpu_id));
@@ -161,7 +162,8 @@ static int cpus_power_domain_on(uint32_t cpu_id)
 		}
 
 		mmio_write_32(PMU_BASE + PMU2_CPU_AUTO_PWR_CON(cpu_id),
-			      BITS_WITH_WMASK(1, 0x1, pmu_cpu_pm_sft_wakeup_en));
+			      BITS_WITH_WMASK(1, 0x1,
+					      pmu_cpu_pm_sft_wakeup_en));
 		dsb();
 	}
 
@@ -279,8 +281,10 @@ void nonboot_cpus_off(void)
 
 static __pmusramfunc void ddr_resume(void)
 {
-	uint32_t key_upd_msk =
-		mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST) & BIT(pmu_pd_vop) ? 0x3 : 0x7;
+	uint32_t key_upd_msk = mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST) &
+					       BIT(pmu_pd_vop) ?
+				       0x3 :
+				       0x7;
 
 	/* hptimer is 24M here */
 	write_cntfrq_el0(24000000);
@@ -299,10 +303,12 @@ static __pmusramfunc void ddr_resume(void)
 	dsb();
 
 	/* SOC_CON19.vop/center/cci_ddr_hash_key_update_en */
-	mmio_write_32(SYS_SGRF_BASE + SYSSGRF_SOC_CON(19), 0x00070000 | key_upd_msk);
+	mmio_write_32(SYS_SGRF_BASE + SYSSGRF_SOC_CON(19),
+		      0x00070000 | key_upd_msk);
 
 	/* SOC_STATUS.center/cci_ddr_hash_key_shift_ready */
-	while (((mmio_read_32(SYS_SGRF_BASE + SYSSGRF_SOC_STATUS) >> 12) & key_upd_msk) != key_upd_msk)
+	while (((mmio_read_32(SYS_SGRF_BASE + SYSSGRF_SOC_STATUS) >> 12) &
+		key_upd_msk) != key_upd_msk)
 		;
 
 	/* CCI_BASE.ctrl_override_reg Attr:W1C addrmap strobe */
@@ -313,8 +319,9 @@ static __pmusramfunc void ddr_resume(void)
 }
 
 static uint32_t clk_save[CRU_CLKGATE_CON_CNT + PHP_CRU_CLKGATE_CON_CNT +
-			 SECURE_CRU_CLKGATE_CON_CNT + SECURE_SCRU_CLKGATE_CON_CNT +
-			 PMU1CRU_CLKGATE_CON_CNT + PMU1SCRU_CLKGATE_CON_CNT];
+			 SECURE_CRU_CLKGATE_CON_CNT +
+			 SECURE_SCRU_CLKGATE_CON_CNT + PMU1CRU_CLKGATE_CON_CNT +
+			 PMU1SCRU_CLKGATE_CON_CNT];
 
 void clk_gate_con_disable(void)
 {
@@ -332,19 +339,24 @@ void clk_gate_con_disable(void)
 	}
 
 	for (i = 0; i < PHP_CRU_CLKGATE_CON_CNT; i++)
-		mmio_write_32(PHP_CRU_BASE + PHP_CRU_CLKGATE_CON(i), 0xffff0000);
+		mmio_write_32(PHP_CRU_BASE + PHP_CRU_CLKGATE_CON(i),
+			      0xffff0000);
 
 	for (i = 0; i < SECURE_CRU_CLKGATE_CON_CNT; i++)
-		mmio_write_32(SECURE_CRU_BASE + SECURE_CRU_CLKGATE_CON(i), 0xffff0000);
+		mmio_write_32(SECURE_CRU_BASE + SECURE_CRU_CLKGATE_CON(i),
+			      0xffff0000);
 
 	for (i = 0; i < SECURE_SCRU_CLKGATE_CON_CNT; i++)
-		mmio_write_32(SECURE_CRU_BASE + SECURE_SCRU_CLKGATE_CON(i), 0xffff0000);
+		mmio_write_32(SECURE_CRU_BASE + SECURE_SCRU_CLKGATE_CON(i),
+			      0xffff0000);
 
 	for (i = 0; i < PMU1CRU_CLKGATE_CON_CNT; i++)
-		mmio_write_32(PMU1_CRU_BASE + PMU1CRU_CLKGATE_CON(i), 0xffff0000);
+		mmio_write_32(PMU1_CRU_BASE + PMU1CRU_CLKGATE_CON(i),
+			      0xffff0000);
 
 	for (i = 0; i < PMU1SCRU_CLKGATE_CON_CNT; i++)
-		mmio_write_32(PMU1_CRU_BASE + PMU1SCRU_CLKGATE_CON(i), 0xffff0000);
+		mmio_write_32(PMU1_CRU_BASE + PMU1SCRU_CLKGATE_CON(i),
+			      0xffff0000);
 }
 
 void clk_gate_con_save(void)
@@ -355,19 +367,24 @@ void clk_gate_con_save(void)
 		clk_save[j] = mmio_read_32(CRU_BASE + CRU_CLKGATE_CON(i));
 
 	for (i = 0; i < PHP_CRU_CLKGATE_CON_CNT; i++, j++)
-		clk_save[j] = mmio_read_32(PHP_CRU_BASE + PHP_CRU_CLKGATE_CON(i));
+		clk_save[j] =
+			mmio_read_32(PHP_CRU_BASE + PHP_CRU_CLKGATE_CON(i));
 
 	for (i = 0; i < SECURE_CRU_CLKGATE_CON_CNT; i++, j++)
-		clk_save[j] = mmio_read_32(SECURE_CRU_BASE + SECURE_CRU_CLKGATE_CON(i));
+		clk_save[j] = mmio_read_32(SECURE_CRU_BASE +
+					   SECURE_CRU_CLKGATE_CON(i));
 
 	for (i = 0; i < SECURE_SCRU_CLKGATE_CON_CNT; i++, j++)
-		clk_save[j] = mmio_read_32(SECURE_CRU_BASE + SECURE_SCRU_CLKGATE_CON(i));
+		clk_save[j] = mmio_read_32(SECURE_CRU_BASE +
+					   SECURE_SCRU_CLKGATE_CON(i));
 
 	for (i = 0; i < PMU1CRU_CLKGATE_CON_CNT; i++, j++)
-		clk_save[j] = mmio_read_32(PMU1_CRU_BASE + PMU1CRU_CLKGATE_CON(i));
+		clk_save[j] =
+			mmio_read_32(PMU1_CRU_BASE + PMU1CRU_CLKGATE_CON(i));
 
 	for (i = 0; i < PMU1SCRU_CLKGATE_CON_CNT; i++, j++)
-		clk_save[j] = mmio_read_32(PMU1_CRU_BASE + PMU1SCRU_CLKGATE_CON(i));
+		clk_save[j] =
+			mmio_read_32(PMU1_CRU_BASE + PMU1SCRU_CLKGATE_CON(i));
 }
 
 void clk_gate_con_restore(void)
@@ -414,16 +431,15 @@ void pmu_bus_idle_req(uint32_t bus, uint32_t state)
 	}
 
 	if (wait_cnt > BUS_IDLE_LOOP)
-		WARN("%s: can't  wait state %d for bus %d (0x%x)\n",
-		     __func__, state, bus,
-		     mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ST));
+		WARN("%s: can't  wait state %d for bus %d (0x%x)\n", __func__,
+		     state, bus, mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ST));
 }
 
 static inline uint32_t pmu_power_domain_st(uint32_t pd)
 {
 	return mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST) & BIT(pd) ?
-	       pmu_pd_off :
-	       pmu_pd_on;
+		       pmu_pd_off :
+		       pmu_pd_on;
 }
 
 int pmu_power_domain_ctr(uint32_t pd, uint32_t pd_state)
@@ -540,7 +556,8 @@ static void pmu_power_domains_suspend(void)
 {
 	ddr_data.pmu_pd_st = mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST);
 	ddr_data.bus_idle_st = mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ST);
-	ddr_data.pmu2_pwrgt_sft_con0 = mmio_read_32(PMU_BASE + PMU2_PWR_GATE_SFTCON(0));
+	ddr_data.pmu2_pwrgt_sft_con0 =
+		mmio_read_32(PMU_BASE + PMU2_PWR_GATE_SFTCON(0));
 
 	qos_save();
 
@@ -610,10 +627,12 @@ static void sleep_pin_config(void)
 static void pmu_sleep_config(void)
 {
 	uint32_t pmu1_wkup_int_con;
-	uint32_t pmu1_pwr_con, pmu1_ddr_pwr_con, pmu1cru_pwr_con, pmu1_pll_pd_con;
+	uint32_t pmu1_pwr_con, pmu1_ddr_pwr_con, pmu1cru_pwr_con,
+		pmu1_pll_pd_con;
 	uint32_t pmu2_bus_idle_con[2], pmu2_pwr_gt_con[2];
 	uint32_t key_upd_msk = ddr_data.pmu_pd_st & BIT(pmu_pd_vop) ? 0x3 : 0x7;
-	uint32_t fw_lkp_upd_msk = ddr_data.pmu_pd_st & BIT(pmu_pd_npu) ? 0x3 : 0x7;
+	uint32_t fw_lkp_upd_msk = ddr_data.pmu_pd_st & BIT(pmu_pd_npu) ? 0x3 :
+									 0x7;
 	uint32_t fw_ddr_upd_msk = key_upd_msk;
 	uint32_t pmu_pd_st = mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST);
 	uint32_t bus_idle_st = mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ST);
@@ -636,39 +655,29 @@ static void pmu_sleep_config(void)
 	mmio_write_32(PMU0_IOC_BASE + PMUIO0_IOC_GPIO0A_IOMUX_SEL_L,
 		      BITS_WITH_WMASK(0, 0xf, 4));
 
-	pmu1_wkup_int_con =
-		BIT(pmu_wkup_cpu0_int) |
-		BIT(pmu_wkup_gpio0_int);
+	pmu1_wkup_int_con = BIT(pmu_wkup_cpu0_int) | BIT(pmu_wkup_gpio0_int);
 
-	pmu1_pwr_con =
-		BIT(pmu_powermode_en) |
-		/* BIT(pmu_scu0_byp) | */
-		/* BIT(pmu_scu1_byp) | */
-		/* BIT(pmu_cci_byp) | */
-		/* BIT(pmu_bus_byp) | */
-		/* BIT(pmu_ddr_byp) | */
-		/* BIT(pmu_pwrgt_byp) | */
-		/* BIT(pmu_cru_byp) | */
-		BIT(pmu_qch_byp) |
-		/* BIT(pmu_wfi_byp) | */
-		BIT(pmu_slp_cnt_en);
+	pmu1_pwr_con = BIT(pmu_powermode_en) |
+		       /* BIT(pmu_scu0_byp) | */
+		       /* BIT(pmu_scu1_byp) | */
+		       /* BIT(pmu_cci_byp) | */
+		       /* BIT(pmu_bus_byp) | */
+		       /* BIT(pmu_ddr_byp) | */
+		       /* BIT(pmu_pwrgt_byp) | */
+		       /* BIT(pmu_cru_byp) | */
+		       BIT(pmu_qch_byp) |
+		       /* BIT(pmu_wfi_byp) | */
+		       BIT(pmu_slp_cnt_en);
 
 	pmu1_ddr_pwr_con = 0;
 
-	pmu1_pll_pd_con =
-		BIT(pmu_bpll_pd_en) |
-		BIT(pmu_lpll_pd_en) |
-		BIT(pmu_spll_pd_en) |
-		BIT(pmu_gpll_pd_en) |
-		BIT(pmu_cpll_pd_en) |
-		BIT(pmu_ppll_pd_en) |
-		BIT(pmu_aupll_pd_en) |
-		BIT(pmu_vpll_pd_en);
+	pmu1_pll_pd_con = BIT(pmu_bpll_pd_en) | BIT(pmu_lpll_pd_en) |
+			  BIT(pmu_spll_pd_en) | BIT(pmu_gpll_pd_en) |
+			  BIT(pmu_cpll_pd_en) | BIT(pmu_ppll_pd_en) |
+			  BIT(pmu_aupll_pd_en) | BIT(pmu_vpll_pd_en);
 
-	pmu1cru_pwr_con =
-		BIT(pmu_alive_osc_mode_en) |
-		BIT(pmu_io_sleep_en) |
-		BIT(pmu_power_off_en);
+	pmu1cru_pwr_con = BIT(pmu_alive_osc_mode_en) | BIT(pmu_io_sleep_en) |
+			  BIT(pmu_power_off_en);
 
 	pmu2_bus_idle_con[0] = 0xffff & ~(bus_idle_st & 0xffff);
 	pmu2_bus_idle_con[1] = 0x3fff & ~(bus_idle_st >> 16);
@@ -676,11 +685,8 @@ static void pmu_sleep_config(void)
 	pmu2_pwr_gt_con[0] = 0xffff & ~(pmu_pd_st & 0xffff);
 	pmu2_pwr_gt_con[1] = 0x03ff & ~(pmu_pd_st >> 16);
 
-	pmu2_pwr_gt_con[0] &=
-		~(BIT(pmu_pd_secure) |
-		  BIT(pmu_pd_bus) |
-		  BIT(pmu_pd_center) |
-		  BIT(pmu_pd_ddr));
+	pmu2_pwr_gt_con[0] &= ~(BIT(pmu_pd_secure) | BIT(pmu_pd_bus) |
+				BIT(pmu_pd_center) | BIT(pmu_pd_ddr));
 
 	mmio_write_32(PMU_BASE + PMU2_BUS_IDLEACK_BYPASS_CON, 0x00030003);
 	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_KEYUPD_CON0, 0x03ff0000);
@@ -715,8 +721,7 @@ static void pmu_sleep_config(void)
 
 	mmio_write_32(PMU_BASE + PMU1_WAKEUP_RST_CLR_CNT_THRESH, 12000);
 	mmio_write_32(PMU_BASE + PMU1_PLL_LOCK_CNT_THRESH, 12000);
-	mmio_write_32(PMU_BASE + PMU1_PWM_SWITCH_CNT_THRESH,
-		      24000 * 2);
+	mmio_write_32(PMU_BASE + PMU1_PWM_SWITCH_CNT_THRESH, 24000 * 2);
 
 	mmio_write_32(PMU_BASE + PMU2_SCU0_PWRUP_CNT_THRESH, 0);
 	mmio_write_32(PMU_BASE + PMU2_SCU0_PWRDN_CNT_THRESH, 0);
@@ -750,25 +755,33 @@ static void pmu_sleep_config(void)
 	mmio_write_32(PMU_BASE + PMU1_PWR_CON, WITH_16BITS_WMSK(pmu1_pwr_con));
 
 	/* pmu_cru_pwr_conx */
-	mmio_write_32(PMU_BASE + PMU1_CRU_PWR_CON(0), WITH_16BITS_WMSK(pmu1cru_pwr_con));
+	mmio_write_32(PMU_BASE + PMU1_CRU_PWR_CON(0),
+		      WITH_16BITS_WMSK(pmu1cru_pwr_con));
 
 	/* pmu_ddr_pwr_con */
 	mmio_write_32(PMU_BASE + PMU0_DDR_RET_CON(1), 0xffff0000);
-	mmio_write_32(PMU_BASE + PMU1_DDR_PWR_CON(0), WITH_16BITS_WMSK(pmu1_ddr_pwr_con));
-	mmio_write_32(PMU_BASE + PMU1_DDR_PWR_CON(1), WITH_16BITS_WMSK(pmu1_ddr_pwr_con));
+	mmio_write_32(PMU_BASE + PMU1_DDR_PWR_CON(0),
+		      WITH_16BITS_WMSK(pmu1_ddr_pwr_con));
+	mmio_write_32(PMU_BASE + PMU1_DDR_PWR_CON(1),
+		      WITH_16BITS_WMSK(pmu1_ddr_pwr_con));
 	mmio_write_32(PMU_BASE + PMU1_DDR_AXIPWR_CON(0), 0x03ff03ff);
 	mmio_write_32(PMU_BASE + PMU1_DDR_AXIPWR_CON(1), 0x03ff03ff);
 
 	/* pll_pd */
-	mmio_write_32(PMU_BASE + PMU1_PLLPD_CON(0), WITH_16BITS_WMSK(pmu1_pll_pd_con));
+	mmio_write_32(PMU_BASE + PMU1_PLLPD_CON(0),
+		      WITH_16BITS_WMSK(pmu1_pll_pd_con));
 
 	/* bus idle */
-	mmio_write_32(PMU_BASE + PMU2_BUS_IDLE_CON(0), WITH_16BITS_WMSK(pmu2_bus_idle_con[0]));
-	mmio_write_32(PMU_BASE + PMU2_BUS_IDLE_CON(1), WITH_16BITS_WMSK(pmu2_bus_idle_con[1]));
+	mmio_write_32(PMU_BASE + PMU2_BUS_IDLE_CON(0),
+		      WITH_16BITS_WMSK(pmu2_bus_idle_con[0]));
+	mmio_write_32(PMU_BASE + PMU2_BUS_IDLE_CON(1),
+		      WITH_16BITS_WMSK(pmu2_bus_idle_con[1]));
 
 	/* power gate */
-	mmio_write_32(PMU_BASE + PMU2_PWR_GATE_CON(0), WITH_16BITS_WMSK(pmu2_pwr_gt_con[0]));
-	mmio_write_32(PMU_BASE + PMU2_PWR_GATE_CON(1), WITH_16BITS_WMSK(pmu2_pwr_gt_con[1]));
+	mmio_write_32(PMU_BASE + PMU2_PWR_GATE_CON(0),
+		      WITH_16BITS_WMSK(pmu2_pwr_gt_con[0]));
+	mmio_write_32(PMU_BASE + PMU2_PWR_GATE_CON(1),
+		      WITH_16BITS_WMSK(pmu2_pwr_gt_con[1]));
 
 	/* vol gate */
 	mmio_write_32(PMU_BASE + PMU2_VOL_GATE_SFTCON(0), 0xffff0031);
@@ -842,8 +855,7 @@ static void secure_watchdog_disable(void)
 static void secure_watchdog_restore(void)
 {
 	mmio_write_32(SYS_SGRF_BASE + SYSSGRF_SOC_CON(0),
-		      ddr_data.sys_sgrf_soc_con0 |
-		      BITS_WMSK(0x1, 14));
+		      ddr_data.sys_sgrf_soc_con0 | BITS_WMSK(0x1, 14));
 
 	if (mmio_read_32(WDT_S_BASE + WDT_CR) & WDT_EN)
 		mmio_write_32(WDT_S_BASE + WDT_CRR, 0x76);
@@ -904,7 +916,8 @@ static void pm_pll_suspend(void)
 
 static void pm_pll_restore(void)
 {
-	mmio_write_32(CRU_BASE + 0x280, WITH_16BITS_WMSK(ddr_data.cru_mode_con));
+	mmio_write_32(CRU_BASE + 0x280,
+		      WITH_16BITS_WMSK(ddr_data.cru_mode_con));
 	mmio_write_32(SECURE_CRU_BASE + 0x4280,
 		      WITH_16BITS_WMSK(ddr_data.secure_cru_mode));
 }
@@ -939,8 +952,8 @@ int rockchip_soc_sys_pwr_dm_resume(void)
 	return 0;
 }
 
-void __dead2 rockchip_soc_cores_pd_pwr_dn_wfi(const
-					      psci_power_state_t *target_state)
+void __dead2
+rockchip_soc_cores_pd_pwr_dn_wfi(const psci_power_state_t *target_state)
 {
 	psci_power_down_wfi();
 	/* should never reach here */
@@ -969,7 +982,8 @@ static void rockchip_soc_soft_reset_check_rstout(void)
 	 */
 	if (rockchip_reboot_is_rbrom() != 0) {
 		/* write BOOT_BROM_DOWNLOAD to os_reg0 */
-		mmio_write_32(PMU1_GRF_BASE + PMU1GRF_OS_REG(0), BOOT_BROM_DOWNLOAD);
+		mmio_write_32(PMU1_GRF_BASE + PMU1GRF_OS_REG(0),
+			      BOOT_BROM_DOWNLOAD);
 
 		/* disable first/tsadc/wdt reset output */
 		mmio_write_32(PMU1SGRF_BASE + PMU1SGRF_SOC_CON(0), 0x00070000);
@@ -1057,7 +1071,8 @@ void plat_rockchip_pmu_init(void)
 	mmio_write_32(PMU_BASE + PMU2_NOC_AUTO_CON(1), 0xffffffff);
 
 	/* remap pmusram to 0x00000000 */
-	mmio_write_32(PMU0SGRF_BASE + PMU0SGRF_SOC_CON(2), BITS_WITH_WMASK(1, 0x3, 0));
+	mmio_write_32(PMU0SGRF_BASE + PMU0SGRF_SOC_CON(2),
+		      BITS_WITH_WMASK(1, 0x3, 0));
 
 	/* enable power off VD_NPU by hrdware */
 	mmio_write_32(PMU_BASE + PMU2_VOL_GATE_SFTCON(0),

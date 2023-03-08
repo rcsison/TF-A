@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -20,16 +20,16 @@
 #define MBOOT_ALG_SHA256 2
 
 #if MBOOT_ALG_ID == MBOOT_ALG_SHA512
-#define	CRYPTO_MD_ID		CRYPTO_MD_SHA512
-#define PSA_CRYPTO_MD_ID	PSA_ALG_SHA_512
+#define CRYPTO_MD_ID CRYPTO_MD_SHA512
+#define PSA_CRYPTO_MD_ID PSA_ALG_SHA_512
 #elif MBOOT_ALG_ID == MBOOT_ALG_SHA384
-#define	CRYPTO_MD_ID		CRYPTO_MD_SHA384
-#define PSA_CRYPTO_MD_ID	PSA_ALG_SHA_384
+#define CRYPTO_MD_ID CRYPTO_MD_SHA384
+#define PSA_CRYPTO_MD_ID PSA_ALG_SHA_384
 #elif MBOOT_ALG_ID == MBOOT_ALG_SHA256
-#define	CRYPTO_MD_ID		CRYPTO_MD_SHA256
-#define PSA_CRYPTO_MD_ID	PSA_ALG_SHA_256
+#define CRYPTO_MD_ID CRYPTO_MD_SHA256
+#define PSA_CRYPTO_MD_ID PSA_ALG_SHA_256
 #else
-#  error Invalid Measured Boot algorithm.
+#error Invalid Measured Boot algorithm.
 #endif /* MBOOT_ALG_ID */
 
 #if ENABLE_ASSERTIONS
@@ -71,7 +71,7 @@ int rse_mboot_measure_and_record(struct rse_mboot_metadata *metadata_ptr,
 
 	/* Get the metadata associated with this image. */
 	while ((metadata_ptr->id != RSE_MBOOT_INVALID_ID) &&
-		(metadata_ptr->id != data_id)) {
+	       (metadata_ptr->id != data_id)) {
 		metadata_ptr++;
 	}
 
@@ -81,24 +81,18 @@ int rse_mboot_measure_and_record(struct rse_mboot_metadata *metadata_ptr,
 	}
 
 	/* Calculate hash */
-	rc = crypto_mod_calc_hash(CRYPTO_MD_ID,
-				  (void *)data_base, data_size, hash_data);
+	rc = crypto_mod_calc_hash(CRYPTO_MD_ID, (void *)data_base, data_size,
+				  hash_data);
 	if (rc != 0) {
 		return rc;
 	}
 
 	ret = rse_measured_boot_extend_measurement(
-						metadata_ptr->slot,
-						metadata_ptr->signer_id,
-						metadata_ptr->signer_id_size,
-						metadata_ptr->version,
-						metadata_ptr->version_size,
-						PSA_CRYPTO_MD_ID,
-						metadata_ptr->sw_type,
-						metadata_ptr->sw_type_size,
-						hash_data,
-						MBOOT_DIGEST_SIZE,
-						metadata_ptr->lock_measurement);
+		metadata_ptr->slot, metadata_ptr->signer_id,
+		metadata_ptr->signer_id_size, metadata_ptr->version,
+		metadata_ptr->version_size, PSA_CRYPTO_MD_ID,
+		metadata_ptr->sw_type, metadata_ptr->sw_type_size, hash_data,
+		MBOOT_DIGEST_SIZE, metadata_ptr->lock_measurement);
 	if (ret != PSA_SUCCESS) {
 		return ret;
 	}
@@ -107,8 +101,7 @@ int rse_mboot_measure_and_record(struct rse_mboot_metadata *metadata_ptr,
 }
 
 int rse_mboot_set_signer_id(struct rse_mboot_metadata *metadata_ptr,
-			    const void *pk_oid,
-			    const void *pk_ptr,
+			    const void *pk_oid, const void *pk_ptr,
 			    size_t pk_len)
 {
 	unsigned char hash_data[CRYPTO_MD_MAX_SIZE];
@@ -146,8 +139,7 @@ int rse_mboot_set_signer_id(struct rse_mboot_metadata *metadata_ptr,
 			 * signer ID size field with compile-time decided
 			 * digest size.
 			 */
-			(void)memcpy(metadata_ptr->signer_id,
-				     hash_data,
+			(void)memcpy(metadata_ptr->signer_id, hash_data,
 				     MBOOT_DIGEST_SIZE);
 			metadata_ptr->signer_id_size = MBOOT_DIGEST_SIZE;
 		}

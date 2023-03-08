@@ -20,7 +20,7 @@ CASSERT((SVE_VECTOR_LEN % 128) == 0, assert_sve_vl_granule);
  * Converts SVE vector size restriction in bytes to LEN according to ZCR_EL3 documentation.
  * VECTOR_SIZE = (LEN+1) * 128
  */
-#define CONVERT_SVE_LENGTH(x)	(((x / 128) - 1))
+#define CONVERT_SVE_LENGTH(x) (((x / 128) - 1))
 
 void sve_init_el3(void)
 {
@@ -54,7 +54,7 @@ void sve_disable_per_world(per_world_context_t *per_world_ctx)
 
 	/* Disable SVE and FPU since they share registers. */
 	reg = per_world_ctx->ctx_cptr_el3;
-	reg &= ~CPTR_EZ_BIT;	/* Trap SVE */
-	reg |= TFP_BIT;		/* Trap FPU/SIMD */
+	reg &= ~CPTR_EZ_BIT; /* Trap SVE */
+	reg |= TFP_BIT; /* Trap FPU/SIMD */
 	per_world_ctx->ctx_cptr_el3 = reg;
 }

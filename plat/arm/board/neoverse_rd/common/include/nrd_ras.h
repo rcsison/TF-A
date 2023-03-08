@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,8 +7,9 @@
 #ifndef NRD_RAS_H
 #define NRD_RAS_H
 
-#include <lib/extensions/ras.h>
 #include <plat/common/platform.h>
+
+#include <lib/extensions/ras.h>
 
 /*
  * Interrupt type supported.
@@ -20,9 +21,9 @@
 
 /* RAS error info data structure. */
 struct nrd_ras_ev_map {
-	int sdei_ev_num;	/* SDEI Event number */
-	int intr;		/* Physical intr number */
-	int intr_type;          /* Interrupt Type (SPI or PPI)*/
+	int sdei_ev_num; /* SDEI Event number */
+	int intr; /* Physical intr number */
+	int intr_type; /* Interrupt Type (SPI or PPI)*/
 };
 
 /* RAS config data structure. Must be defined by each platform. */
@@ -47,12 +48,12 @@ int nrd_ras_platform_setup(struct plat_nrd_ras_config *config);
 
 /* Base element RAM RAS interrupt handler function. */
 int nrd_ras_sram_intr_handler(const struct err_record_info *err_rec,
-				int probe_data,
-				const struct err_handler_data *const data);
+			      int probe_data,
+			      const struct err_handler_data *const data);
 
 /* CPU RAS interrupt handler */
 int nrd_ras_cpu_intr_handler(const struct err_record_info *err_rec,
-				int probe_data,
-				const struct err_handler_data *const data);
+			     int probe_data,
+			     const struct err_handler_data *const data);
 
 #endif /* NRD_RAS_H */

@@ -7,9 +7,10 @@
 #ifndef MT_SPM_H
 #define MT_SPM_H
 
+#include <plat_mtk_lpm.h>
+
 #include <lib/bakery_lock.h>
 #include <lib/spinlock.h>
-#include <plat_mtk_lpm.h>
 
 /*
  * ARM v8.2, the cache will turn off automatically when cpu
@@ -32,18 +33,18 @@ extern spinlock_t spm_lock;
 #define MT_SPM_USING_SRCLKEN_RC
 
 /* spm extern operand definition */
-#define MT_SPM_EX_OP_CLR_26M_RECORD		BIT(0)
-#define MT_SPM_EX_OP_SET_WDT			BIT(1)
-#define MT_SPM_EX_OP_NON_GENERIC_RESOURCE_REQ	BIT(2)
-#define MT_SPM_EX_OP_SET_SUSPEND_MODE		BIT(3)
-#define MT_SPM_EX_OP_SET_IS_ADSP		BIT(4)
-#define MT_SPM_EX_OP_SRCLKEN_RC_BBLPM		BIT(5)
-#define MT_SPM_EX_OP_HW_S1_DETECT		BIT(6)
-#define MT_SPM_EX_OP_TRACE_LP			BIT(7)
-#define MT_SPM_EX_OP_TRACE_SUSPEND		BIT(8)
-#define MT_SPM_EX_OP_TRACE_TIMESTAMP_EN		BIT(9)
-#define MT_SPM_EX_OP_TIME_CHECK			BIT(10)
-#define MT_SPM_EX_OP_TIME_OBS			BIT(11)
+#define MT_SPM_EX_OP_CLR_26M_RECORD BIT(0)
+#define MT_SPM_EX_OP_SET_WDT BIT(1)
+#define MT_SPM_EX_OP_NON_GENERIC_RESOURCE_REQ BIT(2)
+#define MT_SPM_EX_OP_SET_SUSPEND_MODE BIT(3)
+#define MT_SPM_EX_OP_SET_IS_ADSP BIT(4)
+#define MT_SPM_EX_OP_SRCLKEN_RC_BBLPM BIT(5)
+#define MT_SPM_EX_OP_HW_S1_DETECT BIT(6)
+#define MT_SPM_EX_OP_TRACE_LP BIT(7)
+#define MT_SPM_EX_OP_TRACE_SUSPEND BIT(8)
+#define MT_SPM_EX_OP_TRACE_TIMESTAMP_EN BIT(9)
+#define MT_SPM_EX_OP_TIME_CHECK BIT(10)
+#define MT_SPM_EX_OP_TIME_OBS BIT(11)
 
 typedef enum {
 	WR_NONE = 0,

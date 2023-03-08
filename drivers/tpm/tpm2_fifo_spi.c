@@ -14,12 +14,12 @@
 #include <drivers/tpm/tpm2_chip.h>
 #include <drivers/tpm/tpm2_interface.h>
 
-#define ENCODE_LIMIT		128
-#define CS_ASSERT_OFFSET	0xD4
-#define RETRY_COUNT		50
+#define ENCODE_LIMIT 128
+#define CS_ASSERT_OFFSET 0xD4
+#define RETRY_COUNT 50
 
-#define TPM_READ	false
-#define TPM_WRITE	true
+#define TPM_READ false
+#define TPM_WRITE true
 
 extern struct spi_plat *spidev;
 
@@ -127,10 +127,8 @@ static int tpm2_fifo_io(uint16_t tpm_reg, bool is_write, uint8_t len, void *val)
 		return rc;
 	}
 
-	rc = tpm2_spi_transfer(
-		is_write ? val : NULL,
-		is_write ? NULL : val,
-		len);
+	rc = tpm2_spi_transfer(is_write ? val : NULL, is_write ? NULL : val,
+			       len);
 	if (rc != 0) {
 		tpm2_spi_end_transaction();
 		return rc;

@@ -4,31 +4,37 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <lib/mmio.h>
 #include <platform_def.h>
 
-#define UCR1    		0x80
-#define UCR1_UARTEN		BIT(0)
-#define DOMAIN0_RUNNING(d)	(((d) & 0x3) != 0)
+#include <lib/mmio.h>
+
+#define UCR1 0x80
+#define UCR1_UARTEN BIT(0)
+#define DOMAIN0_RUNNING(d) (((d) & 0x3) != 0)
 
 static struct imx_uart {
 	unsigned int ccm_reg;
 	unsigned int uart_base;
-} imx8m_uart_info[] = {
-	{	/* UART 1 */
-		.ccm_reg = 0x4490,
-		.uart_base = IMX_UART1_BASE,
-	}, {	/* UART 2 */
-		.ccm_reg = 0x44a0,
-		.uart_base = IMX_UART2_BASE,
-	}, {	/* UART 3 */
-		.ccm_reg = 0x44b0,
-		.uart_base = IMX_UART3_BASE,
-	}, {	/* UART 4 */
-		.ccm_reg = 0x44c0,
-		.uart_base = IMX_UART4_BASE,
-	}
-};
+} imx8m_uart_info[] = { {
+				/* UART 1 */
+				.ccm_reg = 0x4490,
+				.uart_base = IMX_UART1_BASE,
+			},
+			{
+				/* UART 2 */
+				.ccm_reg = 0x44a0,
+				.uart_base = IMX_UART2_BASE,
+			},
+			{
+				/* UART 3 */
+				.ccm_reg = 0x44b0,
+				.uart_base = IMX_UART3_BASE,
+			},
+			{
+				/* UART 4 */
+				.ccm_reg = 0x44c0,
+				.uart_base = IMX_UART4_BASE,
+			} };
 
 unsigned int imx8m_uart_get_base(void)
 {

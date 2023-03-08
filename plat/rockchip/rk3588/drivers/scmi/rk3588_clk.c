@@ -7,16 +7,17 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat_private.h>
+#include <platform_def.h>
+
 #include <drivers/delay_timer.h>
 #include <drivers/scmi.h>
 #include <lib/mmio.h>
-#include <platform_def.h>
-
-#include <plat_private.h>
-#include "rk3588_clk.h"
 #include <rockchip_sip_svc.h>
 #include <scmi_clock.h>
 #include <soc.h>
+
+#include "rk3588_clk.h"
 
 enum pll_type_sel {
 	PLL_SEL_AUTO, /* all plls (normal pll or pvtpll) */
@@ -27,127 +28,126 @@ enum pll_type_sel {
 
 #define DIV_ROUND_UP(n, d) (((n) + (d) - 1) / (d))
 
-#define RK3588_CPUL_PVTPLL_CON0_L	0x40
-#define RK3588_CPUL_PVTPLL_CON0_H	0x44
-#define RK3588_CPUL_PVTPLL_CON1		0x48
-#define RK3588_CPUL_PVTPLL_CON2		0x4c
-#define RK3588_CPUB_PVTPLL_CON0_L	0x00
-#define RK3588_CPUB_PVTPLL_CON0_H	0x04
-#define RK3588_CPUB_PVTPLL_CON1		0x08
-#define RK3588_CPUB_PVTPLL_CON2		0x0c
-#define RK3588_DSU_PVTPLL_CON0_L	0x60
-#define RK3588_DSU_PVTPLL_CON0_H	0x64
-#define RK3588_DSU_PVTPLL_CON1		0x70
-#define RK3588_DSU_PVTPLL_CON2		0x74
-#define RK3588_GPU_PVTPLL_CON0_L	0x00
-#define RK3588_GPU_PVTPLL_CON0_H	0x04
-#define RK3588_GPU_PVTPLL_CON1		0x08
-#define RK3588_GPU_PVTPLL_CON2		0x0c
-#define RK3588_NPU_PVTPLL_CON0_L	0x0c
-#define RK3588_NPU_PVTPLL_CON0_H	0x10
-#define RK3588_NPU_PVTPLL_CON1		0x14
-#define RK3588_NPU_PVTPLL_CON2		0x18
-#define RK3588_PVTPLL_MAX_LENGTH	0x3f
+#define RK3588_CPUL_PVTPLL_CON0_L 0x40
+#define RK3588_CPUL_PVTPLL_CON0_H 0x44
+#define RK3588_CPUL_PVTPLL_CON1 0x48
+#define RK3588_CPUL_PVTPLL_CON2 0x4c
+#define RK3588_CPUB_PVTPLL_CON0_L 0x00
+#define RK3588_CPUB_PVTPLL_CON0_H 0x04
+#define RK3588_CPUB_PVTPLL_CON1 0x08
+#define RK3588_CPUB_PVTPLL_CON2 0x0c
+#define RK3588_DSU_PVTPLL_CON0_L 0x60
+#define RK3588_DSU_PVTPLL_CON0_H 0x64
+#define RK3588_DSU_PVTPLL_CON1 0x70
+#define RK3588_DSU_PVTPLL_CON2 0x74
+#define RK3588_GPU_PVTPLL_CON0_L 0x00
+#define RK3588_GPU_PVTPLL_CON0_H 0x04
+#define RK3588_GPU_PVTPLL_CON1 0x08
+#define RK3588_GPU_PVTPLL_CON2 0x0c
+#define RK3588_NPU_PVTPLL_CON0_L 0x0c
+#define RK3588_NPU_PVTPLL_CON0_H 0x10
+#define RK3588_NPU_PVTPLL_CON1 0x14
+#define RK3588_NPU_PVTPLL_CON2 0x18
+#define RK3588_PVTPLL_MAX_LENGTH 0x3f
 
-#define GPLL_RATE			1188000000
-#define CPLL_RATE			1500000000
-#define SPLL_RATE			702000000
-#define AUPLL_RATE			786431952
-#define NPLL_RATE			850000000
+#define GPLL_RATE 1188000000
+#define CPLL_RATE 1500000000
+#define SPLL_RATE 702000000
+#define AUPLL_RATE 786431952
+#define NPLL_RATE 850000000
 
-#define MAX_RATE_TABLE			16
+#define MAX_RATE_TABLE 16
 
-#define CLKDIV_6BITS_SHF(div, shift)	BITS_WITH_WMASK(div, 0x3fU, shift)
-#define CLKDIV_5BITS_SHF(div, shift)	BITS_WITH_WMASK(div, 0x1fU, shift)
-#define CLKDIV_4BITS_SHF(div, shift)	BITS_WITH_WMASK(div, 0xfU, shift)
-#define CLKDIV_3BITS_SHF(div, shift)	BITS_WITH_WMASK(div, 0x7U, shift)
-#define CLKDIV_2BITS_SHF(div, shift)	BITS_WITH_WMASK(div, 0x3U, shift)
-#define CLKDIV_1BITS_SHF(div, shift)	BITS_WITH_WMASK(div, 0x1U, shift)
+#define CLKDIV_6BITS_SHF(div, shift) BITS_WITH_WMASK(div, 0x3fU, shift)
+#define CLKDIV_5BITS_SHF(div, shift) BITS_WITH_WMASK(div, 0x1fU, shift)
+#define CLKDIV_4BITS_SHF(div, shift) BITS_WITH_WMASK(div, 0xfU, shift)
+#define CLKDIV_3BITS_SHF(div, shift) BITS_WITH_WMASK(div, 0x7U, shift)
+#define CLKDIV_2BITS_SHF(div, shift) BITS_WITH_WMASK(div, 0x3U, shift)
+#define CLKDIV_1BITS_SHF(div, shift) BITS_WITH_WMASK(div, 0x1U, shift)
 
-#define CPU_PLL_PATH_SLOWMODE		BITS_WITH_WMASK(0U, 0x3U, 0)
-#define CPU_PLL_PATH_NORMAL		BITS_WITH_WMASK(1U, 0x3U, 0)
-#define CPU_PLL_PATH_DEEP_SLOW		BITS_WITH_WMASK(2U, 0x3U, 0)
+#define CPU_PLL_PATH_SLOWMODE BITS_WITH_WMASK(0U, 0x3U, 0)
+#define CPU_PLL_PATH_NORMAL BITS_WITH_WMASK(1U, 0x3U, 0)
+#define CPU_PLL_PATH_DEEP_SLOW BITS_WITH_WMASK(2U, 0x3U, 0)
 
-#define CRU_PLL_POWER_DOWN		BIT_WITH_WMSK(13)
-#define CRU_PLL_POWER_UP		WMSK_BIT(13)
+#define CRU_PLL_POWER_DOWN BIT_WITH_WMSK(13)
+#define CRU_PLL_POWER_UP WMSK_BIT(13)
 
 /* core_i: from gpll or apll */
-#define CLK_CORE_I_SEL_APLL		WMSK_BIT(6)
-#define CLK_CORE_I_SEL_GPLL		BIT_WITH_WMSK(6)
+#define CLK_CORE_I_SEL_APLL WMSK_BIT(6)
+#define CLK_CORE_I_SEL_GPLL BIT_WITH_WMSK(6)
 
 /* clk_core:
  * from normal pll(core_i: gpll or apll) path or direct pass from apll
  */
 
 /* cpul clk path */
-#define CPUL_CLK_PATH_NOR_XIN		BITS_WITH_WMASK(0U, 0x3U, 14)
-#define CPUL_CLK_PATH_NOR_GPLL		BITS_WITH_WMASK(1U, 0x3U, 14)
-#define CPUL_CLK_PATH_NOR_LPLL		BITS_WITH_WMASK(2U, 0x3U, 14)
+#define CPUL_CLK_PATH_NOR_XIN BITS_WITH_WMASK(0U, 0x3U, 14)
+#define CPUL_CLK_PATH_NOR_GPLL BITS_WITH_WMASK(1U, 0x3U, 14)
+#define CPUL_CLK_PATH_NOR_LPLL BITS_WITH_WMASK(2U, 0x3U, 14)
 
-#define CPUL_CLK_PATH_LPLL		(BITS_WITH_WMASK(0U, 0x3U, 5) | \
-					BITS_WITH_WMASK(0U, 0x3U, 12))
-#define CPUL_CLK_PATH_DIR_LPLL		(BITS_WITH_WMASK(0x1, 0x3U, 5) | \
-					BITS_WITH_WMASK(1U, 0x3U, 12))
-#define CPUL_CLK_PATH_PVTPLL		(BITS_WITH_WMASK(0x2, 0x3U, 5) | \
-					BITS_WITH_WMASK(2U, 0x3U, 12))
+#define CPUL_CLK_PATH_LPLL \
+	(BITS_WITH_WMASK(0U, 0x3U, 5) | BITS_WITH_WMASK(0U, 0x3U, 12))
+#define CPUL_CLK_PATH_DIR_LPLL \
+	(BITS_WITH_WMASK(0x1, 0x3U, 5) | BITS_WITH_WMASK(1U, 0x3U, 12))
+#define CPUL_CLK_PATH_PVTPLL \
+	(BITS_WITH_WMASK(0x2, 0x3U, 5) | BITS_WITH_WMASK(2U, 0x3U, 12))
 
-#define CPUL_PVTPLL_PATH_DEEP_SLOW	BITS_WITH_WMASK(0U, 0x1U, 14)
-#define CPUL_PVTPLL_PATH_PVTPLL		BITS_WITH_WMASK(1U, 0x1U, 14)
+#define CPUL_PVTPLL_PATH_DEEP_SLOW BITS_WITH_WMASK(0U, 0x1U, 14)
+#define CPUL_PVTPLL_PATH_PVTPLL BITS_WITH_WMASK(1U, 0x1U, 14)
 
 /* cpub01 clk path */
-#define CPUB01_CLK_PATH_NOR_XIN		BITS_WITH_WMASK(0U, 0x3U, 6)
-#define CPUB01_CLK_PATH_NOR_GPLL	BITS_WITH_WMASK(1U, 0x3U, 6)
-#define CPUB01_CLK_PATH_NOR_B0PLL	BITS_WITH_WMASK(2U, 0x3U, 6)
+#define CPUB01_CLK_PATH_NOR_XIN BITS_WITH_WMASK(0U, 0x3U, 6)
+#define CPUB01_CLK_PATH_NOR_GPLL BITS_WITH_WMASK(1U, 0x3U, 6)
+#define CPUB01_CLK_PATH_NOR_B0PLL BITS_WITH_WMASK(2U, 0x3U, 6)
 
-#define CPUB01_CLK_PATH_B0PLL		BITS_WITH_WMASK(0U, 0x3U, 13)
-#define CPUB01_CLK_PATH_DIR_B0PLL	BITS_WITH_WMASK(1U, 0x3U, 13)
-#define CPUB01_CLK_PATH_B0_PVTPLL	BITS_WITH_WMASK(2U, 0x3U, 13)
+#define CPUB01_CLK_PATH_B0PLL BITS_WITH_WMASK(0U, 0x3U, 13)
+#define CPUB01_CLK_PATH_DIR_B0PLL BITS_WITH_WMASK(1U, 0x3U, 13)
+#define CPUB01_CLK_PATH_B0_PVTPLL BITS_WITH_WMASK(2U, 0x3U, 13)
 
-#define CPUB01_CLK_PATH_B1PLL		BITS_WITH_WMASK(0U, 0x3U, 5)
-#define CPUB01_CLK_PATH_DIR_B1PLL	BITS_WITH_WMASK(1U, 0x3U, 5)
-#define CPUB01_CLK_PATH_B1_PVTPLL	BITS_WITH_WMASK(2U, 0x3U, 5)
+#define CPUB01_CLK_PATH_B1PLL BITS_WITH_WMASK(0U, 0x3U, 5)
+#define CPUB01_CLK_PATH_DIR_B1PLL BITS_WITH_WMASK(1U, 0x3U, 5)
+#define CPUB01_CLK_PATH_B1_PVTPLL BITS_WITH_WMASK(2U, 0x3U, 5)
 
-#define CPUB01_PVTPLL_PATH_DEEP_SLOW	BITS_WITH_WMASK(0U, 0x1U, 2)
-#define CPUB01_PVTPLL_PATH_PVTPLL	BITS_WITH_WMASK(1U, 0x1U, 2)
+#define CPUB01_PVTPLL_PATH_DEEP_SLOW BITS_WITH_WMASK(0U, 0x1U, 2)
+#define CPUB01_PVTPLL_PATH_PVTPLL BITS_WITH_WMASK(1U, 0x1U, 2)
 
-#define CPUB_PCLK_PATH_100M		BITS_WITH_WMASK(0U, 0x3U, 0)
-#define CPUB_PCLK_PATH_50M		BITS_WITH_WMASK(1U, 0x3U, 0)
-#define CPUB_PCLK_PATH_24M		BITS_WITH_WMASK(2U, 0x3U, 0)
+#define CPUB_PCLK_PATH_100M BITS_WITH_WMASK(0U, 0x3U, 0)
+#define CPUB_PCLK_PATH_50M BITS_WITH_WMASK(1U, 0x3U, 0)
+#define CPUB_PCLK_PATH_24M BITS_WITH_WMASK(2U, 0x3U, 0)
 
 /* dsu clk path */
-#define SCLK_DSU_PATH_NOR_B0PLL		BITS_WITH_WMASK(0U, 0x3U, 12)
-#define SCLK_DSU_PATH_NOR_B1PLL		BITS_WITH_WMASK(1U, 0x3U, 12)
-#define SCLK_DSU_PATH_NOR_LPLL		BITS_WITH_WMASK(2U, 0x3U, 12)
-#define SCLK_DSU_PATH_NOR_GPLL		BITS_WITH_WMASK(3U, 0x3U, 12)
+#define SCLK_DSU_PATH_NOR_B0PLL BITS_WITH_WMASK(0U, 0x3U, 12)
+#define SCLK_DSU_PATH_NOR_B1PLL BITS_WITH_WMASK(1U, 0x3U, 12)
+#define SCLK_DSU_PATH_NOR_LPLL BITS_WITH_WMASK(2U, 0x3U, 12)
+#define SCLK_DSU_PATH_NOR_GPLL BITS_WITH_WMASK(3U, 0x3U, 12)
 
-#define DSU_PVTPLL_PATH_DEEP_SLOW	BITS_WITH_WMASK(0U, 0x1U, 15)
-#define DSU_PVTPLL_PATH_PVTPLL		BITS_WITH_WMASK(1U, 0x1U, 15)
+#define DSU_PVTPLL_PATH_DEEP_SLOW BITS_WITH_WMASK(0U, 0x1U, 15)
+#define DSU_PVTPLL_PATH_PVTPLL BITS_WITH_WMASK(1U, 0x1U, 15)
 
-#define SCLK_DSU_PATH_NOR_PLL		WMSK_BIT(0)
-#define SCLK_DSU_PATH_PVTPLL		BIT_WITH_WMSK(0)
+#define SCLK_DSU_PATH_NOR_PLL WMSK_BIT(0)
+#define SCLK_DSU_PATH_PVTPLL BIT_WITH_WMSK(0)
 
 /* npu clk path */
-#define NPU_CLK_PATH_NOR_GPLL		BITS_WITH_WMASK(0U, 0x7U, 7)
-#define NPU_CLK_PATH_NOR_CPLL		BITS_WITH_WMASK(1U, 0x7U, 7)
-#define NPU_CLK_PATH_NOR_AUPLL		BITS_WITH_WMASK(2U, 0x7U, 7)
-#define NPU_CLK_PATH_NOR_NPLL		BITS_WITH_WMASK(3U, 0x7U, 7)
-#define NPU_CLK_PATH_NOR_SPLL		BITS_WITH_WMASK(4U, 0x7U, 7)
+#define NPU_CLK_PATH_NOR_GPLL BITS_WITH_WMASK(0U, 0x7U, 7)
+#define NPU_CLK_PATH_NOR_CPLL BITS_WITH_WMASK(1U, 0x7U, 7)
+#define NPU_CLK_PATH_NOR_AUPLL BITS_WITH_WMASK(2U, 0x7U, 7)
+#define NPU_CLK_PATH_NOR_NPLL BITS_WITH_WMASK(3U, 0x7U, 7)
+#define NPU_CLK_PATH_NOR_SPLL BITS_WITH_WMASK(4U, 0x7U, 7)
 
-#define NPU_CLK_PATH_NOR_PLL		WMSK_BIT(0)
-#define NPU_CLK_PATH_PVTPLL		BIT_WITH_WMSK(0)
+#define NPU_CLK_PATH_NOR_PLL WMSK_BIT(0)
+#define NPU_CLK_PATH_PVTPLL BIT_WITH_WMSK(0)
 
 /* gpu clk path */
-#define GPU_CLK_PATH_NOR_GPLL		BITS_WITH_WMASK(0U, 0x7U, 5)
-#define GPU_CLK_PATH_NOR_CPLL		BITS_WITH_WMASK(1U, 0x7U, 5)
-#define GPU_CLK_PATH_NOR_AUPLL		BITS_WITH_WMASK(2U, 0x7U, 5)
-#define GPU_CLK_PATH_NOR_NPLL		BITS_WITH_WMASK(3U, 0x7U, 5)
-#define GPU_CLK_PATH_NOR_SPLL		BITS_WITH_WMASK(4U, 0x7U, 5)
-#define GPU_CLK_PATH_NOR_PLL		WMSK_BIT(14)
-#define GPU_CLK_PATH_PVTPLL		BIT_WITH_WMSK(14)
+#define GPU_CLK_PATH_NOR_GPLL BITS_WITH_WMASK(0U, 0x7U, 5)
+#define GPU_CLK_PATH_NOR_CPLL BITS_WITH_WMASK(1U, 0x7U, 5)
+#define GPU_CLK_PATH_NOR_AUPLL BITS_WITH_WMASK(2U, 0x7U, 5)
+#define GPU_CLK_PATH_NOR_NPLL BITS_WITH_WMASK(3U, 0x7U, 5)
+#define GPU_CLK_PATH_NOR_SPLL BITS_WITH_WMASK(4U, 0x7U, 5)
+#define GPU_CLK_PATH_NOR_PLL WMSK_BIT(14)
+#define GPU_CLK_PATH_PVTPLL BIT_WITH_WMSK(14)
 
-#define PVTPLL_NEED(type, length)	(((type) == PLL_SEL_PVT || \
-					  (type) == PLL_SEL_AUTO) && \
-					 (length))
+#define PVTPLL_NEED(type, length) \
+	(((type) == PLL_SEL_PVT || (type) == PLL_SEL_AUTO) && (length))
 
 struct pvtpll_table {
 	unsigned int rate;
@@ -174,114 +174,87 @@ struct sys_clk_info_t {
 	unsigned long npu_rate;
 };
 
-#define RK3588_SCMI_CLOCK(_id, _name, _data, _table, _cnt, _is_s)	\
-{									\
-	.id	= _id,							\
-	.name = _name,							\
-	.clk_ops = _data,						\
-	.rate_table = _table,						\
-	.rate_cnt = _cnt,						\
-	.is_security = _is_s,						\
-}
+#define RK3588_SCMI_CLOCK(_id, _name, _data, _table, _cnt, _is_s) \
+	{                                                         \
+		.id = _id,                                        \
+		.name = _name,                                    \
+		.clk_ops = _data,                                 \
+		.rate_table = _table,                             \
+		.rate_cnt = _cnt,                                 \
+		.is_security = _is_s,                             \
+	}
 
-#define ROCKCHIP_PVTPLL(_rate, _sel, _len)				\
-{									\
-	.rate = _rate##U,						\
-	.ring_sel = _sel,						\
-	.length = _len,							\
-}
+#define ROCKCHIP_PVTPLL(_rate, _sel, _len) \
+	{                                  \
+		.rate = _rate##U,          \
+		.ring_sel = _sel,          \
+		.length = _len,            \
+	}
 
 static struct pvtpll_table rk3588_cpul_pvtpll_table[] = {
 	/* rate_hz, ring_sel, length */
-	ROCKCHIP_PVTPLL(1800000000, 1, 15),
-	ROCKCHIP_PVTPLL(1704000000, 1, 15),
-	ROCKCHIP_PVTPLL(1608000000, 1, 15),
-	ROCKCHIP_PVTPLL(1416000000, 1, 15),
-	ROCKCHIP_PVTPLL(1200000000, 1, 17),
-	ROCKCHIP_PVTPLL(1008000000, 1, 22),
-	ROCKCHIP_PVTPLL(816000000, 1, 32),
-	ROCKCHIP_PVTPLL(600000000, 0, 0),
-	ROCKCHIP_PVTPLL(408000000, 0, 0),
-	{ /* sentinel */ },
+	ROCKCHIP_PVTPLL(1800000000, 1, 15), ROCKCHIP_PVTPLL(1704000000, 1, 15),
+	ROCKCHIP_PVTPLL(1608000000, 1, 15), ROCKCHIP_PVTPLL(1416000000, 1, 15),
+	ROCKCHIP_PVTPLL(1200000000, 1, 17), ROCKCHIP_PVTPLL(1008000000, 1, 22),
+	ROCKCHIP_PVTPLL(816000000, 1, 32),  ROCKCHIP_PVTPLL(600000000, 0, 0),
+	ROCKCHIP_PVTPLL(408000000, 0, 0),   { /* sentinel */ },
 };
 
 static struct pvtpll_table rk3588_cpub0_pvtpll_table[] = {
 	/* rate_hz, ring_sel, length */
-	ROCKCHIP_PVTPLL(2400000000, 1, 11),
-	ROCKCHIP_PVTPLL(2352000000, 1, 11),
-	ROCKCHIP_PVTPLL(2304000000, 1, 11),
-	ROCKCHIP_PVTPLL(2256000000, 1, 11),
-	ROCKCHIP_PVTPLL(2208000000, 1, 11),
-	ROCKCHIP_PVTPLL(2112000000, 1, 11),
-	ROCKCHIP_PVTPLL(2016000000, 1, 11),
-	ROCKCHIP_PVTPLL(1800000000, 1, 11),
-	ROCKCHIP_PVTPLL(1608000000, 1, 11),
-	ROCKCHIP_PVTPLL(1416000000, 1, 13),
-	ROCKCHIP_PVTPLL(1200000000, 1, 17),
-	ROCKCHIP_PVTPLL(1008000000, 1, 23),
-	ROCKCHIP_PVTPLL(816000000, 1, 33),
-	ROCKCHIP_PVTPLL(600000000, 0, 0),
-	ROCKCHIP_PVTPLL(408000000, 0, 0),
-	{ /* sentinel */ },
+	ROCKCHIP_PVTPLL(2400000000, 1, 11), ROCKCHIP_PVTPLL(2352000000, 1, 11),
+	ROCKCHIP_PVTPLL(2304000000, 1, 11), ROCKCHIP_PVTPLL(2256000000, 1, 11),
+	ROCKCHIP_PVTPLL(2208000000, 1, 11), ROCKCHIP_PVTPLL(2112000000, 1, 11),
+	ROCKCHIP_PVTPLL(2016000000, 1, 11), ROCKCHIP_PVTPLL(1800000000, 1, 11),
+	ROCKCHIP_PVTPLL(1608000000, 1, 11), ROCKCHIP_PVTPLL(1416000000, 1, 13),
+	ROCKCHIP_PVTPLL(1200000000, 1, 17), ROCKCHIP_PVTPLL(1008000000, 1, 23),
+	ROCKCHIP_PVTPLL(816000000, 1, 33),  ROCKCHIP_PVTPLL(600000000, 0, 0),
+	ROCKCHIP_PVTPLL(408000000, 0, 0),   { /* sentinel */ },
 };
 
-static struct
-pvtpll_table rk3588_cpub1_pvtpll_table[ARRAY_SIZE(rk3588_cpub0_pvtpll_table)] = { 0 };
+static struct pvtpll_table rk3588_cpub1_pvtpll_table[ARRAY_SIZE(
+	rk3588_cpub0_pvtpll_table)] = { 0 };
 
 static struct pvtpll_table rk3588_gpu_pvtpll_table[] = {
 	/* rate_hz, ring_sel, length */
-	ROCKCHIP_PVTPLL(1000000000, 1, 12),
-	ROCKCHIP_PVTPLL(900000000, 1, 12),
-	ROCKCHIP_PVTPLL(800000000, 1, 12),
-	ROCKCHIP_PVTPLL(700000000, 1, 13),
-	ROCKCHIP_PVTPLL(600000000, 1, 17),
-	ROCKCHIP_PVTPLL(500000000, 1, 25),
-	ROCKCHIP_PVTPLL(400000000, 1, 38),
-	ROCKCHIP_PVTPLL(300000000, 1, 55),
-	ROCKCHIP_PVTPLL(200000000, 0, 0),
-	{ /* sentinel */ },
+	ROCKCHIP_PVTPLL(1000000000, 1, 12), ROCKCHIP_PVTPLL(900000000, 1, 12),
+	ROCKCHIP_PVTPLL(800000000, 1, 12),  ROCKCHIP_PVTPLL(700000000, 1, 13),
+	ROCKCHIP_PVTPLL(600000000, 1, 17),  ROCKCHIP_PVTPLL(500000000, 1, 25),
+	ROCKCHIP_PVTPLL(400000000, 1, 38),  ROCKCHIP_PVTPLL(300000000, 1, 55),
+	ROCKCHIP_PVTPLL(200000000, 0, 0),   { /* sentinel */ },
 };
 
 static struct pvtpll_table rk3588_npu_pvtpll_table[] = {
 	/* rate_hz, ring_sel, length */
-	ROCKCHIP_PVTPLL(1000000000, 1, 12),
-	ROCKCHIP_PVTPLL(900000000, 1, 12),
-	ROCKCHIP_PVTPLL(800000000, 1, 12),
-	ROCKCHIP_PVTPLL(700000000, 1, 13),
-	ROCKCHIP_PVTPLL(600000000, 1, 17),
-	ROCKCHIP_PVTPLL(500000000, 1, 25),
-	ROCKCHIP_PVTPLL(400000000, 1, 38),
-	ROCKCHIP_PVTPLL(300000000, 1, 55),
-	ROCKCHIP_PVTPLL(200000000, 0, 0),
-	{ /* sentinel */ },
+	ROCKCHIP_PVTPLL(1000000000, 1, 12), ROCKCHIP_PVTPLL(900000000, 1, 12),
+	ROCKCHIP_PVTPLL(800000000, 1, 12),  ROCKCHIP_PVTPLL(700000000, 1, 13),
+	ROCKCHIP_PVTPLL(600000000, 1, 17),  ROCKCHIP_PVTPLL(500000000, 1, 25),
+	ROCKCHIP_PVTPLL(400000000, 1, 38),  ROCKCHIP_PVTPLL(300000000, 1, 55),
+	ROCKCHIP_PVTPLL(200000000, 0, 0),   { /* sentinel */ },
 };
 
 static unsigned long rk3588_cpul_rates[] = {
-	408000000, 600000000, 816000000, 1008000000,
+	408000000,  600000000,	816000000,  1008000000,
 	1200000000, 1416000000, 1608000000, 1800000063,
 };
 
-static unsigned long rk3588_cpub_rates[] = {
-	408000000, 816000000, 1008000000, 1200000000,
-	1416000000, 1608000000, 1800000000, 2016000000,
-	2208000000, 2304000000, 2400000063
-};
+static unsigned long rk3588_cpub_rates[] = { 408000000,	 816000000,  1008000000,
+					     1200000000, 1416000000, 1608000000,
+					     1800000000, 2016000000, 2208000000,
+					     2304000000, 2400000063 };
 
-static unsigned long rk3588_gpu_rates[] = {
-	200000000, 300000000, 400000000, 500000000,
-	600000000, 700000000, 800000000, 900000000,
-	1000000063
-};
+static unsigned long rk3588_gpu_rates[] = { 200000000, 300000000, 400000000,
+					    500000000, 600000000, 700000000,
+					    800000000, 900000000, 1000000063 };
 
-static unsigned long rk3588_sbus_rates[] = {
-	24000000, 50000000, 100000000, 150000000, 200000000,
-	250000000, 350000000, 700000000
-};
+static unsigned long rk3588_sbus_rates[] = { 24000000,	50000000,  100000000,
+					     150000000, 200000000, 250000000,
+					     350000000, 700000000 };
 
-static unsigned long rk3588_sdmmc_rates[] = {
-	400000, 24000000, 50000000, 100000000, 150000000, 200000000,
-	300000000, 400000000, 600000000, 700000000
-};
+static unsigned long rk3588_sdmmc_rates[] = { 400000,	 24000000,  50000000,
+					      100000000, 150000000, 200000000,
+					      300000000, 400000000, 600000000,
+					      700000000 };
 
 static struct sys_clk_info_t sys_clk_info;
 static int clk_scmi_dsu_set_rate(rk_scmi_clock_t *clock, unsigned long rate);
@@ -324,8 +297,7 @@ static int clk_cpul_set_rate(unsigned long rate, enum pll_type_sel type)
 		mmio_write_32(LITCOREGRF_BASE + RK3588_CPUL_PVTPLL_CON0_H,
 			      0x003f0000 | pvtpll->length);
 		/* set cal cnt = 24, T = 1us */
-		mmio_write_32(LITCOREGRF_BASE + RK3588_CPUL_PVTPLL_CON1,
-			      0x18);
+		mmio_write_32(LITCOREGRF_BASE + RK3588_CPUL_PVTPLL_CON1, 0x18);
 		/* enable pvtpll */
 		mmio_write_32(LITCOREGRF_BASE + RK3588_CPUL_PVTPLL_CON0_L,
 			      0x00020002);
@@ -349,12 +321,9 @@ static int clk_cpul_set_rate(unsigned long rate, enum pll_type_sel type)
 	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(7),
 		      CLKDIV_5BITS_SHF(div, 0) | CLKDIV_5BITS_SHF(div, 7));
 	/* set corel mux gpll */
-	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(5),
-		      CPUL_CLK_PATH_NOR_GPLL);
-	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(6),
-		      CPUL_CLK_PATH_LPLL);
-	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(7),
-		      CPUL_CLK_PATH_LPLL);
+	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(5), CPUL_CLK_PATH_NOR_GPLL);
+	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(6), CPUL_CLK_PATH_LPLL);
+	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(7), CPUL_CLK_PATH_LPLL);
 
 	return 0;
 }
@@ -381,24 +350,23 @@ static unsigned long rk3588_lpll_get_rate(void)
 	uint64_t rate64 = 24000000, postdiv;
 	int mode;
 
-	mode = (mmio_read_32(DSUCRU_BASE + CRU_CLKSEL_CON(5)) >> 14) &
-	       0x3;
+	mode = (mmio_read_32(DSUCRU_BASE + CRU_CLKSEL_CON(5)) >> 14) & 0x3;
 
 	if (mode == 0)
 		return rate64;
 
 	m = (mmio_read_32(DSUCRU_BASE + CRU_PLL_CON(16)) >>
-		 CRU_PLLCON0_M_SHIFT) &
-		CRU_PLLCON0_M_MASK;
+	     CRU_PLLCON0_M_SHIFT) &
+	    CRU_PLLCON0_M_MASK;
 	p = (mmio_read_32(DSUCRU_BASE + CRU_PLL_CON(17)) >>
-		    CRU_PLLCON1_P_SHIFT) &
-		   CRU_PLLCON1_P_MASK;
+	     CRU_PLLCON1_P_SHIFT) &
+	    CRU_PLLCON1_P_MASK;
 	s = (mmio_read_32(DSUCRU_BASE + CRU_PLL_CON(17)) >>
-		  CRU_PLLCON1_S_SHIFT) &
-		 CRU_PLLCON1_S_MASK;
+	     CRU_PLLCON1_S_SHIFT) &
+	    CRU_PLLCON1_S_MASK;
 	k = (mmio_read_32(DSUCRU_BASE + CRU_PLL_CON(18)) >>
-		    CRU_PLLCON2_K_SHIFT) &
-		   CRU_PLLCON2_K_MASK;
+	     CRU_PLLCON2_K_SHIFT) &
+	    CRU_PLLCON2_K_MASK;
 
 	rate64 *= m;
 	rate64 = rate64 / p;
@@ -460,7 +428,7 @@ static void clk_scmi_b0pll_disable(void)
 	/* set coreb01 mux gpll */
 	mmio_write_32(BIGCORE0CRU_BASE + CRU_CLKSEL_CON(0),
 		      CPUB01_CLK_PATH_NOR_GPLL);
-	 /* pll enter slow mode */
+	/* pll enter slow mode */
 	mmio_write_32(BIGCORE0CRU_BASE + CRU_MODE_CON0, CPU_PLL_PATH_SLOWMODE);
 	/* set pll power down */
 	mmio_write_32(BIGCORE0CRU_BASE + CRU_PLL_CON(1), CRU_PLL_POWER_DOWN);
@@ -493,8 +461,7 @@ static int clk_cpub01_set_rate(unsigned long rate, enum pll_type_sel type)
 		mmio_write_32(BIGCORE0GRF_BASE + RK3588_CPUB_PVTPLL_CON0_H,
 			      0x003f0000 | pvtpll->length);
 		/* set cal cnt = 24, T = 1us */
-		mmio_write_32(BIGCORE0GRF_BASE + RK3588_CPUB_PVTPLL_CON1,
-			      0x18);
+		mmio_write_32(BIGCORE0GRF_BASE + RK3588_CPUB_PVTPLL_CON1, 0x18);
 		/* enable pvtpll */
 		mmio_write_32(BIGCORE0GRF_BASE + RK3588_CPUB_PVTPLL_CON0_L,
 			      0x00020002);
@@ -551,24 +518,23 @@ static unsigned long rk3588_b0pll_get_rate(void)
 	uint64_t rate64 = 24000000, postdiv;
 	int mode;
 
-	mode = (mmio_read_32(BIGCORE0CRU_BASE + CRU_CLKSEL_CON(0)) >> 6) &
-	       0x3;
+	mode = (mmio_read_32(BIGCORE0CRU_BASE + CRU_CLKSEL_CON(0)) >> 6) & 0x3;
 
 	if (mode == 0)
 		return rate64;
 
 	m = (mmio_read_32(BIGCORE0CRU_BASE + CRU_PLL_CON(0)) >>
-		 CRU_PLLCON0_M_SHIFT) &
-		CRU_PLLCON0_M_MASK;
+	     CRU_PLLCON0_M_SHIFT) &
+	    CRU_PLLCON0_M_MASK;
 	p = (mmio_read_32(BIGCORE0CRU_BASE + CRU_PLL_CON(1)) >>
-		    CRU_PLLCON1_P_SHIFT) &
-		   CRU_PLLCON1_P_MASK;
+	     CRU_PLLCON1_P_SHIFT) &
+	    CRU_PLLCON1_P_MASK;
 	s = (mmio_read_32(BIGCORE0CRU_BASE + CRU_PLL_CON(1)) >>
-		  CRU_PLLCON1_S_SHIFT) &
-		 CRU_PLLCON1_S_MASK;
+	     CRU_PLLCON1_S_SHIFT) &
+	    CRU_PLLCON1_S_MASK;
 	k = (mmio_read_32(BIGCORE0CRU_BASE + CRU_PLL_CON(2)) >>
-		    CRU_PLLCON2_K_SHIFT) &
-		   CRU_PLLCON2_K_MASK;
+	     CRU_PLLCON2_K_SHIFT) &
+	    CRU_PLLCON2_K_MASK;
 
 	rate64 *= m;
 	rate64 = rate64 / p;
@@ -629,7 +595,7 @@ static void clk_scmi_b1pll_disable(void)
 	/* set coreb23 mux gpll */
 	mmio_write_32(BIGCORE1CRU_BASE + CRU_CLKSEL_CON(0),
 		      CPUB01_CLK_PATH_NOR_GPLL);
-	 /* pll enter slow mode */
+	/* pll enter slow mode */
 	mmio_write_32(BIGCORE1CRU_BASE + CRU_MODE_CON0, CPU_PLL_PATH_SLOWMODE);
 	/* set pll power down */
 	mmio_write_32(BIGCORE1CRU_BASE + CRU_PLL_CON(9), CRU_PLL_POWER_DOWN);
@@ -662,8 +628,7 @@ static int clk_cpub23_set_rate(unsigned long rate, enum pll_type_sel type)
 		mmio_write_32(BIGCORE1GRF_BASE + RK3588_CPUB_PVTPLL_CON0_H,
 			      0x003f0000 | pvtpll->length);
 		/* set cal cnt = 24, T = 1us */
-		mmio_write_32(BIGCORE1GRF_BASE + RK3588_CPUB_PVTPLL_CON1,
-			      0x18);
+		mmio_write_32(BIGCORE1GRF_BASE + RK3588_CPUB_PVTPLL_CON1, 0x18);
 		/* enable pvtpll */
 		mmio_write_32(BIGCORE1GRF_BASE + RK3588_CPUB_PVTPLL_CON0_L,
 			      0x00020002);
@@ -720,24 +685,23 @@ static unsigned long rk3588_b1pll_get_rate(void)
 	uint64_t rate64 = 24000000, postdiv;
 	int mode;
 
-	mode = (mmio_read_32(BIGCORE1CRU_BASE + CRU_CLKSEL_CON(0)) >> 6) &
-	       0x3;
+	mode = (mmio_read_32(BIGCORE1CRU_BASE + CRU_CLKSEL_CON(0)) >> 6) & 0x3;
 
 	if (mode == 0)
 		return rate64;
 
 	m = (mmio_read_32(BIGCORE1CRU_BASE + CRU_PLL_CON(8)) >>
-		 CRU_PLLCON0_M_SHIFT) &
-		CRU_PLLCON0_M_MASK;
+	     CRU_PLLCON0_M_SHIFT) &
+	    CRU_PLLCON0_M_MASK;
 	p = (mmio_read_32(BIGCORE1CRU_BASE + CRU_PLL_CON(9)) >>
-		    CRU_PLLCON1_P_SHIFT) &
-		   CRU_PLLCON1_P_MASK;
+	     CRU_PLLCON1_P_SHIFT) &
+	    CRU_PLLCON1_P_MASK;
 	s = (mmio_read_32(BIGCORE1CRU_BASE + CRU_PLL_CON(9)) >>
-		  CRU_PLLCON1_S_SHIFT) &
-		 CRU_PLLCON1_S_MASK;
+	     CRU_PLLCON1_S_SHIFT) &
+	    CRU_PLLCON1_S_MASK;
 	k = (mmio_read_32(BIGCORE1CRU_BASE + CRU_PLL_CON(10)) >>
-		    CRU_PLLCON2_K_SHIFT) &
-		   CRU_PLLCON2_K_MASK;
+	     CRU_PLLCON2_K_SHIFT) &
+	    CRU_PLLCON2_K_MASK;
 
 	rate64 *= m;
 	rate64 = rate64 / p;
@@ -823,11 +787,9 @@ static void clk_scmi_lpll_disable(void)
 		return;
 
 	/* set corel mux gpll */
-	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(5),
-		      CPUL_CLK_PATH_NOR_GPLL);
+	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(5), CPUL_CLK_PATH_NOR_GPLL);
 	/* set dsu mux gpll */
-	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(0),
-		      SCLK_DSU_PATH_NOR_GPLL);
+	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(0), SCLK_DSU_PATH_NOR_GPLL);
 	/* pll enter slow mode */
 	mmio_write_32(DSUCRU_BASE + CRU_MODE_CON0, CPU_PLL_PATH_SLOWMODE);
 	/* set pll power down */
@@ -852,8 +814,7 @@ static int clk_dsu_set_rate(unsigned long rate, enum pll_type_sel type)
 	/* set pvtpll */
 	if (PVTPLL_NEED(type, pvtpll->length)) {
 		/* set clock gating interval */
-		mmio_write_32(DSUGRF_BASE + RK3588_DSU_PVTPLL_CON2,
-			      0x00040000);
+		mmio_write_32(DSUGRF_BASE + RK3588_DSU_PVTPLL_CON2, 0x00040000);
 		/* set ring sel */
 		mmio_write_32(DSUGRF_BASE + RK3588_DSU_PVTPLL_CON0_L,
 			      0x07000000 | (pvtpll->ring_sel << 8));
@@ -861,8 +822,7 @@ static int clk_dsu_set_rate(unsigned long rate, enum pll_type_sel type)
 		mmio_write_32(DSUGRF_BASE + RK3588_DSU_PVTPLL_CON0_H,
 			      0x003f0000 | pvtpll->length);
 		/* set cal cnt = 24, T = 1us */
-		mmio_write_32(DSUGRF_BASE + RK3588_DSU_PVTPLL_CON1,
-			      0x18);
+		mmio_write_32(DSUGRF_BASE + RK3588_DSU_PVTPLL_CON1, 0x18);
 		/* enable pvtpll */
 		mmio_write_32(DSUGRF_BASE + RK3588_DSU_PVTPLL_CON0_L,
 			      0x00020002);
@@ -881,10 +841,8 @@ static int clk_dsu_set_rate(unsigned long rate, enum pll_type_sel type)
 	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(0),
 		      CLKDIV_5BITS_SHF(div, 7));
 	/* set dsu mux gpll */
-	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(0),
-		      SCLK_DSU_PATH_NOR_GPLL);
-	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(1),
-		      SCLK_DSU_PATH_NOR_PLL);
+	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(0), SCLK_DSU_PATH_NOR_GPLL);
+	mmio_write_32(DSUCRU_BASE + CRU_CLKSEL_CON(1), SCLK_DSU_PATH_NOR_PLL);
 
 out:
 	clk_scmi_lpll_disable();
@@ -954,8 +912,7 @@ static int clk_gpu_set_rate(unsigned long rate, enum pll_type_sel type)
 
 	if (PVTPLL_NEED(type, pvtpll->length)) {
 		/* set clock gating interval */
-		mmio_write_32(GPUGRF_BASE + RK3588_GPU_PVTPLL_CON2,
-			      0x00040000);
+		mmio_write_32(GPUGRF_BASE + RK3588_GPU_PVTPLL_CON2, 0x00040000);
 		/* set ring sel */
 		mmio_write_32(GPUGRF_BASE + RK3588_GPU_PVTPLL_CON0_L,
 			      0x07000000 | (pvtpll->ring_sel << 8));
@@ -963,8 +920,7 @@ static int clk_gpu_set_rate(unsigned long rate, enum pll_type_sel type)
 		mmio_write_32(GPUGRF_BASE + RK3588_GPU_PVTPLL_CON0_H,
 			      0x003f0000 | pvtpll->length);
 		/* set cal cnt = 24, T = 1us */
-		mmio_write_32(GPUGRF_BASE + RK3588_GPU_PVTPLL_CON1,
-			      0x18);
+		mmio_write_32(GPUGRF_BASE + RK3588_GPU_PVTPLL_CON1, 0x18);
 		/* enable pvtpll */
 		mmio_write_32(GPUGRF_BASE + RK3588_GPU_PVTPLL_CON0_L,
 			      0x00020002);
@@ -982,10 +938,8 @@ static int clk_gpu_set_rate(unsigned long rate, enum pll_type_sel type)
 	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(158),
 		      CLKDIV_5BITS_SHF(div - 1, 0));
 	/* set gpu mux gpll */
-	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(158),
-		      GPU_CLK_PATH_NOR_GPLL);
-	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(158),
-		      GPU_CLK_PATH_NOR_PLL);
+	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(158), GPU_CLK_PATH_NOR_GPLL);
+	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(158), GPU_CLK_PATH_NOR_PLL);
 
 	return 0;
 }
@@ -1053,8 +1007,7 @@ static int clk_npu_set_rate(unsigned long rate, enum pll_type_sel type)
 
 	if (PVTPLL_NEED(type, pvtpll->length)) {
 		/* set clock gating interval */
-		mmio_write_32(NPUGRF_BASE + RK3588_NPU_PVTPLL_CON2,
-			      0x00040000);
+		mmio_write_32(NPUGRF_BASE + RK3588_NPU_PVTPLL_CON2, 0x00040000);
 		/* set ring sel */
 		mmio_write_32(NPUGRF_BASE + RK3588_NPU_PVTPLL_CON0_L,
 			      0x07000000 | (pvtpll->ring_sel << 8));
@@ -1062,8 +1015,7 @@ static int clk_npu_set_rate(unsigned long rate, enum pll_type_sel type)
 		mmio_write_32(NPUGRF_BASE + RK3588_NPU_PVTPLL_CON0_H,
 			      0x003f0000 | pvtpll->length);
 		/* set cal cnt = 24, T = 1us */
-		mmio_write_32(NPUGRF_BASE + RK3588_NPU_PVTPLL_CON1,
-			      0x18);
+		mmio_write_32(NPUGRF_BASE + RK3588_NPU_PVTPLL_CON1, 0x18);
 		/* enable pvtpll */
 		mmio_write_32(NPUGRF_BASE + RK3588_NPU_PVTPLL_CON0_L,
 			      0x00020002);
@@ -1081,10 +1033,8 @@ static int clk_npu_set_rate(unsigned long rate, enum pll_type_sel type)
 	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(73),
 		      CLKDIV_5BITS_SHF(div - 1, 2));
 	/* set npu mux gpll */
-	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(73),
-		      NPU_CLK_PATH_NOR_GPLL);
-	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(74),
-		      NPU_CLK_PATH_NOR_PLL);
+	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(73), NPU_CLK_PATH_NOR_GPLL);
+	mmio_write_32(CRU_BASE + CRU_CLKSEL_CON(74), NPU_CLK_PATH_NOR_PLL);
 
 	return 0;
 }
@@ -1126,8 +1076,7 @@ static int clk_scmi_sbus_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
 	int div;
 
 	if (rate == OSC_HZ) {
-		mmio_write_32(BUSSCRU_BASE + CRU_CLKSEL_CON(0),
-			      WMSK_BIT(11));
+		mmio_write_32(BUSSCRU_BASE + CRU_CLKSEL_CON(0), WMSK_BIT(11));
 		return 0;
 	}
 
@@ -1151,10 +1100,10 @@ static unsigned long clk_scmi_pclk_sbus_get_rate(rk_scmi_clock_t *clock)
 	div = mmio_read_32(BUSSCRU_BASE + CRU_CLKSEL_CON(0));
 	div = div & 0x001f;
 	return SPLL_RATE / (div + 1);
-
 }
 
-static int clk_scmi_pclk_sbus_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_pclk_sbus_set_rate(rk_scmi_clock_t *clock,
+				       unsigned long rate)
 {
 	int div;
 
@@ -1187,7 +1136,8 @@ static unsigned long clk_scmi_cclk_sdmmc_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_cclk_sdmmc_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_cclk_sdmmc_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	int div;
 
@@ -1195,17 +1145,17 @@ static int clk_scmi_cclk_sdmmc_set_rate(rk_scmi_clock_t *clock, unsigned long ra
 		div = DIV_ROUND_UP(OSC_HZ, rate);
 		mmio_write_32(SCRU_BASE + CRU_CLKSEL_CON(3),
 			      CLKDIV_6BITS_SHF(div - 1, 6) |
-			      BITS_WITH_WMASK(2U, 0x3U, 12));
+				      BITS_WITH_WMASK(2U, 0x3U, 12));
 	} else if ((SPLL_RATE % rate) == 0) {
 		div = DIV_ROUND_UP(SPLL_RATE, rate);
 		mmio_write_32(SCRU_BASE + CRU_CLKSEL_CON(3),
 			      CLKDIV_6BITS_SHF(div - 1, 6) |
-			      BITS_WITH_WMASK(1U, 0x3U, 12));
+				      BITS_WITH_WMASK(1U, 0x3U, 12));
 	} else {
 		div = DIV_ROUND_UP(GPLL_RATE, rate);
 		mmio_write_32(SCRU_BASE + CRU_CLKSEL_CON(3),
 			      CLKDIV_6BITS_SHF(div - 1, 6) |
-			      BITS_WITH_WMASK(0U, 0x3U, 12));
+				      BITS_WITH_WMASK(0U, 0x3U, 12));
 	}
 
 	return 0;
@@ -1232,7 +1182,8 @@ static unsigned long clk_scmi_dclk_sdmmc_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_dclk_sdmmc_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_dclk_sdmmc_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	int div;
 
@@ -1240,12 +1191,12 @@ static int clk_scmi_dclk_sdmmc_set_rate(rk_scmi_clock_t *clock, unsigned long ra
 		div = DIV_ROUND_UP(SPLL_RATE, rate);
 		mmio_write_32(SCRU_BASE + CRU_CLKSEL_CON(3),
 			      CLKDIV_5BITS_SHF(div - 1, 0) |
-			      BITS_WITH_WMASK(1U, 0x1U, 5));
+				      BITS_WITH_WMASK(1U, 0x1U, 5));
 	} else {
 		div = DIV_ROUND_UP(GPLL_RATE, rate);
 		mmio_write_32(SCRU_BASE + CRU_CLKSEL_CON(3),
 			      CLKDIV_5BITS_SHF(div - 1, 0) |
-			      BITS_WITH_WMASK(0U, 0x1U, 5));
+				      BITS_WITH_WMASK(0U, 0x1U, 5));
 	}
 	return 0;
 }
@@ -1276,7 +1227,8 @@ static unsigned long clk_scmi_aclk_secure_ns_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_aclk_secure_ns_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_aclk_secure_ns_set_rate(rk_scmi_clock_t *clock,
+					    unsigned long rate)
 {
 	uint32_t src;
 
@@ -1295,7 +1247,8 @@ static int clk_scmi_aclk_secure_ns_set_rate(rk_scmi_clock_t *clock, unsigned lon
 	return 0;
 }
 
-static int clk_scmi_aclk_secure_ns_set_status(rk_scmi_clock_t *clock, bool status)
+static int clk_scmi_aclk_secure_ns_set_status(rk_scmi_clock_t *clock,
+					      bool status)
 {
 	return 0;
 }
@@ -1320,7 +1273,8 @@ static unsigned long clk_scmi_hclk_secure_ns_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_hclk_secure_ns_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_hclk_secure_ns_set_rate(rk_scmi_clock_t *clock,
+					    unsigned long rate)
 {
 	uint32_t src;
 
@@ -1338,7 +1292,8 @@ static int clk_scmi_hclk_secure_ns_set_rate(rk_scmi_clock_t *clock, unsigned lon
 	return 0;
 }
 
-static int clk_scmi_hclk_secure_ns_set_status(rk_scmi_clock_t *clock, bool status)
+static int clk_scmi_hclk_secure_ns_set_status(rk_scmi_clock_t *clock,
+					      bool status)
 {
 	return 0;
 }
@@ -1375,7 +1330,8 @@ static unsigned long clk_scmi_keyladder_core_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_keyladder_core_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_keyladder_core_set_rate(rk_scmi_clock_t *clock,
+					    unsigned long rate)
 {
 	uint32_t src;
 
@@ -1393,7 +1349,8 @@ static int clk_scmi_keyladder_core_set_rate(rk_scmi_clock_t *clock, unsigned lon
 	return 0;
 }
 
-static int clk_scmi_keyladder_core_set_status(rk_scmi_clock_t *clock, bool status)
+static int clk_scmi_keyladder_core_set_status(rk_scmi_clock_t *clock,
+					      bool status)
 {
 	mmio_write_32(SCRU_BASE + CRU_CLKGATE_CON(1),
 		      BITS_WITH_WMASK(!status, 0x1U, 9));
@@ -1420,7 +1377,8 @@ static unsigned long clk_scmi_keyladder_rng_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_keyladder_rng_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_keyladder_rng_set_rate(rk_scmi_clock_t *clock,
+					   unsigned long rate)
 {
 	uint32_t src;
 
@@ -1438,7 +1396,8 @@ static int clk_scmi_keyladder_rng_set_rate(rk_scmi_clock_t *clock, unsigned long
 	return 0;
 }
 
-static int clk_scmi_keyladder_rng_set_status(rk_scmi_clock_t *clock, bool status)
+static int clk_scmi_keyladder_rng_set_status(rk_scmi_clock_t *clock,
+					     bool status)
 {
 	mmio_write_32(SCRU_BASE + CRU_CLKGATE_CON(1),
 		      BITS_WITH_WMASK(!status, 0x1U, 10));
@@ -1465,7 +1424,8 @@ static unsigned long clk_scmi_aclk_secure_s_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_aclk_secure_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_aclk_secure_s_set_rate(rk_scmi_clock_t *clock,
+					   unsigned long rate)
 {
 	uint32_t src;
 
@@ -1483,7 +1443,8 @@ static int clk_scmi_aclk_secure_s_set_rate(rk_scmi_clock_t *clock, unsigned long
 	return 0;
 }
 
-static int clk_scmi_aclk_secure_s_set_status(rk_scmi_clock_t *clock, bool status)
+static int clk_scmi_aclk_secure_s_set_status(rk_scmi_clock_t *clock,
+					     bool status)
 {
 	return 0;
 }
@@ -1508,7 +1469,8 @@ static unsigned long clk_scmi_hclk_secure_s_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_hclk_secure_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_hclk_secure_s_set_rate(rk_scmi_clock_t *clock,
+					   unsigned long rate)
 {
 	uint32_t src;
 
@@ -1526,7 +1488,8 @@ static int clk_scmi_hclk_secure_s_set_rate(rk_scmi_clock_t *clock, unsigned long
 	return 0;
 }
 
-static int clk_scmi_hclk_secure_s_set_status(rk_scmi_clock_t *clock, bool status)
+static int clk_scmi_hclk_secure_s_set_status(rk_scmi_clock_t *clock,
+					     bool status)
 {
 	return 0;
 }
@@ -1549,7 +1512,8 @@ static unsigned long clk_scmi_pclk_secure_s_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_pclk_secure_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_pclk_secure_s_set_rate(rk_scmi_clock_t *clock,
+					   unsigned long rate)
 {
 	uint32_t src;
 
@@ -1565,7 +1529,8 @@ static int clk_scmi_pclk_secure_s_set_rate(rk_scmi_clock_t *clock, unsigned long
 	return 0;
 }
 
-static int clk_scmi_pclk_secure_s_set_status(rk_scmi_clock_t *clock, bool status)
+static int clk_scmi_pclk_secure_s_set_status(rk_scmi_clock_t *clock,
+					     bool status)
 {
 	return 0;
 }
@@ -1590,7 +1555,8 @@ static unsigned long clk_scmi_crypto_rng_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_crypto_rng_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_crypto_rng_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	uint32_t src;
 
@@ -1636,7 +1602,8 @@ static unsigned long clk_scmi_crypto_core_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_crypto_core_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_crypto_core_set_rate(rk_scmi_clock_t *clock,
+					 unsigned long rate)
 {
 	uint32_t src;
 
@@ -1682,7 +1649,8 @@ static unsigned long clk_scmi_crypto_pka_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_crypto_pka_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_crypto_pka_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	uint32_t src;
 
@@ -1781,7 +1749,8 @@ static unsigned long clk_scmi_crypto_rng_s_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_crypto_rng_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_crypto_rng_s_set_rate(rk_scmi_clock_t *clock,
+					  unsigned long rate)
 {
 	uint32_t src;
 
@@ -1827,7 +1796,8 @@ static unsigned long clk_scmi_crypto_core_s_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_crypto_core_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_crypto_core_s_set_rate(rk_scmi_clock_t *clock,
+					   unsigned long rate)
 {
 	uint32_t src;
 
@@ -1845,7 +1815,8 @@ static int clk_scmi_crypto_core_s_set_rate(rk_scmi_clock_t *clock, unsigned long
 	return 0;
 }
 
-static int clk_scmi_crypto_core_s_set_status(rk_scmi_clock_t *clock, bool status)
+static int clk_scmi_crypto_core_s_set_status(rk_scmi_clock_t *clock,
+					     bool status)
 {
 	mmio_write_32(SCRU_BASE + CRU_CLKGATE_CON(1),
 		      BITS_WITH_WMASK(!status, 0x1U, 4));
@@ -1873,7 +1844,8 @@ static unsigned long clk_scmi_crypto_pka_s_get_rate(rk_scmi_clock_t *clock)
 	}
 }
 
-static int clk_scmi_crypto_pka_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_crypto_pka_s_set_rate(rk_scmi_clock_t *clock,
+					  unsigned long rate)
 {
 	uint32_t src;
 
@@ -1904,7 +1876,8 @@ static unsigned long clk_scmi_a_crypto_s_get_rate(rk_scmi_clock_t *clock)
 	return clk_scmi_aclk_secure_s_get_rate(clock);
 }
 
-static int clk_scmi_a_crypto_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_a_crypto_s_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	return clk_scmi_aclk_secure_s_set_rate(clock, rate);
 }
@@ -1922,7 +1895,8 @@ static unsigned long clk_scmi_h_crypto_s_get_rate(rk_scmi_clock_t *clock)
 	return clk_scmi_hclk_secure_s_get_rate(clock);
 }
 
-static int clk_scmi_h_crypto_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_h_crypto_s_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	return clk_scmi_hclk_secure_s_set_rate(clock, rate);
 }
@@ -1940,7 +1914,8 @@ static unsigned long clk_scmi_p_crypto_s_get_rate(rk_scmi_clock_t *clock)
 	return clk_scmi_pclk_secure_s_get_rate(clock);
 }
 
-static int clk_scmi_p_crypto_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_p_crypto_s_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	return clk_scmi_pclk_secure_s_set_rate(clock, rate);
 }
@@ -1958,7 +1933,8 @@ static unsigned long clk_scmi_a_keylad_s_get_rate(rk_scmi_clock_t *clock)
 	return clk_scmi_aclk_secure_s_get_rate(clock);
 }
 
-static int clk_scmi_a_keylad_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_a_keylad_s_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	return clk_scmi_aclk_secure_s_set_rate(clock, rate);
 }
@@ -1976,7 +1952,8 @@ static unsigned long clk_scmi_h_keylad_s_get_rate(rk_scmi_clock_t *clock)
 	return clk_scmi_hclk_secure_s_get_rate(clock);
 }
 
-static int clk_scmi_h_keylad_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_h_keylad_s_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	return clk_scmi_hclk_secure_s_set_rate(clock, rate);
 }
@@ -1994,7 +1971,8 @@ static unsigned long clk_scmi_p_keylad_s_get_rate(rk_scmi_clock_t *clock)
 	return clk_scmi_pclk_secure_s_get_rate(clock);
 }
 
-static int clk_scmi_p_keylad_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_p_keylad_s_set_rate(rk_scmi_clock_t *clock,
+					unsigned long rate)
 {
 	return clk_scmi_pclk_secure_s_set_rate(clock, rate);
 }
@@ -2030,7 +2008,8 @@ static unsigned long clk_scmi_h_trng_s_get_rate(rk_scmi_clock_t *clock)
 	return clk_scmi_hclk_secure_s_get_rate(clock);
 }
 
-static int clk_scmi_h_trng_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_h_trng_s_set_rate(rk_scmi_clock_t *clock,
+				      unsigned long rate)
 {
 	return clk_scmi_hclk_secure_s_set_rate(clock, rate);
 }
@@ -2048,7 +2027,8 @@ static unsigned long clk_scmi_p_otpc_s_get_rate(rk_scmi_clock_t *clock)
 	return clk_scmi_pclk_secure_s_get_rate(clock);
 }
 
-static int clk_scmi_p_otpc_s_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
+static int clk_scmi_p_otpc_s_set_rate(rk_scmi_clock_t *clock,
+				      unsigned long rate)
 {
 	return clk_scmi_pclk_secure_s_set_rate(clock, rate);
 }
@@ -2338,46 +2318,118 @@ static const struct rk_clk_ops clk_scmi_otpc_arb_ops = {
 };
 
 rk_scmi_clock_t clock_table[] = {
-	RK3588_SCMI_CLOCK(SCMI_CLK_CPUL, "scmi_clk_cpul", &clk_scmi_cpul_ops, rk3588_cpul_rates, ARRAY_SIZE(rk3588_cpul_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_CLK_DSU, "scmi_clk_dsu", &clk_scmi_dsu_ops, rk3588_cpul_rates, ARRAY_SIZE(rk3588_cpul_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_CLK_CPUB01, "scmi_clk_cpub01", &clk_scmi_cpub01_ops, rk3588_cpub_rates, ARRAY_SIZE(rk3588_cpub_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_CLK_CPUB23, "scmi_clk_cpub23", &clk_scmi_cpub23_ops, rk3588_cpub_rates, ARRAY_SIZE(rk3588_cpub_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_CLK_CPUL, "scmi_clk_cpul", &clk_scmi_cpul_ops,
+			  rk3588_cpul_rates, ARRAY_SIZE(rk3588_cpul_rates),
+			  false),
+	RK3588_SCMI_CLOCK(SCMI_CLK_DSU, "scmi_clk_dsu", &clk_scmi_dsu_ops,
+			  rk3588_cpul_rates, ARRAY_SIZE(rk3588_cpul_rates),
+			  false),
+	RK3588_SCMI_CLOCK(SCMI_CLK_CPUB01, "scmi_clk_cpub01",
+			  &clk_scmi_cpub01_ops, rk3588_cpub_rates,
+			  ARRAY_SIZE(rk3588_cpub_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_CLK_CPUB23, "scmi_clk_cpub23",
+			  &clk_scmi_cpub23_ops, rk3588_cpub_rates,
+			  ARRAY_SIZE(rk3588_cpub_rates), false),
 	RK3588_SCMI_CLOCK(SCMI_CLK_DDR, "scmi_clk_ddr", NULL, NULL, 0, false),
-	RK3588_SCMI_CLOCK(SCMI_CLK_GPU, "scmi_clk_gpu", &clk_scmi_gpu_ops, rk3588_gpu_rates, ARRAY_SIZE(rk3588_gpu_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_CLK_NPU, "scmi_clk_npu", &clk_scmi_npu_ops, rk3588_gpu_rates, ARRAY_SIZE(rk3588_gpu_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_CLK_SBUS, "scmi_clk_sbus", &clk_scmi_sbus_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_PCLK_SBUS, "scmi_pclk_sbus", &clk_scmi_pclk_sbus_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_CCLK_SD, "scmi_cclk_sd", &clk_scmi_cclk_sdmmc_ops, rk3588_sdmmc_rates, ARRAY_SIZE(rk3588_sdmmc_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_DCLK_SD, "scmi_dclk_sd", &clk_scmi_dclk_sdmmc_ops, rk3588_sdmmc_rates, ARRAY_SIZE(rk3588_sdmmc_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_ACLK_SECURE_NS, "scmi_aclk_se_ns", &clk_scmi_aclk_secure_ns_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_HCLK_SECURE_NS, "scmi_hclk_se_ns", &clk_scmi_hclk_secure_ns_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_TCLK_WDT, "scmi_tclk_wdt", &clk_scmi_tclk_wdt_ops, NULL, 0, false),
-	RK3588_SCMI_CLOCK(SCMI_KEYLADDER_CORE, "scmi_keylad_c", &clk_scmi_keyladder_core_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_KEYLADDER_RNG, "scmi_keylad_r", &clk_scmi_keyladder_rng_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_ACLK_SECURE_S, "scmi_aclk_se_s", &clk_scmi_aclk_secure_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_HCLK_SECURE_S, "scmi_hclk_se_s", &clk_scmi_hclk_secure_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_PCLK_SECURE_S, "scmi_pclk_se_s", &clk_scmi_pclk_secure_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_CRYPTO_RNG, "scmi_crypto_r", &clk_scmi_crypto_rng_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_CRYPTO_CORE, "scmi_crypto_c", &clk_scmi_crypto_core_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_CRYPTO_PKA, "scmi_crypto_p", &clk_scmi_crypto_pka_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_SPLL, "scmi_spll", &clk_scmi_spll_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), false),
-	RK3588_SCMI_CLOCK(SCMI_HCLK_SD, "scmi_hclk_sd", &clk_scmi_hclk_sd_ops, NULL, 0, false),
-	RK3588_SCMI_CLOCK(SCMI_CRYPTO_RNG_S, "scmi_crypto_r_s", &clk_scmi_crypto_rng_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_CRYPTO_CORE_S, "scmi_crypto_c_s", &clk_scmi_crypto_core_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_CRYPTO_PKA_S, "scmi_crypto_p_s", &clk_scmi_crypto_pka_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_A_CRYPTO_S, "scmi_a_crypto_s", &clk_scmi_a_crypto_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_H_CRYPTO_S, "scmi_h_crypto_s", &clk_scmi_h_crypto_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_P_CRYPTO_S, "scmi_p_crypto_s", &clk_scmi_p_crypto_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_A_KEYLADDER_S, "scmi_a_keylad_s", &clk_scmi_a_keylad_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_H_KEYLADDER_S, "scmi_h_keylad_s", &clk_scmi_h_keylad_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_P_KEYLADDER_S, "scmi_p_keylad_s", &clk_scmi_p_keylad_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_TRNG_S, "scmi_trng_s", &clk_scmi_trng_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_H_TRNG_S, "scmi_h_trng_s", &clk_scmi_h_trng_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_P_OTPC_S, "scmi_p_otpc_s", &clk_scmi_p_otpc_s_ops, rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates), true),
-	RK3588_SCMI_CLOCK(SCMI_OTPC_S, "scmi_otpc_s", &clk_scmi_otpc_s_ops, NULL, 0, true),
-	RK3588_SCMI_CLOCK(SCMI_OTP_PHY, "scmi_otp_phy", &clk_scmi_otp_phy_ops, NULL, 0, false),
-	RK3588_SCMI_CLOCK(SCMI_OTPC_AUTO_RD, "scmi_otpc_rd", &clk_scmi_otpc_rd_ops, NULL, 0, false),
-	RK3588_SCMI_CLOCK(SCMI_OTPC_ARB, "scmi_otpc_arb", &clk_scmi_otpc_arb_ops, NULL, 0, false),
+	RK3588_SCMI_CLOCK(SCMI_CLK_GPU, "scmi_clk_gpu", &clk_scmi_gpu_ops,
+			  rk3588_gpu_rates, ARRAY_SIZE(rk3588_gpu_rates),
+			  false),
+	RK3588_SCMI_CLOCK(SCMI_CLK_NPU, "scmi_clk_npu", &clk_scmi_npu_ops,
+			  rk3588_gpu_rates, ARRAY_SIZE(rk3588_gpu_rates),
+			  false),
+	RK3588_SCMI_CLOCK(SCMI_CLK_SBUS, "scmi_clk_sbus", &clk_scmi_sbus_ops,
+			  rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates),
+			  true),
+	RK3588_SCMI_CLOCK(SCMI_PCLK_SBUS, "scmi_pclk_sbus",
+			  &clk_scmi_pclk_sbus_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_CCLK_SD, "scmi_cclk_sd",
+			  &clk_scmi_cclk_sdmmc_ops, rk3588_sdmmc_rates,
+			  ARRAY_SIZE(rk3588_sdmmc_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_DCLK_SD, "scmi_dclk_sd",
+			  &clk_scmi_dclk_sdmmc_ops, rk3588_sdmmc_rates,
+			  ARRAY_SIZE(rk3588_sdmmc_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_ACLK_SECURE_NS, "scmi_aclk_se_ns",
+			  &clk_scmi_aclk_secure_ns_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_HCLK_SECURE_NS, "scmi_hclk_se_ns",
+			  &clk_scmi_hclk_secure_ns_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_TCLK_WDT, "scmi_tclk_wdt",
+			  &clk_scmi_tclk_wdt_ops, NULL, 0, false),
+	RK3588_SCMI_CLOCK(SCMI_KEYLADDER_CORE, "scmi_keylad_c",
+			  &clk_scmi_keyladder_core_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_KEYLADDER_RNG, "scmi_keylad_r",
+			  &clk_scmi_keyladder_rng_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_ACLK_SECURE_S, "scmi_aclk_se_s",
+			  &clk_scmi_aclk_secure_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_HCLK_SECURE_S, "scmi_hclk_se_s",
+			  &clk_scmi_hclk_secure_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_PCLK_SECURE_S, "scmi_pclk_se_s",
+			  &clk_scmi_pclk_secure_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_CRYPTO_RNG, "scmi_crypto_r",
+			  &clk_scmi_crypto_rng_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_CRYPTO_CORE, "scmi_crypto_c",
+			  &clk_scmi_crypto_core_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_CRYPTO_PKA, "scmi_crypto_p",
+			  &clk_scmi_crypto_pka_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), false),
+	RK3588_SCMI_CLOCK(SCMI_SPLL, "scmi_spll", &clk_scmi_spll_ops,
+			  rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates),
+			  false),
+	RK3588_SCMI_CLOCK(SCMI_HCLK_SD, "scmi_hclk_sd", &clk_scmi_hclk_sd_ops,
+			  NULL, 0, false),
+	RK3588_SCMI_CLOCK(SCMI_CRYPTO_RNG_S, "scmi_crypto_r_s",
+			  &clk_scmi_crypto_rng_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_CRYPTO_CORE_S, "scmi_crypto_c_s",
+			  &clk_scmi_crypto_core_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_CRYPTO_PKA_S, "scmi_crypto_p_s",
+			  &clk_scmi_crypto_pka_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_A_CRYPTO_S, "scmi_a_crypto_s",
+			  &clk_scmi_a_crypto_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_H_CRYPTO_S, "scmi_h_crypto_s",
+			  &clk_scmi_h_crypto_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_P_CRYPTO_S, "scmi_p_crypto_s",
+			  &clk_scmi_p_crypto_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_A_KEYLADDER_S, "scmi_a_keylad_s",
+			  &clk_scmi_a_keylad_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_H_KEYLADDER_S, "scmi_h_keylad_s",
+			  &clk_scmi_h_keylad_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_P_KEYLADDER_S, "scmi_p_keylad_s",
+			  &clk_scmi_p_keylad_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_TRNG_S, "scmi_trng_s", &clk_scmi_trng_s_ops,
+			  rk3588_sbus_rates, ARRAY_SIZE(rk3588_sbus_rates),
+			  true),
+	RK3588_SCMI_CLOCK(SCMI_H_TRNG_S, "scmi_h_trng_s",
+			  &clk_scmi_h_trng_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_P_OTPC_S, "scmi_p_otpc_s",
+			  &clk_scmi_p_otpc_s_ops, rk3588_sbus_rates,
+			  ARRAY_SIZE(rk3588_sbus_rates), true),
+	RK3588_SCMI_CLOCK(SCMI_OTPC_S, "scmi_otpc_s", &clk_scmi_otpc_s_ops,
+			  NULL, 0, true),
+	RK3588_SCMI_CLOCK(SCMI_OTP_PHY, "scmi_otp_phy", &clk_scmi_otp_phy_ops,
+			  NULL, 0, false),
+	RK3588_SCMI_CLOCK(SCMI_OTPC_AUTO_RD, "scmi_otpc_rd",
+			  &clk_scmi_otpc_rd_ops, NULL, 0, false),
+	RK3588_SCMI_CLOCK(SCMI_OTPC_ARB, "scmi_otpc_arb",
+			  &clk_scmi_otpc_arb_ops, NULL, 0, false),
 };
 
 size_t rockchip_scmi_clock_count(unsigned int agent_id __unused)
@@ -2436,10 +2488,8 @@ void rockchip_clock_init(void)
 	mmio_write_32(BIGCORE1CRU_BASE + CRU_CLKSEL_CON(0),
 		      CLKDIV_5BITS_SHF(0U, 1));
 
-	mmio_write_32(BIGCORE0CRU_BASE + CRU_CLKSEL_CON(2),
-		      CPUB_PCLK_PATH_50M);
-	mmio_write_32(BIGCORE1CRU_BASE + CRU_CLKSEL_CON(2),
-		      CPUB_PCLK_PATH_50M);
+	mmio_write_32(BIGCORE0CRU_BASE + CRU_CLKSEL_CON(2), CPUB_PCLK_PATH_50M);
+	mmio_write_32(BIGCORE1CRU_BASE + CRU_CLKSEL_CON(2), CPUB_PCLK_PATH_50M);
 
 	mmio_write_32(DSUCRU_BASE + DSUCRU_CLKSEL_CON(4),
 		      CLKDIV_5BITS_SHF(5U, 0));
@@ -2455,7 +2505,8 @@ void rockchip_clock_init(void)
 	sys_clk_info.cpub23_table = rk3588_cpub1_pvtpll_table;
 	sys_clk_info.cpub23_rate_count = ARRAY_SIZE(rk3588_cpub1_pvtpll_table);
 	memcpy(sys_clk_info.cpub23_table, sys_clk_info.cpub01_table,
-	       sys_clk_info.cpub01_rate_count * sizeof(*sys_clk_info.cpub01_table));
+	       sys_clk_info.cpub01_rate_count *
+		       sizeof(*sys_clk_info.cpub01_table));
 	sys_clk_info.gpu_table = rk3588_gpu_pvtpll_table;
 	sys_clk_info.gpu_rate_count = ARRAY_SIZE(rk3588_gpu_pvtpll_table);
 	sys_clk_info.npu_table = rk3588_npu_pvtpll_table;

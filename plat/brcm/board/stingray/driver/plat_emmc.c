@@ -6,9 +6,9 @@
 
 #include <stdint.h>
 
-#include <lib/mmio.h>
-
 #include <platform_def.h>
+
+#include <lib/mmio.h>
 
 #define ICFG_IPROC_IOPAD_CTRL_4 (IPROC_ROOT + 0x9c0)
 #define ICFG_IPROC_IOPAD_CTRL_5 (IPROC_ROOT + 0x9c4)

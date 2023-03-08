@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -13,24 +13,24 @@
 
 #include "mhu_v3_x.h"
 
-#define MHU_NOTIFY_VALUE	U(1234)
+#define MHU_NOTIFY_VALUE U(1234)
 
 #ifndef ALIGN_UP
-#define ALIGN_UP(num, align)	(((num) + ((align) - 1)) & ~((align) - 1))
+#define ALIGN_UP(num, align) (((num) + ((align) - 1)) & ~((align) - 1))
 #endif
 
 /*
  * MHUv3 Wrapper utility macros
  */
-#define IS_ALIGNED(val, align)	(val == ALIGN_UP(val, align))
+#define IS_ALIGNED(val, align) (val == ALIGN_UP(val, align))
 
 /*
  * MHU devices for host:
  * HSE: Host to Secure Enclave (sender device)
  * SEH: Secure Enclave to Host (receiver device)
  */
-struct mhu_v3_x_dev_t mhu_hse_dev = {0, MHU_V3_X_PBX_FRAME};
-struct mhu_v3_x_dev_t mhu_seh_dev = {0, MHU_V3_X_MBX_FRAME};
+struct mhu_v3_x_dev_t mhu_hse_dev = { 0, MHU_V3_X_PBX_FRAME };
+struct mhu_v3_x_dev_t mhu_seh_dev = { 0, MHU_V3_X_MBX_FRAME };
 
 /* MHUv3 driver error to MHUv3 wrapper error mapping */
 static enum mhu_error_t error_mapping_to_mhu_error_t(enum mhu_v3_x_error_t err)
@@ -56,8 +56,8 @@ static enum mhu_error_t error_mapping_to_mhu_error_t(enum mhu_v3_x_error_t err)
 	}
 }
 
-static enum mhu_error_t signal_and_wait_for_clear(
-	void *mhu_sender_dev, uint32_t value)
+static enum mhu_error_t signal_and_wait_for_clear(void *mhu_sender_dev,
+						  uint32_t value)
 {
 	enum mhu_v3_x_error_t err;
 	struct mhu_v3_x_dev_t *dev;
@@ -70,8 +70,8 @@ static enum mhu_error_t signal_and_wait_for_clear(
 		return MHU_ERR_INVALID_ARG;
 	}
 
-	err = mhu_v3_x_get_num_channel_implemented(dev,
-			MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
+	err = mhu_v3_x_get_num_channel_implemented(
+		dev, MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
 	if (err != MHU_V_3_X_ERR_NONE) {
 		return error_mapping_to_mhu_error_t(err);
 	}
@@ -101,8 +101,7 @@ static enum mhu_error_t signal_and_wait_for_clear(
 	return error_mapping_to_mhu_error_t(MHU_V_3_X_ERR_NONE);
 }
 
-static enum mhu_error_t wait_for_signal(
-	void *mhu_receiver_dev, uint32_t value)
+static enum mhu_error_t wait_for_signal(void *mhu_receiver_dev, uint32_t value)
 {
 	enum mhu_v3_x_error_t err;
 	struct mhu_v3_x_dev_t *dev;
@@ -115,8 +114,8 @@ static enum mhu_error_t wait_for_signal(
 		return MHU_ERR_INVALID_ARG;
 	}
 
-	err = mhu_v3_x_get_num_channel_implemented(dev,
-			MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
+	err = mhu_v3_x_get_num_channel_implemented(
+		dev, MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
 	if (err != MHU_V_3_X_ERR_NONE) {
 		return error_mapping_to_mhu_error_t(err);
 	}
@@ -131,8 +130,8 @@ static enum mhu_error_t wait_for_signal(
 	return error_mapping_to_mhu_error_t(err);
 }
 
-static enum mhu_error_t clear_and_wait_for_signal(
-	void *mhu_receiver_dev, uint32_t value)
+static enum mhu_error_t clear_and_wait_for_signal(void *mhu_receiver_dev,
+						  uint32_t value)
 {
 	enum mhu_v3_x_error_t err;
 	struct mhu_v3_x_dev_t *dev;
@@ -144,8 +143,8 @@ static enum mhu_error_t clear_and_wait_for_signal(
 		return MHU_ERR_INVALID_ARG;
 	}
 
-	err = mhu_v3_x_get_num_channel_implemented(dev,
-			MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
+	err = mhu_v3_x_get_num_channel_implemented(
+		dev, MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
 	if (err != MHU_V_3_X_ERR_NONE) {
 		return error_mapping_to_mhu_error_t(err);
 	}
@@ -265,7 +264,7 @@ enum mhu_error_t mhu_init_receiver(uintptr_t mhu_receiver_base)
 	 * interrupt.
 	 */
 	err = mhu_v3_x_channel_interrupt_enable(dev, (num_ch - 1),
-			MHU_V3_X_CHANNEL_TYPE_DBCH);
+						MHU_V3_X_CHANNEL_TYPE_DBCH);
 	if (err != MHU_V_3_X_ERR_NONE) {
 		return error_mapping_to_mhu_error_t(err);
 	}
@@ -311,8 +310,8 @@ enum mhu_error_t mhu_send_data(const uint8_t *send_buffer, size_t size)
 		return mhu_err;
 	}
 
-	mhu_v3_err = mhu_v3_x_get_num_channel_implemented(dev,
-			MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
+	mhu_v3_err = mhu_v3_x_get_num_channel_implemented(
+		dev, MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
 	if (mhu_v3_err != MHU_V_3_X_ERR_NONE) {
 		return error_mapping_to_mhu_error_t(mhu_v3_err);
 	}
@@ -333,8 +332,8 @@ enum mhu_error_t mhu_send_data(const uint8_t *send_buffer, size_t size)
 
 		if (++chan == (num_channels - 1)) {
 			/* Use the last channel to notify transfer complete */
-			mhu_err = signal_and_wait_for_clear(
-				dev, MHU_NOTIFY_VALUE);
+			mhu_err = signal_and_wait_for_clear(dev,
+							    MHU_NOTIFY_VALUE);
 			if (mhu_err != MHU_ERR_NONE) {
 				return mhu_err;
 			}
@@ -386,8 +385,8 @@ enum mhu_error_t mhu_receive_data(uint8_t *receive_buffer, size_t *size)
 		return mhu_err;
 	}
 
-	mhu_v3_err = mhu_v3_x_get_num_channel_implemented(dev,
-			MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
+	mhu_v3_err = mhu_v3_x_get_num_channel_implemented(
+		dev, MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
 	if (mhu_v3_err != MHU_V_3_X_ERR_NONE) {
 		return error_mapping_to_mhu_error_t(mhu_v3_err);
 	}
@@ -421,8 +420,8 @@ enum mhu_error_t mhu_receive_data(uint8_t *receive_buffer, size_t *size)
 		/* Only wait for next transfer if still missing data. */
 		if (++chan == (num_channels - 1) && (msg_len - i) > 4) {
 			/* Busy wait for next transfer */
-			mhu_err = clear_and_wait_for_signal(
-				dev, MHU_NOTIFY_VALUE);
+			mhu_err = clear_and_wait_for_signal(dev,
+							    MHU_NOTIFY_VALUE);
 			if (mhu_err != MHU_ERR_NONE) {
 				return mhu_err;
 			}
@@ -448,8 +447,8 @@ size_t mhu_get_max_message_size(void)
 	enum mhu_v3_x_error_t err __maybe_unused;
 	uint8_t num_channels;
 
-	err = mhu_v3_x_get_num_channel_implemented(&mhu_seh_dev,
-			MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
+	err = mhu_v3_x_get_num_channel_implemented(
+		&mhu_seh_dev, MHU_V3_X_CHANNEL_TYPE_DBCH, &num_channels);
 
 	assert(err == MHU_V_3_X_ERR_NONE);
 	assert(num_channels != U(0));

@@ -24,7 +24,6 @@ void config_nand(handoff *hoff_ptr)
 {
 	/* This is hardcoded input value for Combo PHY and SD host controller. */
 	hoff_ptr->peripheral_pwr_gate_array = 0x40;
-
 }
 
 /* DFI configuration */
@@ -38,17 +37,21 @@ int dfi_select(handoff *hoff_ptr)
 	/* Temp assigned handoff data, need to remove when SDM up and run. */
 	config_nand(&reverse_handoff_ptr);
 
-	if (((reverse_handoff_ptr.peripheral_pwr_gate_array) & PERIPHERAL_SDMMC_MASK) == 0U) {
+	if (((reverse_handoff_ptr.peripheral_pwr_gate_array) &
+	     PERIPHERAL_SDMMC_MASK) == 0U) {
 		ERROR("SDMMC/NAND is not set properly\n");
 		return -ENXIO;
 	}
 
 	mmio_setbits_32(SOCFPGA_SYSMGR(DFI_INTF),
-		(((reverse_handoff_ptr.peripheral_pwr_gate_array) &
-		PERIPHERAL_SDMMC_MASK) >> PERIPHERAL_SDMMC_OFFSET));
+			(((reverse_handoff_ptr.peripheral_pwr_gate_array) &
+			  PERIPHERAL_SDMMC_MASK) >>
+			 PERIPHERAL_SDMMC_OFFSET));
 	data = mmio_read_32(SOCFPGA_SYSMGR(DFI_INTF));
-	if ((data & DFI_INTF_MASK) != (((reverse_handoff_ptr.peripheral_pwr_gate_array) &
-		PERIPHERAL_SDMMC_MASK) >> PERIPHERAL_SDMMC_OFFSET)) {
+	if ((data & DFI_INTF_MASK) !=
+	    (((reverse_handoff_ptr.peripheral_pwr_gate_array) &
+	      PERIPHERAL_SDMMC_MASK) >>
+	     PERIPHERAL_SDMMC_OFFSET)) {
 		ERROR("DFI is not set properly\n");
 		return -ENXIO;
 	}

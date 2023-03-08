@@ -9,10 +9,11 @@
 
 #include <stdint.h>
 
-#include "mt_lpm_smc.h"
 #include <mtk_sip_svc.h>
 
-#define MTK_DISPATCH_ID_MAX	32
+#include "mt_lpm_smc.h"
+
+#define MTK_DISPATCH_ID_MAX 32
 
 typedef uint64_t (*mt_lpm_dispatch_fn)(u_register_t x1, u_register_t x2,
 				       u_register_t x3, u_register_t x4,

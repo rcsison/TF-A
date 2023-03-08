@@ -11,26 +11,24 @@
 #include <export/lib/utils_def_exp.h>
 
 /* Compute the number of elements in the given array */
-#define ARRAY_SIZE(a)				\
-	(sizeof(a) / sizeof((a)[0]))
+#define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
 
-#define IS_POWER_OF_TWO(x)			\
-	(((x) & ((x) - 1)) == 0)
+#define IS_POWER_OF_TWO(x) (((x) & ((x) - 1)) == 0)
 
-#define SIZE_FROM_LOG2_WORDS(n)		(U(4) << (n))
+#define SIZE_FROM_LOG2_WORDS(n) (U(4) << (n))
 
 #if defined(__LINKER__) || defined(__ASSEMBLER__)
-#define BIT_32(nr)			(U(1) << (nr))
-#define BIT_64(nr)			(ULL(1) << (nr))
+#define BIT_32(nr) (U(1) << (nr))
+#define BIT_64(nr) (ULL(1) << (nr))
 #else
-#define BIT_32(nr)			(((uint32_t)(1U)) << (nr))
-#define BIT_64(nr)			(((uint64_t)(1ULL)) << (nr))
+#define BIT_32(nr) (((uint32_t)(1U)) << (nr))
+#define BIT_64(nr) (((uint64_t)(1ULL)) << (nr))
 #endif
 
 #ifdef __aarch64__
-#define BIT				BIT_64
+#define BIT BIT_64
 #else
-#define BIT				BIT_32
+#define BIT BIT_32
 #endif
 
 /*
@@ -42,8 +40,7 @@
 #define GENMASK_32(high, low) \
 	(((0xFFFFFFFF) << (low)) & (0xFFFFFFFF >> (32 - 1 - (high))))
 
-#define GENMASK_64(high, low) \
-	((~0 << (low)) & (~0 >> (64 - 1 - (high))))
+#define GENMASK_64(high, low) ((~0 << (low)) & (~0 >> (64 - 1 - (high))))
 #else
 #define GENMASK_32(high, low) \
 	((~UINT32_C(0) >> (32U - 1U - (high))) ^ ((BIT_32(low) - 1U)))
@@ -53,47 +50,51 @@
 #endif
 
 #ifdef __aarch64__
-#define GENMASK				GENMASK_64
+#define GENMASK GENMASK_64
 #else
-#define GENMASK				GENMASK_32
+#define GENMASK GENMASK_32
 #endif
 
-#define HI(addr)			(addr >> 32)
-#define LO(addr)			(addr & 0xffffffff)
+#define HI(addr) (addr >> 32)
+#define LO(addr) (addr & 0xffffffff)
 
 /*
  * This variant of div_round_up can be used in macro definition but should not
  * be used in C code as the `div` parameter is evaluated twice.
  */
-#define DIV_ROUND_UP_2EVAL(n, d)	(((n) + (d) - 1) / (d))
+#define DIV_ROUND_UP_2EVAL(n, d) (((n) + (d) - 1) / (d))
 
-#define div_round_up(val, div) __extension__ ({	\
-	__typeof__(div) _div = (div);		\
-	((val) + _div - (__typeof__(div)) 1) / _div;		\
-})
+#define div_round_up(val, div)                              \
+	__extension__({                                     \
+		__typeof__(div) _div = (div);               \
+		((val) + _div - (__typeof__(div))1) / _div; \
+	})
 
-#define MIN(x, y) __extension__ ({	\
-	__typeof__(x) _x = (x);		\
-	__typeof__(y) _y = (y);		\
-	(void)(&_x == &_y);		\
-	(_x < _y) ? _x : _y;		\
-})
+#define MIN(x, y)                       \
+	__extension__({                 \
+		__typeof__(x) _x = (x); \
+		__typeof__(y) _y = (y); \
+		(void)(&_x == &_y);     \
+		(_x < _y) ? _x : _y;    \
+	})
 
-#define MAX(x, y) __extension__ ({	\
-	__typeof__(x) _x = (x);		\
-	__typeof__(y) _y = (y);		\
-	(void)(&_x == &_y);		\
-	(_x > _y) ? _x : _y;		\
-})
+#define MAX(x, y)                       \
+	__extension__({                 \
+		__typeof__(x) _x = (x); \
+		__typeof__(y) _y = (y); \
+		(void)(&_x == &_y);     \
+		(_x > _y) ? _x : _y;    \
+	})
 
-#define CLAMP(x, min, max) __extension__ ({ \
-	__typeof__(x) _x = (x); \
-	__typeof__(min) _min = (min); \
-	__typeof__(max) _max = (max); \
-	(void)(&_x == &_min); \
-	(void)(&_x == &_max); \
-	((_x > _max) ? _max : ((_x < _min) ? _min : _x)); \
-})
+#define CLAMP(x, min, max)                                        \
+	__extension__({                                           \
+		__typeof__(x) _x = (x);                           \
+		__typeof__(min) _min = (min);                     \
+		__typeof__(max) _max = (max);                     \
+		(void)(&_x == &_min);                             \
+		(void)(&_x == &_max);                             \
+		((_x > _max) ? _max : ((_x < _min) ? _min : _x)); \
+	})
 
 /*
  * The round_up() macro rounds up a value to the given boundary in a
@@ -103,14 +104,12 @@
  *
  * round_down() is similar but rounds the value down instead.
  */
-#define round_boundary(value, boundary)		\
-	((__typeof__(value))((boundary) - 1))
+#define round_boundary(value, boundary) ((__typeof__(value))((boundary) - 1))
 
-#define round_up(value, boundary)		\
+#define round_up(value, boundary) \
 	((((value) - 1) | round_boundary(value, boundary)) + 1)
 
-#define round_down(value, boundary)		\
-	((value) & ~round_boundary(value, boundary))
+#define round_down(value, boundary) ((value) & ~round_boundary(value, boundary))
 
 /* add operation together with checking whether the operation overflowed
  * The result is '*res',
@@ -124,14 +123,17 @@
  * The rounduped value is '*res',
  * return 0 on success and 1 on overflow
  */
-#define round_up_overflow(v, size, res) (__extension__({ \
-	typeof(res) __res = res; \
-	typeof(*(__res)) __roundup_tmp = 0; \
-	typeof(v) __roundup_mask = (typeof(v))(size) - 1; \
-	\
-	add_overflow((v), __roundup_mask, &__roundup_tmp) ? 1 : \
-		(void)(*(__res) = __roundup_tmp & ~__roundup_mask), 0; \
-}))
+#define round_up_overflow(v, size, res)                                     \
+	(__extension__({                                                    \
+		typeof(res) __res = res;                                    \
+		typeof(*(__res)) __roundup_tmp = 0;                         \
+		typeof(v) __roundup_mask = (typeof(v))(size) - 1;           \
+                                                                            \
+		add_overflow((v), __roundup_mask, &__roundup_tmp) ?         \
+			1 :                                                 \
+			(void)(*(__res) = __roundup_tmp & ~__roundup_mask), \
+			0;                                                  \
+	}))
 
 /*
  * Add a with b, then round up the result to align with a given size and
@@ -139,40 +141,40 @@
  * The rounduped value is '*res',
  * return 0 on success and 1 on overflow
  */
-#define add_with_round_up_overflow(a, b, size, res) (__extension__({ \
-	typeof(a) __a = (a); \
-	typeof(__a) __add_res = 0; \
-	\
-	add_overflow((__a), (b), &__add_res) ? 1 : \
-		round_up_overflow(__add_res, (size), (res)) ? 1 : 0; \
-}))
+#define add_with_round_up_overflow(a, b, size, res)               \
+	(__extension__({                                          \
+		typeof(a) __a = (a);                              \
+		typeof(__a) __add_res = 0;                        \
+                                                                  \
+		add_overflow((__a), (b), &__add_res)	    ? 1 : \
+		round_up_overflow(__add_res, (size), (res)) ? 1 : \
+							      0;  \
+	}))
 
 /**
  * Helper macro to ensure a value lies on a given boundary.
  */
-#define is_aligned(value, boundary)			\
-	(round_up((uintptr_t) value, boundary) ==	\
-	 round_down((uintptr_t) value, boundary))
+#define is_aligned(value, boundary)              \
+	(round_up((uintptr_t)value, boundary) == \
+	 round_down((uintptr_t)value, boundary))
 
 /*
  * Evaluates to 1 if (ptr + inc) overflows, 0 otherwise.
  * Both arguments must be unsigned pointer values (i.e. uintptr_t).
  */
-#define check_uptr_overflow(_ptr, _inc)		\
-	((_ptr) > (UINTPTR_MAX - (_inc)))
+#define check_uptr_overflow(_ptr, _inc) ((_ptr) > (UINTPTR_MAX - (_inc)))
 
 /*
  * Evaluates to 1 if (u32 + inc) overflows, 0 otherwise.
  * Both arguments must be 32-bit unsigned integers (i.e. effectively uint32_t).
  */
-#define check_u32_overflow(_u32, _inc) \
-	((_u32) > (UINT32_MAX - (_inc)))
+#define check_u32_overflow(_u32, _inc) ((_u32) > (UINT32_MAX - (_inc)))
 
 /* Register size of the current architecture. */
 #ifdef __aarch64__
-#define REGSZ		U(8)
+#define REGSZ U(8)
 #else
-#define REGSZ		U(4)
+#define REGSZ U(4)
 #endif
 
 /*
@@ -188,8 +190,8 @@
  * type
  */
 #define IMPORT_SYM(type, sym, name) \
-	extern char sym[];\
-	static const __attribute__((unused)) type name = (type) sym;
+	extern char sym[];          \
+	static const __attribute__((unused)) type name = (type)sym;
 
 /*
  * When the symbol is used to hold a pointer, its alignment can be asserted
@@ -197,21 +199,22 @@
  * be used as a 64-bit pointer, the value of the linker symbol must also be
  * aligned to 64 bit. This macro makes sure this is the case.
  */
-#define ASSERT_SYM_PTR_ALIGN(sym) assert(((size_t)(sym) % __alignof__(*(sym))) == 0)
+#define ASSERT_SYM_PTR_ALIGN(sym) \
+	assert(((size_t)(sym) % __alignof__(*(sym))) == 0)
 
-#define COMPILER_BARRIER() __asm__ volatile ("" ::: "memory")
+#define COMPILER_BARRIER() __asm__ volatile("" ::: "memory")
 
 /* Compiler builtin of GCC >= 9 and planned in llvm */
 #ifdef __HAVE_SPECULATION_SAFE_VALUE
-# define SPECULATION_SAFE_VALUE(var) __builtin_speculation_safe_value(var)
+#define SPECULATION_SAFE_VALUE(var) __builtin_speculation_safe_value(var)
 #else
-# define SPECULATION_SAFE_VALUE(var) var
+#define SPECULATION_SAFE_VALUE(var) var
 #endif
 
 /*
  * Ticks elapsed in one second with a signal of 1 MHz
  */
-#define MHZ_TICKS_PER_SEC	U(1000000)
+#define MHZ_TICKS_PER_SEC U(1000000)
 
 /*
  * Ticks elapsed in one second with a signal of 1 KHz
@@ -229,6 +232,6 @@
  * aligning the target field to the least significant bits (LSB).
  * It then applies @mask to extract only the relevant bits.
  */
-#define EXTRACT_FIELD(val, mask, shift)   (((val) >> (shift)) & (mask))
+#define EXTRACT_FIELD(val, mask, shift) (((val) >> (shift)) & (mask))
 
 #endif /* UTILS_DEF_H */

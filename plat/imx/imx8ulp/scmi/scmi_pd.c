@@ -4,22 +4,22 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 #include <inttypes.h>
-#include <lib/libc/errno.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/scmi.h>
+#include <lib/libc/errno.h>
 #include <lib/mmio.h>
 #include <lib/utils_def.h>
-#include <platform_def.h>
 #include <scmi.h>
-
 #include <upower_api.h>
 
-#define POWER_STATE_ON	(0 << 30)
-#define POWER_STATE_OFF	(1 << 30)
+#define POWER_STATE_ON (0 << 30)
+#define POWER_STATE_OFF (1 << 30)
 
 extern bool is_lpav_owned_by_apd(void);
 
@@ -46,27 +46,27 @@ enum {
 	PS19 = 19,
 };
 
-#define SRAM_DMA1		BIT(6)
-#define SRAM_FLEXSPI2		BIT(7)
-#define SRAM_USB0		BIT(10)
-#define SRAM_USDHC0		BIT(11)
-#define SRAM_USDHC1		BIT(12)
-#define SRAM_USDHC2_USB1	BIT(13)
-#define SRAM_DCNANO		GENMASK_32(18, 17)
-#define SRAM_EPDC		GENMASK_32(20, 19)
-#define SRAM_DMA2		BIT(21)
-#define SRAM_GPU2D		GENMASK_32(23, 22)
-#define SRAM_GPU3D		GENMASK_32(25, 24)
-#define SRAM_HIFI4		BIT(26)
-#define SRAM_ISI_BUFFER		BIT(27)
-#define SRAM_MIPI_CSI_FIFO	BIT(28)
-#define SRAM_MIPI_DSI_FIFO	BIT(29)
-#define SRAM_PXP		BIT(30)
+#define SRAM_DMA1 BIT(6)
+#define SRAM_FLEXSPI2 BIT(7)
+#define SRAM_USB0 BIT(10)
+#define SRAM_USDHC0 BIT(11)
+#define SRAM_USDHC1 BIT(12)
+#define SRAM_USDHC2_USB1 BIT(13)
+#define SRAM_DCNANO GENMASK_32(18, 17)
+#define SRAM_EPDC GENMASK_32(20, 19)
+#define SRAM_DMA2 BIT(21)
+#define SRAM_GPU2D GENMASK_32(23, 22)
+#define SRAM_GPU3D GENMASK_32(25, 24)
+#define SRAM_HIFI4 BIT(26)
+#define SRAM_ISI_BUFFER BIT(27)
+#define SRAM_MIPI_CSI_FIFO BIT(28)
+#define SRAM_MIPI_DSI_FIFO BIT(29)
+#define SRAM_PXP BIT(30)
 
-#define SRAM_DMA0		BIT_64(33)
-#define SRAM_FLEXCAN		BIT_64(34)
-#define SRAM_FLEXSPI0		BIT_64(35)
-#define SRAM_FLEXSPI1		BIT_64(36)
+#define SRAM_DMA0 BIT_64(33)
+#define SRAM_FLEXCAN BIT_64(34)
+#define SRAM_FLEXSPI0 BIT_64(35)
+#define SRAM_FLEXSPI1 BIT_64(36)
 
 struct psw {
 	char *name;
@@ -79,13 +79,22 @@ struct psw {
 #define ALWAYS_ON BIT(0)
 
 static struct psw imx8ulp_psw[] = {
-	[PS6] = { .name = "PS6", .reg = PS6, .flags = ALWAYS_ON, .power_state = POWER_STATE_ON },
+	[PS6] = { .name = "PS6",
+		  .reg = PS6,
+		  .flags = ALWAYS_ON,
+		  .power_state = POWER_STATE_ON },
 	[PS7] = { .name = "PS7", .reg = PS7, .power_state = POWER_STATE_OFF },
 	[PS8] = { .name = "PS8", .reg = PS8, .power_state = POWER_STATE_OFF },
 	[PS13] = { .name = "PS13", .reg = PS13, .power_state = POWER_STATE_OFF },
-	[PS14] = { .name = "PS14", .reg = PS14, .flags = ALWAYS_ON, .power_state = POWER_STATE_OFF },
+	[PS14] = { .name = "PS14",
+		   .reg = PS14,
+		   .flags = ALWAYS_ON,
+		   .power_state = POWER_STATE_OFF },
 	[PS15] = { .name = "PS15", .reg = PS15, .power_state = POWER_STATE_OFF },
-	[PS16] = { .name = "PS16", .reg = PS16, .flags = ALWAYS_ON, .power_state = POWER_STATE_ON },
+	[PS16] = { .name = "PS16",
+		   .reg = PS16,
+		   .flags = ALWAYS_ON,
+		   .power_state = POWER_STATE_ON },
 };
 
 struct power_domain {
@@ -100,71 +109,87 @@ struct power_domain {
 };
 
 /* The Rich OS need flow the macro */
-#define IMX8ULP_PD_DMA1		0
-#define IMX8ULP_PD_FLEXSPI2	1
-#define IMX8ULP_PD_USB0		2
-#define IMX8ULP_PD_USDHC0	3
-#define IMX8ULP_PD_USDHC1	4
-#define IMX8ULP_PD_USDHC2_USB1	5
-#define IMX8ULP_PD_DCNANO	6
-#define IMX8ULP_PD_EPDC		7
-#define IMX8ULP_PD_DMA2		8
-#define IMX8ULP_PD_GPU2D	9
-#define IMX8ULP_PD_GPU3D	10
-#define IMX8ULP_PD_HIFI4	11
-#define IMX8ULP_PD_ISI		12
-#define IMX8ULP_PD_MIPI_CSI	13
-#define IMX8ULP_PD_MIPI_DSI	14
-#define IMX8ULP_PD_PXP		15
+#define IMX8ULP_PD_DMA1 0
+#define IMX8ULP_PD_FLEXSPI2 1
+#define IMX8ULP_PD_USB0 2
+#define IMX8ULP_PD_USDHC0 3
+#define IMX8ULP_PD_USDHC1 4
+#define IMX8ULP_PD_USDHC2_USB1 5
+#define IMX8ULP_PD_DCNANO 6
+#define IMX8ULP_PD_EPDC 7
+#define IMX8ULP_PD_DMA2 8
+#define IMX8ULP_PD_GPU2D 9
+#define IMX8ULP_PD_GPU3D 10
+#define IMX8ULP_PD_HIFI4 11
+#define IMX8ULP_PD_ISI 12
+#define IMX8ULP_PD_MIPI_CSI 13
+#define IMX8ULP_PD_MIPI_DSI 14
+#define IMX8ULP_PD_PXP 15
 
-#define IMX8ULP_PD_PS6		16
-#define IMX8ULP_PD_PS7		17
-#define IMX8ULP_PD_PS8		18
-#define IMX8ULP_PD_PS13		19
-#define IMX8ULP_PD_PS14		20
-#define IMX8ULP_PD_PS15		21
-#define IMX8ULP_PD_PS16		22
-#define IMX8ULP_PD_MAX		23
+#define IMX8ULP_PD_PS6 16
+#define IMX8ULP_PD_PS7 17
+#define IMX8ULP_PD_PS8 18
+#define IMX8ULP_PD_PS13 19
+#define IMX8ULP_PD_PS14 20
+#define IMX8ULP_PD_PS15 21
+#define IMX8ULP_PD_PS16 22
+#define IMX8ULP_PD_MAX 23
 
 /* LPAV peripheral PCC */
-#define PCC_GPU2D	(IMX_PCC5_BASE + 0xf0)
-#define PCC_GPU3D	(IMX_PCC5_BASE + 0xf4)
-#define PCC_EPDC	(IMX_PCC5_BASE + 0xcc)
-#define PCC_CSI		(IMX_PCC5_BASE + 0xbc)
-#define PCC_PXP		(IMX_PCC5_BASE + 0xd0)
+#define PCC_GPU2D (IMX_PCC5_BASE + 0xf0)
+#define PCC_GPU3D (IMX_PCC5_BASE + 0xf4)
+#define PCC_EPDC (IMX_PCC5_BASE + 0xcc)
+#define PCC_CSI (IMX_PCC5_BASE + 0xbc)
+#define PCC_PXP (IMX_PCC5_BASE + 0xd0)
 
-#define PCC_SW_RST	BIT(28)
+#define PCC_SW_RST BIT(28)
 
-#define PWR_DOMAIN(_name, _reg, _psw_parent, _sram_parent, \
-		   _bits, _state, _lpav, _rst_reg) \
-	{ \
-		.name = _name, \
-		.reg = _reg, \
-		.psw_parent = _psw_parent, \
-		.sram_parent = _sram_parent, \
-		.bits = _bits, \
-		.power_state = _state, \
-		.lpav = _lpav, \
-		.sw_rst_reg = _rst_reg, \
+#define PWR_DOMAIN(_name, _reg, _psw_parent, _sram_parent, _bits, _state, \
+		   _lpav, _rst_reg)                                       \
+	{                                                                 \
+		.name = _name,                                            \
+		.reg = _reg,                                              \
+		.psw_parent = _psw_parent,                                \
+		.sram_parent = _sram_parent,                              \
+		.bits = _bits,                                            \
+		.power_state = _state,                                    \
+		.lpav = _lpav,                                            \
+		.sw_rst_reg = _rst_reg,                                   \
 	}
 
 static struct power_domain scmi_power_domains[] = {
-	PWR_DOMAIN("DMA1", IMX8ULP_PD_DMA1, PS6, PS6, SRAM_DMA1, POWER_STATE_OFF, false, 0U),
-	PWR_DOMAIN("FLEXSPI2", IMX8ULP_PD_FLEXSPI2, PS6, PS6, SRAM_FLEXSPI2, POWER_STATE_OFF, false, 0U),
-	PWR_DOMAIN("USB0", IMX8ULP_PD_USB0, PS6, PS6, SRAM_USB0, POWER_STATE_OFF, false, 0U),
-	PWR_DOMAIN("USDHC0", IMX8ULP_PD_USDHC0, PS6, PS6, SRAM_USDHC0, POWER_STATE_OFF, false, 0U),
-	PWR_DOMAIN("USDHC1", IMX8ULP_PD_USDHC1, PS6, PS6, SRAM_USDHC1, POWER_STATE_OFF, false, 0U),
-	PWR_DOMAIN("USDHC2_USB1", IMX8ULP_PD_USDHC2_USB1, PS6, PS6, SRAM_USDHC2_USB1, POWER_STATE_OFF, false, 0U),
-	PWR_DOMAIN("DCNano", IMX8ULP_PD_DCNANO, PS16, PS16, SRAM_DCNANO, POWER_STATE_OFF, true, 0U),
-	PWR_DOMAIN("EPDC", IMX8ULP_PD_EPDC, PS13, PS13, SRAM_EPDC, POWER_STATE_OFF, true, PCC_EPDC),
-	PWR_DOMAIN("DMA2", IMX8ULP_PD_DMA2, PS16, PS16, SRAM_DMA2, POWER_STATE_OFF, true, 0U),
-	PWR_DOMAIN("GPU2D", IMX8ULP_PD_GPU2D, PS16, PS16, SRAM_GPU2D, POWER_STATE_OFF, true, PCC_GPU2D),
-	PWR_DOMAIN("GPU3D", IMX8ULP_PD_GPU3D, PS7, PS7, SRAM_GPU3D, POWER_STATE_OFF, true, PCC_GPU3D),
-	PWR_DOMAIN("HIFI4", IMX8ULP_PD_HIFI4, PS8, PS8, SRAM_HIFI4, POWER_STATE_OFF, true, 0U),
-	PWR_DOMAIN("ISI", IMX8ULP_PD_ISI, PS16, PS16, SRAM_ISI_BUFFER, POWER_STATE_OFF, true, 0U),
-	PWR_DOMAIN("MIPI_CSI", IMX8ULP_PD_MIPI_CSI, PS15, PS16, SRAM_MIPI_CSI_FIFO, POWER_STATE_OFF, true, PCC_CSI),
-	PWR_DOMAIN("MIPI_DSI", IMX8ULP_PD_MIPI_DSI, PS14, PS16, SRAM_MIPI_DSI_FIFO, POWER_STATE_OFF, true, 0U),
-	PWR_DOMAIN("PXP", IMX8ULP_PD_PXP, PS13, PS13, SRAM_PXP | SRAM_EPDC, POWER_STATE_OFF, true, PCC_PXP)
+	PWR_DOMAIN("DMA1", IMX8ULP_PD_DMA1, PS6, PS6, SRAM_DMA1,
+		   POWER_STATE_OFF, false, 0U),
+	PWR_DOMAIN("FLEXSPI2", IMX8ULP_PD_FLEXSPI2, PS6, PS6, SRAM_FLEXSPI2,
+		   POWER_STATE_OFF, false, 0U),
+	PWR_DOMAIN("USB0", IMX8ULP_PD_USB0, PS6, PS6, SRAM_USB0,
+		   POWER_STATE_OFF, false, 0U),
+	PWR_DOMAIN("USDHC0", IMX8ULP_PD_USDHC0, PS6, PS6, SRAM_USDHC0,
+		   POWER_STATE_OFF, false, 0U),
+	PWR_DOMAIN("USDHC1", IMX8ULP_PD_USDHC1, PS6, PS6, SRAM_USDHC1,
+		   POWER_STATE_OFF, false, 0U),
+	PWR_DOMAIN("USDHC2_USB1", IMX8ULP_PD_USDHC2_USB1, PS6, PS6,
+		   SRAM_USDHC2_USB1, POWER_STATE_OFF, false, 0U),
+	PWR_DOMAIN("DCNano", IMX8ULP_PD_DCNANO, PS16, PS16, SRAM_DCNANO,
+		   POWER_STATE_OFF, true, 0U),
+	PWR_DOMAIN("EPDC", IMX8ULP_PD_EPDC, PS13, PS13, SRAM_EPDC,
+		   POWER_STATE_OFF, true, PCC_EPDC),
+	PWR_DOMAIN("DMA2", IMX8ULP_PD_DMA2, PS16, PS16, SRAM_DMA2,
+		   POWER_STATE_OFF, true, 0U),
+	PWR_DOMAIN("GPU2D", IMX8ULP_PD_GPU2D, PS16, PS16, SRAM_GPU2D,
+		   POWER_STATE_OFF, true, PCC_GPU2D),
+	PWR_DOMAIN("GPU3D", IMX8ULP_PD_GPU3D, PS7, PS7, SRAM_GPU3D,
+		   POWER_STATE_OFF, true, PCC_GPU3D),
+	PWR_DOMAIN("HIFI4", IMX8ULP_PD_HIFI4, PS8, PS8, SRAM_HIFI4,
+		   POWER_STATE_OFF, true, 0U),
+	PWR_DOMAIN("ISI", IMX8ULP_PD_ISI, PS16, PS16, SRAM_ISI_BUFFER,
+		   POWER_STATE_OFF, true, 0U),
+	PWR_DOMAIN("MIPI_CSI", IMX8ULP_PD_MIPI_CSI, PS15, PS16,
+		   SRAM_MIPI_CSI_FIFO, POWER_STATE_OFF, true, PCC_CSI),
+	PWR_DOMAIN("MIPI_DSI", IMX8ULP_PD_MIPI_DSI, PS14, PS16,
+		   SRAM_MIPI_DSI_FIFO, POWER_STATE_OFF, true, 0U),
+	PWR_DOMAIN("PXP", IMX8ULP_PD_PXP, PS13, PS13, SRAM_PXP | SRAM_EPDC,
+		   POWER_STATE_OFF, true, PCC_PXP)
 };
 
 size_t plat_scmi_pd_count(unsigned int agent_id __unused)
@@ -243,10 +268,12 @@ int32_t plat_scmi_pd_psw(unsigned int index, unsigned int state)
 		swt = 1 << imx8ulp_psw[psw_parent].reg;
 		if (imx8ulp_psw[psw_parent].count == 0U) {
 			if (on == false) {
-				WARN("off PSW[%d] that already in off state\n", psw_parent);
+				WARN("off PSW[%d] that already in off state\n",
+				     psw_parent);
 				ret = -EACCES;
 			} else {
-				ret = upwr_pwm_power((const uint32_t *)&swt, NULL, on);
+				ret = upwr_pwm_power((const uint32_t *)&swt,
+						     NULL, on);
 				imx8ulp_psw[psw_parent].count++;
 			}
 		} else {
@@ -257,19 +284,23 @@ int32_t plat_scmi_pd_psw(unsigned int index, unsigned int state)
 			}
 
 			if (imx8ulp_psw[psw_parent].count == 0U) {
-				ret = upwr_pwm_power((const uint32_t *)&swt, NULL, on);
+				ret = upwr_pwm_power((const uint32_t *)&swt,
+						     NULL, on);
 			}
 		}
 	}
 
-	if (!(imx8ulp_psw[sram_parent].flags & ALWAYS_ON) && (psw_parent != sram_parent)) {
+	if (!(imx8ulp_psw[sram_parent].flags & ALWAYS_ON) &&
+	    (psw_parent != sram_parent)) {
 		swt = 1 << imx8ulp_psw[sram_parent].reg;
 		if (imx8ulp_psw[sram_parent].count == 0U) {
 			if (on == false) {
-				WARN("off PSW[%d] that already in off state\n", sram_parent);
+				WARN("off PSW[%d] that already in off state\n",
+				     sram_parent);
 				ret = -EACCES;
 			} else {
-				ret = upwr_pwm_power((const uint32_t *)&swt, NULL, on);
+				ret = upwr_pwm_power((const uint32_t *)&swt,
+						     NULL, on);
 				imx8ulp_psw[sram_parent].count++;
 			}
 		} else {
@@ -280,7 +311,8 @@ int32_t plat_scmi_pd_psw(unsigned int index, unsigned int state)
 			}
 
 			if (imx8ulp_psw[sram_parent].count == 0U) {
-				ret = upwr_pwm_power((const uint32_t *)&swt, NULL, on);
+				ret = upwr_pwm_power((const uint32_t *)&swt,
+						     NULL, on);
 			}
 		}
 	}
@@ -308,8 +340,7 @@ void assert_pcc_reset(unsigned int pcc)
 }
 
 int32_t plat_scmi_pd_set_state(unsigned int agent_id __unused,
-			       unsigned int flags,
-			       unsigned int pd_id,
+			       unsigned int flags, unsigned int pd_id,
 			       unsigned int state)
 {
 	unsigned int ps_idx;
@@ -322,7 +353,8 @@ int32_t plat_scmi_pd_set_state(unsigned int agent_id __unused,
 	}
 
 	ps_idx = 0;
-	while (ps_idx < IMX8ULP_PD_PS6 && scmi_power_domains[ps_idx].reg != pd_id) {
+	while (ps_idx < IMX8ULP_PD_PS6 &&
+	       scmi_power_domains[ps_idx].reg != pd_id) {
 		ps_idx++;
 	}
 

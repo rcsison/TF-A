@@ -1,11 +1,13 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 #include <string.h>
+
+#include <plat/common/platform.h>
 
 #include <arch.h>
 #include <arch_features.h>
@@ -14,7 +16,6 @@
 #include <lib/pmf/pmf.h>
 #include <lib/runtime_instr.h>
 #include <lib/smccc.h>
-#include <plat/common/platform.h>
 #include <services/arm_arch_svc.h>
 
 #include "psci_private.h"
@@ -22,8 +23,7 @@
 /*******************************************************************************
  * PSCI frontend api for servicing SMCs. Described in the PSCI spec.
  ******************************************************************************/
-int psci_cpu_on(u_register_t target_cpu,
-		uintptr_t entrypoint,
+int psci_cpu_on(u_register_t target_cpu, uintptr_t entrypoint,
 		u_register_t context_id)
 
 {
@@ -53,14 +53,13 @@ unsigned int psci_version(void)
 	return PSCI_MAJOR_VER | PSCI_MINOR_VER;
 }
 
-int psci_cpu_suspend(unsigned int power_state,
-		     uintptr_t entrypoint,
+int psci_cpu_suspend(unsigned int power_state, uintptr_t entrypoint,
 		     u_register_t context_id)
 {
 	int rc;
 	unsigned int target_pwrlvl, is_power_down_state;
 	entry_point_info_t ep;
-	psci_power_state_t state_info = { {PSCI_LOCAL_STATE_RUN} };
+	psci_power_state_t state_info = { { PSCI_LOCAL_STATE_RUN } };
 	plat_local_state_t cpu_pd_state;
 	unsigned int cpu_idx = plat_my_core_pos();
 #if PSCI_OS_INIT_MODE
@@ -93,8 +92,8 @@ int psci_cpu_suspend(unsigned int power_state,
 	is_power_down_state = psci_get_pstate_type(power_state);
 
 	/* Sanity check the requested suspend levels */
-	assert(psci_validate_suspend_req(&state_info, is_power_down_state)
-			== PSCI_E_SUCCESS);
+	assert(psci_validate_suspend_req(&state_info, is_power_down_state) ==
+	       PSCI_E_SUCCESS);
 
 	target_pwrlvl = psci_find_target_suspend_lvl(&state_info);
 	if (target_pwrlvl == PSCI_INVALID_PWR_LVL) {
@@ -104,7 +103,7 @@ int psci_cpu_suspend(unsigned int power_state,
 
 	/* Fast path for CPU standby.*/
 	if (is_cpu_standby_req(is_power_down_state, target_pwrlvl)) {
-		if  (psci_plat_pm_ops->cpu_standby == NULL) {
+		if (psci_plat_pm_ops->cpu_standby == NULL) {
 			return PSCI_E_INVALID_PARAMS;
 		}
 
@@ -132,9 +131,8 @@ int psci_cpu_suspend(unsigned int power_state,
 #endif
 
 #if ENABLE_RUNTIME_INSTRUMENTATION
-		PMF_CAPTURE_TIMESTAMP(rt_instr_svc,
-		    RT_INSTR_ENTER_HW_LOW_PWR,
-		    PMF_NO_CACHE_MAINT);
+		PMF_CAPTURE_TIMESTAMP(rt_instr_svc, RT_INSTR_ENTER_HW_LOW_PWR,
+				      PMF_NO_CACHE_MAINT);
 #endif
 
 		psci_plat_pm_ops->cpu_standby(cpu_pd_state);
@@ -153,16 +151,16 @@ int psci_cpu_suspend(unsigned int power_state,
 #endif
 
 #if ENABLE_RUNTIME_INSTRUMENTATION
-		PMF_CAPTURE_TIMESTAMP(rt_instr_svc,
-		    RT_INSTR_EXIT_HW_LOW_PWR,
-		    PMF_NO_CACHE_MAINT);
+		PMF_CAPTURE_TIMESTAMP(rt_instr_svc, RT_INSTR_EXIT_HW_LOW_PWR,
+				      PMF_NO_CACHE_MAINT);
 #endif
 
 #if ENABLE_PSCI_STAT
 		plat_psci_stat_accounting_stop(&state_info);
 
 		/* Update PSCI stats */
-		psci_stats_update_pwr_up(cpu_idx, PSCI_CPU_PWR_LVL, &state_info);
+		psci_stats_update_pwr_up(cpu_idx, PSCI_CPU_PWR_LVL,
+					 &state_info);
 #endif
 
 		return PSCI_E_SUCCESS;
@@ -185,15 +183,11 @@ int psci_cpu_suspend(unsigned int power_state,
 	 * might return if the power down was abandoned for any reason, e.g.
 	 * arrival of an interrupt
 	 */
-	rc = psci_cpu_suspend_start(cpu_idx,
-				    &ep,
-				    target_pwrlvl,
-				    &state_info,
+	rc = psci_cpu_suspend_start(cpu_idx, &ep, target_pwrlvl, &state_info,
 				    is_power_down_state);
 
 	return rc;
 }
-
 
 int psci_system_suspend(uintptr_t entrypoint, u_register_t context_id)
 {
@@ -224,20 +218,17 @@ int psci_system_suspend(uintptr_t entrypoint, u_register_t context_id)
 		return PSCI_E_DENIED;
 	}
 	/* Ensure that the psci_power_state makes sense */
-	assert(psci_validate_suspend_req(&state_info, PSTATE_TYPE_POWERDOWN)
-						== PSCI_E_SUCCESS);
+	assert(psci_validate_suspend_req(&state_info, PSTATE_TYPE_POWERDOWN) ==
+	       PSCI_E_SUCCESS);
 	assert(is_local_state_off(
-			state_info.pwr_domain_state[PLAT_MAX_PWR_LVL]) != 0);
+		       state_info.pwr_domain_state[PLAT_MAX_PWR_LVL]) != 0);
 
 	/*
 	 * Do what is needed to enter the system suspend state. This function
 	 * might return if the power down was abandoned for any reason, e.g.
 	 * arrival of an interrupt
 	 */
-	rc = psci_cpu_suspend_start(cpu_idx,
-				    &ep,
-				    PLAT_MAX_PWR_LVL,
-				    &state_info,
+	rc = psci_cpu_suspend_start(cpu_idx, &ep, PLAT_MAX_PWR_LVL, &state_info,
 				    PSTATE_TYPE_POWERDOWN);
 
 	return rc;
@@ -279,7 +270,7 @@ int psci_affinity_info(u_register_t target_affinity,
 		return PSCI_E_INVALID_PARAMS;
 	}
 	/* Calculate the cpu index of the target */
-	target_idx = (unsigned int) plat_core_pos_by_mpidr(target_affinity);
+	target_idx = (unsigned int)plat_core_pos_by_mpidr(target_affinity);
 
 	/*
 	 * Generic management:
@@ -296,8 +287,7 @@ int psci_affinity_info(u_register_t target_affinity,
 	 * target CPUs shutdown was not seen by the current CPU's cluster. And
 	 * so the cache may contain stale data for the target CPU.
 	 */
-	flush_cpu_data_by_index(target_idx,
-				psci_svc_cpu_data.aff_info_state);
+	flush_cpu_data_by_index(target_idx, psci_svc_cpu_data.aff_info_state);
 
 	return psci_get_aff_info_state_by_idx(target_idx);
 }
@@ -313,8 +303,8 @@ int psci_migrate(u_register_t target_cpu)
 
 	rc = psci_spd_migrate_info(&resident_cpu_mpidr);
 	if (rc != PSCI_TOS_UP_MIG_CAP) {
-		return (rc == PSCI_TOS_NOT_UP_MIG_CAP) ?
-			  PSCI_E_DENIED : PSCI_E_NOT_SUPPORTED;
+		return (rc == PSCI_TOS_NOT_UP_MIG_CAP) ? PSCI_E_DENIED :
+							 PSCI_E_NOT_SUPPORTED;
 	}
 
 	/*
@@ -356,13 +346,12 @@ u_register_t psci_migrate_info_up_cpu(void)
 	 */
 	rc = psci_spd_migrate_info(&resident_cpu_mpidr);
 	if ((rc != PSCI_TOS_NOT_UP_MIG_CAP) && (rc != PSCI_TOS_UP_MIG_CAP))
-		return (u_register_t)(register_t) PSCI_E_INVALID_PARAMS;
+		return (u_register_t)(register_t)PSCI_E_INVALID_PARAMS;
 
 	return resident_cpu_mpidr;
 }
 
-int psci_node_hw_state(u_register_t target_cpu,
-		       unsigned int power_level)
+int psci_node_hw_state(u_register_t target_cpu, unsigned int power_level)
 {
 	int rc;
 
@@ -380,9 +369,8 @@ int psci_node_hw_state(u_register_t target_cpu,
 	 */
 	assert(psci_plat_pm_ops->get_node_hw_state != NULL);
 	rc = psci_plat_pm_ops->get_node_hw_state(target_cpu, power_level);
-	assert(((rc >= HW_ON) && (rc <= HW_STANDBY))
-		|| (rc == PSCI_E_NOT_SUPPORTED)
-		|| (rc == PSCI_E_INVALID_PARAMS));
+	assert(((rc >= HW_ON) && (rc <= HW_STANDBY)) ||
+	       (rc == PSCI_E_NOT_SUPPORTED) || (rc == PSCI_E_INVALID_PARAMS));
 	return rc;
 }
 
@@ -398,8 +386,8 @@ int psci_features(unsigned int psci_fid)
 		local_caps &= PSCI_CAP_64BIT_MASK;
 	}
 	/* Check for invalid fid */
-	if (!(is_std_svc_call(psci_fid) && is_valid_fast_smc(psci_fid)
-			&& is_psci_fid(psci_fid))) {
+	if (!(is_std_svc_call(psci_fid) && is_valid_fast_smc(psci_fid) &&
+	      is_psci_fid(psci_fid))) {
 		return PSCI_E_NOT_SUPPORTED;
 	}
 
@@ -410,8 +398,9 @@ int psci_features(unsigned int psci_fid)
 	/* Format the feature flags */
 	if ((psci_fid == PSCI_CPU_SUSPEND_AARCH32) ||
 	    (psci_fid == PSCI_CPU_SUSPEND_AARCH64)) {
-		unsigned int ret = ((FF_PSTATE << FF_PSTATE_SHIFT) |
-			(FF_SUPPORTS_OS_INIT_MODE << FF_MODE_SUPPORT_SHIFT));
+		unsigned int ret =
+			((FF_PSTATE << FF_PSTATE_SHIFT) |
+			 (FF_SUPPORTS_OS_INIT_MODE << FF_MODE_SUPPORT_SHIFT));
 		return (int)ret;
 	}
 
@@ -457,14 +446,9 @@ int psci_set_suspend_mode(unsigned int mode)
 /*******************************************************************************
  * PSCI top level handler for servicing SMCs.
  ******************************************************************************/
-u_register_t psci_smc_handler(uint32_t smc_fid,
-			  u_register_t x1,
-			  u_register_t x2,
-			  u_register_t x3,
-			  u_register_t x4,
-			  void *cookie,
-			  void *handle,
-			  u_register_t flags)
+u_register_t psci_smc_handler(uint32_t smc_fid, u_register_t x1,
+			      u_register_t x2, u_register_t x3, u_register_t x4,
+			      void *cookie, void *handle, u_register_t flags)
 {
 	u_register_t ret;
 
@@ -577,8 +561,8 @@ u_register_t psci_smc_handler(uint32_t smc_fid,
 
 		switch (smc_fid) {
 		case PSCI_CPU_SUSPEND_AARCH64:
-			ret = (u_register_t)
-				psci_cpu_suspend((unsigned int)x1, x2, x3);
+			ret = (u_register_t)psci_cpu_suspend((unsigned int)x1,
+							     x2, x3);
 			break;
 
 		case PSCI_CPU_ON_AARCH64:
@@ -586,8 +570,8 @@ u_register_t psci_smc_handler(uint32_t smc_fid,
 			break;
 
 		case PSCI_AFFINITY_INFO_AARCH64:
-			ret = (u_register_t)
-				psci_affinity_info(x1, (unsigned int)x2);
+			ret = (u_register_t)psci_affinity_info(
+				x1, (unsigned int)x2);
 			break;
 
 		case PSCI_MIG_AARCH64:
@@ -600,7 +584,7 @@ u_register_t psci_smc_handler(uint32_t smc_fid,
 
 		case PSCI_NODE_HW_STATE_AARCH64:
 			ret = (u_register_t)psci_node_hw_state(
-					x1, (unsigned int) x2);
+				x1, (unsigned int)x2);
 			break;
 
 		case PSCI_SYSTEM_SUSPEND_AARCH64:
@@ -609,11 +593,11 @@ u_register_t psci_smc_handler(uint32_t smc_fid,
 
 #if ENABLE_PSCI_STAT
 		case PSCI_STAT_RESIDENCY_AARCH64:
-			ret = psci_stat_residency(x1, (unsigned int) x2);
+			ret = psci_stat_residency(x1, (unsigned int)x2);
 			break;
 
 		case PSCI_STAT_COUNT_AARCH64:
-			ret = psci_stat_count(x1, (unsigned int) x2);
+			ret = psci_stat_count(x1, (unsigned int)x2);
 			break;
 #endif
 
@@ -623,7 +607,7 @@ u_register_t psci_smc_handler(uint32_t smc_fid,
 
 		case PSCI_SYSTEM_RESET2_AARCH64:
 			/* We should never return from psci_system_reset2() */
-			ret = psci_system_reset2((uint32_t) x1, x2);
+			ret = psci_system_reset2((uint32_t)x1, x2);
 			break;
 
 		default:

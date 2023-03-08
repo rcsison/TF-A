@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,11 +7,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <platform_def.h>
+
 #include <common/fdt_wrappers.h>
 #include <drivers/arm/pl011.h>
 #include <drivers/console.h>
-
-#include <platform_def.h>
 
 static console_t console;
 
@@ -33,6 +33,5 @@ void fpga_console_init(void)
 
 	(void)console_pl011_register(base_addr, 0, 0, &console);
 
-	console_set_scope(&console, CONSOLE_FLAG_BOOT |
-		CONSOLE_FLAG_RUNTIME);
+	console_set_scope(&console, CONSOLE_FLAG_BOOT | CONSOLE_FLAG_RUNTIME);
 }

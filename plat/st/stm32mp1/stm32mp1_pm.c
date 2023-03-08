@@ -1,11 +1,14 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 #include <errno.h>
+
+#include <plat/common/platform.h>
+#include <platform_def.h>
 
 #include <arch_helpers.h>
 #include <bl32/sp_min/platform_sp_min.h>
@@ -17,9 +20,6 @@
 #include <dt-bindings/clock/stm32mp1-clks.h>
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-#include <plat/common/platform.h>
-
-#include <platform_def.h>
 
 static uintptr_t stm32_sec_entrypoint;
 static uint32_t cntfrq_core0;
@@ -129,14 +129,14 @@ static void stm32_pwr_domain_on_finish(const psci_power_state_t *target_state)
  * having been suspended earlier. The target_state encodes the low power state
  * that each level has woken up from.
  ******************************************************************************/
-static void stm32_pwr_domain_suspend_finish(const psci_power_state_t
-					    *target_state)
+static void
+stm32_pwr_domain_suspend_finish(const psci_power_state_t *target_state)
 {
 	/* Nothing to do, power domain is not disabled */
 }
 
-static void __dead2 stm32_pwr_domain_pwr_down_wfi(const psci_power_state_t
-						  *target_state)
+static void __dead2
+stm32_pwr_domain_pwr_down_wfi(const psci_power_state_t *target_state)
 {
 	ERROR("stm32mpu1 Power Down WFI: operation not handled.\n");
 	panic();

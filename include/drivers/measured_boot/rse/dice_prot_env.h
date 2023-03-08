@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -13,17 +13,17 @@
 
 #include <drivers/measured_boot/metadata.h>
 
-#define DPE_INVALID_ID	UINT32_MAX
+#define DPE_INVALID_ID UINT32_MAX
 
 struct dpe_metadata {
 	unsigned int id;
 	uint32_t cert_id;
 	uint8_t signer_id[SIGNER_ID_MAX_SIZE];
-	size_t  signer_id_size;
+	size_t signer_id_size;
 	uint8_t version[VERSION_MAX_SIZE];
-	size_t  version_size;
+	size_t version_size;
 	uint8_t sw_type[SW_TYPE_MAX_SIZE];
-	size_t  sw_type_size;
+	size_t sw_type_size;
 	bool allow_new_context_to_derive;
 	bool retain_parent_context;
 	bool create_certificate;
@@ -34,12 +34,11 @@ struct dpe_metadata {
 void dpe_init(struct dpe_metadata *metadata);
 
 /* Returns 0 in case of success otherwise -1. */
-int dpe_measure_and_record(struct dpe_metadata *metadata,
-			   uintptr_t data_base, uint32_t data_size,
-			   uint32_t data_id);
+int dpe_measure_and_record(struct dpe_metadata *metadata, uintptr_t data_base,
+			   uint32_t data_size, uint32_t data_id);
 
-int dpe_set_signer_id(struct dpe_metadata *metadata,
-		      const void *pk_oid, const void *pk_ptr, size_t pk_len);
+int dpe_set_signer_id(struct dpe_metadata *metadata, const void *pk_oid,
+		      const void *pk_ptr, size_t pk_len);
 
 /* Child components inherit their first valid context handle from their parents.
  * How to share context handle is platform specific.

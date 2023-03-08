@@ -6,6 +6,12 @@
 
 #include <stddef.h>
 #include <string.h>
+
+#include <mtk_plat_common.h>
+#include <plat_mtk_lpm.h>
+#include <plat_pm.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <lib/bakery_lock.h>
 #include <lib/mmio.h>
@@ -21,10 +27,6 @@
 #include <mt_spm_reg.h>
 #include <mt_spm_resource_req.h>
 #include <mt_spm_suspend.h>
-#include <mtk_plat_common.h>
-#include <plat_mtk_lpm.h>
-#include <plat_pm.h>
-#include <platform_def.h>
 #include <sleep_def.h>
 
 #ifdef MT_SPM_USING_BAKERY_LOCK
@@ -36,8 +38,8 @@ spinlock_t spm_lock;
 #endif
 
 /* CLK_SCP_CFG_0 */
-#define CLK_SCP_CFG_0		(TOPCKGEN_BASE + 0x264)
-#define SPM_CK_CONTROL_EN	0x7FF
+#define CLK_SCP_CFG_0 (TOPCKGEN_BASE + 0x264)
+#define SPM_CK_CONTROL_EN 0x7FF
 
 struct mt_resource_constraint plat_constraint_bus26m = {
 	.is_valid = spm_is_valid_rc_bus26m,

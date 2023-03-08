@@ -10,7 +10,7 @@
 
 int mc_me_enable_partition(uintptr_t mc_me, uintptr_t mc_rgm, uintptr_t rdc,
 			   uint32_t part);
-void mc_me_enable_part_cofb(uintptr_t mc_me, uint32_t partition_n, uint32_t block,
-			    bool check_status);
+void mc_me_enable_part_cofb(uintptr_t mc_me, uint32_t partition_n,
+			    uint32_t block, bool check_status);
 
 #endif /* S32CC_MC_ME_H */

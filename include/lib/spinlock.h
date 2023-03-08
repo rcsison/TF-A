@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -28,8 +28,8 @@ void bit_unlock(bitlock_t *lock, uint8_t mask);
 #else
 
 /* Spin lock definitions for use in assembly */
-#define SPINLOCK_ASM_ALIGN	2
-#define SPINLOCK_ASM_SIZE	4
+#define SPINLOCK_ASM_ALIGN 2
+#define SPINLOCK_ASM_SIZE 4
 
 #endif /* __ASSEMBLER__ */
 #endif /* SPINLOCK_H */

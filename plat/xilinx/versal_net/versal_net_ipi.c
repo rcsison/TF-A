@@ -9,9 +9,10 @@
  * Versal NET IPI agent registers access management
  */
 
-#include <lib/utils_def.h>
-#include <ipi.h>
 #include <plat_ipi.h>
+
+#include <ipi.h>
+#include <lib/utils_def.h>
 
 /* versal_net ipi configuration table */
 static const struct ipi_config versal_net_ipi_table[IPI_ID_MAX] = {
@@ -129,5 +130,6 @@ static const struct ipi_config versal_net_ipi_table[IPI_ID_MAX] = {
  */
 void versal_net_ipi_config_table_init(void)
 {
-	ipi_config_table_init(versal_net_ipi_table, ARRAY_SIZE(versal_net_ipi_table));
+	ipi_config_table_init(versal_net_ipi_table,
+			      ARRAY_SIZE(versal_net_ipi_table));
 }

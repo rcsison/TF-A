@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2013-2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <string.h>
 
+#include <plat_private.h>
 #include <platform_def.h>
 
 #include <arch_helpers.h>
@@ -14,12 +15,9 @@
 #include <lib/utils.h>
 #include <lib/xlat_tables/xlat_tables_compat.h>
 
-#include <plat_private.h>
-
 void plat_configure_mmu_svc_mon(unsigned long total_base,
 				unsigned long total_size,
-				unsigned long ro_start,
-				unsigned long ro_limit,
+				unsigned long ro_start, unsigned long ro_limit,
 				unsigned long coh_start,
 				unsigned long coh_limit)
 {

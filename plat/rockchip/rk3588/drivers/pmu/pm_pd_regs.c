@@ -7,22 +7,22 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat_pm_helpers.h>
+#include <plat_private.h>
+#include <platform.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
 #include <drivers/console.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
-#include <platform.h>
-#include <platform_def.h>
-#include <pmu.h>
-
-#include <plat_pm_helpers.h>
-#include <plat_private.h>
 #include <pm_pd_regs.h>
+#include <pmu.h>
 #include <soc.h>
 
-#define WMSK_VAL		0xffff0000
+#define WMSK_VAL 0xffff0000
 
 static struct reg_region qos_reg_rgns[] = {
 	[QOS_ISP0_MWO] = REG_REGION(0x08, 0x18, 4, 0xfdf40500, 0),
@@ -457,12 +457,14 @@ void qos_restore(void)
 
 void pd_crypto_save(void)
 {
-	rockchip_reg_rgn_save(pd_crypto_reg_rgns, ARRAY_SIZE(pd_crypto_reg_rgns));
+	rockchip_reg_rgn_save(pd_crypto_reg_rgns,
+			      ARRAY_SIZE(pd_crypto_reg_rgns));
 }
 
 void pd_crypto_restore(void)
 {
-	rockchip_reg_rgn_restore(pd_crypto_reg_rgns, ARRAY_SIZE(pd_crypto_reg_rgns));
+	rockchip_reg_rgn_restore(pd_crypto_reg_rgns,
+				 ARRAY_SIZE(pd_crypto_reg_rgns));
 }
 
 static uint32_t b0_cru_mode;
@@ -475,8 +477,10 @@ void pd_dsu_core_save(void)
 	b0_cru_mode = mmio_read_32(BIGCORE0CRU_BASE + 0x280);
 	b1_cru_mode = mmio_read_32(BIGCORE1CRU_BASE + 0x280);
 	dsu_cru_mode = mmio_read_32(DSUCRU_BASE + 0x280);
-	bcore0_cru_sel_con2 = mmio_read_32(BIGCORE0CRU_BASE + CRU_CLKSEL_CON(2));
-	bcore1_cru_sel_con2 = mmio_read_32(BIGCORE1CRU_BASE + CRU_CLKSEL_CON(2));
+	bcore0_cru_sel_con2 =
+		mmio_read_32(BIGCORE0CRU_BASE + CRU_CLKSEL_CON(2));
+	bcore1_cru_sel_con2 =
+		mmio_read_32(BIGCORE1CRU_BASE + CRU_CLKSEL_CON(2));
 
 	rockchip_reg_rgn_save(pd_dsu_reg_rgns, ARRAY_SIZE(pd_dsu_reg_rgns));
 }
@@ -549,7 +553,8 @@ void pd_php_restore(void)
 void pm_reg_rgns_init(void)
 {
 	rockchip_alloc_region_mem(qos_reg_rgns, ARRAY_SIZE(qos_reg_rgns));
-	rockchip_alloc_region_mem(pd_crypto_reg_rgns, ARRAY_SIZE(pd_crypto_reg_rgns));
+	rockchip_alloc_region_mem(pd_crypto_reg_rgns,
+				  ARRAY_SIZE(pd_crypto_reg_rgns));
 	rockchip_alloc_region_mem(pd_dsu_reg_rgns, ARRAY_SIZE(pd_dsu_reg_rgns));
 	rockchip_alloc_region_mem(pd_php_reg_rgns, ARRAY_SIZE(pd_php_reg_rgns));
 }

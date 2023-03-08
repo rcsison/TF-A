@@ -12,8 +12,8 @@
 #include <platform_def.h>
 
 #include <arch.h>
-#include <arch_helpers.h>
 #include <arch_features.h>
+#include <arch_helpers.h>
 #include <bl31/interrupt_mgmt.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
@@ -34,8 +34,8 @@
 #include <lib/extensions/sme.h>
 #include <lib/extensions/spe.h>
 #include <lib/extensions/sve.h>
-#include <lib/extensions/sysreg128.h>
 #include <lib/extensions/sys_reg_trace.h>
+#include <lib/extensions/sysreg128.h>
 #include <lib/extensions/tcr2.h>
 #include <lib/extensions/trbe.h>
 #include <lib/extensions/trf.h>
@@ -54,7 +54,8 @@ static void manage_extensions_secure(cpu_context_t *ctx);
 static void manage_extensions_secure_per_world(void);
 
 #if ((IMAGE_BL1) || (IMAGE_BL31 && (!CTX_INCLUDE_EL2_REGS)))
-static void setup_el1_context(cpu_context_t *ctx, const struct entry_point_info *ep)
+static void setup_el1_context(cpu_context_t *ctx,
+			      const struct entry_point_info *ep)
 {
 	u_register_t sctlr_elx, actlr_elx;
 
@@ -86,8 +87,8 @@ static void setup_el1_context(cpu_context_t *ctx, const struct entry_point_info 
 		 * SCTLR_EL1.CP15BEN: Set to one to enable EL0 execution of the
 		 *  CP15DMB, CP15DSB, and CP15ISB instructions.
 		 */
-		sctlr_elx |= SCTLR_AARCH32_EL1_RES1 | SCTLR_CP15BEN_BIT
-					| SCTLR_NTWI_BIT | SCTLR_NTWE_BIT;
+		sctlr_elx |= SCTLR_AARCH32_EL1_RES1 | SCTLR_CP15BEN_BIT |
+			     SCTLR_NTWI_BIT | SCTLR_NTWE_BIT;
 	}
 
 	/*
@@ -117,7 +118,8 @@ static void setup_el1_context(cpu_context_t *ctx, const struct entry_point_info 
  * This function performs initializations that are specific to SECURE state
  * and updates the cpu context specified by 'ctx'.
  *****************************************************************************/
-static void setup_secure_context(cpu_context_t *ctx, const struct entry_point_info *ep)
+static void setup_secure_context(cpu_context_t *ctx,
+				 const struct entry_point_info *ep)
 {
 	u_register_t scr_el3;
 	el3_state_t *state;
@@ -167,7 +169,8 @@ static void setup_secure_context(cpu_context_t *ctx, const struct entry_point_in
  * This function performs initializations that are specific to REALM state
  * and updates the cpu context specified by 'ctx'.
  *****************************************************************************/
-static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_info *ep)
+static void setup_realm_context(cpu_context_t *ctx,
+				const struct entry_point_info *ep)
 {
 	u_register_t scr_el3;
 	el3_state_t *state;
@@ -203,7 +206,6 @@ static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_inf
 	if (is_feat_brbe_supported()) {
 		brbe_enable(ctx);
 	}
-
 }
 #endif /* ENABLE_RME */
 
@@ -211,7 +213,8 @@ static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_inf
  * This function performs initializations that are specific to NON-SECURE state
  * and updates the cpu context specified by 'ctx'.
  *****************************************************************************/
-static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *ep)
+static void setup_ns_context(cpu_context_t *ctx,
+			     const struct entry_point_info *ep)
 {
 	u_register_t scr_el3;
 	el3_state_t *state;
@@ -319,7 +322,8 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 	/*
 	 * Initialize SCTLR_EL2 context register with reset value.
 	 */
-	write_el2_ctx_common(get_el2_sysregs_ctx(ctx), sctlr_el2, SCTLR_EL2_RES1);
+	write_el2_ctx_common(get_el2_sysregs_ctx(ctx), sctlr_el2,
+			     SCTLR_EL2_RES1);
 
 	if (is_feat_hcx_supported()) {
 		/*
@@ -331,7 +335,7 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 		 * it comes to those bits that enable/disable traps.
 		 */
 		write_el2_ctx_hcx(get_el2_sysregs_ctx(ctx), hcrx_el2,
-			HCRX_EL2_INIT_VAL);
+				  HCRX_EL2_INIT_VAL);
 	}
 
 	if (is_feat_fgt_supported()) {
@@ -341,11 +345,11 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 		 * of initialization for this feature.
 		 */
 		write_el2_ctx_fgt(get_el2_sysregs_ctx(ctx), hfgitr_el2,
-			HFGITR_EL2_INIT_VAL);
+				  HFGITR_EL2_INIT_VAL);
 		write_el2_ctx_fgt(get_el2_sysregs_ctx(ctx), hfgrtr_el2,
-			HFGRTR_EL2_INIT_VAL);
+				  HFGRTR_EL2_INIT_VAL);
 		write_el2_ctx_fgt(get_el2_sysregs_ctx(ctx), hfgwtr_el2,
-			HFGWTR_EL2_INIT_VAL);
+				  HFGWTR_EL2_INIT_VAL);
 	}
 #else
 	/* Initialize EL1 context registers */
@@ -363,7 +367,8 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
  * The EE and ST attributes are used to configure the endianness and secure
  * timer availability for the new execution context.
  ******************************************************************************/
-static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *ep)
+static void setup_context_common(cpu_context_t *ctx,
+				 const entry_point_info_t *ep)
 {
 	u_register_t scr_el3;
 	u_register_t mdcr_el3;
@@ -389,7 +394,7 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 	 * SRE bit) is problematic for all worlds. Henceforth recreate them.
 	 */
 	u_register_t icc_sre_el2_val = ICC_SRE_DIB_BIT | ICC_SRE_DFB_BIT |
-				   ICC_SRE_EN_BIT | ICC_SRE_SRE_BIT;
+				       ICC_SRE_EN_BIT | ICC_SRE_SRE_BIT;
 	write_el2_ctx_common(el2_ctx, icc_sre_el2, icc_sre_el2_val);
 
 	/*
@@ -516,9 +521,10 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 	 * CNTPOFF_EL2 register under the same conditions as HVC instructions
 	 * and when the processor supports ECV.
 	 */
-	if (((GET_RW(ep->spsr) == MODE_RW_64) && (GET_EL(ep->spsr) == MODE_EL2))
-	    || ((GET_RW(ep->spsr) != MODE_RW_64)
-		&& (GET_M32(ep->spsr) == MODE32_hyp))) {
+	if (((GET_RW(ep->spsr) == MODE_RW_64) &&
+	     (GET_EL(ep->spsr) == MODE_EL2)) ||
+	    ((GET_RW(ep->spsr) != MODE_RW_64) &&
+	     (GET_M32(ep->spsr) == MODE32_hyp))) {
 		scr_el3 |= SCR_HCE_BIT;
 
 		if (is_feat_fgt_supported()) {
@@ -534,8 +540,7 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 	if (is_feat_twed_supported()) {
 		/* Set delay in SCR_EL3 */
 		scr_el3 &= ~(SCR_TWEDEL_MASK << SCR_TWEDEL_SHIFT);
-		scr_el3 |= ((TWED_DELAY & SCR_TWEDEL_MASK)
-				<< SCR_TWEDEL_SHIFT);
+		scr_el3 |= ((TWED_DELAY & SCR_TWEDEL_MASK) << SCR_TWEDEL_SHIFT);
 
 		/* Enable WFE delay */
 		scr_el3 |= SCR_TWEDEn_BIT;
@@ -581,8 +586,8 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 	 *  debug registers, other than those registers that are controlled by
 	 *  MDCR_EL3.TDOSA.
 	 */
-	mdcr_el3 |= ((MDCR_SDD_BIT | MDCR_SPD32(MDCR_SPD32_DISABLE))
-			& ~(MDCR_TDA_BIT | MDCR_TDOSA_BIT)) ;
+	mdcr_el3 |= ((MDCR_SDD_BIT | MDCR_SPD32(MDCR_SPD32_DISABLE)) &
+		     ~(MDCR_TDA_BIT | MDCR_TDOSA_BIT));
 	write_ctx_reg(state, CTX_MDCR_EL3, mdcr_el3);
 
 #if IMAGE_BL31
@@ -741,7 +746,8 @@ void manage_extensions_nonsecure_per_world(void)
 	}
 
 	if (is_feat_sys_reg_trace_supported()) {
-		sys_reg_trace_enable_per_world(&per_world_context[CPU_CONTEXT_NS]);
+		sys_reg_trace_enable_per_world(
+			&per_world_context[CPU_CONTEXT_NS]);
 	}
 
 	if (is_feat_mpam_supported()) {
@@ -765,40 +771,44 @@ static void manage_extensions_secure_per_world(void)
 	cm_el3_arch_init_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 
 	if (is_feat_sme_supported()) {
-
 		if (ENABLE_SME_FOR_SWD) {
-		/*
+			/*
 		 * Enable SME, SVE, FPU/SIMD in secure context, SPM must ensure
 		 * SME, SVE, and FPU/SIMD context properly managed.
 		 */
-			sme_enable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
+			sme_enable_per_world(
+				&per_world_context[CPU_CONTEXT_SECURE]);
 		} else {
-		/*
+			/*
 		 * Disable SME, SVE, FPU/SIMD in secure context so non-secure
 		 * world can safely use the associated registers.
 		 */
-			sme_disable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
+			sme_disable_per_world(
+				&per_world_context[CPU_CONTEXT_SECURE]);
 		}
 	}
 	if (is_feat_sve_supported()) {
 		if (ENABLE_SVE_FOR_SWD) {
-		/*
+			/*
 		 * Enable SVE and FPU in secure context, SPM must ensure
 		 * that the SVE and FPU register contexts are properly managed.
 		 */
-			sve_enable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
+			sve_enable_per_world(
+				&per_world_context[CPU_CONTEXT_SECURE]);
 		} else {
-		/*
+			/*
 		 * Disable SVE and FPU in secure context so non-secure world
 		 * can safely use them.
 		 */
-			sve_disable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
+			sve_disable_per_world(
+				&per_world_context[CPU_CONTEXT_SECURE]);
 		}
 	}
 
 	/* NS can access this but Secure shouldn't */
 	if (is_feat_sys_reg_trace_supported()) {
-		sys_reg_trace_disable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
+		sys_reg_trace_disable_per_world(
+			&per_world_context[CPU_CONTEXT_SECURE]);
 	}
 
 	has_secure_perworld_init = true;
@@ -924,14 +934,14 @@ static void manage_extensions_secure(cpu_context_t *ctx)
 #if IMAGE_BL31
 	if (is_feat_sme_supported()) {
 		if (ENABLE_SME_FOR_SWD) {
-		/*
+			/*
 		 * Enable SME, SVE, FPU/SIMD in secure context, secure manager
 		 * must ensure SME, SVE, and FPU/SIMD context properly managed.
 		 */
 			sme_init_el3();
 			sme_enable(ctx);
 		} else {
-		/*
+			/*
 		 * Disable SME, SVE, FPU/SIMD in secure context so non-secure
 		 * world can safely use the associated registers.
 		 */
@@ -1041,8 +1051,8 @@ static void init_nonsecure_el2_unused(cpu_context_t *ctx)
 	 * disabled.
 	 */
 	write_vttbr_el2(VTTBR_RESET_VAL &
-		     ~((VTTBR_VMID_MASK << VTTBR_VMID_SHIFT) |
-		       (VTTBR_BADDR_MASK << VTTBR_BADDR_SHIFT)));
+			~((VTTBR_VMID_MASK << VTTBR_VMID_SHIFT) |
+			  (VTTBR_BADDR_MASK << VTTBR_BADDR_SHIFT)));
 
 	/*
 	 * Initialise MDCR_EL2, setting all fields rather than relying on hw.
@@ -1061,8 +1071,8 @@ static void init_nonsecure_el2_unused(cpu_context_t *ctx)
 	 * EL2.
 	 */
 	mdcr_el2 = MDCR_EL2_RESET_VAL &
-		 ~(MDCR_EL2_TDRA_BIT | MDCR_EL2_TDOSA_BIT | MDCR_EL2_TDA_BIT |
-		   MDCR_EL2_TDE_BIT);
+		   ~(MDCR_EL2_TDRA_BIT | MDCR_EL2_TDOSA_BIT | MDCR_EL2_TDA_BIT |
+		     MDCR_EL2_TDE_BIT);
 
 	write_mdcr_el2(mdcr_el2);
 
@@ -1106,11 +1116,9 @@ void cm_prepare_el3_exit(uint32_t security_state)
 	if (security_state == NON_SECURE) {
 		uint64_t el2_implemented = el_implemented(2);
 
-		scr_el3 = read_ctx_reg(get_el3state_ctx(ctx),
-						 CTX_SCR_EL3);
+		scr_el3 = read_ctx_reg(get_el3state_ctx(ctx), CTX_SCR_EL3);
 
 		if (el2_implemented != EL_IMPL_NONE) {
-
 			/*
 			 * If context is not being used for EL2, initialize
 			 * HCRX_EL2 with its init value here.
@@ -1238,7 +1246,8 @@ static void el2_sysregs_context_save_mpam(el2_sysregs_t *ctx)
 	 * The number of MPAMVPM registers is implementation defined, their
 	 * number is stored in the MPAMIDR_EL1 register.
 	 */
-	switch ((mpam_idr >> MPAMIDR_EL1_VPMR_MAX_SHIFT) & MPAMIDR_EL1_VPMR_MAX_MASK) {
+	switch ((mpam_idr >> MPAMIDR_EL1_VPMR_MAX_SHIFT) &
+		MPAMIDR_EL1_VPMR_MAX_MASK) {
 	case 7:
 		write_el2_ctx_mpam(ctx, mpamvpm7_el2, read_mpamvpm7_el2());
 		__fallthrough;
@@ -1277,7 +1286,8 @@ static void el2_sysregs_context_restore_mpam(el2_sysregs_t *ctx)
 	write_mpamvpm0_el2(read_el2_ctx_mpam(ctx, mpamvpm0_el2));
 	write_mpamvpmv_el2(read_el2_ctx_mpam(ctx, mpamvpmv_el2));
 
-	switch ((mpam_idr >> MPAMIDR_EL1_VPMR_MAX_SHIFT) & MPAMIDR_EL1_VPMR_MAX_MASK) {
+	switch ((mpam_idr >> MPAMIDR_EL1_VPMR_MAX_SHIFT) &
+		MPAMIDR_EL1_VPMR_MAX_MASK) {
 	case 7:
 		write_mpamvpm7_el2(read_el2_ctx_mpam(ctx, mpamvpm7_el2));
 		__fallthrough;
@@ -1313,7 +1323,8 @@ static void el2_sysregs_context_restore_mpam(el2_sysregs_t *ctx)
  * SCR_EL3.NS = 1 before accessing this register.
  * ---------------------------------------------------------------------------
  */
-static void el2_sysregs_context_save_gic(el2_sysregs_t *ctx, uint32_t security_state)
+static void el2_sysregs_context_save_gic(el2_sysregs_t *ctx,
+					 uint32_t security_state)
 {
 	u_register_t scr_el3 = read_scr_el3();
 
@@ -1347,7 +1358,8 @@ static void el2_sysregs_context_save_gic(el2_sysregs_t *ctx, uint32_t security_s
 	}
 }
 
-static void el2_sysregs_context_restore_gic(el2_sysregs_t *ctx, uint32_t security_state)
+static void el2_sysregs_context_restore_gic(el2_sysregs_t *ctx,
+					    uint32_t security_state)
 {
 	u_register_t scr_el3 = read_scr_el3();
 
@@ -1489,13 +1501,15 @@ void cm_el2_sysregs_context_save(uint32_t security_state)
 	}
 
 	if (is_feat_ecv_v2_supported()) {
-		write_el2_ctx_ecv(el2_sysregs_ctx, cntpoff_el2, read_cntpoff_el2());
+		write_el2_ctx_ecv(el2_sysregs_ctx, cntpoff_el2,
+				  read_cntpoff_el2());
 	}
 
 	if (is_feat_vhe_supported()) {
 		write_el2_ctx_vhe(el2_sysregs_ctx, contextidr_el2,
-					read_contextidr_el2());
-		write_el2_ctx_vhe_sysreg128(el2_sysregs_ctx, ttbr1_el2, read_ttbr1_el2());
+				  read_contextidr_el2());
+		write_el2_ctx_vhe_sysreg128(el2_sysregs_ctx, ttbr1_el2,
+					    read_ttbr1_el2());
 	}
 
 	if (is_feat_ras_supported()) {
@@ -1513,7 +1527,7 @@ void cm_el2_sysregs_context_save(uint32_t security_state)
 
 	if (is_feat_csv2_2_supported()) {
 		write_el2_ctx_csv2_2(el2_sysregs_ctx, scxtnum_el2,
-					read_scxtnum_el2());
+				     read_scxtnum_el2());
 	}
 
 	if (is_feat_hcx_supported()) {
@@ -1525,7 +1539,8 @@ void cm_el2_sysregs_context_save(uint32_t security_state)
 	}
 
 	if (is_feat_sxpie_supported()) {
-		write_el2_ctx_sxpie(el2_sysregs_ctx, pire0_el2, read_pire0_el2());
+		write_el2_ctx_sxpie(el2_sysregs_ctx, pire0_el2,
+				    read_pire0_el2());
 		write_el2_ctx_sxpie(el2_sysregs_ctx, pir_el2, read_pir_el2());
 	}
 
@@ -1534,11 +1549,13 @@ void cm_el2_sysregs_context_save(uint32_t security_state)
 	}
 
 	if (is_feat_brbe_supported()) {
-		write_el2_ctx_brbe(el2_sysregs_ctx, brbcr_el2, read_brbcr_el2());
+		write_el2_ctx_brbe(el2_sysregs_ctx, brbcr_el2,
+				   read_brbcr_el2());
 	}
 
 	if (is_feat_s2pie_supported()) {
-		write_el2_ctx_s2pie(el2_sysregs_ctx, s2pir_el2, read_s2pir_el2());
+		write_el2_ctx_s2pie(el2_sysregs_ctx, s2pir_el2,
+				    read_s2pir_el2());
 	}
 
 	if (is_feat_gcs_supported()) {
@@ -1547,7 +1564,8 @@ void cm_el2_sysregs_context_save(uint32_t security_state)
 	}
 
 	if (is_feat_sctlr2_supported()) {
-		write_el2_ctx_sctlr2(el2_sysregs_ctx, sctlr2_el2, read_sctlr2_el2());
+		write_el2_ctx_sctlr2(el2_sysregs_ctx, sctlr2_el2,
+				     read_sctlr2_el2());
 	}
 }
 
@@ -1584,12 +1602,13 @@ void cm_el2_sysregs_context_restore(uint32_t security_state)
 	}
 
 	if (is_feat_ecv_v2_supported()) {
-		write_cntpoff_el2(read_el2_ctx_ecv(el2_sysregs_ctx, cntpoff_el2));
+		write_cntpoff_el2(
+			read_el2_ctx_ecv(el2_sysregs_ctx, cntpoff_el2));
 	}
 
 	if (is_feat_vhe_supported()) {
-		write_contextidr_el2(read_el2_ctx_vhe(el2_sysregs_ctx,
-					contextidr_el2));
+		write_contextidr_el2(
+			read_el2_ctx_vhe(el2_sysregs_ctx, contextidr_el2));
 		write_ttbr1_el2(read_el2_ctx_vhe(el2_sysregs_ctx, ttbr1_el2));
 	}
 
@@ -1607,8 +1626,8 @@ void cm_el2_sysregs_context_restore(uint32_t security_state)
 	}
 
 	if (is_feat_csv2_2_supported()) {
-		write_scxtnum_el2(read_el2_ctx_csv2_2(el2_sysregs_ctx,
-					scxtnum_el2));
+		write_scxtnum_el2(
+			read_el2_ctx_csv2_2(el2_sysregs_ctx, scxtnum_el2));
 	}
 
 	if (is_feat_hcx_supported()) {
@@ -1638,7 +1657,8 @@ void cm_el2_sysregs_context_restore(uint32_t security_state)
 	}
 
 	if (is_feat_sctlr2_supported()) {
-		write_sctlr2_el2(read_el2_ctx_sctlr2(el2_sysregs_ctx, sctlr2_el2));
+		write_sctlr2_el2(
+			read_el2_ctx_sctlr2(el2_sysregs_ctx, sctlr2_el2));
 	}
 
 	if (is_feat_brbe_supported()) {
@@ -1689,7 +1709,6 @@ void cm_handle_asymmetric_features(void)
 		tcr2_disable(ctx);
 	}
 #endif
-
 }
 #endif
 
@@ -1721,7 +1740,7 @@ void cm_prepare_el3_exit_ns(void)
 	/* Assert that EL2 is used. */
 	u_register_t scr_el3 = read_ctx_reg(get_el3state_ctx(ctx), CTX_SCR_EL3);
 	assert(((scr_el3 & SCR_HCE_BIT) != 0UL) &&
-			(el_implemented(2U) != EL_IMPL_NONE));
+	       (el_implemented(2U) != EL_IMPL_NONE));
 #endif /* ENABLE_ASSERTIONS */
 
 	/* Restore EL2 sysreg contexts */
@@ -1781,10 +1800,14 @@ static void el1_sysregs_context_save(el1_sysregs_t *ctx)
 
 	if (NS_TIMER_SWITCH) {
 		/* Save NS Timer registers */
-		write_el1_ctx_arch_timer(ctx, cntp_ctl_el0, read_cntp_ctl_el0());
-		write_el1_ctx_arch_timer(ctx, cntp_cval_el0, read_cntp_cval_el0());
-		write_el1_ctx_arch_timer(ctx, cntv_ctl_el0, read_cntv_ctl_el0());
-		write_el1_ctx_arch_timer(ctx, cntv_cval_el0, read_cntv_cval_el0());
+		write_el1_ctx_arch_timer(ctx, cntp_ctl_el0,
+					 read_cntp_ctl_el0());
+		write_el1_ctx_arch_timer(ctx, cntp_cval_el0,
+					 read_cntp_cval_el0());
+		write_el1_ctx_arch_timer(ctx, cntv_ctl_el0,
+					 read_cntv_ctl_el0());
+		write_el1_ctx_arch_timer(ctx, cntv_cval_el0,
+					 read_cntv_cval_el0());
 		write_el1_ctx_arch_timer(ctx, cntkctl_el1, read_cntkctl_el1());
 	}
 
@@ -1833,8 +1856,10 @@ static void el1_sysregs_context_save(el1_sysregs_t *ctx)
 	}
 
 	if (is_feat_the_supported()) {
-		write_el1_ctx_the_sysreg128(ctx, rcwmask_el1, read_rcwmask_el1());
-		write_el1_ctx_the_sysreg128(ctx, rcwsmask_el1, read_rcwsmask_el1());
+		write_el1_ctx_the_sysreg128(ctx, rcwmask_el1,
+					    read_rcwmask_el1());
+		write_el1_ctx_the_sysreg128(ctx, rcwsmask_el1,
+					    read_rcwsmask_el1());
 	}
 
 	if (is_feat_sctlr2_supported()) {
@@ -1890,9 +1915,11 @@ static void el1_sysregs_context_restore(el1_sysregs_t *ctx)
 	if (NS_TIMER_SWITCH) {
 		/* Restore NS Timer registers */
 		write_cntp_ctl_el0(read_el1_ctx_arch_timer(ctx, cntp_ctl_el0));
-		write_cntp_cval_el0(read_el1_ctx_arch_timer(ctx, cntp_cval_el0));
+		write_cntp_cval_el0(
+			read_el1_ctx_arch_timer(ctx, cntp_cval_el0));
 		write_cntv_ctl_el0(read_el1_ctx_arch_timer(ctx, cntv_ctl_el0));
-		write_cntv_cval_el0(read_el1_ctx_arch_timer(ctx, cntv_cval_el0));
+		write_cntv_cval_el0(
+			read_el1_ctx_arch_timer(ctx, cntv_cval_el0));
 		write_cntkctl_el1(read_el1_ctx_arch_timer(ctx, cntkctl_el1));
 	}
 
@@ -2017,8 +2044,8 @@ void cm_set_elr_el3(uint32_t security_state, uintptr_t entrypoint)
  * This function populates ELR_EL3 and SPSR_EL3 members of 'cpu_context'
  * pertaining to the given security state
  ******************************************************************************/
-void cm_set_elr_spsr_el3(uint32_t security_state,
-			uintptr_t entrypoint, uint32_t spsr)
+void cm_set_elr_spsr_el3(uint32_t security_state, uintptr_t entrypoint,
+			 uint32_t spsr)
 {
 	cpu_context_t *ctx;
 	el3_state_t *state;
@@ -2037,8 +2064,7 @@ void cm_set_elr_spsr_el3(uint32_t security_state,
  * pertaining to the given security state using the value and bit position
  * specified in the parameters. It preserves all other bits.
  ******************************************************************************/
-void cm_write_scr_el3_bit(uint32_t security_state,
-			  uint32_t bit_pos,
+void cm_write_scr_el3_bit(uint32_t security_state, uint32_t bit_pos,
 			  uint32_t value)
 {
 	cpu_context_t *ctx;

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,6 +7,7 @@
 #define QEMU_PAS_DEF_H
 
 #include <lib/gpt_rme/gpt_rme.h>
+
 #include "platform_def.h"
 
 /*****************************************************************************
@@ -52,61 +53,59 @@
  */
 
 /* EL3 SRAM */
-#define QEMU_PAS_ROOT_BASE		BL_RAM_BASE
-#define QEMU_PAS_ROOT_SIZE		BL_RAM_SIZE
+#define QEMU_PAS_ROOT_BASE BL_RAM_BASE
+#define QEMU_PAS_ROOT_SIZE BL_RAM_SIZE
 
 /* Secure DRAM */
-#define QEMU_PAS_SEC_BASE		SEC_DRAM_BASE
-#define QEMU_PAS_SEC_SIZE		(SEC_DRAM_SIZE - RME_GPT_DRAM_SIZE)
+#define QEMU_PAS_SEC_BASE SEC_DRAM_BASE
+#define QEMU_PAS_SEC_SIZE (SEC_DRAM_SIZE - RME_GPT_DRAM_SIZE)
 
 /* GPTs */
-#define QEMU_PAS_GPT_BASE		RME_GPT_DRAM_BASE
-#define QEMU_PAS_GPT_SIZE		RME_GPT_DRAM_SIZE
+#define QEMU_PAS_GPT_BASE RME_GPT_DRAM_BASE
+#define QEMU_PAS_GPT_SIZE RME_GPT_DRAM_SIZE
 
 /* RMM */
-#define QEMU_PAS_RMM_BASE		RMM_BASE
-#define QEMU_PAS_RMM_SIZE		PLAT_QEMU_RMM_SIZE
+#define QEMU_PAS_RMM_BASE RMM_BASE
+#define QEMU_PAS_RMM_SIZE PLAT_QEMU_RMM_SIZE
 
 /* Shared area between EL3 and RMM */
-#define QEMU_PAS_RMM_SHARED_BASE	RMM_SHARED_BASE
-#define QEMU_PAS_RMM_SHARED_SIZE	RMM_SHARED_SIZE
+#define QEMU_PAS_RMM_SHARED_BASE RMM_SHARED_BASE
+#define QEMU_PAS_RMM_SHARED_SIZE RMM_SHARED_SIZE
 
-#define QEMU_PAS_NS0_BASE		NS_DRAM0_BASE
-#define QEMU_PAS_NS0_SIZE		PLAT_QEMU_DT_MAX_SIZE
-#define QEMU_PAS_NS1_BASE		(REALM_DRAM_BASE + REALM_DRAM_SIZE)
-#define QEMU_PAS_NS1_SIZE		(NS_DRAM0_SIZE - \
-					 (QEMU_PAS_NS0_SIZE + REALM_DRAM_SIZE))
+#define QEMU_PAS_NS0_BASE NS_DRAM0_BASE
+#define QEMU_PAS_NS0_SIZE PLAT_QEMU_DT_MAX_SIZE
+#define QEMU_PAS_NS1_BASE (REALM_DRAM_BASE + REALM_DRAM_SIZE)
+#define QEMU_PAS_NS1_SIZE \
+	(NS_DRAM0_SIZE - (QEMU_PAS_NS0_SIZE + REALM_DRAM_SIZE))
 
-#define QEMU_PAS_ROOT			GPT_MAP_REGION_GRANULE(QEMU_PAS_ROOT_BASE, \
-							       QEMU_PAS_ROOT_SIZE, \
-							       GPT_GPI_ROOT)
+#define QEMU_PAS_ROOT                                                  \
+	GPT_MAP_REGION_GRANULE(QEMU_PAS_ROOT_BASE, QEMU_PAS_ROOT_SIZE, \
+			       GPT_GPI_ROOT)
 
-#define QEMU_PAS_SECURE			GPT_MAP_REGION_GRANULE(QEMU_PAS_SEC_BASE, \
-							       QEMU_PAS_SEC_SIZE, \
-							       GPT_GPI_SECURE)
+#define QEMU_PAS_SECURE                                              \
+	GPT_MAP_REGION_GRANULE(QEMU_PAS_SEC_BASE, QEMU_PAS_SEC_SIZE, \
+			       GPT_GPI_SECURE)
 
-#define QEMU_PAS_GPTS			GPT_MAP_REGION_GRANULE(QEMU_PAS_GPT_BASE, \
-							       QEMU_PAS_GPT_SIZE, \
-							       GPT_GPI_ROOT)
+#define QEMU_PAS_GPTS                                                \
+	GPT_MAP_REGION_GRANULE(QEMU_PAS_GPT_BASE, QEMU_PAS_GPT_SIZE, \
+			       GPT_GPI_ROOT)
 
-#define QEMU_PAS_NS0			GPT_MAP_REGION_GRANULE(QEMU_PAS_NS0_BASE, \
-							       QEMU_PAS_NS0_SIZE, \
-							       GPT_GPI_NS)
+#define QEMU_PAS_NS0 \
+	GPT_MAP_REGION_GRANULE(QEMU_PAS_NS0_BASE, QEMU_PAS_NS0_SIZE, GPT_GPI_NS)
 
-#define QEMU_PAS_NS1			GPT_MAP_REGION_GRANULE(QEMU_PAS_NS1_BASE, \
-							       QEMU_PAS_NS1_SIZE, \
-							       GPT_GPI_NS)
+#define QEMU_PAS_NS1 \
+	GPT_MAP_REGION_GRANULE(QEMU_PAS_NS1_BASE, QEMU_PAS_NS1_SIZE, GPT_GPI_NS)
 
-#define QEMU_PAS_REALM			GPT_MAP_REGION_GRANULE(QEMU_PAS_RMM_BASE, \
-							       QEMU_PAS_RMM_SIZE + \
-							       QEMU_PAS_RMM_SHARED_SIZE, \
-							       GPT_GPI_REALM)
+#define QEMU_PAS_REALM                                                       \
+	GPT_MAP_REGION_GRANULE(QEMU_PAS_RMM_BASE,                            \
+			       QEMU_PAS_RMM_SIZE + QEMU_PAS_RMM_SHARED_SIZE, \
+			       GPT_GPI_REALM)
 
 /* Cover 1TB with L0GTP */
-#define PLAT_QEMU_GPCCR_PPS		GPCCR_PPS_1TB
-#define PLAT_QEMU_PPS			SZ_1T
+#define PLAT_QEMU_GPCCR_PPS GPCCR_PPS_1TB
+#define PLAT_QEMU_PPS SZ_1T
 
 /* GPT Configuration options */
-#define PLATFORM_L0GPTSZ		GPCCR_L0GPTSZ_30BITS
+#define PLATFORM_L0GPTSZ GPCCR_L0GPTSZ_30BITS
 
 #endif /* QEMU_PAS_DEF_H */

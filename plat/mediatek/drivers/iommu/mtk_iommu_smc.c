@@ -5,32 +5,33 @@
  */
 
 #include <stddef.h>
+
 #include <mtk_iommu_priv.h>
 
 /* defination */
 /* smi larb */
-#define SMI_LARB_NON_SEC_CON(port)	(0x380 + ((port) << 2))
-#define PATH_SEL_MASK			(0xf0000) /* to sram (INT) */
-#define SMI_LARB_SEC_CON_INT(port)	(0xf00 + ((port) << 2))
-#define SMI_LARB_SEC_CON(port)		(0xf80 + ((port) << 2))
-#define MMU_MASK			BIT(0)
-#define MMU_EN(en)			((!!(en)) << 0)
-#define SEC_MASK			BIT(1)
-#define SEC_EN(en)			((!!(en)) << 1)
-#define DOMAIN_MASK			(0x1f << 4)
-#define SMI_MMU_EN(port)		(0x1 << (port))
+#define SMI_LARB_NON_SEC_CON(port) (0x380 + ((port) << 2))
+#define PATH_SEL_MASK (0xf0000) /* to sram (INT) */
+#define SMI_LARB_SEC_CON_INT(port) (0xf00 + ((port) << 2))
+#define SMI_LARB_SEC_CON(port) (0xf80 + ((port) << 2))
+#define MMU_MASK BIT(0)
+#define MMU_EN(en) ((!!(en)) << 0)
+#define SEC_MASK BIT(1)
+#define SEC_EN(en) ((!!(en)) << 1)
+#define DOMAIN_MASK (0x1f << 4)
+#define SMI_MMU_EN(port) (0x1 << (port))
 
 /* infra master */
-#define IFR_CFG_MMU_EN_MSK(r_bit)	(0x3 << (r_bit))
+#define IFR_CFG_MMU_EN_MSK(r_bit) (0x3 << (r_bit))
 
 /* secure iommu */
-#define MMU_INT_CONTROL0		(0x120)
-#define INT_CLR				BIT(12)
-#define MMU_FAULT_ST1			(0x134)
-#define MMU_AXI_0_ERR_MASK		GENMASK(6, 0)
-#define MMU_AXI_FAULT_STATUS(bus)	(0x13c + (bus) * 8)
-#define MMU_AXI_INVLD_PA(bus)		(0x140 + (bus) * 8)
-#define MMU_AXI_INT_ID(bus)		(0x150 + (bus) * 4)
+#define MMU_INT_CONTROL0 (0x120)
+#define INT_CLR BIT(12)
+#define MMU_FAULT_ST1 (0x134)
+#define MMU_AXI_0_ERR_MASK GENMASK(6, 0)
+#define MMU_AXI_FAULT_STATUS(bus) (0x13c + (bus) * 8)
+#define MMU_AXI_INVLD_PA(bus) (0x140 + (bus) * 8)
+#define MMU_AXI_INT_ID(bus) (0x150 + (bus) * 4)
 
 /* smi larb configure */
 /*
@@ -40,9 +41,9 @@
  */
 #ifdef ATF_MTK_SMI_LARB_CFG_SUPPORT
 
-static void mtk_smi_larb_port_config_to_sram(
-				const struct mtk_smi_larb_config *larb,
-				uint32_t port_id)
+static void
+mtk_smi_larb_port_config_to_sram(const struct mtk_smi_larb_config *larb,
+				 uint32_t port_id)
 {
 	mmio_clrbits_32(larb->base + SMI_LARB_SEC_CON_INT(port_id),
 			MMU_MASK | SEC_MASK | DOMAIN_MASK);
@@ -52,7 +53,8 @@ static void mtk_smi_larb_port_config_to_sram(
 }
 
 static void mtk_smi_port_config(const struct mtk_smi_larb_config *larb,
-				uint32_t port_id, uint8_t mmu_en, uint8_t sec_en)
+				uint32_t port_id, uint8_t mmu_en,
+				uint8_t sec_en)
 {
 	mmio_clrsetbits_32(larb->base + SMI_LARB_SEC_CON(port_id),
 			   MMU_MASK | SEC_MASK | DOMAIN_MASK,
@@ -126,9 +128,8 @@ static int mtk_infra_master_config_sec(uint32_t dev_id_msk, uint32_t enable)
 /* secure iommu */
 #ifdef ATF_MTK_IOMMU_CFG_SUPPORT
 /* Report secure IOMMU fault status to normal world for the debug version */
-static int mtk_secure_iommu_fault_report(uint32_t sec_mmu_base,
-					 uint32_t *f_sta, uint32_t *f_pa,
-					 uint32_t *f_id)
+static int mtk_secure_iommu_fault_report(uint32_t sec_mmu_base, uint32_t *f_sta,
+					 uint32_t *f_pa, uint32_t *f_id)
 {
 	const struct mtk_secure_iommu_config *mmu_cfg = NULL;
 	uint32_t __maybe_unused bus_id, fault_type;
@@ -149,7 +150,8 @@ static int mtk_secure_iommu_fault_report(uint32_t sec_mmu_base,
 	bus_id = (fault_type & MMU_AXI_0_ERR_MASK) ? 0 : 1;
 
 	if (f_sta)
-		*f_sta = mmio_read_32(mmu_cfg->base + MMU_AXI_FAULT_STATUS(bus_id));
+		*f_sta = mmio_read_32(mmu_cfg->base +
+				      MMU_AXI_FAULT_STATUS(bus_id));
 	if (f_pa)
 		*f_pa = mmio_read_32(mmu_cfg->base + MMU_AXI_INVLD_PA(bus_id));
 	if (f_id)
@@ -163,8 +165,8 @@ static int mtk_secure_iommu_fault_report(uint32_t sec_mmu_base,
 #endif /* ATF_MTK_IOMMU_CFG_SUPPORT */
 
 u_register_t mtk_iommu_handler(u_register_t x1, u_register_t x2,
-			u_register_t x3, u_register_t x4,
-			void *handle, struct smccc_res *smccc_ret)
+			       u_register_t x3, u_register_t x4, void *handle,
+			       struct smccc_res *smccc_ret)
 {
 	uint32_t cmd_id = x1, mdl_id = x2, val = x3;
 	int ret = MTK_SIP_E_NOT_SUPPORTED;
@@ -187,9 +189,9 @@ u_register_t mtk_iommu_handler(u_register_t x1, u_register_t x2,
 	case IOMMU_ATF_CMD_GET_SECURE_IOMMU_STATUS:
 		(void)val;
 		ret = mtk_secure_iommu_fault_report(mdl_id,
-					(uint32_t *)&smccc_ret->a1,
-					(uint32_t *)&smccc_ret->a2,
-					(uint32_t *)&smccc_ret->a3);
+						    (uint32_t *)&smccc_ret->a1,
+						    (uint32_t *)&smccc_ret->a2,
+						    (uint32_t *)&smccc_ret->a3);
 		break;
 #endif
 	default:

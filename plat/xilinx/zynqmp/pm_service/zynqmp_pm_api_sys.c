@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2022, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022-2024, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -10,8 +10,11 @@
  * IPI interrupts
  */
 
-#include <arch_helpers.h>
+#include "zynqmp_pm_api_sys.h"
+
 #include <plat/common/platform.h>
+
+#include <arch_helpers.h>
 
 #include "pm_api_clock.h"
 #include "pm_api_ioctl.h"
@@ -19,22 +22,21 @@
 #include "pm_client.h"
 #include "pm_common.h"
 #include "pm_ipi.h"
-#include "zynqmp_pm_api_sys.h"
 
-#define PM_QUERY_FEATURE_BITMASK ( \
-	(1ULL << (uint64_t)PM_QID_CLOCK_GET_NAME) | \
-	(1ULL << (uint64_t)PM_QID_CLOCK_GET_TOPOLOGY) |	\
-	(1ULL << (uint64_t)PM_QID_CLOCK_GET_FIXEDFACTOR_PARAMS) | \
-	(1ULL << (uint64_t)PM_QID_CLOCK_GET_PARENTS) | \
-	(1ULL << (uint64_t)PM_QID_CLOCK_GET_ATTRIBUTES) | \
-	(1ULL << (uint64_t)PM_QID_PINCTRL_GET_NUM_PINS) | \
-	(1ULL << (uint64_t)PM_QID_PINCTRL_GET_NUM_FUNCTIONS) | \
-	(1ULL << (uint64_t)PM_QID_PINCTRL_GET_NUM_FUNCTION_GROUPS) | \
-	(1ULL << (uint64_t)PM_QID_PINCTRL_GET_FUNCTION_NAME) | \
-	(1ULL << (uint64_t)PM_QID_PINCTRL_GET_FUNCTION_GROUPS) | \
-	(1ULL << (uint64_t)PM_QID_PINCTRL_GET_PIN_GROUPS) | \
-	(1ULL << (uint64_t)PM_QID_CLOCK_GET_NUM_CLOCKS) | \
-	(1ULL << (uint64_t)PM_QID_CLOCK_GET_MAX_DIVISOR))
+#define PM_QUERY_FEATURE_BITMASK                                      \
+	((1ULL << (uint64_t)PM_QID_CLOCK_GET_NAME) |                  \
+	 (1ULL << (uint64_t)PM_QID_CLOCK_GET_TOPOLOGY) |              \
+	 (1ULL << (uint64_t)PM_QID_CLOCK_GET_FIXEDFACTOR_PARAMS) |    \
+	 (1ULL << (uint64_t)PM_QID_CLOCK_GET_PARENTS) |               \
+	 (1ULL << (uint64_t)PM_QID_CLOCK_GET_ATTRIBUTES) |            \
+	 (1ULL << (uint64_t)PM_QID_PINCTRL_GET_NUM_PINS) |            \
+	 (1ULL << (uint64_t)PM_QID_PINCTRL_GET_NUM_FUNCTIONS) |       \
+	 (1ULL << (uint64_t)PM_QID_PINCTRL_GET_NUM_FUNCTION_GROUPS) | \
+	 (1ULL << (uint64_t)PM_QID_PINCTRL_GET_FUNCTION_NAME) |       \
+	 (1ULL << (uint64_t)PM_QID_PINCTRL_GET_FUNCTION_GROUPS) |     \
+	 (1ULL << (uint64_t)PM_QID_PINCTRL_GET_PIN_GROUPS) |          \
+	 (1ULL << (uint64_t)PM_QID_CLOCK_GET_NUM_CLOCKS) |            \
+	 (1ULL << (uint64_t)PM_QID_CLOCK_GET_MAX_DIVISOR))
 
 /**
  * typedef eemi_api_dependency - Dependent EEMI APIs which are implemented
@@ -263,10 +265,8 @@ uint32_t pm_get_shutdown_scope(void)
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_self_suspend(enum pm_node_id nid,
-				   uint32_t latency,
-				   uint32_t state,
-				   uintptr_t address)
+enum pm_ret_status pm_self_suspend(enum pm_node_id nid, uint32_t latency,
+				   uint32_t state, uintptr_t address)
 {
 	(void)nid;
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -301,8 +301,8 @@ enum pm_ret_status pm_self_suspend(enum pm_node_id nid,
  *
  */
 enum pm_ret_status pm_req_suspend(enum pm_node_id target,
-				  enum pm_request_ack ack,
-				  uint32_t latency, uint32_t state)
+				  enum pm_request_ack ack, uint32_t latency,
+				  uint32_t state)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 	enum pm_ret_status ret = PM_RET_SUCCESS;
@@ -335,10 +335,8 @@ enum pm_ret_status pm_req_suspend(enum pm_node_id target,
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_req_wakeup(enum pm_node_id target,
-				 uint32_t set_address,
-				 uintptr_t address,
-				 enum pm_request_ack ack)
+enum pm_ret_status pm_req_wakeup(enum pm_node_id target, uint32_t set_address,
+				 uintptr_t address, enum pm_request_ack ack)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 	uint64_t encoded_address;
@@ -472,10 +470,8 @@ enum pm_ret_status pm_system_shutdown(uint32_t type, uint32_t subtype)
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_req_node(enum pm_node_id nid,
-			       uint32_t capabilities,
-			       uint32_t qos,
-			       enum pm_request_ack ack)
+enum pm_ret_status pm_req_node(enum pm_node_id nid, uint32_t capabilities,
+			       uint32_t qos, enum pm_request_ack ack)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 	enum pm_ret_status ret = PM_RET_SUCCESS;
@@ -504,8 +500,7 @@ enum pm_ret_status pm_req_node(enum pm_node_id nid,
  *
  */
 enum pm_ret_status pm_set_requirement(enum pm_node_id nid,
-				      uint32_t capabilities,
-				      uint32_t qos,
+				      uint32_t capabilities, uint32_t qos,
 				      enum pm_request_ack ack)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -552,8 +547,7 @@ enum pm_ret_status pm_get_api_version(uint32_t *version)
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_get_node_status(enum pm_node_id nid,
-				      uint32_t *ret_buff)
+enum pm_ret_status pm_get_node_status(enum pm_node_id nid, uint32_t *ret_buff)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 
@@ -573,8 +567,7 @@ enum pm_ret_status pm_get_node_status(enum pm_node_id nid,
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_mmio_write(uintptr_t address,
-				 uint32_t mask,
+enum pm_ret_status pm_mmio_write(uintptr_t address, uint32_t mask,
 				 uint32_t value)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -616,16 +609,14 @@ enum pm_ret_status pm_mmio_read(uintptr_t address, uint32_t *value)
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_fpga_load(uint32_t address_low,
-				uint32_t address_high,
-				uint32_t size,
-				uint32_t flags)
+enum pm_ret_status pm_fpga_load(uint32_t address_low, uint32_t address_high,
+				uint32_t size, uint32_t flags)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 
 	/* Send request to the PMU */
-	PM_PACK_PAYLOAD5(payload, PM_FPGA_LOAD, address_high, address_low,
-						size, flags);
+	PM_PACK_PAYLOAD5(payload, PM_FPGA_LOAD, address_high, address_low, size,
+			 flags);
 	return pm_ipi_send_sync(primary_proc, payload, NULL, 0);
 }
 
@@ -677,10 +668,8 @@ enum pm_ret_status pm_get_chipid(uint32_t *value)
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_secure_rsaaes(uint32_t address_low,
-				uint32_t address_high,
-				uint32_t size,
-				uint32_t flags)
+enum pm_ret_status pm_secure_rsaaes(uint32_t address_low, uint32_t address_high,
+				    uint32_t size, uint32_t flags)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 
@@ -702,8 +691,7 @@ enum pm_ret_status pm_secure_rsaaes(uint32_t address_low,
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_aes_engine(uint32_t address_high,
-				 uint32_t address_low,
+enum pm_ret_status pm_aes_engine(uint32_t address_high, uint32_t address_low,
 				 uint32_t *value)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -751,11 +739,8 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_ioctl(enum pm_node_id nid,
-			    uint32_t ioctl_id,
-			    uint32_t arg1,
-			    uint32_t arg2,
-			    uint32_t *value)
+enum pm_ret_status pm_ioctl(enum pm_node_id nid, uint32_t ioctl_id,
+			    uint32_t arg1, uint32_t arg2, uint32_t *value)
 {
 	return pm_api_ioctl(nid, ioctl_id, arg1, arg2, value);
 }
@@ -804,7 +789,8 @@ enum pm_ret_status check_api_dependency(uint8_t id)
 			}
 
 			/* Check if fw version matches TF-A expected version */
-			if (version_type != tfa_expected_ver_id[api_dep_table[i].api_id]) {
+			if (version_type !=
+			    tfa_expected_ver_id[api_dep_table[i].api_id]) {
 				ret = PM_RET_ERROR_NOTSUPPORTED;
 				goto exit_label;
 			}
@@ -958,7 +944,7 @@ static enum pm_ret_status feature_check_partial(uint32_t api_id,
 enum pm_ret_status pm_feature_check(uint32_t api_id, uint32_t *version,
 				    uint32_t *bit_mask, uint8_t len)
 {
-	uint32_t ret_payload[RET_PAYLOAD_ARG_CNT] = {0U};
+	uint32_t ret_payload[RET_PAYLOAD_ARG_CNT] = { 0U };
 	enum pm_ret_status status;
 
 	/* Get API version implemented in TF-A */
@@ -985,7 +971,8 @@ enum pm_ret_status pm_feature_check(uint32_t api_id, uint32_t *version,
 	*version = ret_payload[0];
 
 	/* Update IOCTL bit mask which are implemented in TF-A */
-	if ((api_id == (uint32_t)PM_IOCTL) || (api_id == (uint32_t)PM_GET_OP_CHARACTERISTIC)) {
+	if ((api_id == (uint32_t)PM_IOCTL) ||
+	    (api_id == (uint32_t)PM_GET_OP_CHARACTERISTIC)) {
 		if (len < 2U) {
 			status = PM_RET_ERROR_ARGS;
 			goto exit_label;
@@ -1015,9 +1002,8 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_clock_get_max_divisor(uint32_t clock_id,
-						   uint8_t div_type,
-						   uint32_t *max_div)
+static enum pm_ret_status
+pm_clock_get_max_divisor(uint32_t clock_id, uint8_t div_type, uint32_t *max_div)
 {
 	return pm_api_clock_get_max_divisor(clock_id, div_type, max_div);
 }
@@ -1064,9 +1050,8 @@ static void pm_clock_get_name(uint32_t clock_id, char *name)
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_clock_get_topology(uint32_t clock_id,
-						uint32_t index,
-						uint32_t *topology)
+static enum pm_ret_status
+pm_clock_get_topology(uint32_t clock_id, uint32_t index, uint32_t *topology)
 {
 	return pm_api_clock_get_topology(clock_id, index, topology);
 }
@@ -1084,9 +1069,8 @@ static enum pm_ret_status pm_clock_get_topology(uint32_t clock_id,
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_clock_get_fixedfactor_params(uint32_t clock_id,
-							  uint32_t *mul,
-							  uint32_t *div)
+static enum pm_ret_status
+pm_clock_get_fixedfactor_params(uint32_t clock_id, uint32_t *mul, uint32_t *div)
 {
 	return pm_api_clock_get_fixedfactor_params(clock_id, mul, div);
 }
@@ -1109,9 +1093,8 @@ static enum pm_ret_status pm_clock_get_fixedfactor_params(uint32_t clock_id,
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_clock_get_parents(uint32_t clock_id,
-					       uint32_t index,
-					       uint32_t *parents)
+static enum pm_ret_status
+pm_clock_get_parents(uint32_t clock_id, uint32_t index, uint32_t *parents)
 {
 	return pm_api_clock_get_parents(clock_id, index, parents);
 }
@@ -1142,8 +1125,7 @@ static enum pm_ret_status pm_clock_get_attributes(uint32_t clock_id,
  *         PM controller (PMU).
  *
  */
-static enum pm_ret_status pm_clock_gate(uint32_t clock_id,
-					uint8_t enable)
+static enum pm_ret_status pm_clock_gate(uint32_t clock_id, uint8_t enable)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 	enum pm_ret_status status;
@@ -1195,7 +1177,6 @@ enum pm_ret_status pm_clock_enable(uint32_t clock_id)
 	if (pll != NULL) {
 		ret = pm_clock_pll_enable(pll);
 	} else {
-
 		/* It's an on-chip clock, PMU should configure clock's gate */
 		ret = pm_clock_gate(clock_id, 1);
 	}
@@ -1224,7 +1205,6 @@ enum pm_ret_status pm_clock_disable(uint32_t clock_id)
 	if (pll != NULL) {
 		ret = pm_clock_pll_disable(pll);
 	} else {
-
 		/* It's an on-chip clock, PMU should configure clock's gate */
 		ret = pm_clock_gate(clock_id, 0);
 	}
@@ -1243,8 +1223,7 @@ enum pm_ret_status pm_clock_disable(uint32_t clock_id)
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_clock_getstate(uint32_t clock_id,
-				     uint32_t *state)
+enum pm_ret_status pm_clock_getstate(uint32_t clock_id, uint32_t *state)
 {
 	struct pm_pll *pll;
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -1281,8 +1260,7 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_clock_setdivider(uint32_t clock_id,
-				       uint32_t divider)
+enum pm_ret_status pm_clock_setdivider(uint32_t clock_id, uint32_t divider)
 {
 	enum pm_ret_status status;
 	enum pm_node_id nid;
@@ -1335,8 +1313,7 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_clock_getdivider(uint32_t clock_id,
-				       uint32_t *divider)
+enum pm_ret_status pm_clock_getdivider(uint32_t clock_id, uint32_t *divider)
 {
 	enum pm_ret_status status = PM_RET_SUCCESS;
 	enum pm_node_id nid;
@@ -1359,7 +1336,7 @@ enum pm_ret_status pm_clock_getdivider(uint32_t clock_id,
 	if ((pm_clock_has_div(clock_id, PM_CLOCK_DIV0_ID)) != 0U) {
 		/* Send request to the PMU to get div0 */
 		PM_PACK_PAYLOAD3(payload, PM_CLOCK_GETDIVIDER, clock_id,
-				PM_CLOCK_DIV0_ID);
+				 PM_CLOCK_DIV0_ID);
 		status = pm_ipi_send_sync(primary_proc, payload, &val, 1);
 		if (status != PM_RET_SUCCESS) {
 			goto exit_label;
@@ -1370,7 +1347,7 @@ enum pm_ret_status pm_clock_getdivider(uint32_t clock_id,
 	if ((pm_clock_has_div(clock_id, PM_CLOCK_DIV1_ID)) != 0U) {
 		/* Send request to the PMU to get div1 */
 		PM_PACK_PAYLOAD3(payload, PM_CLOCK_GETDIVIDER, clock_id,
-				PM_CLOCK_DIV1_ID);
+				 PM_CLOCK_DIV1_ID);
 		status = pm_ipi_send_sync(primary_proc, payload, &val, 1);
 		if (status != PM_RET_SUCCESS) {
 			goto exit_label;
@@ -1391,8 +1368,7 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_clock_setparent(uint32_t clock_id,
-				      uint32_t parent_index)
+enum pm_ret_status pm_clock_setparent(uint32_t clock_id, uint32_t parent_index)
 {
 	struct pm_pll *pll;
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -1430,8 +1406,7 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_clock_getparent(uint32_t clock_id,
-				      uint32_t *parent_index)
+enum pm_ret_status pm_clock_getparent(uint32_t clock_id, uint32_t *parent_index)
 {
 	struct pm_pll *pll;
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -1536,9 +1511,8 @@ static void pm_pinctrl_get_function_name(uint32_t fid, char *name)
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_pinctrl_get_function_groups(uint32_t fid,
-							 uint32_t index,
-							 uint16_t *groups)
+static enum pm_ret_status
+pm_pinctrl_get_function_groups(uint32_t fid, uint32_t index, uint16_t *groups)
 {
 	return pm_api_pinctrl_get_function_groups(fid, index, groups);
 }
@@ -1561,9 +1535,8 @@ static enum pm_ret_status pm_pinctrl_get_function_groups(uint32_t fid,
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_pinctrl_get_pin_groups(uint32_t pin_id,
-						    uint32_t index,
-						    uint16_t *groups)
+static enum pm_ret_status
+pm_pinctrl_get_pin_groups(uint32_t pin_id, uint32_t index, uint16_t *groups)
 {
 	return pm_api_pinctrl_get_pin_groups(pin_id, index, groups);
 }
@@ -1591,8 +1564,8 @@ void pm_query_data(enum pm_query_ids qid, uint32_t arg1, uint32_t arg2,
 		data[0] = (uint32_t)pm_clock_get_topology(arg1, arg2, &data[1]);
 		break;
 	case PM_QID_CLOCK_GET_FIXEDFACTOR_PARAMS:
-		data[0] = (uint32_t)pm_clock_get_fixedfactor_params(arg1, &data[1],
-							  &data[2]);
+		data[0] = (uint32_t)pm_clock_get_fixedfactor_params(
+			arg1, &data[1], &data[2]);
 		break;
 	case PM_QID_CLOCK_GET_PARENTS:
 		data[0] = (uint32_t)pm_clock_get_parents(arg1, arg2, &data[1]);
@@ -1607,25 +1580,27 @@ void pm_query_data(enum pm_query_ids qid, uint32_t arg1, uint32_t arg2,
 		data[0] = (uint32_t)pm_pinctrl_get_num_functions(&data[1]);
 		break;
 	case PM_QID_PINCTRL_GET_NUM_FUNCTION_GROUPS:
-		data[0] = (uint32_t)pm_pinctrl_get_num_function_groups(arg1, &data[1]);
+		data[0] = (uint32_t)pm_pinctrl_get_num_function_groups(
+			arg1, &data[1]);
 		break;
 	case PM_QID_PINCTRL_GET_FUNCTION_NAME:
 		pm_pinctrl_get_function_name(arg1, (char *)data);
 		break;
 	case PM_QID_PINCTRL_GET_FUNCTION_GROUPS:
-		data[0] = (uint32_t)pm_pinctrl_get_function_groups(arg1, arg2,
-							 (uint16_t *)&data[1]);
+		data[0] = (uint32_t)pm_pinctrl_get_function_groups(
+			arg1, arg2, (uint16_t *)&data[1]);
 		break;
 	case PM_QID_PINCTRL_GET_PIN_GROUPS:
-		data[0] = (uint32_t)pm_pinctrl_get_pin_groups(arg1, arg2,
-						    (uint16_t *)&data[1]);
+		data[0] = (uint32_t)pm_pinctrl_get_pin_groups(
+			arg1, arg2, (uint16_t *)&data[1]);
 		break;
 	case PM_QID_CLOCK_GET_NUM_CLOCKS:
 		data[0] = (uint32_t)pm_clock_get_num_clocks(&data[1]);
 		break;
 
 	case PM_QID_CLOCK_GET_MAX_DIVISOR:
-		data[0] = (uint32_t)pm_clock_get_max_divisor(arg1, (uint8_t)arg2, &data[1]);
+		data[0] = (uint32_t)pm_clock_get_max_divisor(
+			arg1, (uint8_t)arg2, &data[1]);
 		break;
 	default:
 		data[0] = (uint32_t)PM_RET_ERROR_ARGS;
@@ -1634,36 +1609,30 @@ void pm_query_data(enum pm_query_ids qid, uint32_t arg1, uint32_t arg2,
 	}
 }
 
-enum pm_ret_status pm_sha_hash(uint32_t address_high,
-				    uint32_t address_low,
-				    uint32_t size,
-				    uint32_t flags)
+enum pm_ret_status pm_sha_hash(uint32_t address_high, uint32_t address_low,
+			       uint32_t size, uint32_t flags)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 
 	/* Send request to the PMU */
 	PM_PACK_PAYLOAD5(payload, PM_SECURE_SHA, address_high, address_low,
-				 size, flags);
+			 size, flags);
 	return pm_ipi_send_sync(primary_proc, payload, NULL, 0);
 }
 
-enum pm_ret_status pm_rsa_core(uint32_t address_high,
-				    uint32_t address_low,
-				    uint32_t size,
-				    uint32_t flags)
+enum pm_ret_status pm_rsa_core(uint32_t address_high, uint32_t address_low,
+			       uint32_t size, uint32_t flags)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
 
 	/* Send request to the PMU */
 	PM_PACK_PAYLOAD5(payload, PM_SECURE_RSA, address_high, address_low,
-				 size, flags);
+			 size, flags);
 	return pm_ipi_send_sync(primary_proc, payload, NULL, 0);
 }
 
-enum pm_ret_status pm_secure_image(uint32_t address_low,
-				   uint32_t address_high,
-				   uint32_t key_lo,
-				   uint32_t key_hi,
+enum pm_ret_status pm_secure_image(uint32_t address_low, uint32_t address_high,
+				   uint32_t key_lo, uint32_t key_hi,
 				   uint32_t *value)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -1690,10 +1659,8 @@ enum pm_ret_status pm_secure_image(uint32_t address_low,
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_fpga_read(uint32_t reg_numframes,
-				uint32_t address_low,
-				uint32_t address_high,
-				uint32_t readback_type,
+enum pm_ret_status pm_fpga_read(uint32_t reg_numframes, uint32_t address_low,
+				uint32_t address_high, uint32_t readback_type,
 				uint32_t *value)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];
@@ -1860,17 +1827,15 @@ enum pm_ret_status pm_pll_get_mode(enum pm_node_id nid, enum pm_pll_mode *mode)
  *
  */
 enum pm_ret_status pm_register_access(uint32_t register_access_id,
-				      uint32_t address,
-				      uint32_t mask,
-				      uint32_t value,
-				      uint32_t *out)
+				      uint32_t address, uint32_t mask,
+				      uint32_t value, uint32_t *out)
 {
 	enum pm_ret_status ret;
 
 	if (((ZYNQMP_CSU_BASEADDR & address) != ZYNQMP_CSU_BASEADDR) &&
-			((CSUDMA_BASE & address) != CSUDMA_BASE) &&
-			((RSA_CORE_BASE & address) != RSA_CORE_BASE) &&
-			((PMU_GLOBAL_BASE & address) != PMU_GLOBAL_BASE)) {
+	    ((CSUDMA_BASE & address) != CSUDMA_BASE) &&
+	    ((RSA_CORE_BASE & address) != RSA_CORE_BASE) &&
+	    ((PMU_GLOBAL_BASE & address) != PMU_GLOBAL_BASE)) {
 		ret = PM_RET_ERROR_ACCESS;
 		goto exit_label;
 	}
@@ -1903,8 +1868,7 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_efuse_access(uint32_t address_high,
-				   uint32_t address_low,
+enum pm_ret_status pm_efuse_access(uint32_t address_high, uint32_t address_low,
 				   uint32_t *value)
 {
 	uint32_t payload[PAYLOAD_ARG_CNT];

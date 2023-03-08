@@ -19,7 +19,7 @@
  * that the PhyInit software package can accurate program PHY registers.
  */
 struct user_input_basic {
-	uint32_t dramtype;		/*
+	uint32_t dramtype; /*
 					 * DRAM module type.
 					 *
 					 * Value | Description
@@ -29,7 +29,7 @@ struct user_input_basic {
 					 *   0x2 | LPDDR4
 					 */
 
-	uint32_t dimmtype;		/*
+	uint32_t dimmtype; /*
 					 * DIMM type.
 					 *
 					 * Value | Description
@@ -37,7 +37,7 @@ struct user_input_basic {
 					 *   0x4 | No DIMM (Soldered-on) (DDR_DIMMTYPE_NODIMM)
 					 */
 
-	uint32_t lp4xmode;		/*
+	uint32_t lp4xmode; /*
 					 * LPDDR4X mode support.
 					 * Only used for LPDDR4, but not valid here.
 					 *
@@ -46,22 +46,22 @@ struct user_input_basic {
 					 *   0x0 | LPDDR4 mode, when dramtype is LPDDR4
 					 */
 
-	uint32_t numdbyte;		/* Number of dbytes physically instantiated */
+	uint32_t numdbyte; /* Number of dbytes physically instantiated */
 
-	uint32_t numactivedbytedfi0;	/* Number of active dbytes to be controlled by dfi0 */
+	uint32_t numactivedbytedfi0; /* Number of active dbytes to be controlled by dfi0 */
 
-	uint32_t numactivedbytedfi1;	/*
+	uint32_t numactivedbytedfi1; /*
 					 * Number of active dbytes to be controlled by dfi1.
 					 * Only used for LPDDR4.
 					 */
 
-	uint32_t numanib;		/* Number of ANIBs physically instantiated */
+	uint32_t numanib; /* Number of ANIBs physically instantiated */
 
-	uint32_t numrank_dfi0;		/* Number of ranks in DFI0 channel */
+	uint32_t numrank_dfi0; /* Number of ranks in DFI0 channel */
 
-	uint32_t numrank_dfi1;		/* Number of ranks in DFI1 channel (if DFI1 exists) */
+	uint32_t numrank_dfi1; /* Number of ranks in DFI1 channel (if DFI1 exists) */
 
-	uint32_t dramdatawidth;		/*
+	uint32_t dramdatawidth; /*
 					 * Width of the DRAM device.
 					 *
 					 * Enter 4,8,16 or 32 depending on protocol and dram type
@@ -76,15 +76,15 @@ struct user_input_basic {
 					 * For mixed x8 and x16 width devices, set variable to x8.
 					 */
 
-	uint32_t numpstates;		/* Number of p-states used. Must be set to 1 */
+	uint32_t numpstates; /* Number of p-states used. Must be set to 1 */
 
-	uint32_t frequency;		/*
+	uint32_t frequency; /*
 					 * Memclk frequency for each PState.
 					 * Memclk frequency in MHz round up to next highest integer.
 					 * Enter 334 for 333.333, etc.
 					 */
 
-	uint32_t pllbypass;		/*
+	uint32_t pllbypass; /*
 					 * Indicates if PLL should be in Bypass mode.
 					 * If DDR datarate < 333, PLL must be in Bypass Mode.
 					 *
@@ -94,7 +94,7 @@ struct user_input_basic {
 					 *   0x0 | Disabled
 					 */
 
-	uint32_t dfifreqratio;		/*
+	uint32_t dfifreqratio; /*
 					 * Selected Dfi Frequency ratio.
 					 * Used to program the dfifreqratio register. This register
 					 * controls how dfi_freq_ratio input pin should be driven
@@ -105,11 +105,11 @@ struct user_input_basic {
 					 *        2'b01 | 1:2 DFI Frequency Ratio (default)
 					 */
 
-	uint32_t dfi1exists;		/* Indicates if the PHY configuration has Dfi1 channel */
+	uint32_t dfi1exists; /* Indicates if the PHY configuration has Dfi1 channel */
 
-	uint32_t train2d;		/* Obsolete. Not used. */
+	uint32_t train2d; /* Obsolete. Not used. */
 
-	uint32_t hardmacrover;		/*
+	uint32_t hardmacrover; /*
 					 * Hard Macro Family version in use.
 					 *
 					 * Value | Description
@@ -117,16 +117,16 @@ struct user_input_basic {
 					 *   3   | hardmacro family D
 					 */
 
-	uint32_t readdbienable;		/* Obsolete. Not Used. */
+	uint32_t readdbienable; /* Obsolete. Not Used. */
 
-	uint32_t dfimode;		/* Obsolete. Not Used. */
+	uint32_t dfimode; /* Obsolete. Not Used. */
 };
 
 /*
  * Structure for advanced user inputs
  */
 struct user_input_advanced {
-	uint32_t lp4rxpreamblemode;	/*
+	uint32_t lp4rxpreamblemode; /*
 					 * Selects between DRAM read static vs toggle preamble.
 					 * Determine desired DRAM Read Preamble Mode based on SI
 					 * Analysis and DRAM Part in use.
@@ -139,7 +139,7 @@ struct user_input_advanced {
 					 *   0x0 | static preamble
 					 */
 
-	uint32_t lp4postambleext;	/*
+	uint32_t lp4postambleext; /*
 					 * Extend write postamble in LPDDR4.
 					 * Only used for LPDDR4.
 					 * This variable is used to calculate LPDDR4 mr3-OP[1] set
@@ -155,7 +155,7 @@ struct user_input_advanced {
 					 *   0x1 | 1.5 Memclk postabmle (default)
 					 */
 
-	uint32_t d4rxpreamblelength;	/*
+	uint32_t d4rxpreamblelength; /*
 					 * Length of read preamble in DDR4 mode.
 					 * Only used for DDR4.
 					 * This variable is used to calculate DDR4 mr4-OP[11] set
@@ -171,7 +171,7 @@ struct user_input_advanced {
 					 *   0x1 |  2 Tck (default)
 					 */
 
-	uint32_t d4txpreamblelength;	/*
+	uint32_t d4txpreamblelength; /*
 					 * Length of write preamble in DDR4 mode.
 					 * Only used for DDR4.
 					 * This variable is used to calculate DDR4 mr4-OP[12] set
@@ -187,7 +187,7 @@ struct user_input_advanced {
 					 *   0x1 | 2 Tck
 					 */
 
-	uint32_t extcalresval;		/*
+	uint32_t extcalresval; /*
 					 * External Impedance calibration pull-down resistor value
 					 * select.
 					 * Indicates value of impedance calibration pull-down
@@ -197,7 +197,7 @@ struct user_input_advanced {
 					 *   0x0 | 240 ohm (default)
 					 */
 
-	uint32_t is2ttiming;		/*
+	uint32_t is2ttiming; /*
 					 * Set to 1 to use 2T timing for address/command, otherwise
 					 * 1T timing will be used.
 					 * Determine 1T or 2T Timing operation mode based on SI
@@ -216,28 +216,28 @@ struct user_input_advanced {
 					 *   0x1 | 2T Timing
 					 */
 
-	uint32_t odtimpedance;		/*
+	uint32_t odtimpedance; /*
 					 * ODT impedance in ohm.
 					 * Used for programming TxOdtDrvStren registers.
 					 * Enter 0 for open/high-impedance.
 					 * Default value: 60
 					 */
 
-	uint32_t tximpedance;		/*
+	uint32_t tximpedance; /*
 					 * Tx Drive Impedance for DQ/DQS in ohm.
 					 * Used for programming TxImpedanceCtrl1 registers.
 					 * Enter 0 for open/high-impedance.
 					 * Default value: 60
 					 */
 
-	uint32_t atximpedance;		/*
+	uint32_t atximpedance; /*
 					 * Tx Drive Impedance for AC in ohm.
 					 * Used for programming ATxImpedance register.
 					 * Enter 0 for open/high-impedance
 					 * Default value: 20 (HMA,HMB,HMC,HMD), 40 (HME)
 					 */
 
-	uint32_t memalerten;		/*
+	uint32_t memalerten; /*
 					 * Enables BP_ALERT programming of PHY registers.
 					 * Only used for DDR3 and DDR4.
 					 * Used for programming MemAlertControl and MemAlertControl2
@@ -251,24 +251,24 @@ struct user_input_advanced {
 					 * 0x0 | Disable BP_ALERT (default)
 					 */
 
-	uint32_t memalertpuimp;		/*
+	uint32_t memalertpuimp; /*
 					 * Specify MemAlert Pull-up Termination Impedance.
 					 * Programs the pull-up termination on BP_ALERT.
 					 * Not valid here (fixed 0 value).
 					 */
 
-	uint32_t memalertvreflevel;	/*
+	uint32_t memalertvreflevel; /*
 					 * Specify the Vref level for BP_ALERT(MemAlert) Receiver.
 					 * Not valid here (fixed 0 value).
 					 */
 
-	uint32_t memalertsyncbypass;	/*
+	uint32_t memalertsyncbypass; /*
 					 * When set, this bit bypasses the DfiClk synchronizer on
 					 * dfi_alert_n.
 					 * Not valid here (fixed 0 value).
 					 */
 
-	uint32_t disdynadrtri;		/*
+	uint32_t disdynadrtri; /*
 					 * Disable Dynamic Per-MEMCLK Address Tristate feature.
 					 * Program this variable if you require to disable this
 					 * feature.
@@ -283,7 +283,7 @@ struct user_input_advanced {
 					 *  0x1  | Disable Dynamic Tristate
 					 */
 
-	uint32_t phymstrtraininterval;	/*
+	uint32_t phymstrtraininterval; /*
 					 * Specifies the how frequent dfi_phymstr_req is issued by
 					 * PHY.
 					 * Only required in LPDDR4.
@@ -301,7 +301,7 @@ struct user_input_advanced {
 					 *   0xa | PPT Train Interval = 268435456 MEMCLKs (default)
 					 */
 
-	uint32_t phymstrmaxreqtoack;	/*
+	uint32_t phymstrmaxreqtoack; /*
 					 * Max time from dfi_phymstr_req asserted to dfi_phymstr_ack
 					 * asserted.
 					 * Only required in LPDDR4.
@@ -320,7 +320,7 @@ struct user_input_advanced {
 					 *   0x5 | PPT Max. Req to Ack. = 8192 MEMCLKs (default)
 					 */
 
-	uint32_t wdqsext;		/*
+	uint32_t wdqsext; /*
 					 * Enable Write DQS Extension feature of PHY.
 					 *
 					 * Value | Description
@@ -329,7 +329,7 @@ struct user_input_advanced {
 					 *   0x1 | Enable Write DQS Extension feature.
 					 */
 
-	uint32_t calinterval;		/*
+	uint32_t calinterval; /*
 					 * Specifies the interval between successive calibrations,
 					 * in mS.
 					 * Program variable based on desired setting for
@@ -337,7 +337,7 @@ struct user_input_advanced {
 					 * - Fixed 0x9 value (20mS interval)
 					 */
 
-	uint32_t calonce;		/*
+	uint32_t calonce; /*
 					 * This setting changes the behaviour of CalRun register.
 					 * If you desire to manually trigger impedance calibration
 					 * in mission mode set this variable to 1, and toggle CalRun
@@ -351,7 +351,7 @@ struct user_input_advanced {
 					 *       | CalRun is set.
 					 */
 
-	uint32_t lp4rl;			/*
+	uint32_t lp4rl; /*
 					 * LPDDR4 Dram Read Latency.
 					 * Applicable only if dramtype == LPDDR4.
 					 * This variable is used to calculate LPDDR4 mr2-OP[2:0]
@@ -370,7 +370,7 @@ struct user_input_advanced {
 					 * NoDbi and DDR533, RL=10 is selected rather than 14.
 					 */
 
-	uint32_t lp4wl;			/*
+	uint32_t lp4wl; /*
 					 * LPDDR4 Dram Write Latency.
 					 * Applicable only if dramtype == LPDDR4.
 					 * This variable is used to calculate LPDDR4 mr2-OP[5:3]
@@ -388,7 +388,7 @@ struct user_input_advanced {
 					 * used.
 					 */
 
-	uint32_t lp4wls;		/*
+	uint32_t lp4wls; /*
 					 * LPDDR4 Dram WL Set.
 					 * Applicable only if dramtype == LPDDR4.
 					 * This variable is used to calculate LPDDR4 mr2-OP[6] set
@@ -405,7 +405,7 @@ struct user_input_advanced {
 					 *   0x0 | WL Set "A" (default)
 					 */
 
-	uint32_t lp4dbird;		/*
+	uint32_t lp4dbird; /*
 					 * LPDDR4 Dram DBI-Read Enable.
 					 * Applicable only if dramtype == LPDDR4.
 					 * Determine if you require to using DBI for the given
@@ -427,7 +427,7 @@ struct user_input_advanced {
 					 *   0x1 | Enabled
 					 */
 
-	uint32_t lp4dbiwr;		/*
+	uint32_t lp4dbiwr; /*
 					 * LPDDR4 Dram DBI-Write Enable.
 					 * Applicable only if dramtype == LPDDR4.
 					 * This variable is used to calculate LPDDR4 mr3-OP[7] set
@@ -443,7 +443,7 @@ struct user_input_advanced {
 					 *   0x1 | Enabled
 					 */
 
-	uint32_t lp4nwr;		/*
+	uint32_t lp4nwr; /*
 					 * LPDDR4 Write-Recovery for Auto- Pre-charge commands.
 					 * Applicable only if dramtype == LPDDR4.
 					 * This variable is used to calculate LPDDR4 mr1-OP[6:4] set
@@ -472,14 +472,14 @@ struct user_input_advanced {
 					 * 111 | nWR = 40
 					 */
 
-	uint32_t lp4lowpowerdrv;	/*
+	uint32_t lp4lowpowerdrv; /*
 					 * Configure output Driver in Low power mode.
 					 * Feature only supported for Hard Macro Family E (HME).
 					 * Use NMOS Pull-up for Low-Power IO.
 					 * Not valid here
 					 */
 
-	uint32_t drambyteswap;		/*
+	uint32_t drambyteswap; /*
 					 * DRAM Oscillator count source mapping for skip_training.
 					 * The PHY supports swapping of DRAM oscillator count values
 					 * between paired DBytes for the purpose of tDQSDQ DRAM
@@ -524,7 +524,7 @@ struct user_input_advanced {
 					 * count.
 					 */
 
-	uint32_t rxenbackoff;		/*
+	uint32_t rxenbackoff; /*
 					 * Determines the Placement of PHY Read Gate signal.
 					 * Only used in LPDDR4 when lp4rxpreamblemode==0 (static
 					 * preamble) for skip_train==true.
@@ -545,7 +545,7 @@ struct user_input_advanced {
 					 *       | of DQS_t (LPDDR4 Static preamble only) (default)
 					 */
 
-	uint32_t trainsequencectrl;	/*
+	uint32_t trainsequencectrl; /*
 					 * Firmware Training Sequence Control.
 					 * This input is used to program sequencectrl in
 					 * messageBlock.
@@ -554,7 +554,7 @@ struct user_input_advanced {
 					 * programmed by PhyInit.
 					 */
 
-	uint32_t snpsumctlopt;		/*
+	uint32_t snpsumctlopt; /*
 					 * Enable Fast Frequency Change (FFC) Optimizations
 					 * specific to UMCTL2 (DDRCTRL).
 					 * Not valid for dimmtype=NODIMM.
@@ -566,7 +566,7 @@ struct user_input_advanced {
 					 * 0 | Disable FFC MRW optimization (default)
 					 */
 
-	uint32_t snpsumctlf0rc5x;	/*
+	uint32_t snpsumctlf0rc5x; /*
 					 * F0RX5x RCD Control Word when using Fast Frequency
 					 * Change(FFC) optimizations specific to UMCTL2
 					 * Not valid for dimmtype=NODIMM.
@@ -580,35 +580,35 @@ struct user_input_advanced {
 					 * and operating speed.
 					 */
 
-	uint32_t txslewrisedq;		/*
+	uint32_t txslewrisedq; /*
 					 * Pull-up slew rate control for DBYTE Tx.
 					 * Value specified here will be written to register
 					 * TxSlewRate.TxPreP by PhyInit.
 					 * See register description for more information.
 					 */
 
-	uint32_t txslewfalldq;		/*
+	uint32_t txslewfalldq; /*
 					 * Pull-down slew rate control for DBYTE Tx.
 					 * Value specified here will be written to
 					 * TxSlewRate.TxPreN by PhyInit.
 					 * See register description for more information.
 					 */
 
-	uint32_t txslewriseac;		/*
+	uint32_t txslewriseac; /*
 					 * Pull-up slew rate control for ANIB Tx.
 					 * Value specified here will be written to
 					 * ATxSlewRate.ATxPreP.
 					 * See register description for more information.
 					 */
 
-	uint32_t txslewfallac;		/*
+	uint32_t txslewfallac; /*
 					 * Pull-down slew rate control for ANIB Tx.
 					 * Value specified here will be written to
 					 * ATxSlewRate.ATxPreN.
 					 * See register description for more information.
 					 */
 
-	uint32_t disableretraining;	/*
+	uint32_t disableretraining; /*
 					 * Disable PHY DRAM Drift compensation re-training.
 					 * Only applied to LPDDR4. No retraining is required in
 					 * DDR4/3.
@@ -625,7 +625,7 @@ struct user_input_advanced {
 					 *   0x0 | Enable retraining
 					 */
 
-	uint32_t disablephyupdate;	/*
+	uint32_t disablephyupdate; /*
 					 * Disable DFI PHY Update feature.
 					 * Only effects LPDDR4.
 					 * Disable DFI PHY Update feature. When set PHY will not
@@ -637,7 +637,7 @@ struct user_input_advanced {
 					 *   0x0 | Enable DFI PHY Update
 					 */
 
-	uint32_t enablehighclkskewfix;	/*
+	uint32_t enablehighclkskewfix; /*
 					 * Enable alternative PIE program.
 					 * If enabled the PIE reinitializes the FIFO pointers a
 					 * second time due for designs with large skew between
@@ -649,7 +649,7 @@ struct user_input_advanced {
 					 *   0x0 | Disable (default)
 					 */
 
-	uint32_t disableunusedaddrlns;  /*
+	uint32_t disableunusedaddrlns; /*
 					 * Turn off or tristate Address Lanes when possible.
 					 *
 					 * When enabled, PHY will tristate unused address lanes to
@@ -672,7 +672,7 @@ struct user_input_advanced {
 					 *   0x1 | Enable
 					 */
 
-	uint32_t phyinitsequencenum;	/*
+	uint32_t phyinitsequencenum; /*
 					 * Switches between supported phyinit training sequences.
 					 *
 					 * Value | Description
@@ -680,7 +680,7 @@ struct user_input_advanced {
 					 *   0x0 | Minimizes number of Imem/Dmem loads (default)
 					 */
 
-	uint32_t enabledficspolarityfix;/*
+	uint32_t enabledficspolarityfix; /*
 					 * Enable alternative PIE program.
 					 * Set to 1 if PUB_VERSION <2.43a, otherwise set to 0. If
 					 * enabled the PIE programs Dfi{Rd,Wr}DataCsDestMap CSR's
@@ -693,7 +693,7 @@ struct user_input_advanced {
 					 *   0x0 | Disable (default)
 					 */
 
-	uint32_t phyvref;		/*
+	uint32_t phyvref; /*
 					 * Must be programmed with the Vref level to be used by the
 					 * PHY during reads.
 					 * The units of this field are a percentage of VDDQ
@@ -707,7 +707,7 @@ struct user_input_advanced {
 					 * present in the system.
 					 */
 
-	uint32_t sequencectrl;		/*
+	uint32_t sequencectrl; /*
 					 * Controls the training steps to be run. Each bit
 					 * corresponds to a training step.
 					 * If the bit is set to 1, the training step will run.
@@ -773,12 +773,12 @@ struct user_input_mode_register {
  *   - 6 for mapcaatodfi
  *   - 6 for mapcabtodfi
  */
-#define NB_HWT_SWIZZLE			26U
-#define NB_AC_SWIZZLE			7U
-#define NB_DQLNSEL_SWIZZLE_PER_BYTE	8U
-#define NB_MAPCAATODFI_SWIZZLE		6U
-#define NB_MAPCABTODFI_SWIZZLE		6U
-#define NB_SWIZZLE	44
+#define NB_HWT_SWIZZLE 26U
+#define NB_AC_SWIZZLE 7U
+#define NB_DQLNSEL_SWIZZLE_PER_BYTE 8U
+#define NB_MAPCAATODFI_SWIZZLE 6U
+#define NB_MAPCABTODFI_SWIZZLE 6U
+#define NB_SWIZZLE 44
 struct user_input_swizzle {
 	uint32_t swizzle[NB_SWIZZLE];
 };

@@ -1,6 +1,6 @@
 
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -18,13 +18,11 @@ int plat_mboot_measure_image(unsigned int image_id, image_info_t *image_data)
 	int err;
 
 	/* Calculate image hash and record it in the DPE service in RSE. */
-	err = dpe_measure_and_record(tc_dpe_metadata,
-				     image_data->image_base,
-				     image_data->image_size,
-				     image_id);
+	err = dpe_measure_and_record(tc_dpe_metadata, image_data->image_base,
+				     image_data->image_size, image_id);
 	if (err != 0) {
-		ERROR("%s%s image id %u (%i)\n",
-		      "Failed to ", "record in DPE", image_id, err);
+		ERROR("%s%s image id %u (%i)\n", "Failed to ", "record in DPE",
+		      image_id, err);
 	}
 
 	return err;

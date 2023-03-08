@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2024, Mario Bălănică <mariobalanica02@gmail.com>
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -21,6 +21,7 @@
 
 #include <common/debug.h>
 #include <common/runtime_svc.h>
+#include <lib/mmio.h>
 #include <lib/pmf/pmf.h>
 #include <lib/runtime_instr.h>
 #include <services/pci_svc.h>
@@ -28,14 +29,12 @@
 #include <services/std_svc.h>
 #include <smccc_helpers.h>
 
-#include <lib/mmio.h>
+#define PCIE_MISC_PCIE_STATUS 0x4068
+#define PCIE_EXT_CFG_INDEX 0x9000
+#define PCIE_EXT_CFG_DATA 0x8000
+#define PCIE_EXT_CFG_BDF_SHIFT 12
 
-#define PCIE_MISC_PCIE_STATUS	0x4068
-#define PCIE_EXT_CFG_INDEX	0x9000
-#define PCIE_EXT_CFG_DATA	0x8000
-#define	PCIE_EXT_CFG_BDF_SHIFT	12
-
-#define INVALID_PCI_ADDR	0xFFFFFFFF
+#define INVALID_PCI_ADDR 0xFFFFFFFF
 
 static spinlock_t pci_lock;
 
@@ -82,7 +81,8 @@ static uint64_t pci_segment_lib_get_base(uint32_t address, uint32_t offset)
 		 * Device function is mapped at CFG_DATA, a 4 KB window
 		 * movable by writing its B/D/F location to CFG_INDEX.
 		 */
-		mmio_write_32(base + PCIE_EXT_CFG_INDEX, address << PCIE_EXT_CFG_BDF_SHIFT);
+		mmio_write_32(base + PCIE_EXT_CFG_INDEX,
+			      address << PCIE_EXT_CFG_BDF_SHIFT);
 		base += PCIE_EXT_CFG_DATA;
 	}
 
@@ -110,7 +110,8 @@ static uint64_t pci_segment_lib_get_base(uint32_t address, uint32_t offset)
  * Return: SMC_PCI_CALL_SUCCESS with val set
  *	   SMC_PCI_CALL_INVAL_PARAM, on parameter error
  */
-uint32_t pci_read_config(uint32_t addr, uint32_t off, uint32_t sz, uint32_t *val)
+uint32_t pci_read_config(uint32_t addr, uint32_t off, uint32_t sz,
+			 uint32_t *val)
 {
 	uint32_t ret = SMC_PCI_CALL_SUCCESS;
 	uint64_t base;
@@ -159,7 +160,8 @@ uint32_t pci_read_config(uint32_t addr, uint32_t off, uint32_t sz, uint32_t *val
  * Return: SMC_PCI_CALL_SUCCESS
  *	   SMC_PCI_CALL_INVAL_PARAM, on parameter error
  */
-uint32_t pci_write_config(uint32_t addr, uint32_t off, uint32_t sz, uint32_t val)
+uint32_t pci_write_config(uint32_t addr, uint32_t off, uint32_t sz,
+			  uint32_t val)
 {
 	uint32_t ret = SMC_PCI_CALL_SUCCESS;
 	uint64_t base;

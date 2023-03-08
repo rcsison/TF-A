@@ -12,27 +12,27 @@
 #include <vendor_pubsub_events.h>
 #endif
 
-#define MTK_CPUPM_E_OK				0
-#define MTK_CPUPM_E_UNKNOWN			-1
-#define MTK_CPUPM_E_ERR				-2
-#define MTK_CPUPM_E_FAIL			-3
-#define MTK_CPUPM_E_NOT_SUPPORT			-4
+#define MTK_CPUPM_E_OK 0
+#define MTK_CPUPM_E_UNKNOWN -1
+#define MTK_CPUPM_E_ERR -2
+#define MTK_CPUPM_E_FAIL -3
+#define MTK_CPUPM_E_NOT_SUPPORT -4
 
-#define MTK_CPUPM_FN_PWR_LOCK_AQUIRE		BIT(0)
-#define MTK_CPUPM_FN_INIT			BIT(1)
-#define MTK_CPUPM_FN_PWR_STATE_VALID		BIT(2)
-#define MTK_CPUPM_FN_PWR_ON_CORE_PREPARE	BIT(3)
-#define MTK_CPUPM_FN_SUSPEND_CORE		BIT(4)
-#define MTK_CPUPM_FN_RESUME_CORE		BIT(5)
-#define MTK_CPUPM_FN_SUSPEND_CLUSTER		BIT(6)
-#define MTK_CPUPM_FN_RESUME_CLUSTER		BIT(7)
-#define MTK_CPUPM_FN_SUSPEND_MCUSYS		BIT(8)
-#define MTK_CPUPM_FN_RESUME_MCUSYS		BIT(9)
-#define MTK_CPUPM_FN_CPUPM_GET_PWR_STATE	BIT(10)
-#define MTK_CPUPM_FN_SMP_INIT			BIT(11)
-#define MTK_CPUPM_FN_SMP_CORE_ON		BIT(12)
-#define MTK_CPUPM_FN_SMP_CORE_OFF		BIT(13)
-#define MTK_CPUPM_FN_PWR_DOMAIN_POWER_DOWN_WFI	BIT(14)
+#define MTK_CPUPM_FN_PWR_LOCK_AQUIRE BIT(0)
+#define MTK_CPUPM_FN_INIT BIT(1)
+#define MTK_CPUPM_FN_PWR_STATE_VALID BIT(2)
+#define MTK_CPUPM_FN_PWR_ON_CORE_PREPARE BIT(3)
+#define MTK_CPUPM_FN_SUSPEND_CORE BIT(4)
+#define MTK_CPUPM_FN_RESUME_CORE BIT(5)
+#define MTK_CPUPM_FN_SUSPEND_CLUSTER BIT(6)
+#define MTK_CPUPM_FN_RESUME_CLUSTER BIT(7)
+#define MTK_CPUPM_FN_SUSPEND_MCUSYS BIT(8)
+#define MTK_CPUPM_FN_RESUME_MCUSYS BIT(9)
+#define MTK_CPUPM_FN_CPUPM_GET_PWR_STATE BIT(10)
+#define MTK_CPUPM_FN_SMP_INIT BIT(11)
+#define MTK_CPUPM_FN_SMP_CORE_ON BIT(12)
+#define MTK_CPUPM_FN_SMP_CORE_OFF BIT(13)
+#define MTK_CPUPM_FN_PWR_DOMAIN_POWER_DOWN_WFI BIT(14)
 
 enum mtk_cpupm_pstate {
 	MTK_CPUPM_CORE_ON,
@@ -50,8 +50,8 @@ enum mtk_cpu_pm_mode {
 	MTK_CPU_PM_SMP,
 };
 
-#define MT_IRQ_REMAIN_MAX       32
-#define MT_IRQ_REMAIN_CAT_LOG   BIT(31)
+#define MT_IRQ_REMAIN_MAX 32
+#define MT_IRQ_REMAIN_CAT_LOG BIT(31)
 
 struct mt_irqremain {
 	unsigned int count;
@@ -71,22 +71,19 @@ struct plat_pm_smp_ctrl {
 struct plat_pm_pwr_ctrl {
 	void (*pwr_domain_suspend)(const psci_power_state_t *target_state);
 	void (*pwr_domain_on_finish_late)(
-				const psci_power_state_t *target_state);
+		const psci_power_state_t *target_state);
 	void (*pwr_domain_suspend_finish)(
-				const psci_power_state_t *target_state);
+		const psci_power_state_t *target_state);
 	int (*validate_power_state)(unsigned int power_state,
 				    psci_power_state_t *req_state);
-	void (*get_sys_suspend_power_state)(
-				    psci_power_state_t *req_state);
-	void (*pwr_domain_pwr_down_wfi)(
-				const psci_power_state_t *req_state);
+	void (*get_sys_suspend_power_state)(psci_power_state_t *req_state);
+	void (*pwr_domain_pwr_down_wfi)(const psci_power_state_t *req_state);
 };
 
 struct plat_pm_reset_ctrl {
 	__dead2 void (*system_off)();
 	__dead2 void (*system_reset)();
-	int (*system_reset2)(int is_vendor,
-			     int reset_type,
+	int (*system_reset2)(int is_vendor, int reset_type,
 			     u_register_t cookie);
 };
 
@@ -114,45 +111,51 @@ struct mtk_cpu_smp_ops {
 	int (*invoke)(unsigned int funcID, void *priv);
 };
 
-#define CPUPM_PWR_REQ_UID_MAGIC		0x1103BAAD
+#define CPUPM_PWR_REQ_UID_MAGIC 0x1103BAAD
 
 #ifdef CPU_PM_PWR_REQ_DEBUG
-#define DECLARE_CPUPM_PWR_REQ(var_name)\
-	static struct cpupm_pwr_req var_name = {\
-		.stat.name = #var_name,\
-		.stat.uid = CPUPM_PWR_REQ_UID_MAGIC,\
-		.stat.sta_req = 0,\
+#define DECLARE_CPUPM_PWR_REQ(var_name)              \
+	static struct cpupm_pwr_req var_name = {     \
+		.stat.name = #var_name,              \
+		.stat.uid = CPUPM_PWR_REQ_UID_MAGIC, \
+		.stat.sta_req = 0,                   \
 	}
 #else
-#define DECLARE_CPUPM_PWR_REQ(name)\
-	static struct cpupm_pwr_req name = {\
-		.stat.uid = CPUPM_PWR_REQ_UID_MAGIC,\
-		.stat.sta_req = 0,\
+#define DECLARE_CPUPM_PWR_REQ(name)                  \
+	static struct cpupm_pwr_req name = {         \
+		.stat.uid = CPUPM_PWR_REQ_UID_MAGIC, \
+		.stat.sta_req = 0,                   \
 	}
 #endif
 
-#define CPUPM_PWR_REQ_ACTIVE(_cpupm_req) ({\
-	int in_ret;\
-	in_ret = plat_pm_invoke_func(MTK_CPU_PM_CPUIDLE,\
-			    CPUPM_INVOKE_PWR_REQ_ACTIVE,\
-			    &_cpupm_req);\
-	in_ret; })
+#define CPUPM_PWR_REQ_ACTIVE(_cpupm_req)                                  \
+	({                                                                \
+		int in_ret;                                               \
+		in_ret = plat_pm_invoke_func(MTK_CPU_PM_CPUIDLE,          \
+					     CPUPM_INVOKE_PWR_REQ_ACTIVE, \
+					     &_cpupm_req);                \
+		in_ret;                                                   \
+	})
 
-#define CPUPM_PWR_REQ_ACQUIRE(_cpupm_req, _pm_req) ({\
-	int in_ret;\
-	_cpupm_req.req = _pm_req;\
-	in_ret = plat_pm_invoke_func(MTK_CPU_PM_CPUIDLE,\
-			    CPUPM_INVOKE_PWR_REQ_ACQUIRE,\
-			    &_cpupm_req);\
-	in_ret; })
+#define CPUPM_PWR_REQ_ACQUIRE(_cpupm_req, _pm_req)                         \
+	({                                                                 \
+		int in_ret;                                                \
+		_cpupm_req.req = _pm_req;                                  \
+		in_ret = plat_pm_invoke_func(MTK_CPU_PM_CPUIDLE,           \
+					     CPUPM_INVOKE_PWR_REQ_ACQUIRE, \
+					     &_cpupm_req);                 \
+		in_ret;                                                    \
+	})
 
-#define CPUPM_PWR_REQ_RELEASE(_cpupm_req, _pm_req) ({\
-	int in_ret;\
-	_cpupm_req.req = _pm_req;\
-	in_ret = plat_pm_invoke_func(MTK_CPU_PM_CPUIDLE,\
-			    CPUPM_INVOKE_PWR_REQ_RELASE,\
-			    &_cpupm_req);\
-	in_ret; })
+#define CPUPM_PWR_REQ_RELEASE(_cpupm_req, _pm_req)                        \
+	({                                                                \
+		int in_ret;                                               \
+		_cpupm_req.req = _pm_req;                                 \
+		in_ret = plat_pm_invoke_func(MTK_CPU_PM_CPUIDLE,          \
+					     CPUPM_INVOKE_PWR_REQ_RELASE, \
+					     &_cpupm_req);                \
+		in_ret;                                                   \
+	})
 
 struct cpupm_pwr_stat_req {
 	unsigned int sta_req;
@@ -182,22 +185,22 @@ enum cpupm_invoke_func_id {
 	CPUPM_INVOKE_PWR_REQ_RELASE,
 };
 
-#define MT_CPUPM_MCUSYS_REQ	(MT_CPUPM_PWR_DOMAIN_MCUSYS | \
-				 MT_CPUPM_PWR_DOMAIN_MCUSYS_BY_CLUSTER)
-#define MT_CPUPM_PWR_DOMAIN_CORE		BIT(0)
-#define MT_CPUPM_PWR_DOMAIN_PERCORE_DSU		BIT(1)
-#define MT_CPUPM_PWR_DOMAIN_PERCORE_DSU_MEM	BIT(2)
-#define MT_CPUPM_PWR_DOMAIN_CLUSTER		BIT(3)
-#define MT_CPUPM_PWR_DOMAIN_MCUSYS		BIT(4)
-#define MT_CPUPM_PWR_DOMAIN_SUSPEND		BIT(5)
-#define MT_CPUPM_PWR_DOMAIN_MCUSYS_BY_CLUSTER	BIT(6)
+#define MT_CPUPM_MCUSYS_REQ \
+	(MT_CPUPM_PWR_DOMAIN_MCUSYS | MT_CPUPM_PWR_DOMAIN_MCUSYS_BY_CLUSTER)
+#define MT_CPUPM_PWR_DOMAIN_CORE BIT(0)
+#define MT_CPUPM_PWR_DOMAIN_PERCORE_DSU BIT(1)
+#define MT_CPUPM_PWR_DOMAIN_PERCORE_DSU_MEM BIT(2)
+#define MT_CPUPM_PWR_DOMAIN_CLUSTER BIT(3)
+#define MT_CPUPM_PWR_DOMAIN_MCUSYS BIT(4)
+#define MT_CPUPM_PWR_DOMAIN_SUSPEND BIT(5)
+#define MT_CPUPM_PWR_DOMAIN_MCUSYS_BY_CLUSTER BIT(6)
 
 enum mt_cpupm_pwr_domain {
 	CPUPM_PWR_ON,
 	CPUPM_PWR_OFF,
 };
 
-#define mtk_pstate_type	unsigned int
+#define mtk_pstate_type unsigned int
 
 struct mtk_cpu_pm_ops {
 	void (*init)(unsigned int cpu, uintptr_t sec_entrypoint);
@@ -281,47 +284,44 @@ struct mt_cpupm_event_data {
  * bit 8~14:	Reserved
  * bit 15:	Suspend
  */
-#define MT_PLAT_PWR_STATE_CLUSTER			0x0001
-#define MT_PLAT_PWR_STATE_MCUSYS			0x0005
-#define MT_PLAT_PWR_STATE_MCUSYS_BUCK			0x0007
-#define MT_PLAT_PWR_STATE_SYSTEM_MEM			0x000F
-#define MT_PLAT_PWR_STATE_SYSTEM_PLL			0x001F
-#define MT_PLAT_PWR_STATE_SYSTEM_BUS			0x007F
-#define MT_PLAT_PWR_STATE_SYSTEM_VCORE			0x00FF
-#define MT_PLAT_PWR_STATE_SUSPEND			0x80FF
+#define MT_PLAT_PWR_STATE_CLUSTER 0x0001
+#define MT_PLAT_PWR_STATE_MCUSYS 0x0005
+#define MT_PLAT_PWR_STATE_MCUSYS_BUCK 0x0007
+#define MT_PLAT_PWR_STATE_SYSTEM_MEM 0x000F
+#define MT_PLAT_PWR_STATE_SYSTEM_PLL 0x001F
+#define MT_PLAT_PWR_STATE_SYSTEM_BUS 0x007F
+#define MT_PLAT_PWR_STATE_SYSTEM_VCORE 0x00FF
+#define MT_PLAT_PWR_STATE_SUSPEND 0x80FF
 
-#define IS_MT_PLAT_PWR_STATE(_state, _tar)		\
-	(((_state) & _tar) == _tar)
-#define IS_MT_PLAT_PWR_STATE_MCUSYS(state)		\
+#define IS_MT_PLAT_PWR_STATE(_state, _tar) (((_state) & _tar) == _tar)
+#define IS_MT_PLAT_PWR_STATE_MCUSYS(state) \
 	IS_MT_PLAT_PWR_STATE(state, MT_PLAT_PWR_STATE_MCUSYS)
-#define IS_MT_PLAT_PWR_STATE_SYSTEM(state)		((state) & 0x7ff8)
+#define IS_MT_PLAT_PWR_STATE_SYSTEM(state) ((state) & 0x7ff8)
 
 #ifdef PLAT_AFFLV_SYSTEM
-#define PLAT_MT_SYSTEM_SUSPEND		PLAT_AFFLV_SYSTEM
+#define PLAT_MT_SYSTEM_SUSPEND PLAT_AFFLV_SYSTEM
 #else
-#define PLAT_MT_SYSTEM_SUSPEND		PLAT_MAX_OFF_STATE
+#define PLAT_MT_SYSTEM_SUSPEND PLAT_MAX_OFF_STATE
 #endif
 
 #ifdef PLAT_AFFLV_CLUSTER
-#define PLAT_MT_CPU_SUSPEND_CLUSTER	PLAT_AFFLV_CLUSTER
+#define PLAT_MT_CPU_SUSPEND_CLUSTER PLAT_AFFLV_CLUSTER
 #else
-#define PLAT_MT_CPU_SUSPEND_CLUSTER	PLAT_MAX_RET_STATE
+#define PLAT_MT_CPU_SUSPEND_CLUSTER PLAT_MAX_RET_STATE
 #endif
 
 #ifdef PLAT_AFFLV_MCUSYS
-#define PLAT_MT_CPU_SUSPEND_MCUSYS	PLAT_AFFLV_MCUSYS
+#define PLAT_MT_CPU_SUSPEND_MCUSYS PLAT_AFFLV_MCUSYS
 #else
-#define PLAT_MT_CPU_SUSPEND_MCUSYS	PLAT_MAX_RET_STATE
+#define PLAT_MT_CPU_SUSPEND_MCUSYS PLAT_MAX_RET_STATE
 #endif
 
-#define IS_PLAT_SYSTEM_SUSPEND(aff)	((aff) == PLAT_MT_SYSTEM_SUSPEND)
-#define IS_PLAT_SYSTEM_RETENTION(aff)	((aff) >= PLAT_MAX_RET_STATE)
+#define IS_PLAT_SYSTEM_SUSPEND(aff) ((aff) == PLAT_MT_SYSTEM_SUSPEND)
+#define IS_PLAT_SYSTEM_RETENTION(aff) ((aff) >= PLAT_MAX_RET_STATE)
 
-#define IS_PLAT_SUSPEND_ID(stateid) \
-	((stateid) == MT_PLAT_PWR_STATE_SUSPEND)
+#define IS_PLAT_SUSPEND_ID(stateid) ((stateid) == MT_PLAT_PWR_STATE_SUSPEND)
 
-#define IS_PLAT_MCUSYSOFF_AFFLV(_afflv) \
-	((_afflv) >= PLAT_MT_CPU_SUSPEND_MCUSYS)
+#define IS_PLAT_MCUSYSOFF_AFFLV(_afflv) ((_afflv) >= PLAT_MT_CPU_SUSPEND_MCUSYS)
 
 int plat_pm_ops_setup_pwr(struct plat_pm_pwr_ctrl *ops);
 

@@ -1,15 +1,16 @@
 /*
- * Copyright (c) 2015-2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <errno.h>
 
-#include <arch_helpers.h>
-#include <drivers/arm/sp805.h>
 #include <plat/arm/common/plat_arm.h>
 #include <platform_def.h>
+
+#include <arch_helpers.h>
+#include <drivers/arm/sp805.h>
 
 /*
  * Juno error handler

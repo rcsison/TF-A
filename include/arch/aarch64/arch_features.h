@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -12,34 +12,35 @@
 #include <arch_helpers.h>
 #include <common/feat_detect.h>
 
-#define ISOLATE_FIELD(reg, feat, mask)						\
+#define ISOLATE_FIELD(reg, feat, mask) \
 	((unsigned int)(((reg) >> (feat)) & mask))
 
-#define CREATE_FEATURE_SUPPORTED(name, read_func, guard)			\
-__attribute__((always_inline))							\
-static inline bool is_ ## name ## _supported(void)				\
-{										\
-	if ((guard) == FEAT_STATE_DISABLED) {					\
-		return false;							\
-	}									\
-	if ((guard) == FEAT_STATE_ALWAYS) {					\
-		return true;							\
-	}									\
-	return read_func();							\
-}
+#define CREATE_FEATURE_SUPPORTED(name, read_func, guard)                       \
+	__attribute__((                                                        \
+		always_inline)) static inline bool is_##name##_supported(void) \
+	{                                                                      \
+		if ((guard) == FEAT_STATE_DISABLED) {                          \
+			return false;                                          \
+		}                                                              \
+		if ((guard) == FEAT_STATE_ALWAYS) {                            \
+			return true;                                           \
+		}                                                              \
+		return read_func();                                            \
+	}
 
-#define CREATE_FEATURE_PRESENT(name, idreg, idfield, mask, idval)		\
-__attribute__((always_inline))							\
-static inline bool is_ ## name ## _present(void)				\
-{										\
-	return (ISOLATE_FIELD(read_ ## idreg(), idfield, mask) >= idval) 	\
-		? true : false; 						\
-}
+#define CREATE_FEATURE_PRESENT(name, idreg, idfield, mask, idval)              \
+	__attribute__((always_inline)) static inline bool is_##name##_present( \
+		void)                                                          \
+	{                                                                      \
+		return (ISOLATE_FIELD(read_##idreg(), idfield, mask) >=        \
+			idval) ?                                               \
+			       true :                                          \
+			       false;                                          \
+	}
 
-#define CREATE_FEATURE_FUNCS(name, idreg, idfield, mask, idval, guard)		\
-CREATE_FEATURE_PRESENT(name, idreg, idfield, mask, idval)			\
-CREATE_FEATURE_SUPPORTED(name, is_ ## name ## _present, guard)
-
+#define CREATE_FEATURE_FUNCS(name, idreg, idfield, mask, idval, guard) \
+	CREATE_FEATURE_PRESENT(name, idreg, idfield, mask, idval)      \
+	CREATE_FEATURE_SUPPORTED(name, is_##name##_present, guard)
 
 /* +----------------------------+
  * |	Features supported	|
@@ -148,8 +149,8 @@ CREATE_FEATURE_SUPPORTED(name, is_ ## name ## _present, guard)
  * +----------------------------+
  */
 
-__attribute__((always_inline))
-static inline bool is_armv7_gentimer_present(void)
+__attribute__((always_inline)) static inline bool
+is_armv7_gentimer_present(void)
 {
 	/* The Generic Timer is always present in an ARMv8-A implementation */
 	return true;
@@ -165,20 +166,20 @@ CREATE_FEATURE_FUNCS(feat_vhe, id_aa64mmfr1_el1, ID_AA64MMFR1_EL1_VHE_SHIFT,
 
 /* FEAT_TTCNP: Translation table common not private */
 CREATE_FEATURE_PRESENT(feat_ttcnp, id_aa64mmfr2_el1, ID_AA64MMFR2_EL1_CNP_SHIFT,
-			ID_AA64MMFR2_EL1_CNP_MASK, 1U)
+		       ID_AA64MMFR2_EL1_CNP_MASK, 1U)
 
 /* FEAT_UAO: User access override */
 CREATE_FEATURE_PRESENT(feat_uao, id_aa64mmfr2_el1, ID_AA64MMFR2_EL1_UAO_SHIFT,
-			ID_AA64MMFR2_EL1_UAO_MASK, 1U)
+		       ID_AA64MMFR2_EL1_UAO_MASK, 1U)
 
 /* If any of the fields is not zero, QARMA3 algorithm is present */
 CREATE_FEATURE_PRESENT(feat_pacqarma3, id_aa64isar2_el1, 0,
-			((ID_AA64ISAR2_GPA3_MASK << ID_AA64ISAR2_GPA3_SHIFT) |
-			(ID_AA64ISAR2_APA3_MASK << ID_AA64ISAR2_APA3_SHIFT)), 1U)
+		       ((ID_AA64ISAR2_GPA3_MASK << ID_AA64ISAR2_GPA3_SHIFT) |
+			(ID_AA64ISAR2_APA3_MASK << ID_AA64ISAR2_APA3_SHIFT)),
+		       1U)
 
 /* PAUTH */
-__attribute__((always_inline))
-static inline bool is_armv8_3_pauth_present(void)
+__attribute__((always_inline)) static inline bool is_armv8_3_pauth_present(void)
 {
 	uint64_t mask_id_aa64isar1 =
 		(ID_AA64ISAR1_GPI_MASK << ID_AA64ISAR1_GPI_SHIFT) |
@@ -196,31 +197,32 @@ static inline bool is_armv8_3_pauth_present(void)
 
 /* FEAT_TTST: Small translation tables */
 CREATE_FEATURE_PRESENT(feat_ttst, id_aa64mmfr2_el1, ID_AA64MMFR2_EL1_ST_SHIFT,
-			ID_AA64MMFR2_EL1_ST_MASK, 1U)
+		       ID_AA64MMFR2_EL1_ST_MASK, 1U)
 
 /* FEAT_BTI: Branch target identification */
 CREATE_FEATURE_PRESENT(feat_bti, id_aa64pfr1_el1, ID_AA64PFR1_EL1_BT_SHIFT,
-			ID_AA64PFR1_EL1_BT_MASK, BTI_IMPLEMENTED)
+		       ID_AA64PFR1_EL1_BT_MASK, BTI_IMPLEMENTED)
 
 /* FEAT_MTE2: Memory tagging extension */
 CREATE_FEATURE_FUNCS(feat_mte2, id_aa64pfr1_el1, ID_AA64PFR1_EL1_MTE_SHIFT,
-		     ID_AA64PFR1_EL1_MTE_MASK, MTE_IMPLEMENTED_ELX, ENABLE_FEAT_MTE2)
+		     ID_AA64PFR1_EL1_MTE_MASK, MTE_IMPLEMENTED_ELX,
+		     ENABLE_FEAT_MTE2)
 
 /* FEAT_SSBS: Speculative store bypass safe */
 CREATE_FEATURE_PRESENT(feat_ssbs, id_aa64pfr1_el1, ID_AA64PFR1_EL1_SSBS_SHIFT,
-			ID_AA64PFR1_EL1_SSBS_MASK, 1U)
+		       ID_AA64PFR1_EL1_SSBS_MASK, 1U)
 
 /* FEAT_NMI: Non-maskable interrupts */
 CREATE_FEATURE_PRESENT(feat_nmi, id_aa64pfr1_el1, ID_AA64PFR1_EL1_NMI_SHIFT,
-			ID_AA64PFR1_EL1_NMI_MASK, NMI_IMPLEMENTED)
+		       ID_AA64PFR1_EL1_NMI_MASK, NMI_IMPLEMENTED)
 
 /* FEAT_EBEP */
 CREATE_FEATURE_PRESENT(feat_ebep, id_aa64dfr1_el1, ID_AA64DFR1_EBEP_SHIFT,
-			ID_AA64DFR1_EBEP_MASK, EBEP_IMPLEMENTED)
+		       ID_AA64DFR1_EBEP_MASK, EBEP_IMPLEMENTED)
 
 /* FEAT_SEBEP */
 CREATE_FEATURE_PRESENT(feat_sebep, id_aa64dfr0_el1, ID_AA64DFR0_SEBEP_SHIFT,
-			ID_AA64DFR0_SEBEP_MASK, SEBEP_IMPLEMENTED)
+		       ID_AA64DFR0_SEBEP_MASK, SEBEP_IMPLEMENTED)
 
 /* FEAT_SEL2: Secure EL2 */
 CREATE_FEATURE_FUNCS(feat_sel2, id_aa64pfr0_el1, ID_AA64PFR0_SEL2_SHIFT,
@@ -236,13 +238,15 @@ CREATE_FEATURE_FUNCS(feat_fgt, id_aa64mmfr0_el1, ID_AA64MMFR0_EL1_FGT_SHIFT,
 
 /* FEAT_FGT2: Fine-grained traps extended */
 CREATE_FEATURE_FUNCS(feat_fgt2, id_aa64mmfr0_el1, ID_AA64MMFR0_EL1_FGT_SHIFT,
-		     ID_AA64MMFR0_EL1_FGT_MASK, FGT2_IMPLEMENTED, ENABLE_FEAT_FGT2)
+		     ID_AA64MMFR0_EL1_FGT_MASK, FGT2_IMPLEMENTED,
+		     ENABLE_FEAT_FGT2)
 
 /* FEAT_ECV: Enhanced Counter Virtualization */
 CREATE_FEATURE_FUNCS(feat_ecv, id_aa64mmfr0_el1, ID_AA64MMFR0_EL1_ECV_SHIFT,
 		     ID_AA64MMFR0_EL1_ECV_MASK, 1U, ENABLE_FEAT_ECV)
 CREATE_FEATURE_FUNCS(feat_ecv_v2, id_aa64mmfr0_el1, ID_AA64MMFR0_EL1_ECV_SHIFT,
-		     ID_AA64MMFR0_EL1_ECV_MASK, ID_AA64MMFR0_EL1_ECV_SELF_SYNCH, ENABLE_FEAT_ECV)
+		     ID_AA64MMFR0_EL1_ECV_MASK, ID_AA64MMFR0_EL1_ECV_SELF_SYNCH,
+		     ENABLE_FEAT_ECV)
 
 /* FEAT_RNG: Random number generator */
 CREATE_FEATURE_FUNCS(feat_rng, id_aa64isar0_el1, ID_AA64ISAR0_RNDR_SHIFT,
@@ -260,8 +264,7 @@ CREATE_FEATURE_FUNCS(feat_s2poe, id_aa64mmfr3_el1, ID_AA64MMFR3_EL1_S2POE_SHIFT,
 CREATE_FEATURE_FUNCS(feat_s1poe, id_aa64mmfr3_el1, ID_AA64MMFR3_EL1_S1POE_SHIFT,
 		     ID_AA64MMFR3_EL1_S1POE_MASK, 1U, ENABLE_FEAT_S1POE)
 
-__attribute__((always_inline))
-static inline bool is_feat_sxpoe_supported(void)
+__attribute__((always_inline)) static inline bool is_feat_sxpoe_supported(void)
 {
 	return is_feat_s1poe_supported() || is_feat_s2poe_supported();
 }
@@ -279,7 +282,8 @@ CREATE_FEATURE_FUNCS(feat_the, id_aa64pfr1_el1, ID_AA64PFR1_EL1_THE_SHIFT,
 		     ID_AA64PFR1_EL1_THE_MASK, THE_IMPLEMENTED, ENABLE_FEAT_THE)
 
 /* FEAT_SCTLR2 */
-CREATE_FEATURE_FUNCS(feat_sctlr2, id_aa64mmfr3_el1, ID_AA64MMFR3_EL1_SCTLR2_SHIFT,
+CREATE_FEATURE_FUNCS(feat_sctlr2, id_aa64mmfr3_el1,
+		     ID_AA64MMFR3_EL1_SCTLR2_SHIFT,
 		     ID_AA64MMFR3_EL1_SCTLR2_MASK, SCTLR2_IMPLEMENTED,
 		     ENABLE_FEAT_SCTLR2)
 
@@ -297,8 +301,7 @@ CREATE_FEATURE_FUNCS(feat_mops, id_aa64isar2_el1, ID_AA64ISAR2_EL1_MOPS_SHIFT,
 		     ID_AA64ISAR2_EL1_MOPS_MASK, MOPS_IMPLEMENTED,
 		     ENABLE_FEAT_MOPS)
 
-__attribute__((always_inline))
-static inline bool is_feat_sxpie_supported(void)
+__attribute__((always_inline)) static inline bool is_feat_sxpie_supported(void)
 {
 	return is_feat_s1pie_supported() || is_feat_s2pie_supported();
 }
@@ -317,7 +320,8 @@ CREATE_FEATURE_FUNCS(feat_amu_aux, amcfgr_el0, AMCFGR_EL0_NCG_SHIFT,
 
 /* FEAT_AMUV1P1: AMU Extension v1.1 */
 CREATE_FEATURE_FUNCS(feat_amuv1p1, id_aa64pfr0_el1, ID_AA64PFR0_AMU_SHIFT,
-		     ID_AA64PFR0_AMU_MASK, ID_AA64PFR0_AMU_V1P1, ENABLE_FEAT_AMUv1p1)
+		     ID_AA64PFR0_AMU_MASK, ID_AA64PFR0_AMU_V1P1,
+		     ENABLE_FEAT_AMUv1p1)
 
 /*
  * Return MPAM version:
@@ -328,13 +332,15 @@ CREATE_FEATURE_FUNCS(feat_amuv1p1, id_aa64pfr0_el1, ID_AA64PFR0_AMU_SHIFT,
  * 0x11: v1.1 Armv8.4 or later
  *
  */
-__attribute__((always_inline))
-static inline bool is_feat_mpam_present(void)
+__attribute__((always_inline)) static inline bool is_feat_mpam_present(void)
 {
 	unsigned int ret = (unsigned int)((((read_id_aa64pfr0_el1() >>
-		ID_AA64PFR0_MPAM_SHIFT) & ID_AA64PFR0_MPAM_MASK) << 4) |
-		((read_id_aa64pfr1_el1() >> ID_AA64PFR1_MPAM_FRAC_SHIFT)
-			& ID_AA64PFR1_MPAM_FRAC_MASK));
+					     ID_AA64PFR0_MPAM_SHIFT) &
+					    ID_AA64PFR0_MPAM_MASK)
+					   << 4) |
+					  ((read_id_aa64pfr1_el1() >>
+					    ID_AA64PFR1_MPAM_FRAC_SHIFT) &
+					   ID_AA64PFR1_MPAM_FRAC_MASK));
 	return ret;
 }
 
@@ -353,21 +359,23 @@ CREATE_FEATURE_SUPPORTED(feat_mpam, is_feat_mpam_present, ENABLE_FEAT_MPAM)
  * 0x1011 - FEAT_Debugv8p9 is supported
  *
  */
-CREATE_FEATURE_FUNCS(feat_debugv8p9, id_aa64dfr0_el1, ID_AA64DFR0_DEBUGVER_SHIFT,
-		ID_AA64DFR0_DEBUGVER_MASK, DEBUGVER_V8P9_IMPLEMENTED,
-		ENABLE_FEAT_DEBUGV8P9)
+CREATE_FEATURE_FUNCS(feat_debugv8p9, id_aa64dfr0_el1,
+		     ID_AA64DFR0_DEBUGVER_SHIFT, ID_AA64DFR0_DEBUGVER_MASK,
+		     DEBUGVER_V8P9_IMPLEMENTED, ENABLE_FEAT_DEBUGV8P9)
 
 /* FEAT_HCX: Extended Hypervisor Configuration Register */
 CREATE_FEATURE_FUNCS(feat_hcx, id_aa64mmfr1_el1, ID_AA64MMFR1_EL1_HCX_SHIFT,
 		     ID_AA64MMFR1_EL1_HCX_MASK, 1U, ENABLE_FEAT_HCX)
 
 /* FEAT_RNG_TRAP: Trapping support */
-CREATE_FEATURE_FUNCS(feat_rng_trap, id_aa64pfr1_el1, ID_AA64PFR1_EL1_RNDR_TRAP_SHIFT,
-		      ID_AA64PFR1_EL1_RNDR_TRAP_MASK, RNG_TRAP_IMPLEMENTED, ENABLE_FEAT_RNG_TRAP)
+CREATE_FEATURE_FUNCS(feat_rng_trap, id_aa64pfr1_el1,
+		     ID_AA64PFR1_EL1_RNDR_TRAP_SHIFT,
+		     ID_AA64PFR1_EL1_RNDR_TRAP_MASK, RNG_TRAP_IMPLEMENTED,
+		     ENABLE_FEAT_RNG_TRAP)
 
 /* Return the RME version, zero if not supported. */
 CREATE_FEATURE_FUNCS(feat_rme, id_aa64pfr0_el1, ID_AA64PFR0_FEAT_RME_SHIFT,
-		    ID_AA64PFR0_FEAT_RME_MASK, 1U, ENABLE_RME)
+		     ID_AA64PFR0_FEAT_RME_MASK, 1U, ENABLE_RME)
 
 /* FEAT_SB: Speculation barrier instruction */
 CREATE_FEATURE_PRESENT(feat_sb, id_aa64isar1_el1, ID_AA64ISAR1_SB_SHIFT,
@@ -375,7 +383,7 @@ CREATE_FEATURE_PRESENT(feat_sb, id_aa64isar1_el1, ID_AA64ISAR1_SB_SHIFT,
 
 /* FEAT_MEC: Memory Encryption Contexts */
 CREATE_FEATURE_FUNCS(feat_mec, id_aa64mmfr3_el1, ID_AA64MMFR3_EL1_MEC_SHIFT,
-		ID_AA64MMFR3_EL1_MEC_MASK, 1U, ENABLE_FEAT_MEC)
+		     ID_AA64MMFR3_EL1_MEC_MASK, 1U, ENABLE_FEAT_MEC)
 
 /*
  * FEAT_CSV2: Cache Speculation Variant 2. This checks bit fields[56-59]
@@ -391,9 +399,11 @@ CREATE_FEATURE_FUNCS(feat_mec, id_aa64mmfr3_el1, ID_AA64MMFR3_EL1_MEC_SHIFT,
  */
 
 CREATE_FEATURE_FUNCS(feat_csv2_2, id_aa64pfr0_el1, ID_AA64PFR0_CSV2_SHIFT,
-		     ID_AA64PFR0_CSV2_MASK, CSV2_2_IMPLEMENTED, ENABLE_FEAT_CSV2_2)
+		     ID_AA64PFR0_CSV2_MASK, CSV2_2_IMPLEMENTED,
+		     ENABLE_FEAT_CSV2_2)
 CREATE_FEATURE_FUNCS(feat_csv2_3, id_aa64pfr0_el1, ID_AA64PFR0_CSV2_SHIFT,
-		     ID_AA64PFR0_CSV2_MASK, CSV2_3_IMPLEMENTED, ENABLE_FEAT_CSV2_3)
+		     ID_AA64PFR0_CSV2_MASK, CSV2_3_IMPLEMENTED,
+		     ENABLE_FEAT_CSV2_3)
 
 /* FEAT_SPE: Statistical Profiling Extension */
 CREATE_FEATURE_FUNCS(feat_spe, id_aa64dfr0_el1, ID_AA64DFR0_PMS_SHIFT,
@@ -412,8 +422,9 @@ CREATE_FEATURE_FUNCS(feat_dit, id_aa64pfr0_el1, ID_AA64PFR0_DIT_SHIFT,
 		     ID_AA64PFR0_DIT_MASK, 1U, ENABLE_FEAT_DIT)
 
 /* FEAT_SYS_REG_TRACE */
-CREATE_FEATURE_FUNCS(feat_sys_reg_trace, id_aa64dfr0_el1, ID_AA64DFR0_TRACEVER_SHIFT,
-		    ID_AA64DFR0_TRACEVER_MASK, 1U, ENABLE_SYS_REG_TRACE_FOR_NS)
+CREATE_FEATURE_FUNCS(feat_sys_reg_trace, id_aa64dfr0_el1,
+		     ID_AA64DFR0_TRACEVER_SHIFT, ID_AA64DFR0_TRACEVER_MASK, 1U,
+		     ENABLE_SYS_REG_TRACE_FOR_NS)
 
 /* FEAT_TRF: TraceFilter */
 CREATE_FEATURE_FUNCS(feat_trf, id_aa64dfr0_el1, ID_AA64DFR0_TRACEFILT_SHIFT,
@@ -423,7 +434,8 @@ CREATE_FEATURE_FUNCS(feat_trf, id_aa64dfr0_el1, ID_AA64DFR0_TRACEFILT_SHIFT,
 CREATE_FEATURE_FUNCS(feat_nv, id_aa64mmfr2_el1, ID_AA64MMFR2_EL1_NV_SHIFT,
 		     ID_AA64MMFR2_EL1_NV_MASK, 1U, 0U)
 CREATE_FEATURE_FUNCS(feat_nv2, id_aa64mmfr2_el1, ID_AA64MMFR2_EL1_NV_SHIFT,
-		     ID_AA64MMFR2_EL1_NV_MASK, NV2_IMPLEMENTED, CTX_INCLUDE_NEVE_REGS)
+		     ID_AA64MMFR2_EL1_NV_MASK, NV2_IMPLEMENTED,
+		     CTX_INCLUDE_NEVE_REGS)
 
 /* FEAT_BRBE: Branch Record Buffer Extension */
 CREATE_FEATURE_FUNCS(feat_brbe, id_aa64dfr0_el1, ID_AA64DFR0_BRBE_SHIFT,
@@ -434,53 +446,56 @@ CREATE_FEATURE_FUNCS(feat_trbe, id_aa64dfr0_el1, ID_AA64DFR0_TRACEBUFFER_SHIFT,
 		     ID_AA64DFR0_TRACEBUFFER_MASK, 1U, ENABLE_TRBE_FOR_NS)
 
 /* FEAT_SME_FA64: Full A64 Instruction support in streaming SVE mode */
-CREATE_FEATURE_PRESENT(feat_sme_fa64, id_aa64smfr0_el1, ID_AA64SMFR0_EL1_SME_FA64_SHIFT,
-		    ID_AA64SMFR0_EL1_SME_FA64_MASK, 1U)
+CREATE_FEATURE_PRESENT(feat_sme_fa64, id_aa64smfr0_el1,
+		       ID_AA64SMFR0_EL1_SME_FA64_SHIFT,
+		       ID_AA64SMFR0_EL1_SME_FA64_MASK, 1U)
 
 /* FEAT_SMEx: Scalar Matrix Extension */
 CREATE_FEATURE_FUNCS(feat_sme, id_aa64pfr1_el1, ID_AA64PFR1_EL1_SME_SHIFT,
 		     ID_AA64PFR1_EL1_SME_MASK, 1U, ENABLE_SME_FOR_NS)
 
 CREATE_FEATURE_FUNCS(feat_sme2, id_aa64pfr1_el1, ID_AA64PFR1_EL1_SME_SHIFT,
-		     ID_AA64PFR1_EL1_SME_MASK, SME2_IMPLEMENTED, ENABLE_SME2_FOR_NS)
+		     ID_AA64PFR1_EL1_SME_MASK, SME2_IMPLEMENTED,
+		     ENABLE_SME2_FOR_NS)
 
 /* FEAT_LS64_ACCDATA: */
-CREATE_FEATURE_FUNCS(feat_ls64_accdata, id_aa64isar1_el1, ID_AA64ISAR1_LS64_SHIFT,
-		     ID_AA64ISAR1_LS64_MASK, LS64_ACCDATA_IMPLEMENTED,
-		     ENABLE_FEAT_LS64_ACCDATA)
+CREATE_FEATURE_FUNCS(feat_ls64_accdata, id_aa64isar1_el1,
+		     ID_AA64ISAR1_LS64_SHIFT, ID_AA64ISAR1_LS64_MASK,
+		     LS64_ACCDATA_IMPLEMENTED, ENABLE_FEAT_LS64_ACCDATA)
 
 /*******************************************************************************
  * Function to get hardware granularity support
  ******************************************************************************/
 
-__attribute__((always_inline))
-static inline bool is_feat_tgran4K_present(void)
+__attribute__((always_inline)) static inline bool is_feat_tgran4K_present(void)
 {
 	unsigned int tgranx = ISOLATE_FIELD(read_id_aa64mmfr0_el1(),
-			     ID_AA64MMFR0_EL1_TGRAN4_SHIFT, ID_REG_FIELD_MASK);
+					    ID_AA64MMFR0_EL1_TGRAN4_SHIFT,
+					    ID_REG_FIELD_MASK);
 	return (tgranx < 8U);
 }
 
-CREATE_FEATURE_PRESENT(feat_tgran16K, id_aa64mmfr0_el1, ID_AA64MMFR0_EL1_TGRAN16_SHIFT,
+CREATE_FEATURE_PRESENT(feat_tgran16K, id_aa64mmfr0_el1,
+		       ID_AA64MMFR0_EL1_TGRAN16_SHIFT,
 		       ID_AA64MMFR0_EL1_TGRAN16_MASK, TGRAN16_IMPLEMENTED)
 
-__attribute__((always_inline))
-static inline bool is_feat_tgran64K_present(void)
+__attribute__((always_inline)) static inline bool is_feat_tgran64K_present(void)
 {
 	unsigned int tgranx = ISOLATE_FIELD(read_id_aa64mmfr0_el1(),
-			     ID_AA64MMFR0_EL1_TGRAN64_SHIFT, ID_REG_FIELD_MASK);
+					    ID_AA64MMFR0_EL1_TGRAN64_SHIFT,
+					    ID_REG_FIELD_MASK);
 	return (tgranx < 8U);
 }
 
 /* FEAT_PMUV3 */
 CREATE_FEATURE_PRESENT(feat_pmuv3, id_aa64dfr0_el1, ID_AA64DFR0_PMUVER_SHIFT,
-		      ID_AA64DFR0_PMUVER_MASK, 1U)
+		       ID_AA64DFR0_PMUVER_MASK, 1U)
 
 /* FEAT_MTPMU */
-__attribute__((always_inline))
-static inline bool is_feat_mtpmu_present(void)
+__attribute__((always_inline)) static inline bool is_feat_mtpmu_present(void)
 {
-	unsigned int mtpmu = ISOLATE_FIELD(read_id_aa64dfr0_el1(), ID_AA64DFR0_MTPMU_SHIFT,
+	unsigned int mtpmu = ISOLATE_FIELD(read_id_aa64dfr0_el1(),
+					   ID_AA64DFR0_MTPMU_SHIFT,
 					   ID_AA64DFR0_MTPMU_MASK);
 	return (mtpmu != 0U) && (mtpmu != MTPMU_NOT_IMPLEMENTED);
 }

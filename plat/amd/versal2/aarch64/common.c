@@ -1,22 +1,22 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2018-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022-2024, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-#include <common/runtime_svc.h>
-#include <drivers/generic_delay_timer.h>
-#include <lib/mmio.h>
-#include <lib/xlat_tables/xlat_tables_v2.h>
 #include <plat/common/platform.h>
-
-#include <def.h>
 #include <plat_common.h>
 #include <plat_ipi.h>
 #include <plat_private.h>
+
+#include <common/debug.h>
+#include <common/runtime_svc.h>
+#include <def.h>
+#include <drivers/generic_delay_timer.h>
+#include <lib/mmio.h>
+#include <lib/xlat_tables/xlat_tables_v2.h>
 
 uint32_t platform_id, platform_version, rtlversion, psversion, pmcversion;
 
@@ -26,9 +26,12 @@ uint32_t platform_id, platform_version, rtlversion, psversion, pmcversion;
  * configure_mmu_elx() will give the available subset of that,
  */
 const mmap_region_t plat_mmap[] = {
-	MAP_REGION_FLAT(DEVICE0_BASE, DEVICE0_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
-	MAP_REGION_FLAT(DEVICE1_BASE, DEVICE1_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
-	MAP_REGION_FLAT(DEVICE2_BASE, DEVICE2_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(DEVICE0_BASE, DEVICE0_SIZE,
+			MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(DEVICE1_BASE, DEVICE1_SIZE,
+			MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(DEVICE2_BASE, DEVICE2_SIZE,
+			MT_DEVICE | MT_RW | MT_SECURE),
 	MAP_REGION_FLAT(CRF_BASE, CRF_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
 	MAP_REGION_FLAT(IPI_BASE, IPI_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
 #if TRANSFER_LIST
@@ -76,7 +79,8 @@ void board_detection(void)
 
 	version_type = mmio_read_32(PMC_TAP_VERSION);
 	platform_id = FIELD_GET((uint32_t)PLATFORM_MASK, version_type);
-	platform_version = FIELD_GET((uint32_t)PLATFORM_VERSION_MASK, version_type);
+	platform_version =
+		FIELD_GET((uint32_t)PLATFORM_VERSION_MASK, version_type);
 	rtlversion = FIELD_GET((uint32_t)RTL_VERSION, version_type);
 	psversion = FIELD_GET((uint32_t)PS_VERSION, version_type);
 	pmcversion = FIELD_GET((uint32_t)PMC_VERSION, version_type);
@@ -138,8 +142,7 @@ void config_setup(void)
 	mmio_write_32(crl_base + CRL_RST_TIMESTAMP_OFFSET, 0);
 
 	/* Program freq register in System counter and enable system counter. */
-	mmio_write_32(iou_scntrs_base + IOU_SCNTRS_BASE_FREQ_OFFSET,
-		      cpu_clock);
+	mmio_write_32(iou_scntrs_base + IOU_SCNTRS_BASE_FREQ_OFFSET, cpu_clock);
 	mmio_write_32(iou_scntrs_base + IOU_SCNTRS_COUNTER_CONTROL_REG_OFFSET,
 		      IOU_SCNTRS_CONTROL_EN);
 

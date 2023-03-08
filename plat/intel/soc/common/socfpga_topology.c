@@ -1,14 +1,15 @@
 /*
- * Copyright (c) 2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <arch.h>
 #include <platform_def.h>
+
+#include <arch.h>
 #include <lib/psci/psci.h>
 
-static const unsigned char plat_power_domain_tree_desc[] = {1, 4};
+static const unsigned char plat_power_domain_tree_desc[] = { 1, 4 };
 
 /*******************************************************************************
  * This function returns the default topology tree information.
@@ -33,7 +34,8 @@ int plat_core_pos_by_mpidr(u_register_t mpidr)
 	if (mpidr & ~(MPIDR_CLUSTER_MASK | MPIDR_CPU_MASK))
 		return -1;
 
-	cluster_id = (mpidr >> PLAT_CLUSTER_ID_MPIDR_AFF_SHIFT) & MPIDR_AFFLVL_MASK;
+	cluster_id = (mpidr >> PLAT_CLUSTER_ID_MPIDR_AFF_SHIFT) &
+		     MPIDR_AFFLVL_MASK;
 	cpu_id = (mpidr >> PLAT_CPU_ID_MPIDR_AFF_SHIFT) & MPIDR_AFFLVL_MASK;
 
 	if (cluster_id >= PLATFORM_CLUSTER_COUNT)
@@ -48,4 +50,3 @@ int plat_core_pos_by_mpidr(u_register_t mpidr)
 
 	return (cpu_id + (cluster_id * 4));
 }
-

@@ -7,9 +7,9 @@
 #ifndef DRAMC_H
 #define DRAMC_H
 
-#define DRAM_MAX_FREQ	16
-#define DRAM_MAX_MR_CNT	10
-#define DRAM_MAX_RK	2
+#define DRAM_MAX_FREQ 16
+#define DRAM_MAX_MR_CNT 10
+#define DRAM_MAX_RK 2
 
 int init_dramc_info(void *tag_entry);
 int get_dram_step_freq(unsigned int step);

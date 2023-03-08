@@ -8,18 +8,19 @@
 #include <errno.h>
 #include <stdint.h>
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/smccc.h>
 #include <lib/spinlock.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
+#include <mtk_mmap_pool.h>
+#include <mtk_sip_svc.h>
 #include <services/trng_svc.h>
 #include <smccc_helpers.h>
 
-#include <mtk_mmap_pool.h>
-#include <mtk_sip_svc.h>
 #include "rng_plat.h"
 
 static spinlock_t rng_lock;
@@ -40,8 +41,8 @@ static int trng_wait(uint32_t reg, uint32_t expected_value)
 	return -ETIMEDOUT;
 }
 
-static int trng_write(uint32_t reg, uint32_t value,
-			   uint32_t read_reg, uint32_t expected_value)
+static int trng_write(uint32_t reg, uint32_t value, uint32_t read_reg,
+		      uint32_t expected_value)
 {
 	int retry = MTK_TRNG_MAX_ROUND;
 	uint32_t read_value = 0;
@@ -62,7 +63,7 @@ static int trng_write(uint32_t reg, uint32_t value,
 static uint32_t trng_prng(uint32_t *rand)
 {
 	int32_t ret = 0;
-	uint32_t seed[4] = {0};
+	uint32_t seed[4] = { 0 };
 
 	if (rand == NULL)
 		return MTK_SIP_E_INVALID_PARAM;
@@ -98,7 +99,8 @@ static uint32_t trng_prng(uint32_t *rand)
 	mmio_clrbits_32(TRNG_CTRL, TRNG_CTRL_START);
 
 	/* gate */
-	ret = trng_write(TRNG_PDN_SET, TRNG_PDN_VALUE, TRNG_PDN_STATUS, TRNG_PDN_VALUE);
+	ret = trng_write(TRNG_PDN_SET, TRNG_PDN_VALUE, TRNG_PDN_STATUS,
+			 TRNG_PDN_VALUE);
 	if (ret) {
 		ERROR("%s: gate fail\n", __func__);
 		return MTK_SIP_E_NOT_SUPPORTED;
@@ -112,7 +114,7 @@ static uint32_t trng_prng(uint32_t *rand)
 
 static uint32_t get_true_rnd(uint32_t *val, uint32_t num)
 {
-	uint32_t rand[4] = {0};
+	uint32_t rand[4] = { 0 };
 	uint32_t ret;
 
 	if (val == NULL || num > ARRAY_SIZE(rand))
@@ -135,7 +137,7 @@ static uint32_t get_true_rnd(uint32_t *val, uint32_t num)
  */
 bool plat_get_entropy(uint64_t *out)
 {
-	uint32_t entropy_pool[2] = {0};
+	uint32_t entropy_pool[2] = { 0 };
 	uint32_t ret;
 
 	assert(out);

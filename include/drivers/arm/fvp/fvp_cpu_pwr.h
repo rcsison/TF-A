@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -19,7 +19,7 @@ bool check_cpupwrctrl_el1_is_available(void);
 /*******************************************************************************
  * CPU Power Control register specific definitions
  ******************************************************************************/
-#define CPUPWRCTLR_EL1                  S3_0_C15_C2_7
-#define CPUPWRCTLR_EL1_CORE_PWRDN_BIT   U(1)
+#define CPUPWRCTLR_EL1 S3_0_C15_C2_7
+#define CPUPWRCTLR_EL1_CORE_PWRDN_BIT U(1)
 
 #endif /* FVP_CPU_PWR_H */

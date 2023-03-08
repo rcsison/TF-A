@@ -7,38 +7,43 @@
 #include <assert.h>
 #include <stdint.h>
 
-#include <lib/spinlock.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 
-#include "../inc/pwr_topology.h"
 #include <lib/pm/mtk_pm.h>
+#include <lib/spinlock.h>
 #include <lpm/mt_lp_rm.h>
 
-#define GROUP_CPU_ALL		0x7
-#define GROUP_0_CPUID_MAX	3
-#define GROUP_1_CPUID_MAX	6
-#define GROUP_2_CPUID_MAX	7
+#include "../inc/pwr_topology.h"
+
+#define GROUP_CPU_ALL 0x7
+#define GROUP_0_CPUID_MAX 3
+#define GROUP_1_CPUID_MAX 6
+#define GROUP_2_CPUID_MAX 7
 
 #define IS_ALL_GROUP_OFF(_mask) ((_mask & GROUP_CPU_ALL) == GROUP_CPU_ALL)
 
-#define GET_GROUPID(_cpuid, _gid) ({ \
-	if (_cpuid <= GROUP_0_CPUID_MAX) \
-		_gid = 0; \
-	else if (_cpuid <= GROUP_1_CPUID_MAX) \
-		_gid = 1; \
-	else \
-		_gid = 2; })
+#define GET_GROUPID(_cpuid, _gid)                     \
+	({                                            \
+		if (_cpuid <= GROUP_0_CPUID_MAX)      \
+			_gid = 0;                     \
+		else if (_cpuid <= GROUP_1_CPUID_MAX) \
+			_gid = 1;                     \
+		else                                  \
+			_gid = 2;                     \
+	})
 
-#define GET_GROUPMASK(_cpuid, _gmask) ({ \
-	if (_cpuid <= GROUP_0_CPUID_MAX) \
-		_gmask = BIT(0); \
-	else if (_cpuid <= GROUP_1_CPUID_MAX) \
-		_gmask = BIT(1);\
-	else if (_cpuid <= GROUP_2_CPUID_MAX) \
-		_gmask = BIT(2); \
-	else \
-		_gmask = 0; })
+#define GET_GROUPMASK(_cpuid, _gmask)                 \
+	({                                            \
+		if (_cpuid <= GROUP_0_CPUID_MAX)      \
+			_gmask = BIT(0);              \
+		else if (_cpuid <= GROUP_1_CPUID_MAX) \
+			_gmask = BIT(1);              \
+		else if (_cpuid <= GROUP_2_CPUID_MAX) \
+			_gmask = BIT(2);              \
+		else                                  \
+			_gmask = 0;                   \
+	})
 
 #ifdef MT_CPU_PM_USING_BAKERY_LOCK
 DEFINE_BAKERY_LOCK(mt_pwr_lock);
@@ -53,7 +58,7 @@ spinlock_t mt_pwr_lock;
 #endif /* MT_CPU_PM_USING_BAKERY_LOCK */
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN && \
-!CPU_PM_DOMAIN_CORE_ONLY
+	!CPU_PM_DOMAIN_CORE_ONLY
 static unsigned int cpu_groupmask;
 #endif
 
@@ -65,7 +70,7 @@ unsigned int pwr_domain_coordination(enum pwr_domain_status pwr,
 	unsigned int pstate = MT_CPUPM_PWR_DOMAIN_CORE;
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN && \
-!CPU_PM_DOMAIN_CORE_ONLY
+	!CPU_PM_DOMAIN_CORE_ONLY
 	struct pwr_toplogy tp;
 
 	if (state->pwr.afflv >= PLAT_MT_CPU_SUSPEND_CLUSTER) {
@@ -115,7 +120,7 @@ unsigned int pwr_domain_coordination(enum pwr_domain_status pwr,
 void pwr_topology_init(void)
 {
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN && \
-!CPU_PM_DOMAIN_CORE_ONLY
+	!CPU_PM_DOMAIN_CORE_ONLY
 	cpu_groupmask = GROUP_CPU_ALL;
 #endif
 

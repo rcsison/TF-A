@@ -18,36 +18,16 @@
 
 /* Main and Peripheral PLL configurations in Power Down(PD) state. */
 static const pll_cfg_t pll_cfg_set[] = {
-	{
-		/* Enable source synchronous mode */
-		CLKMGR_PLLCFG_SRC_SYNC_MODE,
-		BIT(7),
-		BIT(7)
-	},
-	{
-		/* Limit the PLL overshoot frequency during lock */
-		CLKMGR_PLLCFG_OVRSHOOT_FREQ_LOCK,
-		BIT(0),
-		BIT(0)
-	},
-	{
-		/* To give the PLL more time to settle before lock is asserted */
-		CLKMGR_PLLCFG_LOCK_SETTLE_TIME,
-		BIT(0),
-		BIT(0)
-	},
-	{
-		/* To set the PLL centering duty cycle for clock slice 0 */
-		CLKMGR_PLLCFG_DUTYCYCLE_CLKSLICE0,
-		0x4A,
-		GENMASK(6, 0)
-	},
-	{
-		/* To set the PLL centering duty cycle for clock slice 1 */
-		CLKMGR_PLLCFG_DUTYCYCLE_CLKSLICE1,
-		0x4A,
-		GENMASK(6, 0)
-	},
+	{ /* Enable source synchronous mode */
+	  CLKMGR_PLLCFG_SRC_SYNC_MODE, BIT(7), BIT(7) },
+	{ /* Limit the PLL overshoot frequency during lock */
+	  CLKMGR_PLLCFG_OVRSHOOT_FREQ_LOCK, BIT(0), BIT(0) },
+	{ /* To give the PLL more time to settle before lock is asserted */
+	  CLKMGR_PLLCFG_LOCK_SETTLE_TIME, BIT(0), BIT(0) },
+	{ /* To set the PLL centering duty cycle for clock slice 0 */
+	  CLKMGR_PLLCFG_DUTYCYCLE_CLKSLICE0, 0x4A, GENMASK(6, 0) },
+	{ /* To set the PLL centering duty cycle for clock slice 1 */
+	  CLKMGR_PLLCFG_DUTYCYCLE_CLKSLICE1, 0x4A, GENMASK(6, 0) },
 };
 
 static int wait_pll_lock(uint32_t mask)
@@ -105,9 +85,9 @@ static uint32_t calc_pll_vcocalibration(uint32_t pllm, uint32_t pllglob)
 
 	mdiv = pllm & CLKMGR_PLLM_MDIV_MASK;
 	drefclkdiv = ((pllglob & CLKMGR_PLLGLOB_DREFCLKDIV_MASK) >>
-			CLKMGR_PLLGLOB_DREFCLKDIV_OFFSET);
+		      CLKMGR_PLLGLOB_DREFCLKDIV_OFFSET);
 	refclkdiv = ((pllglob & CLKMGR_PLLGLOB_REFCLKDIV_MASK) >>
-			CLKMGR_PLLGLOB_REFCLKDIV_OFFSET);
+		     CLKMGR_PLLGLOB_REFCLKDIV_OFFSET);
 	mscnt = CLKMGR_VCOCALIB_MSCNT_CONST / (mdiv * BIT(drefclkdiv));
 	if (mscnt == 0) {
 		mscnt = 1;
@@ -117,8 +97,8 @@ static uint32_t calc_pll_vcocalibration(uint32_t pllm, uint32_t pllglob)
 		CLKMGR_VCOCALIB_HSCNT_CONST;
 
 	vcocalib = (hscnt & CLKMGR_VCOCALIB_HSCNT_MASK) |
-			((mscnt << CLKMGR_VCOCALIB_MSCNT_OFFSET) &
-			CLKMGR_VCOCALIB_MSCNT_MASK);
+		   ((mscnt << CLKMGR_VCOCALIB_MSCNT_OFFSET) &
+		    CLKMGR_VCOCALIB_MSCNT_MASK);
 
 	return vcocalib;
 }
@@ -136,7 +116,8 @@ static int pll_source_sync_wait(uint32_t pll_type, int retry_count)
 
 	/* Check for error bit set */
 	if ((req_status & CLKMGR_MEM_ERR) != 0) {
-		INFO("CLKMGR: %s: Memory Error Status Signal Assert\n", __func__);
+		INFO("CLKMGR: %s: Memory Error Status Signal Assert\n",
+		     __func__);
 	}
 
 	while ((count < retry_count) && (req_status & CLKMGR_MEM_REQ)) {
@@ -148,7 +129,8 @@ static int pll_source_sync_wait(uint32_t pll_type, int retry_count)
 	}
 
 	if (count >= retry_count) {
-		ERROR("CLKMGR: %s: timeout with pll_type %d\n", __func__, pll_type);
+		ERROR("CLKMGR: %s: timeout with pll_type %d\n", __func__,
+		      pll_type);
 		return -ETIMEDOUT;
 	}
 
@@ -163,7 +145,7 @@ static int pll_source_sync_config(uint32_t pll_type, uint32_t addr_offset,
 
 	addr = ((addr_offset | CLKMGR_MEM_ADDR_START) & CLKMGR_MEM_ADDR_MASK);
 	val = (CLKMGR_MEM_REQ | CLKMGR_MEM_WR |
-		(wdat << CLKMGR_MEM_WDAT_OFFSET) | addr);
+	       (wdat << CLKMGR_MEM_WDAT_OFFSET) | addr);
 
 	if ((pll_type == CLKMGR_MAINPLL_TYPE) != 0) {
 		mmio_write_32(CLKMGR_MAINPLL(MEM), val);
@@ -209,12 +191,13 @@ static void config_pll_pd_state(uint32_t pll_type)
 	uint32_t rdata;
 
 	for (uint32_t i = 0; i < ARRAY_SIZE(pll_cfg_set); i++) {
-		(void)pll_source_sync_read(pll_type, pll_cfg_set[i].addr, &rdata,
-					   CLKMGR_MAX_RETRY_COUNT);
+		(void)pll_source_sync_read(pll_type, pll_cfg_set[i].addr,
+					   &rdata, CLKMGR_MAX_RETRY_COUNT);
 
 		(void)pll_source_sync_config(pll_type, pll_cfg_set[i].addr,
-				((rdata & ~pll_cfg_set[i].mask) | pll_cfg_set[i].data),
-				CLKMGR_MAX_RETRY_COUNT);
+					     ((rdata & ~pll_cfg_set[i].mask) |
+					      pll_cfg_set[i].data),
+					     CLKMGR_MAX_RETRY_COUNT);
 	}
 }
 
@@ -241,15 +224,18 @@ int config_clkmgr_handoff(handoff *hoff_ptr)
 
 	/* Take both PLL out of reset and power down */
 	mmio_clrbits_32(CLKMGR_MAINPLL(PLLGLOB),
-			CLKMGR_MAINPLL_PLLGLOB_PD_N | CLKMGR_MAINPLL_PLLGLOB_RST_N);
+			CLKMGR_MAINPLL_PLLGLOB_PD_N |
+				CLKMGR_MAINPLL_PLLGLOB_RST_N);
 	mmio_clrbits_32(CLKMGR_PERPLL(PLLGLOB),
-			CLKMGR_PERPLL_PLLGLOB_PD_N | CLKMGR_PERPLL_PLLGLOB_RST_N);
+			CLKMGR_PERPLL_PLLGLOB_PD_N |
+				CLKMGR_PERPLL_PLLGLOB_RST_N);
 
 	/* Setup main PLL dividers */
 	mainpll_vcocalib = calc_pll_vcocalibration(hoff_ptr->main_pll_pllm,
-						hoff_ptr->main_pll_pllglob);
+						   hoff_ptr->main_pll_pllglob);
 	mmio_write_32(CLKMGR_MAINPLL(PLLGLOB),
-			hoff_ptr->main_pll_pllglob & ~CLKMGR_MAINPLL_PLLGLOB_RST_N);
+		      hoff_ptr->main_pll_pllglob &
+			      ~CLKMGR_MAINPLL_PLLGLOB_RST_N);
 	mmio_write_32(CLKMGR_MAINPLL(FDBCK), hoff_ptr->main_pll_fdbck);
 	mmio_write_32(CLKMGR_MAINPLL(VCOCALIB), mainpll_vcocalib);
 	mmio_write_32(CLKMGR_MAINPLL(PLLC0), hoff_ptr->main_pll_pllc0);
@@ -262,9 +248,9 @@ int config_clkmgr_handoff(handoff *hoff_ptr)
 
 	/* Setup peripheral PLL dividers */
 	perpll_vcocalib = calc_pll_vcocalibration(hoff_ptr->per_pll_pllm,
-						hoff_ptr->per_pll_pllglob);
+						  hoff_ptr->per_pll_pllglob);
 	mmio_write_32(CLKMGR_PERPLL(PLLGLOB),
-			hoff_ptr->per_pll_pllglob & ~CLKMGR_PERPLL_PLLGLOB_RST_N);
+		      hoff_ptr->per_pll_pllglob & ~CLKMGR_PERPLL_PLLGLOB_RST_N);
 	mmio_write_32(CLKMGR_PERPLL(FDBCK), hoff_ptr->per_pll_fdbck);
 	mmio_write_32(CLKMGR_PERPLL(VCOCALIB), perpll_vcocalib);
 	mmio_write_32(CLKMGR_PERPLL(PLLC0), hoff_ptr->per_pll_pllc0);
@@ -292,9 +278,11 @@ int config_clkmgr_handoff(handoff *hoff_ptr)
 
 	/* Take both PLL out of reset and power up */
 	mmio_setbits_32(CLKMGR_MAINPLL(PLLGLOB),
-			CLKMGR_MAINPLL_PLLGLOB_PD_N | CLKMGR_MAINPLL_PLLGLOB_RST_N);
+			CLKMGR_MAINPLL_PLLGLOB_PD_N |
+				CLKMGR_MAINPLL_PLLGLOB_RST_N);
 	mmio_setbits_32(CLKMGR_PERPLL(PLLGLOB),
-			CLKMGR_PERPLL_PLLGLOB_PD_N | CLKMGR_PERPLL_PLLGLOB_RST_N);
+			CLKMGR_PERPLL_PLLGLOB_PD_N |
+				CLKMGR_PERPLL_PLLGLOB_RST_N);
 
 	/* Main PLL configuration in Powed down state */
 	config_pll_pd_state(CLKMGR_MAINPLL_TYPE);
@@ -321,16 +309,22 @@ int config_clkmgr_handoff(handoff *hoff_ptr)
 	}
 
 	/* Main PLL and per PLL lost lock */
-	mmio_setbits_32(CLKMGR_MAINPLL(LOSTLOCK), CLKMGR_XPLL_LOSTLOCK_BYPASSCLEAR);
-	mmio_setbits_32(CLKMGR_PERPLL(LOSTLOCK), CLKMGR_XPLL_LOSTLOCK_BYPASSCLEAR);
+	mmio_setbits_32(CLKMGR_MAINPLL(LOSTLOCK),
+			CLKMGR_XPLL_LOSTLOCK_BYPASSCLEAR);
+	mmio_setbits_32(CLKMGR_PERPLL(LOSTLOCK),
+			CLKMGR_XPLL_LOSTLOCK_BYPASSCLEAR);
 
 	/* Main PLL and per PLL clear lostlock bypass */
-	mmio_setbits_32(CLKMGR_MAINPLL(PLLGLOB), CLKMGR_XPLLGLOB_CLR_LOSTLOCK_BYPASS);
-	mmio_setbits_32(CLKMGR_PERPLL(PLLGLOB), CLKMGR_XPLLGLOB_CLR_LOSTLOCK_BYPASS);
+	mmio_setbits_32(CLKMGR_MAINPLL(PLLGLOB),
+			CLKMGR_XPLLGLOB_CLR_LOSTLOCK_BYPASS);
+	mmio_setbits_32(CLKMGR_PERPLL(PLLGLOB),
+			CLKMGR_XPLLGLOB_CLR_LOSTLOCK_BYPASS);
 
 	/* Pass clock source frequency into boot scratch register */
-	mmio_write_32(SOCFPGA_SYSMGR(BOOT_SCRATCH_COLD_1), hoff_ptr->hps_osc_clk_hz);
-	mmio_write_32(SOCFPGA_SYSMGR(BOOT_SCRATCH_COLD_2), hoff_ptr->fpga_clk_hz);
+	mmio_write_32(SOCFPGA_SYSMGR(BOOT_SCRATCH_COLD_1),
+		      hoff_ptr->hps_osc_clk_hz);
+	mmio_write_32(SOCFPGA_SYSMGR(BOOT_SCRATCH_COLD_2),
+		      hoff_ptr->fpga_clk_hz);
 
 	/* Take all PLLs out of bypass */
 	mmio_clrbits_32(CLKMGR_MAINPLL(BYPASS), CLKMGR_MAINPLL_BYPASS_ALL);
@@ -347,10 +341,11 @@ int config_clkmgr_handoff(handoff *hoff_ptr)
 
 	/* Clear the loss of lock bits (write 1 to clear) */
 	mmio_write_32(CLKMGR(INTRCLR),
-			CLKMGR_INTRCLR_MAINLOCKLOST | CLKMGR_INTRCLR_PERLOCKLOST);
+		      CLKMGR_INTRCLR_MAINLOCKLOST | CLKMGR_INTRCLR_PERLOCKLOST);
 
 	/* Take all ping pong counters out of reset */
-	mmio_clrbits_32(CLKMGR_ALTERA(EXTCNTRST), CLKMGR_ALTERA_EXTCNTRST_ALLCNTRST);
+	mmio_clrbits_32(CLKMGR_ALTERA(EXTCNTRST),
+			CLKMGR_ALTERA_EXTCNTRST_ALLCNTRST);
 
 	/* Exit boot mode */
 	mmio_clrbits_32(CLKMGR(CTRL), CLKMGR_CTRL_BOOTMODE);
@@ -413,12 +408,14 @@ uint32_t get_clk_freq(uint32_t psrc_reg, uint32_t mainpllc_reg,
 	clk_psrc = mmio_read_32(psrc_reg);
 	switch (GET_CLKMGR_CLKSRC(clk_psrc)) {
 	case CLKMGR_CLKSRC_MAIN:
-		clock = get_ref_clk(CLKMGR_MAINPLL(PLLGLOB), CLKMGR_MAINPLL(PLLM));
+		clock = get_ref_clk(CLKMGR_MAINPLL(PLLGLOB),
+				    CLKMGR_MAINPLL(PLLM));
 		clock /= (mmio_read_32(mainpllc_reg) & CLKMGR_PLLCX_DIV_MSK);
 		break;
 
 	case CLKMGR_CLKSRC_PER:
-		clock = get_ref_clk(CLKMGR_PERPLL(PLLGLOB), CLKMGR_PERPLL(PLLM));
+		clock = get_ref_clk(CLKMGR_PERPLL(PLLGLOB),
+				    CLKMGR_PERPLL(PLLM));
 		clock /= (mmio_read_32(perpllc_reg) & CLKMGR_PLLCX_DIV_MSK);
 		break;
 
@@ -440,8 +437,8 @@ uint32_t get_clk_freq(uint32_t psrc_reg, uint32_t mainpllc_reg,
 		break;
 	}
 
-	VERBOSE("CLKMGR: %s: clock type %lu and its value %u\n",
-			__func__, GET_CLKMGR_CLKSRC(clk_psrc), clock);
+	VERBOSE("CLKMGR: %s: clock type %lu and its value %u\n", __func__,
+		GET_CLKMGR_CLKSRC(clk_psrc), clock);
 
 	return clock;
 }
@@ -449,8 +446,7 @@ uint32_t get_clk_freq(uint32_t psrc_reg, uint32_t mainpllc_reg,
 /* Get L3 free clock */
 static uint32_t get_l3_main_free_clk(void)
 {
-	return get_clk_freq(CLKMGR_MAINPLL(NOCCLK),
-			    CLKMGR_MAINPLL(PLLC3),
+	return get_clk_freq(CLKMGR_MAINPLL(NOCCLK), CLKMGR_MAINPLL(PLLC3),
 			    CLKMGR_PERPLL(PLLC1));
 }
 
@@ -465,7 +461,7 @@ static uint32_t get_l4_mp_clk(void)
 {
 	uint32_t l3_main_free_clk = get_l3_main_free_clk();
 	uint32_t mainpll_nocdiv_l4mp = BIT(GET_CLKMGR_MAINPLL_NOCDIV_L4MP(
-					mmio_read_32(CLKMGR_MAINPLL(NOCDIV))));
+		mmio_read_32(CLKMGR_MAINPLL(NOCDIV))));
 
 	uint32_t l4_mp_clk = (l3_main_free_clk / mainpll_nocdiv_l4mp);
 
@@ -477,7 +473,7 @@ static uint32_t get_l4_sp_clk(void)
 {
 	uint32_t l3_main_free_clk = get_l3_main_free_clk();
 	uint32_t mainpll_nocdiv_l4sp = BIT(GET_CLKMGR_MAINPLL_NOCDIV_L4SP(
-					mmio_read_32(CLKMGR_MAINPLL(NOCDIV))));
+		mmio_read_32(CLKMGR_MAINPLL(NOCDIV))));
 
 	uint32_t l4_sp_clk = (l3_main_free_clk / mainpll_nocdiv_l4sp);
 
@@ -489,7 +485,8 @@ uint32_t get_sdmmc_clk(void)
 {
 	uint32_t l4_mp_clk = get_l4_mp_clk();
 	uint32_t mainpll_nocdiv = mmio_read_32(CLKMGR_MAINPLL(NOCDIV));
-	uint32_t sdmmc_clk = l4_mp_clk / BIT(GET_CLKMGR_MAINPLL_NOCDIV_SPHY(mainpll_nocdiv));
+	uint32_t sdmmc_clk =
+		l4_mp_clk / BIT(GET_CLKMGR_MAINPLL_NOCDIV_SPHY(mainpll_nocdiv));
 
 	return sdmmc_clk;
 }
@@ -499,7 +496,8 @@ static uint32_t get_emaca_clk(void)
 {
 	uint32_t emaca_ctr = mmio_read_32(CLKMGR_ALTERA(EMACACTR));
 	uint32_t perpll_emacctl = mmio_read_32(CLKMGR_PERPLL(EMACCTL));
-	uint32_t perpll_emac_src = GET_CLKMGR_PERPLL_EMAC0_CLK_SRC(perpll_emacctl);
+	uint32_t perpll_emac_src =
+		GET_CLKMGR_PERPLL_EMAC0_CLK_SRC(perpll_emacctl);
 	uint32_t emac_ctr_reg;
 	uint32_t emac_clock;
 
@@ -520,13 +518,17 @@ static uint32_t get_emaca_clk(void)
 
 	switch (emacactr_src) {
 	case CLKMGR_CLKSRC_MAIN:
-		emac_clock = get_ref_clk(CLKMGR_MAINPLL(PLLGLOB), CLKMGR_MAINPLL(PLLM));
-		emac_clock /= (mmio_read_32(CLKMGR_MAINPLL(PLLC1)) & GENMASK(10, 0));
+		emac_clock = get_ref_clk(CLKMGR_MAINPLL(PLLGLOB),
+					 CLKMGR_MAINPLL(PLLM));
+		emac_clock /=
+			(mmio_read_32(CLKMGR_MAINPLL(PLLC1)) & GENMASK(10, 0));
 		break;
 
 	case CLKMGR_CLKSRC_PER:
-		emac_clock = get_ref_clk(CLKMGR_PERPLL(PLLGLOB), CLKMGR_PERPLL(PLLM));
-		emac_clock /= (mmio_read_32(CLKMGR_PERPLL(PLLC3)) & GENMASK(10, 0));
+		emac_clock = get_ref_clk(CLKMGR_PERPLL(PLLGLOB),
+					 CLKMGR_PERPLL(PLLM));
+		emac_clock /=
+			(mmio_read_32(CLKMGR_PERPLL(PLLC3)) & GENMASK(10, 0));
 		break;
 
 	default:
@@ -585,9 +587,11 @@ static uint32_t get_mpu_clk(void)
 static uint32_t get_wdt_clk(void)
 {
 	uint32_t l3_main_free_clk = get_l3_main_free_clk();
-	uint32_t mainpll_nocdiv_l4sysfreeclk = BIT(GET_CLKMGR_MAINPLL_NOCDIV_L4SYSFREE(
-						mmio_read_32(CLKMGR_MAINPLL(NOCDIV))));
-	uint32_t l4_sys_free_clk = (l3_main_free_clk / mainpll_nocdiv_l4sysfreeclk);
+	uint32_t mainpll_nocdiv_l4sysfreeclk =
+		BIT(GET_CLKMGR_MAINPLL_NOCDIV_L4SYSFREE(
+			mmio_read_32(CLKMGR_MAINPLL(NOCDIV))));
+	uint32_t l4_sys_free_clk =
+		(l3_main_free_clk / mainpll_nocdiv_l4sysfreeclk);
 
 	return l4_sys_free_clk;
 }

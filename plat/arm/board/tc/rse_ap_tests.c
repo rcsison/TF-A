@@ -7,16 +7,17 @@
 #include <assert.h>
 #include <stdio.h>
 
-#include <mbedtls_common.h>
 #include <plat/common/platform.h>
-#include <psa/crypto.h>
 
-#include "rse_ap_testsuites.h"
+#include <mbedtls_common.h>
+#include <psa/crypto.h>
 #include <tc_rse_comms.h>
 
+#include "rse_ap_testsuites.h"
+
 static struct test_suite_t test_suites[] = {
-	{.freg = register_testsuite_delegated_attest},
-	{.freg = register_testsuite_measured_boot},
+	{ .freg = register_testsuite_delegated_attest },
+	{ .freg = register_testsuite_measured_boot },
 };
 
 /*
@@ -47,7 +48,8 @@ static int run_tests(void)
 		suite->freg(suite);
 		ret = run_testsuite(suite);
 		if (ret != TEST_SUITE_ERR_NO_ERROR) {
-			printf("\n\nError during executing testsuite '%s'.\n", suite->name);
+			printf("\n\nError during executing testsuite '%s'.\n",
+			       suite->name);
 			return -1;
 		}
 	}
@@ -77,7 +79,6 @@ int run_platform_tests(void)
 	 */
 	printf("SUMMARY:\n");
 	for (i = 0; i < ARRAY_SIZE(test_suites); ++i) {
-
 		struct test_suite_t *suite = &(test_suites[i]);
 
 		switch (suite->val) {

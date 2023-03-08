@@ -13,11 +13,14 @@ typedef struct interface_ops {
 	int (*get_info)(struct tpm_chip_data *chip_data, uint8_t locality);
 	int (*send)(struct tpm_chip_data *chip_data, const tpm_cmd *buf);
 	int (*receive)(struct tpm_chip_data *chip_data, tpm_cmd *buf);
-	int (*request_access)(struct tpm_chip_data *chip_data, uint8_t locality);
-	int (*release_locality)(struct tpm_chip_data *chip_data, uint8_t locality);
+	int (*request_access)(struct tpm_chip_data *chip_data,
+			      uint8_t locality);
+	int (*release_locality)(struct tpm_chip_data *chip_data,
+				uint8_t locality);
 } interface_ops_t;
 
-struct interface_ops *tpm_interface_getops(struct tpm_chip_data *chip_data, uint8_t locality);
+struct interface_ops *tpm_interface_getops(struct tpm_chip_data *chip_data,
+					   uint8_t locality);
 
 int tpm2_fifo_write_byte(uint16_t tpm_reg, uint8_t val);
 

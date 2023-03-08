@@ -8,18 +8,19 @@
 #include <errno.h>
 #include <stdbool.h>
 
-#include <common/debug.h>
-#include <lib/mmio.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 
+#include <common/debug.h>
+#include <lib/mmio.h>
+
 #include "xrdc_config.h"
 
-#define XRDC_ADDR	0x292f0000
-#define MRC_OFFSET	0x2000
-#define MRC_STEP	0x200
+#define XRDC_ADDR 0x292f0000
+#define MRC_OFFSET 0x2000
+#define MRC_STEP 0x200
 
-#define XRDC_MGR_PAC_ID	  U(0)
+#define XRDC_MGR_PAC_ID U(0)
 #define XRDC_MGR_PAC_SLOT U(47)
 
 enum xrdc_comp_type {
@@ -53,35 +54,26 @@ uint32_t hifi_xrdc_list[] = {
 
 /* Access below XRDC needs enable PS 16 firstly */
 uint32_t av_periph_xrdc_list[] = {
-	(MDA_TYPE | XRDC_ID(10)),
-	(MDA_TYPE | XRDC_ID(11)),
-	(MDA_TYPE | XRDC_ID(12)),
-	(MDA_TYPE | XRDC_ID(13)),
-	(MDA_TYPE | XRDC_ID(14)),
-	(MDA_TYPE | XRDC_ID(15)),
+	(MDA_TYPE | XRDC_ID(10)), (MDA_TYPE | XRDC_ID(11)),
+	(MDA_TYPE | XRDC_ID(12)), (MDA_TYPE | XRDC_ID(13)),
+	(MDA_TYPE | XRDC_ID(14)), (MDA_TYPE | XRDC_ID(15)),
 	(MDA_TYPE | XRDC_ID(16)),
 
 	(PAC_TYPE | XRDC_ID(2)),
 
-	(MRC_TYPE | XRDC_ID(6)),
-	(MRC_TYPE | XRDC_ID(8)),
+	(MRC_TYPE | XRDC_ID(6)),  (MRC_TYPE | XRDC_ID(8)),
 	(MRC_TYPE | XRDC_ID(10)),
 
-	(MSC_TYPE | XRDC_ID(1)),
-	(MSC_TYPE | XRDC_ID(2)),
+	(MSC_TYPE | XRDC_ID(1)),  (MSC_TYPE | XRDC_ID(2)),
 };
 
-uint32_t imx8ulp_pac_slots[] = {
-	61, 23, 53
-};
+uint32_t imx8ulp_pac_slots[] = { 61, 23, 53 };
 
-uint32_t imx8ulp_msc_slots[] = {
-	2, 1, 7
-};
+uint32_t imx8ulp_msc_slots[] = { 2, 1, 7 };
 
-static int xrdc_config_mrc_w0_w1(uint32_t mrc_con, uint32_t region, uint32_t w0, uint32_t size)
+static int xrdc_config_mrc_w0_w1(uint32_t mrc_con, uint32_t region, uint32_t w0,
+				 uint32_t size)
 {
-
 	uint32_t w0_addr, w1_addr;
 
 	w0_addr = XRDC_ADDR + MRC_OFFSET + mrc_con * 0x200 + region * 0x20;
@@ -97,20 +89,24 @@ static int xrdc_config_mrc_w0_w1(uint32_t mrc_con, uint32_t region, uint32_t w0,
 	return 0;
 }
 
-static int xrdc_config_mrc_w2(uint32_t mrc_con, uint32_t region, uint32_t dxsel_all)
+static int xrdc_config_mrc_w2(uint32_t mrc_con, uint32_t region,
+			      uint32_t dxsel_all)
 {
 	uint32_t w2_addr;
 
-	w2_addr = XRDC_ADDR + MRC_OFFSET + mrc_con * 0x200 + region * 0x20 + 0x8;
+	w2_addr =
+		XRDC_ADDR + MRC_OFFSET + mrc_con * 0x200 + region * 0x20 + 0x8;
 
 	mmio_write_32(w2_addr, dxsel_all);
 
 	return 0;
 }
 
-static int xrdc_config_mrc_w3_w4(uint32_t mrc_con, uint32_t region, uint32_t w3, uint32_t w4)
+static int xrdc_config_mrc_w3_w4(uint32_t mrc_con, uint32_t region, uint32_t w3,
+				 uint32_t w4)
 {
-	uint32_t w3_addr = XRDC_ADDR + MRC_OFFSET + mrc_con * 0x200 + region * 0x20 + 0xC;
+	uint32_t w3_addr =
+		XRDC_ADDR + MRC_OFFSET + mrc_con * 0x200 + region * 0x20 + 0xC;
 	uint32_t w4_addr = w3_addr + 4;
 
 	mmio_write_32(w3_addr, w3);
@@ -172,8 +168,8 @@ static int xrdc_config_mda(uint32_t mda_con, uint32_t dom, enum xrdc_mda_sa sa)
 	val = mmio_read_32(w0_addr);
 
 	if (val & BIT_32(29)) {
-		mmio_write_32(w0_addr, (val & (~0xFF)) | dom |
-			      BIT_32(31) | 0x20 | ((sa & 0x3) << 6));
+		mmio_write_32(w0_addr, (val & (~0xFF)) | dom | BIT_32(31) |
+					       0x20 | ((sa & 0x3) << 6));
 	} else {
 		mmio_write_32(w0_addr, dom | BIT_32(31));
 		mmio_write_32(w0_addr + 0x4, dom | BIT_32(31));
@@ -182,8 +178,8 @@ static int xrdc_config_mda(uint32_t mda_con, uint32_t dom, enum xrdc_mda_sa sa)
 	return 0;
 }
 
-static bool xrdc_check_pd(enum xrdc_comp_type type,
-			  uint16_t id, enum xrdc_pd_type pd)
+static bool xrdc_check_pd(enum xrdc_comp_type type, uint16_t id,
+			  enum xrdc_pd_type pd)
 {
 	unsigned int i, size;
 	uint32_t item = type | XRDC_ID(id);
@@ -221,7 +217,7 @@ static bool xrdc_check_hifi(enum xrdc_comp_type type, uint16_t id)
 static bool xrdc_check_ad(enum xrdc_comp_type type, uint16_t id)
 {
 	return (!xrdc_check_pd(type, id, XRDC_HIFI_PD) &&
-			!xrdc_check_pd(type, id, XRDC_AV_PD));
+		!xrdc_check_pd(type, id, XRDC_AV_PD));
 }
 
 static int xrdc_apply_config(xrdc_check_func check_func)
@@ -248,9 +244,14 @@ static int xrdc_apply_config(xrdc_check_func check_func)
 				val |= imx8ulp_mrc[i].dsel[j] << (3 * j);
 			}
 
-			xrdc_config_mrc_w2(imx8ulp_mrc[i].mrc_id, imx8ulp_mrc[i].region_id, val);
-			xrdc_config_mrc_w3_w4(imx8ulp_mrc[i].mrc_id, imx8ulp_mrc[i].region_id,
-				0, imx8ulp_mrc[i].accset[0] | (imx8ulp_mrc[i].accset[1] << 16) | BIT_32(31));
+			xrdc_config_mrc_w2(imx8ulp_mrc[i].mrc_id,
+					   imx8ulp_mrc[i].region_id, val);
+			xrdc_config_mrc_w3_w4(imx8ulp_mrc[i].mrc_id,
+					      imx8ulp_mrc[i].region_id, 0,
+					      imx8ulp_mrc[i].accset[0] |
+						      (imx8ulp_mrc[i].accset[1]
+						       << 16) |
+						      BIT_32(31));
 		}
 	}
 
@@ -263,15 +264,23 @@ static int xrdc_apply_config(xrdc_check_func check_func)
 
 			if (imx8ulp_pdac[i].slot_id == PAC_SLOT_ALL) {
 				/* Apply to all slots*/
-				for (j = 0U; j < imx8ulp_pac_slots[imx8ulp_pdac[i].pac_msc_id]; j++) {
-					xrdc_config_pac(imx8ulp_pdac[i].pac_msc_id, j, val);
+				for (j = 0U;
+				     j < imx8ulp_pac_slots[imx8ulp_pdac[i]
+								   .pac_msc_id];
+				     j++) {
+					xrdc_config_pac(
+						imx8ulp_pdac[i].pac_msc_id, j,
+						val);
 				}
 			} else {
-				if (imx8ulp_pdac[i].slot_id >= imx8ulp_pac_slots[imx8ulp_pdac[i].pac_msc_id]) {
+				if (imx8ulp_pdac[i].slot_id >=
+				    imx8ulp_pac_slots[imx8ulp_pdac[i]
+							      .pac_msc_id]) {
 					return -EINVAL;
 				}
 
-				xrdc_config_pac(imx8ulp_pdac[i].pac_msc_id, imx8ulp_pdac[i].slot_id, val);
+				xrdc_config_pac(imx8ulp_pdac[i].pac_msc_id,
+						imx8ulp_pdac[i].slot_id, val);
 			}
 		}
 	}
@@ -285,15 +294,22 @@ static int xrdc_apply_config(xrdc_check_func check_func)
 
 			if (imx8ulp_msc[i].slot_id == MSC_SLOT_ALL) {
 				/* Apply to all slots*/
-				for (j = 0U; j < imx8ulp_msc_slots[imx8ulp_msc[i].pac_msc_id]; j++) {
-					xrdc_config_msc(imx8ulp_msc[i].pac_msc_id, j, val);
+				for (j = 0U;
+				     j <
+				     imx8ulp_msc_slots[imx8ulp_msc[i].pac_msc_id];
+				     j++) {
+					xrdc_config_msc(
+						imx8ulp_msc[i].pac_msc_id, j,
+						val);
 				}
 			} else {
-				if (imx8ulp_msc[i].slot_id >= imx8ulp_msc_slots[imx8ulp_msc[i].pac_msc_id]) {
+				if (imx8ulp_msc[i].slot_id >=
+				    imx8ulp_msc_slots[imx8ulp_msc[i].pac_msc_id]) {
 					return -EINVAL;
 				}
 
-				xrdc_config_msc(imx8ulp_msc[i].pac_msc_id, imx8ulp_msc[i].slot_id, val);
+				xrdc_config_msc(imx8ulp_msc[i].pac_msc_id,
+						imx8ulp_msc[i].slot_id, val);
 			}
 		}
 	}

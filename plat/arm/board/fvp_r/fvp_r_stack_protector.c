@@ -1,15 +1,16 @@
 /*
- * Copyright (c) 2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <stdint.h>
 
-#include <fvp_r_arch_helpers.h>
 #include <plat/common/platform.h>
 
-#define RANDOM_CANARY_VALUE ((u_register_t) 8092347823957523895ULL)
+#include <fvp_r_arch_helpers.h>
+
+#define RANDOM_CANARY_VALUE ((u_register_t)8092347823957523895ULL)
 
 u_register_t plat_get_stack_protector_canary(void)
 {
@@ -21,4 +22,3 @@ u_register_t plat_get_stack_protector_canary(void)
 	 */
 	return RANDOM_CANARY_VALUE ^ read_cntpct_el0();
 }
-

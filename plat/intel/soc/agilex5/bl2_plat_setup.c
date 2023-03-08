@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2019-2023, Intel Corporation. All rights reserved.
  * Copyright (c) 2024-2025, Altera Corporation. All rights reserved.
  *
@@ -7,6 +7,7 @@
  */
 
 #include <assert.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/bl_common.h>
@@ -43,7 +44,6 @@
 #include "socfpga_vab.h"
 #include "wdt/watchdog.h"
 
-
 /* Declare mmc_info */
 static struct mmc_device_info mmc_info;
 
@@ -51,21 +51,15 @@ static struct mmc_device_info mmc_info;
 extern struct cdns_idmac_desc cdns_desc[8] __aligned(32);
 
 const mmap_region_t agilex_plat_mmap[] = {
-	MAP_REGION_FLAT(DRAM_BASE, DRAM_SIZE,
-		MT_MEMORY | MT_RW | MT_NS),
-	MAP_REGION_FLAT(PSS_BASE, PSS_SIZE,
-		MT_DEVICE | MT_RW | MT_NS),
-	MAP_REGION_FLAT(MPFE_BASE, MPFE_SIZE,
-		MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(DRAM_BASE, DRAM_SIZE, MT_MEMORY | MT_RW | MT_NS),
+	MAP_REGION_FLAT(PSS_BASE, PSS_SIZE, MT_DEVICE | MT_RW | MT_NS),
+	MAP_REGION_FLAT(MPFE_BASE, MPFE_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
 	MAP_REGION_FLAT(OCRAM_BASE, OCRAM_SIZE,
-		MT_NON_CACHEABLE | MT_RW | MT_SECURE),
-	MAP_REGION_FLAT(CCU_BASE, CCU_SIZE,
-		MT_DEVICE | MT_RW | MT_SECURE),
-	MAP_REGION_FLAT(MEM64_BASE, MEM64_SIZE,
-		MT_DEVICE | MT_RW | MT_NS),
-	MAP_REGION_FLAT(GIC_BASE, GIC_SIZE,
-		MT_DEVICE | MT_RW | MT_SECURE),
-	{0},
+			MT_NON_CACHEABLE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(CCU_BASE, CCU_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(MEM64_BASE, MEM64_SIZE, MT_DEVICE | MT_RW | MT_NS),
+	MAP_REGION_FLAT(GIC_BASE, GIC_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
+	{ 0 },
 };
 
 boot_source_type boot_source = BOOT_SOURCE;
@@ -108,11 +102,11 @@ void bl2_el3_early_platform_setup(u_register_t x0 __unused,
 	/* Configure OCRAM to NON SECURE ACCESS */
 	mmio_write_32(OCRAM_REGION_0_REG_BASE, OCRAM_NON_SECURE_ENABLE);
 	mmio_write_32(SOCFPGA_L4_PER_SCR_REG_BASE + SOCFPGA_SDMMC_SECU_BIT,
-		SOCFPGA_SDMMC_SECU_BIT_ENABLE);
+		      SOCFPGA_SDMMC_SECU_BIT_ENABLE);
 	mmio_write_32(SOCFPGA_L4_SYS_SCR_REG_BASE + SOCFPGA_SDMMC_SECU_BIT,
-		SOCFPGA_SDMMC_SECU_BIT_ENABLE);
+		      SOCFPGA_SDMMC_SECU_BIT_ENABLE);
 	mmio_write_32(SOCFPGA_LWSOC2FPGA_SCR_REG_BASE,
-		SOCFPGA_LWSOC2FPGA_ENABLE);
+		      SOCFPGA_LWSOC2FPGA_ENABLE);
 
 	/* Configure the clock manager */
 	if ((config_clkmgr_handoff(&reverse_handoff_ptr)) != 0) {
@@ -142,8 +136,8 @@ void bl2_el3_early_platform_setup(u_register_t x0 __unused,
 
 	/* TODO: DTB not available */
 	// if (socfpga_dt_open_and_check(SOCFPGA_DTB_BASE, DT_COMPATIBLE_STR) < 0) {
-		// ERROR("SOCFPGA: Failed to open device tree\n");
-		// panic();
+	// ERROR("SOCFPGA: Failed to open device tree\n");
+	// panic();
 	// }
 
 	if (combo_phy_init(&reverse_handoff_ptr) != 0) {
@@ -162,8 +156,8 @@ void bl2_el3_plat_arch_setup(void)
 	handoff reverse_handoff_ptr;
 	unsigned long offset = 0;
 
-	struct cdns_sdmmc_params params = EMMC_INIT_PARAMS((uintptr_t) &cdns_desc,
-							   clkmgr_get_rate(CLKMGR_SDMMC_CLK_ID));
+	struct cdns_sdmmc_params params = EMMC_INIT_PARAMS(
+		(uintptr_t)&cdns_desc, clkmgr_get_rate(CLKMGR_SDMMC_CLK_ID));
 
 	mmc_info.mmc_dev_type = MMC_DEVICE_TYPE;
 	mmc_info.ocr_voltage = OCR_3_3_3_4 | OCR_3_2_3_3;
@@ -181,8 +175,8 @@ void bl2_el3_plat_arch_setup(void)
 	case BOOT_SOURCE_QSPI:
 		NOTICE("SOCFPGA: QSPI boot\n");
 		cad_qspi_init(0, QSPI_CONFIG_CPHA, QSPI_CONFIG_CPOL,
-			QSPI_CONFIG_CSDA, QSPI_CONFIG_CSDADS,
-			QSPI_CONFIG_CSEOT, QSPI_CONFIG_CSSOT, 0);
+			      QSPI_CONFIG_CSDA, QSPI_CONFIG_CSDADS,
+			      QSPI_CONFIG_CSEOT, QSPI_CONFIG_CSSOT, 0);
 		if (ros_qspi_get_ssbl_offset(&offset) != ROS_RET_OK) {
 			offset = PLAT_QSPI_DATA_BASE;
 		}

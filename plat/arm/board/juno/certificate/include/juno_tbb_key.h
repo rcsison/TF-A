@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -13,7 +13,6 @@
  * Juno platform keys that are used to establish the COT
  */
 enum {
-	ETHOSN_NPU_FW_CONTENT_CERT_KEY =
-		NON_TRUSTED_FW_CONTENT_CERT_KEY + 1,
+	ETHOSN_NPU_FW_CONTENT_CERT_KEY = NON_TRUSTED_FW_CONTENT_CERT_KEY + 1,
 };
 #endif /* JUNO_TBB_KEY_H */

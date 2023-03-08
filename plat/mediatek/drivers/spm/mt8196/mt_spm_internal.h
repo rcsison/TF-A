@@ -14,118 +14,117 @@
 /**************************************
  * Config and Parameter
  **************************************/
-#define POWER_ON_VAL0_DEF	0x0000F100
+#define POWER_ON_VAL0_DEF 0x0000F100
 /* SPM_POWER_ON_VAL1 */
-#define POWER_ON_VAL1_DEF	0x003FFE20
+#define POWER_ON_VAL1_DEF 0x003FFE20
 /* SPM_WAKE_MASK*/
-#define SPM_WAKEUP_EVENT_MASK_DEF	0xEFFFFFFF
+#define SPM_WAKEUP_EVENT_MASK_DEF 0xEFFFFFFF
 
-#define PCM_WDT_TIMEOUT		(30 * 32768)    /* 30s */
-#define PCM_TIMER_MAX		(0xFFFFFFFF)
+#define PCM_WDT_TIMEOUT (30 * 32768) /* 30s */
+#define PCM_TIMER_MAX (0xFFFFFFFF)
 /**************************************
  * Define and Declare
  **************************************/
 /* PCM_PWR_IO_EN */
-#define PCM_PWRIO_EN_R0		BIT(0)
-#define PCM_PWRIO_EN_R7		BIT(7)
-#define PCM_RF_SYNC_R0		BIT(16)
-#define PCM_RF_SYNC_R6		BIT(22)
-#define PCM_RF_SYNC_R7		BIT(23)
+#define PCM_PWRIO_EN_R0 BIT(0)
+#define PCM_PWRIO_EN_R7 BIT(7)
+#define PCM_RF_SYNC_R0 BIT(16)
+#define PCM_RF_SYNC_R6 BIT(22)
+#define PCM_RF_SYNC_R7 BIT(23)
 
 /* SPM_SWINT */
-#define PCM_SW_INT0		BIT(0)
-#define PCM_SW_INT1		BIT(1)
-#define PCM_SW_INT2		BIT(2)
-#define PCM_SW_INT3		BIT(3)
-#define PCM_SW_INT4		BIT(4)
-#define PCM_SW_INT5		BIT(5)
-#define PCM_SW_INT6		BIT(6)
-#define PCM_SW_INT7		BIT(7)
-#define PCM_SW_INT8		BIT(8)
-#define PCM_SW_INT9		BIT(9)
-#define PCM_SW_INT_ALL		(PCM_SW_INT9 | PCM_SW_INT8 | PCM_SW_INT7 | \
-				 PCM_SW_INT6 | PCM_SW_INT5 | PCM_SW_INT4 | \
-				 PCM_SW_INT3 | PCM_SW_INT2 | PCM_SW_INT1 | \
-				 PCM_SW_INT0)
+#define PCM_SW_INT0 BIT(0)
+#define PCM_SW_INT1 BIT(1)
+#define PCM_SW_INT2 BIT(2)
+#define PCM_SW_INT3 BIT(3)
+#define PCM_SW_INT4 BIT(4)
+#define PCM_SW_INT5 BIT(5)
+#define PCM_SW_INT6 BIT(6)
+#define PCM_SW_INT7 BIT(7)
+#define PCM_SW_INT8 BIT(8)
+#define PCM_SW_INT9 BIT(9)
+#define PCM_SW_INT_ALL                                                         \
+	(PCM_SW_INT9 | PCM_SW_INT8 | PCM_SW_INT7 | PCM_SW_INT6 | PCM_SW_INT5 | \
+	 PCM_SW_INT4 | PCM_SW_INT3 | PCM_SW_INT2 | PCM_SW_INT1 | PCM_SW_INT0)
 
 /* SPM_AP_STANDBY_CON */
-#define WFI_OP_AND		1
-#define WFI_OP_OR		0
+#define WFI_OP_AND 1
+#define WFI_OP_OR 0
 
 /* SPM_IRQ_MASK */
-#define ISRM_TWAM		BIT(2)
-#define ISRM_PCM_RETURN		BIT(3)
-#define ISRM_RET_IRQ0		BIT(8)
-#define ISRM_RET_IRQ1		BIT(9)
-#define ISRM_RET_IRQ2		BIT(10)
-#define ISRM_RET_IRQ3		BIT(11)
-#define ISRM_RET_IRQ4		BIT(12)
-#define ISRM_RET_IRQ5		BIT(13)
-#define ISRM_RET_IRQ6		BIT(14)
-#define ISRM_RET_IRQ7		BIT(15)
-#define ISRM_RET_IRQ8		BIT(16)
-#define ISRM_RET_IRQ9		BIT(17)
-#define ISRM_RET_IRQ_AUX	((ISRM_RET_IRQ9) | (ISRM_RET_IRQ8) | \
-				 (ISRM_RET_IRQ7) | (ISRM_RET_IRQ6) | \
-				 (ISRM_RET_IRQ5) | (ISRM_RET_IRQ4) | \
-				 (ISRM_RET_IRQ3) | (ISRM_RET_IRQ2) | \
-				 (ISRM_RET_IRQ1))
-#define ISRM_ALL_EXC_TWAM	(ISRM_RET_IRQ_AUX)
-#define ISRM_ALL		(ISRM_ALL_EXC_TWAM | ISRM_TWAM)
+#define ISRM_TWAM BIT(2)
+#define ISRM_PCM_RETURN BIT(3)
+#define ISRM_RET_IRQ0 BIT(8)
+#define ISRM_RET_IRQ1 BIT(9)
+#define ISRM_RET_IRQ2 BIT(10)
+#define ISRM_RET_IRQ3 BIT(11)
+#define ISRM_RET_IRQ4 BIT(12)
+#define ISRM_RET_IRQ5 BIT(13)
+#define ISRM_RET_IRQ6 BIT(14)
+#define ISRM_RET_IRQ7 BIT(15)
+#define ISRM_RET_IRQ8 BIT(16)
+#define ISRM_RET_IRQ9 BIT(17)
+#define ISRM_RET_IRQ_AUX                                       \
+	((ISRM_RET_IRQ9) | (ISRM_RET_IRQ8) | (ISRM_RET_IRQ7) | \
+	 (ISRM_RET_IRQ6) | (ISRM_RET_IRQ5) | (ISRM_RET_IRQ4) | \
+	 (ISRM_RET_IRQ3) | (ISRM_RET_IRQ2) | (ISRM_RET_IRQ1))
+#define ISRM_ALL_EXC_TWAM (ISRM_RET_IRQ_AUX)
+#define ISRM_ALL (ISRM_ALL_EXC_TWAM | ISRM_TWAM)
 
 /* SPM_IRQ_STA */
-#define ISRS_TWAM		BIT(2)
-#define ISRS_PCM_RETURN		BIT(3)
-#define ISRC_TWAM		ISRS_TWAM
-#define ISRC_ALL_EXC_TWAM	ISRS_PCM_RETURN
-#define ISRC_ALL		(ISRC_ALL_EXC_TWAM | ISRC_TWAM)
+#define ISRS_TWAM BIT(2)
+#define ISRS_PCM_RETURN BIT(3)
+#define ISRC_TWAM ISRS_TWAM
+#define ISRC_ALL_EXC_TWAM ISRS_PCM_RETURN
+#define ISRC_ALL (ISRC_ALL_EXC_TWAM | ISRC_TWAM)
 
 /* SPM_WAKEUP_MISC */
-#define WAKE_MISC_GIC_WAKEUP			0x3FF  /* bit0 ~ bit9 */
-#define WAKE_MISC_DVFSRC_IRQ			DVFSRC_IRQ_LSB
-#define WAKE_MISC_REG_CPU_WAKEUP		SPM_WAKEUP_MISC_REG_CPU_WAKEUP_LSB
-#define WAKE_MISC_PCM_TIMER_EVENT		PCM_TIMER_EVENT_LSB
-#define WAKE_MISC_PMIC_OUT_B			(BIT(19) | BIT(20))
-#define WAKE_MISC_TWAM_IRQ_B			TWAM_IRQ_B_LSB
-#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_0		SPM_ACK_CHK_WAKEUP_0_LSB
-#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_1		SPM_ACK_CHK_WAKEUP_1_LSB
-#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_2		SPM_ACK_CHK_WAKEUP_2_LSB
-#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_3		SPM_ACK_CHK_WAKEUP_3_LSB
-#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_ALL	SPM_ACK_CHK_WAKEUP_ALL_LSB
-#define WAKE_MISC_PMIC_IRQ_ACK			PMIC_IRQ_ACK_LSB
-#define WAKE_MISC_PMIC_SCP_IRQ			PMIC_SCP_IRQ_LSB
+#define WAKE_MISC_GIC_WAKEUP 0x3FF /* bit0 ~ bit9 */
+#define WAKE_MISC_DVFSRC_IRQ DVFSRC_IRQ_LSB
+#define WAKE_MISC_REG_CPU_WAKEUP SPM_WAKEUP_MISC_REG_CPU_WAKEUP_LSB
+#define WAKE_MISC_PCM_TIMER_EVENT PCM_TIMER_EVENT_LSB
+#define WAKE_MISC_PMIC_OUT_B (BIT(19) | BIT(20))
+#define WAKE_MISC_TWAM_IRQ_B TWAM_IRQ_B_LSB
+#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_0 SPM_ACK_CHK_WAKEUP_0_LSB
+#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_1 SPM_ACK_CHK_WAKEUP_1_LSB
+#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_2 SPM_ACK_CHK_WAKEUP_2_LSB
+#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_3 SPM_ACK_CHK_WAKEUP_3_LSB
+#define WAKE_MISC_SPM_ACK_CHK_WAKEUP_ALL SPM_ACK_CHK_WAKEUP_ALL_LSB
+#define WAKE_MISC_PMIC_IRQ_ACK PMIC_IRQ_ACK_LSB
+#define WAKE_MISC_PMIC_SCP_IRQ PMIC_SCP_IRQ_LSB
 
 /* MD32PCM ADDR for SPM code fetch */
-#define MD32PCM_BASE				(SPM_BASE + 0x0A00)
-#define MD32PCM_CFGREG_SW_RSTN			(MD32PCM_BASE + 0x0000)
-#define MD32PCM_DMA0_SRC			(MD32PCM_BASE + 0x0200)
-#define MD32PCM_DMA0_DST			(MD32PCM_BASE + 0x0204)
-#define MD32PCM_DMA0_WPPT			(MD32PCM_BASE + 0x0208)
-#define MD32PCM_DMA0_WPTO			(MD32PCM_BASE + 0x020C)
-#define MD32PCM_DMA0_COUNT			(MD32PCM_BASE + 0x0210)
-#define MD32PCM_DMA0_CON			(MD32PCM_BASE + 0x0214)
-#define MD32PCM_DMA0_START			(MD32PCM_BASE + 0x0218)
-#define MD32PCM_DMA0_RLCT			(MD32PCM_BASE + 0x0224)
-#define MD32PCM_INTC_IRQ_RAW_STA		(MD32PCM_BASE + 0x033C)
+#define MD32PCM_BASE (SPM_BASE + 0x0A00)
+#define MD32PCM_CFGREG_SW_RSTN (MD32PCM_BASE + 0x0000)
+#define MD32PCM_DMA0_SRC (MD32PCM_BASE + 0x0200)
+#define MD32PCM_DMA0_DST (MD32PCM_BASE + 0x0204)
+#define MD32PCM_DMA0_WPPT (MD32PCM_BASE + 0x0208)
+#define MD32PCM_DMA0_WPTO (MD32PCM_BASE + 0x020C)
+#define MD32PCM_DMA0_COUNT (MD32PCM_BASE + 0x0210)
+#define MD32PCM_DMA0_CON (MD32PCM_BASE + 0x0214)
+#define MD32PCM_DMA0_START (MD32PCM_BASE + 0x0218)
+#define MD32PCM_DMA0_RLCT (MD32PCM_BASE + 0x0224)
+#define MD32PCM_INTC_IRQ_RAW_STA (MD32PCM_BASE + 0x033C)
 
 /* ABORT MASK for DEBUG FOORTPRINT */
-#define DEBUG_ABORT_MASK (SPM_DBG_DEBUG_IDX_DRAM_SREF_ABORT_IN_APSRC | \
-			  SPM_DBG_DEBUG_IDX_DRAM_SREF_ABORT_IN_DDREN)
+#define DEBUG_ABORT_MASK                              \
+	(SPM_DBG_DEBUG_IDX_DRAM_SREF_ABORT_IN_APSRC | \
+	 SPM_DBG_DEBUG_IDX_DRAM_SREF_ABORT_IN_DDREN)
 
-#define DEBUG_ABORT_MASK_1 (SPM_DBG1_DEBUG_IDX_VTCXO_SLEEP_ABORT_0 | \
-			    SPM_DBG1_DEBUG_IDX_VTCXO_SLEEP_ABORT_1 | \
-			    SPM_DBG1_DEBUG_IDX_VCORE_SLEEP_ABORT_0 | \
-			    SPM_DBG1_DEBUG_IDX_VCORE_SLEEP_ABORT_1 | \
-			    SPM_DBG1_DEBUG_IDX_PMIC_IRQ_ACK_LOW_ABORT | \
-			    SPM_DBG1_DEBUG_IDX_PMIC_IRQ_ACK_HIGH_ABORT | \
-			    SPM_DBG1_DEBUG_IDX_PWRAP_SLEEP_ACK_LOW_ABORT | \
-			    SPM_DBG1_DEBUG_IDX_PWRAP_SLEEP_ACK_HIGH_ABORT | \
-			    SPM_DBG1_DEBUG_IDX_SCP_SLP_ACK_LOW_ABORT | \
-			    SPM_DBG1_DEBUG_IDX_SCP_SLP_ACK_HIGH_ABORT | \
-			    SPM_DBG1_DEBUG_IDX_SPM_PMIF_CMD_RDY_ABORT)
+#define DEBUG_ABORT_MASK_1                               \
+	(SPM_DBG1_DEBUG_IDX_VTCXO_SLEEP_ABORT_0 |        \
+	 SPM_DBG1_DEBUG_IDX_VTCXO_SLEEP_ABORT_1 |        \
+	 SPM_DBG1_DEBUG_IDX_VCORE_SLEEP_ABORT_0 |        \
+	 SPM_DBG1_DEBUG_IDX_VCORE_SLEEP_ABORT_1 |        \
+	 SPM_DBG1_DEBUG_IDX_PMIC_IRQ_ACK_LOW_ABORT |     \
+	 SPM_DBG1_DEBUG_IDX_PMIC_IRQ_ACK_HIGH_ABORT |    \
+	 SPM_DBG1_DEBUG_IDX_PWRAP_SLEEP_ACK_LOW_ABORT |  \
+	 SPM_DBG1_DEBUG_IDX_PWRAP_SLEEP_ACK_HIGH_ABORT | \
+	 SPM_DBG1_DEBUG_IDX_SCP_SLP_ACK_LOW_ABORT |      \
+	 SPM_DBG1_DEBUG_IDX_SCP_SLP_ACK_HIGH_ABORT |     \
+	 SPM_DBG1_DEBUG_IDX_SPM_PMIF_CMD_RDY_ABORT)
 
 struct pwr_ctrl {
-
 	/* For SPM */
 	uint32_t pcm_flags;
 	uint32_t pcm_flags_cust;
@@ -1069,7 +1068,7 @@ enum pwr_ctrl_enum {
 };
 
 /* spm_internal.c internal status */
-#define SPM_INTERNAL_STATUS_HW_S1	BIT(0)
+#define SPM_INTERNAL_STATUS_HW_S1 BIT(0)
 
 /*
  * HW_TARG_GROUP_SEL_3		: 3b'1 (pcm_reg_13)
@@ -1077,45 +1076,45 @@ enum pwr_ctrl_enum {
  * HW_TRIG_GROUP_SEL_3		: 3'b100 (trig_reserve)
  * HW_TRIG_SIGNAL_SEL_3		: 5'b1100 (trig_reserve[24]=sc_hw_s1_req)
  */
-#define SPM_ACK_CHK_3_SEL_HW_S1		(0x00350098)
-#define SPM_ACK_CHK_3_HW_S1_CNT		(1)
+#define SPM_ACK_CHK_3_SEL_HW_S1 (0x00350098)
+#define SPM_ACK_CHK_3_HW_S1_CNT (1)
 
-#define SPM_ACK_CHK_3_CON_HW_MODE_TRIG	(0x800)
+#define SPM_ACK_CHK_3_CON_HW_MODE_TRIG (0x800)
 /* BIT[0]: SW_EN, BIT[4]: STA_EN, BIT[8]: HW_EN */
-#define SPM_ACK_CHK_3_CON_EN		(0x110)
-#define SPM_ACK_CHK_3_CON_CLR_ALL	(0x2)
+#define SPM_ACK_CHK_3_CON_EN (0x110)
+#define SPM_ACK_CHK_3_CON_CLR_ALL (0x2)
 /* BIT[15]: RESULT */
-#define SPM_ACK_CHK_3_CON_RESULT	(0x8000)
+#define SPM_ACK_CHK_3_CON_RESULT (0x8000)
 
 struct wake_status_trace_comm {
-	uint32_t debug_flag;			/* PCM_WDT_LATCH_SPARE_0 */
-	uint32_t debug_flag1;			/* PCM_WDT_LATCH_SPARE_1 */
-	uint32_t timer_out;			/* SPM_SW_RSV_6*/
-	uint32_t b_sw_flag0;			/* SPM_SW_RSV_7 */
-	uint32_t b_sw_flag1;			/* SPM_SW_RSV_7 */
-	uint32_t r12;				/* SPM_SW_RSV_0 */
-	uint32_t r13;				/* PCM_REG13_DATA */
-	uint32_t req_sta0;			/* SRC_REQ_STA_0 */
-	uint32_t req_sta1;			/* SRC_REQ_STA_1 */
-	uint32_t req_sta2;			/* SRC_REQ_STA_2 */
-	uint32_t req_sta3;			/* SRC_REQ_STA_3 */
-	uint32_t req_sta4;			/* SRC_REQ_STA_4 */
-	uint32_t req_sta5;			/* SRC_REQ_STA_5 */
-	uint32_t req_sta6;			/* SRC_REQ_STA_6 */
-	uint32_t req_sta7;			/* SRC_REQ_STA_7 */
-	uint32_t req_sta8;			/* SRC_REQ_STA_8 */
-	uint32_t req_sta9;			/* SRC_REQ_STA_9 */
-	uint32_t req_sta10;			/* SRC_REQ_STA_10 */
-	uint32_t req_sta11;			/* SRC_REQ_STA_11 */
-	uint32_t req_sta12;			/* SRC_REQ_STA_12 */
-	uint32_t req_sta13;			/* SRC_REQ_STA_13 */
-	uint32_t req_sta14;			/* SRC_REQ_STA_14 */
-	uint32_t req_sta15;			/* SRC_REQ_STA_15 */
-	uint32_t req_sta16;			/* SRC_REQ_STA_16 */
-	uint32_t raw_sta;			/* SPM_WAKEUP_STA */
-	uint32_t times_h;			/* Timestamp high bits */
-	uint32_t times_l;			/* Timestamp low bits */
-	uint32_t resumetime;			/* Timestamp low bits */
+	uint32_t debug_flag; /* PCM_WDT_LATCH_SPARE_0 */
+	uint32_t debug_flag1; /* PCM_WDT_LATCH_SPARE_1 */
+	uint32_t timer_out; /* SPM_SW_RSV_6*/
+	uint32_t b_sw_flag0; /* SPM_SW_RSV_7 */
+	uint32_t b_sw_flag1; /* SPM_SW_RSV_7 */
+	uint32_t r12; /* SPM_SW_RSV_0 */
+	uint32_t r13; /* PCM_REG13_DATA */
+	uint32_t req_sta0; /* SRC_REQ_STA_0 */
+	uint32_t req_sta1; /* SRC_REQ_STA_1 */
+	uint32_t req_sta2; /* SRC_REQ_STA_2 */
+	uint32_t req_sta3; /* SRC_REQ_STA_3 */
+	uint32_t req_sta4; /* SRC_REQ_STA_4 */
+	uint32_t req_sta5; /* SRC_REQ_STA_5 */
+	uint32_t req_sta6; /* SRC_REQ_STA_6 */
+	uint32_t req_sta7; /* SRC_REQ_STA_7 */
+	uint32_t req_sta8; /* SRC_REQ_STA_8 */
+	uint32_t req_sta9; /* SRC_REQ_STA_9 */
+	uint32_t req_sta10; /* SRC_REQ_STA_10 */
+	uint32_t req_sta11; /* SRC_REQ_STA_11 */
+	uint32_t req_sta12; /* SRC_REQ_STA_12 */
+	uint32_t req_sta13; /* SRC_REQ_STA_13 */
+	uint32_t req_sta14; /* SRC_REQ_STA_14 */
+	uint32_t req_sta15; /* SRC_REQ_STA_15 */
+	uint32_t req_sta16; /* SRC_REQ_STA_16 */
+	uint32_t raw_sta; /* SPM_WAKEUP_STA */
+	uint32_t times_h; /* Timestamp high bits */
+	uint32_t times_l; /* Timestamp low bits */
+	uint32_t resumetime; /* Timestamp low bits */
 };
 
 struct wake_status_trace {
@@ -1125,14 +1124,14 @@ struct wake_status_trace {
 
 struct wake_status {
 	struct wake_status_trace tr;
-	uint32_t r12_ext;			/* SPM_WAKEUP_EXT_STA */
-	uint32_t raw_ext_sta;			/* SPM_WAKEUP_EXT_STA */
-	uint32_t md32pcm_wakeup_sta;		/* MD32PCM_WAKEUP_STA */
-	uint32_t md32pcm_event_sta;		/* MD32PCM_EVENT_STA */
-	uint32_t wake_misc;			/* SPM_SW_RSV_5 */
-	uint32_t sw_flag0;			/* SPM_SW_FLAG_0 */
-	uint32_t sw_flag1;			/* SPM_SW_FLAG_1 */
-	uint32_t isr;				/* SPM_IRQ_STA */
+	uint32_t r12_ext; /* SPM_WAKEUP_EXT_STA */
+	uint32_t raw_ext_sta; /* SPM_WAKEUP_EXT_STA */
+	uint32_t md32pcm_wakeup_sta; /* MD32PCM_WAKEUP_STA */
+	uint32_t md32pcm_event_sta; /* MD32PCM_EVENT_STA */
+	uint32_t wake_misc; /* SPM_SW_RSV_5 */
+	uint32_t sw_flag0; /* SPM_SW_FLAG_0 */
+	uint32_t sw_flag1; /* SPM_SW_FLAG_1 */
+	uint32_t isr; /* SPM_IRQ_STA */
 	uint32_t log_index;
 	uint32_t is_abort;
 };
@@ -1147,7 +1146,7 @@ struct spm_lp_scen {
 extern struct spm_lp_scen __spm_vcorefs;
 typedef uint32_t u32;
 
-void __spm_init_pcm_register(void);	/* init r0 and r7 */
+void __spm_init_pcm_register(void); /* init r0 and r7 */
 void __spm_set_power_control(const struct pwr_ctrl *pwrctrl,
 			     uint32_t resource_usage);
 void __spm_set_wakeup_event(const struct pwr_ctrl *pwrctrl);
@@ -1155,8 +1154,7 @@ void __spm_kick_pcm_to_run(struct pwr_ctrl *pwrctrl);
 void __spm_set_pcm_flags(struct pwr_ctrl *pwrctrl);
 void __spm_send_cpu_wakeup_event(void);
 
-void __spm_get_wakeup_status(struct wake_status *wakesta,
-			     uint32_t ext_status);
+void __spm_get_wakeup_status(struct wake_status *wakesta, uint32_t ext_status);
 void __spm_clean_after_wakeup(void);
 wake_reason_t __spm_output_wake_reason(const struct wake_status *wakesta);
 

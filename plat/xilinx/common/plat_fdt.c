@@ -4,18 +4,18 @@
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
-#include <common/debug.h>
-#include <common/fdt_fixup.h>
-#include <common/fdt_wrappers.h>
-#include <libfdt.h>
-#include <lib/xlat_tables/xlat_tables_v2.h>
-
 #include <plat_fdt.h>
 #include <platform_def.h>
 
+#include <common/debug.h>
+#include <common/fdt_fixup.h>
+#include <common/fdt_wrappers.h>
+#include <lib/xlat_tables/xlat_tables_v2.h>
+#include <libfdt.h>
+
 #if defined(XILINX_OF_BOARD_DTB_ADDR)
 
-#define FIT_CONFS_PATH	"/configurations"
+#define FIT_CONFS_PATH "/configurations"
 
 static uint8_t is_fit_image(void *dtb)
 {
@@ -57,15 +57,15 @@ error:
 	return ret;
 }
 
-static int add_mmap_dynamic_region(unsigned long long base_pa, uintptr_t base_va,
-			    size_t size, unsigned int attr)
+static int add_mmap_dynamic_region(unsigned long long base_pa,
+				   uintptr_t base_va, size_t size,
+				   unsigned int attr)
 {
 	int ret = 0;
 #if defined(PLAT_XLAT_TABLES_DYNAMIC)
 	ret = mmap_add_dynamic_region(base_pa, base_va, size, attr);
 	if (ret != 0) {
-		WARN("Failed to add dynamic region for dtb: error %d\n",
-		     ret);
+		WARN("Failed to add dynamic region for dtb: error %d\n", ret);
 	}
 #endif
 	return ret;
@@ -77,8 +77,7 @@ static int remove_mmap_dynamic_region(uintptr_t base_va, size_t size)
 #if defined(PLAT_XLAT_TABLES_DYNAMIC)
 	ret = mmap_remove_dynamic_region(base_va, size);
 	if (ret != 0) {
-		WARN("Failed to remove dynamic region for dtb:error %d\n",
-		     ret);
+		WARN("Failed to remove dynamic region for dtb:error %d\n", ret);
 	}
 #endif
 	return ret;
@@ -107,7 +106,6 @@ void prepare_dtb(void)
 	dtb = (void *)plat_retrieve_dt_addr();
 
 	if (!IS_TFA_IN_OCM(BL31_BASE)) {
-
 		map_ret = add_mmap_dynamic_region((unsigned long long)dtb,
 						  (uintptr_t)dtb,
 						  XILINX_OF_BOARD_DTB_MAX_SIZE,
@@ -127,9 +125,9 @@ void prepare_dtb(void)
 				ret = check_fdt_reserved_memory(dtb, "tf-a");
 				if (ret < 0) {
 					/* Reserve memory used by Trusted Firmware. */
-					ret = fdt_add_reserved_memory(dtb, "tf-a",
-							BL31_BASE,
-							BL31_LIMIT - BL31_BASE);
+					ret = fdt_add_reserved_memory(
+						dtb, "tf-a", BL31_BASE,
+						BL31_LIMIT - BL31_BASE);
 					if (ret < 0) {
 						WARN("Failed to add reserved memory nodes for BL31 to DT.\n");
 					}
@@ -140,15 +138,17 @@ void prepare_dtb(void)
 
 				ret = fdt_pack(dtb);
 				if (ret < 0) {
-					WARN("Failed to pack dtb at %p: error %d\n", dtb, ret);
+					WARN("Failed to pack dtb at %p: error %d\n",
+					     dtb, ret);
 				}
-				flush_dcache_range((uintptr_t)dtb, fdt_blob_size(dtb));
+				flush_dcache_range((uintptr_t)dtb,
+						   fdt_blob_size(dtb));
 
 				INFO("Changed device tree to advertise PSCI and reserved memories.\n");
 			}
 
-			ret = remove_mmap_dynamic_region((uintptr_t)dtb,
-							 XILINX_OF_BOARD_DTB_MAX_SIZE);
+			ret = remove_mmap_dynamic_region(
+				(uintptr_t)dtb, XILINX_OF_BOARD_DTB_MAX_SIZE);
 			if (ret != 0) {
 				WARN("Failed to remove mmap dynamic regions.\n");
 			}

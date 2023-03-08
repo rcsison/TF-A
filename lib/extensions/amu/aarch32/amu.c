@@ -5,24 +5,23 @@
  */
 
 #include <assert.h>
-#include <cdefs.h>
 #include <stdbool.h>
+
+#include <plat/common/platform.h>
 
 #include <arch.h>
 #include <arch_features.h>
 #include <arch_helpers.h>
+#include <cdefs.h>
 #include <common/debug.h>
 #include <lib/el3_runtime/pubsub_events.h>
 #include <lib/extensions/amu.h>
-
-#include <plat/common/platform.h>
 
 amu_regs_t amu_ctx[PLATFORM_CORE_COUNT];
 
 static inline __unused uint32_t read_amcgcr_cg1nc(void)
 {
-	return (read_amcgcr() >> AMCGCR_CG1NC_SHIFT) &
-		AMCGCR_CG1NC_MASK;
+	return (read_amcgcr() >> AMCGCR_CG1NC_SHIFT) & AMCGCR_CG1NC_MASK;
 }
 
 /*
@@ -48,7 +47,8 @@ void amu_enable(bool el2_unused)
 		unsigned int core_pos = plat_my_core_pos();
 
 		/* Something went wrong if we're trying to write higher bits */
-		assert((get_amu_aux_enables(core_pos) & ~AMCNTENSET1_Pn_MASK) == 0);
+		assert((get_amu_aux_enables(core_pos) & ~AMCNTENSET1_Pn_MASK) ==
+		       0);
 		write_amcntenset1(get_amu_aux_enables(core_pos));
 	}
 
@@ -228,7 +228,6 @@ static void *amu_context_restore(const void *arg)
 			assert(0); /* something is wrong */
 		}
 	}
-
 
 	/* now enable them again */
 	write_amcntenset0(AMCNTENSET0_Pn_MASK);

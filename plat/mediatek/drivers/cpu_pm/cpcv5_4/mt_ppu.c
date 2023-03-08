@@ -6,34 +6,31 @@
 
 #include "mt_ppu.h"
 
-#define MTK_PPU_PWR_DYNAMIC_POLICY_SET(_ctrl, _policy) \
-	mmio_clrsetbits_32(_ctrl->ppu_pwpr, \
-			   PPU_PWPR_MASK, \
-			   PPU_PWPR_DYNAMIC_MODE | ((_policy) & PPU_PWPR_MASK))
+#define MTK_PPU_PWR_DYNAMIC_POLICY_SET(_ctrl, _policy)     \
+	mmio_clrsetbits_32(_ctrl->ppu_pwpr, PPU_PWPR_MASK, \
+			   PPU_PWPR_DYNAMIC_MODE |         \
+				   ((_policy) & PPU_PWPR_MASK))
 
-#define MTK_PPU_PWR_STATIC_POLICY_SET(_ctrl, _policy) \
-	mmio_clrsetbits_32(_ctrl->ppu_pwpr, \
+#define MTK_PPU_PWR_STATIC_POLICY_SET(_ctrl, _policy)             \
+	mmio_clrsetbits_32(_ctrl->ppu_pwpr,                       \
 			   PPU_PWPR_MASK | PPU_PWPR_DYNAMIC_MODE, \
 			   ((_policy) & PPU_PWPR_MASK))
 
-void mt_smp_ppu_pwr_dynamic_set(struct ppu_pwr_ctrl *ctrl,
-				unsigned int policy)
+void mt_smp_ppu_pwr_dynamic_set(struct ppu_pwr_ctrl *ctrl, unsigned int policy)
 {
 	CPU_PM_ASSERT(ctrl);
 	MTK_PPU_PWR_DYNAMIC_POLICY_SET(ctrl, policy);
 	dmbsy();
 }
 
-void mt_smp_ppu_pwr_static_set(struct ppu_pwr_ctrl *ctrl,
-			       unsigned int policy)
+void mt_smp_ppu_pwr_static_set(struct ppu_pwr_ctrl *ctrl, unsigned int policy)
 {
 	CPU_PM_ASSERT(ctrl);
 	MTK_PPU_PWR_STATIC_POLICY_SET(ctrl, policy);
 	dmbsy();
 }
 
-void mt_smp_ppu_pwr_set(struct ppu_pwr_ctrl *ctrl,
-			unsigned int mode,
+void mt_smp_ppu_pwr_set(struct ppu_pwr_ctrl *ctrl, unsigned int mode,
 			unsigned int policy)
 {
 	CPU_PM_ASSERT(ctrl);
@@ -46,8 +43,7 @@ void mt_smp_ppu_pwr_set(struct ppu_pwr_ctrl *ctrl,
 	dsbsy();
 }
 
-void mt_smp_ppu_op_set(struct ppu_pwr_ctrl *ctrl,
-		       unsigned int mode,
+void mt_smp_ppu_op_set(struct ppu_pwr_ctrl *ctrl, unsigned int mode,
 		       unsigned int policy)
 {
 	unsigned int val;
@@ -65,10 +61,8 @@ void mt_smp_ppu_op_set(struct ppu_pwr_ctrl *ctrl,
 	dsbsy();
 }
 
-void mt_smp_ppu_set(struct ppu_pwr_ctrl *ctrl,
-		    unsigned int op_mode,
-		    unsigned int policy,
-		    unsigned int pwr_mode,
+void mt_smp_ppu_set(struct ppu_pwr_ctrl *ctrl, unsigned int op_mode,
+		    unsigned int policy, unsigned int pwr_mode,
 		    unsigned int pwr_policy)
 {
 	unsigned int val;
@@ -77,8 +71,7 @@ void mt_smp_ppu_set(struct ppu_pwr_ctrl *ctrl,
 	val = mmio_read_32(ctrl->ppu_pwpr);
 
 	if (op_mode & PPU_PWPR_OP_DYNAMIC_MODE)
-		val |= (PPU_PWPR_OP_DYNAMIC_MODE |
-		       PPU_PWPR_OP_MODE(policy));
+		val |= (PPU_PWPR_OP_DYNAMIC_MODE | PPU_PWPR_OP_MODE(policy));
 	else
 		val |= PPU_PWPR_OP_MODE(policy);
 

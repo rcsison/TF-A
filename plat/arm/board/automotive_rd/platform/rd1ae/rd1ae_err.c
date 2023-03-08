@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <drivers/arm/sbsa.h>
 #include <plat/arm/common/plat_arm.h>
+
+#include <drivers/arm/sbsa.h>
 
 /*
  * rd1ae error handler

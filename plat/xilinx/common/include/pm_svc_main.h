@@ -12,7 +12,7 @@
 
 extern bool pwrdwn_req_received;
 
-#define PASS_THROUGH_FW_CMD_ID	U(0xfff)
+#define PASS_THROUGH_FW_CMD_ID U(0xfff)
 
 /******************************************************************************/
 /**
@@ -28,10 +28,10 @@ extern bool pwrdwn_req_received;
  * Return: None
  *
  ******************************************************************************/
-#define SECURE_REDUNDANT_CALL(status, status_tmp, function, ...)   \
-	{ \
-		status = function(__VA_ARGS__); \
-		status_tmp = function(__VA_ARGS__); \
+#define SECURE_REDUNDANT_CALL(status, status_tmp, function, ...) \
+	{                                                        \
+		status = function(__VA_ARGS__);                  \
+		status_tmp = function(__VA_ARGS__);              \
 	}
 
 void request_cpu_pwrdwn(void);

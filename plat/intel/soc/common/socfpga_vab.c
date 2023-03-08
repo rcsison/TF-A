@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2019-2023, Intel Corporation. All rights reserved.
  * Copyright (c) 2024-2025, Altera Corporation. All rights reserved.
  *
@@ -9,7 +9,7 @@
 #include <assert.h>
 #include <errno.h>
 
-#include "../lib/sha/sha.h"
+#include <plat/common/platform.h>
 
 #include <arch_helpers.h>
 #include <common/bl_common.h>
@@ -19,9 +19,9 @@
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/utils.h>
-#include <plat/common/platform.h>
 #include <tools_share/firmware_image_package.h>
 
+#include "../lib/sha/sha.h"
 #include "socfpga_mailbox.h"
 #include "socfpga_vab.h"
 
@@ -94,9 +94,10 @@ int socfpga_vab_authentication(void **p_image, size_t *p_size)
 	}
 
 	/* Generate HASH384 from the image */
-	sha384_start((uint8_t *)img_addr, img_sz, hash384, CHUNKSZ_PER_WD_RESET);
+	sha384_start((uint8_t *)img_addr, img_sz, hash384,
+		     CHUNKSZ_PER_WD_RESET);
 	cert_hash_ptr = (uint8_t *)(img_addr + img_sz + VAB_CERT_MAGIC_OFFSET +
-								VAB_CERT_FIT_SHA384_OFFSET);
+				    VAB_CERT_FIT_SHA384_OFFSET);
 
 	/*
 	 * Compare the SHA384 found in certificate against the SHA384
@@ -111,17 +112,21 @@ int socfpga_vab_authentication(void **p_image, size_t *p_size)
 	/* Size in word (32bits) */
 	mbox_data_sz = (BYTE_ALIGN(*p_size - img_sz, sizeof(uint32_t))) >> 2;
 
-	VERBOSE("mbox_data_addr = %lx    mbox_data_sz = %d\n", mbox_data_addr, mbox_data_sz);
+	VERBOSE("mbox_data_addr = %lx    mbox_data_sz = %d\n", mbox_data_addr,
+		mbox_data_sz);
 
-	memcpy_s(mbox_relocate_data_addr, (mbox_data_sz * sizeof(uint32_t)) / MBOX_WORD_BYTE,
-		(uint8_t *)mbox_data_addr, (mbox_data_sz * sizeof(uint32_t)) / MBOX_WORD_BYTE);
+	memcpy_s(mbox_relocate_data_addr,
+		 (mbox_data_sz * sizeof(uint32_t)) / MBOX_WORD_BYTE,
+		 (uint8_t *)mbox_data_addr,
+		 (mbox_data_sz * sizeof(uint32_t)) / MBOX_WORD_BYTE);
 
 	*((unsigned int *)mbox_relocate_data_addr) = 0;
 
 	do {
 		/* Invoke SMC call to ATF to send the VAB certificate to SDM */
-		ret  = mailbox_send_cmd(MBOX_JOB_ID, MBOX_CMD_VAB_SRC_CERT,
-(uint32_t *)mbox_relocate_data_addr, mbox_data_sz, 0, &resp, &resp_len);
+		ret = mailbox_send_cmd(MBOX_JOB_ID, MBOX_CMD_VAB_SRC_CERT,
+				       (uint32_t *)mbox_relocate_data_addr,
+				       mbox_data_sz, 0, &resp, &resp_len);
 
 		/* If SDM is not available, just delay 50ms and retry again */
 		/* 0x1FF = The device is busy */
@@ -143,7 +148,7 @@ int socfpga_vab_authentication(void **p_image, size_t *p_size)
 		 * Unsupported mailbox command or device not in the
 		 * owned/secure state
 		 */
-		 /* 0x85 = Not allowed under current security setting */
+		/* 0x85 = Not allowed under current security setting */
 		if (ret == MBOX_RESP_ERR(0x85)) {
 			/* SDM bypass authentication */
 			ERROR("Image Authentication bypassed at address\n");
@@ -167,7 +172,8 @@ int socfpga_vab_authentication(void **p_image, size_t *p_size)
 		}
 	}
 
-	NOTICE("%s 0x%lx (%d bytes)\n", "Image Authentication passed at address", img_addr, img_sz);
+	NOTICE("%s 0x%lx (%d bytes)\n",
+	       "Image Authentication passed at address", img_addr, img_sz);
 	return ret;
 }
 

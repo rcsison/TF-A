@@ -6,8 +6,8 @@
 
 #include <assert.h>
 
-#include <libfdt.h>
-#include <tc_plat.h>
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
 
 #include <arch_helpers.h>
 #include <common/bl_common.h>
@@ -17,17 +17,17 @@
 #include <drivers/arm/sbsa.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
+#include <libfdt.h>
+#include <tc_plat.h>
 
 #ifdef PLATFORM_TEST_TFM_TESTSUITE
 #include <psa/crypto_platform.h>
 #include <psa/crypto_types.h>
 #include <psa/crypto_values.h>
 #endif /* PLATFORM_TEST_TFM_TESTSUITE */
-#include <psa/error.h>
-
 #include <plat/common/platform.h>
+
+#include <psa/error.h>
 #include <tc_rse_comms.h>
 
 #ifdef PLATFORM_TEST_TFM_TESTSUITE
@@ -39,10 +39,10 @@
  * the execution of TF-M testsuite during exporting the public part of the
  * delegated attestation key.
  */
-psa_status_t mbedtls_psa_external_get_random(
-			mbedtls_psa_external_random_context_t *context,
-			uint8_t *output, size_t output_size,
-			size_t *output_length)
+psa_status_t
+mbedtls_psa_external_get_random(mbedtls_psa_external_random_context_t *context,
+				uint8_t *output, size_t output_size,
+				size_t *output_length)
 {
 	for (size_t i = 0U; i < output_size; i++) {
 		output[i] = (uint8_t)(read_cntpct_el0() & 0xFFU);
@@ -76,11 +76,10 @@ static scmi_channel_plat_info_t tc_scmi_plat_info = {
 #define MPMM_GEARS ((1 << 0) | (1 << 1) | (1 << 2))
 
 uint16_t plat_amu_aux_enables[PLATFORM_CORE_COUNT] = {
-	MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS,
-	MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS,
+	MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS,
+	MPMM_GEARS, MPMM_GEARS,
 #if PLATFORM_CORE_COUNT == 14
-	MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS,
-	MPMM_GEARS, MPMM_GEARS
+	MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS, MPMM_GEARS
 #endif
 };
 
@@ -91,12 +90,11 @@ static void enable_ns_mcn_pmu(void)
 	 * Enable non-secure access to MCN PMU registers
 	 */
 	for (int i = 0; i < MCN_INSTANCES; i++) {
-		uintptr_t mcn_scr = MCN_MICROARCH_BASE_ADDR(i) +
-			MCN_SCR_OFFSET;
+		uintptr_t mcn_scr = MCN_MICROARCH_BASE_ADDR(i) + MCN_SCR_OFFSET;
 		mmio_setbits_32(mcn_scr, 1 << MCN_SCR_PMU_BIT);
 	}
 }
-#endif	/* (TARGET_PLATFORM == 3) || (TARGET_PLATFORM == 4) */
+#endif /* (TARGET_PLATFORM == 3) || (TARGET_PLATFORM == 4) */
 
 #if TARGET_PLATFORM == 3
 static void set_mcn_slc_alloc_mode(void)
@@ -107,19 +105,23 @@ static void set_mcn_slc_alloc_mode(void)
 	 * attribute from interface).
 	 */
 	for (int i = 0; i < MCN_INSTANCES; i++) {
-		uintptr_t slccfg_ctl_ns = MCN_MPAM_NS_BASE_ADDR(i) +
-			MPAM_SLCCFG_CTL_OFFSET;
-		uintptr_t slccfg_ctl_s = MCN_MPAM_S_BASE_ADDR(i) +
-			MPAM_SLCCFG_CTL_OFFSET;
+		uintptr_t slccfg_ctl_ns =
+			MCN_MPAM_NS_BASE_ADDR(i) + MPAM_SLCCFG_CTL_OFFSET;
+		uintptr_t slccfg_ctl_s =
+			MCN_MPAM_S_BASE_ADDR(i) + MPAM_SLCCFG_CTL_OFFSET;
 
-		mmio_clrsetbits_32(slccfg_ctl_ns,
-				   (SLC_RDALLOCMODE_MASK | SLC_WRALLOCMODE_MASK),
-				   (SLC_ALLOC_BUS_SIGNAL_ATTR << SLC_RDALLOCMODE_SHIFT) |
-				   (SLC_ALLOC_BUS_SIGNAL_ATTR << SLC_WRALLOCMODE_SHIFT));
-		mmio_clrsetbits_32(slccfg_ctl_s,
-				   (SLC_RDALLOCMODE_MASK | SLC_WRALLOCMODE_MASK),
-				   (SLC_ALLOC_BUS_SIGNAL_ATTR << SLC_RDALLOCMODE_SHIFT) |
-				   (SLC_ALLOC_BUS_SIGNAL_ATTR << SLC_WRALLOCMODE_SHIFT));
+		mmio_clrsetbits_32(
+			slccfg_ctl_ns,
+			(SLC_RDALLOCMODE_MASK | SLC_WRALLOCMODE_MASK),
+			(SLC_ALLOC_BUS_SIGNAL_ATTR << SLC_RDALLOCMODE_SHIFT) |
+				(SLC_ALLOC_BUS_SIGNAL_ATTR
+				 << SLC_WRALLOCMODE_SHIFT));
+		mmio_clrsetbits_32(
+			slccfg_ctl_s,
+			(SLC_RDALLOCMODE_MASK | SLC_WRALLOCMODE_MASK),
+			(SLC_ALLOC_BUS_SIGNAL_ATTR << SLC_RDALLOCMODE_SHIFT) |
+				(SLC_ALLOC_BUS_SIGNAL_ATTR
+				 << SLC_WRALLOCMODE_SHIFT));
 	}
 }
 #endif
@@ -131,7 +133,7 @@ void bl31_platform_setup(void)
 	tc_bl31_common_platform_setup();
 #if (TARGET_PLATFORM == 3) || (TARGET_PLATFORM == 4)
 	enable_ns_mcn_pmu();
-#endif	/* (TARGET_PLATFORM == 3) || (TARGET_PLATFORM == 4) */
+#endif /* (TARGET_PLATFORM == 3) || (TARGET_PLATFORM == 4) */
 #if TARGET_PLATFORM == 3
 	set_mcn_slc_alloc_mode();
 	plat_arm_ni_setup(NCI_BASE_ADDR);
@@ -140,15 +142,15 @@ void bl31_platform_setup(void)
 	/* Initialise RSE communication channel */
 	status = plat_rse_comms_init();
 	if (status != PSA_SUCCESS) {
-		ERROR("Failed to initialize RSE communication channel - psa_status = %d\n", status);
+		ERROR("Failed to initialize RSE communication channel - psa_status = %d\n",
+		      status);
 	}
 }
 
-scmi_channel_plat_info_t *plat_css_get_scmi_info(unsigned int channel_id __unused)
+scmi_channel_plat_info_t *
+plat_css_get_scmi_info(unsigned int channel_id __unused)
 {
-
 	return &tc_scmi_plat_info;
-
 }
 
 void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,

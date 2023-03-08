@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-2-Clause
  */
@@ -8,33 +8,34 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+
 #include <lib/utils_def.h>
 
 /*
  * Value used in the NumberProcessors parameter of the GetProcessorInfo function
  */
-#define CPU_V2_EXTENDED_TOPOLOGY  UL(1 << 24)
+#define CPU_V2_EXTENDED_TOPOLOGY UL(1 << 24)
 
 /*
  * This bit is used in the StatusFlag field of EFI_PROCESSOR_INFORMATION and
  * indicates whether the processor is playing the role of BSP. If the bit is 1,
  * then the processor is BSP. Otherwise, it is AP.
  */
-#define PROCESSOR_AS_BSP_BIT  UL(1 << 0)
+#define PROCESSOR_AS_BSP_BIT UL(1 << 0)
 
 /*
  * This bit is used in the StatusFlag field of EFI_PROCESSOR_INFORMATION and
  * indicates whether the processor is enabled. If the bit is 1, then the
  * processor is enabled. Otherwise, it is disabled.
  */
-#define PROCESSOR_ENABLED_BIT  UL(1 << 1)
+#define PROCESSOR_ENABLED_BIT UL(1 << 1)
 
 /*
  * This bit is used in the StatusFlag field of EFI_PROCESSOR_INFORMATION and
  * indicates whether the processor is healthy. If the bit is 1, then the
  * processor is healthy. Otherwise, some fault has been detected for the processor.
  */
-#define PROCESSOR_HEALTH_STATUS_BIT  UL(1 << 2)
+#define PROCESSOR_HEALTH_STATUS_BIT UL(1 << 2)
 
 /*
  * Structure that describes the physical location of a logical CPU.

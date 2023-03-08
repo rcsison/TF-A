@@ -6,6 +6,7 @@
 
 #include <assert.h>
 #include <errno.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
@@ -25,7 +26,8 @@ uint64_t clk_get_pll_output_hz(void)
 	uint64_t clock = 0;
 
 	clksrc = ((get_clk_freq(CLKMGR_PERPLL_PLLGLOB)) &
-			CLKMGR_PLLGLOB_VCO_PSRC_MASK) >> CLKMGR_PLLGLOB_VCO_PSRC_OFFSET;
+		  CLKMGR_PLLGLOB_VCO_PSRC_MASK) >>
+		 CLKMGR_PLLGLOB_VCO_PSRC_OFFSET;
 
 	switch (clksrc) {
 	case CLKMGR_VCO_PSRC_EOSC1:
@@ -44,11 +46,14 @@ uint64_t clk_get_pll_output_hz(void)
 	}
 
 	divf = ((get_clk_freq(CLKMGR_PERPLL_PLLDIV)) &
-			CLKMGR_PLLDIV_FDIV_MASK) >> CLKMGR_PLLDIV_FDIV_OFFSET;
+		CLKMGR_PLLDIV_FDIV_MASK) >>
+	       CLKMGR_PLLDIV_FDIV_OFFSET;
 	divr = ((get_clk_freq(CLKMGR_PERPLL_PLLDIV)) &
-			CLKMGR_PLLDIV_REFCLKDIV_MASK) >> CLKMGR_PLLDIV_REFCLKDIV_OFFSET;
+		CLKMGR_PLLDIV_REFCLKDIV_MASK) >>
+	       CLKMGR_PLLDIV_REFCLKDIV_OFFSET;
 	divq = ((get_clk_freq(CLKMGR_PERPLL_PLLDIV)) &
-			CLKMGR_PLLDIV_OUTDIV_QDIV_MASK) >> CLKMGR_PLLDIV_OUTDIV_QDIV_OFFSET;
+		CLKMGR_PLLDIV_OUTDIV_QDIV_MASK) >>
+	       CLKMGR_PLLDIV_OUTDIV_QDIV_OFFSET;
 
 	while (divq) {
 		power *= 2;
@@ -66,13 +71,15 @@ uint64_t get_l4_clk(void)
 	uint32_t clksrc;
 
 	mainpll_c1cnt = ((get_clk_freq(CLKMGR_MAINPLL_PLLOUTDIV)) &
-			CLKMGR_PLLOUTDIV_C1CNT_MASK) >> CLKMGR_PLLOUTDIV_C1CNT_OFFSET;
+			 CLKMGR_PLLOUTDIV_C1CNT_MASK) >>
+			CLKMGR_PLLOUTDIV_C1CNT_OFFSET;
 
 	perpll_c1cnt = ((get_clk_freq(CLKMGR_PERPLL_PLLOUTDIV)) &
-			CLKMGR_PLLOUTDIV_C1CNT_MASK) >> CLKMGR_PLLOUTDIV_C1CNT_OFFSET;
+			CLKMGR_PLLOUTDIV_C1CNT_MASK) >>
+		       CLKMGR_PLLOUTDIV_C1CNT_OFFSET;
 
 	clksrc = ((get_clk_freq(CLKMGR_MAINPLL_NOCCLK)) & CLKMGR_CLKSRC_MASK) >>
-			CLKMGR_CLKSRC_OFFSET;
+		 CLKMGR_CLKSRC_OFFSET;
 
 	switch (clksrc) {
 	case CLKMGR_CLKSRC_MAIN:
@@ -91,7 +98,8 @@ uint64_t get_l4_clk(void)
 	}
 
 	clock /= BIT(((get_clk_freq(CLKMGR_MAINPLL_NOCDIV)) >>
-			CLKMGR_NOCDIV_L4MAIN_OFFSET) & CLKMGR_NOCDIV_DIVIDER_MASK);
+		      CLKMGR_NOCDIV_L4MAIN_OFFSET) &
+		     CLKMGR_NOCDIV_DIVIDER_MASK);
 
 	return clock;
 }
@@ -105,13 +113,15 @@ uint32_t get_mpu_clk(void)
 	uint32_t clksrc;
 
 	mainpll_c0cnt = ((get_clk_freq(CLKMGR_MAINPLL_PLLOUTDIV)) &
-			CLKMGR_PLLOUTDIV_C0CNT_MASK) >> CLKMGR_PLLOUTDIV_C0CNT_OFFSET;
+			 CLKMGR_PLLOUTDIV_C0CNT_MASK) >>
+			CLKMGR_PLLOUTDIV_C0CNT_OFFSET;
 
 	perpll_c0cnt = ((get_clk_freq(CLKMGR_PERPLL_PLLOUTDIV)) &
-			CLKMGR_PLLOUTDIV_C0CNT_MASK) >> CLKMGR_PLLOUTDIV_C0CNT_OFFSET;
+			CLKMGR_PLLOUTDIV_C0CNT_MASK) >>
+		       CLKMGR_PLLOUTDIV_C0CNT_OFFSET;
 
 	clksrc = ((get_clk_freq(CLKMGR_MAINPLL_NOCCLK)) & CLKMGR_CLKSRC_MASK) >>
-			CLKMGR_CLKSRC_OFFSET;
+		 CLKMGR_CLKSRC_OFFSET;
 
 	switch (clksrc) {
 	case CLKMGR_CLKSRC_MAIN:
@@ -130,7 +140,8 @@ uint32_t get_mpu_clk(void)
 	}
 
 	clock /= BIT(((get_clk_freq(CLKMGR_MAINPLL_NOCDIV)) >>
-			CLKMGR_NOCDIV_L4MAIN_OFFSET) & CLKMGR_NOCDIV_DIVIDER_MASK);
+		      CLKMGR_NOCDIV_L4MAIN_OFFSET) &
+		     CLKMGR_NOCDIV_DIVIDER_MASK);
 
 	return clock;
 }
@@ -150,7 +161,7 @@ uint32_t get_cpu_clk(void)
 {
 	uint32_t cpu_clk = 0;
 
-	cpu_clk = get_l4_clk()/PLAT_HZ_CONVERT_TO_MHZ;
+	cpu_clk = get_l4_clk() / PLAT_HZ_CONVERT_TO_MHZ;
 
 	return cpu_clk;
 }
@@ -160,7 +171,7 @@ uint32_t get_mpu_periph_clk(void)
 {
 	uint32_t mpu_periph_clk = 0;
 	/* mpu_periph_clk is mpu_clk, via a static /4 divider  */
-	mpu_periph_clk = (get_mpu_clk()/4)/PLAT_HZ_CONVERT_TO_MHZ;
+	mpu_periph_clk = (get_mpu_clk() / 4) / PLAT_HZ_CONVERT_TO_MHZ;
 	return mpu_periph_clk;
 }
 

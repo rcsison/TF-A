@@ -5,9 +5,7 @@
  */
 
 #include <arch_helpers.h>
-
 #include <common/debug.h>
-
 #include <ddrphy_phyinit.h>
 
 /*
@@ -17,10 +15,11 @@
  *
  * \returns 0 on completion of the sequence, EXIT_FAILURE on error.
  */
-int ddrphy_phyinit_sequence(struct stm32mp_ddr_config *config, bool skip_training, bool reten)
+int ddrphy_phyinit_sequence(struct stm32mp_ddr_config *config,
+			    bool skip_training, bool reten)
 {
 	int ret;
-	uint32_t ardptrinitval;	/*
+	uint32_t ardptrinitval; /*
 				 * Represents the value stored in Step C into the register with the
 				 * same name. Defined as a global variable so that implementation
 				 * of ddrphy_phyinit_progcsrskiptrain() function does not require
@@ -49,7 +48,8 @@ int ddrphy_phyinit_sequence(struct stm32mp_ddr_config *config, bool skip_trainin
 	/* ddrphy_phyinit_usercustom_b_startclockresetphy(); */
 
 	/* (C) Initialize PHY Configuration */
-	ret = ddrphy_phyinit_c_initphyconfig(config, &mb_ddr_1d, &ardptrinitval);
+	ret = ddrphy_phyinit_c_initphyconfig(config, &mb_ddr_1d,
+					     &ardptrinitval);
 	if (ret != 0) {
 		return ret;
 	}
@@ -67,7 +67,8 @@ int ddrphy_phyinit_sequence(struct stm32mp_ddr_config *config, bool skip_trainin
 
 	if (skip_training) {
 		/* Skip running training firmware entirely */
-		ddrphy_phyinit_progcsrskiptrain(config, &mb_ddr_1d, ardptrinitval);
+		ddrphy_phyinit_progcsrskiptrain(config, &mb_ddr_1d,
+						ardptrinitval);
 	} else {
 		/* (D) Load the IMEM Memory for 1D training */
 		ddrphy_phyinit_d_loadimem();

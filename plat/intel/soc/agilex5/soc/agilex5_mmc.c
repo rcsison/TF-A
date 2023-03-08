@@ -10,7 +10,7 @@
 
 void agx5_mmc_init(void)
 {
-// TODO: To update when handoff data is ready
+	// TODO: To update when handoff data is ready
 
 	//mmio_clrbits_32(CLKMGR_PERPLL + CLKMGR_PERPLL_EN,
 	//	CLKMGR_PERPLL_EN_SDMMCCLK);
@@ -18,5 +18,4 @@ void agx5_mmc_init(void)
 	//	SYSMGR_SDMMC_SMPLSEL(0) | SYSMGR_SDMMC_DRVSEL(3));
 	//mmio_setbits_32(CLKMGR_PERPLL + CLKMGR_PERPLL_EN,
 	//	CLKMGR_PERPLL_EN_SDMMCCLK);
-
 }

@@ -4,11 +4,11 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <arch.h>
 #include <assert.h>
 #include <inttypes.h>
 #include <string.h>
 
+#include <arch.h>
 #include <common/debug.h>
 #include <lib/transfer_list.h>
 #include <lib/utils_def.h>
@@ -74,13 +74,15 @@ transfer_list_set_handoff_args(struct transfer_list_header *tl,
 #ifdef __aarch64__
 	if (GET_RW(ep_info->spsr) == MODE_RW_64) {
 		ep_info->args.arg0 = (uintptr_t)dt;
-		ep_info->args.arg1 = TRANSFER_LIST_HANDOFF_X1_VALUE(REGISTER_CONVENTION_VERSION);
+		ep_info->args.arg1 = TRANSFER_LIST_HANDOFF_X1_VALUE(
+			REGISTER_CONVENTION_VERSION);
 		ep_info->args.arg2 = 0;
 	} else
 #endif
 	{
 		ep_info->args.arg0 = 0;
-		ep_info->args.arg1 = TRANSFER_LIST_HANDOFF_R1_VALUE(REGISTER_CONVENTION_VERSION);
+		ep_info->args.arg1 = TRANSFER_LIST_HANDOFF_R1_VALUE(
+			REGISTER_CONVENTION_VERSION);
 		ep_info->args.arg2 = (uintptr_t)dt;
 	}
 

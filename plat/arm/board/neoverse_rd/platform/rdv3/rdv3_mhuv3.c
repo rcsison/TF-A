@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,7 +8,6 @@
 #include <stdint.h>
 
 #include <common/debug.h>
-
 #include <nrd_css_def3.h>
 #include <nrd_plat.h>
 #include <rdv3_mhuv3.h>

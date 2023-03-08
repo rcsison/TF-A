@@ -5,7 +5,9 @@
  */
 
 #include <assert.h>
+
 #include <platform_def.h>
+
 #include <mtgpio.h>
 
 typedef enum {

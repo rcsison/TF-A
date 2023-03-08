@@ -4,17 +4,17 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <bl31/interrupt_mgmt.h>
-#include <common/runtime_svc.h>
-#include <lib/mmio.h>
-#include <lib/spinlock.h>
 #include <plat/common/platform.h>
 
+#include <bl31/interrupt_mgmt.h>
+#include <common/runtime_svc.h>
 #include <dram.h>
 #include <gpc.h>
+#include <lib/mmio.h>
+#include <lib/spinlock.h>
 
-#define IMX_SIP_DDR_DVFS_GET_FREQ_COUNT		0x10
-#define IMX_SIP_DDR_DVFS_GET_FREQ_INFO		0x11
+#define IMX_SIP_DDR_DVFS_GET_FREQ_COUNT 0x10
+#define IMX_SIP_DDR_DVFS_GET_FREQ_INFO 0x11
 
 struct dram_info dram_info;
 
@@ -32,13 +32,15 @@ static unsigned int dev_fsp = 0x1;
 
 static uint32_t fsp_init_reg[3][4] = {
 	{ DDRC_INIT3(0), DDRC_INIT4(0), DDRC_INIT6(0), DDRC_INIT7(0) },
-	{ DDRC_FREQ1_INIT3(0), DDRC_FREQ1_INIT4(0), DDRC_FREQ1_INIT6(0), DDRC_FREQ1_INIT7(0) },
-	{ DDRC_FREQ2_INIT3(0), DDRC_FREQ2_INIT4(0), DDRC_FREQ2_INIT6(0), DDRC_FREQ2_INIT7(0) },
+	{ DDRC_FREQ1_INIT3(0), DDRC_FREQ1_INIT4(0), DDRC_FREQ1_INIT6(0),
+	  DDRC_FREQ1_INIT7(0) },
+	{ DDRC_FREQ2_INIT3(0), DDRC_FREQ2_INIT4(0), DDRC_FREQ2_INIT6(0),
+	  DDRC_FREQ2_INIT7(0) },
 };
 
 #if defined(PLAT_imx8mq)
-static inline struct dram_cfg_param *get_cfg_ptr(void *ptr,
-		void *old_base, void *new_base)
+static inline struct dram_cfg_param *get_cfg_ptr(void *ptr, void *old_base,
+						 void *new_base)
 {
 	uintptr_t offset = (uintptr_t)ptr & ~((uintptr_t)old_base);
 
@@ -48,16 +50,20 @@ static inline struct dram_cfg_param *get_cfg_ptr(void *ptr,
 /* copy the dram timing info from DRAM to OCRAM */
 void imx8mq_dram_timing_copy(struct dram_timing_info *from)
 {
-	struct dram_timing_info *info = (struct dram_timing_info *)dram_timing_saved;
+	struct dram_timing_info *info =
+		(struct dram_timing_info *)dram_timing_saved;
 
 	/* copy the whole 13KB content used for dram timing info */
 	memcpy(dram_timing_saved, from, sizeof(dram_timing_saved));
 
 	/* correct the header after copied into ocram */
 	info->ddrc_cfg = get_cfg_ptr(info->ddrc_cfg, from, dram_timing_saved);
-	info->ddrphy_cfg = get_cfg_ptr(info->ddrphy_cfg, from, dram_timing_saved);
-	info->ddrphy_trained_csr = get_cfg_ptr(info->ddrphy_trained_csr, from, dram_timing_saved);
-	info->ddrphy_pie = get_cfg_ptr(info->ddrphy_pie, from, dram_timing_saved);
+	info->ddrphy_cfg =
+		get_cfg_ptr(info->ddrphy_cfg, from, dram_timing_saved);
+	info->ddrphy_trained_csr =
+		get_cfg_ptr(info->ddrphy_trained_csr, from, dram_timing_saved);
+	info->ddrphy_pie =
+		get_cfg_ptr(info->ddrphy_pie, from, dram_timing_saved);
 }
 #endif
 
@@ -102,14 +108,16 @@ static void get_mr_values(uint32_t (*mr_value)[8])
 	for (fsp_index = 0U; fsp_index < 3U; fsp_index++) {
 		for (i = 0U; i < 4U; i++) {
 			init_val = mmio_read_32(fsp_init_reg[fsp_index][i]);
-			mr_value[fsp_index][2*i] = init_val >> 16;
-			mr_value[fsp_index][2*i + 1] = init_val & 0xFFFF;
+			mr_value[fsp_index][2 * i] = init_val >> 16;
+			mr_value[fsp_index][2 * i + 1] = init_val & 0xFFFF;
 		}
 
 #if defined(PLAT_imx8mp)
 		if (dram_info.dram_type == DDRC_LPDDR4) {
-			mr_value[fsp_index][5] = lpddr4_mr_read(1, MR12); /* read MR12 from DRAM */
-			mr_value[fsp_index][7] = lpddr4_mr_read(1, MR14); /* read MR14 from DRAM */
+			mr_value[fsp_index][5] = lpddr4_mr_read(
+				1, MR12); /* read MR12 from DRAM */
+			mr_value[fsp_index][7] = lpddr4_mr_read(
+				1, MR14); /* read MR14 from DRAM */
 		}
 #endif
 	}
@@ -125,12 +133,15 @@ static void save_rank_setting(void)
 
 	for (i = 0U; i < pstate_num; i++) {
 		offset = i ? (i + 1) * 0x1000 : 0U;
-		dram_info.rank_setting[i][0] = mmio_read_32(DDRC_DRAMTMG2(0) + offset);
+		dram_info.rank_setting[i][0] =
+			mmio_read_32(DDRC_DRAMTMG2(0) + offset);
 		if (dram_info.dram_type != DDRC_LPDDR4) {
-			dram_info.rank_setting[i][1] = mmio_read_32(DDRC_DRAMTMG9(0) + offset);
+			dram_info.rank_setting[i][1] =
+				mmio_read_32(DDRC_DRAMTMG9(0) + offset);
 		}
 #if !defined(PLAT_imx8mq)
-		dram_info.rank_setting[i][2] = mmio_read_32(DDRC_RANKCTL(0) + offset);
+		dram_info.rank_setting[i][2] =
+			mmio_read_32(DDRC_RANKCTL(0) + offset);
 #endif
 	}
 #if defined(PLAT_imx8mq)
@@ -181,8 +192,8 @@ void dram_phy_init(struct dram_timing_info *timing)
 }
 
 /* EL3 SGI-8 IPI handler for DDR Dynamic frequency scaling */
-static uint64_t waiting_dvfs(uint32_t id, uint32_t flags,
-				void *handle, void *cookie)
+static uint64_t waiting_dvfs(uint32_t id, uint32_t flags, void *handle,
+			     void *cookie)
 {
 	uint64_t mpidr = read_mpidr_el1();
 	unsigned int cpu_id = MPIDR_AFFLVL0_VAL(mpidr);
@@ -223,7 +234,8 @@ void dram_info_init(unsigned long dram_timing_base)
 
 	dram_info.dram_type = ddrc_mstr & DDR_TYPE_MASK;
 	dram_info.num_rank = ((ddrc_mstr >> 24) & ACTIVE_RANK_MASK) == 0x3 ?
-		DDRC_ACTIVE_TWO_RANK : DDRC_ACTIVE_ONE_RANK;
+				     DDRC_ACTIVE_TWO_RANK :
+				     DDRC_ACTIVE_ONE_RANK;
 
 	/* Get current fsp info */
 	current_fsp = mmio_read_32(DDRC_DFIMISC(0));
@@ -233,7 +245,7 @@ void dram_info_init(unsigned long dram_timing_base)
 
 #if defined(PLAT_imx8mq)
 	imx8mq_dram_timing_copy((struct dram_timing_info *)dram_timing_base);
-	dram_timing_base = (unsigned long) dram_timing_saved;
+	dram_timing_base = (unsigned long)dram_timing_saved;
 #endif
 	get_mr_values(dram_info.mr_table);
 
@@ -267,7 +279,8 @@ void dram_info_init(unsigned long dram_timing_base)
 
 	/* Register the EL3 handler for DDR DVFS */
 	set_interrupt_rm_flag(flags, NON_SECURE);
-	rc = register_interrupt_type_handler(INTR_TYPE_EL3, waiting_dvfs, flags);
+	rc = register_interrupt_type_handler(INTR_TYPE_EL3, waiting_dvfs,
+					     flags);
 	if (rc != 0) {
 		panic();
 	}
@@ -305,32 +318,28 @@ int dram_dvfs_get_freq_info(void *handle, u_register_t index)
 {
 	switch (index) {
 	case 0:
-		 SMC_RET4(handle, dram_info.timing_info->fsp_table[0],
-			1, 0, 5);
+		SMC_RET4(handle, dram_info.timing_info->fsp_table[0], 1, 0, 5);
 	case 1:
 		if (!dram_info.bypass_mode) {
-			SMC_RET4(handle, dram_info.timing_info->fsp_table[1],
-				1, 0, 0);
+			SMC_RET4(handle, dram_info.timing_info->fsp_table[1], 1,
+				 0, 0);
 		}
-		SMC_RET4(handle, dram_info.timing_info->fsp_table[1],
-			2, 2, 4);
+		SMC_RET4(handle, dram_info.timing_info->fsp_table[1], 2, 2, 4);
 	case 2:
 		if (!dram_info.bypass_mode) {
-			SMC_RET4(handle, dram_info.timing_info->fsp_table[2],
-				1, 0, 0);
+			SMC_RET4(handle, dram_info.timing_info->fsp_table[2], 1,
+				 0, 0);
 		}
-		SMC_RET4(handle, dram_info.timing_info->fsp_table[2],
-			2, 3, 3);
+		SMC_RET4(handle, dram_info.timing_info->fsp_table[2], 2, 3, 3);
 	case 3:
-		 SMC_RET4(handle, dram_info.timing_info->fsp_table[3],
-			1, 0, 0);
+		SMC_RET4(handle, dram_info.timing_info->fsp_table[3], 1, 0, 0);
 	default:
 		SMC_RET1(handle, -3);
 	}
 }
 
-int dram_dvfs_handler(uint32_t smc_fid, void *handle,
-	u_register_t x1, u_register_t x2, u_register_t x3)
+int dram_dvfs_handler(uint32_t smc_fid, void *handle, u_register_t x1,
+		      u_register_t x2, u_register_t x3)
 {
 	uint64_t mpidr = read_mpidr_el1();
 	unsigned int cpu_id = MPIDR_AFFLVL0_VAL(mpidr);

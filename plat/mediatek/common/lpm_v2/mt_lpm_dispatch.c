@@ -5,7 +5,6 @@
  */
 
 #include <cdefs.h>
-
 #include <lpm_v2/mt_lpm_dispatch.h>
 
 /*
@@ -13,13 +12,11 @@
  * It means data structure won't be set as zero.
  * Please make sure the member will be initialized.
  */
-struct mt_dispatch_ctrl mt_dispatcher
-__section("mt_lpm_s") = {
+struct mt_dispatch_ctrl mt_dispatcher __section("mt_lpm_s") = {
 	.enable = 0,
 };
 
-struct mt_dispatch_ctrl mt_secure_dispatcher
-__section("mt_secure_lpm_s") = {
+struct mt_dispatch_ctrl mt_secure_dispatcher __section("mt_secure_lpm_s") = {
 	.enable = 0,
 };
 
@@ -35,9 +32,8 @@ u_register_t invoke_mt_lpm_dispatch(u_register_t x1, u_register_t x2,
 
 	user = MT_LPM_SMC_USER(x1);
 	if ((user < MT_LPM_SMC_USER_MAX) &&
-		(mt_dispatcher.enable & (1 << user))) {
-		res = mt_dispatcher.fn[user](MT_LPM_SMC_USER_ID(x1),
-					     x2, x3, x4,
+	    (mt_dispatcher.enable & (1 << user))) {
+		res = mt_dispatcher.fn[user](MT_LPM_SMC_USER_ID(x1), x2, x3, x4,
 					     handle, smccc_ret);
 	}
 

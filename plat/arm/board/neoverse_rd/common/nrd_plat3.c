@@ -6,68 +6,61 @@
 
 #include <assert.h>
 
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <drivers/arm/css/sds.h>
 #include <drivers/arm/sbsa.h>
 #include <lib/utils_def.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
-
-#include <platform_def.h>
 
 /*
  * Table of regions for different BL stages to map using the MMU.
  */
 #if IMAGE_BL1
 const mmap_region_t plat_arm_mmap[] = {
-	NRD_CSS_SHARED_RAM_MMAP(0),
-	NRD_ROS_FLASH0_RO_MMAP,
-	NRD_CSS_PERIPH_MMAP(0),
-	NRD_ROS_PLATFORM_PERIPH_MMAP,
-	NRD_ROS_SYSTEM_PERIPH_MMAP,
-	{0}
+	NRD_CSS_SHARED_RAM_MMAP(0), NRD_ROS_FLASH0_RO_MMAP,
+	NRD_CSS_PERIPH_MMAP(0),	    NRD_ROS_PLATFORM_PERIPH_MMAP,
+	NRD_ROS_SYSTEM_PERIPH_MMAP, { 0 }
 };
 #endif /* IMAGE_BL3 */
 
 #if IMAGE_BL2
-const mmap_region_t plat_arm_mmap[] = {
-	NRD_CSS_SHARED_RAM_MMAP(0),
-	NRD_ROS_FLASH0_RO_MMAP,
+const mmap_region_t plat_arm_mmap[] = { NRD_CSS_SHARED_RAM_MMAP(0),
+					NRD_ROS_FLASH0_RO_MMAP,
 #ifdef PLAT_ARM_MEM_PROT_ADDR
-	NRD_ROS_V2M_MEM_PROTECT_MMAP,
+					NRD_ROS_V2M_MEM_PROTECT_MMAP,
 #endif
-	NRD_CSS_PERIPH_MMAP(0),
-	NRD_ROS_PLATFORM_PERIPH_MMAP,
-	NRD_ROS_SYSTEM_PERIPH_MMAP,
-	NRD_CSS_NS_DRAM1_MMAP,
+					NRD_CSS_PERIPH_MMAP(0),
+					NRD_ROS_PLATFORM_PERIPH_MMAP,
+					NRD_ROS_SYSTEM_PERIPH_MMAP,
+					NRD_CSS_NS_DRAM1_MMAP,
 #if SPD_spmd && SPMD_SPM_AT_SEL2
-	NRD_CSS_SPM_CORE_REGION_MMAP,
+					NRD_CSS_SPM_CORE_REGION_MMAP,
 #endif
 #if TRUSTED_BOARD_BOOT && !RESET_TO_BL2
-	NRD_CSS_BL1_RW_MMAP,
+					NRD_CSS_BL1_RW_MMAP,
 #endif
-	NRD_CSS_GPT_L1_DRAM_MMAP,
-	NRD_CSS_RMM_REGION_MMAP,
-	{0}
-};
+					NRD_CSS_GPT_L1_DRAM_MMAP,
+					NRD_CSS_RMM_REGION_MMAP,
+					{ 0 } };
 #endif /* IMAGE_BL2 */
 
 #if IMAGE_BL31
-const mmap_region_t plat_arm_mmap[] = {
-	NRD_CSS_SHARED_RAM_MMAP(0),
+const mmap_region_t plat_arm_mmap[] = { NRD_CSS_SHARED_RAM_MMAP(0),
 #ifdef PLAT_ARM_MEM_PROT_ADDR
-	NRD_ROS_V2M_MEM_PROTECT_MMAP,
+					NRD_ROS_V2M_MEM_PROTECT_MMAP,
 #endif
-	NRD_CSS_PERIPH_MMAP(0),
-	NRD_ROS_PLATFORM_PERIPH_MMAP,
-	NRD_ROS_SYSTEM_PERIPH_MMAP,
-	NRD_CSS_GPT_L1_DRAM_MMAP,
-	NRD_CSS_EL3_RMM_SHARED_MEM_MMAP,
-	NRD_CSS_GPC_SMMU_SMMUV3_MMAP,
+					NRD_CSS_PERIPH_MMAP(0),
+					NRD_ROS_PLATFORM_PERIPH_MMAP,
+					NRD_ROS_SYSTEM_PERIPH_MMAP,
+					NRD_CSS_GPT_L1_DRAM_MMAP,
+					NRD_CSS_EL3_RMM_SHARED_MEM_MMAP,
+					NRD_CSS_GPC_SMMU_SMMUV3_MMAP,
 #if RESET_TO_BL31
-	NRD_CSS_MAP_BL31_DTB,
+					NRD_CSS_MAP_BL31_DTB,
 #endif
-	{0}
-};
+					{ 0 } };
 #endif /* IMAGE_BL31 */
 
 ARM_CASSERT_MMAP

@@ -6,11 +6,11 @@
 #include <assert.h>
 #include <errno.h>
 
-#include <drivers/delay_timer.h>
-#include <lib/mmio.h>
 #include <platform_def.h>
 
+#include <drivers/delay_timer.h>
 #include <firewall.h>
+#include <lib/mmio.h>
 #include <soc.h>
 
 enum {
@@ -45,28 +45,27 @@ enum {
 	FW_MST_TYPE_PMU = 10,
 };
 
-#define FW_ID(type, id)			\
-	((((type) & 0xff) << 16) | ((id) & 0xffff))
+#define FW_ID(type, id) ((((type) & 0xff) << 16) | ((id) & 0xffff))
 
-#define FW_MST_ID(type, id)		FW_ID(type, id)
-#define FW_SLV_ID(type, id)		FW_ID(type, id)
-#define FW_GRP_ID(type, id)		FW_ID(type, id)
+#define FW_MST_ID(type, id) FW_ID(type, id)
+#define FW_SLV_ID(type, id) FW_ID(type, id)
+#define FW_GRP_ID(type, id) FW_ID(type, id)
 
 /* group id */
-#define FW_GRP_ID_DDR_RGN(id)		FW_GRP_ID(FW_GRP_TYPE_DDR_RGN, id)
-#define FW_GRP_ID_SYSMEM_RGN(id)	FW_GRP_ID(FW_GRP_TYPE_SYSMEM_RGN, id)
-#define FW_GRP_ID_CBUF(id)		FW_GRP_ID(FW_GRP_TYPE_CBUF_RGN, id)
-#define FW_GRP_ID_SLV(id)		FW_GRP_ID(FW_GRP_TYPE_SLV, id)
-#define FW_GRP_ID_DM(id)		FW_GRP_ID(FW_GRP_TYPE_DM, id)
+#define FW_GRP_ID_DDR_RGN(id) FW_GRP_ID(FW_GRP_TYPE_DDR_RGN, id)
+#define FW_GRP_ID_SYSMEM_RGN(id) FW_GRP_ID(FW_GRP_TYPE_SYSMEM_RGN, id)
+#define FW_GRP_ID_CBUF(id) FW_GRP_ID(FW_GRP_TYPE_CBUF_RGN, id)
+#define FW_GRP_ID_SLV(id) FW_GRP_ID(FW_GRP_TYPE_SLV, id)
+#define FW_GRP_ID_DM(id) FW_GRP_ID(FW_GRP_TYPE_DM, id)
 
-#define FW_GRP_ID_SLV_CNT		8
-#define FW_GRP_ID_DM_CNT		8
+#define FW_GRP_ID_SLV_CNT 8
+#define FW_GRP_ID_DM_CNT 8
 
-#define FW_GET_ID(id)			((id) & 0xffff)
-#define FW_GET_TYPE(id)			(((id) >> 16) & 0xff)
+#define FW_GET_ID(id) ((id) & 0xffff)
+#define FW_GET_TYPE(id) (((id) >> 16) & 0xff)
 
-#define FW_INVLID_MST_ID		FW_MST_ID(FW_MST_TYPE_INV, 0)
-#define FW_INVLID_SLV_ID		FW_SLV_ID(FW_SLV_TYPE_INV, 0)
+#define FW_INVLID_MST_ID FW_MST_ID(FW_MST_TYPE_INV, 0)
+#define FW_INVLID_SLV_ID FW_SLV_ID(FW_SLV_TYPE_INV, 0)
 
 typedef struct {
 	uint32_t domain[FW_SGRF_MST_DOMAIN_CON_CNT];
@@ -129,22 +128,20 @@ static fw_config_t fw_config_buf;
  ******************************************************************************/
 
 /* Masters in dm1 */
-static const int dm1_mst[] = {
-	FW_MST_ID(FW_MST_TYPE_SYS, 1), /* keylad_apbm */
-	FW_MST_ID(FW_MST_TYPE_SYS, 2), /* dft2apbm */
-	FW_MST_ID(FW_MST_TYPE_SYS, 11), /* dma2ddr */
-	FW_MST_ID(FW_MST_TYPE_SYS, 12), /* dmac0 */
-	FW_MST_ID(FW_MST_TYPE_SYS, 13), /* dmac1 */
-	FW_MST_ID(FW_MST_TYPE_SYS, 14), /* dmac2 */
-	FW_MST_ID(FW_MST_TYPE_SYS, 19), /* gpu */
-	FW_MST_ID(FW_MST_TYPE_SYS, 31), /* vop_m0 */
-	FW_MST_ID(FW_MST_TYPE_SYS, 32), /* vop_m1 */
-	FW_MST_ID(FW_MST_TYPE_SYS, 36), /* bus_mcu */
-	FW_MST_ID(FW_MST_TYPE_SYS, 38), /* npu_mcu */
-	FW_MST_ID(FW_MST_TYPE_SYS, 56), /* dap_lite */
+static const int dm1_mst[] = { FW_MST_ID(FW_MST_TYPE_SYS, 1), /* keylad_apbm */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 2), /* dft2apbm */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 11), /* dma2ddr */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 12), /* dmac0 */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 13), /* dmac1 */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 14), /* dmac2 */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 19), /* gpu */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 31), /* vop_m0 */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 32), /* vop_m1 */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 36), /* bus_mcu */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 38), /* npu_mcu */
+			       FW_MST_ID(FW_MST_TYPE_SYS, 56), /* dap_lite */
 
-	FW_INVLID_MST_ID
-};
+			       FW_INVLID_MST_ID };
 
 /* Slaves in group1 */
 static const int sec_slv[] = {
@@ -173,19 +170,19 @@ static const int sec_slv[] = {
 	FW_SLV_ID(FW_SLV_TYPE_TOP, 72),
 	FW_SLV_ID(FW_SLV_TYPE_TOP, 73), /* sys_fw */
 
-	FW_SLV_ID(FW_SLV_TYPE_CENTER, 3),  /* ddr grf */
-	FW_SLV_ID(FW_SLV_TYPE_CENTER, 4),  /* ddr ctl0 */
-	FW_SLV_ID(FW_SLV_TYPE_CENTER, 5),  /* ddr ctl1 */
-	FW_SLV_ID(FW_SLV_TYPE_CENTER, 6),  /* ddr phy0 */
-	FW_SLV_ID(FW_SLV_TYPE_CENTER, 7),  /* ddr0 cru */
-	FW_SLV_ID(FW_SLV_TYPE_CENTER, 8),  /* ddr phy1 */
-	FW_SLV_ID(FW_SLV_TYPE_CENTER, 9),  /* ddr1 cru */
+	FW_SLV_ID(FW_SLV_TYPE_CENTER, 3), /* ddr grf */
+	FW_SLV_ID(FW_SLV_TYPE_CENTER, 4), /* ddr ctl0 */
+	FW_SLV_ID(FW_SLV_TYPE_CENTER, 5), /* ddr ctl1 */
+	FW_SLV_ID(FW_SLV_TYPE_CENTER, 6), /* ddr phy0 */
+	FW_SLV_ID(FW_SLV_TYPE_CENTER, 7), /* ddr0 cru */
+	FW_SLV_ID(FW_SLV_TYPE_CENTER, 8), /* ddr phy1 */
+	FW_SLV_ID(FW_SLV_TYPE_CENTER, 9), /* ddr1 cru */
 	FW_SLV_ID(FW_SLV_TYPE_CENTER, 15), /* ddr wdt */
 	FW_SLV_ID(FW_SLV_TYPE_CENTER, 19), /* service ddr */
 	FW_SLV_ID(FW_SLV_TYPE_CENTER, 58), /* ddr timer ch0 */
 	FW_SLV_ID(FW_SLV_TYPE_CENTER, 59), /* ddr timer ch1 */
 
-	FW_SLV_ID(FW_SLV_TYPE_PMU, 1),	/* pmu mem */
+	FW_SLV_ID(FW_SLV_TYPE_PMU, 1), /* pmu mem */
 	FW_SLV_ID(FW_SLV_TYPE_PMU, 15), /* pmu1_scru */
 	FW_SLV_ID(FW_SLV_TYPE_PMU, 30), /* osc chk */
 	FW_SLV_ID(FW_SLV_TYPE_PMU, 31), /* pmu0_sgrf */
@@ -574,7 +571,8 @@ static void fw_config_buf_flush(void)
 		mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_DDR_RGN(i),
 			      fw_config_buf.ddr_rgn[i]);
 
-	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_DDR_SIZE, fw_config_buf.ddr_size);
+	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_DDR_SIZE,
+		      fw_config_buf.ddr_size);
 
 	for (i = 0; i < FW_SGRF_SYSMEM_RGN_CNT; i++)
 		mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_SYSMEM_RGN(i),
@@ -584,9 +582,12 @@ static void fw_config_buf_flush(void)
 		mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_CBUF_RGN(i),
 			      fw_config_buf.cbuf_rgn[i]);
 
-	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_DDR_CON, fw_config_buf.ddr_con);
-	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_SYSMEM_CON, fw_config_buf.sysmem_con);
-	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_CBUF_CON, fw_config_buf.cbuf_con);
+	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_DDR_CON,
+		      fw_config_buf.ddr_con);
+	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_SYSMEM_CON,
+		      fw_config_buf.sysmem_con);
+	mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_CBUF_CON,
+		      fw_config_buf.cbuf_con);
 
 	dsb();
 	isb();
@@ -665,7 +666,8 @@ __pmusramfunc void pmusram_all_fw_bypass(void)
 		mmio_write_32(SYS_SGRF_FW_BASE + FW_SGRF_SLV_LOOKUP(i), 0x0);
 
 	for (i = 0; i < FW_PMU_SGRF_SLV_LOOKUP_CNT; i++)
-		mmio_write_32(PMU1SGRF_FW_BASE + FW_PMU_SGRF_SLV_LOOKUP(i), 0x0);
+		mmio_write_32(PMU1SGRF_FW_BASE + FW_PMU_SGRF_SLV_LOOKUP(i),
+			      0x0);
 
 	dsb();
 

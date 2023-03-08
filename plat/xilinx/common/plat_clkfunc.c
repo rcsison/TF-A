@@ -3,21 +3,21 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <common/debug.h>
-#include <lib/mmio.h>
 #include <plat/common/platform.h>
-
-#include <platform_def.h>
 #include <plat_clkfunc.h>
 #include <plat_private.h>
+#include <platform_def.h>
+
+#include <common/debug.h>
+#include <lib/mmio.h>
 
 uint32_t plat_get_syscnt_freq2(void)
 {
 	uint32_t counter_freq = 0;
 	uint32_t ret = 0;
 
-	counter_freq = mmio_read_32(IOU_SCNTRS_BASE +
-				    IOU_SCNTRS_BASE_FREQ_OFFSET);
+	counter_freq =
+		mmio_read_32(IOU_SCNTRS_BASE + IOU_SCNTRS_BASE_FREQ_OFFSET);
 	if (counter_freq != 0U) {
 		ret = counter_freq;
 	} else {

@@ -8,6 +8,7 @@
 #define RMM_EL3_TOKEN_SIGN_H
 
 #include <stdint.h>
+
 #include <lib/cassert.h>
 #include <services/rmmd_svc.h>
 
@@ -16,10 +17,10 @@
  * for the next member with specified offset.
  */
 /* cppcheck-suppress [misra-c2012-20.7] */
-#define SET_MEMBER(member, start, end)	\
-	union {				\
-		member;			\
-		unsigned char reserved##end[((end) - (start))];	\
+#define SET_MEMBER(member, start, end)                          \
+	union {                                                 \
+		member;                                         \
+		unsigned char reserved##end[((end) - (start))]; \
 	}
 
 #define EL3_TOKEN_RESPONSE_MAX_SIG_LEN U(512)
@@ -43,12 +44,12 @@ CASSERT(__builtin_offsetof(struct el3_token_sign_request, hash_alg_id) == 0x18U,
 CASSERT(__builtin_offsetof(struct el3_token_sign_request, hash_buf) == 0x20U,
 	assert_el3_token_sign_request_hash_buf_mismatch);
 
-
 struct el3_token_sign_response {
 	SET_MEMBER(uint64_t rec_granule, 0x0, 0x8);
 	SET_MEMBER(uint64_t req_ticket, 0x8, 0x10);
 	SET_MEMBER(uint16_t sig_len, 0x10, 0x12);
-	SET_MEMBER(uint8_t signature_buf[EL3_TOKEN_RESPONSE_MAX_SIG_LEN], 0x12, 0x212);
+	SET_MEMBER(uint8_t signature_buf[EL3_TOKEN_RESPONSE_MAX_SIG_LEN], 0x12,
+		   0x212);
 };
 
 CASSERT(__builtin_offsetof(struct el3_token_sign_response, rec_granule) == 0x0U,
@@ -57,7 +58,8 @@ CASSERT(__builtin_offsetof(struct el3_token_sign_response, req_ticket) == 0x8U,
 	assert_el3_token_sign_resp_req_ticket_mismatch);
 CASSERT(__builtin_offsetof(struct el3_token_sign_response, sig_len) == 0x10U,
 	assert_el3_token_sign_resp_sig_len_mismatch);
-CASSERT(__builtin_offsetof(struct el3_token_sign_response, signature_buf) == 0x12U,
+CASSERT(__builtin_offsetof(struct el3_token_sign_response, signature_buf) ==
+		0x12U,
 	assert_el3_token_sign_resp_sig_buf_mismatch);
 
 #endif /* RMM_EL3_TOKEN_SIGN_H */

@@ -13,10 +13,9 @@
 #include <drivers/nxp/trdc/imx_trdc.h>
 #include <lib/mmio.h>
 
-
-int trdc_mda_set_cpu(uintptr_t trdc_base, uint32_t mda_inst,
-		     uint32_t mda_reg, uint8_t sa, uint8_t dids,
-		     uint8_t did, uint8_t pe, uint8_t pidm, uint8_t pid)
+int trdc_mda_set_cpu(uintptr_t trdc_base, uint32_t mda_inst, uint32_t mda_reg,
+		     uint8_t sa, uint8_t dids, uint8_t did, uint8_t pe,
+		     uint8_t pidm, uint8_t pid)
 {
 	uint32_t val = mmio_read_32(trdc_base + MDAC_W_X(mda_inst, mda_reg));
 	/* invalid: config non-cpu master with cpu config format. */
@@ -24,17 +23,17 @@ int trdc_mda_set_cpu(uintptr_t trdc_base, uint32_t mda_inst,
 		return -EINVAL;
 	}
 
-	val = MDA_VLD | MDA_DFMT0_DID(pid) | MDA_DFMT0_PIDM(pidm) | MDA_DFMT0_PE(pe) |
-	      MDA_DFMT0_SA(sa) | MDA_DFMT0_DIDS(dids) | MDA_DFMT0_DID(did);
+	val = MDA_VLD | MDA_DFMT0_DID(pid) | MDA_DFMT0_PIDM(pidm) |
+	      MDA_DFMT0_PE(pe) | MDA_DFMT0_SA(sa) | MDA_DFMT0_DIDS(dids) |
+	      MDA_DFMT0_DID(did);
 
 	mmio_write_32(trdc_base + MDAC_W_X(mda_inst, mda_reg), val);
 
 	return 0;
 }
 
-int trdc_mda_set_noncpu(uintptr_t trdc_base, uint32_t mda_inst,
-			bool did_bypass, uint8_t sa, uint8_t pa,
-			uint8_t did)
+int trdc_mda_set_noncpu(uintptr_t trdc_base, uint32_t mda_inst, bool did_bypass,
+			uint8_t sa, uint8_t pa, uint8_t did)
 {
 	uint32_t val = mmio_read_32(trdc_base + MDAC_W_X(mda_inst, 0));
 
@@ -43,8 +42,8 @@ int trdc_mda_set_noncpu(uintptr_t trdc_base, uint32_t mda_inst,
 		return -EINVAL;
 	}
 
-	val = MDA_VLD | MDA_DFMT1_SA(sa) | MDA_DFMT1_PA(pa) | MDA_DFMT1_DID(did) |
-	      MDA_DFMT1_DIDB(did_bypass ? 1U : 0U);
+	val = MDA_VLD | MDA_DFMT1_SA(sa) | MDA_DFMT1_PA(pa) |
+	      MDA_DFMT1_DID(did) | MDA_DFMT1_DIDB(did_bypass ? 1U : 0U);
 
 	mmio_write_32(trdc_base + MDAC_W_X(mda_inst, 0), val);
 
@@ -80,7 +79,8 @@ uint32_t trdc_mbc_blk_num(uintptr_t trdc_reg, uint32_t mbc_x, uint32_t mem_x)
 {
 	uint32_t glbcfg;
 	struct mbc_mem_dom *mbc_dom;
-	struct trdc_mbc *mbc_base = (struct trdc_mbc *)trdc_get_mbc_base(trdc_reg, mbc_x);
+	struct trdc_mbc *mbc_base =
+		(struct trdc_mbc *)trdc_get_mbc_base(trdc_reg, mbc_x);
 
 	if (mbc_base == NULL) {
 		return 0;
@@ -97,7 +97,8 @@ uint32_t trdc_mrc_rgn_num(uintptr_t trdc_reg, uint32_t mrc_x)
 {
 	uint32_t glbcfg;
 	struct mrc_rgn_dom *mrc_dom;
-	struct trdc_mrc *mrc_base = (struct trdc_mrc *)trdc_get_mrc_base(trdc_reg, mrc_x);
+	struct trdc_mrc *mrc_base =
+		(struct trdc_mrc *)trdc_get_mrc_base(trdc_reg, mrc_x);
 
 	if (mrc_base == NULL) {
 		return 0;
@@ -110,11 +111,12 @@ uint32_t trdc_mrc_rgn_num(uintptr_t trdc_reg, uint32_t mrc_x)
 	return MBC_BLK_NUM(glbcfg);
 }
 
-int trdc_mbc_set_control(uintptr_t trdc_reg, uint32_t mbc_x,
-			 uint32_t glbac_id, uint32_t glbac_val)
+int trdc_mbc_set_control(uintptr_t trdc_reg, uint32_t mbc_x, uint32_t glbac_id,
+			 uint32_t glbac_val)
 {
 	struct mbc_mem_dom *mbc_dom;
-	struct trdc_mbc *mbc_base = (struct trdc_mbc *)trdc_get_mbc_base(trdc_reg, mbc_x);
+	struct trdc_mbc *mbc_base =
+		(struct trdc_mbc *)trdc_get_mbc_base(trdc_reg, mbc_x);
 
 	if (mbc_base == NULL || glbac_id >= GLBAC_NUM) {
 		return -EINVAL;
@@ -128,14 +130,15 @@ int trdc_mbc_set_control(uintptr_t trdc_reg, uint32_t mbc_x,
 	return 0;
 }
 
-int trdc_mbc_blk_config(uintptr_t trdc_reg, uint32_t mbc_x,
-			uint32_t dom_x, uint32_t mem_x, uint32_t blk_x,
-			bool sec_access, uint32_t glbac_id)
+int trdc_mbc_blk_config(uintptr_t trdc_reg, uint32_t mbc_x, uint32_t dom_x,
+			uint32_t mem_x, uint32_t blk_x, bool sec_access,
+			uint32_t glbac_id)
 {
 	uint32_t *cfg_w;
 	uint32_t index, offset, val;
 	struct mbc_mem_dom *mbc_dom;
-	struct trdc_mbc *mbc_base = (struct trdc_mbc *)trdc_get_mbc_base(trdc_reg, mbc_x);
+	struct trdc_mbc *mbc_base =
+		(struct trdc_mbc *)trdc_get_mbc_base(trdc_reg, mbc_x);
 
 	if (mbc_base == NULL || glbac_id >= GLBAC_NUM) {
 		return -EINVAL;
@@ -183,11 +186,12 @@ int trdc_mbc_blk_config(uintptr_t trdc_reg, uint32_t mbc_x,
 	return 0;
 }
 
-int trdc_mrc_set_control(uintptr_t trdc_reg, uint32_t mrc_x,
-			 uint32_t glbac_id, uint32_t glbac_val)
+int trdc_mrc_set_control(uintptr_t trdc_reg, uint32_t mrc_x, uint32_t glbac_id,
+			 uint32_t glbac_val)
 {
 	struct mrc_rgn_dom *mrc_dom;
-	struct trdc_mrc *mrc_base = (struct trdc_mrc *)trdc_get_mrc_base(trdc_reg, mrc_x);
+	struct trdc_mrc *mrc_base =
+		(struct trdc_mrc *)trdc_get_mrc_base(trdc_reg, mrc_x);
 
 	if (mrc_base == NULL || glbac_id >= GLBAC_NUM) {
 		return -EINVAL;
@@ -201,17 +205,18 @@ int trdc_mrc_set_control(uintptr_t trdc_reg, uint32_t mrc_x,
 	return 0;
 }
 
-int trdc_mrc_rgn_config(uintptr_t trdc_reg, uint32_t mrc_x,
-			uint32_t dom_x, uint32_t rgn_id,
-			uint32_t addr_start, uint32_t addr_size,
-			bool sec_access, uint32_t glbac_id)
+int trdc_mrc_rgn_config(uintptr_t trdc_reg, uint32_t mrc_x, uint32_t dom_x,
+			uint32_t rgn_id, uint32_t addr_start,
+			uint32_t addr_size, bool sec_access, uint32_t glbac_id)
 {
 	uint32_t *desc_w;
 	uint32_t addr_end;
 	struct mrc_rgn_dom *mrc_dom;
-	struct trdc_mrc *mrc_base = (struct trdc_mrc *)trdc_get_mrc_base(trdc_reg, mrc_x);
+	struct trdc_mrc *mrc_base =
+		(struct trdc_mrc *)trdc_get_mrc_base(trdc_reg, mrc_x);
 
-	if (mrc_base == NULL || glbac_id >= GLBAC_NUM || rgn_id >= MRC_REG_ALL) {
+	if (mrc_base == NULL || glbac_id >= GLBAC_NUM ||
+	    rgn_id >= MRC_REG_ALL) {
 		return -EINVAL;
 	}
 
@@ -253,8 +258,8 @@ static bool is_trdc_mgr_slot(uintptr_t trdc_base, uint8_t mbc_id,
 		if (trdc_mgr_blks[i].trdc_base == trdc_base) {
 			if (mbc_id == trdc_mgr_blks[i].mbc_id &&
 			    mem_id == trdc_mgr_blks[i].mbc_mem_id &&
-			   (blk_id == trdc_mgr_blks[i].blk_mgr ||
-			    blk_id == trdc_mgr_blks[i].blk_mc)) {
+			    (blk_id == trdc_mgr_blks[i].blk_mgr ||
+			     blk_id == trdc_mgr_blks[i].blk_mc)) {
 				return true;
 			}
 		}
@@ -280,10 +285,12 @@ void trdc_mgr_mbc_setup(struct trdc_mgr_info *mgr)
 		trdc_mbc_set_control(mgr->trdc_base, mgr->mbc_id, 7, 0x6000);
 		for (i = 0U; i < 16U; i++) {
 			trdc_mbc_blk_config(mgr->trdc_base, mgr->mbc_id, i,
-				mgr->mbc_mem_id, mgr->blk_mgr, true, 7);
+					    mgr->mbc_mem_id, mgr->blk_mgr, true,
+					    7);
 
 			trdc_mbc_blk_config(mgr->trdc_base, mgr->mbc_id, i,
-				mgr->mbc_mem_id, mgr->blk_mc, true, 7);
+					    mgr->mbc_mem_id, mgr->blk_mc, true,
+					    7);
 		}
 	}
 }
@@ -309,7 +316,8 @@ void trdc_setup(struct trdc_config_info *cfg)
 
 		/* set each MRC region access policy */
 		for (i = 0U; i < cfg->num_mrc_cfg; i++) {
-			trdc_mrc_rgn_config(cfg->trdc_base, cfg->mrc_cfg[i].mrc_id,
+			trdc_mrc_rgn_config(cfg->trdc_base,
+					    cfg->mrc_cfg[i].mrc_id,
 					    cfg->mrc_cfg[i].dom_id,
 					    cfg->mrc_cfg[i].region_id,
 					    cfg->mrc_cfg[i].region_start,
@@ -337,19 +345,21 @@ void trdc_setup(struct trdc_config_info *cfg)
 
 				for (j = 0U; j < num; j++) {
 					/* Skip mgr and mc */
-					is_mgr = is_trdc_mgr_slot(cfg->trdc_base,
-								  cfg->mbc_cfg[i].mbc_id,
-								  cfg->mbc_cfg[i].mem_id, j);
+					is_mgr = is_trdc_mgr_slot(
+						cfg->trdc_base,
+						cfg->mbc_cfg[i].mbc_id,
+						cfg->mbc_cfg[i].mem_id, j);
 					if (is_mgr) {
 						continue;
 					}
 
-					trdc_mbc_blk_config(cfg->trdc_base,
-							    cfg->mbc_cfg[i].mbc_id,
-							    cfg->mbc_cfg[i].dom_id,
-							    cfg->mbc_cfg[i].mem_id, j,
-							    cfg->mbc_cfg[i].secure,
-							    cfg->mbc_cfg[i].glbac_id);
+					trdc_mbc_blk_config(
+						cfg->trdc_base,
+						cfg->mbc_cfg[i].mbc_id,
+						cfg->mbc_cfg[i].dom_id,
+						cfg->mbc_cfg[i].mem_id, j,
+						cfg->mbc_cfg[i].secure,
+						cfg->mbc_cfg[i].glbac_id);
 				}
 			} else {
 				trdc_mbc_blk_config(cfg->trdc_base,

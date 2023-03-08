@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -18,32 +18,31 @@
 static const char *get_context_name_by_idx(unsigned int security_state_idx)
 {
 	assert(security_state_idx < CPU_CONTEXT_NUM);
-	static const char * const state_names[] = {
-		"Secure",
-		"Non Secure"
+	static const char *const state_names[] = { "Secure", "Non Secure"
 #if ENABLE_RME
-		, "Realm"
+						   ,
+						   "Realm"
 #endif /* ENABLE_RME */
 	};
 	return state_names[security_state_idx];
 }
 
-#define PRINT_MEM_USAGE_SEPARATOR()					\
-	do {								\
-		printf("+-----------+-----------+-----------"		\
-		"+-----------+-----------+-----------+\n");		\
+#define PRINT_MEM_USAGE_SEPARATOR()                                \
+	do {                                                       \
+		printf("+-----------+-----------+-----------"      \
+		       "+-----------+-----------+-----------+\n"); \
 	} while (false)
 
 #define NAME_PLACEHOLDER_LEN 14
 
-#define PRINT_DASH(n)							\
-	for (; n > 0; n--) {						\
-		putchar('-');						\
+#define PRINT_DASH(n)         \
+	for (; n > 0; n--) {  \
+		putchar('-'); \
 	}
 
-#define PRINT_SINGLE_MEM_USAGE_SEP_BLOCK()				\
-	do {								\
-		printf("+-----------");					\
+#define PRINT_SINGLE_MEM_USAGE_SEP_BLOCK() \
+	do {                               \
+		printf("+-----------");    \
 	} while (false)
 
 /********************************************************************************
@@ -104,8 +103,8 @@ static size_t report_allocated_memory(unsigned int security_state_idx)
 
 		PRINT_MEM_USAGE_SEPARATOR();
 
-		cpu_context_t *ctx = (cpu_context_t *)cm_get_context_by_index(i,
-			security_state_idx);
+		cpu_context_t *ctx = (cpu_context_t *)cm_get_context_by_index(
+			i, security_state_idx);
 		core_total = sizeof(*ctx);
 		el3_size = sizeof(ctx->el3state_ctx);
 		gp_size = sizeof(ctx->gpregs_ctx);
@@ -198,10 +197,10 @@ void report_ctx_memory_usage(void)
 
 		printf("Memory usage for %s:\n", context_name);
 		total += report_allocated_memory(i);
-			printf("------------------------");
-			len = NAME_PLACEHOLDER_LEN - printf("End %s", context_name);
-			PRINT_DASH(len);
-			printf("-----------------------\n\n");
+		printf("------------------------");
+		len = NAME_PLACEHOLDER_LEN - printf("End %s", context_name);
+		PRINT_DASH(len);
+		printf("-----------------------\n\n");
 	}
 
 	printf("Total context memory allocated: %luB\n\n", total);

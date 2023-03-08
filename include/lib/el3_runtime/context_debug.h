@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -13,7 +13,9 @@
  *******************************************************************************/
 void report_ctx_memory_usage(void);
 #else
-static inline void report_ctx_memory_usage(void) {}
+static inline void report_ctx_memory_usage(void)
+{
+}
 #endif /* PLATFORM_REPORT_CTX_MEM_USE */
 
 #endif /* CONTEXT_DEBUG_H */

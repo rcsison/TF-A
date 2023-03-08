@@ -7,18 +7,17 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <common/runtime_svc.h>
 #include <drivers/scmi-msg.h>
 #include <lib/psci/psci.h>
-#include <platform_def.h>
+#include <stm32mp_svc_setup.h>
 #include <tools_share/uuid.h>
 
-#include <stm32mp_svc_setup.h>
-
 /* STM32 SiP Service UUID */
-DEFINE_SVC_UUID2(stm32_sip_svc_uid,
-		 0xa778aa50, 0xf49b, 0x144a, 0x8a, 0x5e,
+DEFINE_SVC_UUID2(stm32_sip_svc_uid, 0xa778aa50, 0xf49b, 0x144a, 0x8a, 0x5e,
 		 0x26, 0x4d, 0x59, 0x94, 0xc2, 0x14);
 
 /* Setup STM32MP Standard Services */
@@ -56,7 +55,8 @@ static uintptr_t stm32mp_svc_smc_handler(uint32_t smc_fid, u_register_t x1,
 		ret2_enabled = true;
 		break;
 	default:
-		plat_svc_smc_handler(smc_fid, x1, x2, x3, x4, &ret1, &ret2, &ret2_enabled, flags);
+		plat_svc_smc_handler(smc_fid, x1, x2, x3, x4, &ret1, &ret2,
+				     &ret2_enabled, flags);
 		break;
 	}
 
@@ -72,10 +72,5 @@ static uintptr_t stm32mp_svc_smc_handler(uint32_t smc_fid, u_register_t x1,
 }
 
 /* Register Standard Service Calls as runtime service */
-DECLARE_RT_SVC(stm32mp_sip_svc,
-	       OEN_SIP_START,
-	       OEN_SIP_END,
-	       SMC_TYPE_FAST,
-	       stm32mp_svc_setup,
-	       stm32mp_svc_smc_handler
-);
+DECLARE_RT_SVC(stm32mp_sip_svc, OEN_SIP_START, OEN_SIP_END, SMC_TYPE_FAST,
+	       stm32mp_svc_setup, stm32mp_svc_smc_handler);

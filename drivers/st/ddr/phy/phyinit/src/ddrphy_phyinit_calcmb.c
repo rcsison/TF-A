@@ -7,7 +7,6 @@
 #include <stdlib.h>
 
 #include <common/debug.h>
-
 #include <ddrphy_phyinit.h>
 
 /*
@@ -37,7 +36,8 @@
  *
  * \return 0 on success.
  */
-int ddrphy_phyinit_calcmb(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_1d *mb_ddr_1d)
+int ddrphy_phyinit_calcmb(struct stm32mp_ddr_config *config,
+			  struct pmu_smb_ddr_1d *mb_ddr_1d)
 {
 	uint32_t nad0 = config->uib.numactivedbytedfi0;
 	uint32_t nad1 = 0;
@@ -78,7 +78,8 @@ int ddrphy_phyinit_calcmb(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_
 	/* 1D message block defaults */
 	if (mr4 != 0x0U) {
 		ERROR("mr4 != 0x0\n");
-		VERBOSE("%s Setting DRAM CAL mode is not supported by the PHY.\n", __func__);
+		VERBOSE("%s Setting DRAM CAL mode is not supported by the PHY.\n",
+			__func__);
 		VERBOSE("Memory controller may set CAL mode after PHY has entered mission\n");
 		VERBOSE("mode. Please check value programmed in mb_ddr_1d[*].mr4\n");
 		VERBOSE("and unset A8:6\n");
@@ -88,14 +89,16 @@ int ddrphy_phyinit_calcmb(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_
 
 #if STM32MP_DDR3_TYPE
 	if (config->uib.dimmtype == DDR_DIMMTYPE_NODIMM) {
-		ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DRAMTYPE, 0x1U);
+		ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DRAMTYPE,
+					       0x1U);
 		if (ret != 0) {
 			return ret;
 		}
 	}
 #elif STM32MP_DDR4_TYPE
 	if (config->uib.dimmtype == DDR_DIMMTYPE_NODIMM) {
-		ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DRAMTYPE, 0x2U);
+		ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DRAMTYPE,
+					       0x2U);
 		if (ret != 0) {
 			return ret;
 		}
@@ -109,18 +112,21 @@ int ddrphy_phyinit_calcmb(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_
 		return ret;
 	}
 
-	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DRAMFREQ, config->uib.frequency * 2U);
+	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DRAMFREQ,
+				       config->uib.frequency * 2U);
 	if (ret != 0) {
 		return ret;
 	}
 
-	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_PLLBYPASSEN, config->uib.pllbypass);
+	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_PLLBYPASSEN,
+				       config->uib.pllbypass);
 	if (ret != 0) {
 		return ret;
 	}
 
 	if (config->uib.dfifreqratio == 1U) {
-		ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DFIFREQRATIO, 0x2U);
+		ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DFIFREQRATIO,
+					       0x2U);
 		if (ret != 0) {
 			return ret;
 		}
@@ -142,65 +148,75 @@ int ddrphy_phyinit_calcmb(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_
 	}
 
 #if STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE
-	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_ENABLEDDQS, nad0 * 8U);
+	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_ENABLEDDQS,
+				       nad0 * 8U);
 	if (ret != 0) {
 		return ret;
 	}
 
 	disableddbyte = 0x0U;
 
-	for (dbyte = 0U; (dbyte < config->uib.numdbyte) && (dbyte < 8U); dbyte++) {
-		if (ddrphy_phyinit_isdbytedisabled(config, mb_ddr_1d, dbyte) != 0) {
+	for (dbyte = 0U; (dbyte < config->uib.numdbyte) && (dbyte < 8U);
+	     dbyte++) {
+		if (ddrphy_phyinit_isdbytedisabled(config, mb_ddr_1d, dbyte) !=
+		    0) {
 			disableddbyte |= 0x1U << dbyte;
 		}
 	}
 
-	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DISABLEDDBYTE, disableddbyte);
+	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_DISABLEDDBYTE,
+				       disableddbyte);
 	if (ret != 0) {
 		return ret;
 	}
 
 #if STM32MP_DDR3_TYPE
-	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_PHYCFG, config->uia.is2ttiming);
+	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_PHYCFG,
+				       config->uia.is2ttiming);
 	if (ret != 0) {
 		return ret;
 	}
 #else /* STM32MP_DDR4_TYPE */
-	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_PHYCFG,
-				       ((mb_ddr_1d->mr3 & 0x8U) != 0U) ?
-				       0U : config->uia.is2ttiming);
+	ret = ddrphy_phyinit_softsetmb(
+		mb_ddr_1d, MB_FIELD_PHYCFG,
+		((mb_ddr_1d->mr3 & 0x8U) != 0U) ? 0U : config->uia.is2ttiming);
 	if (ret != 0) {
 		return ret;
 	}
 
 	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_X16PRESENT,
 				       (config->uib.dramdatawidth == 0x10U) ?
-				       mb_ddr_1d->cspresent : 0x0U);
+					       mb_ddr_1d->cspresent :
+					       0x0U);
 	if (ret != 0) {
 		return ret;
 	}
 #endif /* STM32MP_DDR3_TYPE */
 #else /* STM32MP_LPDDR4_TYPE */
-	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_ENABLEDDQSCHA, nad0 * 8U);
+	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_ENABLEDDQSCHA,
+				       nad0 * 8U);
 	if (ret != 0) {
 		return ret;
 	}
 
 	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_CSPRESENTCHA,
 				       (config->uib.numrank_dfi0 == 2U) ?
-				       0x3U : config->uib.numrank_dfi0);
+					       0x3U :
+					       config->uib.numrank_dfi0);
 	if (ret != 0) {
 		return ret;
 	}
 
-	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_ENABLEDDQSCHB, nad1 * 8U);
+	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_ENABLEDDQSCHB,
+				       nad1 * 8U);
 	if (ret != 0) {
 		return ret;
 	}
 
 	ret = ddrphy_phyinit_softsetmb(mb_ddr_1d, MB_FIELD_CSPRESENTCHB,
 				       (config->uib.numrank_dfi1 == 2U) ?
-				       0x3U : config->uib.numrank_dfi1);
+					       0x3U :
+					       config->uib.numrank_dfi1);
 	if (ret != 0) {
 		return ret;
 	}

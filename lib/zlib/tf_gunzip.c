@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -18,14 +18,14 @@
 /*
  * memory allocated by malloc() is supposed to be aligned for any built-in type
  */
-#define ZALLOC_ALIGNMENT	sizeof(void *)
+#define ZALLOC_ALIGNMENT sizeof(void *)
 
 static uintptr_t zalloc_start;
 static uintptr_t zalloc_end;
 static uintptr_t zalloc_current;
 
-static void * ZLIB_INTERNAL zcalloc(void *opaque, unsigned int items,
-				    unsigned int size)
+static void *ZLIB_INTERNAL zcalloc(void *opaque, unsigned int items,
+				   unsigned int size)
 {
 	uintptr_t p, p_end;
 
@@ -57,8 +57,8 @@ static void ZLIB_INTERNAL zfree(void *opaque, void *ptr)
  * @work_buf: workspace
  * @work_len: length of workspace
  */
-int gunzip(uintptr_t *in_buf, size_t in_len, uintptr_t *out_buf,
-	   size_t out_len, uintptr_t work_buf, size_t work_len)
+int gunzip(uintptr_t *in_buf, size_t in_len, uintptr_t *out_buf, size_t out_len,
+	   uintptr_t work_buf, size_t work_len)
 {
 	z_stream stream;
 	int zret, ret;

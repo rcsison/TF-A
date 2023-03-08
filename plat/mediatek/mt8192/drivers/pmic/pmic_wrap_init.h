@@ -9,8 +9,9 @@
 
 #include <stdint.h>
 
-#include "platform_def.h"
 #include <pmic_wrap_init_common.h>
+
+#include "platform_def.h"
 
 static struct mt8192_pmic_wrap_regs *const mtk_pwrap = (void *)PMIC_WRAP_BASE;
 

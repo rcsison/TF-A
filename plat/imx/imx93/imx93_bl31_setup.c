@@ -7,6 +7,11 @@
 #include <assert.h>
 #include <stdbool.h>
 
+#include <plat/common/platform.h>
+#include <plat_common.h>
+#include <plat_imx8.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
@@ -14,26 +19,21 @@
 #include <drivers/console.h>
 #include <drivers/generic_delay_timer.h>
 #include <drivers/nxp/trdc/imx_trdc.h>
+#include <imx8_lpuart.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
 
-#include <imx8_lpuart.h>
-#include <plat_common.h>
-#include <plat_imx8.h>
-#include <platform_def.h>
-
-#define MAP_BL31_TOTAL										   \
-	MAP_REGION_FLAT(BL31_BASE, BL31_LIMIT - BL31_BASE, MT_MEMORY | MT_RW | MT_SECURE)
-#define MAP_BL31_RO										   \
-	MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE, MT_MEMORY | MT_RO | MT_SECURE)
+#define MAP_BL31_TOTAL                                     \
+	MAP_REGION_FLAT(BL31_BASE, BL31_LIMIT - BL31_BASE, \
+			MT_MEMORY | MT_RW | MT_SECURE)
+#define MAP_BL31_RO                                               \
+	MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE, \
+			MT_MEMORY | MT_RO | MT_SECURE)
 
 static const mmap_region_t imx_mmap[] = {
-	AIPS1_MAP, AIPS2_MAP, AIPS4_MAP, GIC_MAP,
-	TRDC_A_MAP, TRDC_W_MAP, TRDC_M_MAP,
-	TRDC_N_MAP,
-	{0},
+	AIPS1_MAP,  AIPS2_MAP,	AIPS4_MAP,  GIC_MAP, TRDC_A_MAP,
+	TRDC_W_MAP, TRDC_M_MAP, TRDC_N_MAP, { 0 },
 };
 
 static entry_point_info_t bl32_image_ep_info;
@@ -57,12 +57,12 @@ static uint32_t get_spsr_for_bl33_entry(void)
 }
 
 void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
-		u_register_t arg2, u_register_t arg3)
+				u_register_t arg2, u_register_t arg3)
 {
 	static console_t console;
 
 	console_lpuart_register(IMX_LPUART_BASE, IMX_BOOT_UART_CLK_IN_HZ,
-		     IMX_CONSOLE_BAUDRATE, &console);
+				IMX_CONSOLE_BAUDRATE, &console);
 
 	/* This console is only used for boot stage */
 	console_set_scope(&console, CONSOLE_FLAG_BOOT);
@@ -92,8 +92,8 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	bl32_image_ep_info.args.arg3 = BL32_FDT_OVERLAY_ADDR;
 #endif
 
-	imx_bl31_params_parse(arg0, OCRAM_BASE, OCRAM_SIZE,
-				    &bl32_image_ep_info, &bl33_image_ep_info);
+	imx_bl31_params_parse(arg0, OCRAM_BASE, OCRAM_SIZE, &bl32_image_ep_info,
+			      &bl33_image_ep_info);
 }
 
 void bl31_plat_arch_setup(void)

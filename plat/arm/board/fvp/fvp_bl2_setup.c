@@ -6,6 +6,10 @@
 
 #include <assert.h>
 
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <common/desc_image_load.h>
 #include <drivers/arm/sp804_delay_timer.h>
@@ -14,10 +18,6 @@
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
 #include <lib/transfer_list.h>
 
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
-
 #include "fvp_private.h"
 
 #if ENABLE_RME
@@ -25,21 +25,16 @@
  * The GPT library might modify the gpt regions structure to optimize
  * the layout, so the array cannot be constant.
  */
-static pas_region_t pas_regions[] = {
-	ARM_PAS_KERNEL,
-	ARM_PAS_SECURE,
-	ARM_PAS_REALM,
-	ARM_PAS_EL3_DRAM,
+static pas_region_t pas_regions[] = { ARM_PAS_KERNEL,	ARM_PAS_SECURE,
+				      ARM_PAS_REALM,	ARM_PAS_EL3_DRAM,
 #ifdef ARM_PAS_GPTS
-	ARM_PAS_GPTS,
+				      ARM_PAS_GPTS,
 #endif
-	ARM_PAS_KERNEL_1,
-	ARM_PAS_PCI_MEM_1,
-	ARM_PAS_PCI_MEM_2
-};
+				      ARM_PAS_KERNEL_1, ARM_PAS_PCI_MEM_1,
+				      ARM_PAS_PCI_MEM_2 };
 
 static const arm_gpt_info_t arm_gpt_info = {
-	.pas_region_base  = pas_regions,
+	.pas_region_base = pas_regions,
 	.pas_region_count = (unsigned int)ARRAY_SIZE(pas_regions),
 	.l0_base = ARM_L0_GPT_BASE,
 	.l1_base = ARM_L1_GPT_BASE,
@@ -50,7 +45,8 @@ static const arm_gpt_info_t arm_gpt_info = {
 };
 #endif /* ENABLE_RME */
 
-void bl2_early_platform_setup2(u_register_t arg0, u_register_t arg1, u_register_t arg2, u_register_t arg3)
+void bl2_early_platform_setup2(u_register_t arg0, u_register_t arg1,
+			       u_register_t arg2, u_register_t arg3)
 {
 #if TRANSFER_LIST
 	arg0 = arg3;

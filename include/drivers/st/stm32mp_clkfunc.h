@@ -9,9 +9,9 @@
 
 #include <stdbool.h>
 
-#include <libfdt.h>
-
 #include <platform_def.h>
+
+#include <libfdt.h>
 
 int fdt_osc_read_freq(const char *name, uint32_t *freq);
 bool fdt_clk_read_bool(const char *node_label, const char *prop_name);

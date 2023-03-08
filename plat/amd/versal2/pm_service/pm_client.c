@@ -12,21 +12,22 @@
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+#include <plat_ipi.h>
+#include <platform_def.h>
+
 #include <drivers/arm/gic_common.h>
 #include <drivers/arm/gicv3.h>
 #include <lib/bakery_lock.h>
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
 #include <lib/utils.h>
-#include <plat/common/platform.h>
 
-#include <platform_def.h>
 #include "def.h"
-#include <plat_ipi.h>
 #include "pm_api_sys.h"
 #include "pm_client.h"
 
-#define UNDEFINED_CPUID	UINT32_MAX
+#define UNDEFINED_CPUID UINT32_MAX
 
 DEFINE_RENAME_SYSREG_RW_FUNCS(cpu_pwrctrl_val, S3_0_C15_C2_7)
 
@@ -310,7 +311,7 @@ void pm_client_suspend(const struct pm_proc *proc, uint32_t state)
  */
 static uint32_t pm_get_cpuid(uint32_t nid)
 {
-	uint32_t ret = (uint32_t) UNDEFINED_CPUID;
+	uint32_t ret = (uint32_t)UNDEFINED_CPUID;
 	size_t i;
 
 	for (i = 0; i < ARRAY_SIZE(pm_procs_all); i++) {
@@ -335,7 +336,7 @@ void pm_client_wakeup(const struct pm_proc *proc)
 	uint32_t cpuid = pm_get_cpuid(proc->node_id);
 	uintptr_t val;
 
-	if (cpuid != (uint32_t) UNDEFINED_CPUID) {
+	if (cpuid != (uint32_t)UNDEFINED_CPUID) {
 		pm_client_lock_get();
 
 		/* Clear powerdown request */

@@ -5,6 +5,7 @@
  */
 
 #include <stdbool.h>
+
 #include <drivers/pmic/pmic_swap_api.h>
 
 #pragma weak is_second_pmic_pp_swap

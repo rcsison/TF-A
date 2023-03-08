@@ -9,6 +9,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <plat_console.h>
+#include <plat_fdt.h>
+#include <plat_private.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <common/fdt_fixup.h>
 #include <common/fdt_wrappers.h>
@@ -17,11 +22,6 @@
 #include <drivers/cadence/cdns_uart.h>
 #include <drivers/console.h>
 #include <libfdt.h>
-#include <plat_console.h>
-#include <plat_fdt.h>
-
-#include <platform_def.h>
-#include <plat_private.h>
 
 #if !(CONSOLE_IS(none))
 static console_t boot_console;
@@ -48,17 +48,13 @@ static void register_console(const console_holder *consoleh, console_t *console)
 	switch (consoleh->console_type) {
 #if defined(PLAT_zynqmp)
 	case CONSOLE_CDNS:
-		rc = console_cdns_register(consoleh->base,
-				consoleh->clk,
-				consoleh->baud_rate,
-				console);
+		rc = console_cdns_register(consoleh->base, consoleh->clk,
+					   consoleh->baud_rate, console);
 		break;
 #else
 	case CONSOLE_PL011:
-		rc = console_pl011_register(consoleh->base,
-				consoleh->clk,
-				consoleh->baud_rate,
-				console);
+		rc = console_pl011_register(consoleh->base, consoleh->clk,
+					    consoleh->baud_rate, console);
 		break;
 #endif
 	case CONSOLE_DCC:
@@ -112,7 +108,6 @@ static int32_t get_baudrate(void *dtb)
 		ret = -FDT_ERR_NOTFOUND;
 		goto error;
 	} else {
-
 		baud_rate = strtoul(path + 1, &end, 10);
 		if (baud_rate == 0 && end == path) {
 			ERROR("Conversion error occurred: %d\n", baud_rate);
@@ -179,12 +174,15 @@ static int32_t fdt_add_uart_info(dt_uart_info_t *info, int node, void *dtb)
 		goto error;
 	}
 
-	if (strncmp(info->compatible, DT_UART_DCC_COMPAT, strlen(DT_UART_DCC_COMPAT)) != 0) {
-		ret = fdt_get_reg_props_by_index(dtb, node, 0, &base_addr, NULL);
+	if (strncmp(info->compatible, DT_UART_DCC_COMPAT,
+		    strlen(DT_UART_DCC_COMPAT)) != 0) {
+		ret = fdt_get_reg_props_by_index(dtb, node, 0, &base_addr,
+						 NULL);
 		if (ret >= 0) {
 			info->base = base_addr;
 		} else {
-			ERROR("Failed to retrieve base address. Error code: %d\n", ret);
+			ERROR("Failed to retrieve base address. Error code: %d\n",
+			      ret);
 			ret = -FDT_ERR_NOTFOUND;
 			goto error;
 		}
@@ -192,10 +190,10 @@ static int32_t fdt_add_uart_info(dt_uart_info_t *info, int node, void *dtb)
 		info->baud_rate = get_baudrate(dtb);
 
 		if (strncmp(info->compatible, DT_UART_CAD_COMPAT,
-					strlen(DT_UART_CAD_COMPAT)) == 0) {
+			    strlen(DT_UART_CAD_COMPAT)) == 0) {
 			info->console_type = CONSOLE_CDNS;
 		} else if (strncmp(info->compatible, DT_UART_PL011_COMPAT,
-					strlen(DT_UART_PL011_COMPAT)) == 0) {
+				   strlen(DT_UART_PL011_COMPAT)) == 0) {
 			info->console_type = CONSOLE_PL011;
 		} else {
 			ERROR("Incompatible uart node in DTB\n");
@@ -261,7 +259,8 @@ void setup_console(void)
 		if (CONSOLE_IS(dtb)) {
 			boot_hd_console.base = dt_uart_info.base;
 			boot_hd_console.baud_rate = dt_uart_info.baud_rate;
-			boot_hd_console.console_type = dt_uart_info.console_type;
+			boot_hd_console.console_type =
+				dt_uart_info.console_type;
 		}
 	} else {
 		ERROR("Failed to initialize DT console or console node is disabled\n");
@@ -287,9 +286,10 @@ void setup_console(void)
 #endif
 
 	if ((rt_hd_console.console_type == boot_hd_console.console_type) &&
-			(rt_hd_console.base == boot_hd_console.base)) {
-		console_set_scope(&boot_console,
-				CONSOLE_FLAG_BOOT | CONSOLE_FLAG_CRASH | CONSOLE_FLAG_RUNTIME);
+	    (rt_hd_console.base == boot_hd_console.base)) {
+		console_set_scope(&boot_console, CONSOLE_FLAG_BOOT |
+							 CONSOLE_FLAG_CRASH |
+							 CONSOLE_FLAG_RUNTIME);
 		INFO("Successfully initialized runtime console\n");
 	} else {
 		rt_hd_console.clk = get_uart_clk();

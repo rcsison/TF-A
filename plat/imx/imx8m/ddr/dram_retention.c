@@ -5,23 +5,24 @@
  */
 
 #include <stdbool.h>
-#include <lib/mmio.h>
+
+#include <platform_def.h>
 
 #include <dram.h>
 #include <gpc_reg.h>
-#include <platform_def.h>
+#include <lib/mmio.h>
 
-#define SRC_DDR1_RCR		(IMX_SRC_BASE + 0x1000)
-#define SRC_DDR2_RCR		(IMX_SRC_BASE + 0x1004)
+#define SRC_DDR1_RCR (IMX_SRC_BASE + 0x1000)
+#define SRC_DDR2_RCR (IMX_SRC_BASE + 0x1004)
 
-#define CCM_SRC_CTRL_OFFSET     (IMX_CCM_BASE + 0x800)
-#define CCM_CCGR_OFFSET         (IMX_CCM_BASE + 0x4000)
-#define CCM_TARGET_ROOT_OFFSET	(IMX_CCM_BASE + 0x8000)
-#define CCM_SRC_CTRL(n)		(CCM_SRC_CTRL_OFFSET + 0x10 * (n))
-#define CCM_CCGR(n)		(CCM_CCGR_OFFSET + 0x10 * (n))
-#define CCM_TARGET_ROOT(n)	(CCM_TARGET_ROOT_OFFSET + 0x80 * (n))
+#define CCM_SRC_CTRL_OFFSET (IMX_CCM_BASE + 0x800)
+#define CCM_CCGR_OFFSET (IMX_CCM_BASE + 0x4000)
+#define CCM_TARGET_ROOT_OFFSET (IMX_CCM_BASE + 0x8000)
+#define CCM_SRC_CTRL(n) (CCM_SRC_CTRL_OFFSET + 0x10 * (n))
+#define CCM_CCGR(n) (CCM_CCGR_OFFSET + 0x10 * (n))
+#define CCM_TARGET_ROOT(n) (CCM_TARGET_ROOT_OFFSET + 0x80 * (n))
 
-#define DBGCAM_EMPTY		0x36000000
+#define DBGCAM_EMPTY 0x36000000
 
 static void rank_setting_update(void)
 {
@@ -33,18 +34,20 @@ static void rank_setting_update(void)
 
 	for (i = 0U; i < pstate_num; i++) {
 		offset = i ? (i + 1) * 0x1000 : 0U;
-		mmio_write_32(DDRC_DRAMTMG2(0) + offset, dram_info.rank_setting[i][0]);
+		mmio_write_32(DDRC_DRAMTMG2(0) + offset,
+			      dram_info.rank_setting[i][0]);
 		if (dram_info.dram_type != DDRC_LPDDR4) {
-			mmio_write_32(DDRC_DRAMTMG9(0) + offset, dram_info.rank_setting[i][1]);
+			mmio_write_32(DDRC_DRAMTMG9(0) + offset,
+				      dram_info.rank_setting[i][1]);
 		}
 
 #if !defined(PLAT_imx8mq)
 		mmio_write_32(DDRC_RANKCTL(0) + offset,
-			dram_info.rank_setting[i][2]);
+			      dram_info.rank_setting[i][2]);
 #endif
 	}
 #if defined(PLAT_imx8mq)
-		mmio_write_32(DDRC_RANKCTL(0), dram_info.rank_setting[0][2]);
+	mmio_write_32(DDRC_RANKCTL(0), dram_info.rank_setting[0][2]);
 #endif
 }
 
@@ -212,7 +215,7 @@ void dram_exit_retention(void)
 	}
 
 	mmio_write_32(DDRC_PCTRL_0(0), 0x1);
-	 /* dis_auto-refresh is set to 0 */
+	/* dis_auto-refresh is set to 0 */
 	mmio_write_32(DDRC_RFSHCTL3(0), 0x0);
 
 	/* should check PhyInLP3 pub reg */

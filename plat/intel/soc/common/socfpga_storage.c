@@ -1,13 +1,14 @@
 /*
- * Copyright (c) 2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2019-2023, Intel Corporation. All rights reserved.
  * Copyright (c) 2024, Altera Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <arch_helpers.h>
 #include <assert.h>
+
+#include <arch_helpers.h>
 #include <common/debug.h>
 #include <common/tbbr/tbbr_img_def.h>
 #include <drivers/cadence/cdns_nand.h>
@@ -26,7 +27,6 @@
 #include "drivers/sdmmc/sdmmc.h"
 #include "socfpga_private.h"
 #include "socfpga_ros.h"
-
 
 static const io_dev_connector_t *fip_dev_con;
 static const io_dev_connector_t *boot_dev_con;
@@ -48,19 +48,17 @@ static const io_uuid_spec_t bl33_uuid_spec = {
 	.uuid = UUID_NON_TRUSTED_FIRMWARE_BL33,
 };
 
-# if ARM_LINUX_KERNEL_AS_BL33 != 0
+#if ARM_LINUX_KERNEL_AS_BL33 != 0
 static const io_uuid_spec_t nt_fw_config_uuid_spec = {
 	.uuid = UUID_NT_FW_CONFIG,
 };
-# endif
+#endif
 
 uintptr_t a2_lba_offset;
-const char a2[] = {0xa2, 0x0};
+const char a2[] = { 0xa2, 0x0 };
 
-static const io_block_spec_t gpt_block_spec = {
-	.offset = 0,
-	.length = MMC_BLOCK_SIZE
-};
+static const io_block_spec_t gpt_block_spec = { .offset = 0,
+						.length = MMC_BLOCK_SIZE };
 
 static int check_fip(const uintptr_t spec);
 static int check_dev(const uintptr_t spec);
@@ -69,49 +67,30 @@ static io_block_dev_spec_t boot_dev_spec;
 static int (*register_io_dev)(const io_dev_connector_t **);
 
 static io_block_spec_t fip_spec = {
-	.offset		= PLAT_FIP_BASE,
-	.length		= PLAT_FIP_MAX_SIZE,
+	.offset = PLAT_FIP_BASE,
+	.length = PLAT_FIP_MAX_SIZE,
 };
 
 struct plat_io_policy {
-	uintptr_t       *dev_handle;
-	uintptr_t       image_spec;
-	int             (*check)(const uintptr_t spec);
+	uintptr_t *dev_handle;
+	uintptr_t image_spec;
+	int (*check)(const uintptr_t spec);
 };
 
 static const struct plat_io_policy policies[] = {
-	[FIP_IMAGE_ID] = {
-		&boot_dev_handle,
-		(uintptr_t)&fip_spec,
-		check_dev
-	},
-	[BL2_IMAGE_ID] = {
-	  &fip_dev_handle,
-	  (uintptr_t)&bl2_uuid_spec,
-	  check_fip
-	},
-	[BL31_IMAGE_ID] = {
-		&fip_dev_handle,
-		(uintptr_t)&bl31_uuid_spec,
-		check_fip
-	},
-	[BL33_IMAGE_ID] = {
-		&fip_dev_handle,
-		(uintptr_t) &bl33_uuid_spec,
-		check_fip
-	},
-# if ARM_LINUX_KERNEL_AS_BL33 != 0
-	[NT_FW_CONFIG_ID] = {
-		&fip_dev_handle,
-		(uintptr_t)&nt_fw_config_uuid_spec,
-		check_fip
-	},
-# endif
-	[GPT_IMAGE_ID] = {
-		&boot_dev_handle,
-		(uintptr_t) &gpt_block_spec,
-		check_dev
-	},
+	[FIP_IMAGE_ID] = { &boot_dev_handle, (uintptr_t)&fip_spec, check_dev },
+	[BL2_IMAGE_ID] = { &fip_dev_handle, (uintptr_t)&bl2_uuid_spec,
+			   check_fip },
+	[BL31_IMAGE_ID] = { &fip_dev_handle, (uintptr_t)&bl31_uuid_spec,
+			    check_fip },
+	[BL33_IMAGE_ID] = { &fip_dev_handle, (uintptr_t)&bl33_uuid_spec,
+			    check_fip },
+#if ARM_LINUX_KERNEL_AS_BL33 != 0
+	[NT_FW_CONFIG_ID] = { &fip_dev_handle,
+			      (uintptr_t)&nt_fw_config_uuid_spec, check_fip },
+#endif
+	[GPT_IMAGE_ID] = { &boot_dev_handle, (uintptr_t)&gpt_block_spec,
+			   check_dev },
 };
 
 static int check_dev(const uintptr_t spec)
@@ -150,11 +129,11 @@ void socfpga_io_setup(int boot_source, unsigned long offset)
 	switch (boot_source) {
 	case BOOT_SOURCE_SDMMC:
 		register_io_dev = &register_io_dev_block;
-		boot_dev_spec.buffer.offset	= PLAT_MMC_DATA_BASE;
-		boot_dev_spec.buffer.length	= SOCFPGA_MMC_BLOCK_SIZE;
-		boot_dev_spec.ops.read		= SDMMC_READ_BLOCKS;
-		boot_dev_spec.ops.write		= SDMMC_WRITE_BLOCKS;
-		boot_dev_spec.block_size	= MMC_BLOCK_SIZE;
+		boot_dev_spec.buffer.offset = PLAT_MMC_DATA_BASE;
+		boot_dev_spec.buffer.length = SOCFPGA_MMC_BLOCK_SIZE;
+		boot_dev_spec.ops.read = SDMMC_READ_BLOCKS;
+		boot_dev_spec.ops.write = SDMMC_WRITE_BLOCKS;
+		boot_dev_spec.block_size = MMC_BLOCK_SIZE;
 		break;
 
 	case BOOT_SOURCE_QSPI:
@@ -184,10 +163,10 @@ void socfpga_io_setup(int boot_source, unsigned long offset)
 
 	if (boot_source == BOOT_SOURCE_NAND) {
 		result = io_dev_open(boot_dev_con, (uintptr_t)&nand_dev_spec,
-								&boot_dev_handle);
+				     &boot_dev_handle);
 	} else {
 		result = io_dev_open(boot_dev_con, (uintptr_t)&boot_dev_spec,
-								&boot_dev_handle);
+				     &boot_dev_handle);
 	}
 	assert(result == 0);
 
@@ -203,7 +182,7 @@ void socfpga_io_setup(int boot_source, unsigned long offset)
 }
 
 int plat_get_image_source(unsigned int image_id, uintptr_t *dev_handle,
-			uintptr_t *image_spec)
+			  uintptr_t *image_spec)
 {
 	int result;
 	const struct plat_io_policy *policy;

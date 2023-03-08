@@ -4,18 +4,18 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/st/stm32mp_ddr_test.h>
 #include <lib/mmio.h>
 
-#include <platform_def.h>
-
 #ifdef __aarch64__
-#define DDR_PATTERN	0xAAAAAAAAAAAAAAAAUL
-#define DDR_ANTIPATTERN	0x5555555555555555UL
+#define DDR_PATTERN 0xAAAAAAAAAAAAAAAAUL
+#define DDR_ANTIPATTERN 0x5555555555555555UL
 #else /* !__aarch64__ */
-#define DDR_PATTERN	0xAAAAAAAAU
-#define DDR_ANTIPATTERN	0x55555555U
+#define DDR_PATTERN 0xAAAAAAAAU
+#define DDR_ANTIPATTERN 0x55555555U
 #endif /* __aarch64__ */
 
 static void mmio_write_pattern(uintptr_t addr, u_register_t value)
@@ -105,7 +105,8 @@ uintptr_t stm32mp_ddr_test_addr_bus(size_t size)
 
 	for (offset = sizeof(u_register_t); (offset & addressmask) != 0U;
 	     offset <<= 1U) {
-		if (mmio_read_pattern(STM32MP_DDR_BASE + offset) != DDR_PATTERN) {
+		if (mmio_read_pattern(STM32MP_DDR_BASE + offset) !=
+		    DDR_PATTERN) {
 			return STM32MP_DDR_BASE + offset;
 		}
 	}
@@ -113,17 +114,19 @@ uintptr_t stm32mp_ddr_test_addr_bus(size_t size)
 	mmio_write_pattern(STM32MP_DDR_BASE + testoffset, DDR_PATTERN);
 
 	/* Check for address bits stuck low or shorted. */
-	for (testoffset = sizeof(u_register_t); (testoffset & addressmask) != 0U;
-	     testoffset <<= 1U) {
-		mmio_write_pattern(STM32MP_DDR_BASE + testoffset, DDR_ANTIPATTERN);
+	for (testoffset = sizeof(u_register_t);
+	     (testoffset & addressmask) != 0U; testoffset <<= 1U) {
+		mmio_write_pattern(STM32MP_DDR_BASE + testoffset,
+				   DDR_ANTIPATTERN);
 
 		if (mmio_read_pattern(STM32MP_DDR_BASE) != DDR_PATTERN) {
 			return STM32MP_DDR_BASE;
 		}
 
-		for (offset = sizeof(u_register_t); (offset & addressmask) != 0U;
-		     offset <<= 1U) {
-			if ((mmio_read_pattern(STM32MP_DDR_BASE + offset) != DDR_PATTERN) &&
+		for (offset = sizeof(u_register_t);
+		     (offset & addressmask) != 0U; offset <<= 1U) {
+			if ((mmio_read_pattern(STM32MP_DDR_BASE + offset) !=
+			     DDR_PATTERN) &&
 			    (offset != testoffset)) {
 				return STM32MP_DDR_BASE + offset;
 			}

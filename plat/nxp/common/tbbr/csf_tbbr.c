@@ -8,13 +8,14 @@
 
 #include <errno.h>
 
+#include <plat/common/platform.h>
+
 #include <common/debug.h>
 #include <csf_hdr.h>
 #include <dcfg.h>
 #include <drivers/auth/crypto_mod.h>
 #include <snvs.h>
 
-#include <plat/common/platform.h>
 #include "plat_common.h"
 
 extern bool rotpk_not_dpld;

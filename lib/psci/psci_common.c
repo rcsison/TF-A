@@ -7,6 +7,8 @@
 #include <assert.h>
 #include <string.h>
 
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <arch_features.h>
 #include <arch_helpers.h>
@@ -19,7 +21,6 @@
 #include <lib/pmf/pmf.h>
 #include <lib/runtime_instr.h>
 #include <lib/utils.h>
-#include <plat/common/platform.h>
 
 #include "psci_private.h"
 
@@ -45,8 +46,8 @@ const spd_pm_ops_t *psci_spd_pm;
  * states at each power level in a cache-line aligned per-domain memory,
  * the cache thrashing can be avoided.
  */
-static plat_local_state_t
-	psci_req_local_pwr_states[PLAT_MAX_PWR_LVL][PLATFORM_CORE_COUNT];
+static plat_local_state_t psci_req_local_pwr_states[PLAT_MAX_PWR_LVL]
+						   [PLATFORM_CORE_COUNT];
 
 unsigned int psci_plat_core_count;
 
@@ -59,9 +60,9 @@ unsigned int psci_plat_core_count;
  ******************************************************************************/
 non_cpu_pd_node_t psci_non_cpu_pd_nodes[PSCI_NUM_NON_CPU_PWR_DOMAINS]
 #if USE_COHERENT_MEM
-__section(".tzfw_coherent_mem")
+	__section(".tzfw_coherent_mem")
 #endif
-;
+		;
 
 /* Lock for PSCI state coordination */
 DEFINE_PSCI_LOCK(psci_locks[PSCI_NUM_NON_CPU_PWR_DOMAINS]);
@@ -77,7 +78,7 @@ const plat_psci_ops_t *psci_plat_pm_ops;
  * Check that the maximum power level supported by the platform makes sense
  *****************************************************************************/
 CASSERT((PLAT_MAX_PWR_LVL <= PSCI_MAX_PWR_LVL) &&
-	(PLAT_MAX_PWR_LVL >= PSCI_CPU_PWR_LVL),
+		(PLAT_MAX_PWR_LVL >= PSCI_CPU_PWR_LVL),
 	assert_platform_max_pwrlvl_check);
 
 #if PSCI_OS_INIT_MODE
@@ -128,7 +129,7 @@ static plat_local_state_type_t find_local_state_type(plat_local_state_t state)
  * than the maximum off level.
  *****************************************************************************/
 CASSERT(PLAT_MAX_RET_STATE < PLAT_MAX_OFF_STATE,
-		assert_platform_max_off_and_retn_state_check);
+	assert_platform_max_off_and_retn_state_check);
 
 /******************************************************************************
  * This function ensures that the power state parameter in a CPU_SUSPEND request
@@ -172,7 +173,8 @@ void psci_query_sys_suspend_pwrstate(psci_power_state_t *state_info)
  * Returns 1 (true) if the current CPU is the last ON CPU or 0 (false)
  * otherwise.
  ******************************************************************************/
-static bool psci_is_last_cpu_to_idle_at_pwrlvl(unsigned int my_idx, unsigned int end_pwrlvl)
+static bool psci_is_last_cpu_to_idle_at_pwrlvl(unsigned int my_idx,
+					       unsigned int end_pwrlvl)
 {
 	unsigned int lvl;
 	unsigned int parent_idx = 0;
@@ -192,7 +194,7 @@ static bool psci_is_last_cpu_to_idle_at_pwrlvl(unsigned int my_idx, unsigned int
 	ncpus = psci_non_cpu_pd_nodes[parent_idx].ncpus;
 
 	for (cpu_idx = cpu_start_idx; cpu_idx < cpu_start_idx + ncpus;
-			cpu_idx++) {
+	     cpu_idx++) {
 		local_state = psci_get_cpu_local_state_by_idx(cpu_idx);
 		if (cpu_idx == my_idx) {
 			assert(is_local_state_run(local_state) != 0);
@@ -215,7 +217,8 @@ static bool psci_is_last_cpu_to_idle_at_pwrlvl(unsigned int my_idx, unsigned int
  ******************************************************************************/
 bool psci_is_last_on_cpu(unsigned int my_idx)
 {
-	for (unsigned int cpu_idx = 0; cpu_idx < psci_plat_core_count; cpu_idx++) {
+	for (unsigned int cpu_idx = 0; cpu_idx < psci_plat_core_count;
+	     cpu_idx++) {
 		if (cpu_idx == my_idx) {
 			assert(psci_get_aff_info_state() == AFF_STATE_ON);
 			continue;
@@ -277,7 +280,7 @@ static void psci_set_req_local_pwr_state(unsigned int pwrlvl,
 {
 	assert(pwrlvl > PSCI_CPU_PWR_LVL);
 	if ((pwrlvl > PSCI_CPU_PWR_LVL) && (pwrlvl <= PLAT_MAX_PWR_LVL) &&
-			(cpu_idx < psci_plat_core_count)) {
+	    (cpu_idx < psci_plat_core_count)) {
 		psci_req_local_pwr_states[pwrlvl - 1U][cpu_idx] = req_pwr_state;
 	}
 }
@@ -313,7 +316,7 @@ static plat_local_state_t *psci_get_req_local_pwr_states(unsigned int pwrlvl,
 	assert(pwrlvl > PSCI_CPU_PWR_LVL);
 
 	if ((pwrlvl > PSCI_CPU_PWR_LVL) && (pwrlvl <= PLAT_MAX_PWR_LVL) &&
-			(cpu_idx < psci_plat_core_count)) {
+	    (cpu_idx < psci_plat_core_count)) {
 		return &psci_req_local_pwr_states[pwrlvl - 1U][cpu_idx];
 	} else
 		return NULL;
@@ -391,13 +394,12 @@ void psci_restore_req_local_pwr_states(unsigned int cpu_idx,
  * Retrieve local state of non-CPU power domain node from a non-cached CPU,
  * after any required cache maintenance operation.
  */
-static plat_local_state_t get_non_cpu_pd_node_local_state(
-		unsigned int parent_idx)
+static plat_local_state_t
+get_non_cpu_pd_node_local_state(unsigned int parent_idx)
 {
 #if !(USE_COHERENT_MEM || HW_ASSISTED_COHERENCY || WARMBOOT_ENABLE_DCACHE_EARLY)
-	flush_dcache_range(
-			(uintptr_t) &psci_non_cpu_pd_nodes[parent_idx],
-			sizeof(psci_non_cpu_pd_nodes[parent_idx]));
+	flush_dcache_range((uintptr_t)&psci_non_cpu_pd_nodes[parent_idx],
+			   sizeof(psci_non_cpu_pd_nodes[parent_idx]));
 #endif
 	return psci_non_cpu_pd_nodes[parent_idx].local_state;
 }
@@ -407,13 +409,12 @@ static plat_local_state_t get_non_cpu_pd_node_local_state(
  * any required cache maintenance operation afterwards.
  */
 static void set_non_cpu_pd_node_local_state(unsigned int parent_idx,
-		plat_local_state_t state)
+					    plat_local_state_t state)
 {
 	psci_non_cpu_pd_nodes[parent_idx].local_state = state;
 #if !(USE_COHERENT_MEM || HW_ASSISTED_COHERENCY || WARMBOOT_ENABLE_DCACHE_EARLY)
-	flush_dcache_range(
-			(uintptr_t) &psci_non_cpu_pd_nodes[parent_idx],
-			sizeof(psci_non_cpu_pd_nodes[parent_idx]));
+	flush_dcache_range((uintptr_t)&psci_non_cpu_pd_nodes[parent_idx],
+			   sizeof(psci_non_cpu_pd_nodes[parent_idx]));
 #endif
 }
 
@@ -423,7 +424,8 @@ static void set_non_cpu_pd_node_local_state(unsigned int parent_idx,
  * function will be called after a cpu is powered on to find the local state
  * each power domain has emerged from.
  *****************************************************************************/
-void psci_get_target_local_pwr_states(unsigned int cpu_idx, unsigned int end_pwrlvl,
+void psci_get_target_local_pwr_states(unsigned int cpu_idx,
+				      unsigned int end_pwrlvl,
 				      psci_power_state_t *target_state)
 {
 	unsigned int parent_idx, lvl;
@@ -450,7 +452,8 @@ void psci_get_target_local_pwr_states(unsigned int cpu_idx, unsigned int end_pwr
  * enter. This function will be called after coordination of requested power
  * states has been done for each power level.
  *****************************************************************************/
-void psci_set_target_local_pwr_states(unsigned int cpu_idx, unsigned int end_pwrlvl,
+void psci_set_target_local_pwr_states(unsigned int cpu_idx,
+				      unsigned int end_pwrlvl,
 				      const psci_power_state_t *target_state)
 {
 	unsigned int parent_idx, lvl;
@@ -504,9 +507,8 @@ void psci_set_pwr_domains_to_run(unsigned int cpu_idx, unsigned int end_pwrlvl)
 	/* Reset the local_state to RUN for the non cpu power domains. */
 	for (lvl = PSCI_CPU_PWR_LVL + 1U; lvl <= end_pwrlvl; lvl++) {
 		set_non_cpu_pd_node_local_state(parent_idx,
-				PSCI_LOCAL_STATE_RUN);
-		psci_set_req_local_pwr_state(lvl,
-					     cpu_idx,
+						PSCI_LOCAL_STATE_RUN);
+		psci_set_req_local_pwr_state(lvl, cpu_idx,
 					     PSCI_LOCAL_STATE_RUN);
 		parent_idx = psci_non_cpu_pd_nodes[parent_idx].parent_node;
 	}
@@ -554,7 +556,6 @@ void psci_do_state_coordination(unsigned int cpu_idx, unsigned int end_pwrlvl,
 	/* For level 0, the requested state will be equivalent
 	   to target state */
 	for (lvl = PSCI_CPU_PWR_LVL + 1U; lvl <= end_pwrlvl; lvl++) {
-
 		/* First update the requested power state */
 		psci_set_req_local_pwr_state(lvl, cpu_idx,
 					     state_info->pwr_domain_state[lvl]);
@@ -568,14 +569,14 @@ void psci_do_state_coordination(unsigned int cpu_idx, unsigned int end_pwrlvl,
 		 * this power level and return the target local power state.
 		 */
 		ncpus = psci_non_cpu_pd_nodes[parent_idx].ncpus;
-		target_state = plat_get_target_pwr_state(lvl,
-							 req_states,
-							 ncpus);
+		target_state =
+			plat_get_target_pwr_state(lvl, req_states, ncpus);
 
 		state_info->pwr_domain_state[lvl] = target_state;
 
 		/* Break early if the negotiated target power state is RUN */
-		if (is_local_state_run(state_info->pwr_domain_state[lvl]) != 0) {
+		if (is_local_state_run(state_info->pwr_domain_state[lvl]) !=
+		    0) {
 			break;
 		}
 
@@ -592,7 +593,6 @@ void psci_do_state_coordination(unsigned int cpu_idx, unsigned int end_pwrlvl,
 		psci_set_req_local_pwr_state(lvl, cpu_idx,
 					     state_info->pwr_domain_state[lvl]);
 		state_info->pwr_domain_state[lvl] = PSCI_LOCAL_STATE_RUN;
-
 	}
 }
 
@@ -617,7 +617,8 @@ void psci_do_state_coordination(unsigned int cpu_idx, unsigned int end_pwrlvl,
  * This function will only be invoked with data cache enabled and while
  * powering down a core.
  *****************************************************************************/
-int psci_validate_state_coordination(unsigned int cpu_idx, unsigned int end_pwrlvl,
+int psci_validate_state_coordination(unsigned int cpu_idx,
+				     unsigned int end_pwrlvl,
 				     psci_power_state_t *state_info)
 {
 	int rc = PSCI_E_SUCCESS;
@@ -646,9 +647,8 @@ int psci_validate_state_coordination(unsigned int cpu_idx, unsigned int end_pwrl
 		 * this power level and return the target local power state.
 		 */
 		ncpus = psci_non_cpu_pd_nodes[parent_idx].ncpus;
-		target_state = plat_get_target_pwr_state(lvl,
-							 req_states,
-							 ncpus);
+		target_state =
+			plat_get_target_pwr_state(lvl, req_states, ncpus);
 
 		/*
 		 * Verify that the requested power state matches the target
@@ -713,7 +713,7 @@ int psci_validate_suspend_req(const psci_power_state_t *state_info,
 	/* All power domain levels are in a RUN state to begin with */
 	deepest_state_type = STATE_TYPE_RUN;
 
-	for (i = (int) target_lvl; i >= (int) PSCI_CPU_PWR_LVL; i--) {
+	for (i = (int)target_lvl; i >= (int)PSCI_CPU_PWR_LVL; i--) {
 		state = state_info->pwr_domain_state[i];
 		req_state_type = find_local_state_type(state);
 
@@ -743,8 +743,8 @@ int psci_validate_suspend_req(const psci_power_state_t *state_info,
 	 * level.
 	 */
 	if ((is_power_down_state == 0U) &&
-			((max_off_lvl != PSCI_INVALID_PWR_LVL) ||
-			 (max_retn_lvl == PSCI_INVALID_PWR_LVL)))
+	    ((max_off_lvl != PSCI_INVALID_PWR_LVL) ||
+	     (max_retn_lvl == PSCI_INVALID_PWR_LVL)))
 		return PSCI_E_INVALID_PARAMS;
 
 	return PSCI_E_SUCCESS;
@@ -758,9 +758,9 @@ unsigned int psci_find_max_off_lvl(const psci_power_state_t *state_info)
 {
 	int i;
 
-	for (i = (int) PLAT_MAX_PWR_LVL; i >= (int) PSCI_CPU_PWR_LVL; i--) {
+	for (i = (int)PLAT_MAX_PWR_LVL; i >= (int)PSCI_CPU_PWR_LVL; i--) {
 		if (is_local_state_off(state_info->pwr_domain_state[i]) != 0) {
-			return (unsigned int) i;
+			return (unsigned int)i;
 		}
 	}
 
@@ -775,9 +775,9 @@ unsigned int psci_find_target_suspend_lvl(const psci_power_state_t *state_info)
 {
 	int i;
 
-	for (i = (int) PLAT_MAX_PWR_LVL; i >= (int) PSCI_CPU_PWR_LVL; i--) {
+	for (i = (int)PLAT_MAX_PWR_LVL; i >= (int)PSCI_CPU_PWR_LVL; i--) {
 		if (is_local_state_run(state_info->pwr_domain_state[i]) == 0)
-			return (unsigned int) i;
+			return (unsigned int)i;
 	}
 
 	return PSCI_INVALID_PWR_LVL;
@@ -825,8 +825,7 @@ void psci_release_pwr_domain_locks(unsigned int end_pwrlvl,
  * PSCI entrypoint on power on/resume and returns it.
  ******************************************************************************/
 #ifdef __aarch64__
-static int psci_get_ns_ep_info(entry_point_info_t *ep,
-			       uintptr_t entrypoint,
+static int psci_get_ns_ep_info(entry_point_info_t *ep, uintptr_t entrypoint,
 			       u_register_t context_id)
 {
 	u_register_t ep_attr, sctlr;
@@ -834,8 +833,8 @@ static int psci_get_ns_ep_info(entry_point_info_t *ep,
 	u_register_t ns_scr_el3 = read_scr_el3();
 	u_register_t ns_sctlr_el1 = read_sctlr_el1();
 
-	sctlr = ((ns_scr_el3 & SCR_HCE_BIT) != 0U) ?
-		read_sctlr_el2() : ns_sctlr_el1;
+	sctlr = ((ns_scr_el3 & SCR_HCE_BIT) != 0U) ? read_sctlr_el2() :
+						     ns_sctlr_el1;
 	ee = 0;
 
 	ep_attr = NON_SECURE | EP_ST_DISABLE;
@@ -854,7 +853,6 @@ static int psci_get_ns_ep_info(entry_point_info_t *ep,
 	 * in aarch32 or aarch64
 	 */
 	if ((ns_scr_el3 & SCR_RW_BIT) != 0U) {
-
 		/*
 		 * Check whether a Thumb entry point has been provided for an
 		 * aarch64 EL
@@ -867,9 +865,8 @@ static int psci_get_ns_ep_info(entry_point_info_t *ep,
 		ep->spsr = SPSR_64((uint64_t)mode, MODE_SP_ELX,
 				   DISABLE_ALL_EXCEPTIONS);
 	} else {
-
-		mode = ((ns_scr_el3 & SCR_HCE_BIT) != 0U) ?
-			MODE32_hyp : MODE32_svc;
+		mode = ((ns_scr_el3 & SCR_HCE_BIT) != 0U) ? MODE32_hyp :
+							    MODE32_svc;
 
 		/*
 		 * TODO: Choose async. exception bits if HYP mode is not
@@ -877,15 +874,14 @@ static int psci_get_ns_ep_info(entry_point_info_t *ep,
 		 */
 		daif = DAIF_ABT_BIT | DAIF_IRQ_BIT | DAIF_FIQ_BIT;
 
-		ep->spsr = SPSR_MODE32((uint64_t)mode, entrypoint & 0x1, ee,
-				       daif);
+		ep->spsr =
+			SPSR_MODE32((uint64_t)mode, entrypoint & 0x1, ee, daif);
 	}
 
 	return PSCI_E_SUCCESS;
 }
 #else /* !__aarch64__ */
-static int psci_get_ns_ep_info(entry_point_info_t *ep,
-			       uintptr_t entrypoint,
+static int psci_get_ns_ep_info(entry_point_info_t *ep, uintptr_t entrypoint,
 			       u_register_t context_id)
 {
 	u_register_t ep_attr;
@@ -936,8 +932,7 @@ static int psci_get_ns_ep_info(entry_point_info_t *ep,
  * appropriate pm_ops hook is exported by the platform and returns the
  * 'entry_point_info'.
  ******************************************************************************/
-int psci_validate_entry_point(entry_point_info_t *ep,
-			      uintptr_t entrypoint,
+int psci_validate_entry_point(entry_point_info_t *ep, uintptr_t entrypoint,
 			      u_register_t context_id)
 {
 	int rc;
@@ -972,8 +967,8 @@ void psci_warmboot_entrypoint(void)
 {
 	unsigned int end_pwrlvl;
 	unsigned int cpu_idx = plat_my_core_pos();
-	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = {0};
-	psci_power_state_t state_info = { {PSCI_LOCAL_STATE_RUN} };
+	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = { 0 };
+	psci_power_state_t state_info = { { PSCI_LOCAL_STATE_RUN } };
 
 	/* Init registers that never change for the lifetime of TF-A */
 	cm_manage_extensions_el3(cpu_idx);
@@ -1027,7 +1022,8 @@ void psci_warmboot_entrypoint(void)
 		unsigned int max_off_lvl = psci_find_max_off_lvl(&state_info);
 
 		assert(max_off_lvl != PSCI_INVALID_PWR_LVL);
-		psci_cpu_suspend_to_powerdown_finish(cpu_idx, max_off_lvl, &state_info);
+		psci_cpu_suspend_to_powerdown_finish(cpu_idx, max_off_lvl,
+						     &state_info);
 	}
 
 	/*
@@ -1068,8 +1064,8 @@ void psci_register_spd_pm_hook(const spd_pm_ops_t *pm)
 		psci_caps |= define_psci_cap(PSCI_MIG_AARCH64);
 
 	if (pm->svc_migrate_info != NULL)
-		psci_caps |= define_psci_cap(PSCI_MIG_INFO_UP_CPU_AARCH64)
-				| define_psci_cap(PSCI_MIG_INFO_TYPE);
+		psci_caps |= define_psci_cap(PSCI_MIG_INFO_UP_CPU_AARCH64) |
+			     define_psci_cap(PSCI_MIG_INFO_TYPE);
 }
 
 /*******************************************************************************
@@ -1094,7 +1090,6 @@ int psci_spd_migrate_info(u_register_t *mpidr)
 	return rc;
 }
 
-
 /*******************************************************************************
  * This function prints the state of all power domains present in the
  * system
@@ -1107,7 +1102,7 @@ void psci_print_power_domain_map(void)
 	plat_local_state_type_t state_type;
 
 	/* This array maps to the PSCI_STATE_X definitions in psci.h */
-	static const char * const psci_state_type_str[] = {
+	static const char *const psci_state_type_str[] = {
 		"ON",
 		"RETENTION",
 		"OFF",
@@ -1115,26 +1110,26 @@ void psci_print_power_domain_map(void)
 
 	INFO("PSCI Power Domain Map:\n");
 	for (idx = 0; idx < (PSCI_NUM_PWR_DOMAINS - psci_plat_core_count);
-							idx++) {
+	     idx++) {
 		state_type = find_local_state_type(
-				psci_non_cpu_pd_nodes[idx].local_state);
+			psci_non_cpu_pd_nodes[idx].local_state);
 		INFO("  Domain Node : Level %u, parent_node %u,"
-				" State %s (0x%x)\n",
-				psci_non_cpu_pd_nodes[idx].level,
-				psci_non_cpu_pd_nodes[idx].parent_node,
-				psci_state_type_str[state_type],
-				psci_non_cpu_pd_nodes[idx].local_state);
+		     " State %s (0x%x)\n",
+		     psci_non_cpu_pd_nodes[idx].level,
+		     psci_non_cpu_pd_nodes[idx].parent_node,
+		     psci_state_type_str[state_type],
+		     psci_non_cpu_pd_nodes[idx].local_state);
 	}
 
 	for (idx = 0; idx < psci_plat_core_count; idx++) {
 		state = psci_get_cpu_local_state_by_idx(idx);
 		state_type = find_local_state_type(state);
 		INFO("  CPU Node : MPID 0x%llx, parent_node %u,"
-				" State %s (0x%x)\n",
-				(unsigned long long)psci_cpu_pd_nodes[idx].mpidr,
-				psci_cpu_pd_nodes[idx].parent_node,
-				psci_state_type_str[state_type],
-				psci_get_cpu_local_state_by_idx(idx));
+		     " State %s (0x%x)\n",
+		     (unsigned long long)psci_cpu_pd_nodes[idx].mpidr,
+		     psci_cpu_pd_nodes[idx].parent_node,
+		     psci_state_type_str[state_type],
+		     psci_get_cpu_local_state_by_idx(idx));
 	}
 #endif
 }
@@ -1172,9 +1167,8 @@ void psci_pwrdown_cpu_start(unsigned int power_level)
 	 * Flush cache line so that even if CPU power down happens
 	 * the timestamp update is reflected in memory.
 	 */
-	PMF_CAPTURE_TIMESTAMP(rt_instr_svc,
-		RT_INSTR_ENTER_CFLUSH,
-		PMF_CACHE_MAINT);
+	PMF_CAPTURE_TIMESTAMP(rt_instr_svc, RT_INSTR_ENTER_CFLUSH,
+			      PMF_CACHE_MAINT);
 #endif
 
 #if HW_ASSISTED_COHERENCY
@@ -1198,9 +1192,8 @@ void psci_pwrdown_cpu_start(unsigned int power_level)
 #endif
 
 #if ENABLE_RUNTIME_INSTRUMENTATION
-	PMF_CAPTURE_TIMESTAMP(rt_instr_svc,
-		RT_INSTR_EXIT_CFLUSH,
-		PMF_NO_CACHE_MAINT);
+	PMF_CAPTURE_TIMESTAMP(rt_instr_svc, RT_INSTR_EXIT_CFLUSH,
+			      PMF_NO_CACHE_MAINT);
 #endif
 }
 
@@ -1281,7 +1274,7 @@ void psci_pwrdown_cpu_end_wakeup(unsigned int power_level)
  * given timeout.
  ******************************************************************************/
 int psci_stop_other_cores(unsigned int this_cpu_idx, unsigned int wait_ms,
-				   void (*stop_func)(u_register_t mpidr))
+			  void (*stop_func)(u_register_t mpidr))
 {
 	/* Invoke stop_func for each core */
 	for (unsigned int idx = 0U; idx < psci_plat_core_count; idx++) {
@@ -1298,7 +1291,8 @@ int psci_stop_other_cores(unsigned int this_cpu_idx, unsigned int wait_ms,
 
 	/* Need to wait for other cores to shutdown */
 	if (wait_ms != 0U) {
-		while ((wait_ms-- != 0U) && (!psci_is_last_on_cpu(this_cpu_idx))) {
+		while ((wait_ms-- != 0U) &&
+		       (!psci_is_last_on_cpu(this_cpu_idx))) {
 			mdelay(1U);
 		}
 
@@ -1322,9 +1316,10 @@ int psci_stop_other_cores(unsigned int this_cpu_idx, unsigned int wait_ms,
  ******************************************************************************/
 bool psci_is_last_on_cpu_safe(unsigned int this_core)
 {
-	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = {0};
+	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = { 0 };
 
-	psci_get_parent_pwr_domain_nodes(this_core, PLAT_MAX_PWR_LVL, parent_nodes);
+	psci_get_parent_pwr_domain_nodes(this_core, PLAT_MAX_PWR_LVL,
+					 parent_nodes);
 
 	psci_acquire_pwr_domain_locks(PLAT_MAX_PWR_LVL, parent_nodes);
 
@@ -1347,9 +1342,10 @@ bool psci_is_last_on_cpu_safe(unsigned int this_core)
  ******************************************************************************/
 bool psci_are_all_cpus_on_safe(unsigned int this_core)
 {
-	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = {0};
+	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = { 0 };
 
-	psci_get_parent_pwr_domain_nodes(this_core, PLAT_MAX_PWR_LVL, parent_nodes);
+	psci_get_parent_pwr_domain_nodes(this_core, PLAT_MAX_PWR_LVL,
+					 parent_nodes);
 
 	psci_acquire_pwr_domain_locks(PLAT_MAX_PWR_LVL, parent_nodes);
 

@@ -7,10 +7,12 @@
 
 #include <assert.h>
 #include <errno.h>
+
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
-#include <platform_def.h>
 
 #include "socfpga_f2sdram_manager.h"
 #include "socfpga_mailbox.h"
@@ -20,9 +22,9 @@
 
 void deassert_peripheral_reset(void)
 {
-	mmio_clrbits_32(SOCFPGA_RSTMGR(PER1MODRST),
-			RSTMGR_FIELD(PER1, WATCHDOG0) |
-			RSTMGR_FIELD(PER1, WATCHDOG1) |
+	mmio_clrbits_32(
+		SOCFPGA_RSTMGR(PER1MODRST),
+		RSTMGR_FIELD(PER1, WATCHDOG0) | RSTMGR_FIELD(PER1, WATCHDOG1) |
 			RSTMGR_FIELD(PER1, WATCHDOG2) |
 			RSTMGR_FIELD(PER1, WATCHDOG3) |
 			RSTMGR_FIELD(PER1, WATCHDOG4) |
@@ -30,42 +32,32 @@ void deassert_peripheral_reset(void)
 			RSTMGR_FIELD(PER1, L4SYSTIMER1) |
 			RSTMGR_FIELD(PER1, SPTIMER0) |
 			RSTMGR_FIELD(PER1, SPTIMER1) |
-			RSTMGR_FIELD(PER1, I2C0) |
-			RSTMGR_FIELD(PER1, I2C1) |
-			RSTMGR_FIELD(PER1, I2C2) |
-			RSTMGR_FIELD(PER1, I2C3) |
-			RSTMGR_FIELD(PER1, I2C4) |
-			RSTMGR_FIELD(PER1, I3C0) |
-			RSTMGR_FIELD(PER1, I3C1) |
-			RSTMGR_FIELD(PER1, UART0) |
-			RSTMGR_FIELD(PER1, UART1) |
-			RSTMGR_FIELD(PER1, GPIO0) |
+			RSTMGR_FIELD(PER1, I2C0) | RSTMGR_FIELD(PER1, I2C1) |
+			RSTMGR_FIELD(PER1, I2C2) | RSTMGR_FIELD(PER1, I2C3) |
+			RSTMGR_FIELD(PER1, I2C4) | RSTMGR_FIELD(PER1, I3C0) |
+			RSTMGR_FIELD(PER1, I3C1) | RSTMGR_FIELD(PER1, UART0) |
+			RSTMGR_FIELD(PER1, UART1) | RSTMGR_FIELD(PER1, GPIO0) |
 			RSTMGR_FIELD(PER1, GPIO1));
 
 	mmio_clrbits_32(SOCFPGA_RSTMGR(PER0MODRST),
 			RSTMGR_FIELD(PER0, SOFTPHY) |
-			RSTMGR_FIELD(PER0, EMAC0OCP) |
-			RSTMGR_FIELD(PER0, EMAC1OCP) |
-			RSTMGR_FIELD(PER0, EMAC2OCP) |
-			RSTMGR_FIELD(PER0, USB0OCP) |
-			RSTMGR_FIELD(PER0, USB1OCP) |
-			RSTMGR_FIELD(PER0, NANDOCP) |
-			RSTMGR_FIELD(PER0, SDMMCOCP) |
-			RSTMGR_FIELD(PER0, DMAOCP));
+				RSTMGR_FIELD(PER0, EMAC0OCP) |
+				RSTMGR_FIELD(PER0, EMAC1OCP) |
+				RSTMGR_FIELD(PER0, EMAC2OCP) |
+				RSTMGR_FIELD(PER0, USB0OCP) |
+				RSTMGR_FIELD(PER0, USB1OCP) |
+				RSTMGR_FIELD(PER0, NANDOCP) |
+				RSTMGR_FIELD(PER0, SDMMCOCP) |
+				RSTMGR_FIELD(PER0, DMAOCP));
 
-	mmio_clrbits_32(SOCFPGA_RSTMGR(PER0MODRST),
-			RSTMGR_FIELD(PER0, EMAC0) |
-			RSTMGR_FIELD(PER0, EMAC1) |
-			RSTMGR_FIELD(PER0, EMAC2) |
-			RSTMGR_FIELD(PER0, USB0) |
-			RSTMGR_FIELD(PER0, USB1) |
-			RSTMGR_FIELD(PER0, NAND) |
-			RSTMGR_FIELD(PER0, SDMMC) |
-			RSTMGR_FIELD(PER0, DMA) |
-			RSTMGR_FIELD(PER0, SPIM0) |
-			RSTMGR_FIELD(PER0, SPIM1) |
-			RSTMGR_FIELD(PER0, SPIS0) |
-			RSTMGR_FIELD(PER0, SPIS1) |
+	mmio_clrbits_32(
+		SOCFPGA_RSTMGR(PER0MODRST),
+		RSTMGR_FIELD(PER0, EMAC0) | RSTMGR_FIELD(PER0, EMAC1) |
+			RSTMGR_FIELD(PER0, EMAC2) | RSTMGR_FIELD(PER0, USB0) |
+			RSTMGR_FIELD(PER0, USB1) | RSTMGR_FIELD(PER0, NAND) |
+			RSTMGR_FIELD(PER0, SDMMC) | RSTMGR_FIELD(PER0, DMA) |
+			RSTMGR_FIELD(PER0, SPIM0) | RSTMGR_FIELD(PER0, SPIM1) |
+			RSTMGR_FIELD(PER0, SPIS0) | RSTMGR_FIELD(PER0, SPIS1) |
 			RSTMGR_FIELD(PER0, EMACPTP) |
 			RSTMGR_FIELD(PER0, DMAIF0) |
 			RSTMGR_FIELD(PER0, DMAIF1) |
@@ -76,9 +68,9 @@ void deassert_peripheral_reset(void)
 			RSTMGR_FIELD(PER0, DMAIF6) |
 			RSTMGR_FIELD(PER0, DMAIF7));
 
-#if (PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX) || (PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX5)
-	mmio_clrbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-			RSTMGR_FIELD(BRG, MPFE));
+#if (PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX) || \
+	(PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX5)
+	mmio_clrbits_32(SOCFPGA_RSTMGR(BRGMODRST), RSTMGR_FIELD(BRG, MPFE));
 #endif
 }
 
@@ -96,12 +88,12 @@ void config_hps_hs_before_warm_reset(void)
 	mmio_setbits_32(SOCFPGA_RSTMGR(HDSKEN), or_mask);
 }
 
-static int poll_idle_status(uint32_t addr, uint32_t mask, uint32_t match, uint32_t delay_ms)
+static int poll_idle_status(uint32_t addr, uint32_t mask, uint32_t match,
+			    uint32_t delay_ms)
 {
 	int time_out = delay_ms;
 
 	while (time_out-- > 0) {
-
 		if ((mmio_read_32(addr) & mask) == match) {
 			return 0;
 		}
@@ -113,12 +105,12 @@ static int poll_idle_status(uint32_t addr, uint32_t mask, uint32_t match, uint32
 
 #if PLATFORM_MODEL != PLAT_SOCFPGA_AGILEX5
 static int poll_idle_status_by_clkcycles(uint32_t addr, uint32_t mask,
-					 uint32_t match, uint32_t delay_clk_cycles)
+					 uint32_t match,
+					 uint32_t delay_clk_cycles)
 {
 	int time_out = delay_clk_cycles;
 
 	while (time_out-- > 0) {
-
 		if ((mmio_read_32(addr) & mask) == match) {
 			return 0;
 		}
@@ -128,8 +120,7 @@ static int poll_idle_status_by_clkcycles(uint32_t addr, uint32_t mask,
 }
 #endif
 
-static void socfpga_s2f_bridge_mask(uint32_t mask,
-				    uint32_t *brg_mask,
+static void socfpga_s2f_bridge_mask(uint32_t mask, uint32_t *brg_mask,
 				    uint32_t *noc_mask)
 {
 	*brg_mask = 0;
@@ -146,11 +137,9 @@ static void socfpga_s2f_bridge_mask(uint32_t mask,
 	}
 }
 
-static void socfpga_f2s_bridge_mask(uint32_t mask,
-				    uint32_t *brg_mask,
+static void socfpga_f2s_bridge_mask(uint32_t mask, uint32_t *brg_mask,
 				    uint32_t *f2s_idlereq,
-				    uint32_t *f2s_force_drain,
-				    uint32_t *f2s_en,
+				    uint32_t *f2s_force_drain, uint32_t *f2s_en,
 				    uint32_t *f2s_idleack,
 				    uint32_t *f2s_respempty,
 				    uint32_t *f2s_cmdidle)
@@ -263,8 +252,8 @@ int socfpga_bridges_reset(uint32_t mask)
 
 			/* Wait for bridge to idle status */
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-					RSTMGR_HDSKACK_S2F_FLUSH,
-					RSTMGR_HDSKACK_S2F_FLUSH, 300);
+					       RSTMGR_HDSKACK_S2F_FLUSH,
+					       RSTMGR_HDSKACK_S2F_FLUSH, 300);
 		}
 
 		if (mask & LWHPS2FPGA_MASK) {
@@ -274,8 +263,8 @@ int socfpga_bridges_reset(uint32_t mask)
 
 			/* Wait for bridge to idle status */
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-					RSTMGR_HDSKACK_LWS2F_FLUSH,
-					RSTMGR_HDSKACK_LWS2F_FLUSH, 300);
+					       RSTMGR_HDSKACK_LWS2F_FLUSH,
+					       RSTMGR_HDSKACK_LWS2F_FLUSH, 300);
 		}
 
 		if (ret < 0) {
@@ -284,8 +273,7 @@ int socfpga_bridges_reset(uint32_t mask)
 		}
 
 		/* Assert reset to bridge */
-		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-				brg_mask);
+		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST), brg_mask);
 
 		/* Clear idle requests to bridge */
 		if (mask & SOC2FPGA_MASK) {
@@ -303,21 +291,19 @@ int socfpga_bridges_reset(uint32_t mask)
 	}
 
 	/* Reset f2s bridge */
-	socfpga_f2s_bridge_mask(mask, &brg_mask, &f2s_idlereq,
-					&f2s_force_drain, &f2s_en,
-					&f2s_idleack, &f2s_respempty,
-					&f2s_cmdidle);
+	socfpga_f2s_bridge_mask(mask, &brg_mask, &f2s_idlereq, &f2s_force_drain,
+				&f2s_en, &f2s_idleack, &f2s_respempty,
+				&f2s_cmdidle);
 
 	if (brg_mask) {
-		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKEN),
-				RSTMGR_HDSKEN_FPGAHSEN);
+		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKEN), RSTMGR_HDSKEN_FPGAHSEN);
 
 		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKREQ),
 				RSTMGR_HDSKREQ_FPGAHSREQ);
 
 		ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-				RSTMGR_HDSKACK_FPGAHSREQ,
-				RSTMGR_HDSKACK_FPGAHSREQ, 300);
+				       RSTMGR_HDSKACK_FPGAHSREQ,
+				       RSTMGR_HDSKACK_FPGAHSREQ, 300);
 
 		if (ret < 0) {
 			ERROR("F2S Bridge disable: Timeout waiting for idle req\n");
@@ -337,8 +323,8 @@ int socfpga_bridges_reset(uint32_t mask)
 			/* Read response queue status to ensure it is empty */
 			uint32_t idle_status;
 
-			idle_status = mmio_read_32(SOCFPGA_F2SDRAMMGR(
-				SIDEBANDMGR_FLAGINSTATUS0));
+			idle_status = mmio_read_32(
+				SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGINSTATUS0));
 			if (idle_status & f2s_respempty) {
 				idle_status = mmio_read_32(SOCFPGA_F2SDRAMMGR(
 					SIDEBANDMGR_FLAGINSTATUS0));
@@ -350,8 +336,7 @@ int socfpga_bridges_reset(uint32_t mask)
 		} while (timeout-- > 0);
 
 		/* Assert reset to f2s bridge */
-		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-				brg_mask);
+		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST), brg_mask);
 
 		/* Clear idle request to FPGA */
 		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
@@ -366,21 +351,22 @@ int socfpga_bridges_reset(uint32_t mask)
 
 		/* Enable f2s bridge */
 		mmio_clrbits_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGOUTSET0),
-			f2s_idlereq);
+				f2s_idlereq);
 
-		ret = poll_idle_status(SOCFPGA_F2SDRAMMGR(
-			SIDEBANDMGR_FLAGINSTATUS0), f2s_idleack, 0, 300);
+		ret = poll_idle_status(
+			SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGINSTATUS0),
+			f2s_idleack, 0, 300);
 		if (ret < 0) {
 			ERROR("F2S bridge enable: Timeout waiting for idle ack");
 			assert(false);
 		}
 
 		mmio_clrbits_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGOUTSET0),
-			f2s_force_drain);
+				f2s_force_drain);
 		udelay(5);
 
 		mmio_setbits_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGOUTSET0),
-			f2s_en);
+				f2s_en);
 		udelay(5);
 	}
 
@@ -404,23 +390,24 @@ int socfpga_bridges_enable(uint32_t mask)
 	uint32_t brg_lst = 0;
 #endif
 
-/**************** SOC2FPGA ****************/
+	/**************** SOC2FPGA ****************/
 
 	/* Enable s2f bridge */
 	socfpga_s2f_bridge_mask(mask, &brg_mask, &noc_mask);
 #if PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX5
 	brg_lst = mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST));
-	if ((brg_mask & RSTMGR_BRGMODRSTMASK_SOC2FPGA)
-		&& ((brg_lst & RSTMGR_BRGMODRSTMASK_SOC2FPGA) != 0)) {
+	if ((brg_mask & RSTMGR_BRGMODRSTMASK_SOC2FPGA) &&
+	    ((brg_lst & RSTMGR_BRGMODRSTMASK_SOC2FPGA) != 0)) {
 		/*
 		 * To request handshake
 		 * Write Reset Manager hdskreq[soc2fpga_flush_req] = 1
 		 */
 		VERBOSE("Set S2F hdskreq ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKREQ),
-				((~(brg_lst) << 9) & (RSTMGR_HDSKREQ_LWSOC2FPGAREQ
-				| RSTMGR_HDSKREQ_SOC2FPGAREQ))
-				| (RSTMGR_HDSKREQ_SOC2FPGAREQ));
+				((~(brg_lst) << 9) &
+				 (RSTMGR_HDSKREQ_LWSOC2FPGAREQ |
+				  RSTMGR_HDSKREQ_SOC2FPGAREQ)) |
+					(RSTMGR_HDSKREQ_SOC2FPGAREQ));
 
 		udelay(1000);
 
@@ -428,11 +415,11 @@ int socfpga_bridges_enable(uint32_t mask)
 		 * To poll idle status
 		 * Read Reset Manager hdskack[soc2fpga] = 1
 		 */
-		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST))
-				& RSTMGR_BRGMODRST_SOC2FPGA) == 0x00) {
+		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) &
+		     RSTMGR_BRGMODRST_SOC2FPGA) == 0x00) {
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-				RSTMGR_HDSKREQ_SOC2FPGAREQ, RSTMGR_HDSKREQ_SOC2FPGAREQ,
-				300);
+					       RSTMGR_HDSKREQ_SOC2FPGAREQ,
+					       RSTMGR_HDSKREQ_SOC2FPGAREQ, 300);
 		}
 
 		udelay(1000);
@@ -447,7 +434,7 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Assert S2F ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-		(~brg_lst & 0x3) | RSTMGR_BRGMODRST_SOC2FPGA);
+				(~brg_lst & 0x3) | RSTMGR_BRGMODRST_SOC2FPGA);
 
 		udelay(1000);
 
@@ -457,9 +444,10 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Clear S2F hdskreq ...\n");
 		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
-				((~(brg_lst) << 9) & (RSTMGR_HDSKREQ_LWSOC2FPGAREQ
-				| RSTMGR_HDSKREQ_SOC2FPGAREQ))
-				| (RSTMGR_HDSKREQ_SOC2FPGAREQ));
+				((~(brg_lst) << 9) &
+				 (RSTMGR_HDSKREQ_LWSOC2FPGAREQ |
+				  RSTMGR_HDSKREQ_SOC2FPGAREQ)) |
+					(RSTMGR_HDSKREQ_SOC2FPGAREQ));
 
 		udelay(1000);
 
@@ -470,9 +458,10 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Clear S2F hdskack ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKACK),
-				((~(brg_lst) << 9) & (RSTMGR_HDSKREQ_LWSOC2FPGAREQ
-				| RSTMGR_HDSKREQ_SOC2FPGAREQ))
-				| (RSTMGR_HDSKACK_SOC2FPGAACK));
+				((~(brg_lst) << 9) &
+				 (RSTMGR_HDSKREQ_LWSOC2FPGAREQ |
+				  RSTMGR_HDSKREQ_SOC2FPGAREQ)) |
+					(RSTMGR_HDSKACK_SOC2FPGAACK));
 
 		udelay(1000);
 
@@ -482,31 +471,32 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Deassert S2F ...\n");
 		mmio_clrbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-				(~brg_lst & (RSTMGR_BRGMODRST_SOC2FPGA
-				| RSTMGR_BRGMODRST_LWHPS2FPGA))
-				| RSTMGR_BRGMODRST_SOC2FPGA);
+				(~brg_lst & (RSTMGR_BRGMODRST_SOC2FPGA |
+					     RSTMGR_BRGMODRST_LWHPS2FPGA)) |
+					RSTMGR_BRGMODRST_SOC2FPGA);
 
 		/* Set System Manager soc bridge control register[soc2fpga_ready_latency_enable] = 1 */
 		VERBOSE("Set SOC soc2fpga_ready_latency_enable ...\n");
 		mmio_setbits_32(SOCFPGA_SYSMGR(FPGA_BRIDGE_CTRL),
-			SYSMGR_SOC_BRIDGE_CTRL_EN);
+				SYSMGR_SOC_BRIDGE_CTRL_EN);
 	}
 
-/**************** LWSOCFPGA ****************/
+	/**************** LWSOCFPGA ****************/
 
 	/* Enable LWSOC2FPGA bridge */
 	brg_lst = mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST));
-	if ((brg_mask & RSTMGR_BRGMODRSTMASK_LWHPS2FPGA)
-			&& ((brg_lst & RSTMGR_BRGMODRSTMASK_LWHPS2FPGA) != 0)) {
+	if ((brg_mask & RSTMGR_BRGMODRSTMASK_LWHPS2FPGA) &&
+	    ((brg_lst & RSTMGR_BRGMODRSTMASK_LWHPS2FPGA) != 0)) {
 		/*
 		 * To request handshake
 		 * Write Reset Manager hdskreq[lwsoc2fpga_flush_req] = 1
 		 */
 		VERBOSE("Set LWS2F hdskreq ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKREQ),
-				((~(brg_lst) << 9) & (RSTMGR_HDSKREQ_LWSOC2FPGAREQ
-				| RSTMGR_HDSKREQ_SOC2FPGAREQ))
-				| (RSTMGR_HDSKREQ_LWSOC2FPGAREQ));
+				((~(brg_lst) << 9) &
+				 (RSTMGR_HDSKREQ_LWSOC2FPGAREQ |
+				  RSTMGR_HDSKREQ_SOC2FPGAREQ)) |
+					(RSTMGR_HDSKREQ_LWSOC2FPGAREQ));
 
 		udelay(1000);
 
@@ -514,11 +504,12 @@ int socfpga_bridges_enable(uint32_t mask)
 		 * To poll idle status
 		 * Read Reset Manager hdskack[lwsoc2fpga] = 1
 		 */
-		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST))
-				& RSTMGR_BRGMODRST_LWHPS2FPGA) == 0x00) {
+		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) &
+		     RSTMGR_BRGMODRST_LWHPS2FPGA) == 0x00) {
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-				RSTMGR_HDSKREQ_LWSOC2FPGAREQ, RSTMGR_HDSKREQ_LWSOC2FPGAREQ,
-				300);
+					       RSTMGR_HDSKREQ_LWSOC2FPGAREQ,
+					       RSTMGR_HDSKREQ_LWSOC2FPGAREQ,
+					       300);
 		}
 
 		udelay(1000);
@@ -533,9 +524,9 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Assert LWS2F ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-				(~brg_lst & (RSTMGR_BRGMODRST_SOC2FPGA
-				| RSTMGR_BRGMODRST_LWHPS2FPGA))
-				| RSTMGR_BRGMODRST_LWHPS2FPGA);
+				(~brg_lst & (RSTMGR_BRGMODRST_SOC2FPGA |
+					     RSTMGR_BRGMODRST_LWHPS2FPGA)) |
+					RSTMGR_BRGMODRST_LWHPS2FPGA);
 
 		udelay(1000);
 
@@ -545,9 +536,10 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Clear LWS2F hdskreq ...\n");
 		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
-				((~(brg_lst) << 9) & (RSTMGR_HDSKREQ_LWSOC2FPGAREQ
-				| RSTMGR_HDSKREQ_SOC2FPGAREQ))
-				| (RSTMGR_HDSKREQ_LWSOC2FPGAREQ));
+				((~(brg_lst) << 9) &
+				 (RSTMGR_HDSKREQ_LWSOC2FPGAREQ |
+				  RSTMGR_HDSKREQ_SOC2FPGAREQ)) |
+					(RSTMGR_HDSKREQ_LWSOC2FPGAREQ));
 
 		udelay(1000);
 
@@ -558,9 +550,10 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Clear LWS2F hdskack ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKACK),
-				((~(brg_lst) << 9) & (RSTMGR_HDSKREQ_LWSOC2FPGAREQ
-				| RSTMGR_HDSKREQ_SOC2FPGAREQ))
-				| (RSTMGR_HDSKACK_SOC2FPGAACK));
+				((~(brg_lst) << 9) &
+				 (RSTMGR_HDSKREQ_LWSOC2FPGAREQ |
+				  RSTMGR_HDSKREQ_SOC2FPGAREQ)) |
+					(RSTMGR_HDSKACK_SOC2FPGAACK));
 
 		udelay(1000);
 
@@ -570,41 +563,40 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Deassert LWS2F ...\n");
 		mmio_clrbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-				((~brg_lst & (RSTMGR_BRGMODRST_SOC2FPGA
-				| RSTMGR_BRGMODRST_LWHPS2FPGA)))
-				| RSTMGR_BRGMODRST_LWHPS2FPGA);
+				((~brg_lst & (RSTMGR_BRGMODRST_SOC2FPGA |
+					      RSTMGR_BRGMODRST_LWHPS2FPGA))) |
+					RSTMGR_BRGMODRST_LWHPS2FPGA);
 
 		/* Set System Manager lwsoc bridge control register[lwsoc2fpga_ready_latency_enable] = 1 */
 		VERBOSE("Set LWSOC lwsoc2fpga_ready_latency_enable ...\n");
 		mmio_setbits_32(SOCFPGA_SYSMGR(FPGA_BRIDGE_CTRL),
-			SYSMGR_LWSOC_BRIDGE_CTRL_EN);
+				SYSMGR_LWSOC_BRIDGE_CTRL_EN);
 	}
 #else
 	if (brg_mask != 0U) {
 		/* Clear idle request */
-		mmio_setbits_32(SOCFPGA_SYSMGR(NOC_IDLEREQ_CLR),
-				noc_mask);
+		mmio_setbits_32(SOCFPGA_SYSMGR(NOC_IDLEREQ_CLR), noc_mask);
 
 		/* De-assert all bridges */
 		mmio_clrbits_32(SOCFPGA_RSTMGR(BRGMODRST), brg_mask);
 
 		/* Wait until idle ack becomes 0 */
 		ret_hps = poll_idle_status(SOCFPGA_SYSMGR(NOC_IDLEACK),
-				       noc_mask, 0, 1000);
+					   noc_mask, 0, 1000);
 	}
 #endif
 
-/**************** FPGA2SOC ****************/
+	/**************** FPGA2SOC ****************/
 
 	/* Enable f2s bridge */
-	socfpga_f2s_bridge_mask(mask, &brg_mask, &f2s_idlereq,
-				&f2s_force_drain, &f2s_en,
-				&f2s_idleack, &f2s_respempty, &f2s_cmdidle);
+	socfpga_f2s_bridge_mask(mask, &brg_mask, &f2s_idlereq, &f2s_force_drain,
+				&f2s_en, &f2s_idleack, &f2s_respempty,
+				&f2s_cmdidle);
 #if PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX5
 	/* Enable FPGA2SOC bridge */
 
-	if ((brg_mask & RSTMGR_BRGMODRSTMASK_FPGA2SOC)
-		&& ((brg_lst & RSTMGR_BRGMODRSTMASK_FPGA2SOC) != 0)) {
+	if ((brg_mask & RSTMGR_BRGMODRSTMASK_FPGA2SOC) &&
+	    ((brg_lst & RSTMGR_BRGMODRSTMASK_FPGA2SOC) != 0)) {
 		/*
 		 * To deassert reset
 		 * Write Reset Manager brgmodrst[fpga2soc] = 0
@@ -634,13 +626,13 @@ int socfpga_bridges_enable(uint32_t mask)
 		 * Read Reset Manager hdskack[fpgahsack] = 0
 		 */
 		VERBOSE("Get FPGA hdskack(fpgahsack) ...\n");
-		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST))
-				& RSTMGR_BRGMODRST_FPGA2SOC) == 0x00) {
+		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) &
+		     RSTMGR_BRGMODRST_FPGA2SOC) == 0x00) {
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-						RSTMGR_HDSKACK_FPGAHSACK,
-						RSTMGR_HDSKACK_FPGAHSACK_DASRT,
-						1000);
-				}
+					       RSTMGR_HDSKACK_FPGAHSACK,
+					       RSTMGR_HDSKACK_FPGAHSACK_DASRT,
+					       1000);
+		}
 
 		if (ret < 0) {
 			ERROR("F2S bridge fpga handshake fpgahsack: Timeout\n");
@@ -667,12 +659,12 @@ int socfpga_bridges_enable(uint32_t mask)
 		 * Read Reset Manager hdskack[f2s_flush_ack] = 0
 		 */
 		VERBOSE("Get F2SDRAM hdskack(f2s_flush_ack) ...\n");
-		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST))
-				& RSTMGR_BRGMODRST_FPGA2SOC) == 0x00) {
+		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) &
+		     RSTMGR_BRGMODRST_FPGA2SOC) == 0x00) {
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-						RSTMGR_HDSKACK_FPGA2SOCACK,
-						RSTMGR_HDSKACK_FPGA2SOCACK_DASRT,
-						1000);
+					       RSTMGR_HDSKACK_FPGA2SOCACK,
+					       RSTMGR_HDSKACK_FPGA2SOCACK_DASRT,
+					       1000);
 		}
 
 		if (ret < 0) {
@@ -685,11 +677,11 @@ int socfpga_bridges_enable(uint32_t mask)
 				SYSMGR_F2S_BRIDGE_CTRL_EN);
 	}
 
-/**************** FPGA2SDRAM ****************/
+	/**************** FPGA2SDRAM ****************/
 
 	/* Enable FPGA2SDRAM bridge */
-	if ((brg_mask & RSTMGR_BRGMODRSTMASK_F2SDRAM0)
-		&& ((brg_lst & RSTMGR_BRGMODRSTMASK_F2SDRAM0) != 0)) {
+	if ((brg_mask & RSTMGR_BRGMODRSTMASK_F2SDRAM0) &&
+	    ((brg_lst & RSTMGR_BRGMODRSTMASK_F2SDRAM0) != 0)) {
 		/*
 		 * To request handshake
 		 * Write Reset Manager hdsken[fpgahsen] = 1
@@ -702,18 +694,19 @@ int socfpga_bridges_enable(uint32_t mask)
 		 * Write Reset Manager hdskreq[fpgahsreq] = 1
 		 */
 		VERBOSE("Set F2SDRAM hdskreq(fpgahsreq) ...\n");
-		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKREQ), RSTMGR_HDSKREQ_FPGAHSREQ);
+		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKREQ),
+				RSTMGR_HDSKREQ_FPGAHSREQ);
 
 		/*
 		 * To poll idle status
 		 * Read Reset Manager hdskack[fpgahsack] = 1
 		 */
 		VERBOSE("Get F2SDRAM hdskack(fpgahsack) ...\n");
-		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST))
-				& RSTMGR_BRGMODRSTMASK_F2SDRAM0) == 0x00) {
+		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) &
+		     RSTMGR_BRGMODRSTMASK_F2SDRAM0) == 0x00) {
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-				RSTMGR_HDSKACK_FPGAHSACK, RSTMGR_HDSKACK_FPGAHSACK,
-				300);
+					       RSTMGR_HDSKACK_FPGAHSACK,
+					       RSTMGR_HDSKACK_FPGAHSACK, 300);
 		}
 
 		if (ret < 0) {
@@ -726,18 +719,18 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Set F2SDRAM hdskreq(f2sdram_flush_req) ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKREQ),
-			RSTMGR_HDSKREQ_F2SDRAM0REQ);
+				RSTMGR_HDSKREQ_F2SDRAM0REQ);
 
 		/*
 		 * To poll idle status
 		 * Read Reset Manager hdskack[f2sdram_flush_ack] = 1
 		 */
 		VERBOSE("Get F2SDRAM hdskack(f2sdram_flush_ack) ...\n");
-		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST))
-				& RSTMGR_BRGMODRSTMASK_F2SDRAM0) == 0x00) {
+		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) &
+		     RSTMGR_BRGMODRSTMASK_F2SDRAM0) == 0x00) {
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-				RSTMGR_HDSKACK_F2SDRAM0ACK, RSTMGR_HDSKACK_F2SDRAM0ACK,
-				300);
+					       RSTMGR_HDSKACK_F2SDRAM0ACK,
+					       RSTMGR_HDSKACK_F2SDRAM0ACK, 300);
 		}
 
 		if (ret < 0) {
@@ -749,25 +742,28 @@ int socfpga_bridges_enable(uint32_t mask)
 		 * Write Reset Manager hdskreq[fpgahsreq] = 1
 		 */
 		VERBOSE("Clear F2SDRAM hdskreq(fpgahsreq) ...\n");
-		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ), RSTMGR_HDSKREQ_FPGAHSREQ);
+		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
+				RSTMGR_HDSKREQ_FPGAHSREQ);
 
 		/*
 		 * To clear idle request
 		 * Write Reset Manager hdskreq[f2sdram_flush_req] = 1
 		 */
 		VERBOSE("Clear F2SDRAM hdskreq(f2sdram_flush_req) ...\n");
-		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ), RSTMGR_HDSKREQ_F2SDRAM0REQ);
+		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
+				RSTMGR_HDSKREQ_F2SDRAM0REQ);
 
 		/*
 		 * To poll idle status
 		 * Read Reset Manager hdskack[f2sdram_flush_ack] = 0
 		 */
 		VERBOSE("Get F2SDRAM hdskack(f2sdram_flush_ack) ...\n");
-		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST))
-				& RSTMGR_BRGMODRSTMASK_F2SDRAM0) == 0x00) {
+		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) &
+		     RSTMGR_BRGMODRSTMASK_F2SDRAM0) == 0x00) {
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-				RSTMGR_HDSKACK_F2SDRAM0ACK, RSTMGR_HDSKACK_F2SDRAM0ACK_DASRT,
-				300);
+					       RSTMGR_HDSKACK_F2SDRAM0ACK,
+					       RSTMGR_HDSKACK_F2SDRAM0ACK_DASRT,
+					       300);
 		}
 
 		if (ret < 0) {
@@ -779,11 +775,12 @@ int socfpga_bridges_enable(uint32_t mask)
 		 * Read Reset Manager hdskack[fpgahsack] = 0
 		 */
 		VERBOSE("Get F2SDRAM hdskack(fpgahsack) ...\n");
-		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST))
-				& RSTMGR_BRGMODRSTMASK_F2SDRAM0) == 0x00) {
+		if ((mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) &
+		     RSTMGR_BRGMODRSTMASK_F2SDRAM0) == 0x00) {
 			ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-				RSTMGR_HDSKACK_FPGAHSACK, RSTMGR_HDSKACK_FPGAHSACK_DASRT,
-				300);
+					       RSTMGR_HDSKACK_FPGAHSACK,
+					       RSTMGR_HDSKACK_FPGAHSACK_DASRT,
+					       300);
 		}
 
 		if (ret < 0) {
@@ -796,7 +793,7 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Assert F2SDRAM ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-			RSTMGR_BRGMODRST_F2SSDRAM0);
+				RSTMGR_BRGMODRST_F2SSDRAM0);
 
 		udelay(1000);
 
@@ -806,7 +803,7 @@ int socfpga_bridges_enable(uint32_t mask)
 		 */
 		VERBOSE("Deassert F2SDRAM ...\n");
 		mmio_clrbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-			RSTMGR_BRGMODRST_F2SSDRAM0);
+				RSTMGR_BRGMODRST_F2SSDRAM0);
 	}
 #else
 	if (brg_mask != 0U) {
@@ -815,8 +812,9 @@ int socfpga_bridges_enable(uint32_t mask)
 		mmio_setbits_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGOUTCLR0),
 				f2s_idlereq);
 
-		ret = poll_idle_status(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGINSTATUS0),
-				       f2s_idleack, 0, 300);
+		ret = poll_idle_status(
+			SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGINSTATUS0),
+			f2s_idleack, 0, 300);
 
 		if (ret < 0) {
 			ERROR("F2S bridge enable: Timeout idle ack");
@@ -848,9 +846,9 @@ int socfpga_bridge_nongraceful_disable(uint32_t mask)
 	uint32_t f2s_respempty = 0;
 	uint32_t f2s_cmdidle = 0;
 
-	socfpga_f2s_bridge_mask(mask, &brg_mask, &f2s_idlereq,
-				&f2s_force_drain, &f2s_en,
-				&f2s_idleack, &f2s_respempty, &f2s_cmdidle);
+	socfpga_f2s_bridge_mask(mask, &brg_mask, &f2s_idlereq, &f2s_force_drain,
+				&f2s_en, &f2s_idleack, &f2s_respempty,
+				&f2s_cmdidle);
 
 	mmio_setbits_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGOUTSET0),
 			f2s_idlereq);
@@ -865,9 +863,11 @@ int socfpga_bridge_nongraceful_disable(uint32_t mask)
 		/* Read response queue status to ensure it is empty */
 		uint32_t idle_status;
 
-		idle_status = mmio_read_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGINSTATUS0));
+		idle_status = mmio_read_32(
+			SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGINSTATUS0));
 		if ((idle_status & f2s_respempty) != 0U) {
-			idle_status = mmio_read_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGINSTATUS0));
+			idle_status = mmio_read_32(
+				SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGINSTATUS0));
 			if ((idle_status & f2s_respempty) != 0U) {
 				/* No time-out we are good! */
 				ret = 0;
@@ -894,7 +894,7 @@ int socfpga_bridges_disable(uint32_t mask)
 	uint32_t f2s_respempty = 0;
 	uint32_t f2s_cmdidle = 0;
 
-/**************** SOC2FPGA ****************/
+	/**************** SOC2FPGA ****************/
 
 	/* Disable s2f bridge */
 	socfpga_s2f_bridge_mask(mask, &brg_mask, &noc_mask);
@@ -907,15 +907,15 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Set S2F hdskreq ...\n");
 		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
-			RSTMGR_HDSKREQ_SOC2FPGAREQ);
+				RSTMGR_HDSKREQ_SOC2FPGAREQ);
 
 		/*
 		 * To poll idle status
 		 * Read Reset Manager hdskack[soc2fpga] = 0
 		 */
 		ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-			RSTMGR_HDSKACK_SOC2FPGAACK, RSTMGR_HDSKACK_SOC2FPGAACK_DASRT,
-			300);
+				       RSTMGR_HDSKACK_SOC2FPGAACK,
+				       RSTMGR_HDSKACK_SOC2FPGAACK_DASRT, 300);
 
 		if (ret < 0) {
 			ERROR("S2F bridge enable: Timeout hdskack\n");
@@ -927,17 +927,17 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Assert S2F ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-			RSTMGR_BRGMODRST_SOC2FPGA);
+				RSTMGR_BRGMODRST_SOC2FPGA);
 
 		/* Clear System Manager soc bridge control register[soc2fpga_ready_latency_enable] = 1 */
 		VERBOSE("Clear SOC soc2fpga_ready_latency_enable ...\n");
 		mmio_clrbits_32(SOCFPGA_SYSMGR(FPGA_BRIDGE_CTRL),
-			SYSMGR_SOC_BRIDGE_CTRL_EN);
+				SYSMGR_SOC_BRIDGE_CTRL_EN);
 
 		udelay(1000);
 	}
 
-/**************** LWSOCFPGA ****************/
+	/**************** LWSOCFPGA ****************/
 
 	/* Disable LWSOC2FPGA bridge */
 	if (brg_mask & RSTMGR_BRGMODRSTMASK_LWHPS2FPGA) {
@@ -947,15 +947,15 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Set LWS2F hdskreq ...\n");
 		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
-			RSTMGR_HDSKREQ_LWSOC2FPGAREQ);
+				RSTMGR_HDSKREQ_LWSOC2FPGAREQ);
 
 		/*
 		 * To poll idle status
 		 * Read Reset Manager hdskack[lwsoc2fpga] = 0
 		 */
 		ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-			RSTMGR_HDSKACK_LWSOC2FPGAACK, RSTMGR_HDSKACK_LWSOC2FPGAACK_DASRT,
-			300);
+				       RSTMGR_HDSKACK_LWSOC2FPGAACK,
+				       RSTMGR_HDSKACK_LWSOC2FPGAACK_DASRT, 300);
 
 		if (ret < 0) {
 			ERROR("LWS2F bridge enable: Timeout hdskack\n");
@@ -967,30 +967,29 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Assert LWS2F ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-			RSTMGR_BRGMODRST_LWHPS2FPGA);
+				RSTMGR_BRGMODRST_LWHPS2FPGA);
 
 		/* Clear System Manager lwsoc bridge control register[lwsoc2fpga_ready_latency_enable] = 1 */
 		VERBOSE("Clear LWSOC lwsoc2fpga_ready_latency_enable ...\n");
 		mmio_clrbits_32(SOCFPGA_SYSMGR(FPGA_BRIDGE_CTRL),
-			SYSMGR_LWSOC_BRIDGE_CTRL_EN);
+				SYSMGR_LWSOC_BRIDGE_CTRL_EN);
 
 		udelay(1000);
 	}
 #else
 	if (brg_mask != 0U) {
-		mmio_setbits_32(SOCFPGA_SYSMGR(NOC_IDLEREQ_SET),
-				noc_mask);
+		mmio_setbits_32(SOCFPGA_SYSMGR(NOC_IDLEREQ_SET), noc_mask);
 
 		mmio_write_32(SOCFPGA_SYSMGR(NOC_TIMEOUT), 1);
 
-		ret = poll_idle_status(SOCFPGA_SYSMGR(NOC_IDLEACK),
-				       noc_mask, noc_mask, 300);
+		ret = poll_idle_status(SOCFPGA_SYSMGR(NOC_IDLEACK), noc_mask,
+				       noc_mask, 300);
 		if (ret < 0) {
 			ERROR("S2F Bridge disable: Timeout idle ack\n");
 		}
 
-		ret = poll_idle_status(SOCFPGA_SYSMGR(NOC_IDLESTATUS),
-				       noc_mask, noc_mask, 300);
+		ret = poll_idle_status(SOCFPGA_SYSMGR(NOC_IDLESTATUS), noc_mask,
+				       noc_mask, 300);
 		if (ret < 0) {
 			ERROR("S2F Bridge disable: Timeout idle status\n");
 		}
@@ -1001,12 +1000,12 @@ int socfpga_bridges_disable(uint32_t mask)
 	}
 #endif
 
-/**************** FPGA2SOC ****************/
+	/**************** FPGA2SOC ****************/
 
 	/* Disable f2s bridge */
-	socfpga_f2s_bridge_mask(mask, &brg_mask, &f2s_idlereq,
-				&f2s_force_drain, &f2s_en,
-				&f2s_idleack, &f2s_respempty, &f2s_cmdidle);
+	socfpga_f2s_bridge_mask(mask, &brg_mask, &f2s_idlereq, &f2s_force_drain,
+				&f2s_en, &f2s_idleack, &f2s_respempty,
+				&f2s_cmdidle);
 #if PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX5
 	/* Disable FPGA2SOC bridge */
 	if (brg_mask & RSTMGR_BRGMODRSTMASK_FPGA2SOC) {
@@ -1047,9 +1046,8 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Get FPGA hdskack(fpgahsack) ...\n");
 		ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-					RSTMGR_HDSKACK_FPGAHSACK,
-					RSTMGR_HDSKACK_FPGAHSACK,
-					1000);
+				       RSTMGR_HDSKACK_FPGAHSACK,
+				       RSTMGR_HDSKACK_FPGAHSACK, 1000);
 
 		if (ret < 0) {
 			VERBOSE("F2S bridge fpga handshake fpgahsack: Timeout\n");
@@ -1077,9 +1075,8 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Get FPGA hdskack(f2s_flush_ack) ...\n");
 		ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-					RSTMGR_HDSKACK_FPGA2SOCACK,
-					RSTMGR_HDSKACK_F2S_FLUSH,
-					1000);
+				       RSTMGR_HDSKACK_FPGA2SOCACK,
+				       RSTMGR_HDSKACK_F2S_FLUSH, 1000);
 
 		if (ret < 0) {
 			VERBOSE("F2S bridge fpga handshake f2s_flush_ack: Timeout\n");
@@ -1094,7 +1091,7 @@ int socfpga_bridges_disable(uint32_t mask)
 				RSTMGR_BRGMODRST_FPGA2SOC);
 	}
 
-/**************** FPGA2SDRAM ****************/
+	/**************** FPGA2SDRAM ****************/
 
 	/* Disable FPGA2SDRAM bridge */
 	if (brg_mask & RSTMGR_BRGMODRSTMASK_F2SDRAM0) {
@@ -1110,14 +1107,16 @@ int socfpga_bridges_disable(uint32_t mask)
 		 * Write Reset Manager hdskreq[fpgahsreq] = 0
 		 */
 		VERBOSE("Clear F2SDRAM hdskreq(fpgahsreq) ...\n");
-		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ), RSTMGR_HDSKREQ_FPGAHSREQ);
+		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
+				RSTMGR_HDSKREQ_FPGAHSREQ);
 
 		/*
 		 * To clear handshake request
 		 * Write Reset Manager hdskreq[f2sdram_flush_req] = 0
 		 */
 		VERBOSE("Clear F2SDRAM hdskreq(f2sdram_flush_req) ...\n");
-		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ), RSTMGR_HDSKREQ_F2SDRAM0REQ);
+		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
+				RSTMGR_HDSKREQ_F2SDRAM0REQ);
 
 		/*
 		 * To poll idle status
@@ -1125,8 +1124,8 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Get F2SDRAM hdskack(f2sdram_flush_ack) ...\n");
 		ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-			RSTMGR_HDSKACK_F2SDRAM0ACK, RSTMGR_HDSKACK_F2SDRAM0ACK_DASRT,
-			300);
+				       RSTMGR_HDSKACK_F2SDRAM0ACK,
+				       RSTMGR_HDSKACK_F2SDRAM0ACK_DASRT, 300);
 
 		if (ret < 0) {
 			ERROR("F2SDRAM bridge fpga handshake f2sdram_flush_ack: Timeout\n");
@@ -1138,8 +1137,8 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Get F2SDRAM hdskack(fpgahsack) ...\n");
 		ret = poll_idle_status(SOCFPGA_RSTMGR(HDSKACK),
-			RSTMGR_HDSKACK_FPGAHSACK, RSTMGR_HDSKACK_FPGAHSACK_DASRT,
-			300);
+				       RSTMGR_HDSKACK_FPGAHSACK,
+				       RSTMGR_HDSKACK_FPGAHSACK_DASRT, 300);
 
 		if (ret < 0) {
 			ERROR("F2SDRAM bridge fpga handshake fpgahsack: Timeout\n");
@@ -1151,7 +1150,7 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Assert F2SDRAM ...\n");
 		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-			RSTMGR_BRGMODRST_F2SSDRAM0);
+				RSTMGR_BRGMODRST_F2SSDRAM0);
 
 		udelay(1000);
 
@@ -1161,19 +1160,17 @@ int socfpga_bridges_disable(uint32_t mask)
 		 */
 		VERBOSE("Assert F2SDRAM f2s_ready_latency_enable ...\n");
 		mmio_clrbits_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGOUTCLR0),
-			FLAGOUTCLR0_F2SDRAM0_ENABLE);
+				FLAGOUTCLR0_F2SDRAM0_ENABLE);
 	}
 #else
 	if (brg_mask != 0U) {
-
 		if (mmio_read_32(SOCFPGA_RSTMGR(BRGMODRST)) & brg_mask) {
 			/* Bridge cannot be reset twice */
 			return 0;
 		}
 
 		/* Starts the fence and drain traffic from F2SDRAM to MPFE */
-		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKEN),
-				RSTMGR_HDSKEN_FPGAHSEN);
+		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKEN), RSTMGR_HDSKEN_FPGAHSEN);
 		udelay(5);
 		/* Ignoring FPGA ACK as it will time-out */
 		mmio_setbits_32(SOCFPGA_RSTMGR(HDSKREQ),
@@ -1181,7 +1178,8 @@ int socfpga_bridges_disable(uint32_t mask)
 
 		ret = poll_idle_status_by_clkcycles(SOCFPGA_RSTMGR(HDSKACK),
 						    RSTMGR_HDSKACK_FPGAHSREQ,
-						    RSTMGR_HDSKACK_FPGAHSREQ, 1000);
+						    RSTMGR_HDSKACK_FPGAHSREQ,
+						    1000);
 
 		/* DISABLE F2S Bridge */
 		mmio_setbits_32(SOCFPGA_F2SDRAMMGR(SIDEBANDMGR_FLAGOUTCLR0),
@@ -1196,8 +1194,7 @@ int socfpga_bridges_disable(uint32_t mask)
 		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
 				brg_mask & ~RSTMGR_FIELD(BRG, FPGA2SOC));
 #else
-		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST),
-				brg_mask);
+		mmio_setbits_32(SOCFPGA_RSTMGR(BRGMODRST), brg_mask);
 #endif
 		/* Re-enable traffic to SDRAM*/
 		mmio_clrbits_32(SOCFPGA_RSTMGR(HDSKREQ),
@@ -1224,30 +1221,33 @@ int socfpga_cpu_reset_base(unsigned int cpu_id)
 	}
 
 	if (ret == RSTMGR_RET_OK) {
-
 		switch (cpu_id) {
 		case 0:
 			entrypoint = mmio_read_32(SOCFPGA_RSTMGR_CPUBASELOW_0);
-			entrypoint |= mmio_read_32(SOCFPGA_RSTMGR_CPUBASEHIGH_0) << 24;
-		break;
+			entrypoint |= mmio_read_32(SOCFPGA_RSTMGR_CPUBASEHIGH_0)
+				      << 24;
+			break;
 
 		case 1:
 			entrypoint = mmio_read_32(SOCFPGA_RSTMGR_CPUBASELOW_1);
-			entrypoint |= mmio_read_32(SOCFPGA_RSTMGR_CPUBASEHIGH_1) << 24;
-		break;
+			entrypoint |= mmio_read_32(SOCFPGA_RSTMGR_CPUBASEHIGH_1)
+				      << 24;
+			break;
 
 		case 2:
 			entrypoint = mmio_read_32(SOCFPGA_RSTMGR_CPUBASELOW_2);
-			entrypoint |= mmio_read_32(SOCFPGA_RSTMGR_CPUBASEHIGH_2) << 24;
-		break;
+			entrypoint |= mmio_read_32(SOCFPGA_RSTMGR_CPUBASEHIGH_2)
+				      << 24;
+			break;
 
 		case 3:
 			entrypoint = mmio_read_32(SOCFPGA_RSTMGR_CPUBASELOW_3);
-			entrypoint |= mmio_read_32(SOCFPGA_RSTMGR_CPUBASEHIGH_3) << 24;
-		break;
+			entrypoint |= mmio_read_32(SOCFPGA_RSTMGR_CPUBASEHIGH_3)
+				      << 24;
+			break;
 
 		default:
-		break;
+			break;
 		}
 
 		mmio_write_64(PLAT_SEC_ENTRY, entrypoint);
@@ -1265,9 +1265,11 @@ int socfpga_cpurstrelease(unsigned int cpu_id)
 		/* Read response queue status to ensure it is empty */
 		uint32_t cpurstrelease_status;
 
-		cpurstrelease_status = mmio_read_32(SOCFPGA_RSTMGR(CPURSTRELEASE));
+		cpurstrelease_status =
+			mmio_read_32(SOCFPGA_RSTMGR(CPURSTRELEASE));
 
-		if ((cpurstrelease_status & RSTMGR_CPUSTRELEASE_CPUx) == cpu_id) {
+		if ((cpurstrelease_status & RSTMGR_CPUSTRELEASE_CPUx) ==
+		    cpu_id) {
 			return RSTMGR_RET_OK;
 		}
 		udelay(1000);

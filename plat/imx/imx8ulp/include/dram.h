@@ -10,4 +10,3 @@
 void dram_init(void);
 
 #endif /* DRAM_H */
-

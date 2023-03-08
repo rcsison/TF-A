@@ -1,11 +1,13 @@
 /*
- * Copyright (c) 2016-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+#include <plat_private.h>
 #include <platform_def.h>
 
 #include <common/bl_common.h>
@@ -15,8 +17,6 @@
 #include <drivers/generic_delay_timer.h>
 #include <drivers/ti/uart/uart_16550.h>
 #include <lib/mmio.h>
-#include <plat_private.h>
-#include <plat/common/platform.h>
 
 static entry_point_info_t bl32_ep_info;
 static entry_point_info_t bl33_ep_info;
@@ -94,18 +94,11 @@ void bl31_plat_arch_setup(void)
 	plat_cci_init();
 	plat_cci_enable();
 #if USE_COHERENT_MEM
-	plat_configure_mmu_el3(BL_CODE_BASE,
-			       BL_COHERENT_RAM_END - BL_CODE_BASE,
-			       BL_CODE_BASE,
-			       BL_CODE_END,
-			       BL_COHERENT_RAM_BASE,
+	plat_configure_mmu_el3(BL_CODE_BASE, BL_COHERENT_RAM_END - BL_CODE_BASE,
+			       BL_CODE_BASE, BL_CODE_END, BL_COHERENT_RAM_BASE,
 			       BL_COHERENT_RAM_END);
 #else
-	plat_configure_mmu_el3(BL31_START,
-			       BL31_END - BL31_START,
-			       BL_CODE_BASE,
-			       BL_CODE_END,
-			       0,
-			       0);
+	plat_configure_mmu_el3(BL31_START, BL31_END - BL31_START, BL_CODE_BASE,
+			       BL_CODE_END, 0, 0);
 #endif
 }

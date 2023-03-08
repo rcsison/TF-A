@@ -1,17 +1,17 @@
 /*
- * Copyright (c) 2021, ARM Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/arm/common/plat_arm.h>
+
 #include <common/bl_common.h>
 #include <common/desc_image_load.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
-
-#include <plat/arm/common/plat_arm.h>
 
 /*******************************************************************************
  * This function returns the list of executable images

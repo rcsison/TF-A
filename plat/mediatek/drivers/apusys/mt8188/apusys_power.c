@@ -16,16 +16,18 @@
 #include <lib/xlat_tables/xlat_tables_v2.h>
 
 /* Vendor header */
+#include <mtk_mmap_pool.h>
+
 #include "apusys.h"
 #include "apusys_power.h"
 #include "apusys_rv.h"
 #include "apusys_rv_pwr_ctrl.h"
-#include <mtk_mmap_pool.h>
 
 static spinlock_t apu_lock;
 static bool apusys_top_on;
 
-static int apu_poll(uintptr_t reg, uint32_t mask, uint32_t value, uint32_t timeout_us)
+static int apu_poll(uintptr_t reg, uint32_t mask, uint32_t value,
+		    uint32_t timeout_us)
 {
 	uint32_t reg_val, count;
 
@@ -53,31 +55,26 @@ static void apu_backup_restore(enum APU_BACKUP_RESTORE_CTRL ctrl)
 {
 	int i;
 	static struct apu_restore_data apu_restore_data[] = {
-		{ UP_NORMAL_DOMAIN_NS, 0 },
-		{ UP_PRI_DOMAIN_NS, 0 },
-		{ UP_IOMMU_CTRL, 0 },
-		{ UP_CORE0_VABASE0, 0 },
-		{ UP_CORE0_MVABASE0, 0 },
-		{ UP_CORE0_VABASE1, 0 },
-		{ UP_CORE0_MVABASE1, 0 },
-		{ UP_CORE0_VABASE2, 0 },
-		{ UP_CORE0_MVABASE2, 0 },
-		{ UP_CORE0_VABASE3, 0 },
-		{ UP_CORE0_MVABASE3, 0 },
-		{ MD32_SYS_CTRL, 0 },
-		{ MD32_CLK_CTRL, 0 },
-		{ UP_WAKE_HOST_MASK0, 0 }
+		{ UP_NORMAL_DOMAIN_NS, 0 }, { UP_PRI_DOMAIN_NS, 0 },
+		{ UP_IOMMU_CTRL, 0 },	    { UP_CORE0_VABASE0, 0 },
+		{ UP_CORE0_MVABASE0, 0 },   { UP_CORE0_VABASE1, 0 },
+		{ UP_CORE0_MVABASE1, 0 },   { UP_CORE0_VABASE2, 0 },
+		{ UP_CORE0_MVABASE2, 0 },   { UP_CORE0_VABASE3, 0 },
+		{ UP_CORE0_MVABASE3, 0 },   { MD32_SYS_CTRL, 0 },
+		{ MD32_CLK_CTRL, 0 },	    { UP_WAKE_HOST_MASK0, 0 }
 	};
 
 	switch (ctrl) {
 	case APU_CTRL_BACKUP:
 		for (i = 0; i < ARRAY_SIZE(apu_restore_data); i++) {
-			apu_restore_data[i].data = mmio_read_32(apu_restore_data[i].reg);
+			apu_restore_data[i].data =
+				mmio_read_32(apu_restore_data[i].reg);
 		}
 		break;
 	case APU_CTRL_RESTORE:
 		for (i = 0; i < ARRAY_SIZE(apu_restore_data); i++) {
-			mmio_write_32(apu_restore_data[i].reg, apu_restore_data[i].data);
+			mmio_write_32(apu_restore_data[i].reg,
+				      apu_restore_data[i].data);
 		}
 		break;
 	default:
@@ -90,23 +87,31 @@ static void apu_xpu2apusys_d4_slv_en(enum APU_D4_SLV_CTRL en)
 {
 	switch (en) {
 	case D4_SLV_OFF:
-		mmio_setbits_32(BCRM_FMEM_PDN_BASE + INFRA_FMEM_BUS_u_SI21_CTRL_0,
+		mmio_setbits_32(BCRM_FMEM_PDN_BASE +
+					INFRA_FMEM_BUS_u_SI21_CTRL_0,
 				INFRA_FMEM_BUS_u_SI21_CTRL_EN);
-		mmio_setbits_32(BCRM_FMEM_PDN_BASE + INFRA_FMEM_BUS_u_SI22_CTRL_0,
+		mmio_setbits_32(BCRM_FMEM_PDN_BASE +
+					INFRA_FMEM_BUS_u_SI22_CTRL_0,
 				INFRA_FMEM_BUS_u_SI22_CTRL_EN);
-		mmio_setbits_32(BCRM_FMEM_PDN_BASE + INFRA_FMEM_BUS_u_SI11_CTRL_0,
+		mmio_setbits_32(BCRM_FMEM_PDN_BASE +
+					INFRA_FMEM_BUS_u_SI11_CTRL_0,
 				INFRA_FMEM_BUS_u_SI11_CTRL_EN);
-		mmio_setbits_32(BCRM_FMEM_PDN_BASE + INFRA_FMEM_M6M7_BUS_u_SI24_CTRL_0,
+		mmio_setbits_32(BCRM_FMEM_PDN_BASE +
+					INFRA_FMEM_M6M7_BUS_u_SI24_CTRL_0,
 				INFRA_FMEM_M6M7_BUS_u_SI24_CTRL_EN);
 		break;
 	case D4_SLV_ON:
-		mmio_clrbits_32(BCRM_FMEM_PDN_BASE + INFRA_FMEM_BUS_u_SI21_CTRL_0,
+		mmio_clrbits_32(BCRM_FMEM_PDN_BASE +
+					INFRA_FMEM_BUS_u_SI21_CTRL_0,
 				INFRA_FMEM_BUS_u_SI21_CTRL_EN);
-		mmio_clrbits_32(BCRM_FMEM_PDN_BASE + INFRA_FMEM_BUS_u_SI22_CTRL_0,
+		mmio_clrbits_32(BCRM_FMEM_PDN_BASE +
+					INFRA_FMEM_BUS_u_SI22_CTRL_0,
 				INFRA_FMEM_BUS_u_SI22_CTRL_EN);
-		mmio_clrbits_32(BCRM_FMEM_PDN_BASE + INFRA_FMEM_BUS_u_SI11_CTRL_0,
+		mmio_clrbits_32(BCRM_FMEM_PDN_BASE +
+					INFRA_FMEM_BUS_u_SI11_CTRL_0,
 				INFRA_FMEM_BUS_u_SI11_CTRL_EN);
-		mmio_clrbits_32(BCRM_FMEM_PDN_BASE + INFRA_FMEM_M6M7_BUS_u_SI24_CTRL_0,
+		mmio_clrbits_32(BCRM_FMEM_PDN_BASE +
+					INFRA_FMEM_M6M7_BUS_u_SI24_CTRL_0,
 				INFRA_FMEM_M6M7_BUS_u_SI24_CTRL_EN);
 		break;
 	default:
@@ -138,18 +143,20 @@ static int apusys_kernel_apusys_pwr_top_on(void)
 
 	mmio_write_32(APU_RPC_BASE + APU_RPC_TOP_CON, REG_WAKEUP_SET);
 
-	ret = apu_poll(APU_RPC_BASE + APU_RPC_INTF_PWR_RDY,
-		       PWR_RDY, PWR_RDY, APU_TOP_ON_POLLING_TIMEOUT_US);
+	ret = apu_poll(APU_RPC_BASE + APU_RPC_INTF_PWR_RDY, PWR_RDY, PWR_RDY,
+		       APU_TOP_ON_POLLING_TIMEOUT_US);
 	if (ret != 0) {
-		ERROR(MODULE_TAG "%s polling RPC RDY timeout, ret %d\n", __func__, ret);
+		ERROR(MODULE_TAG "%s polling RPC RDY timeout, ret %d\n",
+		      __func__, ret);
 		spin_unlock(&apu_lock);
 		return ret;
 	}
 
-	ret = apu_poll(APU_RPC_BASE + APU_RPC_STATUS,
-		       RPC_STATUS_RDY, RPC_STATUS_RDY, APU_TOP_ON_POLLING_TIMEOUT_US);
+	ret = apu_poll(APU_RPC_BASE + APU_RPC_STATUS, RPC_STATUS_RDY,
+		       RPC_STATUS_RDY, APU_TOP_ON_POLLING_TIMEOUT_US);
 	if (ret != 0) {
-		ERROR(MODULE_TAG "%s polling ARE FSM timeout, ret %d\n", __func__, ret);
+		ERROR(MODULE_TAG "%s polling ARE FSM timeout, ret %d\n",
+		      __func__, ret);
 		spin_unlock(&apu_lock);
 		return ret;
 	}
@@ -208,10 +215,11 @@ static int apusys_kernel_apusys_pwr_top_off(void)
 		apu_sleep_rpc_rcx();
 	}
 
-	ret = apu_poll(APU_RPC_BASE + APU_RPC_INTF_PWR_RDY,
-		       PWR_RDY, PWR_OFF, APU_TOP_OFF_POLLING_TIMEOUT_US);
+	ret = apu_poll(APU_RPC_BASE + APU_RPC_INTF_PWR_RDY, PWR_RDY, PWR_OFF,
+		       APU_TOP_OFF_POLLING_TIMEOUT_US);
 	if (ret != 0) {
-		ERROR(MODULE_TAG "%s timeout to wait RPC sleep (val:%d), ret %d\n",
+		ERROR(MODULE_TAG
+		      "%s timeout to wait RPC sleep (val:%d), ret %d\n",
 		      __func__, APU_TOP_OFF_POLLING_TIMEOUT_US, ret);
 		spin_unlock(&apu_lock);
 		return ret;
@@ -263,39 +271,32 @@ static void get_pll_pcw(const uint32_t clk_rate, uint32_t *r1, uint32_t *r2)
 
 static void apu_pll_init(void)
 {
-	const uint32_t pll_hfctl_cfg[PLL_NUM] = {
-		PLL4HPLL_FHCTL0_CFG,
-		PLL4HPLL_FHCTL1_CFG,
-		PLL4HPLL_FHCTL2_CFG,
-		PLL4HPLL_FHCTL3_CFG
-	};
-	const uint32_t pll_con1[PLL_NUM] = {
-		PLL4H_PLL1_CON1,
-		PLL4H_PLL2_CON1,
-		PLL4H_PLL3_CON1,
-		PLL4H_PLL4_CON1
-	};
-	const uint32_t pll_fhctl_dds[PLL_NUM] = {
-		PLL4HPLL_FHCTL0_DDS,
-		PLL4HPLL_FHCTL1_DDS,
-		PLL4HPLL_FHCTL2_DDS,
-		PLL4HPLL_FHCTL3_DDS
-	};
-	const uint32_t pll_freq_out[PLL_NUM] = {
-		APUPLL0_DEFAULT_FREQ,
-		APUPLL1_DEFAULT_FREQ,
-		APUPLL2_DEFAULT_FREQ,
-		APUPLL3_DEFAULT_FREQ
-	};
+	const uint32_t pll_hfctl_cfg[PLL_NUM] = { PLL4HPLL_FHCTL0_CFG,
+						  PLL4HPLL_FHCTL1_CFG,
+						  PLL4HPLL_FHCTL2_CFG,
+						  PLL4HPLL_FHCTL3_CFG };
+	const uint32_t pll_con1[PLL_NUM] = { PLL4H_PLL1_CON1, PLL4H_PLL2_CON1,
+					     PLL4H_PLL3_CON1, PLL4H_PLL4_CON1 };
+	const uint32_t pll_fhctl_dds[PLL_NUM] = { PLL4HPLL_FHCTL0_DDS,
+						  PLL4HPLL_FHCTL1_DDS,
+						  PLL4HPLL_FHCTL2_DDS,
+						  PLL4HPLL_FHCTL3_DDS };
+	const uint32_t pll_freq_out[PLL_NUM] = { APUPLL0_DEFAULT_FREQ,
+						 APUPLL1_DEFAULT_FREQ,
+						 APUPLL2_DEFAULT_FREQ,
+						 APUPLL3_DEFAULT_FREQ };
 	uint32_t pcw_val, posdiv_val;
 	int pll_idx;
 
-	mmio_setbits_32(APU_PLL_BASE + PLL4HPLL_FHCTL_RST_CON, PLL4H_PLL_HP_SWRSTB);
+	mmio_setbits_32(APU_PLL_BASE + PLL4HPLL_FHCTL_RST_CON,
+			PLL4H_PLL_HP_SWRSTB);
 	mmio_setbits_32(APU_PLL_BASE + PLL4HPLL_FHCTL_HP_EN, PLL4H_PLL_HP_EN);
-	mmio_setbits_32(APU_PLL_BASE + PLL4HPLL_FHCTL_CLK_CON, PLL4H_PLL_HP_CLKEN);
+	mmio_setbits_32(APU_PLL_BASE + PLL4HPLL_FHCTL_CLK_CON,
+			PLL4H_PLL_HP_CLKEN);
 
 	for (pll_idx = 0; pll_idx < PLL_NUM; pll_idx++) {
-		mmio_setbits_32(APU_PLL_BASE + pll_hfctl_cfg[pll_idx], (FHCTL0_EN | SFSTR0_EN));
+		mmio_setbits_32(APU_PLL_BASE + pll_hfctl_cfg[pll_idx],
+				(FHCTL0_EN | SFSTR0_EN));
 
 		posdiv_val = 0;
 		pcw_val = 0;
@@ -364,31 +365,30 @@ static void apu_pcu_init(void)
 		      ((vapu_en_offset << BUCK_OFFSET_SFT) + BUCK_OFF_CMD));
 	mmio_write_32(APU_PCU_BASE + APU_PCU_BUCK_OFF_DAT0_H, CMD_OP);
 
-	mmio_write_32(APU_PCU_BASE + APU_PCU_BUCK_OFF_DAT1_L,
-		      ((vapu_sram_en_offset << BUCK_OFFSET_SFT) + BUCK_OFF_CMD));
+	mmio_write_32(
+		APU_PCU_BASE + APU_PCU_BUCK_OFF_DAT1_L,
+		((vapu_sram_en_offset << BUCK_OFFSET_SFT) + BUCK_OFF_CMD));
 	mmio_write_32(APU_PCU_BASE + APU_PCU_BUCK_OFF_DAT1_H, CMD_OP);
 
-	mmio_write_32(APU_PCU_BASE + APU_PCU_BUCK_ON_SLE0, APU_PCU_BUCK_ON_SETTLE_TIME);
-	mmio_write_32(APU_PCU_BASE + APU_PCU_BUCK_ON_SLE1, APU_PCU_BUCK_ON_SETTLE_TIME);
+	mmio_write_32(APU_PCU_BASE + APU_PCU_BUCK_ON_SLE0,
+		      APU_PCU_BUCK_ON_SETTLE_TIME);
+	mmio_write_32(APU_PCU_BASE + APU_PCU_BUCK_ON_SLE1,
+		      APU_PCU_BUCK_ON_SETTLE_TIME);
 }
 
 static void apu_rpclite_init(void)
 {
 	const uint32_t sleep_type_offset[] = {
-		APU_RPC_SW_TYPE2,
-		APU_RPC_SW_TYPE3,
-		APU_RPC_SW_TYPE4,
-		APU_RPC_SW_TYPE5,
-		APU_RPC_SW_TYPE6,
-		APU_RPC_SW_TYPE7,
-		APU_RPC_SW_TYPE8,
-		APU_RPC_SW_TYPE9
+		APU_RPC_SW_TYPE2, APU_RPC_SW_TYPE3, APU_RPC_SW_TYPE4,
+		APU_RPC_SW_TYPE5, APU_RPC_SW_TYPE6, APU_RPC_SW_TYPE7,
+		APU_RPC_SW_TYPE8, APU_RPC_SW_TYPE9
 	};
 	int ofs_arr_size = ARRAY_SIZE(sleep_type_offset);
 	int ofs_idx;
 
-	for (ofs_idx = 0 ; ofs_idx < ofs_arr_size ; ofs_idx++) {
-		mmio_clrbits_32(APU_ACX0_RPC_LITE_BASE + sleep_type_offset[ofs_idx],
+	for (ofs_idx = 0; ofs_idx < ofs_arr_size; ofs_idx++) {
+		mmio_clrbits_32(APU_ACX0_RPC_LITE_BASE +
+					sleep_type_offset[ofs_idx],
 				SW_TYPE);
 	}
 
@@ -406,37 +406,43 @@ static int apu_are_init(void)
 {
 	int ret;
 	int are_id = 0;
-	const uint32_t are_base[APU_ARE_NUM] = { APU_ARE0_BASE, APU_ARE1_BASE, APU_ARE2_BASE };
-	const uint32_t are_entry2_cfg_l[APU_ARE_NUM] = {
-		ARE0_ENTRY2_CFG_L,
-		ARE1_ENTRY2_CFG_L,
-		ARE2_ENTRY2_CFG_L
-	};
+	const uint32_t are_base[APU_ARE_NUM] = { APU_ARE0_BASE, APU_ARE1_BASE,
+						 APU_ARE2_BASE };
+	const uint32_t are_entry2_cfg_l[APU_ARE_NUM] = { ARE0_ENTRY2_CFG_L,
+							 ARE1_ENTRY2_CFG_L,
+							 ARE2_ENTRY2_CFG_L };
 
 	mmio_setbits_32(APU_AO_CTL_BASE + CSR_DUMMY_0_ADDR, VCORE_ARE_REQ);
 
-	ret = apu_poll(APU_ARE2_BASE + APU_ARE_GLO_FSM, ARE_GLO_FSM_IDLE, ARE_GLO_FSM_IDLE,
-		       APU_ARE_POLLING_TIMEOUT_US);
+	ret = apu_poll(APU_ARE2_BASE + APU_ARE_GLO_FSM, ARE_GLO_FSM_IDLE,
+		       ARE_GLO_FSM_IDLE, APU_ARE_POLLING_TIMEOUT_US);
 	if (ret != 0) {
-		ERROR(MODULE_TAG "[%s][%d] ARE init timeout\n",
-		      __func__, __LINE__);
+		ERROR(MODULE_TAG "[%s][%d] ARE init timeout\n", __func__,
+		      __LINE__);
 		return ret;
 	}
 
 	for (are_id = APU_ARE0; are_id < APU_ARE_NUM; are_id++) {
-		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY0_SRAM_H, ARE_ENTRY0_SRAM_H_INIT);
-		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY0_SRAM_L, ARE_ENTRY0_SRAM_L_INIT);
+		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY0_SRAM_H,
+			      ARE_ENTRY0_SRAM_H_INIT);
+		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY0_SRAM_L,
+			      ARE_ENTRY0_SRAM_L_INIT);
 
-		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY1_SRAM_H, ARE_ENTRY1_SRAM_H_INIT);
-		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY1_SRAM_L, ARE_ENTRY1_SRAM_L_INIT);
+		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY1_SRAM_H,
+			      ARE_ENTRY1_SRAM_H_INIT);
+		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY1_SRAM_L,
+			      ARE_ENTRY1_SRAM_L_INIT);
 
-		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY2_SRAM_H, ARE_ENTRY_CFG_H);
-		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY2_SRAM_L, are_entry2_cfg_l[are_id]);
+		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY2_SRAM_H,
+			      ARE_ENTRY_CFG_H);
+		mmio_write_32(are_base[are_id] + APU_ARE_ENTRY2_SRAM_L,
+			      are_entry2_cfg_l[are_id]);
 
 		mmio_read_32(are_base[are_id] + APU_ARE_ENTRY2_SRAM_H);
 		mmio_read_32(are_base[are_id] + APU_ARE_ENTRY2_SRAM_L);
 
-		mmio_write_32(are_base[are_id] + APU_ARE_INI_CTRL, ARE_CONFG_INI);
+		mmio_write_32(are_base[are_id] + APU_ARE_INI_CTRL,
+			      ARE_CONFG_INI);
 	}
 
 	return ret;

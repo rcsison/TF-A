@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -21,7 +21,7 @@ void mpam_enable_per_world(per_world_context_t *per_world_ctx)
 	 */
 	mpam3_el3 = per_world_ctx->ctx_mpam3_el3;
 	mpam3_el3 = (mpam3_el3 | MPAM3_EL3_MPAMEN_BIT) &
-				~(MPAM3_EL3_TRAPLOWER_BIT);
+		    ~(MPAM3_EL3_TRAPLOWER_BIT);
 
 	per_world_ctx->ctx_mpam3_el3 = mpam3_el3;
 }
@@ -37,5 +37,4 @@ void mpam_init_el2_unused(void)
 	if ((read_mpamidr_el1() & MPAMIDR_HAS_HCR_BIT) != 0U) {
 		write_mpamhcr_el2(0ULL);
 	}
-
 }

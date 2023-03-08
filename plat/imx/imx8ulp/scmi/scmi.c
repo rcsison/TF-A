@@ -6,14 +6,14 @@
 #include <assert.h>
 #include <stdint.h>
 
+#include <platform_def.h>
+
 #include <drivers/scmi-msg.h>
 #include <drivers/scmi.h>
 
-#include <platform_def.h>
-
-#define SMT_BUFFER_BASE		0x2201f000
-#define SMT_BUFFER0_BASE	SMT_BUFFER_BASE
-#define SMT_BUFFER1_BASE	(SMT_BUFFER_BASE + 0x200)
+#define SMT_BUFFER_BASE 0x2201f000
+#define SMT_BUFFER0_BASE SMT_BUFFER_BASE
+#define SMT_BUFFER1_BASE (SMT_BUFFER_BASE + 0x200)
 
 static struct scmi_msg_channel scmi_channel[] = {
 	[0] = {
@@ -44,8 +44,7 @@ const char *plat_scmi_sub_vendor_name(void)
 
 /* Currently supporting Clocks and Reset Domains */
 static const uint8_t plat_protocol_list[] = {
-	SCMI_PROTOCOL_ID_POWER_DOMAIN,
-	SCMI_PROTOCOL_ID_SENSOR,
+	SCMI_PROTOCOL_ID_POWER_DOMAIN, SCMI_PROTOCOL_ID_SENSOR,
 	0U /* Null termination */
 };
 

@@ -1,21 +1,20 @@
 /*
- * Copyright (c) 2015-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/platform.h>
 #include <platform_def.h>
 
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
+#include <drivers/generic_delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_mmu_helpers.h>
 #include <lib/xlat_tables/xlat_tables_defs.h>
-#include <drivers/generic_delay_timer.h>
-#include <plat/common/platform.h>
-
 #include <rpi_shared.h>
 
 /* Data structure which holds the extents of the trusted SRAM for BL1 */
@@ -61,13 +60,13 @@ void bl1_early_platform_setup(void)
 void bl1_plat_arch_setup(void)
 {
 	rpi3_setup_page_tables(bl1_tzram_layout.total_base,
-			       bl1_tzram_layout.total_size,
-			       BL_CODE_BASE, BL1_CODE_END,
-			       BL1_RO_DATA_BASE, BL1_RO_DATA_END
+			       bl1_tzram_layout.total_size, BL_CODE_BASE,
+			       BL1_CODE_END, BL1_RO_DATA_BASE, BL1_RO_DATA_END
 #if USE_COHERENT_MEM
-			       , BL_COHERENT_RAM_BASE, BL_COHERENT_RAM_END
+			       ,
+			       BL_COHERENT_RAM_BASE, BL_COHERENT_RAM_END
 #endif
-			      );
+	);
 
 	enable_mmu_el3(0);
 }

@@ -7,13 +7,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include <common/debug.h>
-
-#include <ddrphy_phyinit.h>
-
-#include <lib/mmio.h>
-
 #include <platform_def.h>
+
+#include <common/debug.h>
+#include <ddrphy_phyinit.h>
+#include <lib/mmio.h>
 
 /*
  * This function loads the training firmware IMEM image into the PHY.
@@ -36,7 +34,9 @@ void ddrphy_phyinit_d_loadimem(void)
 
 	/* Set memresetl to avoid glitch on BP_MemReset_L during training */
 	memresetl = CSR_PROTECTMEMRESET_MASK;
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_MEMRESETL_ADDR))), memresetl);
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TMASTER | CSR_MEMRESETL_ADDR))),
+		      memresetl);
 
 	ptr32 = (uint32_t *)(STM32MP_DDR_FW_BASE + STM32MP_DDR_FW_IMEM_OFFSET);
 	ddrphy_phyinit_writeoutmem(ptr32, IMEM_ST_ADDR, IMEM_SIZE);

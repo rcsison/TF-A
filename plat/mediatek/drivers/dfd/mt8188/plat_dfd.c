@@ -3,11 +3,12 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
+#include <plat_dfd.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
-#include <lib/mmio.h>
 #include <dfd.h>
-#include <plat_dfd.h>
+#include <lib/mmio.h>
 
 static uint64_t dfd_cache_dump;
 static bool dfd_enabled;

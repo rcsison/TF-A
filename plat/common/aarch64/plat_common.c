@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2014-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2014-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -14,8 +14,9 @@
 #if ENABLE_FEAT_RAS
 #include <lib/extensions/ras.h>
 #endif
-#include <lib/xlat_tables/xlat_mmu_helpers.h>
 #include <plat/common/platform.h>
+
+#include <lib/xlat_tables/xlat_mmu_helpers.h>
 
 /* Pointer and function to register platform function to load alernate images */
 const struct plat_try_images_ops *plat_try_img_ops;
@@ -63,7 +64,8 @@ unsigned int platform_core_pos_helper(unsigned long mpidr)
  */
 void plat_sdei_handle_masked_trigger(uint64_t mpidr, unsigned int intr)
 {
-	WARN("Spurious SDEI interrupt %u on masked PE %" PRIx64 "\n", intr, mpidr);
+	WARN("Spurious SDEI interrupt %u on masked PE %" PRIx64 "\n", intr,
+	     mpidr);
 }
 
 /*
@@ -103,12 +105,13 @@ const char *get_el_str(unsigned int el)
 
 #if FFH_SUPPORT
 /* Handler for External Aborts from lower EL including RAS errors */
-void plat_default_ea_handler(unsigned int ea_reason, uint64_t syndrome, void *cookie,
-		void *handle, uint64_t flags)
+void plat_default_ea_handler(unsigned int ea_reason, uint64_t syndrome,
+			     void *cookie, void *handle, uint64_t flags)
 {
 #if ENABLE_FEAT_RAS
 	/* Call RAS EA handler */
-	int handled = ras_ea_handler(ea_reason, syndrome, cookie, handle, flags);
+	int handled =
+		ras_ea_handler(ea_reason, syndrome, cookie, handle, flags);
 	if (handled != 0)
 		return;
 #endif
@@ -116,8 +119,9 @@ void plat_default_ea_handler(unsigned int ea_reason, uint64_t syndrome, void *co
 
 	ERROR_NL();
 	ERROR("Unhandled External Abort received on 0x%lx from %s\n",
-		read_mpidr_el1(), get_el_str(level));
-	ERROR("exception reason=%u syndrome=0x%" PRIx64 "\n", ea_reason, syndrome);
+	      read_mpidr_el1(), get_el_str(level));
+	ERROR("exception reason=%u syndrome=0x%" PRIx64 "\n", ea_reason,
+	      syndrome);
 
 	/* We reached here due to a panic from a lower EL and assuming this is the default
 	 * platform registered handler that we could call on a lower EL panic.

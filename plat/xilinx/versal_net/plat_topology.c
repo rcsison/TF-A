@@ -1,16 +1,16 @@
 /*
- * Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2018-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
 #include <plat/common/platform.h>
-
 #include <plat_private.h>
 #include <platform_def.h>
+
+#include <common/debug.h>
 
 static const uint8_t plat_power_domain_tree_desc[] = {
 	/* Number of root nodes */
@@ -60,7 +60,8 @@ int32_t plat_core_pos_by_mpidr(u_register_t mpidr)
 	if (cpu_id >= PLATFORM_CORE_COUNT_PER_CLUSTER) {
 		ret = E_INVALID_CORE_COUNT;
 	} else {
-		ret = (int32_t)(cpu_id + (cluster_id * PLATFORM_CORE_COUNT_PER_CLUSTER));
+		ret = (int32_t)(cpu_id +
+				(cluster_id * PLATFORM_CORE_COUNT_PER_CLUSTER));
 	}
 
 exit_label:

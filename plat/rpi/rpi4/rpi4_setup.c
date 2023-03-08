@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -11,7 +11,6 @@
 #include <arch_helpers.h>
 #include <common/fdt_fixup.h>
 #include <common/fdt_wrappers.h>
-
 #include <rpi_shared.h>
 
 /*
@@ -47,7 +46,8 @@ static void remove_spintable_memreserve(void *dtb)
 			fdt_del_mem_rsv(dtb, i);
 			return;
 		}
-		WARN("Keeping unknown /memreserve/ region at 0, size: %" PRId64 "\n",
+		WARN("Keeping unknown /memreserve/ region at 0, size: %" PRId64
+		     "\n",
 		     size);
 	}
 }
@@ -87,9 +87,9 @@ static void rpi4_prepare_dtb(void)
 		WARN("Failed to add reserved memory nodes to DT.\n");
 
 	offs = fdt_node_offset_by_compatible(dtb, 0, "arm,gic-400");
-	gic_int_prop[0] = cpu_to_fdt32(1);		// PPI
-	gic_int_prop[1] = cpu_to_fdt32(9);		// PPI #9
-	gic_int_prop[2] = cpu_to_fdt32(0x0f04);		// all cores, level high
+	gic_int_prop[0] = cpu_to_fdt32(1); // PPI
+	gic_int_prop[1] = cpu_to_fdt32(9); // PPI #9
+	gic_int_prop[2] = cpu_to_fdt32(0x0f04); // all cores, level high
 	fdt_setprop(dtb, offs, "interrupts", gic_int_prop, 12);
 
 	offs = fdt_path_offset(dtb, "/chosen");

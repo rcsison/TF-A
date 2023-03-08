@@ -6,6 +6,10 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat_private.h>
+#include <platform.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
@@ -13,11 +17,7 @@
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_compat.h>
-#include <platform.h>
-#include <platform_def.h>
 #include <pmu.h>
-
-#include <plat_private.h>
 #include <rk3576_clk.h>
 #include <secure.h>
 #include <soc.h>
@@ -63,12 +63,15 @@ static void print_glb_reset_status(void)
 	uint32_t glb_rst_st = 0, warm_boot = 0;
 
 	/* clear CRU_GLB_RST_ST_NCLR if cold boot */
-	if (mmio_read_32(PMU0_GRF_BASE + PMU0GRF_OS_REG(17)) == WARM_BOOT_MAGIC) {
+	if (mmio_read_32(PMU0_GRF_BASE + PMU0GRF_OS_REG(17)) ==
+	    WARM_BOOT_MAGIC) {
 		/* ignore npu_wdt*/
-		glb_rst_st = mmio_read_32(CRU_BASE + CRU_GLB_RST_ST_NCLR) & VALID_GLB_RST_MSK;
+		glb_rst_st = mmio_read_32(CRU_BASE + CRU_GLB_RST_ST_NCLR) &
+			     VALID_GLB_RST_MSK;
 		warm_boot = 1;
 	} else {
-		mmio_write_32(PMU0_GRF_BASE + PMU0GRF_OS_REG(17), WARM_BOOT_MAGIC);
+		mmio_write_32(PMU0_GRF_BASE + PMU0GRF_OS_REG(17),
+			      WARM_BOOT_MAGIC);
 	}
 
 	clear_glb_reset_status();

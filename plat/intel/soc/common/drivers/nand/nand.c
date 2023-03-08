@@ -15,10 +15,10 @@
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/utils.h>
-#include "nand.h"
 
 #include "agilex5_pinmux.h"
 #include "combophy/combophy.h"
+#include "nand.h"
 
 /* Pinmux configuration */
 static void nand_pinmux_config(void)

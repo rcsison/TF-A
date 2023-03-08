@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <lib/psci/psci.h>
 #include <plat/common/platform.h>
-
 #include <platform_def.h>
+
+#include <lib/psci/psci.h>
 
 /* 1 cluster, all cores into */
 static const unsigned char stm32mp2_power_domain_tree_desc[] = {

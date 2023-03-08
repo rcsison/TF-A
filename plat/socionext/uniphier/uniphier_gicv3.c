@@ -1,16 +1,16 @@
 /*
- * Copyright (c) 2017-2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
 #include <platform_def.h>
 
-#include <drivers/arm/gicv3.h>
 #include <common/interrupt_props.h>
-#include <plat/common/platform.h>
+#include <drivers/arm/gicv3.h>
 
 #include "uniphier.h"
 

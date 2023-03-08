@@ -47,8 +47,7 @@ size_t rockchip_scmi_clock_count(unsigned int agent_id);
  * @scmi_id: SCMI clock ID
  * Return a rk_scmi_clock_t point
  */
-rk_scmi_clock_t *rockchip_scmi_get_clock(uint32_t agent_id,
-					 uint32_t scmi_id);
+rk_scmi_clock_t *rockchip_scmi_get_clock(uint32_t agent_id, uint32_t scmi_id);
 
 unsigned long clk_scmi_common_get_rate(rk_scmi_clock_t *clock);
 int clk_scmi_common_set_rate(rk_scmi_clock_t *clock, unsigned long rate);

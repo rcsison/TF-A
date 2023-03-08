@@ -9,24 +9,24 @@
 
 #include <assert.h>
 
-#include <arch_helpers.h>
-#include <lib/utils_def.h>
-
-#include <ddrc.h>
 #include <platform_def.h>
 
-#define DDRC_LPDDR4		BIT(5)
-#define DDRC_DDR4		BIT(4)
-#define DDRC_DDR3L		BIT(0)
-#define DDR_TYPE_MASK		U(0x3f)
-#define ACTIVE_RANK_MASK	U(0x3)
-#define DDRC_ACTIVE_ONE_RANK	U(0x1)
-#define DDRC_ACTIVE_TWO_RANK	U(0x2)
+#include <arch_helpers.h>
+#include <ddrc.h>
+#include <lib/utils_def.h>
 
-#define MR12			U(12)
-#define MR14			U(14)
+#define DDRC_LPDDR4 BIT(5)
+#define DDRC_DDR4 BIT(4)
+#define DDRC_DDR3L BIT(0)
+#define DDR_TYPE_MASK U(0x3f)
+#define ACTIVE_RANK_MASK U(0x3)
+#define DDRC_ACTIVE_ONE_RANK U(0x1)
+#define DDRC_ACTIVE_TWO_RANK U(0x2)
 
-#define MAX_FSP_NUM		U(3)
+#define MR12 U(12)
+#define MR14 U(14)
+
+#define MAX_FSP_NUM U(3)
 
 /* reg & config param */
 struct dram_cfg_param {
@@ -79,15 +79,22 @@ void dram_info_init(unsigned long dram_timing_base);
 void dram_enter_retention(void);
 void dram_exit_retention(void);
 #else
-static inline void dram_info_init(unsigned long dram_timing_base) {}
-static inline void dram_enter_retention(void) {}
-static inline void dram_exit_retention(void) {}
+static inline void dram_info_init(unsigned long dram_timing_base)
+{
+}
+static inline void dram_enter_retention(void)
+{
+}
+static inline void dram_exit_retention(void)
+{
+}
 #endif
 
 void dram_clock_switch(unsigned int target_drate, bool bypass_mode);
 
 /* dram frequency change */
-void lpddr4_swffc(struct dram_info *info, unsigned int init_fsp, unsigned int fsp_index);
+void lpddr4_swffc(struct dram_info *info, unsigned int init_fsp,
+		  unsigned int fsp_index);
 void ddr4_swffc(struct dram_info *dram_info, unsigned int pstate);
 
 #endif /* DRAM_H */

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -13,26 +13,28 @@
 /*
  * This file is compatible with versions >= 3.6.2
  */
-#define MBEDTLS_CONFIG_VERSION         0x03060200
+#define MBEDTLS_CONFIG_VERSION 0x03060200
 
 /*
  * Key algorithms currently supported on mbed TLS libraries
  */
-#define TF_MBEDTLS_RSA			1
-#define TF_MBEDTLS_ECDSA		2
-#define TF_MBEDTLS_RSA_AND_ECDSA	3
+#define TF_MBEDTLS_RSA 1
+#define TF_MBEDTLS_ECDSA 2
+#define TF_MBEDTLS_RSA_AND_ECDSA 3
 
-#define TF_MBEDTLS_USE_RSA (TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA \
-		|| TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA_AND_ECDSA)
-#define TF_MBEDTLS_USE_ECDSA (TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_ECDSA \
-		|| TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA_AND_ECDSA)
+#define TF_MBEDTLS_USE_RSA                          \
+	(TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA || \
+	 TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA_AND_ECDSA)
+#define TF_MBEDTLS_USE_ECDSA                          \
+	(TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_ECDSA || \
+	 TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA_AND_ECDSA)
 
 /*
  * Hash algorithms currently supported on mbed TLS libraries
  */
-#define TF_MBEDTLS_SHA256		1
-#define TF_MBEDTLS_SHA384		2
-#define TF_MBEDTLS_SHA512		3
+#define TF_MBEDTLS_SHA256 1
+#define TF_MBEDTLS_SHA384 2
+#define TF_MBEDTLS_SHA512 3
 
 /*
  * Configuration file to build mbed TLS with the required features for
@@ -79,16 +81,19 @@
 #endif
 
 /* Enable hash algorithms based on TBB or Measured Boot */
-#if (TF_MBEDTLS_HASH_ALG_ID == TF_MBEDTLS_SHA256) || defined(TF_MBEDTLS_MBOOT_USE_SHA256)
-    #define MBEDTLS_SHA256_C
+#if (TF_MBEDTLS_HASH_ALG_ID == TF_MBEDTLS_SHA256) || \
+	defined(TF_MBEDTLS_MBOOT_USE_SHA256)
+#define MBEDTLS_SHA256_C
 #endif
 
-#if (TF_MBEDTLS_HASH_ALG_ID == TF_MBEDTLS_SHA384) || defined(TF_MBEDTLS_MBOOT_USE_SHA384)
-    #define MBEDTLS_SHA384_C
+#if (TF_MBEDTLS_HASH_ALG_ID == TF_MBEDTLS_SHA384) || \
+	defined(TF_MBEDTLS_MBOOT_USE_SHA384)
+#define MBEDTLS_SHA384_C
 #endif
 
-#if (TF_MBEDTLS_HASH_ALG_ID == TF_MBEDTLS_SHA512) || defined(TF_MBEDTLS_MBOOT_USE_SHA512)
-    #define MBEDTLS_SHA512_C
+#if (TF_MBEDTLS_HASH_ALG_ID == TF_MBEDTLS_SHA512) || \
+	defined(TF_MBEDTLS_MBOOT_USE_SHA512)
+#define MBEDTLS_SHA512_C
 #endif
 
 #define MBEDTLS_VERSION_C
@@ -105,20 +110,20 @@
 /* MPI / BIGNUM options */
 
 /* Note: Lower numbers trade longer execution time for less RAM allocation */
-#define MBEDTLS_MPI_WINDOW_SIZE			1
+#define MBEDTLS_MPI_WINDOW_SIZE 1
 
 #if TF_MBEDTLS_USE_RSA
 #if TF_MBEDTLS_KEY_SIZE <= 2048
-#define MBEDTLS_MPI_MAX_SIZE			256
+#define MBEDTLS_MPI_MAX_SIZE 256
 #else
-#define MBEDTLS_MPI_MAX_SIZE			512
+#define MBEDTLS_MPI_MAX_SIZE 512
 #endif
 #else
-#define MBEDTLS_MPI_MAX_SIZE			256
+#define MBEDTLS_MPI_MAX_SIZE 256
 #endif
 
 /* Memory buffer allocator options */
-#define MBEDTLS_MEMORY_ALIGN_MULTIPLE		8
+#define MBEDTLS_MEMORY_ALIGN_MULTIPLE 8
 
 /*
  * Prevent the use of 128-bit division which
@@ -135,12 +140,12 @@
  * Determine Mbed TLS heap size.
  */
 #if TF_MBEDTLS_USE_ECDSA
-#define TF_MBEDTLS_HEAP_SIZE		U(13 * 1024)
+#define TF_MBEDTLS_HEAP_SIZE U(13 * 1024)
 #elif TF_MBEDTLS_USE_RSA
 #if TF_MBEDTLS_KEY_SIZE <= 2048
-#define TF_MBEDTLS_HEAP_SIZE		U(7 * 1024)
+#define TF_MBEDTLS_HEAP_SIZE U(7 * 1024)
 #else
-#define TF_MBEDTLS_HEAP_SIZE		U(11 * 1024)
+#define TF_MBEDTLS_HEAP_SIZE U(11 * 1024)
 #endif
 #endif
 

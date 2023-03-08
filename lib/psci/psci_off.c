@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2023, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -8,12 +8,13 @@
 #include <assert.h>
 #include <string.h>
 
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <lib/pmf/pmf.h>
 #include <lib/runtime_instr.h>
-#include <plat/common/platform.h>
 
 #include "psci_private.h"
 
@@ -46,7 +47,7 @@ int psci_do_cpu_off(unsigned int end_pwrlvl)
 	int rc = PSCI_E_SUCCESS;
 	unsigned int idx = plat_my_core_pos();
 	psci_power_state_t state_info;
-	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = {0};
+	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = { 0 };
 
 	/*
 	 * This function must only be called on platforms where the
@@ -159,9 +160,8 @@ exit:
 		 * timestamp cache line will be flushed before return to
 		 * normal world on wakeup.
 		 */
-		PMF_CAPTURE_TIMESTAMP(rt_instr_svc,
-		    RT_INSTR_ENTER_HW_LOW_PWR,
-		    PMF_NO_CACHE_MAINT);
+		PMF_CAPTURE_TIMESTAMP(rt_instr_svc, RT_INSTR_ENTER_HW_LOW_PWR,
+				      PMF_NO_CACHE_MAINT);
 #endif
 		if (psci_plat_pm_ops->pwr_domain_pwr_down != NULL) {
 			/* This function may not return */

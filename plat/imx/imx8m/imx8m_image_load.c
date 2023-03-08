@@ -1,14 +1,14 @@
 /*
- * Copyright (c) 2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <common/bl_common.h>
 #include <common/desc_image_load.h>
-
-#include <platform_def.h>
-#include <plat/common/platform.h>
 
 void plat_flush_next_bl_params(void)
 {

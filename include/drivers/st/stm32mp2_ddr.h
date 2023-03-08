@@ -10,7 +10,6 @@
 #include <stdbool.h>
 
 #include <ddrphy_phyinit_struct.h>
-
 #include <drivers/st/stm32mp_ddr.h>
 
 struct stm32mp2_ddrctrl_reg {
@@ -142,6 +141,7 @@ struct stm32mp_ddr_config {
 	struct user_input_swizzle uis;
 };
 
-void stm32mp2_ddr_init(struct stm32mp_ddr_priv *priv, struct stm32mp_ddr_config *config);
+void stm32mp2_ddr_init(struct stm32mp_ddr_priv *priv,
+		       struct stm32mp_ddr_config *config);
 
 #endif /* STM32MP2_DDR_H */

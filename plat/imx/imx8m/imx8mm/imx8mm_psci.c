@@ -1,20 +1,20 @@
 /*
- * Copyright (c) 2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <stdbool.h>
 
+#include <plat_imx8.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
-#include <lib/mmio.h>
-#include <lib/psci/psci.h>
-
 #include <gpc.h>
 #include <imx8m_psci.h>
-#include <plat_imx8.h>
+#include <lib/mmio.h>
+#include <lib/psci/psci.h>
 
 static const plat_psci_ops_t imx_plat_psci_ops = {
 	.pwr_domain_on = imx_pwr_domain_on,

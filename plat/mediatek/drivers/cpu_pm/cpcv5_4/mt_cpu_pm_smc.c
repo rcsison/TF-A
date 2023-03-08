@@ -5,6 +5,7 @@
  */
 
 #include <stdint.h>
+
 #include <lib/spinlock.h>
 
 #include "mt_cpu_pm.h"
@@ -28,12 +29,9 @@ spinlock_t mt_cpu_pm_smc_lock;
 #define plat_cpu_pm_smc_unlock() spin_unlock(&mt_cpu_pm_smc_lock)
 #endif /* MT_CPU_PM_USING_BAKERY_LOCK */
 
-static uint64_t cpupm_dispatcher(u_register_t lp_id,
-				 u_register_t act,
-				 u_register_t arg1,
-				 u_register_t arg2,
-				 void *handle,
-				 struct smccc_res *smccc_ret)
+static uint64_t cpupm_dispatcher(u_register_t lp_id, u_register_t act,
+				 u_register_t arg1, u_register_t arg2,
+				 void *handle, struct smccc_res *smccc_ret)
 {
 	uint64_t res = 0;
 
@@ -48,12 +46,9 @@ static uint64_t cpupm_dispatcher(u_register_t lp_id,
 	return res;
 }
 
-static uint64_t cpupm_lp_dispatcher(u_register_t lp_id,
-				    u_register_t act,
-				    u_register_t arg1,
-				    u_register_t arg2,
-				    void *handle,
-				    struct smccc_res *smccc_ret)
+static uint64_t cpupm_lp_dispatcher(u_register_t lp_id, u_register_t act,
+				    u_register_t arg1, u_register_t arg2,
+				    void *handle, struct smccc_res *smccc_ret)
 {
 	uint64_t res = 0;
 #ifdef CPU_PM_IRQ_REMAIN_ENABLE
@@ -74,8 +69,8 @@ static uint64_t cpupm_lp_dispatcher(u_register_t lp_id,
 			ret = mt_lp_irqremain_submit();
 		else if (act & MT_LPM_SMC_ACT_PUSH) {
 			ret = mt_lp_irqremain_push();
-		if (ret)
-			INFO("Irqs remain push fail\n");
+			if (ret)
+				INFO("Irqs remain push fail\n");
 		} else
 			INFO("Irqs remain control not support! (0x%lx)\n", act);
 		plat_cpu_pm_smc_unlock();
@@ -139,7 +134,7 @@ static uint64_t cpupm_lp_dispatcher(u_register_t lp_id,
 #ifdef CONFIG_MTK_CPU_ILDO
 	case CPU_PM_RET_CTRL:
 		if (act & MT_LPM_SMC_ACT_SET)
-			res = cpupm_cpu_retention_control((unsigned int) arg1);
+			res = cpupm_cpu_retention_control((unsigned int)arg1);
 		else if (act & MT_LPM_SMC_ACT_GET)
 			res = cpupu_get_cpu_retention_control();
 		else if (act & MT_LPM_SMC_ACT_COMPAT)
@@ -153,10 +148,8 @@ static uint64_t cpupm_lp_dispatcher(u_register_t lp_id,
 	return res;
 }
 
-static uint64_t secure_cpupm_dispatcher(u_register_t lp_id,
-					u_register_t act,
-					u_register_t arg1,
-					u_register_t arg2,
+static uint64_t secure_cpupm_dispatcher(u_register_t lp_id, u_register_t act,
+					u_register_t arg1, u_register_t arg2,
 					void *handle,
 					struct smccc_res *smccc_ret)
 {
@@ -176,8 +169,7 @@ static uint64_t secure_cpupm_dispatcher(u_register_t lp_id,
 void cpupm_smc_init(void)
 {
 	plat_cpu_pm_smc_lock_init();
-	mt_lpm_dispatcher_registry(MT_LPM_SMC_USER_CPU_PM,
-				   cpupm_dispatcher);
+	mt_lpm_dispatcher_registry(MT_LPM_SMC_USER_CPU_PM, cpupm_dispatcher);
 
 	mt_lpm_dispatcher_registry(MT_LPM_SMC_USER_CPU_PM_LP,
 				   cpupm_lp_dispatcher);

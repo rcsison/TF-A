@@ -1,15 +1,16 @@
 /*
- * Copyright (c) 2020-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/arm/common/plat_arm.h>
+
 #include <drivers/arm/css/sds.h>
 #include <drivers/arm/sbsa.h>
 #include <lib/utils_def.h>
-#include <plat/arm/common/plat_arm.h>
 
 #include "morello_def.h"
 
@@ -18,37 +19,28 @@
  * Replace or extend the below regions as required
  */
 #if IMAGE_BL1
-const mmap_region_t plat_arm_mmap[] = {
-	ARM_MAP_SHARED_RAM,
-	MORELLO_MAP_DEVICE,
-	MORELLO_MAP_NS_SRAM,
-	ARM_MAP_DRAM1,
-	ARM_MAP_DRAM2,
-	{0}
-};
+const mmap_region_t plat_arm_mmap[] = { ARM_MAP_SHARED_RAM,  MORELLO_MAP_DEVICE,
+					MORELLO_MAP_NS_SRAM, ARM_MAP_DRAM1,
+					ARM_MAP_DRAM2,	     { 0 } };
 #endif
 
 #if IMAGE_BL31
-const mmap_region_t plat_arm_mmap[] = {
-	ARM_MAP_SHARED_RAM,
-	MORELLO_MAP_DEVICE,
-	MORELLO_MAP_NS_SRAM,
-	{0}
-};
+const mmap_region_t plat_arm_mmap[] = { ARM_MAP_SHARED_RAM,
+					MORELLO_MAP_DEVICE,
+					MORELLO_MAP_NS_SRAM,
+					{ 0 } };
 #endif
 
 #if IMAGE_BL2
-const mmap_region_t plat_arm_mmap[] = {
-	ARM_MAP_SHARED_RAM,
-	MORELLO_MAP_DEVICE,
-	MORELLO_MAP_NS_SRAM,
-	ARM_MAP_DRAM1,
-	ARM_MAP_DRAM2,
+const mmap_region_t plat_arm_mmap[] = { ARM_MAP_SHARED_RAM,
+					MORELLO_MAP_DEVICE,
+					MORELLO_MAP_NS_SRAM,
+					ARM_MAP_DRAM1,
+					ARM_MAP_DRAM2,
 #if TRUSTED_BOARD_BOOT && !RESET_TO_BL2
-	ARM_MAP_BL1_RW,
+					ARM_MAP_BL1_RW,
 #endif
-	{0}
-};
+					{ 0 } };
 #endif
 
 #if TRUSTED_BOARD_BOOT

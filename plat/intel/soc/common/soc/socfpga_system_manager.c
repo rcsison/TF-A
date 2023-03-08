@@ -6,10 +6,12 @@
 
 #include <assert.h>
 #include <errno.h>
+
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
-#include <platform_def.h>
 
 #include "socfpga_system_manager.h"
 

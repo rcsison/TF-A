@@ -7,18 +7,18 @@
 #include <string.h>
 
 #include <drivers/delay_timer.h>
-#include <lib/spinlock.h>
-
 #include <lib/pm/mtk_pm.h>
+#include <lib/spinlock.h>
 #include <mcucfg.h>
+#include <mt_timer.h>
+
 #include "mt_cpu_pm.h"
 #include "mt_cpu_pm_cpc.h"
 #include "mt_smp.h"
-#include <mt_timer.h>
 
-#define CHECK_GIC_SGI_PENDING		(0)
-#define MTK_SYS_TIMER_SYNC_SUPPORT	(1)
-#define MCUSYS_CLUSTER_DORMANT_MASK	0xFFFF
+#define CHECK_GIC_SGI_PENDING (0)
+#define MTK_SYS_TIMER_SYNC_SUPPORT (1)
+#define MCUSYS_CLUSTER_DORMANT_MASK 0xFFFF
 
 struct mtk_cpc_lat_data {
 	unsigned int on_sum;
@@ -113,16 +113,14 @@ static int mtk_cpc_last_core_prot(int prot_req, int resp_reg, int resp_ofs)
 
 static int mtk_cpu_pm_mcusys_prot_aquire(void)
 {
-	return mtk_cpc_last_core_prot(MCUSYS_PROT_SET,
-				      CPC_MCUSYS_LAST_CORE_RESP,
-				      MCUSYS_RESP_OFS);
+	return mtk_cpc_last_core_prot(
+		MCUSYS_PROT_SET, CPC_MCUSYS_LAST_CORE_RESP, MCUSYS_RESP_OFS);
 }
 
 int mtk_cpu_pm_cluster_prot_aquire(int cluster)
 {
-	return mtk_cpc_last_core_prot(CPUSYS_PROT_SET,
-				      CPC_MCUSYS_MP_LAST_CORE_RESP,
-				      CPUSYS_RESP_OFS);
+	return mtk_cpc_last_core_prot(
+		CPUSYS_PROT_SET, CPC_MCUSYS_MP_LAST_CORE_RESP, CPUSYS_RESP_OFS);
 }
 
 void mtk_cpu_pm_cluster_prot_release(int cluster)
@@ -288,8 +286,9 @@ static unsigned int mtk_cpc_read_config(unsigned int cfg)
 
 	switch (cfg) {
 	case CPC_SMC_CONFIG_PROF:
-		res = mmio_read_32(CPC_MCUSYS_CPC_DBG_SETTING) & CPC_PROF_EN
-			? 1 : 0;
+		res = mmio_read_32(CPC_MCUSYS_CPC_DBG_SETTING) & CPC_PROF_EN ?
+			      1 :
+			      0;
 		break;
 	default:
 		break;
@@ -298,27 +297,19 @@ static unsigned int mtk_cpc_read_config(unsigned int cfg)
 	return res;
 }
 
-#define PROF_DEV_NAME_LEN	8
+#define PROF_DEV_NAME_LEN 8
 uint64_t mtk_cpc_prof_dev_name(unsigned int dev_id)
 {
 	uint64_t ret = 0, tran = 0;
 	unsigned int i = 0;
 	static const char *prof_dev_name[DEV_TYPE_NUM] = {
-		"CPU0",
-		"CPU1",
-		"CPU2",
-		"CPU3",
-		"CPU4",
-		"CPU5",
-		"CPU6",
-		"CPU7",
-		"CPUSYS",
-		"MCUSYS"
+		"CPU0", "CPU1", "CPU2", "CPU3",	  "CPU4",
+		"CPU5", "CPU6", "CPU7", "CPUSYS", "MCUSYS"
 	};
 
 	while ((prof_dev_name[dev_id][i] != '\0') && (i < PROF_DEV_NAME_LEN)) {
 		tran = (uint64_t)(prof_dev_name[dev_id][i] & 0xFF);
-		ret |= (tran  << (i << 3));
+		ret |= (tran << (i << 3));
 		i++;
 	}
 
@@ -331,7 +322,7 @@ static void mtk_cpc_prof_clr(void)
 
 	for (i = 0; i < DEV_TYPE_NUM; i++)
 		memset((char *)&cpc_dev.p[i], 0,
-			sizeof(struct mtk_cpc_lat_data));
+		       sizeof(struct mtk_cpc_lat_data));
 }
 
 void mtk_cpc_prof_enable(bool enable)
@@ -506,14 +497,14 @@ bool mtk_cpu_pm_counter_enabled(void)
 	return cpu_pm_counter_enabled;
 }
 
-#define sec_to_us(v)	((v) * 1000 * 1000ULL)
-#define DUMP_INTERVAL	sec_to_us(5)
+#define sec_to_us(v) ((v) * 1000 * 1000ULL)
+#define DUMP_INTERVAL sec_to_us(5)
 void mtk_cpu_pm_counter_update(unsigned int cpu)
 {
 #ifdef CONFIG_MTK_CPU_SUSPEND_EN
 	unsigned int cnt = 0, curr_mcusys_cnt = 0, mcusys_cnt = 0;
 	static unsigned int prev_mcusys_cnt = 0,
-			    cpu_cnt[PLATFORM_CORE_COUNT] = {0};
+			    cpu_cnt[PLATFORM_CORE_COUNT] = { 0 };
 	uint64_t curr_us = 0;
 	static uint64_t last_dump_us;
 	static bool reset;
@@ -539,8 +530,7 @@ void mtk_cpu_pm_counter_update(unsigned int cpu)
 
 		/* CPU off count */
 		for (cpu = 0; cpu < PLATFORM_CORE_COUNT; cpu++) {
-			mmio_write_32(SYSRAM_RECENT_CPU_CNT(cpu),
-				      cpu_cnt[cpu]);
+			mmio_write_32(SYSRAM_RECENT_CPU_CNT(cpu), cpu_cnt[cpu]);
 			cpu_cnt[cpu] = 0;
 		}
 
@@ -571,14 +561,14 @@ void mtk_cpu_pm_counter_update(unsigned int cpu)
 		mmio_write_32(SYSRAM_CLUSTER_CNT_BACKUP, 0x0);
 
 		/* MCUSYS off count */
-		mmio_write_32(SYSRAM_RECENT_MCUSYS_CNT,
-			      mcusys_cnt);
+		mmio_write_32(SYSRAM_RECENT_MCUSYS_CNT, mcusys_cnt);
 
 		mmio_write_32(SYSRAM_MCUSYS_CNT,
 			      mmio_read_32(SYSRAM_MCUSYS_CNT) + mcusys_cnt);
 
 		mmio_write_32(SYSRAM_RECENT_CNT_TS_H,
-			      (unsigned int)((last_dump_us >> 32) & 0xFFFFFFFF));
+			      (unsigned int)((last_dump_us >> 32) &
+					     0xFFFFFFFF));
 
 		mmio_write_32(SYSRAM_RECENT_CNT_TS_L,
 			      (unsigned int)(last_dump_us & 0xFFFFFFFF));
@@ -586,13 +576,13 @@ void mtk_cpu_pm_counter_update(unsigned int cpu)
 #endif /* CONFIG_MTK_CPU_SUSPEND_EN */
 }
 
-#define __mtk_cpc_record_lat(sum, min, max, lat)\
-	do {					\
-		if (lat > max)			\
-			max = lat;		\
-		if ((lat < min) || (min == 0))	\
-			min = lat;		\
-		(sum) += (lat);			\
+#define __mtk_cpc_record_lat(sum, min, max, lat) \
+	do {                                     \
+		if (lat > max)                   \
+			max = lat;               \
+		if ((lat < min) || (min == 0))   \
+			min = lat;               \
+		(sum) += (lat);                  \
 	} while (0)
 
 #ifdef MT_CPU_PM_USING_BAKERY_LOCK
@@ -615,12 +605,12 @@ static void mtk_cpc_record_lat(struct mtk_cpc_lat_data *lat,
 
 	__mtk_cpc_record_lat(lat->on_sum, lat->on_min, lat->on_max, on_ticks);
 	lat->on_cnt++;
-	__mtk_cpc_record_lat(lat->off_sum, lat->off_min,
-			     lat->off_max, off_ticks);
+	__mtk_cpc_record_lat(lat->off_sum, lat->off_min, lat->off_max,
+			     off_ticks);
 	lat->off_cnt++;
 }
 
-#define CPC_CPU_LATENCY_MASK	0xFFFF
+#define CPC_CPU_LATENCY_MASK 0xFFFF
 void mtk_cpu_pm_save_cpc_latency(enum dev_type dev_type)
 {
 	unsigned int lat = 0, lat_on = 0, lat_off = 0;
@@ -657,7 +647,7 @@ void mtk_cpu_pm_save_cpc_latency(enum dev_type dev_type)
 	plat_cpu_pm_cpc_unlock();
 }
 
-#define RVBARADDR_ONKEEPON_SEL			(MCUCFG_BASE + 0x388)
+#define RVBARADDR_ONKEEPON_SEL (MCUCFG_BASE + 0x388)
 
 void mtk_cpc_init(void)
 {
@@ -688,11 +678,9 @@ void mtk_cpc_init(void)
 	mtk_cpc_auto_dormant_en(cfg.auto_off);
 	mtk_cpc_auto_dormant_tick(cfg.auto_thres_us);
 
-	mmio_setbits_32(CPC_MCUSYS_CPC_DBG_SETTING,
-			CPC_DBG_EN | CPC_CALC_EN);
+	mmio_setbits_32(CPC_MCUSYS_CPC_DBG_SETTING, CPC_DBG_EN | CPC_CALC_EN);
 
-	mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG,
-			CPC_OFF_PRE_EN);
+	mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG, CPC_OFF_PRE_EN);
 
 	/* enable CPC */
 	mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG, CPC_CTRL_ENABLE);

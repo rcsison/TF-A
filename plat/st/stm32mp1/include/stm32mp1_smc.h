@@ -27,7 +27,7 @@
  *		(output) OTP read value, if applicable
  * Argument a3: (input) OTP value if applicable
  */
-#define STM32_SMC_BSEC			0x82001003
+#define STM32_SMC_BSEC 0x82001003
 
 /*
  * STM32_SIP_SMC_SCMI_AGENT0
@@ -36,16 +36,16 @@
  *
  * Argument a0: (input) SMCC ID
  */
-#define STM32_SIP_SMC_SCMI_AGENT0	0x82002000
-#define STM32_SIP_SMC_SCMI_AGENT1	0x82002001
+#define STM32_SIP_SMC_SCMI_AGENT0 0x82002000
+#define STM32_SIP_SMC_SCMI_AGENT1 0x82002001
 
 /* Number of STM32 SiP Calls implemented */
-#define STM32_COMMON_SIP_NUM_CALLS	3
+#define STM32_COMMON_SIP_NUM_CALLS 3
 
 /* Service for BSEC */
-#define STM32_SMC_READ_SHADOW		0x01
-#define STM32_SMC_PROG_OTP		0x02
-#define STM32_SMC_WRITE_SHADOW		0x03
-#define STM32_SMC_READ_OTP		0x04
+#define STM32_SMC_READ_SHADOW 0x01
+#define STM32_SMC_PROG_OTP 0x02
+#define STM32_SMC_WRITE_SHADOW 0x03
+#define STM32_SMC_READ_OTP 0x04
 
 #endif /* STM32MP1_SMC_H */

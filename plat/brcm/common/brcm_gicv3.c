@@ -1,13 +1,13 @@
 /*
- * Copyright (c) 2019-2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <drivers/arm/gicv3.h>
 #include <plat/common/platform.h>
-
 #include <platform_def.h>
+
+#include <drivers/arm/gicv3.h>
 
 /* The GICv3 driver only needs to be initialized in EL3 */
 static uintptr_t brcm_rdistif_base_addrs[PLATFORM_CORE_COUNT];

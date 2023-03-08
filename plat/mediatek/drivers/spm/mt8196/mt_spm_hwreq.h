@@ -75,16 +75,10 @@ enum spm_hwcg_module_busy {
 	HWCG_MODULE_UNIVPLL
 };
 
-enum spm_hwcg_sta_type {
-	HWCG_STA_DEFAULT_MASK,
-	HWCG_STA_MASK
-};
+enum spm_hwcg_sta_type { HWCG_STA_DEFAULT_MASK, HWCG_STA_MASK };
 
 /* Signal that monitor by HW CG  */
-enum spm_peri_req_setting {
-	PERI_REQ_EN  = 0,
-	PERI_REQ_SETTING_MAX
-};
+enum spm_peri_req_setting { PERI_REQ_EN = 0, PERI_REQ_SETTING_MAX };
 
 /* Resource requirement which PERI REQ support */
 enum spm_peri_req {
@@ -103,10 +97,7 @@ enum spm_peri_req_sta_type {
 	PERI_REQ_STA_MAX
 };
 
-enum spm_peri_req_status {
-	PERI_RES_REQ_EN,
-	PERI_REQ_STATUS_MAX
-};
+enum spm_peri_req_status { PERI_RES_REQ_EN, PERI_REQ_STATUS_MAX };
 
 enum spm_peri_req_status_raw {
 	PERI_REQ_STATUS_RAW_NUM,
@@ -165,13 +156,17 @@ struct spm_hwcg_sta {
 	uint32_t sta;
 };
 
-#define MT_SPM_HW_CG_STA_INIT(_x)	({ if (_x) _x->sta = 0; })
+#define MT_SPM_HW_CG_STA_INIT(_x)    \
+	({                           \
+		if (_x)              \
+			_x->sta = 0; \
+	})
 
-#define INFRA_AO_OFFSET(offset)		(INFRACFG_AO_BASE + offset)
-#define INFRA_SW_CG_MASK		INFRA_AO_OFFSET(0x060)
+#define INFRA_AO_OFFSET(offset) (INFRACFG_AO_BASE + offset)
+#define INFRA_SW_CG_MASK INFRA_AO_OFFSET(0x060)
 
-#define REG_PERI_REQ_EN(N)	(PERICFG_AO_BASE + 0x070 + 0x4 * (N))
-#define REG_PERI_REQ_STA(N)	(PERICFG_AO_BASE + 0x0A0 + 0x4 * (N))
+#define REG_PERI_REQ_EN(N) (PERICFG_AO_BASE + 0x070 + 0x4 * (N))
+#define REG_PERI_REQ_STA(N) (PERICFG_AO_BASE + 0x0A0 + 0x4 * (N))
 
 void spm_hwreq_init(void);
 
@@ -179,8 +174,8 @@ void spm_hwreq_init(void);
  *	Please refer the mt_spm_resource_req.h.
  *	Section of SPM resource request internal bit_mask.
  */
-void spm_hwcg_ctrl(uint32_t res, enum spm_hwcg_setting type,
-		   uint32_t is_set, uint32_t val);
+void spm_hwcg_ctrl(uint32_t res, enum spm_hwcg_setting type, uint32_t is_set,
+		   uint32_t val);
 
 /* Idx:
  *	index of HWCG setting.
@@ -193,14 +188,12 @@ void spm_hwcg_ctrl_by_index(uint32_t idx, enum spm_hwcg_setting type,
  *	Section of SPM resource request internal bit_mask.
  */
 int spm_hwcg_get_setting(uint32_t res, enum spm_hwcg_sta_type sta_type,
-			 enum spm_hwcg_setting type,
-			 struct spm_hwcg_sta *sta);
+			 enum spm_hwcg_setting type, struct spm_hwcg_sta *sta);
 
 /* Idx:
  *	index of HWCG setting.
  */
-int spm_hwcg_get_setting_by_index(uint32_t idx,
-				  enum spm_hwcg_sta_type sta_type,
+int spm_hwcg_get_setting_by_index(uint32_t idx, enum spm_hwcg_sta_type sta_type,
 				  enum spm_hwcg_setting type,
 				  struct spm_hwcg_sta *sta);
 
@@ -220,8 +213,7 @@ static inline uint32_t spm_hwcg_setting_num(void)
 
 uint32_t spm_peri_req_get_status(uint32_t idx, enum spm_peri_req_status type);
 uint32_t spm_peri_req_get_status_raw(enum spm_peri_req_status_raw type,
-				     uint32_t idx,
-				     char *name, size_t sz);
+				     uint32_t idx, char *name, size_t sz);
 
 static inline uint32_t spm_peri_req_num(void)
 {
@@ -237,8 +229,7 @@ int spm_peri_req_get_setting_by_index(uint32_t idx,
 				      enum spm_peri_req_sta_type sta_type,
 				      struct spm_peri_req_sta *sta);
 
-void spm_peri_req_ctrl_by_index(uint32_t idx,
-				uint32_t is_set, uint32_t val);
+void spm_peri_req_ctrl_by_index(uint32_t idx, uint32_t is_set, uint32_t val);
 
 int spm_peri_req_name(uint32_t idex, char *name, size_t sz);
 

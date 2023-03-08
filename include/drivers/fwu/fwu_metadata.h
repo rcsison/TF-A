@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,13 +12,13 @@
 #define FWU_METADATA_H
 
 #include <stdint.h>
+
 #include <tools_share/uuid.h>
 
-#define NR_OF_MAX_FW_BANKS	4
+#define NR_OF_MAX_FW_BANKS 4
 
 /* Properties of image in a bank */
 struct fwu_image_bank_info {
-
 	/* GUID of the image in this bank */
 	struct efi_guid img_guid;
 
@@ -35,7 +35,6 @@ struct fwu_image_bank_info {
 
 /* Image entry information */
 struct fwu_image_entry {
-
 	/* GUID identifying the image type */
 	struct efi_guid img_type_guid;
 
@@ -49,7 +48,6 @@ struct fwu_image_entry {
 
 /* Firmware Image descriptor */
 struct fwu_fw_store_descriptor {
-
 	/* Number of Banks */
 	uint8_t num_banks;
 
@@ -78,7 +76,6 @@ struct fwu_fw_store_descriptor {
  * 3. Get properties of all images present in all banks.
  */
 struct fwu_metadata {
-
 	/* Metadata CRC value */
 	uint32_t crc_32;
 

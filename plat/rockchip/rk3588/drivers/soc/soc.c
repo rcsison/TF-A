@@ -7,6 +7,10 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat_private.h>
+#include <platform.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
@@ -14,17 +18,13 @@
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_compat.h>
-#include <platform.h>
-#include <platform_def.h>
 #include <pmu.h>
-
-#include <plat_private.h>
 #include <rk3588_clk.h>
 #include <secure.h>
 #include <soc.h>
 
-#define RK3588_DEV_RNG0_BASE	0xf0000000
-#define RK3588_DEV_RNG0_SIZE	0x0ffff000
+#define RK3588_DEV_RNG0_BASE 0xf0000000
+#define RK3588_DEV_RNG0_SIZE 0x0ffff000
 
 const mmap_region_t plat_rk_mmap[] = {
 	MAP_REGION_FLAT(RK3588_DEV_RNG0_BASE, RK3588_DEV_RNG0_SIZE,

@@ -4,20 +4,16 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat_sip_calls.h>
+
 #include <common/debug.h>
 #include <common/runtime_svc.h>
 #include <drivers/scmi-msg.h>
-
-#include <plat_sip_calls.h>
 #include <rockchip_sip_svc.h>
 
-uintptr_t rockchip_plat_sip_handler(uint32_t smc_fid,
-				    u_register_t x1,
-				    u_register_t x2,
-				    u_register_t x3,
-				    u_register_t x4,
-				    void *cookie,
-				    void *handle,
+uintptr_t rockchip_plat_sip_handler(uint32_t smc_fid, u_register_t x1,
+				    u_register_t x2, u_register_t x3,
+				    u_register_t x4, void *cookie, void *handle,
 				    u_register_t flags)
 {
 	switch (smc_fid) {

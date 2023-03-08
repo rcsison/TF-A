@@ -8,9 +8,10 @@
 #define STM32MP_PMIC2_H
 
 #include <stdbool.h>
-#include <drivers/st/regulator.h>
 
 #include <platform_def.h>
+
+#include <drivers/st/regulator.h>
 
 /*
  * dt_pmic_status - Check PMIC status from device tree
@@ -39,7 +40,8 @@ void initialize_pmic(void);
  *
  * Returns non zero on errors
  */
-int stpmic2_set_prop(const struct regul_description *desc, uint16_t prop, uint32_t value);
+int stpmic2_set_prop(const struct regul_description *desc, uint16_t prop,
+		     uint32_t value);
 
 /*
  * pmic_switch_off - switch off the platform with PMIC

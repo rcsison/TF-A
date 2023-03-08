@@ -6,21 +6,19 @@
 
 #include <errno.h>
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
-
 #include <drivers/delay_timer.h>
 #include <drivers/st/stm32mp2_ddr.h>
 #include <drivers/st/stm32mp2_ddr_helpers.h>
 #include <drivers/st/stm32mp2_ddr_regs.h>
 #include <drivers/st/stm32mp_ddr.h>
-
 #include <lib/mmio.h>
 
-#include <platform_def.h>
-
 /* HW idle period (unit: Multiples of 32 DFI clock cycles) */
-#define HW_IDLE_PERIOD			0x3U
+#define HW_IDLE_PERIOD 0x3U
 
 static enum stm32mp2_ddr_sr_mode saved_ddr_sr_mode;
 
@@ -52,7 +50,8 @@ static void wait_dfi_init_complete(struct stm32mp_ddrctl *ctl)
 	timeout = timeout_init_us(DDR_TIMEOUT_US_1S);
 	do {
 		dfistat = mmio_read_32((uintptr_t)&ctl->dfistat);
-		VERBOSE("[0x%lx] dfistat = 0x%x ", (uintptr_t)&ctl->dfistat, dfistat);
+		VERBOSE("[0x%lx] dfistat = 0x%x ", (uintptr_t)&ctl->dfistat,
+			dfistat);
 
 		if (timeout_elapsed(timeout)) {
 			panic();
@@ -68,20 +67,23 @@ static void disable_dfi_low_power_interface(struct stm32mp_ddrctl *ctl)
 	uint32_t dfistat;
 	uint32_t stat;
 
-	mmio_clrbits_32((uintptr_t)&ctl->dfilpcfg0, DDRCTRL_DFILPCFG0_DFI_LP_EN_SR);
+	mmio_clrbits_32((uintptr_t)&ctl->dfilpcfg0,
+			DDRCTRL_DFILPCFG0_DFI_LP_EN_SR);
 
 	timeout = timeout_init_us(DDR_TIMEOUT_US_1S);
 	do {
 		dfistat = mmio_read_32((uintptr_t)&ctl->dfistat);
 		stat = mmio_read_32((uintptr_t)&ctl->stat);
-		VERBOSE("[0x%lx] dfistat = 0x%x ", (uintptr_t)&ctl->dfistat, dfistat);
+		VERBOSE("[0x%lx] dfistat = 0x%x ", (uintptr_t)&ctl->dfistat,
+			dfistat);
 		VERBOSE("[0x%lx] stat = 0x%x ", (uintptr_t)&ctl->stat, stat);
 
 		if (timeout_elapsed(timeout)) {
 			panic();
 		}
 	} while (((dfistat & DDRCTRL_DFISTAT_DFI_LP_ACK) != 0U) ||
-		 ((stat & DDRCTRL_STAT_OPERATING_MODE_MASK) == DDRCTRL_STAT_OPERATING_MODE_SR));
+		 ((stat & DDRCTRL_STAT_OPERATING_MODE_MASK) ==
+		  DDRCTRL_STAT_OPERATING_MODE_SR));
 
 	VERBOSE("[0x%lx] dfistat = 0x%x\n", (uintptr_t)&ctl->dfistat, dfistat);
 	VERBOSE("[0x%lx] stat = 0x%x\n", (uintptr_t)&ctl->stat, stat);
@@ -97,22 +99,28 @@ void ddr_activate_controller(struct stm32mp_ddrctl *ctl, bool sr_entry)
 	set_qd1_qd3_update_conditions(ctl);
 
 	if (sr_entry) {
-		mmio_setbits_32((uintptr_t)&ctl->dfimisc, DDRCTRL_DFIMISC_DFI_FREQUENCY);
+		mmio_setbits_32((uintptr_t)&ctl->dfimisc,
+				DDRCTRL_DFIMISC_DFI_FREQUENCY);
 	} else {
-		mmio_clrbits_32((uintptr_t)&ctl->dfimisc, DDRCTRL_DFIMISC_DFI_FREQUENCY);
+		mmio_clrbits_32((uintptr_t)&ctl->dfimisc,
+				DDRCTRL_DFIMISC_DFI_FREQUENCY);
 	}
 
-	mmio_setbits_32((uintptr_t)&ctl->dfimisc, DDRCTRL_DFIMISC_DFI_INIT_START);
-	mmio_clrbits_32((uintptr_t)&ctl->dfimisc, DDRCTRL_DFIMISC_DFI_INIT_START);
+	mmio_setbits_32((uintptr_t)&ctl->dfimisc,
+			DDRCTRL_DFIMISC_DFI_INIT_START);
+	mmio_clrbits_32((uintptr_t)&ctl->dfimisc,
+			DDRCTRL_DFIMISC_DFI_INIT_START);
 
 	wait_dfi_init_complete(ctl);
 
 	udelay(DDR_DELAY_1US);
 
 	if (sr_entry) {
-		mmio_clrbits_32((uintptr_t)&ctl->dfimisc, DDRCTRL_DFIMISC_DFI_INIT_COMPLETE_EN);
+		mmio_clrbits_32((uintptr_t)&ctl->dfimisc,
+				DDRCTRL_DFIMISC_DFI_INIT_COMPLETE_EN);
 	} else {
-		mmio_setbits_32((uintptr_t)&ctl->dfimisc, DDRCTRL_DFIMISC_DFI_INIT_COMPLETE_EN);
+		mmio_setbits_32((uintptr_t)&ctl->dfimisc,
+				DDRCTRL_DFIMISC_DFI_INIT_COMPLETE_EN);
 	}
 
 	udelay(DDR_DELAY_1US);
@@ -124,13 +132,16 @@ void ddr_activate_controller(struct stm32mp_ddrctl *ctl, bool sr_entry)
 static void disable_phy_ddc(void)
 {
 	/* Enable APB access to internal CSR registers */
-	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_APBONLY0_MICROCONTMUXSEL, 0U);
+	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_APBONLY0_MICROCONTMUXSEL,
+		      0U);
 	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_DRTUB0_UCCLKHCLKENABLES,
 		      DDRPHY_DRTUB0_UCCLKHCLKENABLES_UCCLKEN |
-		      DDRPHY_DRTUB0_UCCLKHCLKENABLES_HCLKEN);
+			      DDRPHY_DRTUB0_UCCLKHCLKENABLES_HCLKEN);
 
 	/* Disable DRAM drift compensation */
-	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_INITENG0_P0_SEQ0BDISABLEFLAG6, 0xFFFFU);
+	mmio_write_32(stm32mp_ddrphyc_base() +
+			      DDRPHY_INITENG0_P0_SEQ0BDISABLEFLAG6,
+		      0xFFFFU);
 
 	/* Disable APB access to internal CSR registers */
 	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_DRTUB0_UCCLKHCLKENABLES,
@@ -146,10 +157,11 @@ void ddr_wait_lp3_mode(bool sr_entry)
 	bool repeat_loop = false;
 
 	/* Enable APB access to internal CSR registers */
-	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_APBONLY0_MICROCONTMUXSEL, 0U);
+	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_APBONLY0_MICROCONTMUXSEL,
+		      0U);
 	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_DRTUB0_UCCLKHCLKENABLES,
 		      DDRPHY_DRTUB0_UCCLKHCLKENABLES_UCCLKEN |
-		      DDRPHY_DRTUB0_UCCLKHCLKENABLES_HCLKEN);
+			      DDRPHY_DRTUB0_UCCLKHCLKENABLES_HCLKEN);
 
 	timeout = timeout_init_us(DDR_TIMEOUT_US_1S);
 	do {
@@ -161,15 +173,20 @@ void ddr_wait_lp3_mode(bool sr_entry)
 		}
 
 		if (sr_entry) {
-			repeat_loop = (phyinlpx & DDRPHY_INITENG0_P0_PHYINLPX_PHYINLP3) == 0U;
+			repeat_loop = (phyinlpx &
+				       DDRPHY_INITENG0_P0_PHYINLPX_PHYINLP3) ==
+				      0U;
 		} else {
-			repeat_loop = (phyinlpx & DDRPHY_INITENG0_P0_PHYINLPX_PHYINLP3) != 0U;
+			repeat_loop = (phyinlpx &
+				       DDRPHY_INITENG0_P0_PHYINLPX_PHYINLP3) !=
+				      0U;
 		}
 	} while (repeat_loop);
 
 	/* Disable APB access to internal CSR registers */
 #if STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE
-	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_DRTUB0_UCCLKHCLKENABLES, 0U);
+	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_DRTUB0_UCCLKHCLKENABLES,
+		      0U);
 #else /* STM32MP_LPDDR4_TYPE */
 	mmio_write_32(stm32mp_ddrphyc_base() + DDRPHY_DRTUB0_UCCLKHCLKENABLES,
 		      DDRPHY_DRTUB0_UCCLKHCLKENABLES_HCLKEN);
@@ -194,7 +211,7 @@ static int sr_loop(bool is_entry)
 		       DDRCTRL_STAT_SELFREF_TYPE_MASK;
 #if STM32MP_LPDDR4_TYPE
 		state = mmio_read_32(stm32mp_ddrctrl_base() + DDRCTRL_STAT) &
-		       DDRCTRL_STAT_SELFREF_STATE_MASK;
+			DDRCTRL_STAT_SELFREF_STATE_MASK;
 #endif /* STM32MP_LPDDR4_TYPE */
 
 		if (timeout_elapsed(timeout)) {
@@ -203,7 +220,9 @@ static int sr_loop(bool is_entry)
 
 		if (is_entry) {
 #if STM32MP_LPDDR4_TYPE
-			repeat_loop = (type == 0x0U) || (state != DDRCTRL_STAT_SELFREF_STATE_SRPD);
+			repeat_loop =
+				(type == 0x0U) ||
+				(state != DDRCTRL_STAT_SELFREF_STATE_SRPD);
 #else /* !STM32MP_LPDDR4_TYPE */
 			repeat_loop = (type == 0x0U);
 #endif /* STM32MP_LPDDR4_TYPE */
@@ -237,13 +256,16 @@ static int sr_ssr_set(void)
 	 * Disable Clock disable with LP modes
 	 * (used in RUN mode for LPDDR2 with specific timing).
 	 */
-	mmio_clrbits_32(ddrctrl_base + DDRCTRL_PWRCTL, DDRCTRL_PWRCTL_EN_DFI_DRAM_CLK_DISABLE);
+	mmio_clrbits_32(ddrctrl_base + DDRCTRL_PWRCTL,
+			DDRCTRL_PWRCTL_EN_DFI_DRAM_CLK_DISABLE);
 
 	/* Disable automatic Self-Refresh mode */
-	mmio_clrbits_32(ddrctrl_base + DDRCTRL_PWRCTL, DDRCTRL_PWRCTL_SELFREF_EN);
+	mmio_clrbits_32(ddrctrl_base + DDRCTRL_PWRCTL,
+			DDRCTRL_PWRCTL_SELFREF_EN);
 
 	mmio_write_32(stm32_ddrdbg_get_base() + DDRDBG_LP_DISABLE,
-		      DDRDBG_LP_DISABLE_LPI_XPI_DISABLE | DDRDBG_LP_DISABLE_LPI_DDRC_DISABLE);
+		      DDRDBG_LP_DISABLE_LPI_XPI_DISABLE |
+			      DDRDBG_LP_DISABLE_LPI_DDRC_DISABLE);
 
 	return 0;
 }
@@ -253,7 +275,8 @@ static int sr_ssr_entry(bool standby)
 	uintptr_t ddrctrl_base = stm32mp_ddrctrl_base();
 	uintptr_t rcc_base = stm32mp_rcc_base();
 
-	if (stm32mp_ddr_disable_axi_port((struct stm32mp_ddrctl *)ddrctrl_base) != 0) {
+	if (stm32mp_ddr_disable_axi_port(
+		    (struct stm32mp_ddrctl *)ddrctrl_base) != 0) {
 		panic();
 	}
 
@@ -267,9 +290,11 @@ static int sr_ssr_entry(bool standby)
 	disable_dfi_low_power_interface((struct stm32mp_ddrctl *)ddrctrl_base);
 
 	/* SW self refresh entry prequested */
-	mmio_setbits_32(ddrctrl_base + DDRCTRL_PWRCTL, DDRCTRL_PWRCTL_SELFREF_SW);
+	mmio_setbits_32(ddrctrl_base + DDRCTRL_PWRCTL,
+			DDRCTRL_PWRCTL_SELFREF_SW);
 #if STM32MP_LPDDR4_TYPE
-	mmio_clrbits_32(ddrctrl_base + DDRCTRL_PWRCTL, DDRCTRL_PWRCTL_STAY_IN_SELFREF);
+	mmio_clrbits_32(ddrctrl_base + DDRCTRL_PWRCTL,
+			DDRCTRL_PWRCTL_STAY_IN_SELFREF);
 #endif /* STM32MP_LPDDR4_TYPE */
 
 	if (sr_entry_loop() != 0) {
@@ -282,7 +307,8 @@ static int sr_ssr_entry(bool standby)
 	ddr_wait_lp3_mode(true);
 
 	if (standby) {
-		mmio_clrbits_32(stm32mp_pwr_base() + PWR_CR11, PWR_CR11_DDRRETDIS);
+		mmio_clrbits_32(stm32mp_pwr_base() + PWR_CR11,
+				PWR_CR11_DDRRETDIS);
 	}
 
 	mmio_clrsetbits_32(rcc_base + RCC_DDRCPCFGR, RCC_DDRCPCFGR_DDRCPLPEN,
@@ -311,14 +337,16 @@ static int sr_ssr_exit(void)
 	ddr_wait_lp3_mode(false);
 
 	/* SW self refresh exit prequested */
-	mmio_clrbits_32(ddrctrl_base + DDRCTRL_PWRCTL, DDRCTRL_PWRCTL_SELFREF_SW);
+	mmio_clrbits_32(ddrctrl_base + DDRCTRL_PWRCTL,
+			DDRCTRL_PWRCTL_SELFREF_SW);
 
 	if (ddr_sr_exit_loop() != 0) {
 		return -1;
 	}
 
 	/* Re-enable DFI low-power interface */
-	mmio_setbits_32(ddrctrl_base + DDRCTRL_DFILPCFG0, DDRCTRL_DFILPCFG0_DFI_LP_EN_SR);
+	mmio_setbits_32(ddrctrl_base + DDRCTRL_DFILPCFG0,
+			DDRCTRL_DFILPCFG0_DFI_LP_EN_SR);
 
 	stm32mp_ddr_enable_axi_port((struct stm32mp_ddrctl *)ddrctrl_base);
 
@@ -330,20 +358,24 @@ static int sr_hsr_set(void)
 	uintptr_t ddrctrl_base = stm32mp_ddrctrl_base();
 
 	mmio_clrsetbits_32(stm32mp_rcc_base() + RCC_DDRITFCFGR,
-			   RCC_DDRITFCFGR_DDRCKMOD_MASK, RCC_DDRITFCFGR_DDRCKMOD_HSR);
+			   RCC_DDRITFCFGR_DDRCKMOD_MASK,
+			   RCC_DDRITFCFGR_DDRCKMOD_HSR);
 
 	/*
 	 * manage quasi-dynamic registers modification
 	 * hwlpctl.hw_lp_en : Group 2
 	 */
-	if (stm32mp_ddr_sw_selfref_entry((struct stm32mp_ddrctl *)ddrctrl_base) != 0) {
+	if (stm32mp_ddr_sw_selfref_entry(
+		    (struct stm32mp_ddrctl *)ddrctrl_base) != 0) {
 		panic();
 	}
 	stm32mp_ddr_start_sw_done((struct stm32mp_ddrctl *)ddrctrl_base);
 
 	mmio_write_32(ddrctrl_base + DDRCTRL_HWLPCTL,
-		      DDRCTRL_HWLPCTL_HW_LP_EN | DDRCTRL_HWLPCTL_HW_LP_EXIT_IDLE_EN |
-		      (HW_IDLE_PERIOD << DDRCTRL_HWLPCTL_HW_LP_IDLE_X32_SHIFT));
+		      DDRCTRL_HWLPCTL_HW_LP_EN |
+			      DDRCTRL_HWLPCTL_HW_LP_EXIT_IDLE_EN |
+			      (HW_IDLE_PERIOD
+			       << DDRCTRL_HWLPCTL_HW_LP_IDLE_X32_SHIFT));
 
 	stm32mp_ddr_wait_sw_done_ack((struct stm32mp_ddrctl *)ddrctrl_base);
 	stm32mp_ddr_sw_selfref_exit((struct stm32mp_ddrctl *)ddrctrl_base);
@@ -353,7 +385,8 @@ static int sr_hsr_set(void)
 
 static int sr_hsr_entry(void)
 {
-	mmio_write_32(stm32mp_rcc_base() + RCC_DDRCPCFGR, RCC_DDRCPCFGR_DDRCPLPEN);
+	mmio_write_32(stm32mp_rcc_base() + RCC_DDRCPCFGR,
+		      RCC_DDRCPCFGR_DDRCPLPEN);
 
 	return sr_entry_loop(); /* read_data should be equal to 0x223 */
 }
@@ -518,7 +551,8 @@ void ddr_sub_system_clk_off(void)
 	/* Reset DDR sub system */
 	mmio_write_32(rcc_base + RCC_DDRCPCFGR, RCC_DDRCPCFGR_DDRCPRST);
 	mmio_write_32(rcc_base + RCC_DDRITFCFGR, RCC_DDRITFCFGR_DDRRST);
-	mmio_write_32(rcc_base + RCC_DDRPHYCAPBCFGR, RCC_DDRPHYCAPBCFGR_DDRPHYCAPBRST);
+	mmio_write_32(rcc_base + RCC_DDRPHYCAPBCFGR,
+		      RCC_DDRPHYCAPBCFGR_DDRPHYCAPBRST);
 	mmio_write_32(rcc_base + RCC_DDRCAPBCFGR, RCC_DDRCAPBCFGR_DDRCAPBRST);
 
 	/* Deactivate clocks and PLL2 */

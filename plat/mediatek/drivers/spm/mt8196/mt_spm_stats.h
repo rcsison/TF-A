@@ -37,7 +37,7 @@ struct spm_lp_stat {
 
 void mt_spm_update_lp_stat(struct spm_lp_stat *stat);
 
-uint64_t mt_spm_get_lp_stat(struct spm_lp_stat *stat,
-			    uint32_t index, uint32_t type);
+uint64_t mt_spm_get_lp_stat(struct spm_lp_stat *stat, uint32_t index,
+			    uint32_t type);
 
 #endif /* MT_SPM_STATS_H */

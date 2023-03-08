@@ -27,7 +27,7 @@
  */
 
 /*
- * Portions copyright (c) 2014-2023, Arm Limited and Contributors.
+ * Portions copyright (c) 2014-2025, Arm Limited and Contributors.
  * All rights reserved.
  */
 
@@ -37,10 +37,10 @@
 #include <stdint.h>
 
 /* Length of a node address (an IEEE 802 address). */
-#define	_UUID_NODE_LEN		6
+#define _UUID_NODE_LEN 6
 
 /* Length of UUID string including dashes. */
-#define _UUID_STR_LEN		36
+#define _UUID_STR_LEN 36
 
 /*
  * See also:
@@ -50,12 +50,12 @@
  * A DCE 1.1 compatible source representation of UUIDs.
  */
 struct uuid {
-	uint8_t		time_low[4];
-	uint8_t		time_mid[2];
-	uint8_t		time_hi_and_version[2];
-	uint8_t		clock_seq_hi_and_reserved;
-	uint8_t		clock_seq_low;
-	uint8_t		node[_UUID_NODE_LEN];
+	uint8_t time_low[4];
+	uint8_t time_mid[2];
+	uint8_t time_hi_and_version[2];
+	uint8_t clock_seq_hi_and_reserved;
+	uint8_t clock_seq_low;
+	uint8_t node[_UUID_NODE_LEN];
 };
 
 struct efi_guid {

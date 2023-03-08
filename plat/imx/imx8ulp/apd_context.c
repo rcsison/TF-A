@@ -7,19 +7,19 @@
 #include <assert.h>
 #include <stdbool.h>
 
+#include <plat_imx8.h>
+
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
-
-#include <plat_imx8.h>
 #include <xrdc.h>
 
-#define PCC_PR	BIT(31)
-#define PFD_VALID_MASK	U(0x40404040)
+#define PCC_PR BIT(31)
+#define PFD_VALID_MASK U(0x40404040)
 
-#define S400_MU_BASE	U(0x27020000)
-#define S400_MU_RSR	(S400_MU_BASE + 0x12c)
-#define S400_MU_TRx(i)	(S400_MU_BASE + 0x200 + (i) * 4)
-#define S400_MU_RRx(i)	(S400_MU_BASE + 0x280 + (i) * 4)
+#define S400_MU_BASE U(0x27020000)
+#define S400_MU_RSR (S400_MU_BASE + 0x12c)
+#define S400_MU_TRx(i) (S400_MU_BASE + 0x200 + (i) * 4)
+#define S400_MU_RRx(i) (S400_MU_BASE + 0x280 + (i) * 4)
 
 /*
  * need to re-init the PLL, CGC1, PCC, CMC, XRDC, SIM, GPIO etc.
@@ -43,24 +43,24 @@ static uint32_t wdog3[2];
 
 /* CGC1 PLL2 */
 uint32_t pll2[][2] = {
-	{0x292c0510, 0x0}, {0x292c0518, 0x0}, {0x292c051c, 0x0},
-	{0x292c0520, 0x0}, {0x292c0500, 0x0},
+	{ 0x292c0510, 0x0 }, { 0x292c0518, 0x0 }, { 0x292c051c, 0x0 },
+	{ 0x292c0520, 0x0 }, { 0x292c0500, 0x0 },
 };
 
 /* CGC1 PLL3 */
 uint32_t pll3[][2] = {
-	{0x292c0604, 0x0}, {0x292c0608, 0x0}, {0x292c060c, 0x0},
-	{0x292c0610, 0x0}, {0x292c0618, 0x0}, {0x292c061c, 0x0},
-	{0x292c0620, 0x0}, {0x292c0624, 0x0}, {0x292c0600, 0x0},
-	{0x292c0614, 0x0},
+	{ 0x292c0604, 0x0 }, { 0x292c0608, 0x0 }, { 0x292c060c, 0x0 },
+	{ 0x292c0610, 0x0 }, { 0x292c0618, 0x0 }, { 0x292c061c, 0x0 },
+	{ 0x292c0620, 0x0 }, { 0x292c0624, 0x0 }, { 0x292c0600, 0x0 },
+	{ 0x292c0614, 0x0 },
 };
 
 /* CGC1 others */
 uint32_t cgc1[][2] = {
-	{0x292c0014, 0x0}, {0x292c0034, 0x0}, {0x292c0038, 0x0},
-	{0x292c0108, 0x0}, {0x292c0208, 0x0}, {0x292c0700, 0x0},
-	{0x292c0810, 0x0}, {0x292c0900, 0x0}, {0x292c0904, 0x0},
-	{0x292c0908, 0x0}, {0x292c090c, 0x0}, {0x292c0a00, 0x0},
+	{ 0x292c0014, 0x0 }, { 0x292c0034, 0x0 }, { 0x292c0038, 0x0 },
+	{ 0x292c0108, 0x0 }, { 0x292c0208, 0x0 }, { 0x292c0700, 0x0 },
+	{ 0x292c0810, 0x0 }, { 0x292c0900, 0x0 }, { 0x292c0904, 0x0 },
+	{ 0x292c0908, 0x0 }, { 0x292c090c, 0x0 }, { 0x292c0a00, 0x0 },
 };
 
 static uint32_t pcc3[61];
@@ -68,41 +68,44 @@ static uint32_t pcc4[32];
 
 static uint32_t pcc5_0[33];
 static uint32_t pcc5_1[][2] = {
-	{0x2da70084, 0x0}, {0x2da70088, 0x0}, {0x2da7008c, 0x0},
-	{0x2da700a0, 0x0}, {0x2da700a4, 0x0}, {0x2da700a8, 0x0},
-	{0x2da700ac, 0x0}, {0x2da700b0, 0x0}, {0x2da700b4, 0x0},
-	{0x2da700bc, 0x0}, {0x2da700c0, 0x0}, {0x2da700c8, 0x0},
-	{0x2da700cc, 0x0}, {0x2da700d0, 0x0}, {0x2da700f0, 0x0},
-	{0x2da700f4, 0x0}, {0x2da700f8, 0x0}, {0x2da70108, 0x0},
-	{0x2da7010c, 0x0}, {0x2da70110, 0x0}, {0x2da70114, 0x0},
+	{ 0x2da70084, 0x0 }, { 0x2da70088, 0x0 }, { 0x2da7008c, 0x0 },
+	{ 0x2da700a0, 0x0 }, { 0x2da700a4, 0x0 }, { 0x2da700a8, 0x0 },
+	{ 0x2da700ac, 0x0 }, { 0x2da700b0, 0x0 }, { 0x2da700b4, 0x0 },
+	{ 0x2da700bc, 0x0 }, { 0x2da700c0, 0x0 }, { 0x2da700c8, 0x0 },
+	{ 0x2da700cc, 0x0 }, { 0x2da700d0, 0x0 }, { 0x2da700f0, 0x0 },
+	{ 0x2da700f4, 0x0 }, { 0x2da700f8, 0x0 }, { 0x2da70108, 0x0 },
+	{ 0x2da7010c, 0x0 }, { 0x2da70110, 0x0 }, { 0x2da70114, 0x0 },
 };
 
 static uint32_t cgc2[][2] = {
-	{0x2da60014, 0x0}, {0x2da60020, 0x0}, {0x2da6003c, 0x0},
-	{0x2da60040, 0x0}, {0x2da60108, 0x0}, {0x2da60208, 0x0},
-	{0x2da60900, 0x0}, {0x2da60904, 0x0}, {0x2da60908, 0x0},
-	{0x2da60910, 0x0}, {0x2da60a00, 0x0},
+	{ 0x2da60014, 0x0 }, { 0x2da60020, 0x0 }, { 0x2da6003c, 0x0 },
+	{ 0x2da60040, 0x0 }, { 0x2da60108, 0x0 }, { 0x2da60208, 0x0 },
+	{ 0x2da60900, 0x0 }, { 0x2da60904, 0x0 }, { 0x2da60908, 0x0 },
+	{ 0x2da60910, 0x0 }, { 0x2da60a00, 0x0 },
 };
 
 static uint32_t pll4[][2] = {
-	{0x2da60604, 0x0}, {0x2da60608, 0x0}, {0x2da6060c, 0x0},
-	{0x2da60610, 0x0}, {0x2da60618, 0x0}, {0x2da6061c, 0x0},
-	{0x2da60620, 0x0}, {0x2da60624, 0x0}, {0x2da60600, 0x0},
-	{0x2da60614, 0x0},
+	{ 0x2da60604, 0x0 }, { 0x2da60608, 0x0 }, { 0x2da6060c, 0x0 },
+	{ 0x2da60610, 0x0 }, { 0x2da60618, 0x0 }, { 0x2da6061c, 0x0 },
+	{ 0x2da60620, 0x0 }, { 0x2da60624, 0x0 }, { 0x2da60600, 0x0 },
+	{ 0x2da60614, 0x0 },
 };
 
 static uint32_t lpav_sim[][2] = {
-	{0x2da50000, 0x0}, {0x2da50004, 0x0}, {0x2da50008, 0x0},
-	{0x2da5001c, 0x0}, {0x2da50020, 0x0}, {0x2da50024, 0x0},
-	{0x2da50034, 0x0},
+	{ 0x2da50000, 0x0 }, { 0x2da50004, 0x0 }, { 0x2da50008, 0x0 },
+	{ 0x2da5001c, 0x0 }, { 0x2da50020, 0x0 }, { 0x2da50024, 0x0 },
+	{ 0x2da50034, 0x0 },
 };
 
-#define APD_GPIO_CTRL_NUM		2
-#define LPAV_GPIO_CTRL_NUM		1
-#define GPIO_CTRL_REG_NUM		8
-#define GPIO_PIN_MAX_NUM	32
-#define GPIO_CTX(addr, num)	\
-	{.base = (addr), .pin_num = (num), }
+#define APD_GPIO_CTRL_NUM 2
+#define LPAV_GPIO_CTRL_NUM 1
+#define GPIO_CTRL_REG_NUM 8
+#define GPIO_PIN_MAX_NUM 32
+#define GPIO_CTX(addr, num)       \
+	{                         \
+		.base = (addr),   \
+		.pin_num = (num), \
+	}
 
 struct gpio_ctx {
 	/* gpio base */
@@ -115,7 +118,7 @@ struct gpio_ctx {
 };
 
 static uint32_t gpio_ctrl_offset[GPIO_CTRL_REG_NUM] = {
-	 0xc, 0x10, 0x14, 0x18, 0x1c, 0x40, 0x54, 0x58
+	0xc, 0x10, 0x14, 0x18, 0x1c, 0x40, 0x54, 0x58
 };
 static struct gpio_ctx apd_gpio_ctx[APD_GPIO_CTRL_NUM] = {
 	GPIO_CTX(IMX_GPIOE_BASE, 24),
@@ -124,25 +127,25 @@ static struct gpio_ctx apd_gpio_ctx[APD_GPIO_CTRL_NUM] = {
 
 static struct gpio_ctx lpav_gpio_ctx = GPIO_CTX(IMX_GPIOD_BASE, 24);
 /* iomuxc setting */
-#define IOMUXC_SECTION_NUM	8
+#define IOMUXC_SECTION_NUM 8
 struct iomuxc_section {
 	uint32_t offset;
 	uint32_t reg_num;
 };
 
 struct iomuxc_section iomuxc_sections[IOMUXC_SECTION_NUM] = {
-	{.offset = IOMUXC_PTD_PCR_BASE, .reg_num = 24},
-	{.offset = IOMUXC_PTE_PCR_BASE, .reg_num = 24},
-	{.offset = IOMUXC_PTF_PCR_BASE, .reg_num = 32},
-	{.offset = IOMUXC_PSMI_BASE0, .reg_num = 10},
-	{.offset = IOMUXC_PSMI_BASE1, .reg_num = 61},
-	{.offset = IOMUXC_PSMI_BASE2, .reg_num = 12},
-	{.offset = IOMUXC_PSMI_BASE3, .reg_num = 20},
-	{.offset = IOMUXC_PSMI_BASE4, .reg_num = 75},
+	{ .offset = IOMUXC_PTD_PCR_BASE, .reg_num = 24 },
+	{ .offset = IOMUXC_PTE_PCR_BASE, .reg_num = 24 },
+	{ .offset = IOMUXC_PTF_PCR_BASE, .reg_num = 32 },
+	{ .offset = IOMUXC_PSMI_BASE0, .reg_num = 10 },
+	{ .offset = IOMUXC_PSMI_BASE1, .reg_num = 61 },
+	{ .offset = IOMUXC_PSMI_BASE2, .reg_num = 12 },
+	{ .offset = IOMUXC_PSMI_BASE3, .reg_num = 20 },
+	{ .offset = IOMUXC_PSMI_BASE4, .reg_num = 75 },
 };
 static uint32_t iomuxc_ctx[258];
 
-#define PORTS_NUM		3U
+#define PORTS_NUM 3U
 void apd_io_pad_off(void)
 {
 	unsigned int i, j;
@@ -165,7 +168,8 @@ void iomuxc_save(void)
 
 	for (i = 0U; i < IOMUXC_SECTION_NUM; i++) {
 		for (j = 0U; j < iomuxc_sections[i].reg_num; j++) {
-			iomuxc_ctx[index++] = mmio_read_32(iomuxc_sections[i].offset + j * 4);
+			iomuxc_ctx[index++] =
+				mmio_read_32(iomuxc_sections[i].offset + j * 4);
 		}
 	}
 
@@ -179,7 +183,8 @@ void iomuxc_restore(void)
 
 	for (i = 0U; i < IOMUXC_SECTION_NUM; i++) {
 		for (j = 0U; j < iomuxc_sections[i].reg_num; j++) {
-			mmio_write_32(iomuxc_sections[i].offset + j * 4, iomuxc_ctx[index++]);
+			mmio_write_32(iomuxc_sections[i].offset + j * 4,
+				      iomuxc_ctx[index++]);
 		}
 	}
 }
@@ -192,19 +197,23 @@ void gpio_save(struct gpio_ctx *ctx, int port_num)
 		/* save the port control setting */
 		for (j = 0U; j < GPIO_CTRL_REG_NUM; j++) {
 			if (j < 4U) {
-				ctx->port_ctrl[j] = mmio_read_32(ctx->base + gpio_ctrl_offset[j]);
+				ctx->port_ctrl[j] = mmio_read_32(
+					ctx->base + gpio_ctrl_offset[j]);
 				/*
 				 * clear the permission setting to read the GPIO
 				 * non-secure world setting.
 				 */
-				mmio_write_32(ctx->base + gpio_ctrl_offset[j], 0x0);
+				mmio_write_32(ctx->base + gpio_ctrl_offset[j],
+					      0x0);
 			} else {
-				ctx->port_ctrl[j] = mmio_read_32(ctx->base + gpio_ctrl_offset[j]);
+				ctx->port_ctrl[j] = mmio_read_32(
+					ctx->base + gpio_ctrl_offset[j]);
 			}
 		}
 		/* save the gpio icr setting */
 		for (j = 0U; j < ctx->pin_num; j++) {
-			ctx->gpio_icr[j] = mmio_read_32(ctx->base + 0x80 + j * 4);
+			ctx->gpio_icr[j] =
+				mmio_read_32(ctx->base + 0x80 + j * 4);
 		}
 
 		ctx++;
@@ -217,15 +226,18 @@ void gpio_restore(struct gpio_ctx *ctx, int port_num)
 
 	for (i = 0U; i < port_num; i++) {
 		for (j = 0U; j < ctx->pin_num; j++)
-			mmio_write_32(ctx->base + 0x80 + j * 4, ctx->gpio_icr[j]);
+			mmio_write_32(ctx->base + 0x80 + j * 4,
+				      ctx->gpio_icr[j]);
 
 		for (j = 4U; j < GPIO_CTRL_REG_NUM; j++) {
-			mmio_write_32(ctx->base + gpio_ctrl_offset[j], ctx->port_ctrl[j]);
+			mmio_write_32(ctx->base + gpio_ctrl_offset[j],
+				      ctx->port_ctrl[j]);
 		}
 
 		/* permission config retore last */
 		for (j = 0U; j < 4; j++) {
-			mmio_write_32(ctx->base + gpio_ctrl_offset[j], ctx->port_ctrl[j]);
+			mmio_write_32(ctx->base + gpio_ctrl_offset[j],
+				      ctx->port_ctrl[j]);
 		}
 
 		ctx++;
@@ -276,7 +288,8 @@ void cgc1_restore(void)
 	}
 
 	/* restore the PFDs */
-	mmio_write_32(pll3[9][0], pll3[9][1] & ~(BIT(31) | BIT(23) | BIT(15) | BIT(7)));
+	mmio_write_32(pll3[9][0],
+		      pll3[9][1] & ~(BIT(31) | BIT(23) | BIT(15) | BIT(7)));
 	mmio_write_32(pll3[9][0], pll3[9][1]);
 
 	/* wait for the PFD is stable, only need to check the enabled PFDs */
@@ -336,10 +349,10 @@ void wdog3_restore(void)
 }
 
 static uint32_t lpuart_regs[4];
-#define LPUART_BAUD     0x10
-#define LPUART_CTRL     0x18
-#define LPUART_FIFO     0x28
-#define LPUART_WATER    0x2c
+#define LPUART_BAUD 0x10
+#define LPUART_CTRL 0x18
+#define LPUART_FIFO 0x28
+#define LPUART_WATER 0x2c
 
 void lpuart_save(void)
 {
@@ -419,7 +432,8 @@ void lpav_ctx_restore(void)
 	}
 
 	/* restore the PLL4 PFDs */
-	mmio_write_32(pll4[9][0], pll4[9][1] & ~(BIT(31) | BIT(23) | BIT(15) | BIT(7)));
+	mmio_write_32(pll4[9][0],
+		      pll4[9][1] & ~(BIT(31) | BIT(23) | BIT(15) | BIT(7)));
 	mmio_write_32(pll4[9][0], pll4[9][1]);
 
 	/* wait for the PFD is stable */
@@ -607,18 +621,19 @@ void imx_apd_ctx_restore(unsigned int proc_num)
 	}
 }
 
-#define DGO_CTRL1	U(0xc)
-#define USB_WAKEUP	U(0x44)
-#define USB1_PHY_DPD_WAKEUP_EN	BIT_32(5)
-#define USB0_PHY_DPD_WAKEUP_EN	BIT_32(4)
-#define USB1_PHY_WAKEUP_ISO_DISABLE	BIT_32(1)
-#define USB0_PHY_WAKEUP_ISO_DISABLE	BIT_32(0)
+#define DGO_CTRL1 U(0xc)
+#define USB_WAKEUP U(0x44)
+#define USB1_PHY_DPD_WAKEUP_EN BIT_32(5)
+#define USB0_PHY_DPD_WAKEUP_EN BIT_32(4)
+#define USB1_PHY_WAKEUP_ISO_DISABLE BIT_32(1)
+#define USB0_PHY_WAKEUP_ISO_DISABLE BIT_32(0)
 
 void usb_wakeup_enable(bool enable)
 {
 	if (enable) {
 		mmio_setbits_32(IMX_SIM1_BASE + USB_WAKEUP,
-				USB1_PHY_WAKEUP_ISO_DISABLE | USB0_PHY_WAKEUP_ISO_DISABLE);
+				USB1_PHY_WAKEUP_ISO_DISABLE |
+					USB0_PHY_WAKEUP_ISO_DISABLE);
 		mmio_setbits_32(IMX_SIM1_BASE + DGO_CTRL1, BIT(0));
 		while (!(mmio_read_32(IMX_SIM1_BASE + DGO_CTRL1) & BIT(1))) {
 			;
@@ -631,7 +646,8 @@ void usb_wakeup_enable(bool enable)
 		udelay(500);
 
 		mmio_setbits_32(IMX_SIM1_BASE + USB_WAKEUP,
-				USB1_PHY_DPD_WAKEUP_EN | USB0_PHY_DPD_WAKEUP_EN);
+				USB1_PHY_DPD_WAKEUP_EN |
+					USB0_PHY_DPD_WAKEUP_EN);
 		mmio_setbits_32(IMX_SIM1_BASE + DGO_CTRL1, BIT(0));
 		while (!(mmio_read_32(IMX_SIM1_BASE + DGO_CTRL1) & BIT(1))) {
 			;
@@ -644,8 +660,9 @@ void usb_wakeup_enable(bool enable)
 		 * USBx_PHY_DPD_WAKEUP_EN should be cleared before USB0_PHY_WAKEUP_ISO_DISABLE
 		 * to provide the correct the wake-up functionality.
 		 */
-		mmio_write_32(IMX_SIM1_BASE + USB_WAKEUP, USB1_PHY_WAKEUP_ISO_DISABLE |
-			USB0_PHY_WAKEUP_ISO_DISABLE);
+		mmio_write_32(IMX_SIM1_BASE + USB_WAKEUP,
+			      USB1_PHY_WAKEUP_ISO_DISABLE |
+				      USB0_PHY_WAKEUP_ISO_DISABLE);
 		mmio_write_32(IMX_SIM1_BASE + DGO_CTRL1, BIT(0));
 		while (!(mmio_read_32(IMX_SIM1_BASE + DGO_CTRL1) & BIT(1))) {
 			;

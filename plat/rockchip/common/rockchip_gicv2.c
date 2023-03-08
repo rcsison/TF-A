@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -24,9 +24,7 @@
 /******************************************************************************
  * List of interrupts.
  *****************************************************************************/
-static const interrupt_prop_t g0_interrupt_props[] = {
-	PLAT_RK_GICV2_G0_IRQS
-};
+static const interrupt_prop_t g0_interrupt_props[] = { PLAT_RK_GICV2_G0_IRQS };
 
 /*
  * Ideally `rockchip_gic_data` structure definition should be a `const` but it

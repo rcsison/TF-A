@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2021, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -18,7 +18,7 @@
  * Private shifts and masks to access fields of an mmap attribute
  */
 /* Dynamic or static */
-#define MT_DYN_SHIFT		U(31)
+#define MT_DYN_SHIFT U(31)
 
 /*
  * Memory mapping private attributes
@@ -33,8 +33,8 @@
  *
  * Static regions can overlap each other, dynamic regions can't.
  */
-#define MT_STATIC	(U(0) << MT_DYN_SHIFT)
-#define MT_DYNAMIC	(U(1) << MT_DYN_SHIFT)
+#define MT_STATIC (U(0) << MT_DYN_SHIFT)
+#define MT_DYNAMIC (U(1) << MT_DYN_SHIFT)
 
 #endif /* PLAT_XLAT_TABLES_DYNAMIC */
 

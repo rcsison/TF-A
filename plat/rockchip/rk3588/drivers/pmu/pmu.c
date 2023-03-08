@@ -7,35 +7,35 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat/common/platform.h>
+#include <plat_pm_helpers.h>
+#include <plat_private.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
+#include <cpus_on_fixed_addr.h>
 #include <drivers/arm/gicv3.h>
 #include <drivers/console.h>
 #include <drivers/delay_timer.h>
 #include <drivers/ti/uart/uart_16550.h>
 #include <lib/mmio.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
-#include <pmu.h>
-
-#include <cpus_on_fixed_addr.h>
-#include <plat_pm_helpers.h>
-#include <plat_private.h>
 #include <pm_pd_regs.h>
+#include <pmu.h>
 #include <rk3588_clk.h>
 #include <rockchip_sip_svc.h>
 #include <secure.h>
 #include <soc.h>
 
-#define PSRAM_SP_TOP	((PMUSRAM_BASE + PMUSRAM_RSIZE) & ~0xf)
+#define PSRAM_SP_TOP ((PMUSRAM_BASE + PMUSRAM_RSIZE) & ~0xf)
 #define NONBOOT_CPUS_OFF_LOOP (500000)
 
-#define DSUGRF_REG_CNT			(0x78 / 4 + 1)
-#define BCORE_GRF_REG_CNT		(0x30 / 4 + 1)
-#define LCORE_GRF_REG_CNT		(0x30 / 4 + 1)
+#define DSUGRF_REG_CNT (0x78 / 4 + 1)
+#define BCORE_GRF_REG_CNT (0x30 / 4 + 1)
+#define LCORE_GRF_REG_CNT (0x30 / 4 + 1)
 
-#define CENTER_GRF_REG_CNT		(0x20 / 4 + 1)
+#define CENTER_GRF_REG_CNT (0x20 / 4 + 1)
 
 static struct psram_data_t *psram_sleep_cfg =
 	(struct psram_data_t *)&sys_sleep_flag_sram;
@@ -86,11 +86,12 @@ struct rk3588_sleep_ddr_data {
 	uint32_t cru_mode_con, busscru_mode_con;
 	uint32_t bussgrf_soc_con7;
 	uint32_t pmu0grf_soc_con0, pmu0grf_soc_con1, pmu0grf_soc_con3;
-	uint32_t pmu1grf_soc_con2, pmu1grf_soc_con7, pmu1grf_soc_con8, pmu1grf_soc_con9;
+	uint32_t pmu1grf_soc_con2, pmu1grf_soc_con7, pmu1grf_soc_con8,
+		pmu1grf_soc_con9;
 	uint32_t pmu0sgrf_soc_con1;
 	uint32_t pmu1sgrf_soc_con14;
-	uint32_t ddrgrf_chn_con0[4], ddrgrf_chn_con1[4],
-		ddrgrf_chn_con2[4], pmu1_ddr_pwr_sft_con[4];
+	uint32_t ddrgrf_chn_con0[4], ddrgrf_chn_con1[4], ddrgrf_chn_con2[4],
+		pmu1_ddr_pwr_sft_con[4];
 	uint32_t pmu1cru_clksel_con1;
 };
 
@@ -113,8 +114,9 @@ static __pmusramfunc void dsu_restore_early(void)
 
 	/* dsusgrf */
 	for (i = 0; i < DSUSGRF_SOC_CON_CNT; i++)
-		mmio_write_32(DSUSGRF_BASE + DSUSGRF_SOC_CON(i),
-			      WITH_16BITS_WMSK(pmusram_data.dsusgrf_soc_con[i]));
+		mmio_write_32(
+			DSUSGRF_BASE + DSUSGRF_SOC_CON(i),
+			WITH_16BITS_WMSK(pmusram_data.dsusgrf_soc_con[i]));
 
 	for (i = 0; i < DSUSGRF_DDR_HASH_CON_CNT; i++)
 		mmio_write_32(DSUSGRF_BASE + DSUSGRF_DDR_HASH_CON(i),
@@ -139,17 +141,18 @@ static __pmusramfunc void ddr_resume(void)
 	/* check the crypto function had been enabled or not */
 	if ((mmio_read_32(DSUSGRF_BASE + DSU_SGRF_SOC_CON(4)) & BIT(4)) != 0) {
 		/* enable the crypto function */
-		mmio_write_32(DSUSGRF_BASE + DSU_SGRF_SOC_CON(4), BITS_WITH_WMASK(0, 0x1, 4));
+		mmio_write_32(DSUSGRF_BASE + DSU_SGRF_SOC_CON(4),
+			      BITS_WITH_WMASK(0, 0x1, 4));
 		dsb();
 		isb();
 
-		__asm__ volatile ("mov	x0, #3\n"
-				  "dsb	sy\n"
-				  "msr	rmr_el3, x0\n"
-				  "1:\n"
-				  "isb\n"
-				  "wfi\n"
-				  "b 1b\n");
+		__asm__ volatile("mov	x0, #3\n"
+				 "dsb	sy\n"
+				 "msr	rmr_el3, x0\n"
+				 "1:\n"
+				 "isb\n"
+				 "wfi\n"
+				 "b 1b\n");
 	}
 
 	dsu_restore_early();
@@ -204,7 +207,8 @@ void clk_gate_con_save(void)
 	clk_save[j] = mmio_read_32(PHP_CRU_BASE + PHPCRU_CLKGATE_CON);
 
 	for (i = 0; i < SECURECRU_CLKGATE_CON_CNT; i++, j++)
-		clk_save[j] = mmio_read_32(SCRU_BASE + SECURECRU_CLKGATE_CON(i));
+		clk_save[j] =
+			mmio_read_32(SCRU_BASE + SECURECRU_CLKGATE_CON(i));
 
 	for (i = 0; i < PMU1CRU_CLKGATE_CON_CNT; i++, j++)
 		clk_save[j] = mmio_read_32(PMU1CRU_BASE + CRU_CLKGATE_CON(i));
@@ -217,7 +221,7 @@ void clk_gate_con_disable(void)
 	for (i = 0; i < CRU_CLKGATE_CON_CNT; i++)
 		mmio_write_32(CRU_BASE + CRU_CLKGATE_CON(i), 0xffff0000);
 
-	 mmio_write_32(PHP_CRU_BASE + PHPCRU_CLKGATE_CON, 0xffff0000);
+	mmio_write_32(PHP_CRU_BASE + PHPCRU_CLKGATE_CON, 0xffff0000);
 
 	for (i = 0; i < SECURECRU_CLKGATE_CON_CNT; i++)
 		mmio_write_32(SCRU_BASE + SECURECRU_CLKGATE_CON(i), 0xffff0000);
@@ -261,8 +265,8 @@ static void pmu_bus_idle_req(uint32_t bus, uint32_t state)
 	}
 
 	if (wait_cnt > BUS_IDLE_LOOP)
-		WARN("%s: can't  wait state %d for bus %d (0x%x)\n",
-		     __func__, state, bus,
+		WARN("%s: can't  wait state %d for bus %d (0x%x)\n", __func__,
+		     state, bus,
 		     mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ST(bus / 32)));
 }
 
@@ -283,23 +287,24 @@ static void pmu_qch_pwr_ctlr(uint32_t msk, uint32_t state)
 	}
 
 	if (wait_cnt > BUS_IDLE_LOOP)
-		WARN("%s: can't wait qch:0x%x to state:0x%x (0x%x)\n",
-		     __func__, msk, state,
-		     mmio_read_32(PMU_BASE + PMU2_QCHANNEL_STATUS));
+		WARN("%s: can't wait qch:0x%x to state:0x%x (0x%x)\n", __func__,
+		     msk, state, mmio_read_32(PMU_BASE + PMU2_QCHANNEL_STATUS));
 }
 
 static inline uint32_t pmu_power_domain_chain_st(uint32_t pd)
 {
-	return mmio_read_32(PMU_BASE + PMU2_PWR_CHAIN1_ST(pd / 32)) & BIT(pd % 32) ?
-	       pmu_pd_on :
-	       pmu_pd_off;
+	return mmio_read_32(PMU_BASE + PMU2_PWR_CHAIN1_ST(pd / 32)) &
+			       BIT(pd % 32) ?
+		       pmu_pd_on :
+		       pmu_pd_off;
 }
 
 static inline uint32_t pmu_power_domain_mem_st(uint32_t pd)
 {
-	return mmio_read_32(PMU_BASE + PMU2_PWR_MEM_ST(pd / 32)) & BIT(pd % 32) ?
-	       pmu_pd_off :
-	       pmu_pd_on;
+	return mmio_read_32(PMU_BASE + PMU2_PWR_MEM_ST(pd / 32)) &
+			       BIT(pd % 32) ?
+		       pmu_pd_off :
+		       pmu_pd_on;
 }
 
 static inline uint32_t pmu_power_domain_st(uint32_t pd)
@@ -307,13 +312,15 @@ static inline uint32_t pmu_power_domain_st(uint32_t pd)
 	int8_t pd_repair = pd_repair_map[pd];
 
 	if (pd_repair >= 0)
-		return mmio_read_32(PMU_BASE + PMU2_BISR_STATUS(4)) & BIT(pd_repair) ?
-		       pmu_pd_on :
-		       pmu_pd_off;
+		return mmio_read_32(PMU_BASE + PMU2_BISR_STATUS(4)) &
+				       BIT(pd_repair) ?
+			       pmu_pd_on :
+			       pmu_pd_off;
 	else
-		return mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST(pd / 32)) & BIT(pd % 32) ?
-		       pmu_pd_off :
-		       pmu_pd_on;
+		return mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST(pd / 32)) &
+				       BIT(pd % 32) ?
+			       pmu_pd_off :
+			       pmu_pd_on;
 }
 
 static int pmu_power_domain_pd_to_mem_st(uint32_t pd, uint32_t *pd_mem_st)
@@ -488,8 +495,8 @@ static int pmu_power_domain_ctr(uint32_t pd, uint32_t pd_state)
 	}
 
 	if (pmu_power_domain_st(pd) != pd_state) {
-		WARN("%s: %d, %d, (0x%x, 0x%x) error!\n", __func__, pd, pd_state,
-		     mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST(0)),
+		WARN("%s: %d, %d, (0x%x, 0x%x) error!\n", __func__, pd,
+		     pd_state, mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST(0)),
 		     mmio_read_32(PMU_BASE + PMU2_BISR_STATUS(4)));
 		ret = -EINVAL;
 	}
@@ -591,8 +598,8 @@ out:
 
 static void pmu_power_domains_suspend(void)
 {
-	ddr_data.qch_pwr_st =
-		mmio_read_32(PMU_BASE + PMU2_QCHANNEL_STATUS) & PMU2_QCH_PWR_MSK;
+	ddr_data.qch_pwr_st = mmio_read_32(PMU_BASE + PMU2_QCHANNEL_STATUS) &
+			      PMU2_QCH_PWR_MSK;
 	ddr_data.pmu_pd_st0 = mmio_read_32(PMU_BASE + PMU2_PWR_GATE_ST(0));
 	ddr_data.bus_idle_st0 = mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ST(0));
 
@@ -663,7 +670,8 @@ static void pmu_power_domains_resume(void)
 {
 	int i;
 
-	pmu_set_power_domain(PD_CRYPTO, !!(ddr_data.pmu_pd_st0 & BIT(PD_CRYPTO)));
+	pmu_set_power_domain(PD_CRYPTO,
+			     !!(ddr_data.pmu_pd_st0 & BIT(PD_CRYPTO)));
 	pmu_set_power_domain(PD_SDMMC, !!(ddr_data.pmu_pd_st0 & BIT(PD_SDMMC)));
 
 	pmu_set_power_domain(PD_NVM, !!(ddr_data.pmu_pd_st0 & BIT(PD_NVM)));
@@ -695,14 +703,18 @@ static void pmu_power_domains_resume(void)
 	pmu_set_power_domain(PD_AV1, !!(ddr_data.pmu_pd_st0 & BIT(PD_AV1)));
 	pmu_set_power_domain(PD_RGA30, !!(ddr_data.pmu_pd_st0 & BIT(PD_RGA30)));
 
-	pmu_set_power_domain(PD_VCODEC, !!(ddr_data.pmu_pd_st0 & BIT(PD_VCODEC)));
+	pmu_set_power_domain(PD_VCODEC,
+			     !!(ddr_data.pmu_pd_st0 & BIT(PD_VCODEC)));
 	pmu_set_power_domain(PD_VENC0, !!(ddr_data.pmu_pd_st0 & BIT(PD_VENC0)));
 	pmu_set_power_domain(PD_VENC1, !!(ddr_data.pmu_pd_st0 & BIT(PD_VENC1)));
-	pmu_set_power_domain(PD_RKVDEC0, !!(ddr_data.pmu_pd_st0 & BIT(PD_RKVDEC0)));
-	pmu_set_power_domain(PD_RKVDEC1, !!(ddr_data.pmu_pd_st0 & BIT(PD_RKVDEC1)));
+	pmu_set_power_domain(PD_RKVDEC0,
+			     !!(ddr_data.pmu_pd_st0 & BIT(PD_RKVDEC0)));
+	pmu_set_power_domain(PD_RKVDEC1,
+			     !!(ddr_data.pmu_pd_st0 & BIT(PD_RKVDEC1)));
 
 	pmu_set_power_domain(PD_NPU, !!(ddr_data.pmu_pd_st0 & BIT(PD_NPU)));
-	pmu_set_power_domain(PD_NPUTOP, !!(ddr_data.pmu_pd_st0 & BIT(PD_NPUTOP)));
+	pmu_set_power_domain(PD_NPUTOP,
+			     !!(ddr_data.pmu_pd_st0 & BIT(PD_NPUTOP)));
 	pmu_set_power_domain(PD_NPU2, !!(ddr_data.pmu_pd_st0 & BIT(PD_NPU2)));
 	pmu_set_power_domain(PD_NPU1, !!(ddr_data.pmu_pd_st0 & BIT(PD_NPU1)));
 
@@ -756,14 +768,14 @@ static int cpus_power_domain_off(uint32_t cpu_id, uint32_t pd_cfg)
 static inline void cpus_pd_req_enter_wfi(void)
 {
 	/* CORTEX_A55_CPUACTLR_EL1 */
-	__asm__ volatile ("msr	DBGPRCR_EL1, xzr\n"
-			  "mrs	x0, S3_0_C15_C2_7\n"
-			  "orr	x0, x0, #0x1\n"
-			  "msr	S3_0_C15_C2_7, x0\n"
-			  "1:\n"
-			  "isb\n"
-			  "wfi\n"
-			  "b 1b\n");
+	__asm__ volatile("msr	DBGPRCR_EL1, xzr\n"
+			 "mrs	x0, S3_0_C15_C2_7\n"
+			 "orr	x0, x0, #0x1\n"
+			 "msr	S3_0_C15_C2_7, x0\n"
+			 "1:\n"
+			 "isb\n"
+			 "wfi\n"
+			 "b 1b\n");
 }
 
 static void nonboot_cpus_off(void)
@@ -776,8 +788,10 @@ static void nonboot_cpus_off(void)
 	bcore0_rst_msk = CRU_BIGCPU02_RST_MSK | CRU_BIGCPU13_RST_MSK;
 	bcore1_rst_msk = CRU_BIGCPU02_RST_MSK | CRU_BIGCPU13_RST_MSK;
 
-	mmio_write_32(BIGCORE0CRU_BASE + 0xa00, BITS_WITH_WMASK(0, bcore0_rst_msk, 0));
-	mmio_write_32(BIGCORE1CRU_BASE + 0xa00, BITS_WITH_WMASK(0, bcore1_rst_msk, 0));
+	mmio_write_32(BIGCORE0CRU_BASE + 0xa00,
+		      BITS_WITH_WMASK(0, bcore0_rst_msk, 0));
+	mmio_write_32(BIGCORE1CRU_BASE + 0xa00,
+		      BITS_WITH_WMASK(0, bcore1_rst_msk, 0));
 
 	wait_cnt = NONBOOT_CPUS_OFF_LOOP;
 	exp_st = SYS_GRF_BIG_CPUS_WFE;
@@ -815,8 +829,7 @@ static void nonboot_cpus_off(void)
 		ERROR("nonboot cpus status(%x) error!\n", tmp);
 }
 
-int rockchip_soc_cores_pwr_dm_on(unsigned long mpidr,
-				 uint64_t entrypoint)
+int rockchip_soc_cores_pwr_dm_on(unsigned long mpidr, uint64_t entrypoint)
 {
 	uint32_t cpu_id = plat_core_pos_by_mpidr(mpidr);
 
@@ -873,10 +886,10 @@ int rockchip_soc_cores_pwr_dm_suspend(void)
 
 	cpus_power_domain_off(cpu_id, core_pwr_wfi_int);
 
-	__asm__ volatile ("msr	DBGPRCR_EL1, xzr\n"
-			  "mrs	x0, S3_0_C15_C2_7\n"
-			  "orr	x0, x0, #0x1\n"
-			  "msr	S3_0_C15_C2_7, x0\n");
+	__asm__ volatile("msr	DBGPRCR_EL1, xzr\n"
+			 "mrs	x0, S3_0_C15_C2_7\n"
+			 "orr	x0, x0, #0x1\n"
+			 "msr	S3_0_C15_C2_7, x0\n");
 
 	return PSCI_E_SUCCESS;
 }
@@ -995,22 +1008,31 @@ static void ddr_sleep_config_restore(void)
 static void pmu_sleep_config(void)
 {
 	uint32_t pmu1_pwr_con, pmu1_wkup_int_con, pmu1_cru_pwr_con;
-	uint32_t pmu1_ddr_pwr_con, pmu1_pll_pd_con[2] = {0};
+	uint32_t pmu1_ddr_pwr_con, pmu1_pll_pd_con[2] = { 0 };
 	uint32_t pmu2_dsu_pwr_con, pmu2_core_pwr_con, pmu2_clst_idle_con;
-	uint32_t pmu2_bus_idle_con[3] = {0}, pmu2_pwr_gate_con[3] = {0};
-	uint32_t pmu2_vol_gate_con[3] = {0}, pmu2_qch_pwr_con = 0;
+	uint32_t pmu2_bus_idle_con[3] = { 0 }, pmu2_pwr_gate_con[3] = { 0 };
+	uint32_t pmu2_vol_gate_con[3] = { 0 }, pmu2_qch_pwr_con = 0;
 	int i;
 
-	ddr_data.pmu1grf_soc_con7 = mmio_read_32(PMU1GRF_BASE + PMU1_GRF_SOC_CON(7));
-	ddr_data.pmu1grf_soc_con8 = mmio_read_32(PMU1GRF_BASE + PMU1_GRF_SOC_CON(8));
-	ddr_data.pmu1grf_soc_con9 = mmio_read_32(PMU1GRF_BASE + PMU1_GRF_SOC_CON(9));
-	ddr_data.pmu1sgrf_soc_con14 = mmio_read_32(PMU1SGRF_BASE + PMU1_SGRF_SOC_CON(14));
-	ddr_data.pmu0sgrf_soc_con1 = mmio_read_32(PMU0SGRF_BASE + PMU0_SGRF_SOC_CON(1));
-	ddr_data.pmu0grf_soc_con1 = mmio_read_32(PMU0GRF_BASE + PMU0_GRF_SOC_CON(1));
+	ddr_data.pmu1grf_soc_con7 =
+		mmio_read_32(PMU1GRF_BASE + PMU1_GRF_SOC_CON(7));
+	ddr_data.pmu1grf_soc_con8 =
+		mmio_read_32(PMU1GRF_BASE + PMU1_GRF_SOC_CON(8));
+	ddr_data.pmu1grf_soc_con9 =
+		mmio_read_32(PMU1GRF_BASE + PMU1_GRF_SOC_CON(9));
+	ddr_data.pmu1sgrf_soc_con14 =
+		mmio_read_32(PMU1SGRF_BASE + PMU1_SGRF_SOC_CON(14));
+	ddr_data.pmu0sgrf_soc_con1 =
+		mmio_read_32(PMU0SGRF_BASE + PMU0_SGRF_SOC_CON(1));
+	ddr_data.pmu0grf_soc_con1 =
+		mmio_read_32(PMU0GRF_BASE + PMU0_GRF_SOC_CON(1));
 
-	ddr_data.pmu2_vol_gate_con[0] = mmio_read_32(PMU_BASE + PMU2_VOL_GATE_CON(0));
-	ddr_data.pmu2_vol_gate_con[1] = mmio_read_32(PMU_BASE + PMU2_VOL_GATE_CON(1));
-	ddr_data.pmu2_vol_gate_con[2] = mmio_read_32(PMU_BASE + PMU2_VOL_GATE_CON(2));
+	ddr_data.pmu2_vol_gate_con[0] =
+		mmio_read_32(PMU_BASE + PMU2_VOL_GATE_CON(0));
+	ddr_data.pmu2_vol_gate_con[1] =
+		mmio_read_32(PMU_BASE + PMU2_VOL_GATE_CON(1));
+	ddr_data.pmu2_vol_gate_con[2] =
+		mmio_read_32(PMU_BASE + PMU2_VOL_GATE_CON(2));
 
 	ddr_data.pmu2_submem_gate_sft_con0 =
 		mmio_read_32(PMU_BASE + PMU2_MEMPWR_MD_GATE_SFTCON(0));
@@ -1018,80 +1040,61 @@ static void pmu_sleep_config(void)
 	/* save pmic_sleep iomux gpio0_a4 */
 	ddr_data.gpio0a_iomux_l = mmio_read_32(PMU0IOC_BASE + 0);
 	ddr_data.gpio0a_iomux_h = mmio_read_32(PMU0IOC_BASE + 4);
-	ddr_data.pmu0grf_soc_con3 = mmio_read_32(PMU0GRF_BASE + PMU0_GRF_SOC_CON(3));
+	ddr_data.pmu0grf_soc_con3 =
+		mmio_read_32(PMU0GRF_BASE + PMU0_GRF_SOC_CON(3));
 
 	/* PMU1 repair disable */
 	mmio_write_32(PMU0GRF_BASE + PMU0_GRF_SOC_CON(0), 0x00010000);
 
 	/* set pmic_sleep iomux */
-	mmio_write_32(PMU0IOC_BASE + 0,
-		      BITS_WITH_WMASK(1, 0xf, 8) |
-		      BITS_WITH_WMASK(1, 0xfu, 12));
+	mmio_write_32(PMU0IOC_BASE + 0, BITS_WITH_WMASK(1, 0xf, 8) |
+						BITS_WITH_WMASK(1, 0xfu, 12));
 
 	/* set tsadc_shut_m0 pin iomux to gpio */
-	mmio_write_32(PMU0IOC_BASE + 0,
-		      BITS_WITH_WMASK(0, 0xf, 4));
+	mmio_write_32(PMU0IOC_BASE + 0, BITS_WITH_WMASK(0, 0xf, 4));
 
 	/* set spi2_cs0/1 pin iomux to gpio */
-	mmio_write_32(PMU0IOC_BASE + 8,
-		      BITS_WITH_WMASK(0, 0xff, 0));
+	mmio_write_32(PMU0IOC_BASE + 8, BITS_WITH_WMASK(0, 0xff, 0));
 
 	/* sleep 1~2 src select */
 	mmio_write_32(PMU0GRF_BASE + PMU0_GRF_SOC_CON(3),
 		      BITS_WITH_WMASK(0x8, 0xf, 0) |
-		      BITS_WITH_WMASK(0x8, 0xf, 4) |
-		      BITS_WITH_WMASK(0x0, 0x3, 8));
+			      BITS_WITH_WMASK(0x8, 0xf, 4) |
+			      BITS_WITH_WMASK(0x0, 0x3, 8));
 
-	pmu1_wkup_int_con = BIT(WAKEUP_GPIO0_INT_EN) |
-			    BIT(WAKEUP_CPU0_INT_EN);
+	pmu1_wkup_int_con = BIT(WAKEUP_GPIO0_INT_EN) | BIT(WAKEUP_CPU0_INT_EN);
 
 	pmu1_pwr_con = BIT(powermode_en);
 
-	pmu1_cru_pwr_con =
-		BIT(alive_osc_mode_en) |
-		BIT(power_off_en) |
-		BIT(pd_clk_src_gate_en);
+	pmu1_cru_pwr_con = BIT(alive_osc_mode_en) | BIT(power_off_en) |
+			   BIT(pd_clk_src_gate_en);
 
 	pmu1_ddr_pwr_con = 0;
 
-	pmu2_dsu_pwr_con =
-		BIT(DSU_PWRDN_EN) |
-		BIT(DSU_PWROFF_EN);
+	pmu2_dsu_pwr_con = BIT(DSU_PWRDN_EN) | BIT(DSU_PWROFF_EN);
 
 	pmu2_core_pwr_con = BIT(CORE_PWRDN_EN);
 
-	pmu2_clst_idle_con =
-		BIT(IDLE_REQ_BIGCORE0_EN) |
-		BIT(IDLE_REQ_BIGCORE1_EN) |
-		BIT(IDLE_REQ_DSU_EN) |
-		BIT(IDLE_REQ_LITDSU_EN) |
-		BIT(IDLE_REQ_ADB400_CORE_QCH_EN);
+	pmu2_clst_idle_con = BIT(IDLE_REQ_BIGCORE0_EN) |
+			     BIT(IDLE_REQ_BIGCORE1_EN) | BIT(IDLE_REQ_DSU_EN) |
+			     BIT(IDLE_REQ_LITDSU_EN) |
+			     BIT(IDLE_REQ_ADB400_CORE_QCH_EN);
 
-	pmu1_pll_pd_con[0] =
-		BIT(B0PLL_PD_EN) |
-		BIT(B1PLL_PD_EN) |
-		BIT(LPLL_PD_EN) |
-		BIT(V0PLL_PD_EN) |
-		BIT(AUPLL_PD_EN) |
-		BIT(GPLL_PD_EN) |
-		BIT(CPLL_PD_EN) |
-		BIT(NPLL_PD_EN);
+	pmu1_pll_pd_con[0] = BIT(B0PLL_PD_EN) | BIT(B1PLL_PD_EN) |
+			     BIT(LPLL_PD_EN) | BIT(V0PLL_PD_EN) |
+			     BIT(AUPLL_PD_EN) | BIT(GPLL_PD_EN) |
+			     BIT(CPLL_PD_EN) | BIT(NPLL_PD_EN);
 
-	pmu1_pll_pd_con[1] =
-		BIT(PPLL_PD_EN) |
-		BIT(SPLL_PD_EN);
+	pmu1_pll_pd_con[1] = BIT(PPLL_PD_EN) | BIT(SPLL_PD_EN);
 
 	pmu2_bus_idle_con[0] = 0;
 
-	pmu2_bus_idle_con[1] =
-		BIT(BUS_ID_SECURE - 16) |
-		BIT(BUS_ID_SECURE_CENTER_CHANNEL - 16) |
-		BIT(BUS_ID_CENTER_CHANNEL - 16);
+	pmu2_bus_idle_con[1] = BIT(BUS_ID_SECURE - 16) |
+			       BIT(BUS_ID_SECURE_CENTER_CHANNEL - 16) |
+			       BIT(BUS_ID_CENTER_CHANNEL - 16);
 
-	pmu2_bus_idle_con[2] =
-		BIT(BUS_ID_MSCH - 32) |
-		BIT(BUS_ID_BUS - 32) |
-		BIT(BUS_ID_TOP - 32);
+	pmu2_bus_idle_con[2] = BIT(BUS_ID_MSCH - 32) | BIT(BUS_ID_BUS - 32) |
+			       BIT(BUS_ID_TOP - 32);
 
 	pmu2_pwr_gate_con[0] = 0;
 	pmu2_pwr_gate_con[1] = BIT(PD_SECURE - 16);
@@ -1130,12 +1133,10 @@ static void pmu_sleep_config(void)
 	mmio_write_32(PMU_BASE + PMU2_DSU_PWRDN_CNT_THRESH, 24000);
 
 	/* Config pmu power mode and pmu wakeup source */
-	mmio_write_32(PMU_BASE + PMU1_INT_MASK_CON,
-		      BITS_WITH_WMASK(1, 0x1, 0));
+	mmio_write_32(PMU_BASE + PMU1_INT_MASK_CON, BITS_WITH_WMASK(1, 0x1, 0));
 
 	/* pmu1_pwr_con */
-	mmio_write_32(PMU_BASE + PMU1_PWR_CON,
-		      WITH_16BITS_WMSK(pmu1_pwr_con));
+	mmio_write_32(PMU_BASE + PMU1_PWR_CON, WITH_16BITS_WMSK(pmu1_pwr_con));
 
 	/* cru_pwr_con */
 	mmio_write_32(PMU_BASE + PMU1_CRU_PWR_CON,
@@ -1148,8 +1149,7 @@ static void pmu_sleep_config(void)
 	for (i = 0; i < DDR_CHN_CNT; i++) {
 		mmio_write_32(PMU_BASE + PMU1_DDR_PWR_CON(i),
 			      WITH_16BITS_WMSK(pmu1_ddr_pwr_con));
-		pmu2_bus_idle_con[1] |=
-			BIT(BUS_ID_MSCH0 - 16 + i);
+		pmu2_bus_idle_con[1] |= BIT(BUS_ID_MSCH0 - 16 + i);
 	}
 
 	/* pll_pd */
@@ -1168,8 +1168,7 @@ static void pmu_sleep_config(void)
 		      WITH_16BITS_WMSK(pmu2_bus_idle_con[1]));
 	mmio_write_32(PMU_BASE + PMU2_BUS_IDLE_CON(2),
 		      WITH_16BITS_WMSK(pmu2_bus_idle_con[2]));
-	mmio_write_32(PMU_BASE + PMU2_BUS_IDLE_CON(2),
-		      0xf000f000);
+	mmio_write_32(PMU_BASE + PMU2_BUS_IDLE_CON(2), 0xf000f000);
 	/* power gate */
 	mmio_write_32(PMU_BASE + PMU2_PWR_GATE_CON(0),
 		      WITH_16BITS_WMSK(pmu2_pwr_gate_con[0]));
@@ -1187,8 +1186,7 @@ static void pmu_sleep_config(void)
 	mmio_write_32(PMU_BASE + PMU2_QCHANNEL_PWR_CON,
 		      BITS_WITH_WMASK(pmu2_qch_pwr_con, 0x7f, 0));
 
-	mmio_write_32(PMU_BASE + PMU2_MEMPWR_MD_GATE_SFTCON(0),
-		      0x000f000f);
+	mmio_write_32(PMU_BASE + PMU2_MEMPWR_MD_GATE_SFTCON(0), 0x000f000f);
 }
 
 static void pmu_sleep_restore(void)
@@ -1256,7 +1254,8 @@ static void soc_sleep_restore(void)
 	ddr_sleep_config_restore();
 	pmu_sleep_restore();
 
-	mmio_write_32(PMU0IOC_BASE + 0x8, WITH_16BITS_WMSK(ddr_data.gpio0b_iomux_l));
+	mmio_write_32(PMU0IOC_BASE + 0x8,
+		      WITH_16BITS_WMSK(ddr_data.gpio0b_iomux_l));
 }
 
 static void pm_pll_suspend(void)
@@ -1265,24 +1264,30 @@ static void pm_pll_suspend(void)
 	ddr_data.busscru_mode_con = mmio_read_32(BUSSCRU_BASE + 0x280);
 	ddr_data.pmu2_bisr_con0 = mmio_read_32(PMU_BASE + PMU2_BISR_CON(0));
 	ddr_data.cpll_con0 = mmio_read_32(CRU_BASE + CRU_PLLS_CON(2, 0));
-	ddr_data.pmu1cru_clksel_con1 = mmio_read_32(PMU1CRU_BASE + CRU_CLKSEL_CON(1));
+	ddr_data.pmu1cru_clksel_con1 =
+		mmio_read_32(PMU1CRU_BASE + CRU_CLKSEL_CON(1));
 
 	/* disable bisr_init */
 	mmio_write_32(PMU_BASE + PMU2_BISR_CON(0), BITS_WITH_WMASK(0, 0x1, 0));
 	/* cpll bypass */
-	mmio_write_32(CRU_BASE + CRU_PLLS_CON(2, 0), BITS_WITH_WMASK(1u, 1u, 15));
+	mmio_write_32(CRU_BASE + CRU_PLLS_CON(2, 0),
+		      BITS_WITH_WMASK(1u, 1u, 15));
 }
 
 static void pm_pll_restore(void)
 {
 	pm_pll_wait_lock(CRU_BASE + CRU_PLLS_CON(2, 0));
 
-	mmio_write_32(CRU_BASE + 0x280, WITH_16BITS_WMSK(ddr_data.cru_mode_con));
-	mmio_write_32(BUSSCRU_BASE + 0x280, WITH_16BITS_WMSK(ddr_data.busscru_mode_con));
-	mmio_write_32(CRU_BASE + CRU_PLLS_CON(2, 0), WITH_16BITS_WMSK(ddr_data.cpll_con0));
+	mmio_write_32(CRU_BASE + 0x280,
+		      WITH_16BITS_WMSK(ddr_data.cru_mode_con));
+	mmio_write_32(BUSSCRU_BASE + 0x280,
+		      WITH_16BITS_WMSK(ddr_data.busscru_mode_con));
+	mmio_write_32(CRU_BASE + CRU_PLLS_CON(2, 0),
+		      WITH_16BITS_WMSK(ddr_data.cpll_con0));
 	dsb();
 	isb();
-	mmio_write_32(PMU_BASE + PMU2_BISR_CON(0), WITH_16BITS_WMSK(ddr_data.pmu2_bisr_con0));
+	mmio_write_32(PMU_BASE + PMU2_BISR_CON(0),
+		      WITH_16BITS_WMSK(ddr_data.pmu2_bisr_con0));
 }
 
 int rockchip_soc_sys_pwr_dm_suspend(void)
@@ -1315,8 +1320,8 @@ int rockchip_soc_sys_pwr_dm_resume(void)
 	return 0;
 }
 
-void __dead2 rockchip_soc_cores_pd_pwr_dn_wfi(const
-					psci_power_state_t *target_state)
+void __dead2
+rockchip_soc_cores_pd_pwr_dn_wfi(const psci_power_state_t *target_state)
 {
 	psci_power_down_wfi();
 	/* should never reach here */
@@ -1404,7 +1409,8 @@ void pm_pll_wait_lock(uint32_t pll_base)
 {
 	int delay = PLL_LOCKED_TIMEOUT;
 
-	if ((mmio_read_32(pll_base + CRU_PLL_CON(1)) & CRU_PLLCON1_PWRDOWN) != 0)
+	if ((mmio_read_32(pll_base + CRU_PLL_CON(1)) & CRU_PLLCON1_PWRDOWN) !=
+	    0)
 		return;
 
 	while (delay-- >= 0) {
@@ -1494,13 +1500,13 @@ void rockchip_cpu_reset_early(u_register_t arg0, u_register_t arg1,
 		/* Must reset core0 to enable the crypto function.
 		 * Core0 will boot from pmu_sram and jump to BL31_BASE.
 		 */
-		__asm__ volatile ("mov	x0, #3\n"
-				  "dsb	sy\n"
-				  "msr	rmr_el3, x0\n"
-				  "1:\n"
-				  "isb\n"
-				  "wfi\n"
-				  "b	1b\n");
+		__asm__ volatile("mov	x0, #3\n"
+				 "dsb	sy\n"
+				 "msr	rmr_el3, x0\n"
+				 "1:\n"
+				 "isb\n"
+				 "wfi\n"
+				 "b	1b\n");
 	} else {
 		need_en_crypto = 0;
 
@@ -1511,10 +1517,11 @@ void rockchip_cpu_reset_early(u_register_t arg0, u_register_t arg1,
 		 * the crypto function has been enabled,
 		 * restore the x0~x3.
 		 */
-		__asm__ volatile ("ldr	x20, [%0]\n"
-				  "ldr	x21, [%0, 0x8]\n"
-				  "ldr	x22, [%0, 0x10]\n"
-				  "ldr	x23, [%0, 0x18]\n"
-				  : : "r" (&boot_cpu_save[0]));
+		__asm__ volatile("ldr	x20, [%0]\n"
+				 "ldr	x21, [%0, 0x8]\n"
+				 "ldr	x22, [%0, 0x10]\n"
+				 "ldr	x23, [%0, 0x18]\n"
+				 :
+				 : "r"(&boot_cpu_save[0]));
 	}
 }

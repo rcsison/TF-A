@@ -4,24 +4,21 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-
-#include <ddrphy_phyinit.h>
-
-#include <drivers/delay_timer.h>
-
-#include <lib/mmio.h>
-
 #include <platform_def.h>
 
-/* Firmware major messages */
-#define FW_MAJ_MSG_TRAINING_SUCCESS	0x0000007U
-#define FW_MAJ_MSG_START_STREAMING	0x0000008U
-#define FW_MAJ_MSG_TRAINING_FAILED	0x00000FFU
+#include <common/debug.h>
+#include <ddrphy_phyinit.h>
+#include <drivers/delay_timer.h>
+#include <lib/mmio.h>
 
-#define PHYINIT_DELAY_1US		1U
-#define PHYINIT_DELAY_10US		10U
-#define PHYINIT_TIMEOUT_US_1S		1000000U
+/* Firmware major messages */
+#define FW_MAJ_MSG_TRAINING_SUCCESS 0x0000007U
+#define FW_MAJ_MSG_START_STREAMING 0x0000008U
+#define FW_MAJ_MSG_TRAINING_FAILED 0x00000FFU
+
+#define PHYINIT_DELAY_1US 1U
+#define PHYINIT_DELAY_10US 10U
+#define PHYINIT_TIMEOUT_US_1S 1000000U
 
 static int wait_uctwriteprotshadow(bool state)
 {
@@ -32,8 +29,9 @@ static int wait_uctwriteprotshadow(bool state)
 	timeout = timeout_init_us(PHYINIT_TIMEOUT_US_1S);
 
 	do {
-		read_data = mmio_read_16((uintptr_t)(DDRPHYC_BASE +
-						     (4U * (TAPBONLY | CSR_UCTSHADOWREGS_ADDR))));
+		read_data = mmio_read_16((
+			uintptr_t)(DDRPHYC_BASE +
+				   (4U * (TAPBONLY | CSR_UCTSHADOWREGS_ADDR))));
 		udelay(PHYINIT_DELAY_1US);
 		if (timeout_elapsed(timeout)) {
 			return -1;
@@ -48,7 +46,9 @@ static int ack_message_receipt(void)
 	int ret;
 
 	/* Acknowledge the receipt of the message */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_DCTWRITEPROT_ADDR))), 0U);
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_DCTWRITEPROT_ADDR))),
+		      0U);
 
 	udelay(PHYINIT_DELAY_1US);
 
@@ -58,7 +58,9 @@ static int ack_message_receipt(void)
 	}
 
 	/* Complete the 4-phase protocol */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_DCTWRITEPROT_ADDR))), 1U);
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_DCTWRITEPROT_ADDR))),
+		      1U);
 
 	udelay(PHYINIT_DELAY_1US);
 
@@ -75,9 +77,9 @@ static int get_major_message(uint32_t *msg)
 		return ret;
 	}
 
-	message_number = mmio_read_16((uintptr_t)(DDRPHYC_BASE +
-							    (4U * (TAPBONLY |
-								   CSR_UCTWRITEONLYSHADOW_ADDR))));
+	message_number = mmio_read_16(
+		(uintptr_t)(DDRPHYC_BASE +
+			    (4U * (TAPBONLY | CSR_UCTWRITEONLYSHADOW_ADDR))));
 
 	ret = ack_message_receipt();
 	if (ret != 0) {
@@ -100,20 +102,21 @@ static int get_streaming_message(uint32_t *msg)
 		return ret;
 	}
 
-	stream_word_lower_part = mmio_read_16((uintptr_t)(DDRPHYC_BASE +
-							  (4U * (TAPBONLY |
-								 CSR_UCTWRITEONLYSHADOW_ADDR))));
+	stream_word_lower_part = mmio_read_16(
+		(uintptr_t)(DDRPHYC_BASE +
+			    (4U * (TAPBONLY | CSR_UCTWRITEONLYSHADOW_ADDR))));
 
-	stream_word_upper_part = mmio_read_16((uintptr_t)(DDRPHYC_BASE +
-							  (4U * (TAPBONLY |
-								 CSR_UCTDATWRITEONLYSHADOW_ADDR))));
+	stream_word_upper_part = mmio_read_16((
+		uintptr_t)(DDRPHYC_BASE +
+			   (4U * (TAPBONLY | CSR_UCTDATWRITEONLYSHADOW_ADDR))));
 
 	ret = ack_message_receipt();
 	if (ret != 0) {
 		return ret;
 	}
 
-	*msg = (uint32_t)stream_word_lower_part | ((uint32_t)stream_word_upper_part << 16);
+	*msg = (uint32_t)stream_word_lower_part |
+	       ((uint32_t)stream_word_upper_part << 16);
 
 	return 0;
 }
@@ -146,7 +149,8 @@ int ddrphy_phyinit_usercustom_g_waitfwdone(void)
 			return ret;
 		}
 
-		VERBOSE("fw_major_message = %x\n", (unsigned int)fw_major_message);
+		VERBOSE("fw_major_message = %x\n",
+			(unsigned int)fw_major_message);
 
 		if (fw_major_message == FW_MAJ_MSG_START_STREAMING) {
 			uint32_t i;
@@ -166,7 +170,8 @@ int ddrphy_phyinit_usercustom_g_waitfwdone(void)
 					return ret;
 				}
 
-				VERBOSE("streaming message = %x\n", (unsigned int)read_data);
+				VERBOSE("streaming message = %x\n",
+					(unsigned int)read_data);
 			}
 		}
 	} while ((fw_major_message != FW_MAJ_MSG_TRAINING_SUCCESS) &&

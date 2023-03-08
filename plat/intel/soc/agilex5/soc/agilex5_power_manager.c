@@ -7,6 +7,7 @@
 
 #include <assert.h>
 #include <errno.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
@@ -28,7 +29,8 @@ static int wait_verify_fsm(uint16_t timeout, uint32_t peripheral_handoff)
 			return -ETIMEDOUT;
 		}
 
-	} while (AGX5_PWRMGR_PSS_STAT_BUSY(data) == AGX5_PWRMGR_PSS_STAT_BUSY_E_BUSY);
+	} while (AGX5_PWRMGR_PSS_STAT_BUSY(data) ==
+		 AGX5_PWRMGR_PSS_STAT_BUSY_E_BUSY);
 
 	/* Verify PSS SRAM power gated */
 	pgstat = mmio_read_32(AGX5_PWRMGR(PSS_PGSTAT));
@@ -49,14 +51,14 @@ static int pss_sram_power_off(handoff *hoff_ptr)
 
 	/* Enable firewall for PSS SRAM */
 	mmio_write_32(AGX5_PWRMGR(PSS_FWENCTL),
-			AGX5_PWRMGR_PSS_FWEN(peripheral_handoff));
+		      AGX5_PWRMGR_PSS_FWEN(peripheral_handoff));
 
 	/* Wait */
 	udelay(1);
 
 	/* Power gating PSS SRAM */
 	mmio_write_32(AGX5_PWRMGR(PSS_PGENCTL),
-			AGX5_PWRMGR_PSS_PGEN(peripheral_handoff));
+		      AGX5_PWRMGR_PSS_PGEN(peripheral_handoff));
 
 	ret = wait_verify_fsm(1000, peripheral_handoff);
 

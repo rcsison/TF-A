@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * Copyright (C) 2023 Nuvoton Ltd.
  *
@@ -8,17 +8,16 @@
 
 #include <assert.h>
 
-#include <arch_helpers.h>
-#include <lib/psci/psci.h>
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 
+#include <arch_helpers.h>
+#include <lib/psci/psci.h>
 
 /* Allow npcm845x to override these functions */
 #pragma weak plat_arm_program_trusted_mailbox
 #pragma weak plat_setup_psci_ops /* changed to weak */
-
 
 /*******************************************************************************
  * ARM standard platform handler called to check the validity of the non secure
@@ -31,12 +30,12 @@ int arm_validate_ns_entrypoint(uintptr_t entrypoint)
 	 * secure DRAM.
 	 */
 	if ((entrypoint >= ARM_NS_DRAM1_BASE) &&
-		(entrypoint < (ARM_NS_DRAM1_BASE + ARM_NS_DRAM1_SIZE))) {
+	    (entrypoint < (ARM_NS_DRAM1_BASE + ARM_NS_DRAM1_SIZE))) {
 		return 0;
 	}
 #ifdef __aarch64__
 	if ((entrypoint >= ARM_DRAM2_BASE) &&
-		(entrypoint < (ARM_DRAM2_BASE + ARM_DRAM2_SIZE))) {
+	    (entrypoint < (ARM_DRAM2_BASE + ARM_DRAM2_SIZE))) {
 		return 0;
 	}
 #endif
@@ -46,8 +45,9 @@ int arm_validate_ns_entrypoint(uintptr_t entrypoint)
 
 int arm_validate_psci_entrypoint(uintptr_t entrypoint)
 {
-	return (arm_validate_ns_entrypoint(entrypoint) == 0) ? PSCI_E_SUCCESS :
-		PSCI_E_INVALID_ADDRESS;
+	return (arm_validate_ns_entrypoint(entrypoint) == 0) ?
+		       PSCI_E_SUCCESS :
+		       PSCI_E_INVALID_ADDRESS;
 }
 
 /******************************************************************************

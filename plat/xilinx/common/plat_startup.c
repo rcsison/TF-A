@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2014-2020, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2014-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2023, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -9,10 +9,10 @@
 #include <inttypes.h>
 #include <stdint.h>
 
-#include <arch_helpers.h>
-#include <common/debug.h>
 #include <plat_startup.h>
 
+#include <arch_helpers.h>
+#include <common/debug.h>
 
 /*
  * HandoffParams
@@ -29,40 +29,40 @@
  * Reserved		13:16		Reserved
  */
 
-#define XBL_FLAGS_ESTATE_SHIFT		0U
-#define XBL_FLAGS_ESTATE_MASK		(1U << XBL_FLAGS_ESTATE_SHIFT)
-#define XBL_FLAGS_ESTATE_A64		0U
-#define XBL_FLAGS_ESTATE_A32		1U
+#define XBL_FLAGS_ESTATE_SHIFT 0U
+#define XBL_FLAGS_ESTATE_MASK (1U << XBL_FLAGS_ESTATE_SHIFT)
+#define XBL_FLAGS_ESTATE_A64 0U
+#define XBL_FLAGS_ESTATE_A32 1U
 
-#define XBL_FLAGS_ENDIAN_SHIFT		1U
-#define XBL_FLAGS_ENDIAN_MASK		(1U << XBL_FLAGS_ENDIAN_SHIFT)
-#define XBL_FLAGS_ENDIAN_LE		0U
-#define XBL_FLAGS_ENDIAN_BE		1U
+#define XBL_FLAGS_ENDIAN_SHIFT 1U
+#define XBL_FLAGS_ENDIAN_MASK (1U << XBL_FLAGS_ENDIAN_SHIFT)
+#define XBL_FLAGS_ENDIAN_LE 0U
+#define XBL_FLAGS_ENDIAN_BE 1U
 
-#define XBL_FLAGS_TZ_SHIFT		2U
-#define XBL_FLAGS_TZ_MASK		(1U << XBL_FLAGS_TZ_SHIFT)
-#define XBL_FLAGS_NON_SECURE		0U
-#define XBL_FLAGS_SECURE		1U
+#define XBL_FLAGS_TZ_SHIFT 2U
+#define XBL_FLAGS_TZ_MASK (1U << XBL_FLAGS_TZ_SHIFT)
+#define XBL_FLAGS_NON_SECURE 0U
+#define XBL_FLAGS_SECURE 1U
 
-#define XBL_FLAGS_EL_SHIFT		3U
-#define XBL_FLAGS_EL_MASK		(3U << XBL_FLAGS_EL_SHIFT)
-#define XBL_FLAGS_EL0			0U
-#define XBL_FLAGS_EL1			1U
-#define XBL_FLAGS_EL2			2U
-#define XBL_FLAGS_EL3			3U
+#define XBL_FLAGS_EL_SHIFT 3U
+#define XBL_FLAGS_EL_MASK (3U << XBL_FLAGS_EL_SHIFT)
+#define XBL_FLAGS_EL0 0U
+#define XBL_FLAGS_EL1 1U
+#define XBL_FLAGS_EL2 2U
+#define XBL_FLAGS_EL3 3U
 
-#define XBL_FLAGS_CPU_SHIFT		5U
-#define XBL_FLAGS_CPU_MASK		(3U << XBL_FLAGS_CPU_SHIFT)
-#define XBL_FLAGS_A53_0		0U
-#define XBL_FLAGS_A53_1		1U
-#define XBL_FLAGS_A53_2		2U
-#define XBL_FLAGS_A53_3		3U
+#define XBL_FLAGS_CPU_SHIFT 5U
+#define XBL_FLAGS_CPU_MASK (3U << XBL_FLAGS_CPU_SHIFT)
+#define XBL_FLAGS_A53_0 0U
+#define XBL_FLAGS_A53_1 1U
+#define XBL_FLAGS_A53_2 2U
+#define XBL_FLAGS_A53_3 3U
 
 #if defined(PLAT_versal_net)
-#define XBL_FLAGS_CLUSTER_SHIFT		11U
-#define XBL_FLAGS_CLUSTER_MASK		GENMASK(11, 12)
+#define XBL_FLAGS_CLUSTER_SHIFT 11U
+#define XBL_FLAGS_CLUSTER_MASK GENMASK(11, 12)
 
-#define XBL_FLAGS_CLUSTER_0		0U
+#define XBL_FLAGS_CLUSTER_0 0U
 #endif /* PLAT_versal_net */
 
 /**
@@ -181,8 +181,7 @@ static uint32_t get_xbl_cluster(const struct xbl_partition *partition)
  *
  */
 enum xbl_handoff xbl_handover(entry_point_info_t *bl32,
-					entry_point_info_t *bl33,
-					uint64_t handoff_addr)
+			      entry_point_info_t *bl33, uint64_t handoff_addr)
 {
 	const struct xbl_handoff_params *HandoffParams;
 	enum xbl_handoff xbl_status = XBL_HANDOFF_SUCCESS;
@@ -198,7 +197,8 @@ enum xbl_handoff xbl_handover(entry_point_info_t *bl32,
 	    (HandoffParams->magic[1] != (uint8_t)'L') ||
 	    (HandoffParams->magic[2] != (uint8_t)'N') ||
 	    (HandoffParams->magic[3] != (uint8_t)'X')) {
-		ERROR("BL31: invalid handoff structure at %" PRIx64 "\n", handoff_addr);
+		ERROR("BL31: invalid handoff structure at %" PRIx64 "\n",
+		      handoff_addr);
 		xbl_status = XBL_HANDOFF_INVAL_STRUCT;
 		goto exit_label;
 	}
@@ -222,8 +222,8 @@ enum xbl_handoff xbl_handover(entry_point_info_t *bl32,
 		uint32_t target_estate, target_secure, target_cpu;
 		uint32_t target_endianness, target_el;
 
-		VERBOSE("BL31: %zd: entry:0x%" PRIx64 ", flags:0x%" PRIx64 "\n", i,
-			HandoffParams->partition[i].entry_point,
+		VERBOSE("BL31: %zd: entry:0x%" PRIx64 ", flags:0x%" PRIx64 "\n",
+			i, HandoffParams->partition[i].entry_point,
 			HandoffParams->partition[i].flags);
 
 #if defined(PLAT_versal_net)
@@ -260,15 +260,17 @@ enum xbl_handoff xbl_handover(entry_point_info_t *bl32,
 		}
 
 		target_estate = get_xbl_estate(&HandoffParams->partition[i]);
-		target_endianness = get_xbl_endian(&HandoffParams->partition[i]);
+		target_endianness =
+			get_xbl_endian(&HandoffParams->partition[i]);
 
 		if (target_secure == XBL_FLAGS_SECURE) {
 			image = bl32;
 
 			if (target_estate == XBL_FLAGS_ESTATE_A32) {
-				bl32->spsr = (uint32_t)SPSR_MODE32(MODE32_svc, SPSR_T_ARM,
-							 (uint64_t)target_endianness,
-							 DISABLE_ALL_EXCEPTIONS);
+				bl32->spsr = (uint32_t)SPSR_MODE32(
+					MODE32_svc, SPSR_T_ARM,
+					(uint64_t)target_endianness,
+					DISABLE_ALL_EXCEPTIONS);
 			} else {
 				bl32->spsr = SPSR_64(MODE_EL1, MODE_SP_ELX,
 						     DISABLE_ALL_EXCEPTIONS);
@@ -283,9 +285,10 @@ enum xbl_handoff xbl_handover(entry_point_info_t *bl32,
 					target_el = MODE32_sys;
 				}
 
-				bl33->spsr = (uint32_t)SPSR_MODE32((uint64_t)target_el, SPSR_T_ARM,
-							 (uint64_t)target_endianness,
-							 DISABLE_ALL_EXCEPTIONS);
+				bl33->spsr = (uint32_t)SPSR_MODE32(
+					(uint64_t)target_el, SPSR_T_ARM,
+					(uint64_t)target_endianness,
+					DISABLE_ALL_EXCEPTIONS);
 			} else {
 				if (target_el == XBL_FLAGS_EL2) {
 					target_el = MODE_EL2;
@@ -293,15 +296,15 @@ enum xbl_handoff xbl_handover(entry_point_info_t *bl32,
 					target_el = MODE_EL1;
 				}
 
-				bl33->spsr = (uint32_t)SPSR_64((uint64_t)target_el, MODE_SP_ELX,
-						     DISABLE_ALL_EXCEPTIONS);
+				bl33->spsr = (uint32_t)SPSR_64(
+					(uint64_t)target_el, MODE_SP_ELX,
+					DISABLE_ALL_EXCEPTIONS);
 			}
 		}
 
 		VERBOSE("Setting up %s entry point to:%" PRIx64 ", el:%x\n",
 			(target_secure == XBL_FLAGS_SECURE) ? "BL32" : "BL33",
-			HandoffParams->partition[i].entry_point,
-			target_el);
+			HandoffParams->partition[i].entry_point, target_el);
 		image->pc = HandoffParams->partition[i].entry_point;
 
 		if (target_endianness == SPSR_E_BIG) {

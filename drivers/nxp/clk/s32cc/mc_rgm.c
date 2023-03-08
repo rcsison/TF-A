@@ -7,10 +7,10 @@
 #include <lib/utils_def.h>
 #include <s32cc-mc-rgm.h>
 
-#define MC_RGM_PRST(RGM, PER)		((RGM) + 0x40UL + ((PER) * 0x8UL))
-#define MC_RGM_PRST_PERIPH_N_RST(PER)	BIT_32(PER)
-#define MC_RGM_PSTAT(RGM, PER)		((RGM) + 0x140UL + ((PER) * 0x8UL))
-#define MC_RGM_PSTAT_PERIPH(PER)	BIT_32(PER)
+#define MC_RGM_PRST(RGM, PER) ((RGM) + 0x40UL + ((PER) * 0x8UL))
+#define MC_RGM_PRST_PERIPH_N_RST(PER) BIT_32(PER)
+#define MC_RGM_PSTAT(RGM, PER) ((RGM) + 0x140UL + ((PER) * 0x8UL))
+#define MC_RGM_PSTAT_PERIPH(PER) BIT_32(PER)
 
 /*  ERR051700
  *  Releasing more than one Software Resettable Domain (SRD)
@@ -47,13 +47,13 @@ void mc_rgm_periph_reset(uintptr_t rgm, uint32_t part, uint32_t value)
 			mmio_setbits_32(MC_RGM_PRST(rgm, part),
 					current_bit_checked);
 			while ((mmio_read_32(MC_RGM_PRST(rgm, part)) &
-				 current_bit_checked) == 0U)
+				current_bit_checked) == 0U)
 				;
 		} else {
 			mmio_clrbits_32(MC_RGM_PRST(rgm, part),
 					current_bit_checked);
 			while ((mmio_read_32(MC_RGM_PRST(rgm, part)) &
-					    current_bit_checked) != 0U)
+				current_bit_checked) != 0U)
 				;
 		}
 

@@ -7,7 +7,6 @@
 #include <stddef.h>
 
 #include <drivers/usb_device.h>
-
 #include <usb_dfu.h>
 
 struct usb_handle *usb_dfu_plat_init(void)

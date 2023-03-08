@@ -22,21 +22,18 @@ struct pmif {
 	void *spmimst_base;
 	uint16_t *spmimst_regs;
 	uint32_t mstid;
-	int (*read_cmd)(struct pmif *arb, uint8_t opc, uint8_t sid, uint16_t addr, uint8_t *buf,
-			uint8_t len);
-	int (*write_cmd)(struct pmif *arb, uint8_t opc, uint8_t sid, uint16_t addr,
-			 const uint8_t *buf, uint8_t len);
+	int (*read_cmd)(struct pmif *arb, uint8_t opc, uint8_t sid,
+			uint16_t addr, uint8_t *buf, uint8_t len);
+	int (*write_cmd)(struct pmif *arb, uint8_t opc, uint8_t sid,
+			 uint16_t addr, const uint8_t *buf, uint8_t len);
 };
 
-enum {
-	PMIF_SPMI,
-	PMIF_SPI
-};
+enum { PMIF_SPMI, PMIF_SPI };
 
-int pmif_spmi_read_cmd(struct pmif *arb, uint8_t opc, uint8_t sid, uint16_t addr, uint8_t *buf,
-		       uint8_t len);
-int pmif_spmi_write_cmd(struct pmif *arb, uint8_t opc, uint8_t sid, uint16_t addr,
-			const uint8_t *buf, uint8_t len);
+int pmif_spmi_read_cmd(struct pmif *arb, uint8_t opc, uint8_t sid,
+		       uint16_t addr, uint8_t *buf, uint8_t len);
+int pmif_spmi_write_cmd(struct pmif *arb, uint8_t opc, uint8_t sid,
+			uint16_t addr, const uint8_t *buf, uint8_t len);
 struct pmif *get_pmif_controller(int inf, int mstid);
 extern struct pmif pmif_spmi_arb[];
 #endif

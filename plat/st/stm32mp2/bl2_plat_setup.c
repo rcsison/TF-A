@@ -5,10 +5,13 @@
  */
 
 #include <assert.h>
-#include <cdefs.h>
 #include <errno.h>
 #include <stdint.h>
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
+#include <cdefs.h>
 #include <common/debug.h>
 #include <common/desc_image_load.h>
 #include <drivers/clk.h>
@@ -23,13 +26,10 @@
 #include <lib/mmio.h>
 #include <lib/optee_utils.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
-
-#include <platform_def.h>
 #include <stm32mp_common.h>
 #include <stm32mp_dt.h>
 
-#define BOOT_CTX_ADDR	0x0e000020UL
+#define BOOT_CTX_ADDR 0x0e000020UL
 
 static void print_reset_reason(void)
 {
@@ -147,7 +147,8 @@ void bl2_platform_setup(void)
 
 	/* Map DDR for binary load, now with cacheable attribute */
 	ret = mmap_add_dynamic_region(STM32MP_DDR_BASE, STM32MP_DDR_BASE,
-				      STM32MP_DDR_MAX_SIZE, MT_MEMORY | MT_RW | MT_SECURE);
+				      STM32MP_DDR_MAX_SIZE,
+				      MT_MEMORY | MT_RW | MT_SECURE);
 	if (ret < 0) {
 		ERROR("DDR mapping: error %d\n", ret);
 		panic();
@@ -174,7 +175,8 @@ static void reset_backup_domain(void)
 	if ((mmio_read_32(rcc_base + RCC_BDCR) & RCC_BDCR_RTCCKEN) == 0U) {
 		mmio_setbits_32(rcc_base + RCC_BDCR, RCC_BDCR_VSWRST);
 
-		while ((mmio_read_32(rcc_base + RCC_BDCR) & RCC_BDCR_VSWRST) == 0U) {
+		while ((mmio_read_32(rcc_base + RCC_BDCR) & RCC_BDCR_VSWRST) ==
+		       0U) {
 			;
 		}
 
@@ -193,8 +195,7 @@ void bl2_el3_plat_arch_setup(void)
 		panic();
 	}
 
-	mmap_add_region(BL_CODE_BASE, BL_CODE_BASE,
-			BL_CODE_END - BL_CODE_BASE,
+	mmap_add_region(BL_CODE_BASE, BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE,
 			MT_CODE | MT_SECURE);
 
 	configure_mmu();
@@ -279,11 +280,8 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 	const struct dyn_cfg_dtb_info_t *config_info;
 	unsigned int i;
 	const unsigned int image_ids[] = {
-		BL31_IMAGE_ID,
-		SOC_FW_CONFIG_ID,
-		BL32_IMAGE_ID,
-		BL33_IMAGE_ID,
-		HW_CONFIG_ID,
+		BL31_IMAGE_ID, SOC_FW_CONFIG_ID, BL32_IMAGE_ID,
+		BL33_IMAGE_ID, HW_CONFIG_ID,
 	};
 
 	assert(bl_mem_params != NULL);
@@ -293,10 +291,10 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 	 * Invalidate remaining data read from MMC but not flushed by load_image_flush().
 	 * We take the worst case which is 2 MMC blocks.
 	 */
-	if ((image_id != FW_CONFIG_ID) &&
-	    ((bl_mem_params->image_info.h.attr & IMAGE_ATTRIB_SKIP_LOADING) == 0U)) {
+	if ((image_id != FW_CONFIG_ID) && ((bl_mem_params->image_info.h.attr &
+					    IMAGE_ATTRIB_SKIP_LOADING) == 0U)) {
 		inv_dcache_range(bl_mem_params->image_info.image_base +
-				 bl_mem_params->image_info.image_size,
+					 bl_mem_params->image_info.image_size,
 				 2U * MMC_BLOCK_SIZE);
 	}
 #endif /* STM32MP_SDMMC || STM32MP_EMMC */
@@ -304,8 +302,8 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 	switch (image_id) {
 	case FW_CONFIG_ID:
 		/* Set global DTB info for fixed fw_config information */
-		set_config_info(STM32MP_FW_CONFIG_BASE, ~0UL, STM32MP_FW_CONFIG_MAX_SIZE,
-				FW_CONFIG_ID);
+		set_config_info(STM32MP_FW_CONFIG_BASE, ~0UL,
+				STM32MP_FW_CONFIG_MAX_SIZE, FW_CONFIG_ID);
 		fconf_populate("FW_CONFIG", STM32MP_FW_CONFIG_BASE);
 
 		/* Iterate through all the fw config IDs */
@@ -313,36 +311,45 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 			bl_mem_params = get_bl_mem_params_node(image_ids[i]);
 			assert(bl_mem_params != NULL);
 
-			config_info = FCONF_GET_PROPERTY(dyn_cfg, dtb, image_ids[i]);
+			config_info =
+				FCONF_GET_PROPERTY(dyn_cfg, dtb, image_ids[i]);
 			if (config_info == NULL) {
 				continue;
 			}
 
-			bl_mem_params->image_info.image_base = config_info->config_addr;
-			bl_mem_params->image_info.image_max_size = config_info->config_max_size;
+			bl_mem_params->image_info.image_base =
+				config_info->config_addr;
+			bl_mem_params->image_info.image_max_size =
+				config_info->config_max_size;
 
-			bl_mem_params->image_info.h.attr &= ~IMAGE_ATTRIB_SKIP_LOADING;
+			bl_mem_params->image_info.h.attr &=
+				~IMAGE_ATTRIB_SKIP_LOADING;
 
 			switch (image_ids[i]) {
 			case BL31_IMAGE_ID:
-				bl_mem_params->ep_info.pc = config_info->config_addr;
+				bl_mem_params->ep_info.pc =
+					config_info->config_addr;
 				break;
 
 			case BL32_IMAGE_ID:
-				bl_mem_params->ep_info.pc = config_info->config_addr;
+				bl_mem_params->ep_info.pc =
+					config_info->config_addr;
 
 				/* In case of OPTEE, initialize address space with tos_fw addr */
-				pager_mem_params = get_bl_mem_params_node(BL32_EXTRA1_IMAGE_ID);
+				pager_mem_params = get_bl_mem_params_node(
+					BL32_EXTRA1_IMAGE_ID);
 				if (pager_mem_params != NULL) {
 					pager_mem_params->image_info.image_base =
 						config_info->config_addr;
-					pager_mem_params->image_info.image_max_size =
+					pager_mem_params->image_info
+						.image_max_size =
 						config_info->config_max_size;
 				}
 				break;
 
 			case BL33_IMAGE_ID:
-				bl_mem_params->ep_info.pc = config_info->config_addr;
+				bl_mem_params->ep_info.pc =
+					config_info->config_addr;
 				break;
 
 			case HW_CONFIG_ID:
@@ -363,10 +370,13 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 
 	case BL32_IMAGE_ID:
 		if ((bl_mem_params->image_info.image_base != 0UL) &&
-		    (optee_header_is_valid(bl_mem_params->image_info.image_base))) {
+		    (optee_header_is_valid(
+			    bl_mem_params->image_info.image_base))) {
 			/* BL32 is OP-TEE header */
-			bl_mem_params->ep_info.pc = bl_mem_params->image_info.image_base;
-			pager_mem_params = get_bl_mem_params_node(BL32_EXTRA1_IMAGE_ID);
+			bl_mem_params->ep_info.pc =
+				bl_mem_params->image_info.image_base;
+			pager_mem_params =
+				get_bl_mem_params_node(BL32_EXTRA1_IMAGE_ID);
 			assert(pager_mem_params != NULL);
 
 			err = parse_optee_header(&bl_mem_params->ep_info,
@@ -380,7 +390,8 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 			/* Set optee boot info from parsed header data */
 			bl_mem_params->ep_info.args.arg0 = 0U; /* Unused */
 			bl_mem_params->ep_info.args.arg1 = 0U; /* Unused */
-			bl_mem_params->ep_info.args.arg2 = 0U; /* No DT supported */
+			bl_mem_params->ep_info.args.arg2 =
+				0U; /* No DT supported */
 		}
 		break;
 

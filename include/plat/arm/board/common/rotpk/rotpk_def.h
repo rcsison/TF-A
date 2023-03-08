@@ -1,6 +1,6 @@
 
 /*
- * Copyright (c) 2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -16,6 +16,6 @@
  * Length of the header for a hashed DER ROTPK.
  */
 #ifndef ARM_ROTPK_HASH_DER_HEADER_LEN
-#define ARM_ROTPK_HASH_DER_HEADER_LEN		19
+#define ARM_ROTPK_HASH_DER_HEADER_LEN 19
 #endif
 #endif /* ROTPK_DEF_H */

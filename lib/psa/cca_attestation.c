@@ -1,21 +1,20 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <cca_attestation.h>
+#include <delegated_attestation.h>
 #include <psa/crypto_sizes.h>
 #include <psa/crypto_types.h>
 #include <psa/crypto_values.h>
-
-#include <cca_attestation.h>
-#include <delegated_attestation.h>
 #include <services/rmmd_svc.h>
 
-psa_status_t
-cca_attestation_get_realm_key(uintptr_t buf, size_t *len, unsigned int type)
+psa_status_t cca_attestation_get_realm_key(uintptr_t buf, size_t *len,
+					   unsigned int type)
 {
 	size_t dak_len;
 	psa_status_t ret = PSA_SUCCESS;
@@ -47,9 +46,8 @@ cca_attestation_get_realm_key(uintptr_t buf, size_t *len, unsigned int type)
 	return ret;
 }
 
-psa_status_t
-cca_attestation_get_plat_token(uintptr_t buf, size_t *len,
-			       uintptr_t hash, size_t hash_size)
+psa_status_t cca_attestation_get_plat_token(uintptr_t buf, size_t *len,
+					    uintptr_t hash, size_t hash_size)
 {
 	size_t token_len = 0;
 	psa_status_t ret = PSA_SUCCESS;

@@ -8,11 +8,12 @@
 #include <errno.h>
 #include <inttypes.h>
 
+#include <platform_def.h>
+
 #include <drivers/scmi-msg.h>
 #include <drivers/scmi.h>
 #include <lib/mmio.h>
 #include <lib/utils_def.h>
-#include <platform_def.h>
 #include <scmi.h>
 
 #include "plat_private.h"
@@ -28,11 +29,11 @@ struct scmi_clk {
 };
 
 #define CLOCK_CELL(_scmi_id, _id, _name, _init_enabled, _rate) \
-	[_scmi_id] = { \
-		.clock_id = (_id), \
-		.name = (_name), \
-		.enabled = (_init_enabled), \
-		.rate = (_rate), \
+	[_scmi_id] = {                                         \
+		.clock_id = (_id),                             \
+		.name = (_name),                               \
+		.enabled = (_init_enabled),                    \
+		.rate = (_rate),                               \
 	}
 
 static struct scmi_clk scmi0_clock[] = {
@@ -46,10 +47,14 @@ static struct scmi_clk scmi0_clock[] = {
 	CLOCK_CELL(CLK_GEM1_2, CLK_GEM1_2, "gem1_tx_clk", true, 125000000),
 	CLOCK_CELL(CLK_GEM1_3, CLK_GEM1_3, "gem1_rx_clk", true, 100000000),
 	CLOCK_CELL(CLK_GEM1_4, CLK_GEM1_4, "gem1_tsu_clk", true, 100000000),
-	CLOCK_CELL(CLK_SERIAL0_0, CLK_SERIAL0_0, "uart0_uartclk", true, 100000000),
-	CLOCK_CELL(CLK_SERIAL0_1, CLK_SERIAL0_1, "uart0_apb_pclk", true, 100000000),
-	CLOCK_CELL(CLK_SERIAL1_0, CLK_SERIAL1_0, "uart1_uartclk", true, 100000000),
-	CLOCK_CELL(CLK_SERIAL1_1, CLK_SERIAL1_1, "uart1_apb_pclk", true, 100000000),
+	CLOCK_CELL(CLK_SERIAL0_0, CLK_SERIAL0_0, "uart0_uartclk", true,
+		   100000000),
+	CLOCK_CELL(CLK_SERIAL0_1, CLK_SERIAL0_1, "uart0_apb_pclk", true,
+		   100000000),
+	CLOCK_CELL(CLK_SERIAL1_0, CLK_SERIAL1_0, "uart1_uartclk", true,
+		   100000000),
+	CLOCK_CELL(CLK_SERIAL1_1, CLK_SERIAL1_1, "uart1_apb_pclk", true,
+		   100000000),
 	CLOCK_CELL(CLK_UFS0_0, CLK_UFS0_0, "ufs_core_clk", true, 100000000),
 	CLOCK_CELL(CLK_UFS0_1, CLK_UFS0_1, "ufs_phy_clk", true, 26000000),
 	CLOCK_CELL(CLK_UFS0_2, CLK_UFS0_2, "ufs_ref_pclk", true, 26000000),
@@ -112,8 +117,10 @@ static struct scmi_clk scmi0_clock[] = {
 	CLOCK_CELL(CLK_CAN2_1, CLK_CAN2_1, "can2_axi_clk", true, 100000000),
 	CLOCK_CELL(CLK_CAN3_0, CLK_CAN3_0, "can3_can_clk", true, 100000000),
 	CLOCK_CELL(CLK_CAN3_1, CLK_CAN3_1, "can3_axi_clk", true, 100000000),
-	CLOCK_CELL(CLK_PS_GPIO_0, CLK_PS_GPIO_0, "ps_gpio_clk", true, 100000000),
-	CLOCK_CELL(CLK_PMC_GPIO_0, CLK_PMC_GPIO_0, "pmc_gpio_clk", true, 100000000),
+	CLOCK_CELL(CLK_PS_GPIO_0, CLK_PS_GPIO_0, "ps_gpio_clk", true,
+		   100000000),
+	CLOCK_CELL(CLK_PMC_GPIO_0, CLK_PMC_GPIO_0, "pmc_gpio_clk", true,
+		   100000000),
 	CLOCK_CELL(CLK_SPI0_0, CLK_SPI0_0, "spi0_ref_clk", true, 100000000),
 	CLOCK_CELL(CLK_SPI0_1, CLK_SPI0_1, "spi0_pclk", true, 100000000),
 	CLOCK_CELL(CLK_SPI1_0, CLK_SPI1_0, "spi1_ref_clk", true, 100000000),
@@ -139,9 +146,9 @@ struct scmi_reset {
 };
 
 #define RESET_CELL(_scmi_id, _id, _name) \
-	[_scmi_id] = { \
-		.reset_id = (_id), \
-		.name = (_name), \
+	[_scmi_id] = {                   \
+		.reset_id = (_id),       \
+		.name = (_name),         \
 	}
 
 static struct scmi_reset scmi0_reset[] = {
@@ -196,10 +203,10 @@ struct scmi_pd {
 };
 
 #define PD_CELL(_scmi_id, _id, _name, _state) \
-	[_scmi_id] = { \
-		.pd_id = _id, \
-		.name = _name, \
-		.state = _state, \
+	[_scmi_id] = {                        \
+		.pd_id = _id,                 \
+		.name = _name,                \
+		.state = _state,              \
 	}
 
 static struct scmi_pd scmi0_pd[] = {
@@ -260,14 +267,16 @@ size_t plat_scmi_clock_count(unsigned int agent_id)
 	if (resource == NULL) {
 		ret = 0U;
 	} else {
-		VERBOSE("SCMI: CLK: %d clocks\n", (unsigned int)resource->clock_count);
+		VERBOSE("SCMI: CLK: %d clocks\n",
+			(unsigned int)resource->clock_count);
 
 		ret = resource->clock_count;
 	}
 	return ret;
 }
 
-const char *plat_scmi_clock_get_name(unsigned int agent_id, unsigned int scmi_id)
+const char *plat_scmi_clock_get_name(unsigned int agent_id,
+				     unsigned int scmi_id)
 {
 	const struct scmi_clk *clock = clk_find(agent_id, scmi_id);
 	const char *ret;
@@ -275,7 +284,8 @@ const char *plat_scmi_clock_get_name(unsigned int agent_id, unsigned int scmi_id
 	if (clock == NULL) {
 		ret = NULL;
 	} else {
-		VERBOSE("SCMI: CLK: id: %d, get_name: %s\n", scmi_id, clock->name);
+		VERBOSE("SCMI: CLK: id: %d, get_name: %s\n", scmi_id,
+			clock->name);
 
 		ret = clock->name;
 	}
@@ -305,7 +315,7 @@ int32_t plat_scmi_clock_rates_array(unsigned int agent_id, unsigned int scmi_id,
 	} else if (*nb_elts == 1U) {
 		*array = clock->rate;
 		VERBOSE("SCMI: CLK: id: %d, clk_name: %s, get_rate %lu\n",
-		     scmi_id, clock->name, *array);
+			scmi_id, clock->name, *array);
 	} else {
 		ret = SCMI_GENERIC_ERROR;
 	}
@@ -314,7 +324,8 @@ exit_label:
 	return ret;
 }
 
-unsigned long plat_scmi_clock_get_rate(unsigned int agent_id, unsigned int scmi_id)
+unsigned long plat_scmi_clock_get_rate(unsigned int agent_id,
+				       unsigned int scmi_id)
 {
 	const struct scmi_clk *clock = clk_find(agent_id, scmi_id);
 	unsigned long ret;
@@ -322,7 +333,8 @@ unsigned long plat_scmi_clock_get_rate(unsigned int agent_id, unsigned int scmi_
 	if ((clock == NULL)) {
 		ret = SCMI_NOT_FOUND;
 	} else {
-		VERBOSE("SCMI: CLK: id: %d, get_rate: %lu\n", scmi_id, clock->rate);
+		VERBOSE("SCMI: CLK: id: %d, get_rate: %lu\n", scmi_id,
+			clock->rate);
 		ret = clock->rate;
 	}
 	return ret;
@@ -351,7 +363,8 @@ int32_t plat_scmi_clock_get_state(unsigned int agent_id, unsigned int scmi_id)
 	if ((clock == NULL)) {
 		ret = SCMI_NOT_FOUND;
 	} else {
-		VERBOSE("SCMI: CLK: id: %d, get_state: %d\n", scmi_id, clock->enabled);
+		VERBOSE("SCMI: CLK: id: %d, get_state: %d\n", scmi_id,
+			clock->enabled);
 
 		if (clock->enabled) {
 			ret = HIGH;
@@ -383,7 +396,8 @@ int32_t plat_scmi_clock_set_state(unsigned int agent_id, unsigned int scmi_id,
 			}
 		}
 
-		VERBOSE("SCMI: CLK: id: %d, set_state: %d\n", scmi_id, clock->enabled);
+		VERBOSE("SCMI: CLK: id: %d, set_state: %d\n", scmi_id,
+			clock->enabled);
 
 		ret = SCMI_SUCCESS;
 	}
@@ -391,12 +405,11 @@ int32_t plat_scmi_clock_set_state(unsigned int agent_id, unsigned int scmi_id,
 	return ret;
 }
 
-
 /*
  * Platform SCMI reset domains
  */
 static struct scmi_reset *find_reset(unsigned int agent_id,
-					 unsigned int scmi_id)
+				     unsigned int scmi_id)
 {
 	const struct scmi_resources *resource = find_resource(agent_id);
 	size_t n;
@@ -435,7 +448,7 @@ size_t plat_scmi_rstd_count(unsigned int agent_id)
 }
 
 int32_t plat_scmi_rstd_autonomous(unsigned int agent_id, unsigned int scmi_id,
-				uint32_t state)
+				  uint32_t state)
 {
 	const struct scmi_reset *reset = find_reset(agent_id, scmi_id);
 
@@ -448,8 +461,8 @@ int32_t plat_scmi_rstd_autonomous(unsigned int agent_id, unsigned int scmi_id,
 		return SCMI_NOT_SUPPORTED;
 	}
 
-	NOTICE("SCMI reset on ID %lu/%s\n",
-	       reset->reset_id, plat_scmi_rstd_get_name(agent_id, scmi_id));
+	NOTICE("SCMI reset on ID %lu/%s\n", reset->reset_id,
+	       plat_scmi_rstd_get_name(agent_id, scmi_id));
 
 	return SCMI_SUCCESS;
 }
@@ -464,8 +477,8 @@ int32_t plat_scmi_rstd_set_state(unsigned int agent_id, unsigned int scmi_id,
 	}
 
 	if (assert_not_deassert) {
-		NOTICE("SCMI reset %lu/%s set\n",
-		       reset->reset_id, plat_scmi_rstd_get_name(agent_id, scmi_id));
+		NOTICE("SCMI reset %lu/%s set\n", reset->reset_id,
+		       plat_scmi_rstd_get_name(agent_id, scmi_id));
 
 		switch (scmi_id) {
 		case RESET_UFS0_0:
@@ -478,8 +491,8 @@ int32_t plat_scmi_rstd_set_state(unsigned int agent_id, unsigned int scmi_id,
 			break;
 		}
 	} else {
-		NOTICE("SCMI reset %lu/%s release\n",
-		       reset->reset_id, plat_scmi_rstd_get_name(agent_id, scmi_id));
+		NOTICE("SCMI reset %lu/%s release\n", reset->reset_id,
+		       plat_scmi_rstd_get_name(agent_id, scmi_id));
 
 		switch (scmi_id) {
 		case RESET_UFS0_0:
@@ -542,12 +555,14 @@ const char *plat_scmi_pd_get_name(unsigned int agent_id, unsigned int pd_id)
 	return ret;
 }
 
-unsigned int plat_scmi_pd_statistics(unsigned int agent_id, unsigned long *pd_id)
+unsigned int plat_scmi_pd_statistics(unsigned int agent_id,
+				     unsigned long *pd_id)
 {
 	return 0U;
 }
 
-unsigned int plat_scmi_pd_get_attributes(unsigned int agent_id, unsigned int pd_id)
+unsigned int plat_scmi_pd_get_attributes(unsigned int agent_id,
+					 unsigned int pd_id)
 {
 	return 0U;
 }
@@ -566,8 +581,8 @@ unsigned int plat_scmi_pd_get_state(unsigned int agent_id, unsigned int pd_id)
 	return ret;
 }
 
-int32_t plat_scmi_pd_set_state(unsigned int agent_id, unsigned int flags, unsigned int pd_id,
-			       unsigned int state)
+int32_t plat_scmi_pd_set_state(unsigned int agent_id, unsigned int flags,
+			       unsigned int pd_id, unsigned int state)
 {
 	struct scmi_pd *pd = find_pd(agent_id, pd_id);
 	int32_t ret = SCMI_SUCCESS;
@@ -578,14 +593,13 @@ int32_t plat_scmi_pd_set_state(unsigned int agent_id, unsigned int flags, unsign
 	}
 
 	NOTICE("SCMI: PD: set id: %d, orig state: %x, new state: %x,  flags: %x\n",
-			pd_id, pd->state, state, flags);
+	       pd_id, pd->state, state, flags);
 
 	pd->state = state;
 
 exit_label:
 	return ret;
 }
-
 
 /* Currently only one channel is supported. Expectation is that channel 0 is used by NS SW */
 static struct scmi_msg_channel scmi_channel[] = {
@@ -618,10 +632,8 @@ const char *plat_scmi_sub_vendor_name(void)
 
 /* Currently supporting Clocks and Reset Domains */
 static const uint8_t plat_protocol_list[] = {
-	SCMI_PROTOCOL_ID_BASE,
-	SCMI_PROTOCOL_ID_CLOCK,
-	SCMI_PROTOCOL_ID_RESET_DOMAIN,
-	SCMI_PROTOCOL_ID_POWER_DOMAIN,
+	SCMI_PROTOCOL_ID_BASE, SCMI_PROTOCOL_ID_CLOCK,
+	SCMI_PROTOCOL_ID_RESET_DOMAIN, SCMI_PROTOCOL_ID_POWER_DOMAIN,
 	/* SCMI_PROTOCOL_ID_SENSOR, */
 	0U /* Null termination */
 };
@@ -655,7 +667,6 @@ void init_scmi_server(void)
 		/* default setting is for QEMU */
 	} else if (platform_id == SPP) {
 		for (i = 0U; i < ARRAY_SIZE(scmi0_clock); i++) {
-
 			/* Keep i2c on 100MHz to calculate rates properly */
 			if ((i >= CLK_I2C0_0) && (i <= CLK_I2C7_0)) {
 				continue;
@@ -674,10 +685,11 @@ void init_scmi_server(void)
 			 */
 			ret = plat_scmi_clock_set_rate(0, i, cpu_clock);
 			if (ret < 0) {
-				NOTICE("Failed to set clock rate for SPP scmi_id=%ld\n", i);
+				NOTICE("Failed to set clock rate for SPP scmi_id=%ld\n",
+				       i);
 			}
 		}
 	} else {
-		 /* Making MISRA C 2012 15.7 compliant */
+		/* Making MISRA C 2012 15.7 compliant */
 	}
 }

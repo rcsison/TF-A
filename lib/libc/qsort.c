@@ -30,30 +30,29 @@
  */
 
 #include <errno.h>
-#include <stdio.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #if defined(I_AM_QSORT_R)
-typedef int		 cmp_t(const void *, const void *, void *);
+typedef int cmp_t(const void *, const void *, void *);
 #elif defined(I_AM_QSORT_R_COMPAT)
-typedef int		 cmp_t(void *, const void *, const void *);
+typedef int cmp_t(void *, const void *, const void *);
 #elif defined(I_AM_QSORT_S)
-typedef int		 cmp_t(const void *, const void *, void *);
+typedef int cmp_t(const void *, const void *, void *);
 #else
-typedef int		 cmp_t(const void *, const void *);
+typedef int cmp_t(const void *, const void *);
 #endif
-static inline char	*med3(char *, char *, char *, cmp_t *, void *);
+static inline char *med3(char *, char *, char *, cmp_t *, void *);
 
-#define	MIN(a, b)	((a) < (b) ? a : b)
+#define MIN(a, b) ((a) < (b) ? a : b)
 
 /*
  * Qsort routine from Bentley & McIlroy's "Engineering a Sort Function".
  */
 
-static inline void
-swapfunc(char *a, char *b, size_t es)
+static inline void swapfunc(char *a, char *b, size_t es)
 {
 	char t;
 
@@ -64,29 +63,33 @@ swapfunc(char *a, char *b, size_t es)
 	} while (--es > 0);
 }
 
-#define	vecswap(a, b, n)				\
-	if ((n) > 0) swapfunc(a, b, n)
+#define vecswap(a, b, n) \
+	if ((n) > 0)     \
+	swapfunc(a, b, n)
 
 #if defined(I_AM_QSORT_R)
-#define	CMP(t, x, y) (cmp((x), (y), (t)))
+#define CMP(t, x, y) (cmp((x), (y), (t)))
 #elif defined(I_AM_QSORT_R_COMPAT)
-#define	CMP(t, x, y) (cmp((t), (x), (y)))
+#define CMP(t, x, y) (cmp((t), (x), (y)))
 #elif defined(I_AM_QSORT_S)
-#define	CMP(t, x, y) (cmp((x), (y), (t)))
+#define CMP(t, x, y) (cmp((x), (y), (t)))
 #else
-#define	CMP(t, x, y) (cmp((x), (y)))
+#define CMP(t, x, y) (cmp((x), (y)))
 #endif
 
-static inline char *
-med3(char *a, char *b, char *c, cmp_t *cmp, void *thunk
-#if !defined(I_AM_QSORT_R) && !defined(I_AM_QSORT_R_COMPAT) && !defined(I_AM_QSORT_S)
-__unused
+static inline char *med3(char *a, char *b, char *c, cmp_t *cmp,
+			 void *thunk
+#if !defined(I_AM_QSORT_R) && !defined(I_AM_QSORT_R_COMPAT) && \
+	!defined(I_AM_QSORT_S)
+				 __unused
 #endif
 )
 {
 	return CMP(thunk, a, b) < 0 ?
-	       (CMP(thunk, b, c) < 0 ? b : (CMP(thunk, a, c) < 0 ? c : a ))
-	      :(CMP(thunk, b, c) > 0 ? b : (CMP(thunk, a, c) < 0 ? a : c ));
+		       (CMP(thunk, b, c) < 0 ? b :
+					       (CMP(thunk, a, c) < 0 ? c : a)) :
+		       (CMP(thunk, b, c) > 0 ? b :
+					       (CMP(thunk, a, c) < 0 ? a : c));
 }
 
 /*
@@ -100,8 +103,7 @@ __unused
 #elif defined(I_AM_QSORT_S)
 #define local_qsort local_qsort_s
 #endif
-static void
-local_qsort(void *a, size_t n, size_t es, cmp_t *cmp, void *thunk)
+static void local_qsort(void *a, size_t n, size_t es, cmp_t *cmp, void *thunk)
 {
 	char *pa, *pb, *pc, *pd, *pl, *pm, *pn;
 	size_t d1, d2;
@@ -162,7 +164,7 @@ loop:
 		pb += es;
 		pc -= es;
 	}
-	if (swap_cnt == 0) {  /* Switch to insertion sort */
+	if (swap_cnt == 0) { /* Switch to insertion sort */
 		for (pm = (char *)a + es; pm < (char *)a + n * es; pm += es)
 			for (pl = pm;
 			     pl > (char *)a && CMP(thunk, pl - es, pl) > 0;
@@ -211,40 +213,37 @@ loop:
 }
 
 #if defined(I_AM_QSORT_R)
-void
-(qsort_r)(void *a, size_t n, size_t es, cmp_t *cmp, void *thunk)
+void(qsort_r)(void *a, size_t n, size_t es, cmp_t *cmp, void *thunk)
 {
 	local_qsort_r(a, n, es, cmp, thunk);
 }
 #elif defined(I_AM_QSORT_R_COMPAT)
-void
-__qsort_r_compat(void *a, size_t n, size_t es, void *thunk, cmp_t *cmp)
+void __qsort_r_compat(void *a, size_t n, size_t es, void *thunk, cmp_t *cmp)
 {
 	local_qsort_r_compat(a, n, es, cmp, thunk);
 }
 #elif defined(I_AM_QSORT_S)
-errno_t
-qsort_s(void *a, rsize_t n, rsize_t es, cmp_t *cmp, void *thunk)
+errno_t qsort_s(void *a, rsize_t n, rsize_t es, cmp_t *cmp, void *thunk)
 {
 	if (n > RSIZE_MAX) {
 		__throw_constraint_handler_s("qsort_s : n > RSIZE_MAX", EINVAL);
 		return (EINVAL);
 	} else if (es > RSIZE_MAX) {
 		__throw_constraint_handler_s("qsort_s : es > RSIZE_MAX",
-		    EINVAL);
+					     EINVAL);
 		return (EINVAL);
 	} else if (n != 0) {
 		if (a == NULL) {
 			__throw_constraint_handler_s("qsort_s : a == NULL",
-			    EINVAL);
+						     EINVAL);
 			return (EINVAL);
 		} else if (cmp == NULL) {
 			__throw_constraint_handler_s("qsort_s : cmp == NULL",
-			    EINVAL);
+						     EINVAL);
 			return (EINVAL);
 		} else if (es <= 0) {
 			__throw_constraint_handler_s("qsort_s : es <= 0",
-			    EINVAL);
+						     EINVAL);
 			return (EINVAL);
 		}
 	}
@@ -253,8 +252,7 @@ qsort_s(void *a, rsize_t n, rsize_t es, cmp_t *cmp, void *thunk)
 	return (0);
 }
 #else
-void
-qsort(void *a, size_t n, size_t es, cmp_t *cmp)
+void qsort(void *a, size_t n, size_t es, cmp_t *cmp)
 {
 	local_qsort(a, n, es, cmp, NULL);
 }

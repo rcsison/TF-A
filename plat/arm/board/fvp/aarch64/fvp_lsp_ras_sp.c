@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,14 +7,13 @@
 #include <inttypes.h>
 #include <stdint.h>
 
+#include <plat/common/platform.h>
+
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/extensions/ras.h>
-
-#include <plat/common/platform.h>
 #include <services/el3_spmd_logical_sp.h>
 #include <services/ffa_svc.h>
 #include <services/sdei.h>
-
 
 #define CACTUS_SP_RAS_DELEGATE_CMD 0x72617365
 #define EVENT_NOTIFY_OS_RAS_ERROR U(5000)
@@ -43,7 +42,8 @@
  */
 
 static int injected_fault_handler(const struct err_record_info *info,
-		int probe_data, const struct err_handler_data *const data)
+				  int probe_data,
+				  const struct err_handler_data *const data)
 {
 	/*
 	 * At the moment, an FF-A compatible SP that supports RAS firmware is
@@ -65,10 +65,11 @@ static int injected_fault_handler(const struct err_record_info *info,
 	 */
 	status = read_erxstatus_el1();
 
-	ERROR("Fault reported by system error record %d on 0x%lx: status=0x%" PRIx64 "\n",
-			probe_data, read_mpidr_el1(), status);
+	ERROR("Fault reported by system error record %d on 0x%lx: status=0x%" PRIx64
+	      "\n",
+	      probe_data, read_mpidr_el1(), status);
 	ERROR(" exception reason=%u syndrome=0x%" PRIx64 "\n", data->ea_reason,
-			data->flags);
+	      data->flags);
 
 	/* Clear error */
 	write_erxstatus_el1(status);
@@ -79,15 +80,19 @@ static int injected_fault_handler(const struct err_record_info *info,
 	 * The direct message response contains the SDEI event ID for the
 	 * associated RAS error.
 	 */
-	(void)plat_spmd_logical_sp_smc_handler(0, 0, 0, CACTUS_SP_RAS_DELEGATE_CMD,
-						EVENT_NOTIFY_OS_RAS_ERROR,
-						NULL, ns_cpu_context, 0);
+	(void)plat_spmd_logical_sp_smc_handler(0, 0, 0,
+					       CACTUS_SP_RAS_DELEGATE_CMD,
+					       EVENT_NOTIFY_OS_RAS_ERROR, NULL,
+					       ns_cpu_context, 0);
 
-	cactus_cmd_ret = read_ctx_reg(get_gpregs_ctx(ns_cpu_context), CTX_GPREG_X3);
-	event_num = (int)read_ctx_reg(get_gpregs_ctx(ns_cpu_context), CTX_GPREG_X4);
+	cactus_cmd_ret =
+		read_ctx_reg(get_gpregs_ctx(ns_cpu_context), CTX_GPREG_X3);
+	event_num =
+		(int)read_ctx_reg(get_gpregs_ctx(ns_cpu_context), CTX_GPREG_X4);
 
 	if (cactus_cmd_ret != 0) {
-		ERROR("RAS error could not be handled by SP: %lx\n", cactus_cmd_ret);
+		ERROR("RAS error could not be handled by SP: %lx\n",
+		      cactus_cmd_ret);
 		panic();
 	}
 
@@ -108,13 +113,12 @@ static int injected_fault_handler(const struct err_record_info *info,
 	return 0;
 }
 
-struct ras_interrupt fvp_ras_interrupts[] = {
-};
+struct ras_interrupt fvp_ras_interrupts[] = {};
 
 struct err_record_info fvp_err_records[] = {
 	/* Record for injected fault */
 	ERR_RECORD_SYSREG_V1(0, 2, ras_err_ser_probe_sysreg,
-			injected_fault_handler, NULL),
+			     injected_fault_handler, NULL),
 };
 
 REGISTER_ERR_RECORD_INFO(fvp_err_records);

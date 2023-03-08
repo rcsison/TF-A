@@ -1,18 +1,18 @@
 /*
- * Copyright (c) 2014-2019, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2014-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2023, Advanced Micro Devices. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/arm/common/plat_arm.h>
+#include <plat_private.h>
+
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <drivers/arm/pl011.h>
 #include <drivers/console.h>
-#include <plat/arm/common/plat_arm.h>
 #include <platform_tsp.h>
-
-#include <plat_private.h>
 
 /*******************************************************************************
  * Initialize the UART
@@ -29,13 +29,11 @@ void tsp_early_platform_setup(void)
 #if defined(PLAT_zynqmp)
 	rc = console_cdns_register((uintptr_t)UART_BASE,
 				   (uint32_t)get_uart_clk(),
-				   (uint32_t)UART_BAUDRATE,
-				   &tsp_boot_console);
+				   (uint32_t)UART_BAUDRATE, &tsp_boot_console);
 #else
 	rc = console_pl011_register((uintptr_t)UART_BASE,
 				    (uint32_t)get_uart_clk(),
-				    (uint32_t)UART_BAUDRATE,
-				    &tsp_boot_console);
+				    (uint32_t)UART_BAUDRATE, &tsp_boot_console);
 #endif
 
 	if (rc == 0) {
@@ -71,17 +69,18 @@ void tsp_plat_arch_setup(void)
 {
 	const mmap_region_t bl_regions[] = {
 		MAP_REGION_FLAT(BL32_BASE, BL32_END - BL32_BASE,
-			MT_MEMORY | MT_RW | MT_SECURE),
+				MT_MEMORY | MT_RW | MT_SECURE),
 		MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE,
-			MT_CODE | MT_SECURE),
-		MAP_REGION_FLAT(BL_RO_DATA_BASE, BL_RO_DATA_END - BL_RO_DATA_BASE,
-			MT_RO_DATA | MT_SECURE),
+				MT_CODE | MT_SECURE),
+		MAP_REGION_FLAT(BL_RO_DATA_BASE,
+				BL_RO_DATA_END - BL_RO_DATA_BASE,
+				MT_RO_DATA | MT_SECURE),
 #if defined(PLAT_zynqmp) || defined(PLAT_versal)
 		MAP_REGION_FLAT(BL_COHERENT_RAM_BASE,
-			BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE,
-			MT_DEVICE | MT_RW | MT_SECURE),
+				BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE,
+				MT_DEVICE | MT_RW | MT_SECURE),
 #endif
-		{0}
+		{ 0 }
 	};
 
 	setup_page_tables(bl_regions, plat_get_mmap());

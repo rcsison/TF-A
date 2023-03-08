@@ -11,9 +11,9 @@
 
 #include "socfpga_handoff.h"
 
-#define PERIPHERAL_SDMMC_MASK		0x60
-#define PERIPHERAL_SDMMC_OFFSET		6
-#define DFI_INTF_MASK			0x1
+#define PERIPHERAL_SDMMC_MASK 0x60
+#define PERIPHERAL_SDMMC_OFFSET 6
+#define DFI_INTF_MASK 0x1
 
 /* FUNCTION DEFINATION */
 /*

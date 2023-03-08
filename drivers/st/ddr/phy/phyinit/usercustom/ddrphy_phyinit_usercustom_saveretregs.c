@@ -6,13 +6,11 @@
 
 #include <stdlib.h>
 
-#include <common/debug.h>
-
-#include <ddrphy_phyinit.h>
-
-#include <lib/mmio.h>
-
 #include <platform_def.h>
+
+#include <common/debug.h>
+#include <ddrphy_phyinit.h>
+#include <lib/mmio.h>
 
 /*
  * This function can be used to implement saving of PHY registers to be
@@ -88,57 +86,68 @@ int ddrphy_phyinit_usercustom_saveretregs(struct stm32mp_ddr_config *config)
 		}
 
 #if STM32MP_LPDDR4_TYPE
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_PPTCTLSTATIC_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_PPTCTLSTATIC_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_TRAININGINCDECDTSMEN_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_TRAININGINCDECDTSMEN_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_TSMBYTE0_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_TSMBYTE0_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DQ0LNSEL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DQ0LNSEL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DQ1LNSEL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DQ1LNSEL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DQ2LNSEL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DQ2LNSEL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DQ3LNSEL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DQ3LNSEL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DQ4LNSEL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DQ4LNSEL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DQ5LNSEL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DQ5LNSEL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DQ6LNSEL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DQ6LNSEL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DQ7LNSEL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DQ7LNSEL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
@@ -164,7 +173,8 @@ int ddrphy_phyinit_usercustom_saveretregs(struct stm32mp_ddr_config *config)
 	for (byte = 0U; byte < config->uib.numdbyte; byte++) {
 		c_addr = byte << 12;
 
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_DFIMRL_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_DFIMRL_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
@@ -238,11 +248,13 @@ int ddrphy_phyinit_usercustom_saveretregs(struct stm32mp_ddr_config *config)
 		}
 
 #if STM32MP_LPDDR4_TYPE
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_PPTDQSCNTINVTRNTG0_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_PPTDQSCNTINVTRNTG0_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
-		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr | CSR_PPTDQSCNTINVTRNTG1_ADDR);
+		ret = ddrphy_phyinit_trackreg(TDBYTE | c_addr |
+					      CSR_PPTDQSCNTINVTRNTG1_ADDR);
 		if (ret != 0) {
 			return ret;
 		}
@@ -363,9 +375,11 @@ int ddrphy_phyinit_usercustom_saveretregs(struct stm32mp_ddr_config *config)
 	 *      can complete.
 	 * --------------------------------------------------------------------------
 	 */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
 		      0x0U);
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TDRTUB | CSR_UCCLKHCLKENABLES_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TDRTUB | CSR_UCCLKHCLKENABLES_ADDR))),
 		      0x3U);
 
 	/*
@@ -389,10 +403,12 @@ int ddrphy_phyinit_usercustom_saveretregs(struct stm32mp_ddr_config *config)
 	 */
 
 	/* Disabling Ucclk (PMU) and Hclk (training hardware) */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TDRTUB | CSR_UCCLKHCLKENABLES_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TDRTUB | CSR_UCCLKHCLKENABLES_ADDR))),
 		      0x0U);
 
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
 		      0x1U);
 
 	return 0;

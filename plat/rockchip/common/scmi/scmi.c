@@ -14,7 +14,7 @@
 #include <lib/utils.h>
 #include <lib/utils_def.h>
 
-#define MAX_PROTOCOL_IN_LIST		8U
+#define MAX_PROTOCOL_IN_LIST 8U
 
 static const char vendor[] = "rockchip";
 static const char sub_vendor[] = "";
@@ -22,11 +22,7 @@ static const char sub_vendor[] = "";
 #pragma weak rockchip_scmi_protocol_table
 
 const uint8_t rockchip_scmi_protocol_table[1][MAX_PROTOCOL_IN_LIST] = {
-	{
-		SCMI_PROTOCOL_ID_CLOCK,
-		SCMI_PROTOCOL_ID_RESET_DOMAIN,
-		0
-	}
+	{ SCMI_PROTOCOL_ID_CLOCK, SCMI_PROTOCOL_ID_RESET_DOMAIN, 0 }
 };
 
 const char *plat_scmi_vendor_name(void)

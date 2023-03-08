@@ -6,12 +6,12 @@
 
 #include <stdbool.h>
 
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <arch_features.h>
 #include <arch_helpers.h>
 #include <lib/extensions/spe.h>
-
-#include <plat/common/platform.h>
 
 void spe_enable(cpu_context_t *ctx)
 {
@@ -49,7 +49,8 @@ void spe_disable(cpu_context_t *ctx)
 	 * MDCR_EL3.EnPMSN (ARM v8.7): Clear the bit to trap access of PMSNEVFR_EL1
 	 * from EL2/EL1 to EL3.
 	 */
-	mdcr_el3_val &= ~(MDCR_NSPB(MDCR_NSPB_EL1) | MDCR_NSPBE_BIT | MDCR_EnPMSN_BIT);
+	mdcr_el3_val &=
+		~(MDCR_NSPB(MDCR_NSPB_EL1) | MDCR_NSPBE_BIT | MDCR_EnPMSN_BIT);
 	write_ctx_reg(state, CTX_MDCR_EL3, mdcr_el3_val);
 }
 

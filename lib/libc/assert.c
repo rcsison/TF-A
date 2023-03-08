@@ -1,16 +1,17 @@
 /*
- * Copyright (c) 2013-2022, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
-#include <cdefs.h>
 #include <stdio.h>
 
+#include <plat/common/platform.h>
+
+#include <cdefs.h>
 #include <common/debug.h>
 #include <drivers/console.h>
-#include <plat/common/platform.h>
 
 /*
  * Only print the output if PLAT_LOG_LEVEL_ASSERT is higher or equal to

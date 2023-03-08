@@ -7,6 +7,8 @@
 #include <assert.h>
 #include <string.h>
 
+#include <platform_def.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
@@ -19,7 +21,6 @@
 #include <lib/mmio.h>
 #include <lib/smccc.h>
 #include <lib/xlat_tables/xlat_tables_compat.h>
-#include <platform_def.h>
 #include <services/arm_arch_svc.h>
 #include <services/rmm_core_manifest.h>
 #if SPM_MM
@@ -33,15 +34,15 @@
 #include "fvp_private.h"
 
 /* Defines for GIC Driver build time selection */
-#define FVP_GICV2		1
-#define FVP_GICV3		2
+#define FVP_GICV2 1
+#define FVP_GICV3 2
 
 /* Defines for RMM Console */
-#define FVP_RMM_CONSOLE_BASE		UL(0x1c0c0000)
-#define FVP_RMM_CONSOLE_BAUD		UL(115200)
-#define FVP_RMM_CONSOLE_CLK_IN_HZ	UL(14745600)
-#define FVP_RMM_CONSOLE_NAME		"pl011"
-#define FVP_RMM_CONSOLE_COUNT		UL(1)
+#define FVP_RMM_CONSOLE_BASE UL(0x1c0c0000)
+#define FVP_RMM_CONSOLE_BAUD UL(115200)
+#define FVP_RMM_CONSOLE_CLK_IN_HZ UL(14745600)
+#define FVP_RMM_CONSOLE_NAME "pl011"
+#define FVP_RMM_CONSOLE_COUNT UL(1)
 
 /*******************************************************************************
  * arm_config holds the characteristics of the differences between the three FVP
@@ -52,33 +53,33 @@
  ******************************************************************************/
 arm_config_t arm_config;
 
-#define MAP_DEVICE0	MAP_REGION_FLAT(DEVICE0_BASE,			\
-					DEVICE0_SIZE,			\
-					MT_DEVICE | MT_RW | EL3_PAS)
+#define MAP_DEVICE0 \
+	MAP_REGION_FLAT(DEVICE0_BASE, DEVICE0_SIZE, MT_DEVICE | MT_RW | EL3_PAS)
 
-#define MAP_DEVICE1	MAP_REGION_FLAT(DEVICE1_BASE,			\
-					DEVICE1_SIZE,			\
-					MT_DEVICE | MT_RW | MT_SECURE)
+#define MAP_DEVICE1                                 \
+	MAP_REGION_FLAT(DEVICE1_BASE, DEVICE1_SIZE, \
+			MT_DEVICE | MT_RW | MT_SECURE)
 
 #if FVP_GICR_REGION_PROTECTION
-#define MAP_GICD_MEM	MAP_REGION_FLAT(BASE_GICD_BASE,			\
-					BASE_GICD_SIZE,			\
-					MT_DEVICE | MT_RW | MT_SECURE)
+#define MAP_GICD_MEM                                    \
+	MAP_REGION_FLAT(BASE_GICD_BASE, BASE_GICD_SIZE, \
+			MT_DEVICE | MT_RW | MT_SECURE)
 
 /* Map all core's redistributor memory as read-only. After boots up,
  * per-core map its redistributor memory as read-write */
-#define MAP_GICR_MEM	MAP_REGION_FLAT(BASE_GICR_BASE,			\
-					(BASE_GICR_SIZE * PLATFORM_CORE_COUNT),\
-					MT_DEVICE | MT_RO | MT_SECURE)
+#define MAP_GICR_MEM                                            \
+	MAP_REGION_FLAT(BASE_GICR_BASE,                         \
+			(BASE_GICR_SIZE * PLATFORM_CORE_COUNT), \
+			MT_DEVICE | MT_RO | MT_SECURE)
 #endif /* FVP_GICR_REGION_PROTECTION */
 
 /*
  * Need to be mapped with write permissions in order to set a new non-volatile
  * counter value.
  */
-#define MAP_DEVICE2	MAP_REGION_FLAT(DEVICE2_BASE,			\
-					DEVICE2_SIZE,			\
-					MT_DEVICE | MT_RW | MT_SECURE)
+#define MAP_DEVICE2                                 \
+	MAP_REGION_FLAT(DEVICE2_BASE, DEVICE2_SIZE, \
+			MT_DEVICE | MT_RW | MT_SECURE)
 
 #if TRANSFER_LIST
 #ifdef FW_NS_HANDOFF_BASE
@@ -113,7 +114,7 @@ const mmap_region_t plat_arm_mmap[] = {
 	/* Map DRAM to authenticate NS_BL2U image. */
 	ARM_MAP_NS_DRAM1,
 #endif
-	{0}
+	{ 0 }
 };
 #endif
 #ifdef IMAGE_BL2
@@ -134,11 +135,11 @@ const mmap_region_t plat_arm_mmap[] = {
 	 */
 	ARM_MAP_TRUSTED_DRAM,
 
-	/*
+/*
 	 * Required to load Event Log in TZC secured memory
 	 */
-#if MEASURED_BOOT && (defined(SPD_tspd) || defined(SPD_opteed) || \
-defined(SPD_spmd))
+#if MEASURED_BOOT && \
+	(defined(SPD_tspd) || defined(SPD_opteed) || defined(SPD_spmd))
 	ARM_MAP_EVENT_LOG_DRAM1,
 #endif /* MEASURED_BOOT && (SPD_tspd || SPD_opteed || SPD_spmd) */
 
@@ -178,11 +179,7 @@ defined(SPD_spmd))
 };
 #endif
 #ifdef IMAGE_BL2U
-const mmap_region_t plat_arm_mmap[] = {
-	MAP_DEVICE0,
-	V2M_MAP_IOFPGA,
-	{0}
-};
+const mmap_region_t plat_arm_mmap[] = { MAP_DEVICE0, V2M_MAP_IOFPGA, { 0 } };
 #endif
 #ifdef IMAGE_BL31
 const mmap_region_t plat_arm_mmap[] = {
@@ -225,37 +222,31 @@ const mmap_region_t plat_arm_secure_partition_mmap[] = {
 	V2M_MAP_FLASH0_RW_EL0, /* for firmware update service in standalone mm */
 #endif
 	V2M_MAP_FLASH1_RW_EL0, /* for secure variable service in standalone mm */
-	MAP_REGION_FLAT(DEVICE0_BASE,
-			DEVICE0_SIZE,
+	MAP_REGION_FLAT(DEVICE0_BASE, DEVICE0_SIZE,
 			MT_DEVICE | MT_RO | MT_SECURE | MT_USER),
 	ARM_SP_IMAGE_MMAP,
 	ARM_SP_IMAGE_NS_BUF_MMAP,
 	ARM_SP_IMAGE_RW_MMAP,
 	ARM_SPM_BUF_EL0_MMAP,
-	{0}
+	{ 0 }
 };
 #endif
 #endif
 #ifdef IMAGE_BL32
 const mmap_region_t plat_arm_mmap[] = {
 #ifndef __aarch64__
-	ARM_MAP_SHARED_RAM,
-	ARM_V2M_MAP_MEM_PROTECT,
+	ARM_MAP_SHARED_RAM, ARM_V2M_MAP_MEM_PROTECT,
 #endif
-	V2M_MAP_IOFPGA,
-	MAP_DEVICE0,
-	MAP_DEVICE1,
-	{0}
+	V2M_MAP_IOFPGA,	    MAP_DEVICE0,
+	MAP_DEVICE1,	    { 0 }
 };
 #endif
 
 #ifdef IMAGE_RMM
-const mmap_region_t plat_arm_mmap[] = {
-	V2M_MAP_IOFPGA,
-	MAP_DEVICE0,
-	MAP_DEVICE1,
-	{0}
-};
+const mmap_region_t plat_arm_mmap[] = { V2M_MAP_IOFPGA,
+					MAP_DEVICE0,
+					MAP_DEVICE1,
+					{ 0 } };
 #endif
 
 ARM_CASSERT_MMAP
@@ -278,7 +269,8 @@ static unsigned int get_interconnect_master(void)
 
 	mpidr = read_mpidr_el1();
 	master = ((arm_config.flags & ARM_CONFIG_FVP_SHIFTED_AFF) != 0U) ?
-		MPIDR_AFFLVL2_VAL(mpidr) : MPIDR_AFFLVL1_VAL(mpidr);
+			 MPIDR_AFFLVL2_VAL(mpidr) :
+			 MPIDR_AFFLVL1_VAL(mpidr);
 
 	assert(master < FVP_CLUSTER_COUNT);
 	return master;
@@ -291,36 +283,32 @@ static unsigned int get_interconnect_master(void)
  * indices in MP information will be filled at runtime.
  */
 static spm_mm_mp_info_t sp_mp_info[] = {
-	[0] = {0x80000000, 0},
-	[1] = {0x80000001, 0},
-	[2] = {0x80000002, 0},
-	[3] = {0x80000003, 0},
-	[4] = {0x80000100, 0},
-	[5] = {0x80000101, 0},
-	[6] = {0x80000102, 0},
-	[7] = {0x80000103, 0},
+	[0] = { 0x80000000, 0 }, [1] = { 0x80000001, 0 },
+	[2] = { 0x80000002, 0 }, [3] = { 0x80000003, 0 },
+	[4] = { 0x80000100, 0 }, [5] = { 0x80000101, 0 },
+	[6] = { 0x80000102, 0 }, [7] = { 0x80000103, 0 },
 };
 
 const spm_mm_boot_info_t plat_arm_secure_partition_boot_info = {
-	.h.type              = PARAM_SP_IMAGE_BOOT_INFO,
-	.h.version           = VERSION_1,
-	.h.size              = sizeof(spm_mm_boot_info_t),
-	.h.attr              = 0,
-	.sp_mem_base         = ARM_SP_IMAGE_BASE,
-	.sp_mem_limit        = ARM_SP_IMAGE_LIMIT,
-	.sp_image_base       = ARM_SP_IMAGE_BASE,
-	.sp_stack_base       = PLAT_SP_IMAGE_STACK_BASE,
-	.sp_heap_base        = ARM_SP_IMAGE_HEAP_BASE,
+	.h.type = PARAM_SP_IMAGE_BOOT_INFO,
+	.h.version = VERSION_1,
+	.h.size = sizeof(spm_mm_boot_info_t),
+	.h.attr = 0,
+	.sp_mem_base = ARM_SP_IMAGE_BASE,
+	.sp_mem_limit = ARM_SP_IMAGE_LIMIT,
+	.sp_image_base = ARM_SP_IMAGE_BASE,
+	.sp_stack_base = PLAT_SP_IMAGE_STACK_BASE,
+	.sp_heap_base = ARM_SP_IMAGE_HEAP_BASE,
 	.sp_ns_comm_buf_base = PLAT_SP_IMAGE_NS_BUF_BASE,
-	.sp_shared_buf_base  = PLAT_SPM_BUF_BASE,
-	.sp_image_size       = ARM_SP_IMAGE_SIZE,
-	.sp_pcpu_stack_size  = PLAT_SP_IMAGE_STACK_PCPU_SIZE,
-	.sp_heap_size        = ARM_SP_IMAGE_HEAP_SIZE,
+	.sp_shared_buf_base = PLAT_SPM_BUF_BASE,
+	.sp_image_size = ARM_SP_IMAGE_SIZE,
+	.sp_pcpu_stack_size = PLAT_SP_IMAGE_STACK_PCPU_SIZE,
+	.sp_heap_size = ARM_SP_IMAGE_HEAP_SIZE,
 	.sp_ns_comm_buf_size = PLAT_SP_IMAGE_NS_BUF_SIZE,
-	.sp_shared_buf_size  = PLAT_SPM_BUF_SIZE,
-	.num_sp_mem_regions  = ARM_SP_IMAGE_NUM_MEM_REGIONS,
-	.num_cpus            = PLATFORM_CORE_COUNT,
-	.mp_info             = &sp_mp_info[0],
+	.sp_shared_buf_size = PLAT_SPM_BUF_SIZE,
+	.num_sp_mem_regions = ARM_SP_IMAGE_NUM_MEM_REGIONS,
+	.num_cpus = PLATFORM_CORE_COUNT,
+	.mp_info = &sp_mp_info[0],
 };
 
 const struct mmap_region *plat_get_secure_partition_mmap(void *cookie)
@@ -328,8 +316,7 @@ const struct mmap_region *plat_get_secure_partition_mmap(void *cookie)
 	return plat_arm_secure_partition_mmap;
 }
 
-const struct spm_mm_boot_info *plat_get_secure_partition_boot_info(
-		void *cookie)
+const struct spm_mm_boot_info *plat_get_secure_partition_boot_info(void *cookie)
 {
 	return &plat_arm_secure_partition_boot_info;
 }
@@ -364,7 +351,7 @@ void __init fvp_config_setup(void)
 	switch (bld) {
 	case BLD_GIC_VE_MMAP:
 		ERROR("Legacy Versatile Express memory map for GIC peripheral"
-				" is not supported\n");
+		      " is not supported\n");
 		panic();
 		break;
 	case BLD_GIC_A53A57_MMAP:
@@ -410,7 +397,7 @@ void __init fvp_config_setup(void)
 			break;
 		case REV_BASE_FVP_REVC:
 			arm_config.flags |= (ARM_CONFIG_FVP_HAS_SMMUV3 |
-					ARM_CONFIG_FVP_HAS_CCI5XX);
+					     ARM_CONFIG_FVP_HAS_CCI5XX);
 			break;
 		default:
 			WARN("Unrecognized Base FVP revision %x\n", rev);
@@ -430,7 +417,6 @@ void __init fvp_config_setup(void)
 	if ((read_mpidr_el1() & MPIDR_MT_MASK) != 0U)
 		arm_config.flags |= ARM_CONFIG_FVP_SHIFTED_AFF;
 }
-
 
 void __init fvp_interconnect_init(void)
 {
@@ -472,8 +458,8 @@ void fvp_interconnect_enable(void)
 #else
 	unsigned int master;
 
-	if ((arm_config.flags & (ARM_CONFIG_FVP_HAS_CCI400 |
-				 ARM_CONFIG_FVP_HAS_CCI5XX)) != 0U) {
+	if ((arm_config.flags &
+	     (ARM_CONFIG_FVP_HAS_CCI400 | ARM_CONFIG_FVP_HAS_CCI5XX)) != 0U) {
 		master = get_interconnect_master();
 		cci_enable_snoop_dvm_reqs(master);
 	}
@@ -487,8 +473,8 @@ void fvp_interconnect_disable(void)
 #else
 	unsigned int master;
 
-	if ((arm_config.flags & (ARM_CONFIG_FVP_HAS_CCI400 |
-				 ARM_CONFIG_FVP_HAS_CCI5XX)) != 0U) {
+	if ((arm_config.flags &
+	     (ARM_CONFIG_FVP_HAS_CCI400 | ARM_CONFIG_FVP_HAS_CCI5XX)) != 0U) {
 		master = get_interconnect_master();
 		cci_disable_snoop_dvm_reqs(master);
 	}
@@ -514,14 +500,14 @@ void fvp_timer_init(void)
 	mmio_write_32(V2M_SP810_BASE, FVP_SP810_CTRL_TIM0_OV);
 
 	/* Initialize delay timer driver using SP804 dual timer 0 */
-	sp804_timer_init(V2M_SP804_TIMER0_BASE,
-			SP804_TIMER_CLKMULT, SP804_TIMER_CLKDIV);
+	sp804_timer_init(V2M_SP804_TIMER0_BASE, SP804_TIMER_CLKMULT,
+			 SP804_TIMER_CLKDIV);
 #else
 	generic_delay_timer_init();
 
 	/* Enable System level generic timer */
 	mmio_write_32(ARM_SYS_CNTCTL_BASE + CNTCR_OFF,
-			CNTCR_FCREQ(0U) | CNTCR_EN);
+		      CNTCR_FCREQ(0U) | CNTCR_EN);
 #endif /* USE_SP804_TIMER */
 }
 
@@ -546,10 +532,9 @@ int32_t plat_is_smccc_feature_available(u_register_t fid)
 /* Get SOC version */
 int32_t plat_get_soc_version(void)
 {
-	return (int32_t)
-		(SOC_ID_SET_JEP_106(ARM_SOC_CONTINUATION_CODE,
-				    ARM_SOC_IDENTIFICATION_CODE) |
-		 (FVP_SOC_ID & SOC_ID_IMPL_DEF_MASK));
+	return (int32_t)(SOC_ID_SET_JEP_106(ARM_SOC_CONTINUATION_CODE,
+					    ARM_SOC_IDENTIFICATION_CODE) |
+			 (FVP_SOC_ID & SOC_ID_IMPL_DEF_MASK));
 }
 
 /* Get SOC revision */
@@ -559,7 +544,8 @@ int32_t plat_get_soc_revision(void)
 
 	sys_id = mmio_read_32(V2M_SYSREGS_BASE + V2M_SYS_ID);
 	return (int32_t)(((sys_id >> V2M_SYS_ID_REV_SHIFT) &
-			  V2M_SYS_ID_REV_MASK) & SOC_ID_REV_MASK);
+			  V2M_SYS_ID_REV_MASK) &
+			 SOC_ID_REV_MASK);
 }
 
 #if ENABLE_RME
@@ -676,7 +662,8 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	num_consoles = FVP_RMM_CONSOLE_COUNT;
 
 	/* Set number of device non-coherent address ranges based on DT */
-	num_ncoh_regions = FCONF_GET_PROPERTY(hw_config, pci_props, num_ncoh_regions);
+	num_ncoh_regions =
+		FCONF_GET_PROPERTY(hw_config, pci_props, num_ncoh_regions);
 
 	manifest->version = RMMD_MANIFEST_VERSION;
 	manifest->padding = 0U; /* RES0 */
@@ -691,41 +678,43 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	manifest->plat_coh_region.banks = NULL;
 	manifest->plat_coh_region.checksum = 0UL;
 
-	bank_ptr = (struct memory_bank *)
-			(((uintptr_t)manifest) + sizeof(struct rmm_manifest));
-	console_ptr = (struct console_info *)
-			((uintptr_t)bank_ptr + (num_banks *
-						sizeof(struct memory_bank)));
-	ncoh_region_ptr = (struct memory_bank *)
-			((uintptr_t)console_ptr + (num_consoles *
-						sizeof(struct console_info)));
+	bank_ptr = (struct memory_bank *)(((uintptr_t)manifest) +
+					  sizeof(struct rmm_manifest));
+	console_ptr = (struct console_info *)((uintptr_t)bank_ptr +
+					      (num_banks *
+					       sizeof(struct memory_bank)));
+	ncoh_region_ptr = (struct memory_bank *)((uintptr_t)console_ptr +
+						 (num_consoles *
+						  sizeof(struct console_info)));
 	manifest->plat_dram.banks = bank_ptr;
 	manifest->plat_console.consoles = console_ptr;
 	manifest->plat_ncoh_region.banks = ncoh_region_ptr;
 
 	/* Ensure the manifest is not larger than the shared buffer */
 	assert((sizeof(struct rmm_manifest) +
-		(sizeof(struct memory_bank) *
-			manifest->plat_dram.num_banks) +
+		(sizeof(struct memory_bank) * manifest->plat_dram.num_banks) +
 		(sizeof(struct console_info) *
-			manifest->plat_console.num_consoles) +
+		 manifest->plat_console.num_consoles) +
 		(sizeof(struct memory_bank) *
-			manifest->plat_ncoh_region.num_banks) +
+		 manifest->plat_ncoh_region.num_banks) +
 		(sizeof(struct memory_bank) *
-			manifest->plat_coh_region.num_banks))
-		<= ARM_EL3_RMM_SHARED_SIZE);
+		 manifest->plat_coh_region.num_banks)) <=
+	       ARM_EL3_RMM_SHARED_SIZE);
 
 	/* Calculate checksum of plat_dram structure */
 	checksum = num_banks + (uint64_t)bank_ptr;
 
 	/* Store FVP DRAM banks data in Boot Manifest */
 	for (unsigned long i = 0UL; i < num_banks; i++) {
-		bank_ptr[i].base = FCONF_GET_PROPERTY(hw_config, dram_layout, dram_bank[i].base);
-		bank_ptr[i].size = FCONF_GET_PROPERTY(hw_config, dram_layout, dram_bank[i].size);
+		bank_ptr[i].base = FCONF_GET_PROPERTY(hw_config, dram_layout,
+						      dram_bank[i].base);
+		bank_ptr[i].size = FCONF_GET_PROPERTY(hw_config, dram_layout,
+						      dram_bank[i].size);
 	}
 
 	/* Update checksum */
-	checksum += checksum_calc((uint64_t *)bank_ptr, sizeof(struct memory_bank) * num_banks);
+	checksum += checksum_calc((uint64_t *)bank_ptr,
+				  sizeof(struct memory_bank) * num_banks);
 
 	/* Checksum must be 0 */
 	manifest->plat_dram.checksum = ~checksum + 1UL;
@@ -735,7 +724,7 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 
 	/* Zero out the console info struct */
 	(void)memset((void *)console_ptr, '\0',
-			sizeof(struct console_info) * num_consoles);
+		     sizeof(struct console_info) * num_consoles);
 
 	console_ptr[0].base = FVP_RMM_CONSOLE_BASE;
 	console_ptr[0].map_pages = 1UL;
@@ -743,11 +732,11 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	console_ptr[0].baud_rate = FVP_RMM_CONSOLE_BAUD;
 
 	(void)strlcpy(console_ptr[0].name, FVP_RMM_CONSOLE_NAME,
-						RMM_CONSOLE_MAX_NAME_LEN - 1UL);
+		      RMM_CONSOLE_MAX_NAME_LEN - 1UL);
 
 	/* Update checksum */
 	checksum += checksum_calc((uint64_t *)console_ptr,
-					sizeof(struct console_info) * num_consoles);
+				  sizeof(struct console_info) * num_consoles);
 	/* Checksum must be 0 */
 	manifest->plat_console.checksum = ~checksum + 1UL;
 
@@ -759,18 +748,19 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 
 	/* Zero out the PCIe region info struct */
 	(void)memset((void *)ncoh_region_ptr, 0,
-			sizeof(struct memory_bank) * num_ncoh_regions);
+		     sizeof(struct memory_bank) * num_ncoh_regions);
 
 	for (unsigned long i = 0UL; i < num_ncoh_regions; i++) {
-		ncoh_region_ptr[i].base =
-			FCONF_GET_PROPERTY(hw_config, pci_props, ncoh_regions[i].base);
-		ncoh_region_ptr[i].size =
-			FCONF_GET_PROPERTY(hw_config, pci_props, ncoh_regions[i].size);
+		ncoh_region_ptr[i].base = FCONF_GET_PROPERTY(
+			hw_config, pci_props, ncoh_regions[i].base);
+		ncoh_region_ptr[i].size = FCONF_GET_PROPERTY(
+			hw_config, pci_props, ncoh_regions[i].size);
 	}
 
 	/* Update checksum */
-	checksum += checksum_calc((uint64_t *)ncoh_region_ptr,
-			sizeof(struct memory_bank) * num_ncoh_regions);
+	checksum +=
+		checksum_calc((uint64_t *)ncoh_region_ptr,
+			      sizeof(struct memory_bank) * num_ncoh_regions);
 
 	/* Checksum must be 0 */
 	manifest->plat_ncoh_region.checksum = ~checksum + 1UL;
@@ -789,4 +779,4 @@ int plat_rmmd_mecid_key_update(uint16_t mecid)
 	 */
 	return 0;
 }
-#endif	/* ENABLE_RME */
+#endif /* ENABLE_RME */

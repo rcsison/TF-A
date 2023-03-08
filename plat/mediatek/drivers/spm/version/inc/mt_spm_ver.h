@@ -31,17 +31,17 @@ enum pwrctrl_selection {
 };
 
 struct pcm_desc {
-	const char *version;	/* PCM code version */
-	uint32_t *base;		/* Binary array base */
-	uintptr_t base_dma;	/* DMA addr of base */
+	const char *version; /* PCM code version */
+	uint32_t *base; /* Binary array base */
+	uintptr_t base_dma; /* DMA addr of base */
 	uint32_t pmem_words;
 	uint32_t total_words;
 	uint32_t pmem_start;
 	uint32_t dmem_start;
 };
 
-#define DYNA_LOAD_PCM_PATH_SIZE		128
-#define PCM_FIRMWARE_VERSION_SIZE	128
+#define DYNA_LOAD_PCM_PATH_SIZE 128
+#define PCM_FIRMWARE_VERSION_SIZE 128
 
 struct dyna_load_pcm_t {
 	char path[DYNA_LOAD_PCM_PATH_SIZE];
@@ -62,8 +62,8 @@ struct load_pcm_fw_t {
 };
 
 /* SPM firmware restart definition */
-#define SPM_FW_FORCE_RESET	BIT(0)
-#define SPM_FW_FORCE_RESUME	BIT(1)
+#define SPM_FW_FORCE_RESET BIT(0)
+#define SPM_FW_FORCE_RESUME BIT(1)
 int spm_firmware_restart(unsigned int force, void *pwrctrl);
 int spm_firmware_type_get(void);
 void spm_firmware_type_probe(unsigned int type);

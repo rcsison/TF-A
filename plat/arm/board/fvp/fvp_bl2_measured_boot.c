@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -14,13 +14,13 @@
 #else
 #include <tools_share/tbbr_oid.h>
 #endif /* ARM_COT_cca */
-#include <fvp_critical_data.h>
-
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/common_def.h>
 
+#include <fvp_critical_data.h>
+
 #if defined(SPD_tspd) || defined(SPD_opteed) || defined(SPD_spmd)
-CASSERT(ARM_EVENT_LOG_DRAM1_SIZE >= PLAT_ARM_EVENT_LOG_MAX_SIZE, \
+CASSERT(ARM_EVENT_LOG_DRAM1_SIZE >= PLAT_ARM_EVENT_LOG_MAX_SIZE,
 	assert_res_eventlog_mem_insufficient);
 #endif /* defined(SPD_tspd) || defined(SPD_opteed) || defined(SPD_spmd) */
 
@@ -39,7 +39,7 @@ const event_log_metadata_t fvp_event_log_metadata[] = {
 	{ SCP_BL2_IMAGE_ID, MBOOT_SCP_BL2_IMAGE_STRING, PCR_0 },
 	{ SOC_FW_CONFIG_ID, MBOOT_SOC_FW_CONFIG_STRING, PCR_0 },
 	{ TOS_FW_CONFIG_ID, MBOOT_TOS_FW_CONFIG_STRING, PCR_0 },
-	{ RMM_IMAGE_ID, MBOOT_RMM_IMAGE_STRING, PCR_0},
+	{ RMM_IMAGE_ID, MBOOT_RMM_IMAGE_STRING, PCR_0 },
 
 #if defined(SPD_spmd)
 	{ SP_PKG1_ID, MBOOT_SP1_STRING, PCR_0 },
@@ -54,7 +54,7 @@ const event_log_metadata_t fvp_event_log_metadata[] = {
 
 	{ CRITICAL_DATA_ID, EVLOG_CRITICAL_DATA_STRING, PCR_1 },
 
-	{ EVLOG_INVALID_ID, NULL, (unsigned int)(-1) }	/* Terminator */
+	{ EVLOG_INVALID_ID, NULL, (unsigned int)(-1) } /* Terminator */
 };
 
 void bl2_plat_mboot_init(void)
@@ -82,10 +82,10 @@ void bl2_plat_mboot_init(void)
 	 * BL1 and BL2 share the same Event Log buffer and that BL2 will
 	 * append its measurements after BL1's
 	 */
-	event_log_start = (uint8_t *)((uintptr_t)event_log_base +
-				      bl1_event_log_size);
-	event_log_finish = (uint8_t *)((uintptr_t)event_log_base +
-				       event_log_max_size);
+	event_log_start =
+		(uint8_t *)((uintptr_t)event_log_base + bl1_event_log_size);
+	event_log_finish =
+		(uint8_t *)((uintptr_t)event_log_base + event_log_max_size);
 
 	event_log_init((uint8_t *)event_log_start, event_log_finish);
 }
@@ -105,8 +105,7 @@ int plat_mboot_measure_critical_data(unsigned int critical_data_id,
 					       critical_data_id,
 					       fvp_event_log_metadata);
 	if (err != 0) {
-		ERROR("%s%s critical data (%i)\n",
-		      "Failed to ", "record",  err);
+		ERROR("%s%s critical data (%i)\n", "Failed to ", "record", err);
 		return err;
 	}
 
@@ -146,9 +145,9 @@ static int fvp_populate_and_measure_critical_data(void)
 
 	rc = fvp_populate_critical_data(&populate_critical_data);
 	if (rc == 0) {
-		rc = plat_mboot_measure_critical_data(CRITICAL_DATA_ID,
-						&populate_critical_data,
-						sizeof(populate_critical_data));
+		rc = plat_mboot_measure_critical_data(
+			CRITICAL_DATA_ID, &populate_critical_data,
+			sizeof(populate_critical_data));
 	}
 #endif /* TRUSTED_BOARD_BOOT */
 
@@ -175,8 +174,7 @@ void bl2_plat_mboot_finish(void)
 #if defined(SPD_tspd) || defined(SPD_opteed) || defined(SPD_spmd)
 	/* Copy Event Log to TZC secured DRAM memory */
 	(void)memcpy((void *)ARM_EVENT_LOG_DRAM1_BASE,
-		     (const void *)event_log_base,
-		     event_log_cur_size);
+		     (const void *)event_log_base, event_log_cur_size);
 
 	/* Ensure that the Event Log is visible in TZC secured DRAM memory */
 	flush_dcache_range(ARM_EVENT_LOG_DRAM1_BASE, event_log_cur_size);
@@ -184,12 +182,11 @@ void bl2_plat_mboot_finish(void)
 
 	rc = arm_set_nt_fw_info(
 #ifdef SPD_opteed
-			    (uintptr_t)ARM_EVENT_LOG_DRAM1_BASE,
+		(uintptr_t)ARM_EVENT_LOG_DRAM1_BASE,
 #endif
-			    event_log_cur_size, &ns_log_addr);
+		event_log_cur_size, &ns_log_addr);
 	if (rc != 0) {
-		ERROR("%s(): Unable to update %s_FW_CONFIG\n",
-		      __func__, "NT");
+		ERROR("%s(): Unable to update %s_FW_CONFIG\n", __func__, "NT");
 		/*
 		 * It is a fatal error because on FVP secure world software
 		 * assumes that a valid event log exists and will use it to
@@ -212,8 +209,7 @@ void bl2_plat_mboot_finish(void)
 	rc = arm_set_tos_fw_info((uintptr_t)ARM_EVENT_LOG_DRAM1_BASE,
 				 event_log_cur_size);
 	if (rc != 0) {
-		ERROR("%s(): Unable to update %s_FW_CONFIG\n",
-		      __func__, "TOS");
+		ERROR("%s(): Unable to update %s_FW_CONFIG\n", __func__, "TOS");
 		panic();
 	}
 #endif /* defined(SPD_tspd) || defined(SPD_spmd) */

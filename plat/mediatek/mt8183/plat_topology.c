@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <arch.h>
 #include <platform_def.h>
+
+#include <arch.h>
 #include <lib/psci/psci.h>
 
 const unsigned char mtk_power_domain_tree_desc[] = {

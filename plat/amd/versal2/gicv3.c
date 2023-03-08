@@ -1,19 +1,19 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2018-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022-2024, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/platform.h>
+#include <plat_private.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <common/interrupt_props.h>
 #include <drivers/arm/gicv3.h>
 #include <lib/utils.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
-
-#include <plat_private.h>
 
 /******************************************************************************
  * The following functions are defined as weak to allow a platform to override
@@ -31,8 +31,7 @@
 static uintptr_t rdistif_base_addrs[PLATFORM_CORE_COUNT];
 
 static const interrupt_prop_t _interrupt_props[] = {
-	PLAT_G1S_IRQ_PROPS(INTR_GROUP1S),
-	PLAT_G0_IRQ_PROPS(INTR_GROUP0)
+	PLAT_G1S_IRQ_PROPS(INTR_GROUP1S), PLAT_G0_IRQ_PROPS(INTR_GROUP0)
 };
 
 /*

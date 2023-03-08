@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -12,7 +12,6 @@
 #include <common/fdt_fixup.h>
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-
 #include <sunxi_cpucfg.h>
 #include <sunxi_private.h>
 
@@ -26,8 +25,8 @@ bool sunxi_psci_is_scpi(void)
 #endif
 
 #ifndef SUNXI_ALT_RVBAR_LO_REG
-#define SUNXI_ALT_RVBAR_LO_REG(n)	0
-#define SUNXI_ALT_RVBAR_HI_REG(n)	0
+#define SUNXI_ALT_RVBAR_LO_REG(n) 0
+#define SUNXI_ALT_RVBAR_HI_REG(n) 0
 #endif
 
 int sunxi_validate_ns_entrypoint(uintptr_t ns_entrypoint)

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  * Copyright (c) 2022-2023, Linaro.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -7,10 +7,11 @@
 
 #include <stdint.h>
 
-#include <drivers/measured_boot/event_log/event_log.h>
-#include <drivers/measured_boot/metadata.h>
 #include <plat/common/common_def.h>
 #include <plat/common/platform.h>
+
+#include <drivers/measured_boot/event_log/event_log.h>
+#include <drivers/measured_boot/metadata.h>
 #include <tools_share/tbbr_oid.h>
 
 #include "../common/qemu_private.h"
@@ -32,7 +33,7 @@ static const event_log_metadata_t qemu_event_log_metadata[] = {
 	{ SOC_FW_CONFIG_ID, MBOOT_SOC_FW_CONFIG_STRING, PCR_0 },
 	{ TOS_FW_CONFIG_ID, MBOOT_TOS_FW_CONFIG_STRING, PCR_0 },
 
-	{ EVLOG_INVALID_ID, NULL, (unsigned int)(-1) }	/* Terminator */
+	{ EVLOG_INVALID_ID, NULL, (unsigned int)(-1) } /* Terminator */
 };
 
 void bl2_plat_mboot_init(void)
@@ -75,12 +76,11 @@ void bl2_plat_mboot_finish(void)
 
 	rc = qemu_set_nt_fw_info(
 #ifdef SPD_opteed
-			    (uintptr_t)event_log_base,
+		(uintptr_t)event_log_base,
 #endif
-			    event_log_cur_size, &ns_log_addr);
+		event_log_cur_size, &ns_log_addr);
 	if (rc != 0) {
-		ERROR("%s(): Unable to update %s_FW_CONFIG\n",
-		      __func__, "NT");
+		ERROR("%s(): Unable to update %s_FW_CONFIG\n", __func__, "NT");
 		/*
 		 * It is a fatal error because on QEMU secure world software
 		 * assumes that a valid event log exists and will use it to
@@ -101,26 +101,23 @@ void bl2_plat_mboot_finish(void)
 #if defined(SPD_tspd) || defined(SPD_spmd)
 	/* Set Event Log data in TOS_FW_CONFIG */
 	rc = qemu_set_tos_fw_info((uintptr_t)event_log_base,
-				 event_log_cur_size);
+				  event_log_cur_size);
 	if (rc != 0) {
-		ERROR("%s(): Unable to update %s_FW_CONFIG\n",
-		      __func__, "TOS");
+		ERROR("%s(): Unable to update %s_FW_CONFIG\n", __func__, "TOS");
 		panic();
 	}
 #endif /* defined(SPD_tspd) || defined(SPD_spmd) */
-
 }
 
 int plat_mboot_measure_image(unsigned int image_id, image_info_t *image_data)
 {
 	/* Calculate image hash and record data in Event Log */
 	int err = event_log_measure_and_record(image_data->image_base,
-					       image_data->image_size,
-					       image_id,
+					       image_data->image_size, image_id,
 					       qemu_event_log_metadata);
 	if (err != 0) {
-		ERROR("%s%s image id %u (%i)\n",
-		      "Failed to ", "record", image_id, err);
+		ERROR("%s%s image id %u (%i)\n", "Failed to ", "record",
+		      image_id, err);
 		return err;
 	}
 

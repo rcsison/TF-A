@@ -15,22 +15,26 @@
 
 static void apusys_domain_remap_init(void)
 {
-	const uint32_t remap_domains[] = {
-		D0_REMAP_DOMAIN,  D1_REMAP_DOMAIN,  D2_REMAP_DOMAIN,  D3_REMAP_DOMAIN,
-		D4_REMAP_DOMAIN,  D5_REMAP_DOMAIN,  D6_REMAP_DOMAIN,  D7_REMAP_DOMAIN,
-		D8_REMAP_DOMAIN,  D9_REMAP_DOMAIN,  D10_REMAP_DOMAIN, D11_REMAP_DOMAIN,
-		D12_REMAP_DOMAIN, D13_REMAP_DOMAIN, D14_REMAP_DOMAIN, D15_REMAP_DOMAIN
-	};
+	const uint32_t remap_domains[] = { D0_REMAP_DOMAIN,  D1_REMAP_DOMAIN,
+					   D2_REMAP_DOMAIN,  D3_REMAP_DOMAIN,
+					   D4_REMAP_DOMAIN,  D5_REMAP_DOMAIN,
+					   D6_REMAP_DOMAIN,  D7_REMAP_DOMAIN,
+					   D8_REMAP_DOMAIN,  D9_REMAP_DOMAIN,
+					   D10_REMAP_DOMAIN, D11_REMAP_DOMAIN,
+					   D12_REMAP_DOMAIN, D13_REMAP_DOMAIN,
+					   D14_REMAP_DOMAIN, D15_REMAP_DOMAIN };
 	uint32_t lower_domain = 0;
 	uint32_t higher_domain = 0;
 	int i;
 
 	for (i = 0; i < ARRAY_SIZE(remap_domains); i++) {
 		if (i < REG_DOMAIN_NUM) {
-			lower_domain |= (remap_domains[i] << (i * REG_DOMAIN_BITS));
+			lower_domain |=
+				(remap_domains[i] << (i * REG_DOMAIN_BITS));
 		} else {
-			higher_domain |= (remap_domains[i] <<
-					  ((i - REG_DOMAIN_NUM) * REG_DOMAIN_BITS));
+			higher_domain |=
+				(remap_domains[i]
+				 << ((i - REG_DOMAIN_NUM) * REG_DOMAIN_BITS));
 		}
 	}
 

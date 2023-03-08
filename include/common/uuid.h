@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -10,8 +10,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define UUID_BYTES_LENGTH	16
-#define UUID_STRING_LENGTH	36
+#define UUID_BYTES_LENGTH 16
+#define UUID_STRING_LENGTH 36
 
 int read_uuid(uint8_t *dest, char *uuid);
 bool uuid_match(uint32_t *uuid1, uint32_t *uuid2);

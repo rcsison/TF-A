@@ -6,10 +6,11 @@
 
 #include <stdint.h>
 
-#include <arch_helpers.h>
-#include <lib/mmio.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
+
+#include <arch_helpers.h>
+#include <lib/mmio.h>
 
 u_register_t plat_get_stack_protector_canary(void)
 {

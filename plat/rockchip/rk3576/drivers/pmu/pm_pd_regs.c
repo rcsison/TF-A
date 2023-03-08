@@ -6,23 +6,23 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat_pm_helpers.h>
+#include <plat_private.h>
+#include <platform.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
 #include <drivers/console.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
-#include <platform.h>
-#include <platform_def.h>
-#include <pmu.h>
-
-#include <plat_pm_helpers.h>
-#include <plat_private.h>
 #include <pm_pd_regs.h>
+#include <pmu.h>
 #include <rk3576_clk.h>
 #include <soc.h>
 
-#define WMSK_VAL		0xffff0000
+#define WMSK_VAL 0xffff0000
 
 static struct reg_region qos_reg_rgns[] = {
 	[qos_decom] = REG_REGION(0x08, 0x18, 4, 0x27f00000, 0),
@@ -163,11 +163,13 @@ static void pm_pll_wait_lock(uint32_t pll_base)
 {
 	int delay = PLL_LOCKED_TIMEOUT;
 
-	if ((mmio_read_32(pll_base + CRU_PLL_CON(1)) & CRU_PLLCON1_PWRDOWN) != 0)
+	if ((mmio_read_32(pll_base + CRU_PLL_CON(1)) & CRU_PLLCON1_PWRDOWN) !=
+	    0)
 		return;
 
 	while (delay-- >= 0) {
-		if ((mmio_read_32(pll_base + CRU_PLL_CON(6)) & CRU_PLLCON6_LOCK_STATUS) != 0)
+		if ((mmio_read_32(pll_base + CRU_PLL_CON(6)) &
+		     CRU_PLLCON6_LOCK_STATUS) != 0)
 			break;
 		udelay(1);
 	}
@@ -342,12 +344,14 @@ void qos_restore(void)
 
 void pd_usb2phy_save(void)
 {
-	rockchip_reg_rgn_save(pd_usb2phy_reg_rgns, ARRAY_SIZE(pd_usb2phy_reg_rgns));
+	rockchip_reg_rgn_save(pd_usb2phy_reg_rgns,
+			      ARRAY_SIZE(pd_usb2phy_reg_rgns));
 }
 
 void pd_usb2phy_restore(void)
 {
-	rockchip_reg_rgn_restore(pd_usb2phy_reg_rgns, ARRAY_SIZE(pd_usb2phy_reg_rgns));
+	rockchip_reg_rgn_restore(pd_usb2phy_reg_rgns,
+				 ARRAY_SIZE(pd_usb2phy_reg_rgns));
 }
 
 static uint32_t b_cru_mode, l_cru_mode;
@@ -371,7 +375,8 @@ void pd_bcore_restore(void)
 	/* slow mode */
 	mmio_write_32(BIGCORE_CRU_BASE + 0x280, 0x00030000);
 
-	rockchip_reg_rgn_restore(pd_bcore_reg_rgns, ARRAY_SIZE(pd_bcore_reg_rgns));
+	rockchip_reg_rgn_restore(pd_bcore_reg_rgns,
+				 ARRAY_SIZE(pd_bcore_reg_rgns));
 
 	/* trigger lcore/bcore mem_cfg */
 	mmio_write_32(BIGCORE_GRF_BASE + 0x38, BITS_WITH_WMASK(1, 0x1, 1));
@@ -407,7 +412,8 @@ void pd_core_restore(void)
 	mmio_write_32(BIGCORE_CRU_BASE + 0x280, 0x00030000);
 	mmio_write_32(LITTLE_CRU_BASE + 0x280, 0x00030000);
 
-	rockchip_reg_rgn_restore(pd_core_reg_rgns, ARRAY_SIZE(pd_core_reg_rgns));
+	rockchip_reg_rgn_restore(pd_core_reg_rgns,
+				 ARRAY_SIZE(pd_core_reg_rgns));
 
 	/* trigger lcore/bcore mem_cfg */
 	mmio_write_32(LITCORE_GRF_BASE + 0x38, BITS_WITH_WMASK(1, 0x1, 1));
@@ -444,8 +450,11 @@ void pd_php_restore(void)
 void pm_reg_rgns_init(void)
 {
 	rockchip_alloc_region_mem(qos_reg_rgns, ARRAY_SIZE(qos_reg_rgns));
-	rockchip_alloc_region_mem(pd_bcore_reg_rgns, ARRAY_SIZE(pd_bcore_reg_rgns));
-	rockchip_alloc_region_mem(pd_core_reg_rgns, ARRAY_SIZE(pd_core_reg_rgns));
+	rockchip_alloc_region_mem(pd_bcore_reg_rgns,
+				  ARRAY_SIZE(pd_bcore_reg_rgns));
+	rockchip_alloc_region_mem(pd_core_reg_rgns,
+				  ARRAY_SIZE(pd_core_reg_rgns));
 	rockchip_alloc_region_mem(pd_php_reg_rgns, ARRAY_SIZE(pd_php_reg_rgns));
-	rockchip_alloc_region_mem(pd_usb2phy_reg_rgns, ARRAY_SIZE(pd_usb2phy_reg_rgns));
+	rockchip_alloc_region_mem(pd_usb2phy_reg_rgns,
+				  ARRAY_SIZE(pd_usb2phy_reg_rgns));
 }

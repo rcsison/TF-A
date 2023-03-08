@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022, Google LLC. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -7,25 +7,26 @@
 
 #include <stdint.h>
 
+#include <plat/common/platform.h>
+
 #include <common/debug.h>
 #include <lib/el3_runtime/aarch64/context.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/el3_runtime/cpu_data.h>
 #include <lib/el3_runtime/simd_ctx.h>
 #include <lib/extensions/sve.h>
-#include <plat/common/platform.h>
 
 #if CTX_INCLUDE_FPREGS || CTX_INCLUDE_SVE_REGS
 
 /* SIMD context managed for Secure and Normal Worlds. */
-#define SIMD_CTXT_COUNT	2
+#define SIMD_CTXT_COUNT 2
 
 #if SEPARATE_SIMD_SECTION
 __section(".simd_context")
 #else
 __section(".bss.simd_context")
 #endif
-static simd_regs_t simd_context[SIMD_CTXT_COUNT][PLATFORM_CORE_COUNT];
+	static simd_regs_t simd_context[SIMD_CTXT_COUNT][PLATFORM_CORE_COUNT];
 
 void simd_ctx_save(uint32_t security_state, bool hint_sve)
 {

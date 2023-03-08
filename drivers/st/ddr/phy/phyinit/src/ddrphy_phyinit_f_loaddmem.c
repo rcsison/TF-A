@@ -7,11 +7,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include <common/debug.h>
-
-#include <ddrphy_phyinit.h>
-
 #include <platform_def.h>
+
+#include <common/debug.h>
+#include <ddrphy_phyinit.h>
 
 /*
  * This function loads the training firmware DMEM image and write the
@@ -25,7 +24,8 @@
  *
  * \return 0 on success.
  */
-int ddrphy_phyinit_f_loaddmem(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_1d *mb_ddr_1d)
+int ddrphy_phyinit_f_loaddmem(struct stm32mp_ddr_config *config,
+			      struct pmu_smb_ddr_1d *mb_ddr_1d)
 {
 	uint32_t sizeofmsgblk;
 	uint16_t *ptr16;
@@ -33,7 +33,8 @@ int ddrphy_phyinit_f_loaddmem(struct stm32mp_ddr_config *config, struct pmu_smb_
 
 	/* Some basic checks on MessageBlock */
 #if STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE
-	if ((mb_ddr_1d->enableddqs > (8U * (uint8_t)config->uib.numactivedbytedfi0)) ||
+	if ((mb_ddr_1d->enableddqs >
+	     (8U * (uint8_t)config->uib.numactivedbytedfi0)) ||
 	    (mb_ddr_1d->enableddqs <= 0U)) {
 		ERROR("%s %d\n", __func__, __LINE__);
 		VERBOSE("%s enableddqs is Zero or greater than NumActiveDbytes for Dfi0\n",
@@ -41,18 +42,23 @@ int ddrphy_phyinit_f_loaddmem(struct stm32mp_ddr_config *config, struct pmu_smb_
 		return -1;
 	}
 #else /* STM32MP_LPDDR4_TYPE */
-	if (((mb_ddr_1d->enableddqscha % 16U) != 0U) || ((mb_ddr_1d->enableddqschb % 16U) != 0U)) {
+	if (((mb_ddr_1d->enableddqscha % 16U) != 0U) ||
+	    ((mb_ddr_1d->enableddqschb % 16U) != 0U)) {
 		ERROR("%s %d\n", __func__, __LINE__);
 		VERBOSE("%s Lp3/Lp4 - Number of Dq's Enabled per Channel much be multipe of 16\n",
 			__func__);
 		return -1;
 	}
 
-	if ((mb_ddr_1d->enableddqscha > (uint8_t)(8U * config->uib.numactivedbytedfi0)) ||
-	    (mb_ddr_1d->enableddqschb > (uint8_t)(8U * config->uib.numactivedbytedfi1)) ||
-	    ((mb_ddr_1d->enableddqscha == 0U) && (mb_ddr_1d->enableddqschb == 0U))) {
+	if ((mb_ddr_1d->enableddqscha >
+	     (uint8_t)(8U * config->uib.numactivedbytedfi0)) ||
+	    (mb_ddr_1d->enableddqschb >
+	     (uint8_t)(8U * config->uib.numactivedbytedfi1)) ||
+	    ((mb_ddr_1d->enableddqscha == 0U) &&
+	     (mb_ddr_1d->enableddqschb == 0U))) {
 		ERROR("%s %d\n", __func__, __LINE__);
-		VERBOSE("%s EnabledDqsChA/B are not set correctly./1\n", __func__);
+		VERBOSE("%s EnabledDqsChA/B are not set correctly./1\n",
+			__func__);
 		return -1;
 	}
 #endif /* STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE */

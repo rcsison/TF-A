@@ -4,20 +4,21 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <drivers/st/stm32mp_ddr.h>
 #include <drivers/st/stm32mp_ddrctrl_regs.h>
 #include <lib/mmio.h>
 
-#include <platform_def.h>
-
-#define INVALID_OFFSET	0xFFU
+#define INVALID_OFFSET 0xFFU
 
 static bool axi_port_reenable_request;
 static bool host_interface_reenable_request;
 
-static uintptr_t get_base_addr(const struct stm32mp_ddr_priv *priv, enum stm32mp_ddr_base_type base)
+static uintptr_t get_base_addr(const struct stm32mp_ddr_priv *priv,
+			       enum stm32mp_ddr_base_type base)
 {
 	if (base == DDRPHY_BASE) {
 		return (uintptr_t)priv->phy;
@@ -26,8 +27,9 @@ static uintptr_t get_base_addr(const struct stm32mp_ddr_priv *priv, enum stm32mp
 	}
 }
 
-void stm32mp_ddr_set_reg(const struct stm32mp_ddr_priv *priv, enum stm32mp_ddr_reg_type type,
-			 const void *param, const struct stm32mp_ddr_reg_info *ddr_registers)
+void stm32mp_ddr_set_reg(const struct stm32mp_ddr_priv *priv,
+			 enum stm32mp_ddr_reg_type type, const void *param,
+			 const struct stm32mp_ddr_reg_info *ddr_registers)
 {
 	unsigned int i;
 	unsigned int value;
@@ -65,8 +67,8 @@ void stm32mp_ddr_set_reg(const struct stm32mp_ddr_priv *priv, enum stm32mp_ddr_r
 void stm32mp_ddr_start_sw_done(struct stm32mp_ddrctl *ctl)
 {
 	mmio_clrbits_32((uintptr_t)&ctl->swctl, DDRCTRL_SWCTL_SW_DONE);
-	VERBOSE("[0x%lx] swctl = 0x%x\n",
-		(uintptr_t)&ctl->swctl,  mmio_read_32((uintptr_t)&ctl->swctl));
+	VERBOSE("[0x%lx] swctl = 0x%x\n", (uintptr_t)&ctl->swctl,
+		mmio_read_32((uintptr_t)&ctl->swctl));
 }
 
 /* Wait quasi dynamic register update */
@@ -76,21 +78,20 @@ void stm32mp_ddr_wait_sw_done_ack(struct stm32mp_ddrctl *ctl)
 	uint32_t swstat;
 
 	mmio_setbits_32((uintptr_t)&ctl->swctl, DDRCTRL_SWCTL_SW_DONE);
-	VERBOSE("[0x%lx] swctl = 0x%x\n",
-		(uintptr_t)&ctl->swctl, mmio_read_32((uintptr_t)&ctl->swctl));
+	VERBOSE("[0x%lx] swctl = 0x%x\n", (uintptr_t)&ctl->swctl,
+		mmio_read_32((uintptr_t)&ctl->swctl));
 
 	timeout = timeout_init_us(DDR_TIMEOUT_US_1S);
 	do {
 		swstat = mmio_read_32((uintptr_t)&ctl->swstat);
-		VERBOSE("[0x%lx] swstat = 0x%x ",
-			(uintptr_t)&ctl->swstat, swstat);
+		VERBOSE("[0x%lx] swstat = 0x%x ", (uintptr_t)&ctl->swstat,
+			swstat);
 		if (timeout_elapsed(timeout)) {
 			panic();
 		}
 	} while ((swstat & DDRCTRL_SWSTAT_SW_DONE_ACK) == 0U);
 
-	VERBOSE("[0x%lx] swstat = 0x%x\n",
-		(uintptr_t)&ctl->swstat, swstat);
+	VERBOSE("[0x%lx] swstat = 0x%x\n", (uintptr_t)&ctl->swstat, swstat);
 }
 
 void stm32mp_ddr_enable_axi_port(struct stm32mp_ddrctl *ctl)
@@ -133,8 +134,7 @@ int stm32mp_ddr_disable_axi_port(struct stm32mp_ddrctl *ctl)
 	timeout = timeout_init_us(DDR_TIMEOUT_US_1S);
 	do {
 		pstat = mmio_read_32((uintptr_t)&ctl->pstat);
-		VERBOSE("[0x%lx] pstat = 0x%x ",
-			(uintptr_t)&ctl->pstat, pstat);
+		VERBOSE("[0x%lx] pstat = 0x%x ", (uintptr_t)&ctl->pstat, pstat);
 		if (timeout_elapsed(timeout)) {
 			return -1;
 		}
@@ -145,14 +145,14 @@ int stm32mp_ddr_disable_axi_port(struct stm32mp_ddrctl *ctl)
 
 static bool ddr_is_axi_port_enabled(struct stm32mp_ddrctl *ctl)
 {
-	return (mmio_read_32((uintptr_t)&ctl->pctrl_0) & DDRCTRL_PCTRL_N_PORT_EN) != 0U;
+	return (mmio_read_32((uintptr_t)&ctl->pctrl_0) &
+		DDRCTRL_PCTRL_N_PORT_EN) != 0U;
 }
 
 void stm32mp_ddr_enable_host_interface(struct stm32mp_ddrctl *ctl)
 {
 	mmio_clrbits_32((uintptr_t)&ctl->dbg1, DDRCTRL_DBG1_DIS_HIF);
-	VERBOSE("[0x%lx] dbg1 = 0x%x\n",
-		(uintptr_t)&ctl->dbg1,
+	VERBOSE("[0x%lx] dbg1 = 0x%x\n", (uintptr_t)&ctl->dbg1,
 		mmio_read_32((uintptr_t)&ctl->dbg1));
 }
 
@@ -163,8 +163,7 @@ void stm32mp_ddr_disable_host_interface(struct stm32mp_ddrctl *ctl)
 	int count = 0;
 
 	mmio_setbits_32((uintptr_t)&ctl->dbg1, DDRCTRL_DBG1_DIS_HIF);
-	VERBOSE("[0x%lx] dbg1 = 0x%x\n",
-		(uintptr_t)&ctl->dbg1,
+	VERBOSE("[0x%lx] dbg1 = 0x%x\n", (uintptr_t)&ctl->dbg1,
 		mmio_read_32((uintptr_t)&ctl->dbg1));
 
 	/*
@@ -180,19 +179,21 @@ void stm32mp_ddr_disable_host_interface(struct stm32mp_ddrctl *ctl)
 	timeout = timeout_init_us(DDR_TIMEOUT_US_1S);
 	do {
 		dbgcam = mmio_read_32((uintptr_t)&ctl->dbgcam);
-		VERBOSE("[0x%lx] dbgcam = 0x%x ",
-			(uintptr_t)&ctl->dbgcam, dbgcam);
+		VERBOSE("[0x%lx] dbgcam = 0x%x ", (uintptr_t)&ctl->dbgcam,
+			dbgcam);
 		if (timeout_elapsed(timeout)) {
 			panic();
 		}
 		count++;
 	} while (((dbgcam & DDRCTRL_DBG_Q_AND_DATA_PIPELINE_EMPTY) !=
-		  DDRCTRL_DBG_Q_AND_DATA_PIPELINE_EMPTY) || (count < 2));
+		  DDRCTRL_DBG_Q_AND_DATA_PIPELINE_EMPTY) ||
+		 (count < 2));
 }
 
 static bool ddr_is_host_interface_enabled(struct stm32mp_ddrctl *ctl)
 {
-	return (mmio_read_32((uintptr_t)&ctl->dbg1) & DDRCTRL_DBG1_DIS_HIF) == 0U;
+	return (mmio_read_32((uintptr_t)&ctl->dbg1) & DDRCTRL_DBG1_DIS_HIF) ==
+	       0U;
 }
 
 int stm32mp_ddr_sw_selfref_entry(struct stm32mp_ddrctl *ctl)
@@ -203,8 +204,7 @@ int stm32mp_ddr_sw_selfref_entry(struct stm32mp_ddrctl *ctl)
 	uint32_t selref_type;
 
 	mmio_setbits_32((uintptr_t)&ctl->pwrctl, DDRCTRL_PWRCTL_SELFREF_SW);
-	VERBOSE("[0x%lx] pwrctl = 0x%x\n",
-		(uintptr_t)&ctl->pwrctl,
+	VERBOSE("[0x%lx] pwrctl = 0x%x\n", (uintptr_t)&ctl->pwrctl,
 		mmio_read_32((uintptr_t)&ctl->pwrctl));
 
 	/*
@@ -231,8 +231,7 @@ int stm32mp_ddr_sw_selfref_entry(struct stm32mp_ddrctl *ctl)
 void stm32mp_ddr_sw_selfref_exit(struct stm32mp_ddrctl *ctl)
 {
 	mmio_clrbits_32((uintptr_t)&ctl->pwrctl, DDRCTRL_PWRCTL_SELFREF_SW);
-	VERBOSE("[0x%lx] pwrctl = 0x%x\n",
-		(uintptr_t)&ctl->pwrctl,
+	VERBOSE("[0x%lx] pwrctl = 0x%x\n", (uintptr_t)&ctl->pwrctl,
 		mmio_read_32((uintptr_t)&ctl->pwrctl));
 }
 
@@ -277,23 +276,28 @@ void stm32mp_ddr_wait_refresh_update_done_ack(struct stm32mp_ddrctl *ctl)
 	/* Toggle rfshctl3.refresh_update_level */
 	rfshctl3 = mmio_read_32((uintptr_t)&ctl->rfshctl3);
 	if ((rfshctl3 & refresh_update_level) == refresh_update_level) {
-		mmio_setbits_32((uintptr_t)&ctl->rfshctl3, refresh_update_level);
+		mmio_setbits_32((uintptr_t)&ctl->rfshctl3,
+				refresh_update_level);
 	} else {
-		mmio_clrbits_32((uintptr_t)&ctl->rfshctl3, refresh_update_level);
+		mmio_clrbits_32((uintptr_t)&ctl->rfshctl3,
+				refresh_update_level);
 		refresh_update_level = 0U;
 	}
 
-	VERBOSE("[0x%lx] rfshctl3 = 0x%x\n",
-		(uintptr_t)&ctl->rfshctl3, mmio_read_32((uintptr_t)&ctl->rfshctl3));
+	VERBOSE("[0x%lx] rfshctl3 = 0x%x\n", (uintptr_t)&ctl->rfshctl3,
+		mmio_read_32((uintptr_t)&ctl->rfshctl3));
 
 	timeout = timeout_init_us(DDR_TIMEOUT_US_1S);
 	do {
 		rfshctl3 = mmio_read_32((uintptr_t)&ctl->rfshctl3);
-		VERBOSE("[0x%lx] rfshctl3 = 0x%x ", (uintptr_t)&ctl->rfshctl3, rfshctl3);
+		VERBOSE("[0x%lx] rfshctl3 = 0x%x ", (uintptr_t)&ctl->rfshctl3,
+			rfshctl3);
 		if (timeout_elapsed(timeout)) {
 			panic();
 		}
-	} while ((rfshctl3 & DDRCTRL_RFSHCTL3_REFRESH_UPDATE_LEVEL) != refresh_update_level);
+	} while ((rfshctl3 & DDRCTRL_RFSHCTL3_REFRESH_UPDATE_LEVEL) !=
+		 refresh_update_level);
 
-	VERBOSE("[0x%lx] rfshctl3 = 0x%x\n", (uintptr_t)&ctl->rfshctl3, rfshctl3);
+	VERBOSE("[0x%lx] rfshctl3 = 0x%x\n", (uintptr_t)&ctl->rfshctl3,
+		rfshctl3);
 }

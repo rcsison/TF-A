@@ -7,10 +7,7 @@
 #ifndef APUSYS_DEVAPC_H
 #define APUSYS_DEVAPC_H
 
-enum apusys_apc_type {
-	DAPC_AO = 0,
-	DAPC_RCX
-};
+enum apusys_apc_type { DAPC_AO = 0, DAPC_RCX };
 
 int apusys_devapc_ao_init(void);
 int apusys_devapc_rcx_init(void);

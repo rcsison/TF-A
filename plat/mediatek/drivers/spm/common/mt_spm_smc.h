@@ -11,7 +11,7 @@
  * SPM dispatcher's smc id definition
  * Please adding custom smc id here for spm dispatcher
  */
-#define MT_SPM_STATUS_SUSPEND_SLEEP	BIT(27)
+#define MT_SPM_STATUS_SUSPEND_SLEEP BIT(27)
 
 enum mt_spm_smc_uid {
 	MT_SPM_SMC_UID_STATUS,

@@ -6,10 +6,10 @@
 #include <errno.h>
 #include <stdint.h>
 
+#include <plat_common.h>
+
 #include <common/bl_common.h>
 #include <common/desc_image_load.h>
-
-#include <plat_common.h>
 
 /*
  * This function checks if @arg0 can safely be accessed as a pointer
@@ -20,8 +20,7 @@
  * error code otherwise.
  */
 int imx_bl31_params_parse(uintptr_t arg0, uintptr_t ocram_base,
-			  uintptr_t ocram_size,
-			  entry_point_info_t *bl32_info,
+			  uintptr_t ocram_size, entry_point_info_t *bl32_info,
 			  entry_point_info_t *bl33_info)
 {
 	bl_params_t *v2 = (void *)(uintptr_t)arg0;

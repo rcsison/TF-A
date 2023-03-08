@@ -22,7 +22,8 @@ static const struct pmic_psc_reg mt6363_psc_regs[] = {
 	PMIC_PSC_REG(RG_SMART_RST_MODE, MT6363_STRUP_CON12, 2),
 };
 
-static int mt6363_psc_read_field(uint32_t reg, uint32_t *val, uint32_t mask, uint32_t shift)
+static int mt6363_psc_read_field(uint32_t reg, uint32_t *val, uint32_t mask,
+				 uint32_t shift)
 {
 	uint8_t rdata = 0;
 	int ret = 0;
@@ -41,7 +42,8 @@ static int mt6363_psc_read_field(uint32_t reg, uint32_t *val, uint32_t mask, uin
 	return 0;
 }
 
-static int mt6363_psc_write_field(uint32_t reg, uint32_t val, uint32_t mask, uint32_t shift)
+static int mt6363_psc_write_field(uint32_t reg, uint32_t val, uint32_t mask,
+				  uint32_t shift)
 {
 	uint8_t org = 0;
 	int ret = 0;
@@ -80,7 +82,8 @@ MTK_PLAT_SETUP_0_INIT(mt6363_psc_init);
 static int mt6363_spt_enable(void)
 {
 	/* Enable PMIC Self-Protection Timer(SPT) */
-	return mt6363_psc_write_field(MT6363_RG_SELFWDT_EN_ADDR, MT6363_RG_SELFWDT_EN_MASK,
+	return mt6363_psc_write_field(MT6363_RG_SELFWDT_EN_ADDR,
+				      MT6363_RG_SELFWDT_EN_MASK,
 				      MT6363_RG_SELFWDT_EN_MASK, 0);
 }
 

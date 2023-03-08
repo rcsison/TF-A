@@ -23,20 +23,9 @@ enum stm32mp_osc_id {
 
 extern const char *stm32mp_osc_node_label[NB_OSC];
 
-enum pll_cfg {
-	FBDIV,
-	REFDIV,
-	POSTDIV1,
-	POSTDIV2,
-	PLLCFG_NB
-};
+enum pll_cfg { FBDIV, REFDIV, POSTDIV1, POSTDIV2, PLLCFG_NB };
 
-enum pll_csg {
-	DIVVAL,
-	SPREAD,
-	DOWNSPREAD,
-	PLLCSG_NB
-};
+enum pll_csg { DIVVAL, SPREAD, DOWNSPREAD, PLLCSG_NB };
 
 int stm32mp2_clk_init(void);
 int stm32mp2_pll1_disable(void);

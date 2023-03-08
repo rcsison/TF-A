@@ -24,8 +24,8 @@ struct pmic_wrap_setting {
 };
 
 int mt_spm_pmic_wrap_set_phase(unsigned int phase);
-int mt_spm_pmic_wrap_set_cmd(unsigned int phase,
-			     unsigned int idx, unsigned int cmd_data);
+int mt_spm_pmic_wrap_set_cmd(unsigned int phase, unsigned int idx,
+			     unsigned int cmd_data);
 unsigned long mt_spm_pmic_wrap_get_cmd(unsigned int phase, unsigned int idx);
 void mt_spm_pmic_wrap_set_table(struct pmic_wrap_setting *pw);
 

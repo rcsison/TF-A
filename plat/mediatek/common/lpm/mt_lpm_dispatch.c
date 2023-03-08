@@ -5,7 +5,6 @@
  */
 
 #include <cdefs.h>
-
 #include <lpm/mt_lpm_dispatch.h>
 
 struct mt_dispatch_ctrl mt_dispatcher __section("mt_lpm_s") = {
@@ -16,12 +15,9 @@ struct mt_dispatch_ctrl mt_secure_dispatcher __section("mt_secure_lpm_s") = {
 	.enable = 0,
 };
 
-u_register_t invoke_mt_lpm_dispatch(u_register_t x1,
-				    u_register_t x2,
-				    u_register_t x3,
-				    u_register_t x4,
-				    void *handle,
-				    struct smccc_res *smccc_ret)
+u_register_t invoke_mt_lpm_dispatch(u_register_t x1, u_register_t x2,
+				    u_register_t x3, u_register_t x4,
+				    void *handle, struct smccc_res *smccc_ret)
 {
 	uint64_t res = 0;
 	uint32_t user;
@@ -32,22 +28,16 @@ u_register_t invoke_mt_lpm_dispatch(u_register_t x1,
 	user = MT_LPM_SMC_USER(x1);
 	if ((user < MT_LPM_SMC_USER_MAX) &&
 	    (mt_dispatcher.enable & (BIT(user)))) {
-		res = mt_dispatcher.fn[user](MT_LPM_SMC_USER_ID(x1),
-					     x2,
-					     x3,
-					     x4,
-					     handle,
-					     smccc_ret);
+		res = mt_dispatcher.fn[user](MT_LPM_SMC_USER_ID(x1), x2, x3, x4,
+					     handle, smccc_ret);
 	}
 
 	return res;
 }
 DECLARE_SMC_HANDLER(MTK_SIP_MTK_LPM_CONTROL, invoke_mt_lpm_dispatch);
 
-u_register_t invoke_mt_secure_lpm_dispatch(u_register_t x1,
-					   u_register_t x2,
-					   u_register_t x3,
-					   u_register_t x4,
+u_register_t invoke_mt_secure_lpm_dispatch(u_register_t x1, u_register_t x2,
+					   u_register_t x3, u_register_t x4,
 					   void *handle,
 					   struct smccc_res *smccc_ret)
 {
@@ -59,12 +49,8 @@ u_register_t invoke_mt_secure_lpm_dispatch(u_register_t x1,
 
 	user = MT_LPM_SMC_USER(x1);
 	if (mt_secure_dispatcher.enable & (BIT(user))) {
-		res = mt_secure_dispatcher.fn[user](MT_LPM_SMC_USER_ID(x1),
-						    x2,
-						    x3,
-						    x4,
-						    handle,
-						    smccc_ret);
+		res = mt_secure_dispatcher.fn[user](MT_LPM_SMC_USER_ID(x1), x2,
+						    x3, x4, handle, smccc_ret);
 	}
 
 	return res;

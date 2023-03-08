@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -22,24 +22,24 @@
  * LOG_LEVEL_WARNING
  * LOG_LEVEL_VERBOSE
  */
-#if EVENT_LOG_LEVEL   == LOG_LEVEL_ERROR
-#define	LOG_EVENT	ERROR
+#if EVENT_LOG_LEVEL == LOG_LEVEL_ERROR
+#define LOG_EVENT ERROR
 #elif EVENT_LOG_LEVEL == LOG_LEVEL_NOTICE
-#define	LOG_EVENT	NOTICE
+#define LOG_EVENT NOTICE
 #elif EVENT_LOG_LEVEL == LOG_LEVEL_WARNING
-#define	LOG_EVENT	WARN
+#define LOG_EVENT WARN
 #elif EVENT_LOG_LEVEL == LOG_LEVEL_INFO
-#define	LOG_EVENT	INFO
+#define LOG_EVENT INFO
 #elif EVENT_LOG_LEVEL == LOG_LEVEL_VERBOSE
-#define	LOG_EVENT	VERBOSE
+#define LOG_EVENT VERBOSE
 #else
 #error "Not supported EVENT_LOG_LEVEL"
 #endif
 
 /* Number of hashing algorithms supported */
-#define HASH_ALG_COUNT		1U
+#define HASH_ALG_COUNT 1U
 
-#define EVLOG_INVALID_ID	UINT32_MAX
+#define EVLOG_INVALID_ID UINT32_MAX
 
 #define MEMBER_SIZE(type, member) sizeof(((type *)0)->member)
 
@@ -49,20 +49,20 @@ typedef struct {
 	unsigned int pcr;
 } event_log_metadata_t;
 
-#define	ID_EVENT_SIZE	(sizeof(id_event_headers_t) + \
-			(sizeof(id_event_algorithm_size_t) * HASH_ALG_COUNT) + \
-			sizeof(id_event_struct_data_t))
+#define ID_EVENT_SIZE                                           \
+	(sizeof(id_event_headers_t) +                           \
+	 (sizeof(id_event_algorithm_size_t) * HASH_ALG_COUNT) + \
+	 sizeof(id_event_struct_data_t))
 
-#define	LOC_EVENT_SIZE	(sizeof(event2_header_t) + \
-			sizeof(tpmt_ha) + TCG_DIGEST_SIZE + \
-			sizeof(event2_data_t) + \
-			sizeof(startup_locality_event_t))
+#define LOC_EVENT_SIZE                                                 \
+	(sizeof(event2_header_t) + sizeof(tpmt_ha) + TCG_DIGEST_SIZE + \
+	 sizeof(event2_data_t) + sizeof(startup_locality_event_t))
 
-#define	LOG_MIN_SIZE	(ID_EVENT_SIZE + LOC_EVENT_SIZE)
+#define LOG_MIN_SIZE (ID_EVENT_SIZE + LOC_EVENT_SIZE)
 
-#define EVENT2_HDR_SIZE	(sizeof(event2_header_t) + \
-			sizeof(tpmt_ha) + TCG_DIGEST_SIZE + \
-			sizeof(event2_data_t))
+#define EVENT2_HDR_SIZE                                                \
+	(sizeof(event2_header_t) + sizeof(tpmt_ha) + TCG_DIGEST_SIZE + \
+	 sizeof(event2_data_t))
 
 /* Functions' declarations */
 void event_log_buf_init(uint8_t *event_log_start, uint8_t *event_log_finish);

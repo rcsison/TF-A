@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,11 +7,11 @@
 #ifndef FCONF_SEC_INTR_CONFIG_H
 #define FCONF_SEC_INTR_CONFIG_H
 
-#include <lib/fconf/fconf.h>
-
 #include <platform_def.h>
 
-#define hw_config__sec_intr_prop_getter(id)	sec_intr_prop.id
+#include <lib/fconf/fconf.h>
+
+#define hw_config__sec_intr_prop_getter(id) sec_intr_prop.id
 
 #define SEC_INT_COUNT_MAX U(15)
 

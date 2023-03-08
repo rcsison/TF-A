@@ -8,7 +8,6 @@
 
 #include <common/fdt_wrappers.h>
 #include <libfdt.h>
-
 #include <sbsa_platform.h>
 
 #include "qemu_private.h"
@@ -65,10 +64,10 @@ static void read_cpu_topology_from_dt(void *dtb)
 	}
 
 	INFO("Cpu topology: sockets: %d, clusters: %d, cores: %d, threads: %d\n",
-		dynamic_platform_info.cpu_topo.sockets,
-		dynamic_platform_info.cpu_topo.clusters,
-		dynamic_platform_info.cpu_topo.cores,
-		dynamic_platform_info.cpu_topo.threads);
+	     dynamic_platform_info.cpu_topo.sockets,
+	     dynamic_platform_info.cpu_topo.clusters,
+	     dynamic_platform_info.cpu_topo.cores,
+	     dynamic_platform_info.cpu_topo.threads);
 }
 
 static void read_cpuinfo_from_dt(void *dtb)
@@ -113,7 +112,8 @@ static void read_cpuinfo_from_dt(void *dtb)
 		if (fdt_getprop(dtb, node, "reg", NULL)) {
 			fdt_get_reg_props_by_index(dtb, node, 0, &mpidr, NULL);
 		} else {
-			ERROR("Incomplete information for cpu %d in DeviceTree.\n", cpu);
+			ERROR("Incomplete information for cpu %d in DeviceTree.\n",
+			      cpu);
 			panic();
 		}
 
@@ -122,7 +122,7 @@ static void read_cpuinfo_from_dt(void *dtb)
 			fdt_read_uint32_default(dtb, node, "numa-node-id", 0);
 
 		INFO("CPU %d: node-id: %d, mpidr: %ld\n", cpu,
-				dynamic_platform_info.cpu[cpu].nodeid, mpidr);
+		     dynamic_platform_info.cpu[cpu].nodeid, mpidr);
 
 		cpu++;
 
@@ -171,7 +171,8 @@ static void read_meminfo_from_dt(void *dtb)
 		type = fdt_getprop(dtb, node, "device_type", &len);
 		if (type && strncmp(type, "memory", len) == 0) {
 			dynamic_platform_info.memory[memnode].nodeid =
-				fdt_read_uint32_default(dtb, node, "numa-node-id", 0);
+				fdt_read_uint32_default(dtb, node,
+							"numa-node-id", 0);
 
 			/*
 			 * Get the 'reg' property of this node and
@@ -181,21 +182,33 @@ static void read_meminfo_from_dt(void *dtb)
 			if (prop != 0 && len == (2 * sizeof(int64_t))) {
 				higher_value = fdt32_to_cpu(*prop);
 				lower_value = fdt32_to_cpu(*(prop + 1));
-				cur_base = (uint64_t)(lower_value | ((uint64_t)higher_value) << 32);
+				cur_base = (uint64_t)(lower_value |
+						      ((uint64_t)higher_value)
+							      << 32);
 
 				higher_value = fdt32_to_cpu(*(prop + 2));
 				lower_value = fdt32_to_cpu(*(prop + 3));
-				cur_size = (uint64_t)(lower_value | ((uint64_t)higher_value) << 32);
+				cur_size = (uint64_t)(lower_value |
+						      ((uint64_t)higher_value)
+							      << 32);
 
-				dynamic_platform_info.memory[memnode].addr_base = cur_base;
-				dynamic_platform_info.memory[memnode].addr_size = cur_size;
+				dynamic_platform_info.memory[memnode].addr_base =
+					cur_base;
+				dynamic_platform_info.memory[memnode].addr_size =
+					cur_size;
 
 				INFO("RAM %d: node-id: %d, address: 0x%lx - 0x%lx\n",
-					memnode,
-					dynamic_platform_info.memory[memnode].nodeid,
-					dynamic_platform_info.memory[memnode].addr_base,
-					dynamic_platform_info.memory[memnode].addr_base +
-					dynamic_platform_info.memory[memnode].addr_size - 1);
+				     memnode,
+				     dynamic_platform_info.memory[memnode]
+					     .nodeid,
+				     dynamic_platform_info.memory[memnode]
+					     .addr_base,
+				     dynamic_platform_info.memory[memnode]
+						     .addr_base +
+					     dynamic_platform_info
+						     .memory[memnode]
+						     .addr_size -
+					     1);
 			}
 
 			memnode++;
@@ -269,10 +282,10 @@ static void read_platform_version(void *dtb)
 
 	node = fdt_path_offset(dtb, "/");
 	if (node >= 0) {
-		platform_version_major =
-			fdt_read_uint32_default(dtb, node, "machine-version-major", 0);
-		platform_version_minor =
-			fdt_read_uint32_default(dtb, node, "machine-version-minor", 0);
+		platform_version_major = fdt_read_uint32_default(
+			dtb, node, "machine-version-major", 0);
+		platform_version_minor = fdt_read_uint32_default(
+			dtb, node, "machine-version-minor", 0);
 	}
 }
 
@@ -318,7 +331,6 @@ static int set_system_memory_base(void *dtb, uintptr_t new_base)
 
 		type = fdt_getprop(dtb, node, "device_type", &len);
 		if (type && strncmp(type, "memory", len) == 0) {
-
 			/*
 			 * We are looking for numa node 0, i.e the start of the
 			 * system memory.  If a "numa-node-id" doesn't exists we
@@ -411,7 +423,8 @@ void sbsa_platform_init(void)
 	}
 
 	read_platform_version(dtb);
-	INFO("Platform version: %d.%d\n", platform_version_major, platform_version_minor);
+	INFO("Platform version: %d.%d\n", platform_version_major,
+	     platform_version_minor);
 
 	if (set_system_memory_base(dtb, NS_DRAM0_BASE)) {
 		ERROR("Failed to set system memory in Device Tree\n");

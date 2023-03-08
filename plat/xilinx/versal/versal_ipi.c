@@ -9,10 +9,10 @@
  * Versal IPI agent registers access management
  */
 
-#include <lib/utils_def.h>
+#include <plat_ipi.h>
 
 #include <ipi.h>
-#include <plat_ipi.h>
+#include <lib/utils_def.h>
 
 /* versal ipi configuration table */
 static const struct ipi_config versal_ipi_table[] = {

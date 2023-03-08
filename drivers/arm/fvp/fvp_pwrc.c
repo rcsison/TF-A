@@ -1,14 +1,15 @@
 /*
- * Copyright (c) 2013-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/arm/common/plat_arm.h>
+#include <platform_def.h>
+
 #include <drivers/arm/fvp/fvp_pwrc.h>
 #include <lib/bakery_lock.h>
 #include <lib/mmio.h>
-#include <plat/arm/common/plat_arm.h>
-#include <platform_def.h>
 
 #define FVP_PWRC_ID_MASK U(0x00FFFFFF)
 
@@ -71,8 +72,7 @@ void fvp_pwrc_set_wen(u_register_t mpidr)
 	unsigned int id = fvp_pwrc_core_id(mpidr);
 
 	arm_lock_get();
-	mmio_write_32(PWRC_BASE + PWKUPR_OFF,
-		      (unsigned int) (PWKUPR_WEN | id));
+	mmio_write_32(PWRC_BASE + PWKUPR_OFF, (unsigned int)(PWKUPR_WEN | id));
 	arm_lock_release();
 }
 
@@ -99,6 +99,3 @@ void __init plat_arm_pwrc_setup(void)
 {
 	arm_lock_init();
 }
-
-
-

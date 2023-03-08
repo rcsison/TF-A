@@ -8,12 +8,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/smccc.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 #include <services/trng_svc.h>
 #include <smccc_helpers.h>
 

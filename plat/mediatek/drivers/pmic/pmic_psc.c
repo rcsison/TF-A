@@ -12,8 +12,8 @@
 #include <drivers/pmic/pmic_shutdown_cfg.h>
 #endif
 
-#define ERR_INVALID_ARGS	-EINVAL
-#define ERR_NOT_CONFIGURED	-ENODEV
+#define ERR_INVALID_ARGS -EINVAL
+#define ERR_NOT_CONFIGURED -ENODEV
 
 static const struct pmic_psc_config *pmic_psc;
 
@@ -26,7 +26,8 @@ static uint32_t read_pmic_psc_reg(enum pmic_psc_reg_name reg_name)
 		return 0;
 
 	reg = &pmic_psc->regs[reg_name];
-	pmic_psc->read_field(reg->reg_addr, &val, reg->reg_mask, reg->reg_shift);
+	pmic_psc->read_field(reg->reg_addr, &val, reg->reg_mask,
+			     reg->reg_shift);
 	return val;
 }
 

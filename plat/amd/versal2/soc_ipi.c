@@ -9,8 +9,9 @@
  * SoC IPI agent registers access management
  */
 
-#include <lib/utils_def.h>
 #include <plat_ipi.h>
+
+#include <lib/utils_def.h>
 
 /* versal2 ipi configuration table */
 static const struct ipi_config ipi_table[IPI_ID_MAX] = {

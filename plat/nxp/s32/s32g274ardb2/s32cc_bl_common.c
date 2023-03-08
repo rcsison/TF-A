@@ -7,7 +7,6 @@
 
 #include <common/bl_common.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-
 #include <s32cc-bl-common.h>
 
 int s32cc_bl_mmu_setup(void)

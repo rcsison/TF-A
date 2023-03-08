@@ -4,15 +4,15 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/platform.h>
+#include <plat_private.h>
+#include <plat_startup.h>
+
 #include <common/debug.h>
 #include <lib/mmio.h>
 #include <lib/smccc.h>
-#include <plat/common/platform.h>
-#include <services/arm_arch_svc.h>
-
-#include <plat_private.h>
-#include <plat_startup.h>
 #include <pm_api_sys.h>
+#include <services/arm_arch_svc.h>
 
 /**
  * plat_is_smccc_feature_available() - This function checks whether SMCCC

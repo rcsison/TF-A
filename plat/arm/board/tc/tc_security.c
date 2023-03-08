@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,10 +8,7 @@
 #include <platform_def.h>
 
 #if (TARGET_PLATFORM <= 2)
-static const arm_tzc_regions_info_t tzc_regions[] = {
-	TC_TZC_REGIONS_DEF,
-	{}
-};
+static const arm_tzc_regions_info_t tzc_regions[] = { TC_TZC_REGIONS_DEF, {} };
 #endif
 
 /* Initialize the secure environment */

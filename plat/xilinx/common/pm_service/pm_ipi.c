@@ -1,26 +1,27 @@
 /*
- * Copyright (c) 2013-2020, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2019-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022-2024, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include "pm_ipi.h"
+
+#include <plat/common/platform.h>
+#include <plat_ipi.h>
+#include <plat_private.h>
 
 #include <arch_helpers.h>
+#include <ipi.h>
 #include <lib/bakery_lock.h>
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
-#include <plat/common/platform.h>
 
-#include <ipi.h>
-#include <plat_ipi.h>
-#include <plat_private.h>
 #include "pm_defs.h"
-#include "pm_ipi.h"
 
-#define ERROR_CODE_MASK		(0xFFFFU)
-#define PM_OFFSET		(0U)
+#define ERROR_CODE_MASK (0xFFFFU)
+#define PM_OFFSET (0U)
 
 /*
  * ARM v8.2, the cache will turn off automatically when cpu
@@ -84,8 +85,8 @@ static enum pm_ret_status pm_ipi_send_common(const struct pm_proc *proc,
 {
 	uint32_t offset = PM_OFFSET;
 	uintptr_t buffer_base = proc->ipi->buffer_base +
-					IPI_BUFFER_TARGET_REMOTE_OFFSET +
-					IPI_BUFFER_REQ_OFFSET;
+				IPI_BUFFER_TARGET_REMOTE_OFFSET +
+				IPI_BUFFER_REQ_OFFSET;
 #if IPI_CRC_CHECK
 	payload[PAYLOAD_CRC_POS] = calculate_crc(payload, IPI_W0_TO_W6_SIZE);
 #endif
@@ -152,7 +153,6 @@ enum pm_ret_status pm_ipi_send(const struct pm_proc *proc,
 	return ret;
 }
 
-
 /**
  * pm_ipi_buff_read() - Reads IPI response after remote processor has handled
  *                      interrupt.
@@ -183,7 +183,8 @@ static enum pm_ret_status pm_ipi_buff_read(const struct pm_proc *proc,
 	 * buf-3: unused
 	 */
 	for (i = 0U; i < count; i++) {
-		value[i] = mmio_read_32(buffer_base + ((i + 1U) * PAYLOAD_ARG_SIZE));
+		value[i] = mmio_read_32(buffer_base +
+					((i + 1U) * PAYLOAD_ARG_SIZE));
 	}
 
 	ret = mmio_read_32(buffer_base);
@@ -273,7 +274,8 @@ enum pm_ret_status pm_ipi_send_sync(const struct pm_proc *proc,
 		goto unlock;
 	}
 
-	ret = ERROR_CODE_MASK & (uint32_t)(pm_ipi_buff_read(proc, value, count));
+	ret = ERROR_CODE_MASK &
+	      (uint32_t)(pm_ipi_buff_read(proc, value, count));
 
 unlock:
 	pm_ipi_lock_release();
@@ -311,7 +313,7 @@ uint32_t pm_ipi_irq_status(const struct pm_proc *proc)
 uint32_t calculate_crc(uint32_t payload[PAYLOAD_ARG_CNT], uint32_t bufsize)
 {
 	uint32_t crcinit = CRC_INIT_VALUE;
-	uint32_t order   = CRC_ORDER;
+	uint32_t order = CRC_ORDER;
 	uint32_t polynom = CRC_POLYNOM;
 	uint32_t i, j, c, bit, datain, crcmask, crchighbit;
 	uint32_t crc = crcinit;

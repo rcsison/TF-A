@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  * Copyright (c) 2023, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -18,7 +18,8 @@ int handle_sysreg_trap(uint64_t esr_el3, cpu_context_t *ctx)
 	uint64_t __unused opcode = esr_el3 & ISS_SYSREG_OPCODE_MASK;
 
 #if ENABLE_FEAT_RNG_TRAP
-	if ((opcode == ISS_SYSREG_OPCODE_RNDR) || (opcode == ISS_SYSREG_OPCODE_RNDRRS)) {
+	if ((opcode == ISS_SYSREG_OPCODE_RNDR) ||
+	    (opcode == ISS_SYSREG_OPCODE_RNDRRS)) {
 		return plat_handle_rng_trap(esr_el3, ctx);
 	}
 #endif
@@ -62,7 +63,8 @@ static unsigned int target_el(unsigned int from_el, u_register_t scr)
 	}
 }
 
-static u_register_t get_elr_el3(u_register_t spsr_el3, u_register_t vbar, unsigned int target_el)
+static u_register_t get_elr_el3(u_register_t spsr_el3, u_register_t vbar,
+				unsigned int target_el)
 {
 	unsigned int outgoing_el = GET_EL(spsr_el3);
 	u_register_t elr_el3 = 0;
@@ -73,7 +75,8 @@ static u_register_t get_elr_el3(u_register_t spsr_el3, u_register_t vbar, unsign
 		 *  Thread mode  : 0
 		 *  Handler mode : 1
 		 */
-		if ((spsr_el3 & (MODE_SP_MASK << MODE_SP_SHIFT)) == MODE_SP_ELX) {
+		if ((spsr_el3 & (MODE_SP_MASK << MODE_SP_SHIFT)) ==
+		    MODE_SP_ELX) {
 			elr_el3 = vbar + CURRENT_EL_SPX;
 		} else {
 			elr_el3 = vbar + CURRENT_EL_SP0;
@@ -123,9 +126,11 @@ u_register_t create_spsr(u_register_t old_spsr, unsigned int target_el)
 	new_spsr |= SPSR_DAIF_MASK << SPSR_DAIF_SHIFT;
 
 	/* If FEAT_BTI is present, clear BTYPE bits */
-	new_spsr |= old_spsr & (SPSR_BTYPE_MASK_AARCH64 << SPSR_BTYPE_SHIFT_AARCH64);
+	new_spsr |= old_spsr &
+		    (SPSR_BTYPE_MASK_AARCH64 << SPSR_BTYPE_SHIFT_AARCH64);
 	if (is_feat_bti_present()) {
-		new_spsr &= ~(SPSR_BTYPE_MASK_AARCH64 << SPSR_BTYPE_SHIFT_AARCH64);
+		new_spsr &=
+			~(SPSR_BTYPE_MASK_AARCH64 << SPSR_BTYPE_SHIFT_AARCH64);
 	}
 
 	/* If SSBS is implemented, take the value from SCTLR.DSSBS */
@@ -157,9 +162,10 @@ u_register_t create_spsr(u_register_t old_spsr, unsigned int target_el)
 	/* Update PSTATE.PAN bit */
 	new_spsr |= old_spsr & SPSR_PAN_BIT;
 	if (is_feat_pan_present() &&
-	    ((target_el == MODE_EL1) || ((target_el == MODE_EL2) && is_tge_enabled())) &&
+	    ((target_el == MODE_EL1) ||
+	     ((target_el == MODE_EL2) && is_tge_enabled())) &&
 	    ((sctlr & SCTLR_SPAN_BIT) == 0U)) {
-	    new_spsr |= SPSR_PAN_BIT;
+		new_spsr |= SPSR_PAN_BIT;
 	}
 
 	/* Clear UAO bit if FEAT_UAO is present */
@@ -201,7 +207,9 @@ u_register_t create_spsr(u_register_t old_spsr, unsigned int target_el)
 		} else {
 			gcscr = read_gcscr_el1();
 		}
-		new_spsr |= (gcscr & GCSCR_EXLOCK_EN_BIT) ? SPSR_EXLOCK_BIT_AARCH64 : 0;
+		new_spsr |= (gcscr & GCSCR_EXLOCK_EN_BIT) ?
+				    SPSR_EXLOCK_BIT_AARCH64 :
+				    0;
 	}
 
 	return new_spsr;

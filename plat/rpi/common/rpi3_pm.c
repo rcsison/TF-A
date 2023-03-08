@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
 #include <platform_def.h>
 
 #include <arch_helpers.h>
@@ -13,8 +14,6 @@
 #include <drivers/console.h>
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-#include <plat/common/platform.h>
-
 #include <rpi_hw.h>
 
 #ifdef RPI_HAVE_GIC
@@ -22,40 +21,38 @@
 #endif
 
 /* Registers on top of RPI3_PM_BASE. */
-#define RPI3_PM_RSTC_OFFSET		ULL(0x0000001C)
-#define RPI3_PM_RSTS_OFFSET		ULL(0x00000020)
-#define RPI3_PM_WDOG_OFFSET		ULL(0x00000024)
+#define RPI3_PM_RSTC_OFFSET ULL(0x0000001C)
+#define RPI3_PM_RSTS_OFFSET ULL(0x00000020)
+#define RPI3_PM_WDOG_OFFSET ULL(0x00000024)
 /* Watchdog constants */
-#define RPI3_PM_PASSWORD		U(0x5A000000)
-#define RPI3_PM_RSTC_WRCFG_MASK		U(0x00000030)
-#define RPI3_PM_RSTC_WRCFG_FULL_RESET	U(0x00000020)
+#define RPI3_PM_PASSWORD U(0x5A000000)
+#define RPI3_PM_RSTC_WRCFG_MASK U(0x00000030)
+#define RPI3_PM_RSTC_WRCFG_FULL_RESET U(0x00000020)
 /*
  * The RSTS register is used by the VideoCore firmware when booting the
  * Raspberry Pi to know which partition to boot from. The partition value is
  * formed by bits 0, 2, 4, 6, 8 and 10. Partition 63 is used by said firmware
  * to indicate halt.
  */
-#define RPI3_PM_RSTS_WRCFG_HALT		U(0x00000555)
+#define RPI3_PM_RSTS_WRCFG_HALT U(0x00000555)
 
 /* Make composite power state parameter till power level 0 */
 #if PSCI_EXTENDED_STATE_ID
 
 #define rpi3_make_pwrstate_lvl0(lvl0_state, pwr_lvl, type) \
-		(((lvl0_state) << PSTATE_ID_SHIFT) | \
-		 ((type) << PSTATE_TYPE_SHIFT))
+	(((lvl0_state) << PSTATE_ID_SHIFT) | ((type) << PSTATE_TYPE_SHIFT))
 
 #else
 
 #define rpi3_make_pwrstate_lvl0(lvl0_state, pwr_lvl, type) \
-		(((lvl0_state) << PSTATE_ID_SHIFT) | \
-		 ((pwr_lvl) << PSTATE_PWR_LVL_SHIFT) | \
-		 ((type) << PSTATE_TYPE_SHIFT))
+	(((lvl0_state) << PSTATE_ID_SHIFT) |               \
+	 ((pwr_lvl) << PSTATE_PWR_LVL_SHIFT) | ((type) << PSTATE_TYPE_SHIFT))
 
 #endif /* PSCI_EXTENDED_STATE_ID */
 
 #define rpi3_make_pwrstate_lvl1(lvl1_state, lvl0_state, pwr_lvl, type) \
-		(((lvl1_state) << PLAT_LOCAL_PSTATE_WIDTH) | \
-		 rpi3_make_pwrstate_lvl0(lvl0_state, pwr_lvl, type))
+	(((lvl1_state) << PLAT_LOCAL_PSTATE_WIDTH) |                   \
+	 rpi3_make_pwrstate_lvl0(lvl0_state, pwr_lvl, type))
 
 /*
  *  The table storing the valid idle power states. Ensure that the
@@ -110,7 +107,7 @@ static int rpi3_validate_power_state(unsigned int power_state,
 	/* Parse the State ID and populate the state info parameter */
 	while (state_id) {
 		req_state->pwr_domain_state[i++] = state_id &
-						PLAT_LOCAL_PSTATE_MASK;
+						   PLAT_LOCAL_PSTATE_MASK;
 		state_id >>= PLAT_LOCAL_PSTATE_WIDTH;
 	}
 
@@ -173,7 +170,7 @@ static int rpi3_pwr_domain_on(u_register_t mpidr)
 static void rpi3_pwr_domain_on_finish(const psci_power_state_t *target_state)
 {
 	assert(target_state->pwr_domain_state[MPIDR_AFFLVL0] ==
-					PLAT_LOCAL_STATE_OFF);
+	       PLAT_LOCAL_STATE_OFF);
 
 #ifdef RPI_HAVE_GIC
 	gicv2_pcpu_distif_init();
@@ -181,8 +178,7 @@ static void rpi3_pwr_domain_on_finish(const psci_power_state_t *target_state)
 #endif
 }
 
-static void __dead2 rpi3_pwr_down_wfi(
-		const psci_power_state_t *target_state)
+static void __dead2 rpi3_pwr_down_wfi(const psci_power_state_t *target_state)
 {
 	uintptr_t hold_base = PLAT_RPI3_TM_HOLD_BASE;
 	unsigned int pos = plat_my_core_pos();
@@ -213,7 +209,7 @@ static void __dead2 rpi3_pwr_down_wfi(
  ******************************************************************************/
 
 /* 10 ticks (Watchdog timer = Timer clock / 16) */
-#define RESET_TIMEOUT	U(10)
+#define RESET_TIMEOUT U(10)
 
 static void __dead2 rpi3_watchdog_reset(void)
 {
@@ -281,7 +277,7 @@ static const plat_psci_ops_t plat_rpi3_psci_pm_ops = {
 int plat_setup_psci_ops(uintptr_t sec_entrypoint,
 			const plat_psci_ops_t **psci_ops)
 {
-	uintptr_t *entrypoint = (void *) PLAT_RPI3_TM_ENTRYPOINT;
+	uintptr_t *entrypoint = (void *)PLAT_RPI3_TM_ENTRYPOINT;
 
 	*entrypoint = sec_entrypoint;
 	*psci_ops = &plat_rpi3_psci_pm_ops;

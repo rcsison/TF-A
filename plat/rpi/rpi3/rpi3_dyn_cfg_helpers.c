@@ -6,14 +6,15 @@
 
 #include <assert.h>
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/desc_image_load.h>
 #include <common/fdt_wrappers.h>
 #include <libfdt.h>
-#include <platform_def.h>
 
-#define DTB_PROP_HW_LOG_ADDR	"tpm_event_log_addr"
-#define DTB_PROP_HW_LOG_SIZE	"tpm_event_log_size"
+#define DTB_PROP_HW_LOG_ADDR "tpm_event_log_addr"
+#define DTB_PROP_HW_LOG_SIZE "tpm_event_log_size"
 
 static int rpi3_event_log_fdt_init_overlay(uintptr_t dt_base, int dt_size)
 {
@@ -23,43 +24,41 @@ static int rpi3_event_log_fdt_init_overlay(uintptr_t dt_base, int dt_size)
 
 	ret = fdt_create_empty_tree(dtb, dt_size);
 	if (ret < 0) {
-		ERROR("cannot create empty dtb tree: %s\n",
-		       fdt_strerror(ret));
+		ERROR("cannot create empty dtb tree: %s\n", fdt_strerror(ret));
 		return ret;
 	}
 
 	offset = fdt_path_offset(dtb, "/");
 	if (offset < 0) {
 		ERROR("cannot find root of the tree: %s\n",
-		       fdt_strerror(offset));
+		      fdt_strerror(offset));
 		return offset;
 	}
 
 	offset = fdt_add_subnode(dtb, offset, "fragment@0");
 	if (offset < 0) {
-		ERROR("cannot add fragment node: %s\n",
-		       fdt_strerror(offset));
+		ERROR("cannot add fragment node: %s\n", fdt_strerror(offset));
 		return offset;
 	}
 
 	ret = fdt_setprop_string(dtb, offset, "target-path", "/");
 	if (ret < 0) {
 		ERROR("cannot set target-path property: %s\n",
-		       fdt_strerror(ret));
+		      fdt_strerror(ret));
 		return ret;
 	}
 
 	offset = fdt_add_subnode(dtb, offset, "__overlay__");
 	if (offset < 0) {
 		ERROR("cannot add __overlay__ node: %s\n",
-		       fdt_strerror(offset));
+		      fdt_strerror(offset));
 		return ret;
 	}
 
 	offset = fdt_add_subnode(dtb, offset, "tpm_event_log");
 	if (offset < 0) {
 		ERROR("cannot add tpm_event_log node: %s\n",
-		       fdt_strerror(offset));
+		      fdt_strerror(offset));
 		return offset;
 	}
 
@@ -67,21 +66,21 @@ static int rpi3_event_log_fdt_init_overlay(uintptr_t dt_base, int dt_size)
 				 "arm,tpm_event_log");
 	if (ret < 0) {
 		ERROR("cannot set compatible property: %s\n",
-		       fdt_strerror(ret));
+		      fdt_strerror(ret));
 		return ret;
 	}
 
 	ret = fdt_setprop_u64(dtb, offset, "tpm_event_log_addr", 0);
 	if (ret < 0) {
 		ERROR("cannot set tpm_event_log_addr property: %s\n",
-		       fdt_strerror(ret));
+		      fdt_strerror(ret));
 		return ret;
 	}
 
 	ret = fdt_setprop_u32(dtb, offset, "tpm_event_log_size", 0);
 	if (ret < 0) {
 		ERROR("cannot set tpm_event_log_size property: %s\n",
-		       fdt_strerror(ret));
+		      fdt_strerror(ret));
 		return ret;
 	}
 
@@ -97,8 +96,8 @@ static int rpi3_event_log_fdt_init_overlay(uintptr_t dt_base, int dt_size)
  *	0 = success
  *    < 0 = error
  */
-static int rpi3_set_event_log_info(uintptr_t config_base,
-				  uintptr_t log_addr, size_t log_size)
+static int rpi3_set_event_log_info(uintptr_t config_base, uintptr_t log_addr,
+				   size_t log_size)
 {
 	/* As libfdt uses void *, we can't avoid this cast */
 	void *dtb = (void *)config_base;
@@ -135,7 +134,7 @@ static int rpi3_set_event_log_info(uintptr_t config_base,
 	node = fdt_node_offset_by_compatible(dtb, -1, compatible_tpm);
 	if (node < 0) {
 		ERROR("The compatible property '%s' not%s", compatible_tpm,
-			" found in the config\n");
+		      " found in the config\n");
 		return node;
 	}
 
@@ -186,11 +185,10 @@ int rpi3_set_nt_fw_info(size_t log_size, uintptr_t *ns_log_addr)
 	ns_addr = PLAT_RPI3_DTO_BASE + PLAT_RPI3_DTO_MAX_SIZE;
 
 	rpi3_event_log_fdt_init_overlay(PLAT_RPI3_DTO_BASE,
-					  PLAT_RPI3_DTO_MAX_SIZE);
+					PLAT_RPI3_DTO_MAX_SIZE);
 
 	/* Write the Event Log address and its size in the DTB */
-	err = rpi3_set_event_log_info(PLAT_RPI3_DTO_BASE,
-					ns_addr, log_size);
+	err = rpi3_set_event_log_info(PLAT_RPI3_DTO_BASE, ns_addr, log_size);
 
 	/* Return Event Log address in Non-secure memory */
 	*ns_log_addr = (err < 0) ? 0UL : ns_addr;

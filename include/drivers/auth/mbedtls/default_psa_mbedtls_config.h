@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Ltd. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Ltd. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -31,7 +31,7 @@
  */
 #if TF_MBEDTLS_USE_RSA && TF_MBEDTLS_KEY_SIZE > 2048
 #undef TF_MBEDTLS_HEAP_SIZE
-#define TF_MBEDTLS_HEAP_SIZE        U(12 * 1024)
+#define TF_MBEDTLS_HEAP_SIZE U(12 * 1024)
 #endif
 
 #endif /* PSA_MBEDTLS_CONFIG_H */

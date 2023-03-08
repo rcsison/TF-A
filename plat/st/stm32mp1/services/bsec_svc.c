@@ -4,16 +4,15 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include "bsec_svc.h"
+
+#include <platform_def.h>
 
 #include <common/debug.h>
 #include <drivers/st/bsec.h>
 #include <drivers/st/bsec2_reg.h>
-
-#include <platform_def.h>
 #include <stm32mp1_smc.h>
 #include <stm32mp_svc_setup.h>
-
-#include "bsec_svc.h"
 
 uint32_t bsec_main(uint32_t x1, uint32_t x2, uint32_t x3,
 		   uint32_t *ret_otp_value)

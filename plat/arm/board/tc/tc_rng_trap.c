@@ -6,12 +6,12 @@
 
 #include <assert.h>
 
-#include <bl31/sync_handle.h>
-#include <context.h>
 #include <plat/common/plat_trng.h>
 
-#define XZR_REG_NUM   31
+#include <bl31/sync_handle.h>
+#include <context.h>
 
+#define XZR_REG_NUM 31
 
 int plat_handle_rng_trap(uint64_t esr_el3, cpu_context_t *ctx)
 {

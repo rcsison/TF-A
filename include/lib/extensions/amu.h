@@ -10,9 +10,9 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include <context.h>
-
 #include <platform_def.h>
+
+#include <context.h>
 
 #if ENABLE_FEAT_AMU
 #if __aarch64__
@@ -53,8 +53,8 @@ static inline void amu_enable(bool el2_unused)
 extern uint16_t plat_amu_aux_enables[PLATFORM_CORE_COUNT];
 #endif
 
-#define CTX_AMU_GRP0_ALL		U(4)
-#define CTX_AMU_GRP1_ALL		U(16)
+#define CTX_AMU_GRP0_ALL U(4)
+#define CTX_AMU_GRP1_ALL U(16)
 
 typedef struct amu_regs {
 	u_register_t grp0[CTX_AMU_GRP0_ALL];
@@ -68,7 +68,8 @@ static inline u_register_t read_amu_grp0_ctx_reg(amu_regs_t *ctx, size_t index)
 	return ctx->grp0[index];
 }
 
-static inline void write_amu_grp0_ctx_reg(amu_regs_t *ctx, size_t index, u_register_t val)
+static inline void write_amu_grp0_ctx_reg(amu_regs_t *ctx, size_t index,
+					  u_register_t val)
 {
 	ctx->grp0[index] = val;
 }
@@ -91,7 +92,8 @@ static inline u_register_t read_amu_grp1_ctx_reg(amu_regs_t *ctx, size_t index)
 #endif
 }
 
-static inline void write_amu_grp1_ctx_reg(amu_regs_t *ctx, size_t index, u_register_t val)
+static inline void write_amu_grp1_ctx_reg(amu_regs_t *ctx, size_t index,
+					  u_register_t val)
 {
 #if ENABLE_AMU_AUXILIARY_COUNTERS
 	ctx->grp1[index] = val;

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,10 +9,7 @@
 #include <common/debug.h>
 #include <nrd_dmc620_tzc_regions.h>
 
-uintptr_t sgi575_dmc_base[] = {
-	SGI575_DMC620_BASE0,
-	SGI575_DMC620_BASE1
-};
+uintptr_t sgi575_dmc_base[] = { SGI575_DMC620_BASE0, SGI575_DMC620_BASE1 };
 
 static const tzc_dmc620_driver_data_t sgi575_plat_driver_data = {
 	.dmc_base = sgi575_dmc_base,

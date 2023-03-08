@@ -10,8 +10,12 @@
 #include <stdint.h>
 #include <string.h>
 
-#include <arch_helpers.h>
+#include <plat/common/common_def.h>
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <arch_features.h>
+#include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
 #include <common/runtime_svc.h>
@@ -20,21 +24,18 @@
 #include <lib/el3_runtime/cpu_data.h>
 #include <lib/el3_runtime/pubsub.h>
 #include <lib/extensions/pmuv3.h>
+#include <lib/extensions/sme.h>
+#include <lib/extensions/spe.h>
+#include <lib/extensions/sve.h>
 #include <lib/extensions/sys_reg_trace.h>
+#include <lib/extensions/trbe.h>
 #include <lib/gpt_rme/gpt_rme.h>
-
 #include <lib/spinlock.h>
 #include <lib/utils.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/common_def.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 #include <services/rmmd_svc.h>
 #include <smccc_helpers.h>
-#include <lib/extensions/sme.h>
-#include <lib/extensions/sve.h>
-#include <lib/extensions/spe.h>
-#include <lib/extensions/trbe.h>
+
 #include "rmmd_initial_context.h"
 #include "rmmd_private.h"
 
@@ -148,7 +149,7 @@ static void manage_extensions_realm_per_world(void)
 	cm_el3_arch_init_per_world(&per_world_context[CPU_CONTEXT_REALM]);
 
 	if (is_feat_sve_supported()) {
-	/*
+		/*
 	 * Enable SVE and FPU in realm context when it is enabled for NS.
 	 * Realm manager must ensure that the SVE and FPU register
 	 * contexts are properly managed.
@@ -158,7 +159,8 @@ static void manage_extensions_realm_per_world(void)
 
 	/* NS can access this but Realm shouldn't */
 	if (is_feat_sys_reg_trace_supported()) {
-		sys_reg_trace_disable_per_world(&per_world_context[CPU_CONTEXT_REALM]);
+		sys_reg_trace_disable_per_world(
+			&per_world_context[CPU_CONTEXT_REALM]);
 	}
 
 	/*
@@ -240,15 +242,12 @@ int rmmd_setup(void)
 	}
 
 	SET_PARAM_HEAD(rmm_ep_info, PARAM_EP, VERSION_1, ep_attr);
-	rmm_ep_info->spsr = SPSR_64(MODE_EL2,
-					MODE_SP_ELX,
-					DISABLE_ALL_EXCEPTIONS);
+	rmm_ep_info->spsr =
+		SPSR_64(MODE_EL2, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS);
 
-	shared_buf_size =
-			plat_rmmd_get_el3_rmm_shared_mem(&shared_buf_base);
+	shared_buf_size = plat_rmmd_get_el3_rmm_shared_mem(&shared_buf_base);
 
-	assert((shared_buf_size == SZ_4K) &&
-					((void *)shared_buf_base != NULL));
+	assert((shared_buf_size == SZ_4K) && ((void *)shared_buf_base != NULL));
 
 	/* Zero out and load the boot manifest at the beginning of the share area */
 	manifest = (struct rmm_manifest *)shared_buf_base;
@@ -290,10 +289,9 @@ int rmmd_setup(void)
 /*******************************************************************************
  * Forward SMC to the other security state
  ******************************************************************************/
-static uint64_t	rmmd_smc_forward(uint32_t src_sec_state,
-				 uint32_t dst_sec_state, uint64_t x0,
-				 uint64_t x1, uint64_t x2, uint64_t x3,
-				 uint64_t x4, void *handle)
+static uint64_t rmmd_smc_forward(uint32_t src_sec_state, uint32_t dst_sec_state,
+				 uint64_t x0, uint64_t x1, uint64_t x2,
+				 uint64_t x3, uint64_t x4, void *handle)
 {
 	cpu_context_t *ctx = cm_get_context(dst_sec_state);
 
@@ -327,8 +325,8 @@ static uint64_t	rmmd_smc_forward(uint32_t src_sec_state,
  * either forwarded to the other security state or handled by the RMM dispatcher
  ******************************************************************************/
 uint64_t rmmd_rmi_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2,
-			  uint64_t x3, uint64_t x4, void *cookie,
-			  void *handle, uint64_t flags)
+			  uint64_t x3, uint64_t x4, void *cookie, void *handle,
+			  uint64_t flags)
 {
 	uint32_t src_sec_state;
 
@@ -357,12 +355,12 @@ uint64_t rmmd_rmi_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2,
 		 * function id and pass it on to the lower EL.
 		 */
 		if (is_sve_hint_set(flags)) {
-			smc_fid |= (FUNCID_SVE_HINT_MASK <<
-				    FUNCID_SVE_HINT_SHIFT);
+			smc_fid |=
+				(FUNCID_SVE_HINT_MASK << FUNCID_SVE_HINT_SHIFT);
 		}
 		VERBOSE("RMMD: RMI call from non-secure world.\n");
-		return rmmd_smc_forward(NON_SECURE, REALM, smc_fid,
-					x1, x2, x3, x4, handle);
+		return rmmd_smc_forward(NON_SECURE, REALM, smc_fid, x1, x2, x3,
+					x4, handle);
 	}
 
 	if (src_sec_state != SMC_FROM_REALM) {
@@ -373,8 +371,8 @@ uint64_t rmmd_rmi_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2,
 	case RMM_RMI_REQ_COMPLETE: {
 		uint64_t x5 = SMC_GET_GP(handle, CTX_GPREG_X5);
 
-		return rmmd_smc_forward(REALM, NON_SECURE, x1,
-					x2, x3, x4, x5, handle);
+		return rmmd_smc_forward(REALM, NON_SECURE, x1, x2, x3, x4, x5,
+					handle);
 	}
 	default:
 		WARN("RMMD: Unsupported RMM call 0x%08x\n", smc_fid);
@@ -396,7 +394,7 @@ static void *rmmd_cpu_on_finish_handler(const void *arg)
 	if (rmm_boot_failed) {
 		/* RMM Boot failed on a previous CPU. Abort. */
 		ERROR("RMM Failed to initialize. Ignoring for CPU%d\n",
-								linear_id);
+		      linear_id);
 		return NULL;
 	}
 
@@ -450,8 +448,9 @@ static int gpt_to_gts_error(int error, uint32_t smc_fid, uint64_t address)
 		ret = E_RMM_BAD_PAS;
 	}
 
-	ERROR("RMMD: PAS Transition failed. GPT ret = %d, PA: 0x%"PRIx64 ", FID = 0x%x\n",
-				error, address, smc_fid);
+	ERROR("RMMD: PAS Transition failed. GPT ret = %d, PA: 0x%" PRIx64
+	      ", FID = 0x%x\n",
+	      error, address, smc_fid);
 	return ret;
 }
 
@@ -459,7 +458,8 @@ static int rmm_el3_ifc_get_feat_register(uint64_t feat_reg_idx,
 					 uint64_t *feat_reg)
 {
 	if (feat_reg_idx != RMM_EL3_FEAT_REG_0_IDX) {
-		ERROR("RMMD: Failed to get feature register %ld\n", feat_reg_idx);
+		ERROR("RMMD: Failed to get feature register %ld\n",
+		      feat_reg_idx);
 		return E_RMM_INVAL;
 	}
 
@@ -483,7 +483,8 @@ static int rmmd_mecid_key_update(uint64_t mecid)
 	 * in length.
 	 */
 	mecid_width = ((read_mecidr_el2() >> MECIDR_EL2_MECIDWidthm1_SHIFT) &
-		MECIDR_EL2_MECIDWidthm1_MASK) + 1;
+		       MECIDR_EL2_MECIDWidthm1_MASK) +
+		      1;
 	mecid_width_mask = ((1 << mecid_width) - 1);
 	if ((mecid & ~mecid_width_mask) != 0U) {
 		return E_RMM_INVAL;
@@ -501,8 +502,8 @@ static int rmmd_mecid_key_update(uint64_t mecid)
  * This function handles RMM-EL3 interface SMCs
  ******************************************************************************/
 uint64_t rmmd_rmm_el3_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2,
-				uint64_t x3, uint64_t x4, void *cookie,
-				void *handle, uint64_t flags)
+			      uint64_t x3, uint64_t x4, void *cookie,
+			      void *handle, uint64_t flags)
 {
 	uint64_t remaining_len = 0UL;
 	uint32_t src_sec_state;
@@ -533,7 +534,8 @@ uint64_t rmmd_rmm_el3_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2,
 		ret = rmmd_attest_get_signing_key(x1, &x2, x3);
 		SMC_RET2(handle, ret, x2);
 	case RMM_ATTEST_GET_PLAT_TOKEN:
-		ret = rmmd_attest_get_platform_token(x1, &x2, x3, &remaining_len);
+		ret = rmmd_attest_get_platform_token(x1, &x2, x3,
+						     &remaining_len);
 		SMC_RET3(handle, ret, x2, remaining_len);
 	case RMM_EL3_FEATURES:
 		ret = rmm_el3_ifc_get_feat_register(x1, &x2);

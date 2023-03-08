@@ -6,18 +6,18 @@
 #ifndef __PLAT_ROCKCHIP_DMC_RK3576_H__
 #define __PLAT_ROCKCHIP_DMC_RK3576_H__
 
-#define MAX_CH_NUM			(2)
-#define CTL_PORT_NUM			(5)
+#define MAX_CH_NUM (2)
+#define CTL_PORT_NUM (5)
 
 /* DDR_GRF Register */
-#define GRF_CH_CON(ch, n)		((((ch) % 2) * 0x100) + ((n) * 4))
-#define DDR_GRF_CH_STATUS16(ch)		(0x220 + ((ch) * 0x100))
-#define GRF_DDRPHY_CON(n)		(0x530 + ((n) * 4))
-#define GRF_DDRPHY_CON0(ch)		(0x530 + (((ch) % 2) * 0x4))
-#define DDR_GRF_COMMON_CON(n)		(0x540 + ((n) * 4))
+#define GRF_CH_CON(ch, n) ((((ch) % 2) * 0x100) + ((n) * 4))
+#define DDR_GRF_CH_STATUS16(ch) (0x220 + ((ch) * 0x100))
+#define GRF_DDRPHY_CON(n) (0x530 + ((n) * 4))
+#define GRF_DDRPHY_CON0(ch) (0x530 + (((ch) % 2) * 0x4))
+#define DDR_GRF_COMMON_CON(n) (0x540 + ((n) * 4))
 
 /* PMUGRF Register */
-#define PMUGRF_OS_REG(n)		(0x200 + ((n) * 4))
+#define PMUGRF_OS_REG(n) (0x200 + ((n) * 4))
 
 struct low_power_st {
 	uint32_t pwrctl;

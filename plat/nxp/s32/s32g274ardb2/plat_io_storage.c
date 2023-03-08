@@ -6,13 +6,13 @@
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+#include <plat_io_storage.h>
+
 #include <drivers/io/io_driver.h>
 #include <drivers/io/io_fip.h>
 #include <drivers/io/io_memmap.h>
-#include <plat/common/platform.h>
 #include <tools_share/firmware_image_package.h>
-
-#include <plat_io_storage.h>
 
 struct plat_io_policy {
 	uintptr_t *dev_handle;
@@ -74,15 +74,13 @@ void plat_s32g2_io_setup(void)
 	result = register_io_dev_memmap(&memmap_dev_con);
 	assert(result == 0);
 
-	result = io_dev_open(memmap_dev_con, (uintptr_t)0,
-			     &memmap_dev_handle);
+	result = io_dev_open(memmap_dev_con, (uintptr_t)0, &memmap_dev_handle);
 	assert(result == 0);
 
 	result = register_io_dev_fip(&fip_dev_con);
 	assert(result == 0);
 
-	result = io_dev_open(fip_dev_con, (uintptr_t)0,
-			     &fip_dev_handle);
+	result = io_dev_open(fip_dev_con, (uintptr_t)0, &fip_dev_handle);
 	assert(result == 0);
 }
 

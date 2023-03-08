@@ -6,26 +6,26 @@
 
 #include <errno.h>
 
+#include <plat/common/platform.h>
+#include <plat_console.h>
+#include <plat_io_storage.h>
+
 #include <common/debug.h>
 #include <common/desc_image_load.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
-#include <plat_console.h>
-#include <s32cc-clk-drv.h>
-
-#include <plat_io_storage.h>
 #include <s32cc-bl-common.h>
+#include <s32cc-clk-drv.h>
 #include <s32cc-ncore.h>
 
-#define SIUL20_BASE		UL(0x4009C000)
-#define SIUL2_PC09_MSCR		UL(0x4009C2E4)
-#define SIUL2_PC10_MSCR		UL(0x4009C2E8)
-#define SIUL2_PC10_LIN0_IMCR	UL(0x4009CA40)
+#define SIUL20_BASE UL(0x4009C000)
+#define SIUL2_PC09_MSCR UL(0x4009C2E4)
+#define SIUL2_PC10_MSCR UL(0x4009C2E8)
+#define SIUL2_PC10_LIN0_IMCR UL(0x4009CA40)
 
-#define LIN0_TX_MSCR_CFG	U(0x00214001)
-#define LIN0_RX_MSCR_CFG	U(0x00094000)
-#define LIN0_RX_IMCR_CFG	U(0x00000002)
+#define LIN0_TX_MSCR_CFG U(0x00214001)
+#define LIN0_RX_MSCR_CFG U(0x00094000)
+#define LIN0_RX_IMCR_CFG U(0x00000002)
 
 struct bl_load_info *plat_get_bl_image_load_info(void)
 {
@@ -115,7 +115,8 @@ void bl2_el3_plat_arch_setup(void)
 
 int bl2_plat_handle_pre_image_load(unsigned int image_id)
 {
-	const struct bl_mem_params_node *desc = get_bl_mem_params_node(image_id);
+	const struct bl_mem_params_node *desc =
+		get_bl_mem_params_node(image_id);
 	const struct image_info *img_info;
 	size_t size;
 
@@ -132,7 +133,6 @@ int bl2_plat_handle_pre_image_load(unsigned int image_id)
 	size = page_align(img_info->image_max_size, UP);
 
 	return mmap_add_dynamic_region(img_info->image_base,
-				       img_info->image_base,
-				       size,
+				       img_info->image_base, size,
 				       MT_MEMORY | MT_RW | MT_SECURE);
 }

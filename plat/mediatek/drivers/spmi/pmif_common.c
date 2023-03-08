@@ -10,40 +10,40 @@
 
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
-
 #include <pmif.h>
+
 #include "pmif_common.h"
 #include "spmi_common.h"
 #include "spmi_sw.h"
 
-#define PMIF_CMD_REG_0			0
-#define PMIF_CMD_REG			1
-#define PMIF_CMD_EXT_REG		2
-#define PMIF_CMD_EXT_REG_LONG		3
-#define PMIF_READ_CMD_MIN		0x60
-#define PMIF_READ_CMD_MAX		0x7F
-#define PMIF_READ_CMD_EXT_MIN		0x20
-#define PMIF_READ_CMD_EXT_MAX		0x2F
-#define PMIF_READ_CMD_EXT_LONG_MIN	0x38
-#define PMIF_READ_CMD_EXT_LONG_MAX	0x3F
-#define PMIF_WRITE_CMD_MIN		0x40
-#define PMIF_WRITE_CMD_MAX		0x5F
-#define PMIF_WRITE_CMD_EXT_MAX		0xF
-#define PMIF_WRITE_CMD_EXT_LONG_MIN	0x30
-#define PMIF_WRITE_CMD_EXT_LONG_MAX	0x37
-#define PMIF_WRITE_CMD_0_MIN		0x80
+#define PMIF_CMD_REG_0 0
+#define PMIF_CMD_REG 1
+#define PMIF_CMD_EXT_REG 2
+#define PMIF_CMD_EXT_REG_LONG 3
+#define PMIF_READ_CMD_MIN 0x60
+#define PMIF_READ_CMD_MAX 0x7F
+#define PMIF_READ_CMD_EXT_MIN 0x20
+#define PMIF_READ_CMD_EXT_MAX 0x2F
+#define PMIF_READ_CMD_EXT_LONG_MIN 0x38
+#define PMIF_READ_CMD_EXT_LONG_MAX 0x3F
+#define PMIF_WRITE_CMD_MIN 0x40
+#define PMIF_WRITE_CMD_MAX 0x5F
+#define PMIF_WRITE_CMD_EXT_MAX 0xF
+#define PMIF_WRITE_CMD_EXT_LONG_MIN 0x30
+#define PMIF_WRITE_CMD_EXT_LONG_MAX 0x37
+#define PMIF_WRITE_CMD_0_MIN 0x80
 
 /* macro for SWINF_FSM */
-#define SWINF_FSM_IDLE			0x00
-#define SWINF_FSM_REQ			0x02
-#define SWINF_FSM_WFDLE			0x04
-#define SWINF_FSM_WFVLDCLR		0x06
+#define SWINF_FSM_IDLE 0x00
+#define SWINF_FSM_REQ 0x02
+#define SWINF_FSM_WFDLE 0x04
+#define SWINF_FSM_WFVLDCLR 0x06
 
-#define GET_SWINF_FSM(x)		(((x) >> 1) & 0x7)
-#define GET_PMIF_INIT_DONE(x)		(((x) >> 15) & 0x1)
-#define TIMEOUT_WAIT_IDLE_US		10000 /* 10ms */
+#define GET_SWINF_FSM(x) (((x) >> 1) & 0x7)
+#define GET_PMIF_INIT_DONE(x) (((x) >> 15) & 0x1)
+#define TIMEOUT_WAIT_IDLE_US 10000 /* 10ms */
 
-#define PMIF_RW_CMD_SET(opc, rw, sid, bc, addr)	\
+#define PMIF_RW_CMD_SET(opc, rw, sid, bc, addr) \
 	(((opc) << 30) | ((rw) << 29) | ((sid) << 24) | ((bc) << 16) | (addr))
 
 static spinlock_t pmif_lock;
@@ -94,7 +94,8 @@ int pmif_spmi_read_cmd(struct pmif *arb, uint8_t opc, uint8_t sid,
 		opc = PMIF_CMD_REG;
 	else if (opc >= PMIF_READ_CMD_EXT_MIN && opc <= PMIF_READ_CMD_EXT_MAX)
 		opc = PMIF_CMD_EXT_REG;
-	else if (opc >= PMIF_READ_CMD_EXT_LONG_MIN && opc <= PMIF_READ_CMD_EXT_LONG_MAX)
+	else if (opc >= PMIF_READ_CMD_EXT_LONG_MIN &&
+		 opc <= PMIF_READ_CMD_EXT_LONG_MAX)
 		opc = PMIF_CMD_EXT_REG_LONG;
 	else
 		return -EINVAL;
@@ -108,7 +109,8 @@ int pmif_spmi_read_cmd(struct pmif *arb, uint8_t opc, uint8_t sid,
 
 	/* Send the command. */
 	offset = arb->regs[PMIF_SWINF_3_ACC];
-	mmio_write_32((uintptr_t)(arb->base + offset), PMIF_RW_CMD_SET(opc, 0, sid, bc, addr));
+	mmio_write_32((uintptr_t)(arb->base + offset),
+		      PMIF_RW_CMD_SET(opc, 0, sid, bc, addr));
 	/*
 	 * Wait for Software Interface FSM state to be WFVLDCLR,
 	 * read the data and clear the valid flag.
@@ -130,8 +132,8 @@ done:
 	return ret;
 }
 
-int pmif_spmi_write_cmd(struct pmif *arb, uint8_t opc, uint8_t sid, uint16_t addr,
-			const uint8_t *buf, uint8_t len)
+int pmif_spmi_write_cmd(struct pmif *arb, uint8_t opc, uint8_t sid,
+			uint16_t addr, const uint8_t *buf, uint8_t len)
 {
 	int ret;
 	uint32_t offset = 0, data = 0;
@@ -145,7 +147,8 @@ int pmif_spmi_write_cmd(struct pmif *arb, uint8_t opc, uint8_t sid, uint16_t add
 		opc = PMIF_CMD_REG;
 	else if (opc <= PMIF_WRITE_CMD_EXT_MAX)
 		opc = PMIF_CMD_EXT_REG;
-	else if (opc >= PMIF_WRITE_CMD_EXT_LONG_MIN && opc <= PMIF_WRITE_CMD_EXT_LONG_MAX)
+	else if (opc >= PMIF_WRITE_CMD_EXT_LONG_MIN &&
+		 opc <= PMIF_WRITE_CMD_EXT_LONG_MAX)
 		opc = PMIF_CMD_EXT_REG_LONG;
 	else if (opc >= PMIF_WRITE_CMD_0_MIN)
 		opc = PMIF_CMD_REG_0;
@@ -165,7 +168,8 @@ int pmif_spmi_write_cmd(struct pmif *arb, uint8_t opc, uint8_t sid, uint16_t add
 	mmio_write_32((uintptr_t)(arb->base + offset), data);
 	/* Send the command. */
 	offset = arb->regs[PMIF_SWINF_3_ACC];
-	mmio_write_32((uintptr_t)(arb->base + offset), PMIF_RW_CMD_SET(opc, 1, sid, bc, addr));
+	mmio_write_32((uintptr_t)(arb->base + offset),
+		      PMIF_RW_CMD_SET(opc, 1, sid, bc, addr));
 
 done:
 	spin_unlock(&pmif_lock);

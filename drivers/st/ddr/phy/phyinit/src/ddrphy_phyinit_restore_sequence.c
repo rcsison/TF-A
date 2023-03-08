@@ -4,13 +4,11 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-
-#include <ddrphy_phyinit.h>
-
-#include <lib/mmio.h>
-
 #include <platform_def.h>
+
+#include <common/debug.h>
+#include <ddrphy_phyinit.h>
+#include <lib/mmio.h>
 
 /*
  * This function implements the register restore portion of S3/IO
@@ -41,21 +39,25 @@ int ddrphy_phyinit_restore_sequence(void)
 	 */
 
 	/* Write the MicroContMuxSel CSR to 0x0 to allow access to the internal CSRs */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
 		      0x0U);
 
 	/*
 	 * Write the UcclkHclkEnables CSR to 0x3 to enable all the clocks so the reads can
 	 * complete.
 	 */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TDRTUB | CSR_UCCLKHCLKENABLES_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TDRTUB | CSR_UCCLKHCLKENABLES_ADDR))),
 		      0x3U);
 
 	/*
 	 * Assert CalZap to force impedance calibration FSM to idle.
 	 * De-asserted as part of dfi_init_start/complete handshake by the PIE when DfiClk is valid.
 	 */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_CALZAP_ADDR))), 0x1U);
+	mmio_write_16(
+		(uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_CALZAP_ADDR))),
+		0x1U);
 
 	/* Issue register writes to restore registers values */
 	ret = ddrphy_phyinit_reginterface(RESTOREREGS, 0U, 0U);
@@ -67,11 +69,13 @@ int ddrphy_phyinit_restore_sequence(void)
 	 * Write the UcclkHclkEnables CSR to disable the appropriate clocks after all reads done.
 	 * Disabling Ucclk (PMU) and Hclk (training hardware).
 	 */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TDRTUB | CSR_UCCLKHCLKENABLES_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TDRTUB | CSR_UCCLKHCLKENABLES_ADDR))),
 		      0x0U);
 
 	/* Write the MicroContMuxSel CSR to 0x1 to isolate the internal CSRs during mission mode */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
 		      0x1U);
 
 	return 0;

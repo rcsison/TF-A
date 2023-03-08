@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,10 +8,11 @@
 #include <stdint.h>
 #include <string.h>
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <drivers/arm/css/sds.h>
-#include <platform_def.h>
 
 #include "sds_private.h"
 
@@ -85,7 +86,7 @@ static int validate_sds_struct_headers(unsigned int region_id)
  * Returns SDS_OK on success, SDS_ERR_STRUCT_NOT_FOUND on error.
  */
 static int get_struct_header(unsigned int region_id, uint32_t structure_id,
-			struct_header_t **header)
+			     struct_header_t **header)
 {
 	unsigned int i, structure_count;
 	uintptr_t current_header;
@@ -106,7 +107,7 @@ static int get_struct_header(unsigned int region_id, uint32_t structure_id,
 			return SDS_OK;
 		}
 		current_header += GET_SDS_HEADER_STRUCT_SIZE(current_header) +
-						SDS_HEADER_SIZE;
+				  SDS_HEADER_SIZE;
 	}
 
 	*header = NULL;
@@ -141,8 +142,8 @@ int sds_struct_exists(unsigned int region_id, unsigned int structure_id)
  * Returns SDS_OK on success or corresponding error codes on failure.
  */
 int sds_struct_read(unsigned int region_id, uint32_t structure_id,
-		unsigned int fld_off, void *data, size_t size,
-		sds_access_mode_t mode)
+		    unsigned int fld_off, void *data, size_t size,
+		    sds_access_mode_t mode)
 {
 	int status;
 	uintptr_t field_base;
@@ -165,7 +166,7 @@ int sds_struct_read(unsigned int region_id, uint32_t structure_id,
 
 	if (!IS_SDS_HEADER_VALID(header)) {
 		WARN("SDS: Reading from un-finalized structure 0x%x\n",
-				structure_id);
+		     structure_id);
 		return SDS_ERR_STRUCT_NOT_FINALIZED;
 	}
 
@@ -190,8 +191,8 @@ int sds_struct_read(unsigned int region_id, uint32_t structure_id,
  * Returns SDS_OK on success or corresponding error codes on failure.
  */
 int sds_struct_write(unsigned int region_id, uint32_t structure_id,
-		unsigned int fld_off, void *data, size_t size,
-		sds_access_mode_t mode)
+		     unsigned int fld_off, void *data, size_t size,
+		     sds_access_mode_t mode)
 {
 	int status;
 	uintptr_t field_base;
@@ -214,7 +215,7 @@ int sds_struct_write(unsigned int region_id, uint32_t structure_id,
 
 	if (!IS_SDS_HEADER_VALID(header)) {
 		WARN("SDS: Writing to un-finalized structure 0x%x\n",
-				structure_id);
+		     structure_id);
 		return SDS_ERR_STRUCT_NOT_FINALIZED;
 	}
 
@@ -254,8 +255,8 @@ int sds_init(unsigned int region_id)
 		return SDS_ERR_FAIL;
 	}
 
-	if (GET_SDS_REGION_SCHEMA_VERSION(sds_mem_base)
-				!= SDS_REGION_SCH_VERSION) {
+	if (GET_SDS_REGION_SCHEMA_VERSION(sds_mem_base) !=
+	    SDS_REGION_SCH_VERSION) {
 		WARN("SDS: Unsupported SDS schema version\n");
 		return SDS_ERR_FAIL;
 	}
@@ -267,7 +268,7 @@ int sds_init(unsigned int region_id)
 	}
 
 	INFO("SDS: Detected SDS Memory Region (%zu bytes)\n",
-		sds_regions[region_id].size);
+	     sds_regions[region_id].size);
 
 	if (validate_sds_struct_headers(region_id) != SDS_OK)
 		return SDS_ERR_FAIL;

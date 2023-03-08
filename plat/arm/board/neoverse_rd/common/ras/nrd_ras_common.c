@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,10 +7,10 @@
 #include <assert.h>
 #include <string.h>
 
-#include <bl31/interrupt_mgmt.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 
+#include <bl31/interrupt_mgmt.h>
 #include <nrd_ras.h>
 
 static struct plat_nrd_ras_config *nrd_ras_config;

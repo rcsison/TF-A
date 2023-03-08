@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <lib/mmio.h>
 #include <platform_def.h>
 
+#include <lib/mmio.h>
 #include <lpm_v2/mt_lpm_dispatch.h>
 #include <lpm_v2/mt_lpm_smc.h>
 #include <mt_spm_conservation.h>
@@ -17,7 +17,7 @@
 #include <mt_spm_suspend.h>
 #include <pcm_def.h>
 
-#define SPM_FW_BASE_SIZE	0x100000
+#define SPM_FW_BASE_SIZE 0x100000
 
 static void mt_spm_pcm_wdt(int enable, uint64_t time)
 {
@@ -45,8 +45,8 @@ static uint64_t mt_spm_compatible_smc_id(uint64_t lp_id)
 }
 
 uint64_t mt_spm_dispatcher(u_register_t lp_id, u_register_t act,
-			   u_register_t arg1, u_register_t arg2,
-			   void *handle, struct smccc_res *smccc_ret)
+			   u_register_t arg1, u_register_t arg2, void *handle,
+			   struct smccc_res *smccc_ret)
 {
 	uint64_t ret = 0;
 
@@ -87,7 +87,6 @@ uint64_t mt_spm_dispatcher(u_register_t lp_id, u_register_t act,
 
 int mt_spm_dispatcher_init(void)
 {
-	mt_lpm_dispatcher_registry(MT_LPM_SMC_USER_SPM,
-				   mt_spm_dispatcher);
+	mt_lpm_dispatcher_registry(MT_LPM_SMC_USER_SPM, mt_spm_dispatcher);
 	return 0;
 }

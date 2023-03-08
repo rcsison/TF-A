@@ -4,11 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 #include <stddef.h>
+
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <lib/transfer_list.h>
-#include <platform_def.h>
-
 
 static struct transfer_list_header *tl_hdr;
 static int32_t tl_ops_holder;
@@ -45,7 +46,8 @@ int32_t transfer_list_populate_ep_info(entry_point_info_t *bl32,
 					continue;
 				case SECURE:
 					*bl32 = *ep;
-					if (!transfer_list_set_handoff_args(tl_hdr, ep)) {
+					if (!transfer_list_set_handoff_args(
+						    tl_hdr, ep)) {
 						ERROR("Invalid transfer list\n");
 					}
 					continue;

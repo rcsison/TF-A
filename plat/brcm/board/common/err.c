@@ -6,12 +6,12 @@
 
 #include <stdint.h>
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <drivers/console.h>
 #include <lib/mmio.h>
-
-#include <platform_def.h>
 
 #define L0_RESET 0x2
 

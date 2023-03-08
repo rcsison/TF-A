@@ -23,17 +23,19 @@ struct pmic_psc_reg {
 };
 
 struct pmic_psc_config {
-	int (*read_field)(uint32_t reg, uint32_t *val, uint32_t mask, uint32_t shift);
-	int (*write_field)(uint32_t reg, uint32_t val, uint32_t mask, uint32_t shift);
+	int (*read_field)(uint32_t reg, uint32_t *val, uint32_t mask,
+			  uint32_t shift);
+	int (*write_field)(uint32_t reg, uint32_t val, uint32_t mask,
+			   uint32_t shift);
 	const struct pmic_psc_reg *regs;
 	const uint32_t reg_size;
 };
 
 #define PMIC_PSC_REG(_reg_name, addr, shift) \
-	[_reg_name] = {			\
-		.reg_addr = addr,	\
-		.reg_mask = 0x1,	\
-		.reg_shift = shift,	\
+	[_reg_name] = {                      \
+		.reg_addr = addr,            \
+		.reg_mask = 0x1,             \
+		.reg_shift = shift,          \
 	}
 
 int enable_pmic_smart_reset(bool enable);

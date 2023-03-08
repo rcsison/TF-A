@@ -7,20 +7,21 @@
 
 #include <assert.h>
 
-#include <common/debug.h>
-#include <drivers/delay_timer.h>
-#include <lib/mmio.h>
-#include <lib/psci/psci.h>
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
 #include <plat_arm.h>
+#include <plat_private.h>
+
+#include <common/debug.h>
+#include <drivers/delay_timer.h>
+#include <ipi.h>
+#include <lib/mmio.h>
+#include <lib/psci/psci.h>
+#include <pm_common.h>
 
 #include "def.h"
-#include <ipi.h>
-#include <plat_private.h>
 #include "pm_api_sys.h"
 #include "pm_client.h"
-#include <pm_common.h>
 #include "pm_defs.h"
 #include "pm_svc_main.h"
 
@@ -29,22 +30,22 @@ static uintptr_t sec_entry;
 static int32_t versal2_pwr_domain_on(u_register_t mpidr)
 {
 	int32_t cpu_id = plat_core_pos_by_mpidr(mpidr);
-	int32_t ret = (int32_t) PSCI_E_INTERN_FAIL;
+	int32_t ret = (int32_t)PSCI_E_INTERN_FAIL;
 	enum pm_ret_status pm_ret;
 	const struct pm_proc *proc;
 
 	if (cpu_id != -1) {
 		proc = pm_get_proc((uint32_t)cpu_id);
 		if (proc != NULL) {
-			pm_ret = pm_req_wakeup(proc->node_id,
-					       (uint32_t)
-					       ((sec_entry & 0xFFFFFFFFU) | 0x1U),
-					       sec_entry >> 32, 0, 0);
+			pm_ret = pm_req_wakeup(
+				proc->node_id,
+				(uint32_t)((sec_entry & 0xFFFFFFFFU) | 0x1U),
+				sec_entry >> 32, 0, 0);
 
 			if (pm_ret == PM_RET_SUCCESS) {
 				/* Clear power down request */
 				pm_client_wakeup(proc);
-				ret = (int32_t) PSCI_E_SUCCESS;
+				ret = (int32_t)PSCI_E_SUCCESS;
 			}
 		}
 	}
@@ -83,8 +84,8 @@ static void versal2_pwr_domain_off(const psci_power_state_t *target_state)
 	 * invoking CPU_on function, during which resume address will
 	 * be set.
 	 */
-	pm_ret = pm_self_suspend(proc->node_id, MAX_LATENCY, PM_STATE_CPU_IDLE, 0,
-			      SECURE_FLAG);
+	pm_ret = pm_self_suspend(proc->node_id, MAX_LATENCY, PM_STATE_CPU_IDLE,
+				 0, SECURE_FLAG);
 
 	if (pm_ret != PM_RET_SUCCESS) {
 		ERROR("Failed to power down CPU %d\n", cpu_id);
@@ -117,7 +118,8 @@ static void __dead2 versal2_system_reset(void)
 		 * including the implementation of SYSTEM_RESET2.
 		 */
 		pm_ret = pm_system_shutdown(XPM_SHUTDOWN_TYPE_RESET,
-					 pm_get_shutdown_scope(), SECURE_FLAG);
+					    pm_get_shutdown_scope(),
+					    SECURE_FLAG);
 
 		if (pm_ret != PM_RET_SUCCESS) {
 			WARN("System shutdown failed\n");
@@ -128,11 +130,13 @@ static void __dead2 versal2_system_reset(void)
 		 * not received.
 		 */
 		do {
-			ret = ipi_mb_enquire_status(primary_proc->ipi->local_ipi_id,
-						    primary_proc->ipi->remote_ipi_id);
+			ret = ipi_mb_enquire_status(
+				primary_proc->ipi->local_ipi_id,
+				primary_proc->ipi->remote_ipi_id);
 			udelay(100);
 			timeout--;
-		} while ((ret != (int32_t)IPI_MB_STATUS_RECV_PENDING) && (timeout > 0U));
+		} while ((ret != (int32_t)IPI_MB_STATUS_RECV_PENDING) &&
+			 (timeout > 0U));
 	}
 
 	(void)psci_cpu_off();
@@ -172,7 +176,8 @@ static void versal2_pwr_domain_suspend(const psci_power_state_t *target_state)
 	}
 
 	state = (target_state->pwr_domain_state[1] > PLAT_MAX_RET_STATE) ?
-		PM_STATE_SUSPEND_TO_RAM : PM_STATE_CPU_IDLE;
+			PM_STATE_SUSPEND_TO_RAM :
+			PM_STATE_CPU_IDLE;
 
 	/* Send request to PMC to suspend this core */
 	ret = pm_self_suspend(proc->node_id, MAX_LATENCY, state, sec_entry,
@@ -202,7 +207,8 @@ static void versal2_pwr_domain_on_finish(const psci_power_state_t *target_state)
  *                                       suspend procedure.
  * @target_state: Targeted state.
  */
-static void versal2_pwr_domain_suspend_finish(const psci_power_state_t *target_state)
+static void
+versal2_pwr_domain_suspend_finish(const psci_power_state_t *target_state)
 {
 	const struct pm_proc *proc;
 	uint32_t cpu_id = plat_my_core_pos();
@@ -263,7 +269,7 @@ static void __dead2 versal2_system_off(void)
  * Return: Returns status, either PSCI_E_SUCCESS or reason.
  */
 static int32_t versal2_validate_power_state(unsigned int power_state,
-					       psci_power_state_t *req_state)
+					    psci_power_state_t *req_state)
 {
 	uint32_t pstate = psci_get_pstate_type(power_state);
 	int32_t ret = PSCI_E_SUCCESS;
@@ -305,19 +311,19 @@ static void versal2_get_sys_suspend_power_state(psci_power_state_t *req_state)
  * Export the platform specific power ops.
  */
 static const struct plat_psci_ops versal2_nopmc_psci_ops = {
-	.pwr_domain_on                  = versal2_pwr_domain_on,
-	.pwr_domain_off                 = versal2_pwr_domain_off,
-	.pwr_domain_on_finish           = versal2_pwr_domain_on_finish,
-	.pwr_domain_suspend             = versal2_pwr_domain_suspend,
-	.pwr_domain_suspend_finish      = versal2_pwr_domain_suspend_finish,
-	.system_off                     = versal2_system_off,
-	.system_reset                   = versal2_system_reset,
-	.validate_power_state           = versal2_validate_power_state,
-	.get_sys_suspend_power_state    = versal2_get_sys_suspend_power_state,
+	.pwr_domain_on = versal2_pwr_domain_on,
+	.pwr_domain_off = versal2_pwr_domain_off,
+	.pwr_domain_on_finish = versal2_pwr_domain_on_finish,
+	.pwr_domain_suspend = versal2_pwr_domain_suspend,
+	.pwr_domain_suspend_finish = versal2_pwr_domain_suspend_finish,
+	.system_off = versal2_system_off,
+	.system_reset = versal2_system_reset,
+	.validate_power_state = versal2_validate_power_state,
+	.get_sys_suspend_power_state = versal2_get_sys_suspend_power_state,
 };
 
 int plat_setup_psci_ops(uintptr_t sec_entrypoint,
-			    const struct plat_psci_ops **psci_ops)
+			const struct plat_psci_ops **psci_ops)
 {
 	sec_entry = sec_entrypoint;
 
@@ -333,8 +339,9 @@ int32_t sip_svc_setup_init(void)
 	return pm_setup();
 }
 
-uint64_t smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3, uint64_t x4,
-		     const void *cookie, void *handle, uint64_t flags)
+uint64_t smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
+		     uint64_t x4, const void *cookie, void *handle,
+		     uint64_t flags)
 {
 	return pm_smc_handler(smc_fid, x1, x2, x3, x4, cookie, handle, flags);
 }

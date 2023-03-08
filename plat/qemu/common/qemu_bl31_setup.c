@@ -1,16 +1,17 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+
 #include <common/bl_common.h>
 #include <drivers/arm/pl061_gpio.h>
 #include <lib/gpt_rme/gpt_rme.h>
 #include <lib/transfer_list.h>
-#include <plat/common/platform.h>
 #if ENABLE_RME
 #ifdef PLAT_qemu
 #include <qemu_pas_def.h>
@@ -24,32 +25,27 @@
 
 #include "qemu_private.h"
 
-#define MAP_BL31_TOTAL		MAP_REGION_FLAT(			\
-					BL31_BASE,			\
-					BL31_END - BL31_BASE,		\
-					MT_MEMORY | MT_RW | EL3_PAS)
-#define MAP_BL31_RO		MAP_REGION_FLAT(			\
-					BL_CODE_BASE,			\
-					BL_CODE_END - BL_CODE_BASE,	\
-					MT_CODE | EL3_PAS),		\
-				MAP_REGION_FLAT(			\
-					BL_RO_DATA_BASE,		\
-					BL_RO_DATA_END			\
-						- BL_RO_DATA_BASE,	\
-					MT_RO_DATA | EL3_PAS)
+#define MAP_BL31_TOTAL                                   \
+	MAP_REGION_FLAT(BL31_BASE, BL31_END - BL31_BASE, \
+			MT_MEMORY | MT_RW | EL3_PAS)
+#define MAP_BL31_RO                                               \
+	MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE, \
+			MT_CODE | EL3_PAS),                       \
+		MAP_REGION_FLAT(BL_RO_DATA_BASE,                  \
+				BL_RO_DATA_END - BL_RO_DATA_BASE, \
+				MT_RO_DATA | EL3_PAS)
 
 #if USE_COHERENT_MEM
-#define MAP_BL_COHERENT_RAM	MAP_REGION_FLAT(			\
-					BL_COHERENT_RAM_BASE,		\
-					BL_COHERENT_RAM_END		\
-						- BL_COHERENT_RAM_BASE,	\
-					MT_DEVICE | MT_RW | EL3_PAS)
+#define MAP_BL_COHERENT_RAM                                         \
+	MAP_REGION_FLAT(BL_COHERENT_RAM_BASE,                       \
+			BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE, \
+			MT_DEVICE | MT_RW | EL3_PAS)
 #endif
 
 #if ENABLE_RME
 #if (RME_GPT_BITLOCK_BLOCK == 0)
-#define BITLOCK_BASE	UL(0)
-#define BITLOCK_SIZE	UL(0)
+#define BITLOCK_BASE UL(0)
+#define BITLOCK_SIZE UL(0)
 #else
 
 /*
@@ -58,15 +54,14 @@
  * 8 * RME_GPT_BITLOCK_BLOCK * 512MB.
  */
 #if (PLAT_QEMU_PPS > (RME_GPT_BITLOCK_BLOCK * SZ_512M * UL(8)))
-#define BITLOCKS_NUM	(PLAT_QEMU_PPS /	\
-			(RME_GPT_BITLOCK_BLOCK * SZ_512M * UL(8)))
+#define BITLOCKS_NUM (PLAT_QEMU_PPS / (RME_GPT_BITLOCK_BLOCK * SZ_512M * UL(8)))
 #else
-#define BITLOCKS_NUM	1
+#define BITLOCKS_NUM 1
 #endif
 
 static bitlock_t gpt_bitlock[BITLOCKS_NUM];
-#define BITLOCK_BASE	(uintptr_t)gpt_bitlock
-#define BITLOCK_SIZE	sizeof(gpt_bitlock)
+#define BITLOCK_BASE (uintptr_t)gpt_bitlock
+#define BITLOCK_SIZE sizeof(gpt_bitlock)
 #endif /* RME_GPT_BITLOCK_BLOCK */
 #endif /* ENABLE_RME */
 
@@ -145,14 +140,15 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 		panic();
 #endif
 
-	if (!TRANSFER_LIST ||
-	    !transfer_list_check_header((void *)arg3))
+	if (!TRANSFER_LIST || !transfer_list_check_header((void *)arg3))
 		return;
 
 	if (is64)
-		hval = TRANSFER_LIST_HANDOFF_X1_VALUE(REGISTER_CONVENTION_VERSION);
+		hval = TRANSFER_LIST_HANDOFF_X1_VALUE(
+			REGISTER_CONVENTION_VERSION);
 	else
-		hval = TRANSFER_LIST_HANDOFF_R1_VALUE(REGISTER_CONVENTION_VERSION);
+		hval = TRANSFER_LIST_HANDOFF_R1_VALUE(
+			REGISTER_CONVENTION_VERSION);
 
 	if (arg1 != hval)
 		return;
@@ -167,26 +163,21 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
  * the layout, so the array cannot be constant.
  */
 static pas_region_t pas_regions[] = {
-	QEMU_PAS_ROOT,
-	QEMU_PAS_SECURE,
-	QEMU_PAS_GPTS,
-	QEMU_PAS_NS0,
-	QEMU_PAS_REALM,
-	QEMU_PAS_NS1,
+	QEMU_PAS_ROOT, QEMU_PAS_SECURE, QEMU_PAS_GPTS,
+	QEMU_PAS_NS0,  QEMU_PAS_REALM,	QEMU_PAS_NS1,
 };
 
-static inline void bl31_adjust_pas_regions(void) {}
+static inline void bl31_adjust_pas_regions(void)
+{
+}
 #elif PLAT_qemu_sbsa
 /*
  * The GPT library might modify the gpt regions structure to optimize
  * the layout, so the array cannot be constant.
  */
 static pas_region_t pas_regions[] = {
-	QEMU_PAS_ROOT,
-	QEMU_PAS_SECURE,
-	QEMU_PAS_GPTS,
-	QEMU_PAS_REALM,
-	QEMU_PAS_NS0,
+	QEMU_PAS_ROOT,	QEMU_PAS_SECURE, QEMU_PAS_GPTS,
+	QEMU_PAS_REALM, QEMU_PAS_NS0,
 };
 
 static void bl31_adjust_pas_regions(void)
@@ -212,7 +203,7 @@ static void bl31_adjust_pas_regions(void)
 		total_size += data.addr_size;
 	}
 
-	 /* Index '4' correspond to QEMU_PAS_NS0, see pas_regions[] above */
+	/* Index '4' correspond to QEMU_PAS_NS0, see pas_regions[] above */
 	pas_regions[4].base_pa = base_addr;
 	pas_regions[4].size = total_size;
 }
@@ -235,10 +226,8 @@ static void bl31_plat_gpt_setup(void)
 	bl31_adjust_pas_regions();
 
 	/* Carve out defined PAS ranges. */
-	if (gpt_init_pas_l1_tables(GPCCR_PGS_4K,
-				   PLAT_QEMU_L1_GPT_BASE,
-				   PLAT_QEMU_L1_GPT_SIZE,
-				   pas_regions,
+	if (gpt_init_pas_l1_tables(GPCCR_PGS_4K, PLAT_QEMU_L1_GPT_BASE,
+				   PLAT_QEMU_L1_GPT_SIZE, pas_regions,
 				   (unsigned int)(sizeof(pas_regions) /
 						  sizeof(pas_region_t))) < 0) {
 		ERROR("gpt_init_pas_l1_tables() failed!\n");
@@ -255,19 +244,17 @@ static void bl31_plat_gpt_setup(void)
 
 void bl31_plat_arch_setup(void)
 {
-	const mmap_region_t bl_regions[] = {
-		MAP_BL31_TOTAL,
-		MAP_BL31_RO,
+	const mmap_region_t bl_regions[] = { MAP_BL31_TOTAL,
+					     MAP_BL31_RO,
 #if USE_COHERENT_MEM
-		MAP_BL_COHERENT_RAM,
+					     MAP_BL_COHERENT_RAM,
 #endif
 #if ENABLE_RME
-		MAP_GPT_L0_REGION,
-		MAP_GPT_L1_REGION,
-		MAP_RMM_SHARED_MEM,
+					     MAP_GPT_L0_REGION,
+					     MAP_GPT_L1_REGION,
+					     MAP_RMM_SHARED_MEM,
 #endif
-		{0}
-	};
+					     { 0 } };
 
 	setup_page_tables(bl_regions, plat_qemu_get_mmap());
 
@@ -288,7 +275,6 @@ void bl31_plat_arch_setup(void)
 		panic();
 	}
 #endif /* ENABLE_RME */
-
 }
 
 static void qemu_gpio_init(void)
@@ -330,7 +316,7 @@ entry_point_info_t *bl31_plat_get_next_image_ep_info(uint32_t type)
 	}
 #endif
 	else {
-		next_image_info =  &bl32_image_ep_info;
+		next_image_info = &bl32_image_ep_info;
 	}
 
 	/*

@@ -8,39 +8,34 @@
 #include <errno.h>
 
 #include <common/debug.h>
-#include <lib/mmio.h>
-#include <lib/spinlock.h>
-
 #include <drivers/apusys_rv_public.h>
 #include <drivers/mminfra_public.h>
+#include <lib/mmio.h>
 #include <lib/mtk_init/mtk_init.h>
+#include <lib/spinlock.h>
 #include <mtk_sip_svc.h>
 
-#define TAG		"[MTK_SMMU]"
+#define TAG "[MTK_SMMU]"
 
 #ifdef SMMU_DBG
-#define SMMUDBG(fmt, args...)	INFO(TAG fmt, ##args)
+#define SMMUDBG(fmt, args...) INFO(TAG fmt, ##args)
 #else
-#define SMMUDBG(fmt, args...)	VERBOSE(TAG fmt, ##args)
+#define SMMUDBG(fmt, args...) VERBOSE(TAG fmt, ##args)
 #endif
 
-#define SMMU_SUCCESS			0
-#define SMMU_ID_ERR			1
-#define SMMU_CMD_ERR			2
+#define SMMU_SUCCESS 0
+#define SMMU_ID_ERR 1
+#define SMMU_CMD_ERR 2
 
-#define F_MSK_SHIFT(val, h, l)		(((val) & GENMASK(h, l)) >> (l))
+#define F_MSK_SHIFT(val, h, l) (((val) & GENMASK(h, l)) >> (l))
 
-#define SMMU_SMC_ID_H			(10)
-#define SMMU_SMC_ID_L			(8)
-#define SMMU_SMC_CMD_H			(7)
-#define SMMU_SMC_CMD_L			(0)
+#define SMMU_SMC_ID_H (10)
+#define SMMU_SMC_ID_L (8)
+#define SMMU_SMC_CMD_H (7)
+#define SMMU_SMC_CMD_L (0)
 
 /* SMMU CMD Definition From Rich OS */
-enum smc_cmd {
-	SMMU_SECURE_PM_GET,
-	SMMU_SECURE_PM_PUT,
-	SMMU_CMD_NUM
-};
+enum smc_cmd { SMMU_SECURE_PM_GET, SMMU_SECURE_PM_PUT, SMMU_CMD_NUM };
 
 enum smmu_id {
 	MTK_SMMU_ID_MM,
@@ -53,7 +48,7 @@ enum smmu_id {
 enum cmd_source {
 	SMMU_CMD_SOURCE_KERNEL = 0, /* Command comes from kernel */
 	SMMU_CMD_SOURCE_TFA,
-	SMMU_CMD_SOURCE_HYP,	    /* Command comes from hypervisor */
+	SMMU_CMD_SOURCE_HYP, /* Command comes from hypervisor */
 	SMMU_CMD_SOURCE_NUM
 };
 
@@ -66,7 +61,8 @@ struct hw_sema_t {
 
 static struct hw_sema_t *hw_semas;
 
-static inline uint32_t vote_count_inc(struct hw_sema_t *sema, enum cmd_source id)
+static inline uint32_t vote_count_inc(struct hw_sema_t *sema,
+				      enum cmd_source id)
 {
 	if (sema->vote[id] < UINT32_MAX) {
 		sema->vote[id]++;
@@ -77,7 +73,8 @@ static inline uint32_t vote_count_inc(struct hw_sema_t *sema, enum cmd_source id
 	return 0;
 }
 
-static inline uint32_t vote_count_dec(struct hw_sema_t *sema, enum cmd_source id)
+static inline uint32_t vote_count_dec(struct hw_sema_t *sema,
+				      enum cmd_source id)
 {
 	if (sema->vote[id] > 0) {
 		sema->vote[id]--;
@@ -120,7 +117,8 @@ static int mm_pm_get_if_in_use(struct hw_sema_t *sema, enum cmd_source id)
 	ret = mminfra_get_if_in_use();
 	if (ret != MMINFRA_RET_POWER_ON) {
 		count = vote_count(sema);
-		VERBOSE(TAG "%s:id:%u:source_id:%u:vote:%u:vote_count:%u ret:%d\n",
+		VERBOSE(TAG
+			"%s:id:%u:source_id:%u:vote:%u:vote_count:%u ret:%d\n",
 			__func__, sema->id, id, sema->vote[id], count, ret);
 		return SMMU_CMD_ERR;
 	}
@@ -135,7 +133,8 @@ static int mm_pm_put(struct hw_sema_t *sema, enum cmd_source id)
 	ret = mminfra_put();
 	if (ret < 0) {
 		count = vote_count(sema);
-		VERBOSE(TAG "%s:id:%u:source_id:%u:vote:%u:vote_count:%u ret:%d\n",
+		VERBOSE(TAG
+			"%s:id:%u:source_id:%u:vote:%u:vote_count:%u ret:%d\n",
 			__func__, sema->id, id, sema->vote[id], count, ret);
 		return SMMU_CMD_ERR;
 	}
@@ -154,8 +153,8 @@ static int mtk_smmu_pm_get(enum smmu_id id, enum cmd_source source_id)
 	spin_lock(&hw_sema->lock);
 	count = vote_count(hw_sema);
 
-	SMMUDBG("%s:id:%u:source_id:%u:vote:%u:vote_count:%u start\n",
-		__func__, id, source_id, hw_sema->vote[source_id], count);
+	SMMUDBG("%s:id:%u:source_id:%u:vote:%u:vote_count:%u start\n", __func__,
+		id, source_id, hw_sema->vote[source_id], count);
 
 	if (count > 0) {
 		/* hw_sem was already got */
@@ -193,8 +192,8 @@ static int mtk_smmu_pm_put(enum smmu_id id, enum cmd_source source_id)
 	spin_lock(&hw_sema->lock);
 	count = vote_count(hw_sema);
 
-	SMMUDBG("%s:id:%u:source_id:%u:vote:%u:vote_count:%u start\n",
-		__func__, id, source_id, hw_sema->vote[source_id], count);
+	SMMUDBG("%s:id:%u:source_id:%u:vote:%u:vote_count:%u start\n", __func__,
+		id, source_id, hw_sema->vote[source_id], count);
 
 	if (count == 0) {
 		/* hw_sem was already released */
@@ -256,7 +255,8 @@ static u_register_t mtk_smmu_handler(u_register_t x1, u_register_t x2,
 	}
 
 	if (ret)
-		ERROR(TAG "%s, smmu_%u cmd:%u fail:%u\n", __func__, smmu_id, cmd_id, ret);
+		ERROR(TAG "%s, smmu_%u cmd:%u fail:%u\n", __func__, smmu_id,
+		      cmd_id, ret);
 
 	return ret;
 }

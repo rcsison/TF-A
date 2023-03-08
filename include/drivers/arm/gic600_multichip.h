@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, ARM Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  * Copyright (c) 2023, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -14,7 +14,7 @@
  * GIC-600 microarchitecture supports coherent multichip environments containing
  * up to 16 chips.
  */
-#define GIC600_MAX_MULTICHIP	16
+#define GIC600_MAX_MULTICHIP 16
 
 typedef struct multichip_spi_ids_desc {
 	uintptr_t gicd_base;

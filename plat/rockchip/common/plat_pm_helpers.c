@@ -7,24 +7,25 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat/common/platform.h>
+#include <plat_pm_helpers.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
 #include <drivers/console.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 
-#include <plat_pm_helpers.h>
-
-#define ROCKCHIP_PM_REG_REGION_MEM_LEN	(ROCKCHIP_PM_REG_REGION_MEM_SIZE / sizeof(uint32_t))
+#define ROCKCHIP_PM_REG_REGION_MEM_LEN \
+	(ROCKCHIP_PM_REG_REGION_MEM_SIZE / sizeof(uint32_t))
 
 /* REG region */
-#define RGN_LEN(_rgn)		(((_rgn)->end - (_rgn)->start) / (_rgn)->stride + 1)
+#define RGN_LEN(_rgn) (((_rgn)->end - (_rgn)->start) / (_rgn)->stride + 1)
 
 #ifndef ROCKCHIP_PM_REG_REGION_MEM_SIZE
-#define ROCKCHIP_PM_REG_REGION_MEM_SIZE		0
+#define ROCKCHIP_PM_REG_REGION_MEM_SIZE 0
 #endif
 
 #ifdef ROCKCHIP_REG_RGN_MEM_BASE
@@ -35,8 +36,8 @@ static uint32_t region_mem[ROCKCHIP_PM_REG_REGION_MEM_LEN];
 
 static int region_mem_idx;
 
-static int alloc_region_mem(uint32_t *buf, int max_len,
-			    struct reg_region *rgns, uint32_t rgn_num)
+static int alloc_region_mem(uint32_t *buf, int max_len, struct reg_region *rgns,
+			    uint32_t rgn_num)
 {
 	int i;
 	int total_len = 0, len = 0;
@@ -74,8 +75,8 @@ void rockchip_alloc_region_mem(struct reg_region *rgns, uint32_t rgn_num)
 
 	max_len = ROCKCHIP_PM_REG_REGION_MEM_LEN - region_mem_idx;
 
-	len = alloc_region_mem(region_mem + region_mem_idx, max_len,
-			       rgns, rgn_num);
+	len = alloc_region_mem(region_mem + region_mem_idx, max_len, rgns,
+			       rgn_num);
 
 	region_mem_idx += len;
 }
@@ -95,7 +96,8 @@ void rockchip_reg_rgn_save(struct reg_region *rgns, uint32_t rgn_num)
 
 	for (i = 0; i < rgn_num; i++) {
 		r = &rgns[i];
-		for (j = 0, addr = r->start; addr <= r->end; addr += r->stride, j++)
+		for (j = 0, addr = r->start; addr <= r->end;
+		     addr += r->stride, j++)
 			r->buf[j] = mmio_read_32(addr);
 	}
 }
@@ -115,7 +117,8 @@ void rockchip_reg_rgn_restore(struct reg_region *rgns, uint32_t rgn_num)
 
 	for (i = 0; i < rgn_num; i++) {
 		r = &rgns[i];
-		for (j = 0, addr = r->start; addr <= r->end; addr += r->stride, j++)
+		for (j = 0, addr = r->start; addr <= r->end;
+		     addr += r->stride, j++)
 			mmio_write_32(addr, r->buf[j] | r->wmsk);
 
 		dsb();
@@ -168,10 +171,8 @@ static void rockchip_print_hex(uint32_t val)
  * @end_offset - the end offset to dump.
  * @stride - the stride of the registers.
  */
-void rockchip_regs_dump(uint32_t base,
-			uint32_t start_offset,
-			uint32_t end_offset,
-			uint32_t stride)
+void rockchip_regs_dump(uint32_t base, uint32_t start_offset,
+			uint32_t end_offset, uint32_t stride)
 {
 	uint32_t i;
 

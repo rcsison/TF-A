@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * The power management unit (PMU) is designed for controlling power resources.
  * The PMU is dedicated for managing the power of the whole chip.
@@ -10,16 +10,16 @@
 #include <assert.h>
 #include <errno.h>
 
-#include <bakery_lock.h>
-#include <cortex_a55.h>
-#include <dsu_def.h>
-#include <mmio.h>
+#include <plat_private.h>
 #include <platform.h>
 #include <platform_def.h>
-#include <pmu.h>
 
+#include <bakery_lock.h>
+#include <cortex_a55.h>
 #include <cpus_on_fixed_addr.h>
-#include <plat_private.h>
+#include <dsu_def.h>
+#include <mmio.h>
+#include <pmu.h>
 #include <soc.h>
 
 /*
@@ -43,9 +43,12 @@ void __dead2 rockchip_soc_sys_pd_pwr_dn_wfi(void)
 {
 	uint64_t ctrl;
 
-	__asm__ volatile ("mrs %0, " __XSTRING(CORTEX_A55_CPUPWRCTLR_EL1) : "=r" (ctrl));
+	__asm__ volatile("mrs %0, " __XSTRING(CORTEX_A55_CPUPWRCTLR_EL1)
+			 : "=r"(ctrl));
 	ctrl |= 0x01;
-	__asm__ volatile ("msr " __XSTRING(CORTEX_A55_CPUPWRCTLR_EL1) ", %0" : : "r" (ctrl));
+	__asm__ volatile("msr " __XSTRING(CORTEX_A55_CPUPWRCTLR_EL1) ", %0"
+			 :
+			 : "r"(ctrl));
 	isb();
 
 	while (1)
@@ -58,14 +61,15 @@ static void pmu_pmic_sleep_mode_config(void)
 	 * 1'b0: From reset pulse generator, can reset external PMIC
 	 * 1'b1: From pmu block, only support sleep function for external PMIC
 	 */
-	mmio_write_32(PMUGRF_BASE + PMU_GRF_SOC_CON(0),  WRITE_MASK_SET(BIT(7)));
+	mmio_write_32(PMUGRF_BASE + PMU_GRF_SOC_CON(0), WRITE_MASK_SET(BIT(7)));
 	mmio_write_32(PMUGRF_BASE + PMU_GRF_GPIO0A_IOMUX_L, PMIC_SLEEP_FUN);
 }
 
 static void pmu_wakeup_source_config(void)
 {
 	/* config wakeup source */
-	mmio_write_32(PMU_BASE + PMU_WAKEUP_INT_CON, WRITE_MASK_SET(BIT(WAKEUP_GPIO0_INT_EN)));
+	mmio_write_32(PMU_BASE + PMU_WAKEUP_INT_CON,
+		      WRITE_MASK_SET(BIT(WAKEUP_GPIO0_INT_EN)));
 
 	INFO("WAKEUP: PMU_WAKEUP_INT_CON:0x%x, reg: 0x%x\n",
 	     mmio_read_32(PMU_BASE + PMU_WAKEUP_INT_CON), PMU_WAKEUP_INT_CON);
@@ -76,17 +80,12 @@ static void pmu_pll_powerdown_config(void)
 	uint32_t pll_id;
 
 	/* PLL power down by PMU */
-	pll_id = BIT(APLL_PD_ENA) |
-		BIT(CPLL_PD_ENA) |
-		BIT(GPLL_PD_ENA) |
-		BIT(MPLL_PD_ENA) |
-		BIT(NPLL_PD_ENA) |
-		BIT(HPLL_PD_ENA) |
-		BIT(PPLL_PD_ENA) |
-		BIT(VPLL_PD_ENA);
+	pll_id = BIT(APLL_PD_ENA) | BIT(CPLL_PD_ENA) | BIT(GPLL_PD_ENA) |
+		 BIT(MPLL_PD_ENA) | BIT(NPLL_PD_ENA) | BIT(HPLL_PD_ENA) |
+		 BIT(PPLL_PD_ENA) | BIT(VPLL_PD_ENA);
 	mmio_write_32(PMU_BASE + PMU_PLLPD_CON, WRITE_MASK_SET(pll_id));
-	INFO("PLL: PMU_PLLPD_CON(0x%x):0x%x\n",
-	     PMU_PLLPD_CON, mmio_read_32(PMU_BASE + PMU_PLLPD_CON));
+	INFO("PLL: PMU_PLLPD_CON(0x%x):0x%x\n", PMU_PLLPD_CON,
+	     mmio_read_32(PMU_BASE + PMU_PLLPD_CON));
 }
 
 static void pmu_stable_count_config(void)
@@ -146,30 +145,26 @@ static void pmu_pd_powerdown_config(void)
 		pmu_bus_idle_con0 |= BIT(IDLE_REQ_PIPE);
 	}
 
-	pmu_bus_idle_con0 |= BIT(IDLE_REQ_GIC_AUDIO) |
-		BIT(IDLE_REQ_MSCH) |
-		BIT(IDLE_REQ_PHP) |
-		BIT(IDLE_REQ_SECURE_FLASH) |
-		BIT(IDLE_REQ_PERIMID) |
-		BIT(IDLE_REQ_USB) |
-		BIT(IDLE_REQ_BUS);
+	pmu_bus_idle_con0 |= BIT(IDLE_REQ_GIC_AUDIO) | BIT(IDLE_REQ_MSCH) |
+			     BIT(IDLE_REQ_PHP) | BIT(IDLE_REQ_SECURE_FLASH) |
+			     BIT(IDLE_REQ_PERIMID) | BIT(IDLE_REQ_USB) |
+			     BIT(IDLE_REQ_BUS);
 
 	/* Enable power down PD by PMU automatically */
-	pwr_gate_con |= (BIT(PD_GPU_DWN_ENA) |
-		BIT(PD_NPU_DWN_ENA) |
-		BIT(PD_VPU_DWN_ENA) |
-		BIT(PD_RKVENC_DWN_ENA) |
-		BIT(PD_RKVDEC_DWN_ENA) |
-		BIT(PD_RGA_DWN_ENA) |
-		BIT(PD_VI_DWN_ENA) |
-		BIT(PD_VO_DWN_ENA) |
-		BIT(PD_PIPE_DWN_ENA)) << 16;
+	pwr_gate_con |=
+		(BIT(PD_GPU_DWN_ENA) | BIT(PD_NPU_DWN_ENA) |
+		 BIT(PD_VPU_DWN_ENA) | BIT(PD_RKVENC_DWN_ENA) |
+		 BIT(PD_RKVDEC_DWN_ENA) | BIT(PD_RGA_DWN_ENA) |
+		 BIT(PD_VI_DWN_ENA) | BIT(PD_VO_DWN_ENA) | BIT(PD_PIPE_DWN_ENA))
+		<< 16;
 
 	pmu_bus_idle_con1 = 0;
 
 	mmio_write_32(PMU_BASE + PMU_PWR_GATE_CON, pwr_gate_con);
-	mmio_write_32(PMU_BASE + PMU_BUS_IDLE_CON0, WRITE_MASK_SET(pmu_bus_idle_con0));
-	mmio_write_32(PMU_BASE + PMU_BUS_IDLE_CON1, WRITE_MASK_SET(pmu_bus_idle_con1));
+	mmio_write_32(PMU_BASE + PMU_BUS_IDLE_CON0,
+		      WRITE_MASK_SET(pmu_bus_idle_con0));
+	mmio_write_32(PMU_BASE + PMU_BUS_IDLE_CON1,
+		      WRITE_MASK_SET(pmu_bus_idle_con1));
 
 	/* When perform idle operation,
 	 * corresponding clock can be opened or gated automatically
@@ -177,35 +172,37 @@ static void pmu_pd_powerdown_config(void)
 	mmio_write_32(PMU_BASE + PMU_NOC_AUTO_CON0, 0xffffffff);
 	mmio_write_32(PMU_BASE + PMU_NOC_AUTO_CON1, 0x00070007);
 
-	mmio_write_32(PMU_BASE + PMU_VOL_GATE_SFTCON, WRITE_MASK_SET(BIT(VD_NPU_ENA)));
+	mmio_write_32(PMU_BASE + PMU_VOL_GATE_SFTCON,
+		      WRITE_MASK_SET(BIT(VD_NPU_ENA)));
 
-	mmio_write_32(PMU_BASE + PMU_PWR_CON, WRITE_MASK_CLR(BIT(PWRDN_BYPASS)));
+	mmio_write_32(PMU_BASE + PMU_PWR_CON,
+		      WRITE_MASK_CLR(BIT(PWRDN_BYPASS)));
 	mmio_write_32(PMU_BASE + PMU_PWR_CON, WRITE_MASK_CLR(BIT(BUS_BYPASS)));
 
-	INFO("PD & BUS:PMU_PWR_DWN_ST(0x%x):0x%x\n",
-	     PMU_PWR_DWN_ST, mmio_read_32(PMU_BASE + PMU_PWR_DWN_ST));
-	INFO("PD & BUS:PMU_PWR_GATE_CON(0x%x):0x%x\n",
-	     PMU_PWR_GATE_CON, mmio_read_32(PMU_BASE + PMU_PWR_GATE_CON));
-	INFO("PD & BUS:PMU_BUS_IDLE_CON0(0x%x):0x%x\n",
-	     PMU_BUS_IDLE_CON0, mmio_read_32(PMU_BASE + PMU_BUS_IDLE_CON0));
-	INFO("PD & BUS:PMU_BUS_IDLE_CON1(0x%x):0x%x\n",
-	     PMU_BUS_IDLE_CON1, mmio_read_32(PMU_BASE + PMU_BUS_IDLE_CON1));
-	INFO("PD & BUS:PMU_PWR_CON(0x%x):0x%x\n",
-	     PMU_PWR_CON, mmio_read_32(PMU_BASE + PMU_PWR_CON));
+	INFO("PD & BUS:PMU_PWR_DWN_ST(0x%x):0x%x\n", PMU_PWR_DWN_ST,
+	     mmio_read_32(PMU_BASE + PMU_PWR_DWN_ST));
+	INFO("PD & BUS:PMU_PWR_GATE_CON(0x%x):0x%x\n", PMU_PWR_GATE_CON,
+	     mmio_read_32(PMU_BASE + PMU_PWR_GATE_CON));
+	INFO("PD & BUS:PMU_BUS_IDLE_CON0(0x%x):0x%x\n", PMU_BUS_IDLE_CON0,
+	     mmio_read_32(PMU_BASE + PMU_BUS_IDLE_CON0));
+	INFO("PD & BUS:PMU_BUS_IDLE_CON1(0x%x):0x%x\n", PMU_BUS_IDLE_CON1,
+	     mmio_read_32(PMU_BASE + PMU_BUS_IDLE_CON1));
+	INFO("PD & BUS:PMU_PWR_CON(0x%x):0x%x\n", PMU_PWR_CON,
+	     mmio_read_32(PMU_BASE + PMU_PWR_CON));
 }
 
 static void pmu_ddr_suspend_config(void)
 {
 	uint32_t pmu_ddr_pwr_con;
 
-	pmu_ddr_pwr_con = BIT(DDR_SREF_ENA) |
-		BIT(DDRIO_RET_ENTER_ENA) |
-		BIT(DDRIO_RET_EXIT_ENA) |
-		BIT(DDRPHY_AUTO_GATING_ENA);
+	pmu_ddr_pwr_con = BIT(DDR_SREF_ENA) | BIT(DDRIO_RET_ENTER_ENA) |
+			  BIT(DDRIO_RET_EXIT_ENA) | BIT(DDRPHY_AUTO_GATING_ENA);
 
-	mmio_write_32(PMU_BASE + PMU_DDR_PWR_CON, WRITE_MASK_SET(pmu_ddr_pwr_con));
+	mmio_write_32(PMU_BASE + PMU_DDR_PWR_CON,
+		      WRITE_MASK_SET(pmu_ddr_pwr_con));
 	/* DPLL power down by PMU */
-	mmio_write_32(PMU_BASE + PMU_PLLPD_CON, WRITE_MASK_SET(BIT(DPLL_PD_ENA)));
+	mmio_write_32(PMU_BASE + PMU_PLLPD_CON,
+		      WRITE_MASK_SET(BIT(DPLL_PD_ENA)));
 	mmio_write_32(PMU_BASE + PMU_PWR_CON, WRITE_MASK_CLR(BIT(DDR_BYPASS)));
 
 	grf_ddr_con3 = mmio_read_32(DDRGRF_BASE + GRF_DDR_CON3);
@@ -214,10 +211,10 @@ static void pmu_ddr_suspend_config(void)
 
 	pmu_ddr_pwr_con = mmio_read_32(PMU_BASE + PMU_DDR_PWR_CON);
 
-	INFO("DDR: PMU_PLLPD_CON(0x%x):0x%x\n",
-	     PMU_PLLPD_CON, mmio_read_32(PMU_BASE + PMU_PLLPD_CON));
-	INFO("DDR: PMU_DDR_PWR_CON(0x%x):\t0x%x\n",
-	     PMU_DDR_PWR_CON, pmu_ddr_pwr_con);
+	INFO("DDR: PMU_PLLPD_CON(0x%x):0x%x\n", PMU_PLLPD_CON,
+	     mmio_read_32(PMU_BASE + PMU_PLLPD_CON));
+	INFO("DDR: PMU_DDR_PWR_CON(0x%x):\t0x%x\n", PMU_DDR_PWR_CON,
+	     pmu_ddr_pwr_con);
 
 	if (pmu_ddr_pwr_con & BIT(DDR_SREF_ENA)) {
 		INFO("\t DDR_SREF_ENA\n");
@@ -243,16 +240,17 @@ static void pmu_dsu_suspend_config(void)
 	pmu_dsu_pwr_con = BIT(DSU_PWRDN_ENA);
 
 	mmio_write_32(PMU_BASE + PMU_CLUSTER_IDLE_CON, 0x000f000f);
-	mmio_write_32(PMU_BASE + PMU_DSU_PWR_CON, WRITE_MASK_SET(pmu_dsu_pwr_con));
+	mmio_write_32(PMU_BASE + PMU_DSU_PWR_CON,
+		      WRITE_MASK_SET(pmu_dsu_pwr_con));
 	mmio_write_32(PMU_BASE + PMU_PWR_CON, WRITE_MASK_CLR(BIT(DSU_BYPASS)));
 	dsu_pwr_dwn();
 
-	INFO("DSU: PMU_DSU_PWR_CON(0x%x): 0x%x\n",
-	     PMU_DSU_PWR_CON, mmio_read_32(PMU_BASE + PMU_DSU_PWR_CON));
-	INFO("DSU: PMU_CLUSTER_IDLE_CON(0x%x),: 0x%x\n",
-	     PMU_CLUSTER_IDLE_CON,  mmio_read_32(PMU_BASE + PMU_CLUSTER_IDLE_CON));
-	INFO("DSU: PMU_PWR_CON(0x%x),: 0x%x\n",
-	     PMU_PWR_CON, mmio_read_32(PMU_BASE + PMU_PWR_CON));
+	INFO("DSU: PMU_DSU_PWR_CON(0x%x): 0x%x\n", PMU_DSU_PWR_CON,
+	     mmio_read_32(PMU_BASE + PMU_DSU_PWR_CON));
+	INFO("DSU: PMU_CLUSTER_IDLE_CON(0x%x),: 0x%x\n", PMU_CLUSTER_IDLE_CON,
+	     mmio_read_32(PMU_BASE + PMU_CLUSTER_IDLE_CON));
+	INFO("DSU: PMU_PWR_CON(0x%x),: 0x%x\n", PMU_PWR_CON,
+	     mmio_read_32(PMU_BASE + PMU_PWR_CON));
 }
 
 static void pmu_cpu_powerdown_config(void)
@@ -264,12 +262,13 @@ static void pmu_cpu_powerdown_config(void)
 
 	cpus_bypass = cpus_state << CPU0_BYPASS;
 
-	INFO("CPU: PMU_CLUSTER_PWR_ST(0x%x):0x%x\n",
-	     PMU_CLUSTER_PWR_ST, mmio_read_32(PMU_BASE + PMU_CLUSTER_PWR_ST));
-	mmio_write_32(PMU_BASE + PMU_PWR_CON, (0xf << (16 + CPU0_BYPASS)) | cpus_bypass);
+	INFO("CPU: PMU_CLUSTER_PWR_ST(0x%x):0x%x\n", PMU_CLUSTER_PWR_ST,
+	     mmio_read_32(PMU_BASE + PMU_CLUSTER_PWR_ST));
+	mmio_write_32(PMU_BASE + PMU_PWR_CON,
+		      (0xf << (16 + CPU0_BYPASS)) | cpus_bypass);
 
-	INFO("CPU: PMU_PWR_CON(0x%x), 0x%x\n",
-	     PMU_PWR_CON,  mmio_read_32(PMU_BASE + PMU_PWR_CON));
+	INFO("CPU: PMU_PWR_CON(0x%x), 0x%x\n", PMU_PWR_CON,
+	     mmio_read_32(PMU_BASE + PMU_PWR_CON));
 }
 
 static void pvtm_32k_config(void)
@@ -299,7 +298,8 @@ static void pvtm_32k_config(void)
 	}
 
 	pvtm_freq_khz = (mmio_read_32(PMUPVTM_BASE + PVTM_STATUS1) * 24000 +
-		PVTM_CALC_CNT / 2) / PVTM_CALC_CNT;
+			 PVTM_CALC_CNT / 2) /
+			PVTM_CALC_CNT;
 	pvtm_div = (pvtm_freq_khz + 16) / 32;
 
 	mmio_write_32(PMUGRF_BASE + PMU_GRF_DLL_CON0, pvtm_div);
@@ -310,9 +310,10 @@ static void pvtm_32k_config(void)
 
 	mmio_write_32(PMU_BASE + PMU_WAKEUP_TIMEOUT_CNT, 32000 * 10);
 
-	mmio_write_32(PMU_BASE + PMU_CRU_PWR_CON, WRITE_MASK_SET(pmu_cru_pwr_con));
-	INFO("PVTM: PMU_CRU_PWR_CON(0x0%x): 0x%x\n",
-	     PMU_CRU_PWR_CON, mmio_read_32(PMU_BASE + PMU_CRU_PWR_CON));
+	mmio_write_32(PMU_BASE + PMU_CRU_PWR_CON,
+		      WRITE_MASK_SET(pmu_cru_pwr_con));
+	INFO("PVTM: PMU_CRU_PWR_CON(0x0%x): 0x%x\n", PMU_CRU_PWR_CON,
+	     mmio_read_32(PMU_BASE + PMU_CRU_PWR_CON));
 }
 
 static void pmu_cru_suspendmode_config(void)
@@ -321,9 +322,10 @@ static void pmu_cru_suspendmode_config(void)
 
 	pmu_cru_pwr_con = BIT(ALIVE_OSC_ENA);
 
-	mmio_write_32(PMU_BASE + PMU_CRU_PWR_CON, WRITE_MASK_SET(pmu_cru_pwr_con));
-	INFO("CRU: PMU_CRU_PWR_CON(0x0%x): 0x%x\n",
-	     PMU_CRU_PWR_CON, mmio_read_32(PMU_BASE + PMU_CRU_PWR_CON));
+	mmio_write_32(PMU_BASE + PMU_CRU_PWR_CON,
+		      WRITE_MASK_SET(pmu_cru_pwr_con));
+	INFO("CRU: PMU_CRU_PWR_CON(0x0%x): 0x%x\n", PMU_CRU_PWR_CON,
+	     mmio_read_32(PMU_BASE + PMU_CRU_PWR_CON));
 }
 
 static void pmu_suspend_cru_fsm(void)
@@ -338,7 +340,8 @@ static void pmu_suspend_cru_fsm(void)
 	pmu_wakeup_source_config();
 	mmio_write_32(PMU_BASE + PMU_WAKEUP_TIMEOUT_CNT, 0x5dc0 * 20000);
 	/* default cru config */
-	mmio_write_32(PMU_BASE + PMU_CRU_PWR_CON, WRITE_MASK_SET(BIT(ALIVE_OSC_ENA)));
+	mmio_write_32(PMU_BASE + PMU_CRU_PWR_CON,
+		      WRITE_MASK_SET(BIT(ALIVE_OSC_ENA)));
 
 	pmu_cru_suspendmode_config();
 	pmu_cpu_powerdown_config();
@@ -461,8 +464,7 @@ int rockchip_soc_cores_pwr_dm_off(void)
 {
 	uint32_t cpu_id = plat_my_core_pos();
 
-	cpus_power_domain_off(cpu_id,
-			      core_pwr_wfi);
+	cpus_power_domain_off(cpu_id, core_pwr_wfi);
 	return 0;
 }
 
@@ -489,7 +491,8 @@ static void nonboot_cpus_off(void)
 	cpus_power_domain_off(3, 0);
 
 	mmio_write_32(SYSSRAM_BASE + 0x04, 0xdeadbeaf);
-	mmio_write_32(SYSSRAM_BASE + 0x08, (uintptr_t)&rockchip_soc_sys_pd_pwr_dn_wfi);
+	mmio_write_32(SYSSRAM_BASE + 0x08,
+		      (uintptr_t)&rockchip_soc_sys_pd_pwr_dn_wfi);
 	sev();
 
 	do {

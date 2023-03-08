@@ -1,8 +1,11 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
+
+#include <plat/arm/common/plat_arm.h>
+#include <platform_def.h>
 
 #include <common/bl_common.h>
 #include <common/debug.h>
@@ -12,9 +15,6 @@
 #include <services/rmmd_svc.h>
 #include <services/trp/platform_trp.h>
 #include <trp_helpers.h>
-
-#include <plat/arm/common/plat_arm.h>
-#include <platform_def.h>
 
 /*******************************************************************************
  * Received from boot manifest and populated here
@@ -33,7 +33,7 @@ static int arm_trp_process_manifest(struct rmm_manifest *manifest)
 
 	/* Verify the Boot Manifest Version. Only the Major is considered */
 	if (RMMD_MANIFEST_VERSION_MAJOR !=
-		RMMD_GET_MANIFEST_VERSION_MAJOR(manifest->version)) {
+	    RMMD_GET_MANIFEST_VERSION_MAJOR(manifest->version)) {
 		return E_RMM_BOOT_MANIFEST_VERSION_NOT_SUPPORTED;
 	}
 

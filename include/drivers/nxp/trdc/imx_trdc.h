@@ -7,50 +7,50 @@
 #ifndef IMX_TRDC_H
 #define IMX_XRDC_H
 
-#define MBC_BLK_ALL	U(255)
-#define MRC_REG_ALL	U(16)
-#define GLBAC_NUM	U(8)
+#define MBC_BLK_ALL U(255)
+#define MRC_REG_ALL U(16)
+#define GLBAC_NUM U(8)
 
-#define DID_NUM		U(16)
-#define MBC_MAX_NUM	U(4)
-#define MRC_MAX_NUM	U(2)
-#define MBC_NUM(HWCFG)	(((HWCFG) >> 16) & 0xF)
-#define MRC_NUM(HWCFG)	(((HWCFG) >> 24) & 0x1F)
+#define DID_NUM U(16)
+#define MBC_MAX_NUM U(4)
+#define MRC_MAX_NUM U(2)
+#define MBC_NUM(HWCFG) (((HWCFG) >> 16) & 0xF)
+#define MRC_NUM(HWCFG) (((HWCFG) >> 24) & 0x1F)
 
-#define MBC_BLK_NUM(GLBCFG)	((GLBCFG) & 0x3FF)
-#define MRC_RGN_NUM(GLBCFG)	((GLBCFG) & 0x1F)
+#define MBC_BLK_NUM(GLBCFG) ((GLBCFG) & 0x3FF)
+#define MRC_RGN_NUM(GLBCFG) ((GLBCFG) & 0x1F)
 
-#define MDAC_W_X(m, r)	(0x800 + (m) * 0x20 + (r) * 0x4)
+#define MDAC_W_X(m, r) (0x800 + (m) * 0x20 + (r) * 0x4)
 
 /* CPU/non-CPU domain common bits */
-#define MDA_VLD		BIT(31)
-#define MDA_LK1		BIT(30)
-#define MDA_DFMT	BIT(29)
+#define MDA_VLD BIT(31)
+#define MDA_LK1 BIT(30)
+#define MDA_DFMT BIT(29)
 
 /* CPU domain bits */
-#define MDA_DFMT0_DID(x)	((x) & 0xF)
-#define MDA_DFMT0_DIDS(x)	(((x) & 0x3) << 4)
-#define MDA_DFMT0_PE(x)		(((x) & 0x3) << 6)
-#define MDA_DFMT0_PIDM(x)	(((x) & 0x3F) << 8)
-#define MDA_DFMT0_SA(x)		(((x) & 0x3) << 14)
-#define MDA_DFMT0_PID(x)	(((x) & 0x3F) << 16)
+#define MDA_DFMT0_DID(x) ((x) & 0xF)
+#define MDA_DFMT0_DIDS(x) (((x) & 0x3) << 4)
+#define MDA_DFMT0_PE(x) (((x) & 0x3) << 6)
+#define MDA_DFMT0_PIDM(x) (((x) & 0x3F) << 8)
+#define MDA_DFMT0_SA(x) (((x) & 0x3) << 14)
+#define MDA_DFMT0_PID(x) (((x) & 0x3F) << 16)
 
 /* non-CPU domain bits */
-#define MDA_DFMT1_DID(x)	((x) & 0xF)
-#define MDA_DFMT1_PA(x)		(((x) & 0x3) << 4)
-#define MDA_DFMT1_SA(x)		(((x) & 0x3) << 6)
-#define MDA_DFMT1_DIDB(x)	((x) << 8)
+#define MDA_DFMT1_DID(x) ((x) & 0xF)
+#define MDA_DFMT1_PA(x) (((x) & 0x3) << 4)
+#define MDA_DFMT1_SA(x) (((x) & 0x3) << 6)
+#define MDA_DFMT1_DIDB(x) ((x) << 8)
 
-#define SP(X)	((X) << 12)
-#define SU(X)	((X) << 8)
-#define NP(X)	((X) << 4)
-#define NU(X)	((X) << 0)
+#define SP(X) ((X) << 12)
+#define SU(X) ((X) << 8)
+#define NP(X) ((X) << 4)
+#define NU(X) ((X) << 0)
 
-#define RWX	U(7)
-#define RW	U(6)
-#define RX	U(5)
-#define R	U(4)
-#define X	U(1)
+#define RWX U(7)
+#define RW U(6)
+#define RX U(5)
+#define R U(4)
+#define X U(1)
 
 struct mbc_mem_dom {
 	uint32_t mem_glbcfg[4];
@@ -79,7 +79,8 @@ struct mrc_rgn_dom {
 	uint32_t nse_rgn_clr_all;
 	uint32_t memn_glbac[8];
 	/* The upper only existed in the beginning of each MRC */
-	uint32_t rgn_desc_words[16][2]; /* 16 regions at max, 2 words per region */
+	uint32_t rgn_desc_words[16]
+			       [2]; /* 16 regions at max, 2 words per region */
 	uint32_t rgn_nse;
 	uint32_t reserved2[15];
 };
@@ -157,13 +158,12 @@ struct trdc_config_info {
 extern struct trdc_mgr_info trdc_mgr_blks[];
 extern unsigned int trdc_mgr_num;
 /* APIs to apply and enable TRDC */
-int trdc_mda_set_cpu(uintptr_t trdc_base, uint32_t mda_inst,
-		     uint32_t mda_reg, uint8_t sa, uint8_t dids,
-		     uint8_t did, uint8_t pe, uint8_t pidm, uint8_t pid);
+int trdc_mda_set_cpu(uintptr_t trdc_base, uint32_t mda_inst, uint32_t mda_reg,
+		     uint8_t sa, uint8_t dids, uint8_t did, uint8_t pe,
+		     uint8_t pidm, uint8_t pid);
 
-int trdc_mda_set_noncpu(uintptr_t trdc_base, uint32_t mda_inst,
-			bool did_bypass, uint8_t sa, uint8_t pa,
-			uint8_t did);
+int trdc_mda_set_noncpu(uintptr_t trdc_base, uint32_t mda_inst, bool did_bypass,
+			uint8_t sa, uint8_t pa, uint8_t did);
 
 void trdc_mgr_mbc_setup(struct trdc_mgr_info *mgr);
 void trdc_setup(struct trdc_config_info *cfg);

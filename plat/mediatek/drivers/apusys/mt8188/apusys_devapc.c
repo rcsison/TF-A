@@ -9,19 +9,18 @@
 #include <lib/utils_def.h>
 
 /* Vendor header */
+#include <platform_def.h>
+
 #include "apusys.h"
 #include "apusys_devapc.h"
 #include "apusys_devapc_def.h"
-#include <platform_def.h>
 
-#define DUMP_APUSYS_DAPC	(0)
+#define DUMP_APUSYS_DAPC (0)
 
 static const struct apc_dom_16 APU_NOC_DAPC_RCX[] = {
 	/* ctrl index = 0 */
-	SLAVE_MD32_SRAM("slv16-0"),
-	SLAVE_MD32_SRAM("slv16-1"),
-	SLAVE_MD32_SRAM("slv16-2"),
-	SLAVE_MD32_SRAM("slv16-3"),
+	SLAVE_MD32_SRAM("slv16-0"), SLAVE_MD32_SRAM("slv16-1"),
+	SLAVE_MD32_SRAM("slv16-2"), SLAVE_MD32_SRAM("slv16-3"),
 	SLAVE_MD32_SRAM("slv16-4"),
 };
 
@@ -142,9 +141,9 @@ static const struct apc_dom_16 APU_CTRL_DAPC_RCX[] = {
 	SLAVE_HSE("apu_hse"),
 };
 
-static enum apusys_apc_err_status set_slave_ao_ctrl_apc(uint32_t slave,
-							enum apusys_apc_domain_id domain_id,
-							enum apusys_apc_perm_type perm)
+static enum apusys_apc_err_status
+set_slave_ao_ctrl_apc(uint32_t slave, enum apusys_apc_domain_id domain_id,
+		      enum apusys_apc_perm_type perm)
 {
 	uint32_t apc_register_index;
 	uint32_t apc_set_index;
@@ -153,13 +152,15 @@ static enum apusys_apc_err_status set_slave_ao_ctrl_apc(uint32_t slave,
 	uint32_t set_bit;
 
 	if ((perm < 0) || (perm >= PERM_NUM)) {
-		ERROR(MODULE_TAG "%s: permission type:0x%x is not supported!\n", __func__, perm);
+		ERROR(MODULE_TAG "%s: permission type:0x%x is not supported!\n",
+		      __func__, perm);
 		return APUSYS_APC_ERR_GENERIC;
 	}
 
 	if ((slave >= APU_CTRL_DAPC_AO_SLAVE_NUM) ||
 	    ((domain_id < 0) || (domain_id >= APU_CTRL_DAPC_AO_DOM_NUM))) {
-		ERROR(MODULE_TAG "%s: out of boundary, slave:0x%x, domain_id:0x%x\n",
+		ERROR(MODULE_TAG
+		      "%s: out of boundary, slave:0x%x, domain_id:0x%x\n",
 		      __func__, slave, domain_id);
 		return APUSYS_APC_ERR_GENERIC;
 	}
@@ -177,9 +178,9 @@ static enum apusys_apc_err_status set_slave_ao_ctrl_apc(uint32_t slave,
 	return APUSYS_APC_OK;
 }
 
-static enum apusys_apc_err_status set_slave_noc_dapc_rcx(uint32_t slave,
-							 enum apusys_apc_domain_id domain_id,
-							 enum apusys_apc_perm_type perm)
+static enum apusys_apc_err_status
+set_slave_noc_dapc_rcx(uint32_t slave, enum apusys_apc_domain_id domain_id,
+		       enum apusys_apc_perm_type perm)
 {
 	uint32_t apc_register_index;
 	uint32_t apc_set_index;
@@ -188,13 +189,15 @@ static enum apusys_apc_err_status set_slave_noc_dapc_rcx(uint32_t slave,
 	uint32_t set_bit;
 
 	if ((perm >= PERM_NUM) || (perm < 0)) {
-		ERROR(MODULE_TAG "%s: permission type:0x%x is not supported!\n", __func__, perm);
+		ERROR(MODULE_TAG "%s: permission type:0x%x is not supported!\n",
+		      __func__, perm);
 		return APUSYS_APC_ERR_GENERIC;
 	}
 
 	if ((slave >= APU_NOC_DAPC_RCX_SLAVE_NUM) ||
 	    ((domain_id < 0) || (domain_id >= APU_NOC_DAPC_RCX_DOM_NUM))) {
-		ERROR(MODULE_TAG "%s: out of boundary, slave:0x%x, domain_id:0x%x\n",
+		ERROR(MODULE_TAG
+		      "%s: out of boundary, slave:0x%x, domain_id:0x%x\n",
 		      __func__, slave, domain_id);
 		return APUSYS_APC_ERR_GENERIC;
 	}
@@ -211,9 +214,9 @@ static enum apusys_apc_err_status set_slave_noc_dapc_rcx(uint32_t slave,
 	return APUSYS_APC_OK;
 }
 
-static enum apusys_apc_err_status set_slave_rcx_ctrl_apc(uint32_t slave,
-							 enum apusys_apc_domain_id domain_id,
-							 enum apusys_apc_perm_type perm)
+static enum apusys_apc_err_status
+set_slave_rcx_ctrl_apc(uint32_t slave, enum apusys_apc_domain_id domain_id,
+		       enum apusys_apc_perm_type perm)
 {
 	uint32_t apc_register_index;
 	uint32_t apc_set_index;
@@ -222,13 +225,15 @@ static enum apusys_apc_err_status set_slave_rcx_ctrl_apc(uint32_t slave,
 	uint32_t set_bit;
 
 	if ((perm < 0) || (perm >= PERM_NUM)) {
-		ERROR(MODULE_TAG "%s: permission type:0x%x is not supported!\n", __func__, perm);
+		ERROR(MODULE_TAG "%s: permission type:0x%x is not supported!\n",
+		      __func__, perm);
 		return APUSYS_APC_ERR_GENERIC;
 	}
 
 	if ((slave >= APU_CTRL_DAPC_RCX_SLAVE_NUM) ||
 	    ((domain_id < 0) || (domain_id >= APU_CTRL_DAPC_RCX_DOM_NUM))) {
-		ERROR(MODULE_TAG "%s: out of boundary, slave:0x%x, domain_id:0x%x\n",
+		ERROR(MODULE_TAG
+		      "%s: out of boundary, slave:0x%x, domain_id:0x%x\n",
 		      __func__, slave, domain_id);
 		return APUSYS_APC_ERR_GENERIC;
 	}
@@ -258,7 +263,8 @@ int apusys_devapc_ao_init(void)
 
 	ret = SET_APUSYS_DAPC_V1(APU_CTRL_DAPC_AO, set_slave_ao_ctrl_apc);
 	if (ret != APUSYS_APC_OK) {
-		ERROR(MODULE_TAG "%s: set_apusys_ao_ctrl_dap FAILED!\n", __func__);
+		ERROR(MODULE_TAG "%s: set_apusys_ao_ctrl_dap FAILED!\n",
+		      __func__);
 		return -1;
 	}
 
@@ -278,7 +284,8 @@ int apusys_devapc_rcx_init(void)
 
 	ret = SET_APUSYS_DAPC_V1(APU_CTRL_DAPC_RCX, set_slave_rcx_ctrl_apc);
 	if (ret != APUSYS_APC_OK) {
-		ERROR(MODULE_TAG "%s: set_slave_rcx_ctrl_apc FAILED!\n", __func__);
+		ERROR(MODULE_TAG "%s: set_slave_rcx_ctrl_apc FAILED!\n",
+		      __func__);
 		return -1;
 	}
 
@@ -288,7 +295,8 @@ int apusys_devapc_rcx_init(void)
 
 	ret = SET_APUSYS_DAPC_V1(APU_NOC_DAPC_RCX, set_slave_noc_dapc_rcx);
 	if (ret != APUSYS_APC_OK) {
-		ERROR(MODULE_TAG "%s: set_slave_noc_dapc_rcx FAILED\n", __func__);
+		ERROR(MODULE_TAG "%s: set_slave_noc_dapc_rcx FAILED\n",
+		      __func__);
 		return -1;
 	}
 

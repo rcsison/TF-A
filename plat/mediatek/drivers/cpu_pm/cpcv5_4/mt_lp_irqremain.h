@@ -17,8 +17,7 @@ enum mt_lp_irqremain_type {
 	MT_LP_IRQREMAIN_WAKEUP_SRC,
 };
 
-int mt_lp_irqremain_set(unsigned int type,
-			const struct mt_lp_irqinfo *value);
+int mt_lp_irqremain_set(unsigned int type, const struct mt_lp_irqinfo *value);
 int mt_lp_irqremain_get(unsigned int idx, unsigned int type,
 			struct mt_lp_irqinfo *value);
 unsigned int mt_lp_irqremain_count(void);

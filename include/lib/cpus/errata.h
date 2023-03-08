@@ -9,23 +9,23 @@
 
 #include <lib/cpus/cpu_ops.h>
 
-#define ERRATUM_CHECK_FUNC_SIZE	CPU_WORD_SIZE
-#define ERRATUM_ID_SIZE		4
-#define ERRATUM_CVE_SIZE	2
-#define ERRATUM_CHOSEN_SIZE	1
-#define ERRATUM_ALIGNMENT_SIZE	1
+#define ERRATUM_CHECK_FUNC_SIZE CPU_WORD_SIZE
+#define ERRATUM_ID_SIZE 4
+#define ERRATUM_CVE_SIZE 2
+#define ERRATUM_CHOSEN_SIZE 1
+#define ERRATUM_ALIGNMENT_SIZE 1
 
-#define ERRATUM_CHECK_FUNC	0
-#define ERRATUM_ID		ERRATUM_CHECK_FUNC + ERRATUM_CHECK_FUNC_SIZE
-#define ERRATUM_CVE		ERRATUM_ID + ERRATUM_ID_SIZE
-#define ERRATUM_CHOSEN		ERRATUM_CVE + ERRATUM_CVE_SIZE
-#define ERRATUM_ALIGNMENT	ERRATUM_CHOSEN + ERRATUM_CHOSEN_SIZE
-#define ERRATUM_ENTRY_SIZE	ERRATUM_ALIGNMENT + ERRATUM_ALIGNMENT_SIZE
+#define ERRATUM_CHECK_FUNC 0
+#define ERRATUM_ID ERRATUM_CHECK_FUNC + ERRATUM_CHECK_FUNC_SIZE
+#define ERRATUM_CVE ERRATUM_ID + ERRATUM_ID_SIZE
+#define ERRATUM_CHOSEN ERRATUM_CVE + ERRATUM_CVE_SIZE
+#define ERRATUM_ALIGNMENT ERRATUM_CHOSEN + ERRATUM_CHOSEN_SIZE
+#define ERRATUM_ENTRY_SIZE ERRATUM_ALIGNMENT + ERRATUM_ALIGNMENT_SIZE
 
 /* Errata status */
-#define ERRATA_NOT_APPLIES	0
-#define ERRATA_APPLIES		1
-#define ERRATA_MISSING		2
+#define ERRATA_NOT_APPLIES 0
+#define ERRATA_APPLIES 1
+#define ERRATA_MISSING 2
 
 #ifndef __ASSEMBLER__
 #include <lib/cassert.h>
@@ -63,10 +63,9 @@ bool errata_a75_764081_applies(void);
 #else
 static inline bool errata_a75_764081_applies(void)
 {
-       return false;
+	return false;
 }
 #endif
-
 
 bool check_if_trbe_disable_affected_core(void);
 int check_wa_cve_2024_7881(void);
@@ -83,28 +82,28 @@ bool errata_ich_vmcr_el2_applies(void);
  * unlikely event that this does happen, prepending the CVE id with a 0 should
  * resolve the conflict
  */
-#define ERRATUM(id)		0, id
-#define CVE(year, id)		year, id
-#define NO_ISB			1
-#define NO_ASSERT		0
-#define NO_APPLY_AT_RESET	0
-#define APPLY_AT_RESET		1
-#define GET_CPU_REV		1
-#define NO_GET_CPU_REV		0
+#define ERRATUM(id) 0, id
+#define CVE(year, id) year, id
+#define NO_ISB 1
+#define NO_ASSERT 0
+#define NO_APPLY_AT_RESET 0
+#define APPLY_AT_RESET 1
+#define GET_CPU_REV 1
+#define NO_GET_CPU_REV 0
 
 /* useful for errata that end up always being worked around */
-#define ERRATUM_ALWAYS_CHOSEN	1
+#define ERRATUM_ALWAYS_CHOSEN 1
 
 #endif /* __ASSEMBLER__ */
 
 /* Macro to get CPU revision code for checking errata version compatibility. */
-#define CPU_REV(r, p)		((r << 4) | p)
+#define CPU_REV(r, p) ((r << 4) | p)
 
 /* Used for errata that have split workaround */
-#define SPLIT_WA			1
+#define SPLIT_WA 1
 
 /* chosen bitfield entries */
-#define WA_ENABLED_MASK			BIT(0)
-#define SPLIT_WA_MASK			BIT(1)
+#define WA_ENABLED_MASK BIT(0)
+#define SPLIT_WA_MASK BIT(1)
 
 #endif /* ERRATA_H */

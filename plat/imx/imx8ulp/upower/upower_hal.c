@@ -13,12 +13,11 @@
 #include "upower_api.h"
 #include "upower_defs.h"
 
-#define UPOWER_AP_MU1_ADDR	U(0x29280000)
+#define UPOWER_AP_MU1_ADDR U(0x29280000)
 
 struct MU_t *muptr = (struct MU_t *)UPOWER_AP_MU1_ADDR;
 
-void upower_apd_inst_isr(upwr_isr_callb txrx_isr,
-			 upwr_isr_callb excp_isr)
+void upower_apd_inst_isr(upwr_isr_callb txrx_isr, upwr_isr_callb excp_isr)
 {
 	/* Do nothing */
 }
@@ -49,7 +48,6 @@ int upower_status(int status)
 	return ret;
 }
 
-
 void upower_wait_resp(void)
 {
 	while (muptr->RSR.B.RF0 == 0) {
@@ -68,7 +66,8 @@ int upower_init(void)
 {
 	int status;
 
-	status = upwr_init(APD_DOMAIN, muptr, NULL, NULL, upower_apd_inst_isr, NULL);
+	status = upwr_init(APD_DOMAIN, muptr, NULL, NULL, upower_apd_inst_isr,
+			   NULL);
 	if (upower_status(status)) {
 		ERROR("%s: upower init failure\n", __func__);
 		return -EINVAL;
@@ -104,7 +103,8 @@ int upower_pwm(int domain_id, bool pwr_on)
 	}
 
 	if (ret) {
-		NOTICE("%s failed: ret: %d, pwr_on: %d\n", __func__, ret, pwr_on);
+		NOTICE("%s failed: ret: %d, pwr_on: %d\n", __func__, ret,
+		       pwr_on);
 		return ret;
 	}
 	upower_wait_resp();
@@ -134,14 +134,17 @@ int upower_read_temperature(uint32_t sensor_id, int32_t *temperature)
 	}
 
 	upower_wait_resp();
-	ret = upwr_poll_req_status(UPWR_SG_TEMPM, NULL, &err_code, &ret_val, 1000);
+	ret = upwr_poll_req_status(UPWR_SG_TEMPM, NULL, &err_code, &ret_val,
+				   1000);
 	if (ret > UPWR_REQ_OK) {
 		return ret;
 	}
 
 	t = ret_val & 0xff;
-	*temperature = (2673049 * t * t * t / 10000000 + 3734262 * t * t / 100000 +
-			4487042 * t / 100 - 4698694) / 100000;
+	*temperature =
+		(2673049 * t * t * t / 10000000 + 3734262 * t * t / 100000 +
+		 4487042 * t / 100 - 4698694) /
+		100000;
 
 	return 0;
 }
@@ -158,10 +161,11 @@ int upower_pmic_i2c_write(uint32_t reg_addr, uint32_t reg_val)
 	}
 
 	upower_wait_resp();
-	ret = upwr_poll_req_status(UPWR_SG_EXCEPT, NULL, &err_code, &ret_val, 1000);
+	ret = upwr_poll_req_status(UPWR_SG_EXCEPT, NULL, &err_code, &ret_val,
+				   1000);
 	if (ret != UPWR_REQ_OK) {
-		WARN("i2c poll Failure %d, err_code %d, ret_val 0x%x\n",
-		     ret, err_code, ret_val);
+		WARN("i2c poll Failure %d, err_code %d, ret_val 0x%x\n", ret,
+		     err_code, ret_val);
 		return ret;
 	}
 
@@ -186,10 +190,11 @@ int upower_pmic_i2c_read(uint32_t reg_addr, uint32_t *reg_val)
 	}
 
 	upower_wait_resp();
-	ret = upwr_poll_req_status(UPWR_SG_EXCEPT, NULL, &err_code, &ret_val, 1000);
+	ret = upwr_poll_req_status(UPWR_SG_EXCEPT, NULL, &err_code, &ret_val,
+				   1000);
 	if (ret != UPWR_REQ_OK) {
-		WARN("i2c poll Failure %d, err_code %d, ret_val 0x%x\n",
-			ret, err_code, ret_val);
+		WARN("i2c poll Failure %d, err_code %d, ret_val 0x%x\n", ret,
+		     err_code, ret_val);
 		return ret;
 	}
 

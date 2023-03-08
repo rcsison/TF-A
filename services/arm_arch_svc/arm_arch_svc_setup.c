@@ -4,19 +4,20 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/platform.h>
+
+#include <arch_features.h>
+#include <arch_helpers.h>
 #include <common/debug.h>
 #include <common/runtime_svc.h>
 #include <lib/cpus/errata.h>
 #include <lib/cpus/wa_cve_2017_5715.h>
 #include <lib/cpus/wa_cve_2018_3639.h>
 #include <lib/cpus/wa_cve_2022_23960.h>
+#include <lib/el3_runtime/context_mgmt.h>
 #include <lib/smccc.h>
 #include <services/arm_arch_svc.h>
 #include <smccc_helpers.h>
-#include <plat/common/platform.h>
-#include <arch_features.h>
-#include <arch_helpers.h>
-#include <lib/el3_runtime/context_mgmt.h>
 
 static int32_t smccc_version(void)
 {
@@ -32,7 +33,7 @@ static int32_t smccc_arch_features(u_register_t arg1)
 	case SMCCC_ARCH_SOC_ID:
 		return plat_is_smccc_feature_available(arg1);
 #ifdef __aarch64__
-	/* Workaround checks are currently only implemented for aarch64 */
+		/* Workaround checks are currently only implemented for aarch64 */
 #if WORKAROUND_CVE_2017_5715
 	case SMCCC_ARCH_WORKAROUND_1:
 		if (check_wa_cve_2017_5715() == ERRATA_NOT_APPLIES)
@@ -51,7 +52,7 @@ static int32_t smccc_arch_features(u_register_t arg1)
 		 * (SSBS) feature.
 		 */
 		ssbs = (read_id_aa64pfr1_el1() >> ID_AA64PFR1_EL1_SSBS_SHIFT) &
-			ID_AA64PFR1_EL1_SSBS_MASK;
+		       ID_AA64PFR1_EL1_SSBS_MASK;
 
 		/*
 		 * If architectural SSBS is available on this PE, no firmware
@@ -109,7 +110,7 @@ static int32_t smccc_arch_features(u_register_t arg1)
 
 #endif /* __aarch64__ */
 
-	/* Fallthrough */
+		/* Fallthrough */
 
 	default:
 		return SMC_UNK;
@@ -135,8 +136,7 @@ static int32_t smccc_arch_id(u_register_t arg1)
  * bitmask is a 1:1 mapping to the register's fields.
  */
 #if ARCH_FEATURE_AVAILABILITY
-static uintptr_t smccc_arch_feature_availability(u_register_t reg,
-						 void *handle,
+static uintptr_t smccc_arch_feature_availability(u_register_t reg, void *handle,
 						 u_register_t flags)
 {
 	cpu_context_t *caller_context;
@@ -147,14 +147,16 @@ static uintptr_t smccc_arch_feature_availability(u_register_t reg,
 	/* check the caller security state */
 	if (is_caller_secure(flags)) {
 		caller_context = cm_get_context(SECURE);
-		caller_per_world_context = &per_world_context[CPU_CONTEXT_SECURE];
+		caller_per_world_context =
+			&per_world_context[CPU_CONTEXT_SECURE];
 	} else if (is_caller_non_secure(flags)) {
 		caller_context = cm_get_context(NON_SECURE);
 		caller_per_world_context = &per_world_context[CPU_CONTEXT_NS];
 	} else {
 #if ENABLE_RME
 		caller_context = cm_get_context(REALM);
-		caller_per_world_context = &per_world_context[CPU_CONTEXT_REALM];
+		caller_per_world_context =
+			&per_world_context[CPU_CONTEXT_REALM];
 #else /* !ENABLE_RME */
 		assert(0); /* shouldn't be possible */
 #endif /* ENABLE_RME */
@@ -164,9 +166,9 @@ static uintptr_t smccc_arch_feature_availability(u_register_t reg,
 
 	switch (reg) {
 	case SCR_EL3_OPCODE:
-		bitmask  = read_ctx_reg(state, CTX_SCR_EL3);
+		bitmask = read_ctx_reg(state, CTX_SCR_EL3);
 		bitmask &= ~SCR_EL3_IGNORED;
-		check    = bitmask & ~SCR_EL3_FEATS;
+		check = bitmask & ~SCR_EL3_FEATS;
 		bitmask &= SCR_EL3_FEATS;
 		bitmask ^= SCR_EL3_FLIPPED;
 		/* will only report 0 if neither is implemented */
@@ -174,23 +176,23 @@ static uintptr_t smccc_arch_feature_availability(u_register_t reg,
 			bitmask |= SCR_TRNDR_BIT;
 		break;
 	case CPTR_EL3_OPCODE:
-		bitmask  = caller_per_world_context->ctx_cptr_el3;
-		check    = bitmask & ~CPTR_EL3_FEATS;
+		bitmask = caller_per_world_context->ctx_cptr_el3;
+		check = bitmask & ~CPTR_EL3_FEATS;
 		bitmask &= CPTR_EL3_FEATS;
 		bitmask ^= CPTR_EL3_FLIPPED;
 		break;
 	case MDCR_EL3_OPCODE:
-		bitmask  = read_ctx_reg(state, CTX_MDCR_EL3);
+		bitmask = read_ctx_reg(state, CTX_MDCR_EL3);
 		bitmask &= ~MDCR_EL3_IGNORED;
-		check    = bitmask & ~MDCR_EL3_FEATS;
+		check = bitmask & ~MDCR_EL3_FEATS;
 		bitmask &= MDCR_EL3_FEATS;
 		bitmask ^= MDCR_EL3_FLIPPED;
 		break;
 #if ENABLE_FEAT_MPAM
 	case MPAM3_EL3_OPCODE:
-		bitmask  = caller_per_world_context->ctx_mpam3_el3;
+		bitmask = caller_per_world_context->ctx_mpam3_el3;
 		bitmask &= ~MPAM3_EL3_IGNORED;
-		check    = bitmask & ~MPAM3_EL3_FEATS;
+		check = bitmask & ~MPAM3_EL3_FEATS;
 		bitmask &= MPAM3_EL3_FEATS;
 		bitmask ^= MPAM3_EL3_FLIPPED;
 		break;
@@ -206,7 +208,8 @@ static uintptr_t smccc_arch_feature_availability(u_register_t reg,
 	 * bitmask macros are not updated.
 	 */
 	if (ENABLE_ASSERTIONS && check != 0) {
-		ERROR("Unexpected bits 0x%lx were set in register %lx!\n", check, reg);
+		ERROR("Unexpected bits 0x%lx were set in register %lx!\n",
+		      check, reg);
 		assert(0);
 	}
 
@@ -217,14 +220,10 @@ static uintptr_t smccc_arch_feature_availability(u_register_t reg,
 /*
  * Top-level Arm Architectural Service SMC handler.
  */
-static uintptr_t arm_arch_svc_smc_handler(uint32_t smc_fid,
-	u_register_t x1,
-	u_register_t x2,
-	u_register_t x3,
-	u_register_t x4,
-	void *cookie,
-	void *handle,
-	u_register_t flags)
+static uintptr_t arm_arch_svc_smc_handler(uint32_t smc_fid, u_register_t x1,
+					  u_register_t x2, u_register_t x3,
+					  u_register_t x4, void *cookie,
+					  void *handle, u_register_t flags)
 {
 	switch (smc_fid) {
 	case SMCCC_VERSION:
@@ -279,17 +278,11 @@ static uintptr_t arm_arch_svc_smc_handler(uint32_t smc_fid,
 #endif /* ARCH_FEATURE_AVAILABILITY */
 	default:
 		WARN("Unimplemented Arm Architecture Service Call: 0x%x \n",
-			smc_fid);
+		     smc_fid);
 		SMC_RET1(handle, SMC_UNK);
 	}
 }
 
 /* Register Standard Service Calls as runtime service */
-DECLARE_RT_SVC(
-		arm_arch_svc,
-		OEN_ARM_START,
-		OEN_ARM_END,
-		SMC_TYPE_FAST,
-		NULL,
-		arm_arch_svc_smc_handler
-);
+DECLARE_RT_SVC(arm_arch_svc, OEN_ARM_START, OEN_ARM_END, SMC_TYPE_FAST, NULL,
+	       arm_arch_svc_smc_handler);

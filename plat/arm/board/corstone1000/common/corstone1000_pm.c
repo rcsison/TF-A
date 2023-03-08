@@ -1,14 +1,15 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <lib/psci/psci.h>
 #include <plat/arm/common/plat_arm.h>
-#include <platform_def.h>
 #include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <drivers/arm/gicv2.h>
+#include <lib/psci/psci.h>
 /*******************************************************************************
  * Export the platform handlers via plat_arm_psci_pm_ops. The ARM Standard
  * platform layer will take care of registering the handlers with PSCI.
@@ -16,9 +17,10 @@
 
 static void corstone1000_system_reset(void)
 {
-
-	uint32_t volatile * const watchdog_ctrl_reg = (uint32_t *) SECURE_WATCHDOG_ADDR_CTRL_REG;
-	uint32_t volatile * const watchdog_val_reg = (uint32_t *) SECURE_WATCHDOG_ADDR_VAL_REG;
+	uint32_t volatile *const watchdog_ctrl_reg =
+		(uint32_t *)SECURE_WATCHDOG_ADDR_CTRL_REG;
+	uint32_t volatile *const watchdog_val_reg =
+		(uint32_t *)SECURE_WATCHDOG_ADDR_VAL_REG;
 
 	/*
 	 * Disable GIC CPU interface to prevent pending interrupt
@@ -40,7 +42,8 @@ int corstone1000_validate_ns_entrypoint(uintptr_t entrypoint)
 	 * Check if the non secure entrypoint lies within the non
 	 * secure DRAM.
 	 */
-	if ((entrypoint >= ARM_NS_DRAM1_BASE) && (entrypoint < (ARM_NS_DRAM1_BASE + ARM_NS_DRAM1_SIZE))) {
+	if ((entrypoint >= ARM_NS_DRAM1_BASE) &&
+	    (entrypoint < (ARM_NS_DRAM1_BASE + ARM_NS_DRAM1_SIZE))) {
 		return PSCI_E_SUCCESS;
 	}
 	return PSCI_E_INVALID_ADDRESS;
@@ -49,13 +52,15 @@ int corstone1000_validate_ns_entrypoint(uintptr_t entrypoint)
 int corstone1000_pwr_domain_on(u_register_t mpidr)
 {
 	int core_index = plat_core_pos_by_mpidr(mpidr);
-	uint64_t *secondary_core_hold_base = (uint64_t *)CORSTONE1000_SECONDARY_CORE_HOLD_BASE;
+	uint64_t *secondary_core_hold_base =
+		(uint64_t *)CORSTONE1000_SECONDARY_CORE_HOLD_BASE;
 
 	/* Validate the core index */
 	if (core_index < 0 || core_index > PLATFORM_CORE_COUNT) {
 		return PSCI_E_INVALID_PARAMS;
 	}
-	secondary_core_hold_base[core_index] = CORSTONE1000_SECONDARY_CORE_STATE_GO;
+	secondary_core_hold_base[core_index] =
+		CORSTONE1000_SECONDARY_CORE_STATE_GO;
 	dsbish();
 	sev();
 

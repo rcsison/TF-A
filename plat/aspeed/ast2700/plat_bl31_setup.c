@@ -5,6 +5,10 @@
  */
 
 #include <errno.h>
+
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <arch.h>
 #include <common/debug.h>
 #include <common/desc_image_load.h>
@@ -13,8 +17,6 @@
 #include <drivers/ti/uart/uart_16550.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 
 static console_t console;
 
@@ -38,14 +40,10 @@ static const gicv3_driver_data_t plat_gic_data = {
 };
 
 static const mmap_region_t plat_mmap[] = {
-	MAP_REGION_FLAT(GICD_BASE, GICD_SIZE,
-			MT_DEVICE | MT_RW | MT_SECURE),
-	MAP_REGION_FLAT(GICR_BASE, GICR_SIZE,
-			MT_DEVICE | MT_RW | MT_SECURE),
-	MAP_REGION_FLAT(UART_BASE, PAGE_SIZE,
-			MT_DEVICE | MT_RW | MT_SECURE),
-	MAP_REGION_FLAT(SCU_CPU_BASE, PAGE_SIZE,
-			MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(GICD_BASE, GICD_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(GICR_BASE, GICR_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(UART_BASE, PAGE_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(SCU_CPU_BASE, PAGE_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
 	{ 0 }
 };
 
@@ -55,7 +53,8 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	console_16550_register(CONSOLE_UART_BASE, CONSOLE_UART_CLKIN_HZ,
 			       CONSOLE_UART_BAUDRATE, &console);
 
-	console_set_scope(&console, CONSOLE_FLAG_BOOT | CONSOLE_FLAG_RUNTIME | CONSOLE_FLAG_CRASH);
+	console_set_scope(&console, CONSOLE_FLAG_BOOT | CONSOLE_FLAG_RUNTIME |
+					    CONSOLE_FLAG_CRASH);
 
 	SET_PARAM_HEAD(&bl32_ep_info, PARAM_EP, VERSION_2, 0);
 	bl32_ep_info.pc = BL32_BASE;
@@ -63,18 +62,17 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 
 	SET_PARAM_HEAD(&bl33_ep_info, PARAM_EP, VERSION_2, 0);
 	bl33_ep_info.pc = mmio_read_64(SCU_CPU_SMP_EP0);
-	bl33_ep_info.spsr = SPSR_64(MODE_EL2, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS);
+	bl33_ep_info.spsr =
+		SPSR_64(MODE_EL2, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS);
 	SET_SECURITY_STATE(bl33_ep_info.h.attr, NON_SECURE);
 }
 
 void bl31_plat_arch_setup(void)
 {
-	mmap_add_region(BL_CODE_BASE, BL_CODE_BASE,
-			BL_CODE_END - BL_CODE_BASE,
+	mmap_add_region(BL_CODE_BASE, BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE,
 			MT_CODE | MT_SECURE);
 
-	mmap_add_region(BL_CODE_END, BL_CODE_END,
-			BL_END - BL_CODE_END,
+	mmap_add_region(BL_CODE_END, BL_CODE_END, BL_END - BL_CODE_END,
 			MT_RW_DATA | MT_SECURE);
 
 #if USE_COHERENT_MEM
@@ -83,8 +81,7 @@ void bl31_plat_arch_setup(void)
 			MT_DEVICE | MT_RW | MT_SECURE);
 #endif
 
-	mmap_add_region(BL32_BASE, BL32_BASE, BL32_SIZE,
-			MT_MEMORY | MT_RW);
+	mmap_add_region(BL32_BASE, BL32_BASE, BL32_SIZE, MT_MEMORY | MT_RW);
 
 	mmap_add(plat_mmap);
 
@@ -127,13 +124,13 @@ entry_point_info_t *bl31_plat_get_next_image_ep_info(uint32_t type)
 union plat_pll_reg {
 	uint32_t w;
 	struct {
-		uint16_t m : 13;		/* bit[12:0]	*/
-		uint8_t n : 6;			/* bit[18:13]	*/
-		uint8_t p : 4;			/* bit[22:19]	*/
-		uint8_t off : 1;		/* bit[23]	*/
-		uint8_t bypass : 1;		/* bit[24]	*/
-		uint8_t reset : 1;		/* bit[25]	*/
-		uint8_t reserved : 6;		/* bit[31:26]	*/
+		uint16_t m : 13; /* bit[12:0]	*/
+		uint8_t n : 6; /* bit[18:13]	*/
+		uint8_t p : 4; /* bit[22:19]	*/
+		uint8_t off : 1; /* bit[23]	*/
+		uint8_t bypass : 1; /* bit[24]	*/
+		uint8_t reset : 1; /* bit[25]	*/
+		uint8_t reserved : 6; /* bit[31:26]	*/
 	} b;
 };
 
@@ -158,8 +155,10 @@ static uint32_t plat_get_pll_rate(int pll_idx)
 		return -EINVAL;
 	}
 
-	if (pll_idx == PLAT_CLK_HPLL && ((mmio_read_32(SCU_CPU_HW_STRAP1) & GENMASK(3, 2)) != 0U)) {
-		switch ((mmio_read_32(SCU_CPU_HW_STRAP1) & GENMASK(3, 2)) >> 2) {
+	if (pll_idx == PLAT_CLK_HPLL &&
+	    ((mmio_read_32(SCU_CPU_HW_STRAP1) & GENMASK(3, 2)) != 0U)) {
+		switch ((mmio_read_32(SCU_CPU_HW_STRAP1) & GENMASK(3, 2)) >>
+			2) {
 		case 1U:
 			rate = 1900000000;
 			break;
@@ -181,7 +180,8 @@ static uint32_t plat_get_pll_rate(int pll_idx)
 				div = (pll_reg.b.p + 1);
 			} else {
 				/* F = 25Mhz * [(M + 2) / 2 * (n + 1)] / (p + 1) */
-				mul = (pll_reg.b.m + 1) / ((pll_reg.b.n + 1) * 2);
+				mul = (pll_reg.b.m + 1) /
+				      ((pll_reg.b.n + 1) * 2);
 				div = (pll_reg.b.p + 1);
 			}
 		}

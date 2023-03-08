@@ -1,16 +1,18 @@
 /*
- * Copyright (c) 2018-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <arch.h>
-#include <arch_helpers.h>
 #include <assert.h>
 #include <errno.h>
-#include <lib/xlat_tables/xlat_tables_v2.h>
-#include <platform_def.h>
+
 #include <plat/common/platform.h>
+#include <platform_def.h>
+
+#include <arch.h>
+#include <arch_helpers.h>
+#include <lib/xlat_tables/xlat_tables_v2.h>
 #include <services/spm_mm_partition.h>
 #include <services/spm_mm_svc.h>
 
@@ -32,12 +34,13 @@ static unsigned int smc_attr_to_mmap_attr(unsigned int attributes)
 {
 	unsigned int tf_attr = 0U;
 
-	unsigned int access = (attributes & MM_SP_MEMORY_ATTRIBUTES_ACCESS_MASK)
-			      >> MM_SP_MEMORY_ATTRIBUTES_ACCESS_SHIFT;
+	unsigned int access =
+		(attributes & MM_SP_MEMORY_ATTRIBUTES_ACCESS_MASK) >>
+		MM_SP_MEMORY_ATTRIBUTES_ACCESS_SHIFT;
 
 	if (access == MM_SP_MEMORY_ATTRIBUTES_ACCESS_RW) {
 		tf_attr |= MT_RW | MT_USER;
-	} else if (access ==  MM_SP_MEMORY_ATTRIBUTES_ACCESS_RO) {
+	} else if (access == MM_SP_MEMORY_ATTRIBUTES_ACCESS_RO) {
 		tf_attr |= MT_RO | MT_USER;
 	} else {
 		/* Other values are reserved. */
@@ -94,8 +97,8 @@ int32_t spm_memory_attributes_get_smc_handler(sp_context_t *sp_ctx,
 
 	spin_lock(&mem_attr_smc_lock);
 
-	int rc = xlat_get_mem_attributes_ctx(sp_ctx->xlat_ctx_handle,
-				     base_va, &attributes);
+	int rc = xlat_get_mem_attributes_ctx(sp_ctx->xlat_ctx_handle, base_va,
+					     &attributes);
 
 	spin_unlock(&mem_attr_smc_lock);
 
@@ -103,7 +106,7 @@ int32_t spm_memory_attributes_get_smc_handler(sp_context_t *sp_ctx,
 	assert((rc == 0) || (rc == -EINVAL));
 
 	if (rc == 0) {
-		return (int32_t) smc_mmap_to_smc_attr(attributes);
+		return (int32_t)smc_mmap_to_smc_attr(attributes);
 	} else {
 		return SPM_MM_INVALID_PARAMETER;
 	}
@@ -114,19 +117,19 @@ int spm_memory_attributes_set_smc_handler(sp_context_t *sp_ctx,
 					  u_register_t pages_count,
 					  u_register_t smc_attributes)
 {
-	uintptr_t base_va = (uintptr_t) page_address;
-	size_t size = (size_t) (pages_count * PAGE_SIZE);
-	uint32_t attributes = (uint32_t) smc_attributes;
+	uintptr_t base_va = (uintptr_t)page_address;
+	size_t size = (size_t)(pages_count * PAGE_SIZE);
+	uint32_t attributes = (uint32_t)smc_attributes;
 
 	INFO("  Start address  : 0x%lx\n", base_va);
-	INFO("  Number of pages: %i (%zi bytes)\n", (int) pages_count, size);
+	INFO("  Number of pages: %i (%zi bytes)\n", (int)pages_count, size);
 	INFO("  Attributes     : 0x%x\n", attributes);
 
 	spin_lock(&mem_attr_smc_lock);
 
-	int ret = xlat_change_mem_attributes_ctx(sp_ctx->xlat_ctx_handle,
-					base_va, size,
-					smc_attr_to_mmap_attr(attributes));
+	int ret = xlat_change_mem_attributes_ctx(
+		sp_ctx->xlat_ctx_handle, base_va, size,
+		smc_attr_to_mmap_attr(attributes));
 
 	spin_unlock(&mem_attr_smc_lock);
 

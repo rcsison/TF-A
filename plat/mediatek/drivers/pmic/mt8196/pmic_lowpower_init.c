@@ -12,17 +12,13 @@
 #include <drivers/spmi/spmi_common.h>
 #include <lib/mtk_init/mtk_init.h>
 
-#define MASTER_ID		SPMI_MASTER_1
+#define MASTER_ID SPMI_MASTER_1
 
 struct spmi_device *lowpower_sdev[SPMI_MAX_SLAVE_ID];
 
 static const uint8_t lowpower_slvid_arr[] = {
-	MT6363_SLAVE,
-	MT6373_SLAVE,
-	MT6316_S6_SLAVE,
-	MT6316_S7_SLAVE,
-	MT6316_S8_SLAVE,
-	MT6316_S15_SLAVE,
+	MT6363_SLAVE,	 MT6373_SLAVE,	  MT6316_S6_SLAVE,
+	MT6316_S7_SLAVE, MT6316_S8_SLAVE, MT6316_S15_SLAVE,
 };
 
 static int pmic_lowpower_init(void)
@@ -65,8 +61,10 @@ static int pmic_lowpower_init(void)
 	PMIC_LDO_SET_LP(MT6373, VUSB, HW2, true, OP_MODE_LP, HW_LP);
 
 	/* MT6316 Deep idle, SODI3 */
-	PMIC_SLVID_BUCK_SET_LP(MT6316, S8, VBUCK1, HW2, true, OP_MODE_LP, HW_LP);
-	PMIC_SLVID_BUCK_SET_LP(MT6316, S6, VBUCK3, HW2, true, OP_MODE_LP, HW_ONLV);
+	PMIC_SLVID_BUCK_SET_LP(MT6316, S8, VBUCK1, HW2, true, OP_MODE_LP,
+			       HW_LP);
+	PMIC_SLVID_BUCK_SET_LP(MT6316, S6, VBUCK3, HW2, true, OP_MODE_LP,
+			       HW_ONLV);
 	return 0;
 }
 

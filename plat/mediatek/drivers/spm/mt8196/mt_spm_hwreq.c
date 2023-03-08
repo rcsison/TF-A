@@ -4,46 +4,46 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-#include <lib/mmio.h>
 #include <platform_def.h>
 
+#include <common/debug.h>
+#include <lib/mmio.h>
 #include <mt_spm_hwreq.h>
 #include <mt_spm_reg.h>
 
 /* Ddren, apsrc and emi resource have become hw resource_req.
  * So we don't need to use HW CG for request resource.
  */
-#define SPM_HWCG_DDREN_PWR_MB		0
-#define SPM_HWCG_DDREN_PWR_MSB_MB	0
-#define SPM_HWCG_DDREN_MODULE_BUSY_MB	0
+#define SPM_HWCG_DDREN_PWR_MB 0
+#define SPM_HWCG_DDREN_PWR_MSB_MB 0
+#define SPM_HWCG_DDREN_MODULE_BUSY_MB 0
 
 /* VRF18 */
-#define SPM_HWCG_VRF18_PWR_MB		0
-#define SPM_HWCG_VRF18_PWR_MSB_MB	0
-#define SPM_HWCG_VRF18_MODULE_BUSY_MB	0
+#define SPM_HWCG_VRF18_PWR_MB 0
+#define SPM_HWCG_VRF18_PWR_MSB_MB 0
+#define SPM_HWCG_VRF18_MODULE_BUSY_MB 0
 
 /* INFRA */
-#define SPM_HWCG_INFRA_PWR_MB		SPM_HWCG_VRF18_PWR_MB
-#define SPM_HWCG_INFRA_PWR_MSB_MB	SPM_HWCG_VRF18_PWR_MSB_MB
-#define SPM_HWCG_INFRA_MODULE_BUSY_MB	0
+#define SPM_HWCG_INFRA_PWR_MB SPM_HWCG_VRF18_PWR_MB
+#define SPM_HWCG_INFRA_PWR_MSB_MB SPM_HWCG_VRF18_PWR_MSB_MB
+#define SPM_HWCG_INFRA_MODULE_BUSY_MB 0
 
 /* PMIC */
-#define SPM_HWCG_PMIC_PWR_MB		SPM_HWCG_VRF18_PWR_MB
-#define SPM_HWCG_PMIC_PWR_MSB_MB	SPM_HWCG_VRF18_PWR_MSB_MB
-#define SPM_HWCG_PMIC_MODULE_BUSY_MB	0
+#define SPM_HWCG_PMIC_PWR_MB SPM_HWCG_VRF18_PWR_MB
+#define SPM_HWCG_PMIC_PWR_MSB_MB SPM_HWCG_VRF18_PWR_MSB_MB
+#define SPM_HWCG_PMIC_MODULE_BUSY_MB 0
 
 /* F26M */
-#define SPM_HWCG_F26M_PWR_MB		SPM_HWCG_PMIC_PWR_MB
-#define SPM_HWCG_F26M_PWR_MSB_MB	SPM_HWCG_PMIC_PWR_MSB_MB
-#define SPM_HWCG_F26M_MODULE_BUSY_MB	0
+#define SPM_HWCG_F26M_PWR_MB SPM_HWCG_PMIC_PWR_MB
+#define SPM_HWCG_F26M_PWR_MSB_MB SPM_HWCG_PMIC_PWR_MSB_MB
+#define SPM_HWCG_F26M_MODULE_BUSY_MB 0
 
 /* VCORE */
-#define SPM_HWCG_VCORE_PWR_MB		SPM_HWCG_F26M_PWR_MB
-#define SPM_HWCG_VCORE_PWR_MSB_MB	SPM_HWCG_F26M_PWR_MSB_MB
-#define SPM_HWCG_VCORE_MODULE_BUSY_MB	SPM_HWCG_F26M_MODULE_BUSY_MB
+#define SPM_HWCG_VCORE_PWR_MB SPM_HWCG_F26M_PWR_MB
+#define SPM_HWCG_VCORE_PWR_MSB_MB SPM_HWCG_F26M_PWR_MSB_MB
+#define SPM_HWCG_VCORE_MODULE_BUSY_MB SPM_HWCG_F26M_MODULE_BUSY_MB
 
-#define INFRA_SW_CG_MB			0
+#define INFRA_SW_CG_MB 0
 
 struct spm_hwcg_info {
 	uint32_t pwr;
@@ -51,33 +51,37 @@ struct spm_hwcg_info {
 	uint32_t module_busy;
 };
 
-#define HWCG_INFO_INIT(_info) ({ \
-	_info.pwr = _info.pwr_msb = _info.module_busy = 0; })
+#define HWCG_INFO_INIT(_info) \
+	({ _info.pwr = _info.pwr_msb = _info.module_busy = 0; })
 
-#define DECLARE_HWCG_REG(_name_, _info) ({ \
-	_info.pwr = REG_PWR_STATUS_##_name_##_REQ_MASK; \
-	_info.pwr_msb = REG_PWR_STATUS_MSB_##_name_##_REQ_MASK; \
-	_info.module_busy = REG_MODULE_BUSY_##_name_##_REQ_MASK; })
+#define DECLARE_HWCG_REG(_name_, _info)                                  \
+	({                                                               \
+		_info.pwr = REG_PWR_STATUS_##_name_##_REQ_MASK;          \
+		_info.pwr_msb = REG_PWR_STATUS_MSB_##_name_##_REQ_MASK;  \
+		_info.module_busy = REG_MODULE_BUSY_##_name_##_REQ_MASK; \
+	})
 
-#define DECLARE_HWCG_DEFAULT(_name_, _info) ({ \
-	_info.pwr = SPM_HWCG_##_name_##_PWR_MB; \
-	_info.pwr_msb = SPM_HWCG_##_name_##_PWR_MSB_MB; \
-	_info.module_busy = SPM_HWCG_##_name_##_MODULE_BUSY_MB; })
+#define DECLARE_HWCG_DEFAULT(_name_, _info)                             \
+	({                                                              \
+		_info.pwr = SPM_HWCG_##_name_##_PWR_MB;                 \
+		_info.pwr_msb = SPM_HWCG_##_name_##_PWR_MSB_MB;         \
+		_info.module_busy = SPM_HWCG_##_name_##_MODULE_BUSY_MB; \
+	})
 
-#define PERI_REQ_EN_INFO_INIT(_info) ({_info.req_en = 0; })
+#define PERI_REQ_EN_INFO_INIT(_info) ({ _info.req_en = 0; })
 
-#define PERI_REQ_STA_INFO_INIT(_info) ({_info.req_sta = 0; })
+#define PERI_REQ_STA_INFO_INIT(_info) ({ _info.req_sta = 0; })
 
-#define DECLARE_PERI_REQ_EN_REG(_offset, _info) ({ \
-	_info.req_en = REG_PERI_REQ_EN(_offset); })
+#define DECLARE_PERI_REQ_EN_REG(_offset, _info) \
+	({ _info.req_en = REG_PERI_REQ_EN(_offset); })
 
-#define DECLARE_PERI_REQ_STA_REG(_offset, _info) ({ \
-	_info.req_sta = REG_PERI_REQ_STA(_offset); })
+#define DECLARE_PERI_REQ_STA_REG(_offset, _info) \
+	({ _info.req_sta = REG_PERI_REQ_STA(_offset); })
 
-#define DECLARE_PERI_REQ_DEFAULT(_name_, _info) ({ \
-	_info.req_en = PERI_REQ_##_name_##_MB; })
+#define DECLARE_PERI_REQ_DEFAULT(_name_, _info) \
+	({ _info.req_en = PERI_REQ_##_name_##_MB; })
 
-#define PERI_REQ_EN_MASK		0x3FFFFF
+#define PERI_REQ_EN_MASK 0x3FFFFF
 
 static uint32_t spm_hwcg_index2res(uint32_t idx)
 {
@@ -134,8 +138,8 @@ static uint32_t spm_hwcg_ctrl_get(struct spm_hwcg_info *info,
 }
 
 static void __spm_hwcg_ctrl(struct spm_hwcg_info *info,
-			    enum spm_hwcg_setting type,
-			    uint32_t is_set, uint32_t val)
+			    enum spm_hwcg_setting type, uint32_t is_set,
+			    uint32_t val)
 {
 	uint32_t reg;
 
@@ -150,8 +154,8 @@ static void __spm_hwcg_ctrl(struct spm_hwcg_info *info,
 		mmio_clrbits_32(reg, val);
 }
 
-void spm_hwcg_ctrl(uint32_t res, enum spm_hwcg_setting type,
-		   uint32_t is_set, uint32_t val)
+void spm_hwcg_ctrl(uint32_t res, enum spm_hwcg_setting type, uint32_t is_set,
+		   uint32_t val)
 {
 	struct spm_hwcg_info info;
 
@@ -259,8 +263,7 @@ uint32_t spm_hwcg_get_status(uint32_t idx, enum spm_hwcg_setting type)
 }
 
 int spm_hwcg_get_setting(uint32_t res, enum spm_hwcg_sta_type sta_type,
-			 enum spm_hwcg_setting type,
-			 struct spm_hwcg_sta *sta)
+			 enum spm_hwcg_setting type, struct spm_hwcg_sta *sta)
 {
 	int ret = 0;
 
@@ -282,8 +285,7 @@ int spm_hwcg_get_setting(uint32_t res, enum spm_hwcg_sta_type sta_type,
 	return ret;
 }
 
-int spm_hwcg_get_setting_by_index(uint32_t idx,
-				  enum spm_hwcg_sta_type sta_type,
+int spm_hwcg_get_setting_by_index(uint32_t idx, enum spm_hwcg_sta_type sta_type,
 				  enum spm_hwcg_setting type,
 				  struct spm_hwcg_sta *sta)
 {
@@ -326,7 +328,7 @@ int spm_hwcg_name(uint32_t idex, char *name, size_t sz)
 	if (ret < 0)
 		ret = -1;
 
-	name[sz-1] = '\0';
+	name[sz - 1] = '\0';
 
 	return ret;
 }
@@ -339,87 +341,71 @@ static void spm_infra_swcg_init(void)
 static void spm_hwcg_init(void)
 {
 	/* HW CG for ddren, apsrc, emi resource req */
-	mmio_write_32(REG_PWR_STATUS_DDREN_REQ_MASK,
-		      ~SPM_HWCG_DDREN_PWR_MB);
+	mmio_write_32(REG_PWR_STATUS_DDREN_REQ_MASK, ~SPM_HWCG_DDREN_PWR_MB);
 	mmio_write_32(REG_PWR_STATUS_MSB_DDREN_REQ_MASK,
 		      ~SPM_HWCG_DDREN_PWR_MSB_MB);
 	mmio_write_32(REG_MODULE_BUSY_DDREN_REQ_MASK,
 		      ~SPM_HWCG_DDREN_MODULE_BUSY_MB);
 
 	/* HW CG for vrf18 resource req */
-	mmio_write_32(REG_PWR_STATUS_VRF18_REQ_MASK,
-		      ~SPM_HWCG_VRF18_PWR_MB);
+	mmio_write_32(REG_PWR_STATUS_VRF18_REQ_MASK, ~SPM_HWCG_VRF18_PWR_MB);
 	mmio_write_32(REG_PWR_STATUS_MSB_VRF18_REQ_MASK,
 		      ~SPM_HWCG_VRF18_PWR_MSB_MB);
 	mmio_write_32(REG_MODULE_BUSY_VRF18_REQ_MASK,
 		      ~SPM_HWCG_VRF18_MODULE_BUSY_MB);
 
 	/* HW CG for infra resource req */
-	mmio_write_32(REG_PWR_STATUS_INFRA_REQ_MASK,
-		      ~SPM_HWCG_INFRA_PWR_MB);
+	mmio_write_32(REG_PWR_STATUS_INFRA_REQ_MASK, ~SPM_HWCG_INFRA_PWR_MB);
 	mmio_write_32(REG_PWR_STATUS_MSB_INFRA_REQ_MASK,
 		      ~SPM_HWCG_INFRA_PWR_MSB_MB);
 	mmio_write_32(REG_MODULE_BUSY_INFRA_REQ_MASK,
 		      ~SPM_HWCG_INFRA_MODULE_BUSY_MB);
 
 	/* HW CG for pmic resource req */
-	mmio_write_32(REG_PWR_STATUS_PMIC_REQ_MASK,
-		      ~SPM_HWCG_PMIC_PWR_MB);
+	mmio_write_32(REG_PWR_STATUS_PMIC_REQ_MASK, ~SPM_HWCG_PMIC_PWR_MB);
 	mmio_write_32(REG_PWR_STATUS_MSB_PMIC_REQ_MASK,
 		      ~SPM_HWCG_PMIC_PWR_MSB_MB);
 	mmio_write_32(REG_MODULE_BUSY_PMIC_REQ_MASK,
 		      ~SPM_HWCG_PMIC_MODULE_BUSY_MB);
 
 	/* HW CG for f26m resource req */
-	mmio_write_32(REG_PWR_STATUS_F26M_REQ_MASK,
-		      ~SPM_HWCG_F26M_PWR_MB);
+	mmio_write_32(REG_PWR_STATUS_F26M_REQ_MASK, ~SPM_HWCG_F26M_PWR_MB);
 	mmio_write_32(REG_PWR_STATUS_MSB_F26M_REQ_MASK,
 		      ~SPM_HWCG_F26M_PWR_MSB_MB);
 	mmio_write_32(REG_MODULE_BUSY_F26M_REQ_MASK,
 		      ~SPM_HWCG_F26M_MODULE_BUSY_MB);
 
 	/* HW CG for vcore resource req */
-	mmio_write_32(REG_PWR_STATUS_VCORE_REQ_MASK,
-		      ~SPM_HWCG_VCORE_PWR_MB);
+	mmio_write_32(REG_PWR_STATUS_VCORE_REQ_MASK, ~SPM_HWCG_VCORE_PWR_MB);
 	mmio_write_32(REG_PWR_STATUS_MSB_VCORE_REQ_MASK,
 		      ~SPM_HWCG_VCORE_PWR_MSB_MB);
 	mmio_write_32(REG_MODULE_BUSY_VCORE_REQ_MASK,
 		      ~SPM_HWCG_VCORE_MODULE_BUSY_MB);
 }
 
-#define PERI_CG(ofs)		(PERICFG_AO_BASE + 0x10 + (0x4 * (ofs)))
-#define PERI_REQ_DEFAULT_MB	(BIT(PERI_REQ_EN_FLASHIF) | \
-				 BIT(PERI_REQ_EN_AP_DMA) | \
-				 BIT(PERI_REQ_EN_UART1) | \
-				 BIT(PERI_REQ_EN_UART2) | \
-				 BIT(PERI_REQ_EN_UART4) | \
-				 BIT(PERI_REQ_EN_UART5) | \
-				 BIT(PERI_REQ_EN_PWM) | \
-				 BIT(PERI_REQ_EN_SPI0) | \
-				 BIT(PERI_REQ_EN_SPI0_INCR16) | \
-				 BIT(PERI_REQ_EN_SPI1) | \
-				 BIT(PERI_REQ_EN_SPI2) | \
-				 BIT(PERI_REQ_EN_SPI3) | \
-				 BIT(PERI_REQ_EN_SPI4) | \
-				 BIT(PERI_REQ_EN_SPI5) | \
-				 BIT(PERI_REQ_EN_SPI6) | \
-				 BIT(PERI_REQ_EN_SPI7) | \
-				 BIT(PERI_REQ_EN_IMP_IIC))
+#define PERI_CG(ofs) (PERICFG_AO_BASE + 0x10 + (0x4 * (ofs)))
+#define PERI_REQ_DEFAULT_MB                                     \
+	(BIT(PERI_REQ_EN_FLASHIF) | BIT(PERI_REQ_EN_AP_DMA) |   \
+	 BIT(PERI_REQ_EN_UART1) | BIT(PERI_REQ_EN_UART2) |      \
+	 BIT(PERI_REQ_EN_UART4) | BIT(PERI_REQ_EN_UART5) |      \
+	 BIT(PERI_REQ_EN_PWM) | BIT(PERI_REQ_EN_SPI0) |         \
+	 BIT(PERI_REQ_EN_SPI0_INCR16) | BIT(PERI_REQ_EN_SPI1) | \
+	 BIT(PERI_REQ_EN_SPI2) | BIT(PERI_REQ_EN_SPI3) |        \
+	 BIT(PERI_REQ_EN_SPI4) | BIT(PERI_REQ_EN_SPI5) |        \
+	 BIT(PERI_REQ_EN_SPI6) | BIT(PERI_REQ_EN_SPI7) |        \
+	 BIT(PERI_REQ_EN_IMP_IIC))
 
 /* For MSDC reqesut WA: PERI_REQ_EN_RSV_FOR_MSDC */
-#define PERI_REQ_APSRC_MB		(PERI_REQ_DEFAULT_MB | \
-					 BIT(PERI_REQ_EN_RSV_FOR_MSDC))
+#define PERI_REQ_APSRC_MB (PERI_REQ_DEFAULT_MB | BIT(PERI_REQ_EN_RSV_FOR_MSDC))
 
-#define PERI_REQ_DDREN_MB		(PERI_REQ_DEFAULT_MB | \
-					 BIT(PERI_REQ_EN_USB) | \
-					 BIT(PERI_REQ_EN_UFS0) | \
-					 BIT(PERI_REQ_EN_PEXTP1) | \
-					 BIT(PERI_REQ_EN_PEXTP0) | \
-					 BIT(PERI_REQ_EN_PERI_BUS_TRAFFIC))
-#define PERI_REQ_EMI_MB		(PERI_REQ_DEFAULT_MB)
-#define PERI_REQ_INFRA_MB	(PERI_REQ_DEFAULT_MB)
-#define PERI_REQ_SYSPLL_MB	(PERI_REQ_DEFAULT_MB)
-#define PERI_REQ_F26M_MB	(PERI_REQ_DEFAULT_MB)
+#define PERI_REQ_DDREN_MB                                                     \
+	(PERI_REQ_DEFAULT_MB | BIT(PERI_REQ_EN_USB) | BIT(PERI_REQ_EN_UFS0) | \
+	 BIT(PERI_REQ_EN_PEXTP1) | BIT(PERI_REQ_EN_PEXTP0) |                  \
+	 BIT(PERI_REQ_EN_PERI_BUS_TRAFFIC))
+#define PERI_REQ_EMI_MB (PERI_REQ_DEFAULT_MB)
+#define PERI_REQ_INFRA_MB (PERI_REQ_DEFAULT_MB)
+#define PERI_REQ_SYSPLL_MB (PERI_REQ_DEFAULT_MB)
+#define PERI_REQ_F26M_MB (PERI_REQ_DEFAULT_MB)
 
 uint32_t spm_peri_req_get_status(uint32_t idx, enum spm_peri_req_status type)
 {
@@ -506,14 +492,13 @@ int spm_peri_req_name(uint32_t idex, char *name, size_t sz)
 	if (ret < 0)
 		ret = -1;
 
-	name[sz-1] = '\0';
+	name[sz - 1] = '\0';
 
 	return ret;
 }
 
 uint32_t spm_peri_req_get_status_raw(enum spm_peri_req_status_raw type,
-				     uint32_t idx,
-				     char *name, size_t sz)
+				     uint32_t idx, char *name, size_t sz)
 {
 	return 0;
 }
@@ -570,8 +555,7 @@ static uint32_t spm_peri_req_mask_get(uint32_t res)
 	return raw_val;
 }
 
-int spm_peri_req_get_setting(uint32_t res,
-			     enum spm_peri_req_sta_type sta_type,
+int spm_peri_req_get_setting(uint32_t res, enum spm_peri_req_sta_type sta_type,
 			     struct spm_peri_req_sta *sta)
 {
 	int ret = 0;
@@ -624,7 +608,6 @@ static uint32_t spm_peri_req_index2res(uint32_t idx)
 		res = 0;
 	}
 	return res;
-
 }
 
 int spm_peri_req_get_setting_by_index(uint32_t idx,
@@ -636,8 +619,8 @@ int spm_peri_req_get_setting_by_index(uint32_t idx,
 	return spm_peri_req_get_setting(res, sta_type, sta);
 }
 
-static void __spm_peri_req_ctrl(struct spm_peri_req_info *info,
-				uint32_t is_set, uint32_t val)
+static void __spm_peri_req_ctrl(struct spm_peri_req_info *info, uint32_t is_set,
+				uint32_t val)
 {
 	uint32_t raw_val, reg;
 
@@ -656,8 +639,7 @@ static void __spm_peri_req_ctrl(struct spm_peri_req_info *info,
 	mmio_write_32(reg, raw_val);
 }
 
-void spm_peri_req_ctrl(uint32_t res,
-		       uint32_t is_set, uint32_t val)
+void spm_peri_req_ctrl(uint32_t res, uint32_t is_set, uint32_t val)
 {
 	struct spm_peri_req_info info;
 
@@ -680,8 +662,7 @@ void spm_peri_req_ctrl(uint32_t res,
 		__spm_peri_req_ctrl(&info, is_set, val);
 }
 
-void spm_peri_req_ctrl_by_index(uint32_t idx,
-				uint32_t is_set, uint32_t val)
+void spm_peri_req_ctrl_by_index(uint32_t idx, uint32_t is_set, uint32_t val)
 {
 	uint32_t res = spm_peri_req_index2res(idx);
 

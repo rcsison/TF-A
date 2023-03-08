@@ -19,13 +19,18 @@
 #define UPWR_SG_BUSY(sg) ((sg_busy & (1U << (sg))) == 1U)
 
 /* install user callback for the Service Group */
-#define UPWR_USR_CALLB(sg, cb) { user_callback[(sg)] = (cb); }
+#define UPWR_USR_CALLB(sg, cb)              \
+	{                                   \
+		user_callback[(sg)] = (cb); \
+	}
 
 /* fills up common message header info */
-#define UPWR_MSG_HDR(hdr, sg, fn)   {		\
-	(hdr).domain   = (uint32_t)pwr_domain;	\
-	(hdr).srvgrp   = (sg);			\
-	(hdr).function = (fn); }
+#define UPWR_MSG_HDR(hdr, sg, fn)                    \
+	{                                            \
+		(hdr).domain = (uint32_t)pwr_domain; \
+		(hdr).srvgrp = (sg);                 \
+		(hdr).function = (fn);               \
+	}
 
 /* ---------------------------------------------------------------
  * Common Data Structures
@@ -38,8 +43,9 @@ static upwr_code_vers_t fw_ram_version;
 static uint32_t fw_launch_option;
 
 /* shared memory buffers */
-#define UPWR_API_BUFFER_SIZE	(MAX_SG_EXCEPT_MEM_SIZE + \
-				 MAX_SG_PWRMGMT_MEM_SIZE + MAX_SG_VOLTM_MEM_SIZE)
+#define UPWR_API_BUFFER_SIZE                                \
+	(MAX_SG_EXCEPT_MEM_SIZE + MAX_SG_PWRMGMT_MEM_SIZE + \
+	 MAX_SG_VOLTM_MEM_SIZE)
 
 /* service group shared mem buffer pointers */
 static void *sh_buffer[UPWR_SG_COUNT];
@@ -55,7 +61,7 @@ static UPWR_RX_CALLB_FUNC_T sgrp_callback[UPWR_SG_COUNT];
 
 /* request data structures for each service group */
 /* message waiting for TX */
-static upwr_down_max_msg  sg_req_msg[UPWR_SG_COUNT];
+static upwr_down_max_msg sg_req_msg[UPWR_SG_COUNT];
 /* waiting message size */
 static unsigned int sg_req_siz[UPWR_SG_COUNT];
 /* response msg  */
@@ -66,7 +72,7 @@ static unsigned int sg_rsp_siz[UPWR_SG_COUNT];
 /* tx pending status for each (1 bit per service group) */
 static volatile uint32_t sg_tx_pend;
 /* serv.group of current ongoing Tx, if any */
-static volatile upwr_sg_t  sg_tx_curr;
+static volatile upwr_sg_t sg_tx_curr;
 
 /* service group busy status, only for this domain (MU index 0) */
 /* SG bit = 1 if group is busy with a request */
@@ -88,16 +94,16 @@ static struct MU_t *mu;
  * together, and there is no way of telling if only Rx interrupt
  * or both occurred just by looking at the MU status registers
  */
-static uint32_t  mu_tx_pend;
+static uint32_t mu_tx_pend;
 
-static UPWR_TX_CALLB_FUNC_T  mu_tx_callb;
-static UPWR_RX_CALLB_FUNC_T  mu_rx_callb;
+static UPWR_TX_CALLB_FUNC_T mu_tx_callb;
+static UPWR_RX_CALLB_FUNC_T mu_rx_callb;
 
-#define	UPWR_API_INIT_WAIT           (0U) /* waiting for ROM firmware initialization */
-#define	UPWR_API_INITLZED            (1U) /* ROM firmware initialized */
-#define	UPWR_API_START_WAIT          (2U) /* waiting for start services */
-#define	UPWR_API_SHUTDOWN_WAIT       (3U) /* waiting for shutdown */
-#define	UPWR_API_READY               (4U) /* ready to receive service requests */
+#define UPWR_API_INIT_WAIT (0U) /* waiting for ROM firmware initialization */
+#define UPWR_API_INITLZED (1U) /* ROM firmware initialized */
+#define UPWR_API_START_WAIT (2U) /* waiting for start services */
+#define UPWR_API_SHUTDOWN_WAIT (3U) /* waiting for shutdown */
+#define UPWR_API_READY (4U) /* ready to receive service requests */
 
 volatile upwr_api_state_t api_state;
 
@@ -125,11 +131,8 @@ static void *ptr2phys(const void *ptr)
  *  shared memory.
  */
 
-static uint32_t upwr_ptr2offset(unsigned long ptr,
-				upwr_sg_t sg,
-				size_t siz,
-				size_t offset,
-				const void *vptr)
+static uint32_t upwr_ptr2offset(unsigned long ptr, upwr_sg_t sg, size_t siz,
+				size_t offset, const void *vptr)
 {
 	if ((ptr >= UPWR_DRAM_SHARED_BASE_ADDR) &&
 	    ((ptr - UPWR_DRAM_SHARED_BASE_ADDR) < UPWR_DRAM_SHARED_SIZE)) {
@@ -137,8 +140,10 @@ static uint32_t upwr_ptr2offset(unsigned long ptr,
 	}
 
 	/* pointer is outside the shared memory, copy the struct to buffer */
-	(void)memcpy((void *)(offset + (char *)sh_buffer[sg]), (void *)vptr, siz);
-	return (uint32_t)((unsigned long)sh_buffer[sg] + offset - UPWR_DRAM_SHARED_BASE_ADDR);
+	(void)memcpy((void *)(offset + (char *)sh_buffer[sg]), (void *)vptr,
+		     siz);
+	return (uint32_t)((unsigned long)sh_buffer[sg] + offset -
+			  UPWR_DRAM_SHARED_BASE_ADDR);
 }
 
 /*
@@ -166,7 +171,8 @@ static void upwr_exp_isr(void)
 }
 
 /* upwr_copy2tr prototype; function definition in auxiliary function section */
-void upwr_copy2tr(struct MU_t *local_mu, const uint32_t *msg, unsigned int size);
+void upwr_copy2tr(struct MU_t *local_mu, const uint32_t *msg,
+		  unsigned int size);
 
 #define UPWR_MU_TSR_EMPTY ((uint32_t)((1UL << UPWR_MU_MSG_SIZE) - 1UL))
 
@@ -218,7 +224,8 @@ static void upwr_next_req(void)
 	}
 
 	/* find the next one pending */
-	for (uint32_t mask = 1UL; mask < (1UL << UPWR_SG_COUNT); mask = mask << 1UL) {
+	for (uint32_t mask = 1UL; mask < (1UL << UPWR_SG_COUNT);
+	     mask = mask << 1UL) {
 		if ((sg_tx_pend & mask) != 0U) {
 			break;
 		}
@@ -227,7 +234,8 @@ static void upwr_next_req(void)
 	}
 
 	sg_tx_curr = sg;
-	if (upwr_tx((uint32_t *)&sg_req_msg[sg], sg_req_siz[sg], upwr_next_req) < 0) {
+	if (upwr_tx((uint32_t *)&sg_req_msg[sg], sg_req_siz[sg],
+		    upwr_next_req) < 0) {
 		return; /* leave the Tx pending */
 	}
 }
@@ -244,9 +252,9 @@ static void upwr_next_req(void)
  */
 static void upwr_mu_int_callback(void)
 {
-	upwr_sg_t sg;       /* service group number */
+	upwr_sg_t sg; /* service group number */
 	UPWR_RX_CALLB_FUNC_T sg_callb; /* service group callback */
-	upwr_up_max_msg rxmsg = {0};
+	upwr_up_max_msg rxmsg = { 0 };
 	unsigned int size; /* in words */
 
 	if (upwr_rx((char *)&rxmsg, &size) < 0) {
@@ -309,9 +317,7 @@ done:
  * Context: no sleep, no locks taken/released.
  * Return: none (void)
  */
-static void upwr_srv_req(upwr_sg_t sg,
-			 uint32_t *msg,
-			 unsigned int size)
+static void upwr_srv_req(upwr_sg_t sg, uint32_t *msg, unsigned int size)
 {
 	int rc;
 
@@ -320,7 +326,7 @@ static void upwr_srv_req(upwr_sg_t sg,
 	upwr_lock(0);
 
 	rc = upwr_tx(msg, size, upwr_next_req);
-	if (rc  < 0) {
+	if (rc < 0) {
 		/* queue full, make the transmission pending */
 		msg_copy((char *)&sg_req_msg[sg], (char *)msg, size);
 		sg_req_siz[sg] = size;
@@ -380,8 +386,10 @@ void upwr_start_callb(void)
 {
 	switch (api_state) {
 	case UPWR_API_START_WAIT: {
-		upwr_rdy_callb start_callb = (upwr_rdy_callb)user_callback[UPWR_SG_EXCEPT];
-		upwr_ready_msg *msg = (upwr_ready_msg *)&sg_rsp_msg[UPWR_SG_EXCEPT];
+		upwr_rdy_callb start_callb =
+			(upwr_rdy_callb)user_callback[UPWR_SG_EXCEPT];
+		upwr_ready_msg *msg =
+			(upwr_ready_msg *)&sg_rsp_msg[UPWR_SG_EXCEPT];
 
 		fw_ram_version.soc_id = fw_rom_version.soc_id;
 		fw_ram_version.vmajor = msg->args.vmajor;
@@ -416,13 +424,15 @@ void upwr_start_callb(void)
 			api_state = UPWR_API_INITLZED;
 		}
 
-		start_callb(msg->args.vmajor, msg->args.vminor, msg->args.vfixes);
-	}
-	break;
+		start_callb(msg->args.vmajor, msg->args.vminor,
+			    msg->args.vfixes);
+	} break;
 
 	case UPWR_API_SHUTDOWN_WAIT: {
-		upwr_callb user_callb = (upwr_callb)user_callback[UPWR_SG_EXCEPT];
-		upwr_shutdown_msg *msg = (upwr_shutdown_msg *)&sg_rsp_msg[UPWR_SG_EXCEPT];
+		upwr_callb user_callb =
+			(upwr_callb)user_callback[UPWR_SG_EXCEPT];
+		upwr_shutdown_msg *msg =
+			(upwr_shutdown_msg *)&sg_rsp_msg[UPWR_SG_EXCEPT];
 
 		if ((upwr_resp_t)msg->hdr.errcode == UPWR_RESP_OK) {
 			api_state = UPWR_API_INITLZED;
@@ -432,22 +442,22 @@ void upwr_start_callb(void)
 			user_callb(UPWR_SG_EXCEPT, UPWR_XCP_SHUTDOWN,
 				   (upwr_resp_t)msg->hdr.errcode, 0U);
 		}
-	}
-	break;
+	} break;
 
-	case UPWR_API_READY:
-	{
-		upwr_callb user_callb = (upwr_callb)user_callback[UPWR_SG_EXCEPT];
-		upwr_up_max_msg *msg = (upwr_up_max_msg *)&sg_rsp_msg[UPWR_SG_EXCEPT];
+	case UPWR_API_READY: {
+		upwr_callb user_callb =
+			(upwr_callb)user_callback[UPWR_SG_EXCEPT];
+		upwr_up_max_msg *msg =
+			(upwr_up_max_msg *)&sg_rsp_msg[UPWR_SG_EXCEPT];
 
 		if (user_callb != NULL) {
 			user_callb(UPWR_SG_EXCEPT, msg->hdr.function,
 				   (upwr_resp_t)msg->hdr.errcode,
 				   (int)((sg_rsp_siz[UPWR_SG_EXCEPT] == 2U) ?
-					 msg->word2 : msg->hdr.ret));
+						 msg->word2 :
+						 msg->hdr.ret));
 		}
-	}
-	break;
+	} break;
 
 	default:
 		break;
@@ -495,8 +505,10 @@ int upwr_init(soc_domain_t domain, struct MU_t *muptr,
 
 	upwr_sg_t sg; /* service group number */
 	unsigned int size;
-	unsigned long dom_buffer_base = (domain == RTD_DOMAIN) ? UPWR_API_BUFFER_BASE :
-					((UPWR_API_BUFFER_ENDPLUS + UPWR_API_BUFFER_BASE) / 2U);
+	unsigned long dom_buffer_base =
+		(domain == RTD_DOMAIN) ?
+			UPWR_API_BUFFER_BASE :
+			((UPWR_API_BUFFER_ENDPLUS + UPWR_API_BUFFER_BASE) / 2U);
 
 	upwr_init_msg *msg = (upwr_init_msg *)&sg_rsp_msg[UPWR_SG_EXCEPT];
 
@@ -508,7 +520,8 @@ int upwr_init(soc_domain_t domain, struct MU_t *muptr,
 	mu->TCR.R = mu->RCR.R = 0U;
 
 	os_malloc = mallocptr;
-	os_ptr2phy = (phyadrptr == (upwr_phyadr_ptr_t)NULL) ? ptr2phys : phyadrptr;
+	os_ptr2phy = (phyadrptr == (upwr_phyadr_ptr_t)NULL) ? ptr2phys :
+							      phyadrptr;
 
 	os_lock = lockptr;
 	api_state = UPWR_API_INIT_WAIT;
@@ -532,11 +545,14 @@ int upwr_init(soc_domain_t domain, struct MU_t *muptr,
 	sg_tx_curr = UPWR_SG_COUNT; /* means none here */
 
 	sh_buffer[UPWR_SG_EXCEPT] = (void *)(unsigned long)dom_buffer_base;
-	sh_buffer[UPWR_SG_PWRMGMT] = (void *)(unsigned long)(dom_buffer_base +
-					      MAX_SG_EXCEPT_MEM_SIZE);
+	sh_buffer[UPWR_SG_PWRMGMT] =
+		(void *)(unsigned long)(dom_buffer_base +
+					MAX_SG_EXCEPT_MEM_SIZE);
 	sh_buffer[UPWR_SG_DELAYM] = NULL;
-	sh_buffer[UPWR_SG_VOLTM] = (void *)(unsigned long)(dom_buffer_base +
-					    MAX_SG_EXCEPT_MEM_SIZE + MAX_SG_PWRMGMT_MEM_SIZE);
+	sh_buffer[UPWR_SG_VOLTM] =
+		(void *)(unsigned long)(dom_buffer_base +
+					MAX_SG_EXCEPT_MEM_SIZE +
+					MAX_SG_PWRMGMT_MEM_SIZE);
 	sh_buffer[UPWR_SG_CURRM] = NULL;
 	sh_buffer[UPWR_SG_TEMPM] = NULL;
 	sh_buffer[UPWR_SG_DIAG] = NULL;
@@ -545,7 +561,8 @@ int upwr_init(soc_domain_t domain, struct MU_t *muptr,
 	for (j = 0; j < UPWR_SG_COUNT; j++) {
 		user_callback[j] = NULL;
 		/* service group Exception gets the initialization callbacks */
-		sgrp_callback[j] = (j == UPWR_SG_EXCEPT) ? upwr_start_callb : NULL;
+		sgrp_callback[j] = (j == UPWR_SG_EXCEPT) ? upwr_start_callb :
+							   NULL;
 		/* response messages with an initial consistent content */
 		sg_rsp_msg[j].hdr.errcode = UPWR_RESP_SHUTDOWN;
 	}
@@ -553,13 +570,14 @@ int upwr_init(soc_domain_t domain, struct MU_t *muptr,
 	/* init message already received, assume takss are running on upower */
 	if (mu->FSR.B.F0 != 0U) {
 		/* send a ping message down to get the ROM version back */
-		upwr_xcp_ping_msg ping_msg = {0};
+		upwr_xcp_ping_msg ping_msg = { 0 };
 
 		ping_msg.hdr.domain = pwr_domain;
 		ping_msg.hdr.srvgrp = UPWR_SG_EXCEPT;
 		ping_msg.hdr.function = UPWR_XCP_PING;
 
-		if (mu->RSR.B.RF0 != 0U) { /* first clean any Rx message left over */
+		if (mu->RSR.B.RF0 !=
+		    0U) { /* first clean any Rx message left over */
 			(void)upwr_rx((char *)msg, &size);
 		}
 
@@ -679,7 +697,7 @@ int upwr_init(soc_domain_t domain, struct MU_t *muptr,
  */
 int upwr_start(uint32_t launchopt, const upwr_rdy_callb rdycallb)
 {
-	upwr_start_msg txmsg = {0};
+	upwr_start_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_INITLZED) {
 		return -3;
@@ -737,7 +755,7 @@ int upwr_start(uint32_t launchopt, const upwr_rdy_callb rdycallb)
  */
 int upwr_xcp_config(const upwr_xcp_config_t *config, const upwr_callb callb)
 {
-	upwr_xcp_config_msg txmsg = {0};
+	upwr_xcp_config_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -750,10 +768,10 @@ int upwr_xcp_config(const upwr_xcp_config_t *config, const upwr_callb callb)
 	UPWR_USR_CALLB(UPWR_SG_EXCEPT, callb);
 
 	if (config == NULL) {
-		txmsg.hdr.arg = 1U;         /* 1= read, txmsg.word2 ignored */
+		txmsg.hdr.arg = 1U; /* 1= read, txmsg.word2 ignored */
 	} else {
-		txmsg.hdr.arg = 0U;         /* 1= write */
-		txmsg.word2   = config->R;
+		txmsg.hdr.arg = 0U; /* 1= write */
+		txmsg.word2 = config->R;
 	}
 
 	UPWR_MSG_HDR(txmsg.hdr, UPWR_SG_EXCEPT, UPWR_XCP_CONFIG);
@@ -792,11 +810,10 @@ int upwr_xcp_config(const upwr_xcp_config_t *config, const upwr_callb callb)
  *        -1 if service group is busy,
  *        -3 if called in an invalid API state
  */
-int upwr_xcp_sw_alarm(soc_domain_t domain,
-		      upwr_alarm_t code,
+int upwr_xcp_sw_alarm(soc_domain_t domain, upwr_alarm_t code,
 		      const upwr_callb callb)
 {
-	upwr_xcp_swalarm_msg txmsg = {0};
+	upwr_xcp_swalarm_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -833,11 +850,10 @@ int upwr_xcp_sw_alarm(soc_domain_t domain,
  *        -1 if service group is busy,
  *        -3 if called in an invalid API state
  */
-int upwr_xcp_set_ddr_retention(soc_domain_t domain,
-			       uint32_t enable,
+int upwr_xcp_set_ddr_retention(soc_domain_t domain, uint32_t enable,
 			       const upwr_callb callb)
 {
-	upwr_xcp_ddr_retn_msg txmsg = {0};
+	upwr_xcp_ddr_retn_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -874,11 +890,10 @@ int upwr_xcp_set_ddr_retention(soc_domain_t domain,
  *        -1 if service group is busy,
  *        -3 if called in an invalid API state
  */
-int upwr_xcp_set_mipi_dsi_ena(soc_domain_t domain,
-			      uint32_t enable,
+int upwr_xcp_set_mipi_dsi_ena(soc_domain_t domain, uint32_t enable,
 			      const upwr_callb callb)
 {
-	upwr_xcp_set_mipi_dsi_ena_msg txmsg = {0};
+	upwr_xcp_set_mipi_dsi_ena_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -916,7 +931,7 @@ int upwr_xcp_set_mipi_dsi_ena(soc_domain_t domain,
  */
 int upwr_xcp_get_mipi_dsi_ena(soc_domain_t domain, const upwr_callb callb)
 {
-	upwr_xcp_get_mipi_dsi_ena_msg txmsg = {0};
+	upwr_xcp_get_mipi_dsi_ena_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -952,11 +967,10 @@ int upwr_xcp_get_mipi_dsi_ena(soc_domain_t domain, const upwr_callb callb)
  *        -1 if service group is busy,
  *        -3 if called in an invalid API state
  */
-int upwr_xcp_set_osc_mode(soc_domain_t domain,
-			  uint32_t osc_mode,
+int upwr_xcp_set_osc_mode(soc_domain_t domain, uint32_t osc_mode,
 			  const upwr_callb callb)
 {
-	upwr_xcp_set_osc_mode_msg txmsg = {0};
+	upwr_xcp_set_osc_mode_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -994,11 +1008,10 @@ int upwr_xcp_set_osc_mode(soc_domain_t domain,
  *        -1 if service group is busy,
  *        -3 if called in an invalid API state
  */
-int upwr_xcp_set_rtd_use_ddr(soc_domain_t domain,
-			     uint32_t is_use_ddr,
+int upwr_xcp_set_rtd_use_ddr(soc_domain_t domain, uint32_t is_use_ddr,
 			     const upwr_callb callb)
 {
-	upwr_xcp_rtd_use_ddr_msg txmsg = {0};
+	upwr_xcp_rtd_use_ddr_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1035,11 +1048,10 @@ int upwr_xcp_set_rtd_use_ddr(soc_domain_t domain,
  *        -1 if service group is busy,
  *        -3 if called in an invalid API state
  */
-int upwr_xcp_set_rtd_apd_llwu(soc_domain_t domain,
-			      uint32_t enable,
+int upwr_xcp_set_rtd_apd_llwu(soc_domain_t domain, uint32_t enable,
 			      const upwr_callb callb)
 {
-	upwr_xcp_rtd_apd_llwu_msg txmsg = {0};
+	upwr_xcp_rtd_apd_llwu_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1083,7 +1095,7 @@ int upwr_xcp_set_rtd_apd_llwu(soc_domain_t domain,
  */
 int upwr_xcp_shutdown(const upwr_callb callb)
 {
-	upwr_xcp_shutdown_msg txmsg = {0};
+	upwr_xcp_shutdown_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1141,16 +1153,13 @@ int upwr_xcp_shutdown(const upwr_callb callb)
  *        -3 if called in an invalid API state
  */
 
-int upwr_xcp_i2c_access(uint16_t addr,
-			int8_t data_size,
-			uint8_t subaddr_size,
-			uint32_t subaddr,
-			uint32_t wdata,
+int upwr_xcp_i2c_access(uint16_t addr, int8_t data_size, uint8_t subaddr_size,
+			uint32_t subaddr, uint32_t wdata,
 			const upwr_callb callb)
 {
 	unsigned long ptrval = (unsigned long)sh_buffer[UPWR_SG_EXCEPT];
 	upwr_i2c_access *i2c_acc_ptr = (upwr_i2c_access *)ptrval;
-	upwr_pwm_pmiccfg_msg  txmsg = {0};
+	upwr_pwm_pmiccfg_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1170,10 +1179,8 @@ int upwr_xcp_i2c_access(uint16_t addr,
 	i2c_acc_ptr->data = wdata;
 	i2c_acc_ptr->data_size = data_size;
 
-	txmsg.ptr = upwr_ptr2offset(ptrval,
-				    UPWR_SG_EXCEPT,
-				    (size_t)sizeof(upwr_i2c_access),
-				    0U,
+	txmsg.ptr = upwr_ptr2offset(ptrval, UPWR_SG_EXCEPT,
+				    (size_t)sizeof(upwr_i2c_access), 0U,
 				    i2c_acc_ptr);
 
 	upwr_srv_req(UPWR_SG_EXCEPT, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
@@ -1212,7 +1219,7 @@ int upwr_xcp_i2c_access(uint16_t addr,
  */
 int upwr_vtm_pmic_cold_reset(upwr_callb callb)
 {
-	upwr_volt_pmic_cold_reset_msg txmsg = {0};
+	upwr_volt_pmic_cold_reset_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1258,7 +1265,7 @@ int upwr_vtm_pmic_cold_reset(upwr_callb callb)
  */
 int upwr_vtm_set_pmic_mode(uint32_t pmic_mode, upwr_callb callb)
 {
-	upwr_volt_pmic_set_mode_msg txmsg = {0};
+	upwr_volt_pmic_set_mode_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1308,7 +1315,7 @@ int upwr_vtm_set_pmic_mode(uint32_t pmic_mode, upwr_callb callb)
  */
 int upwr_vtm_chng_pmic_voltage(uint32_t rail, uint32_t volt, upwr_callb callb)
 {
-	upwr_volt_pmic_set_volt_msg txmsg = {0};
+	upwr_volt_pmic_set_volt_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1324,7 +1331,8 @@ int upwr_vtm_chng_pmic_voltage(uint32_t rail, uint32_t volt, upwr_callb callb)
 
 	txmsg.args.rail = rail;
 
-	txmsg.args.volt = (volt + PMIC_VOLTAGE_MIN_STEP - 1U) / PMIC_VOLTAGE_MIN_STEP;
+	txmsg.args.volt =
+		(volt + PMIC_VOLTAGE_MIN_STEP - 1U) / PMIC_VOLTAGE_MIN_STEP;
 
 	upwr_srv_req(UPWR_SG_VOLTM, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
 
@@ -1364,7 +1372,7 @@ int upwr_vtm_chng_pmic_voltage(uint32_t rail, uint32_t volt, upwr_callb callb)
  */
 int upwr_vtm_get_pmic_voltage(uint32_t rail, upwr_callb callb)
 {
-	upwr_volt_pmic_get_volt_msg txmsg = {0};
+	upwr_volt_pmic_get_volt_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1434,7 +1442,7 @@ int upwr_vtm_get_pmic_voltage(uint32_t rail, upwr_callb callb)
  */
 int upwr_vtm_power_measure(uint32_t ssel, upwr_callb callb)
 {
-	upwr_volt_pmeter_meas_msg txmsg = {0};
+	upwr_volt_pmeter_meas_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1502,7 +1510,7 @@ int upwr_vtm_power_measure(uint32_t ssel, upwr_callb callb)
  */
 int upwr_vtm_vmeter_measure(uint32_t vdetsel, upwr_callb callb)
 {
-	upwr_volt_vmeter_meas_msg txmsg = {0};
+	upwr_volt_vmeter_meas_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1549,7 +1557,7 @@ int upwr_vtm_vmeter_measure(uint32_t vdetsel, upwr_callb callb)
  */
 int upwr_vtm_pmic_config(const void *config, uint32_t size, upwr_callb callb)
 {
-	upwr_pwm_pmiccfg_msg txmsg = {0};
+	upwr_pwm_pmiccfg_msg txmsg = { 0 };
 	unsigned long ptrval = 0UL; /* needed for X86, ARM64 */
 
 	if (api_state != UPWR_API_READY) {
@@ -1569,10 +1577,7 @@ int upwr_vtm_pmic_config(const void *config, uint32_t size, upwr_callb callb)
 		return -2; /* pointer conversion failed */
 	}
 
-	txmsg.ptr = upwr_ptr2offset(ptrval,
-				    UPWR_SG_VOLTM,
-				    (size_t)size,
-				    0U,
+	txmsg.ptr = upwr_ptr2offset(ptrval, UPWR_SG_VOLTM, (size_t)size, 0U,
 				    config);
 
 	upwr_srv_req(UPWR_SG_VOLTM, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
@@ -1623,7 +1628,7 @@ int upwr_vtm_pmic_config(const void *config, uint32_t size, upwr_callb callb)
  */
 int upwr_tpm_get_temperature(uint32_t sensor_id, upwr_callb callb)
 {
-	upwr_temp_get_cur_temp_msg txmsg = {0};
+	upwr_temp_get_cur_temp_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1683,7 +1688,7 @@ int upwr_tpm_get_temperature(uint32_t sensor_id, upwr_callb callb)
  */
 int upwr_dlm_get_delay_margin(uint32_t path, uint32_t index, upwr_callb callb)
 {
-	upwr_dmeter_get_delay_margin_msg txmsg = {0};
+	upwr_dmeter_get_delay_margin_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1739,10 +1744,10 @@ int upwr_dlm_get_delay_margin(uint32_t path, uint32_t index, upwr_callb callb)
  * Note that this is not the error response from the request itself:
  * it only tells if the request was successfully sent to the uPower.
  */
-int upwr_dlm_set_delay_margin(uint32_t path, uint32_t index, uint32_t delay_margin,
-			      upwr_callb callb)
+int upwr_dlm_set_delay_margin(uint32_t path, uint32_t index,
+			      uint32_t delay_margin, upwr_callb callb)
 {
-	upwr_dmeter_set_delay_margin_msg txmsg = {0};
+	upwr_dmeter_set_delay_margin_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1803,7 +1808,7 @@ int upwr_dlm_set_delay_margin(uint32_t path, uint32_t index, uint32_t delay_marg
  */
 int upwr_dlm_process_monitor(uint32_t chain_sel, upwr_callb callb)
 {
-	upwr_pmon_msg txmsg = {0};
+	upwr_pmon_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1852,11 +1857,10 @@ int upwr_dlm_process_monitor(uint32_t chain_sel, upwr_callb callb)
  *        -2 if the domain passed is the same as the caller,
  *        -3 if called in an invalid API state
  */
-int upwr_pwm_dom_power_on(soc_domain_t domain,
-			  int boot_start,
+int upwr_pwm_dom_power_on(soc_domain_t domain, int boot_start,
 			  const upwr_callb pwroncallb)
 {
-	upwr_pwm_dom_pwron_msg txmsg = {0};
+	upwr_pwm_dom_pwron_msg txmsg = { 0 };
 
 	if (pwr_domain == domain) {
 		return -2;
@@ -1874,7 +1878,7 @@ int upwr_pwm_dom_power_on(soc_domain_t domain,
 
 	UPWR_MSG_HDR(txmsg.hdr, UPWR_SG_PWRMGMT, UPWR_PWM_DOM_PWRON);
 	txmsg.hdr.domain = (uint32_t)domain;
-	txmsg.hdr.arg    = (uint32_t)boot_start;
+	txmsg.hdr.arg = (uint32_t)boot_start;
 
 	upwr_srv_req(UPWR_SG_PWRMGMT, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
 
@@ -1907,9 +1911,9 @@ int upwr_pwm_dom_power_on(soc_domain_t domain,
  *        -2 if the domain passed is the same as the caller,
  *        -3 if called in an invalid API state
  */
-int upwr_pwm_boot_start(soc_domain_t domain, const upwr_callb  bootcallb)
+int upwr_pwm_boot_start(soc_domain_t domain, const upwr_callb bootcallb)
 {
-	upwr_pwm_boot_start_msg txmsg = {0};
+	upwr_pwm_boot_start_msg txmsg = { 0 };
 
 	if (pwr_domain == domain) {
 		return -2;
@@ -1964,7 +1968,7 @@ int upwr_pwm_boot_start(soc_domain_t domain, const upwr_callb  bootcallb)
  */
 int upwr_pwm_param(upwr_pwm_param_t *param, const upwr_callb callb)
 {
-	upwr_pwm_param_msg txmsg = {0};
+	upwr_pwm_param_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -1979,9 +1983,9 @@ int upwr_pwm_param(upwr_pwm_param_t *param, const upwr_callb callb)
 	UPWR_MSG_HDR(txmsg.hdr, UPWR_SG_PWRMGMT, UPWR_PWM_PARAM);
 
 	if (param == NULL) {
-		txmsg.hdr.arg = 1U;        /* 1= read, txmsg.word2 ignored */
+		txmsg.hdr.arg = 1U; /* 1= read, txmsg.word2 ignored */
 	} else {
-		txmsg.hdr.arg = 0U;        /* 1= write */
+		txmsg.hdr.arg = 0U; /* 1= write */
 		txmsg.word2 = param->R; /* just 1 word, so that's ok */
 	}
 
@@ -2020,7 +2024,7 @@ int upwr_pwm_param(upwr_pwm_param_t *param, const upwr_callb callb)
  */
 int upwr_pwm_chng_reg_voltage(uint32_t reg, uint32_t volt, upwr_callb callb)
 {
-	upwr_pwm_volt_msg txmsg = {0};
+	upwr_pwm_volt_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -2105,10 +2109,10 @@ int upwr_pwm_chng_reg_voltage(uint32_t reg, uint32_t volt, upwr_callb callb)
  * Note that this is not the error response from the request itself:
  * it only tells if the request was successfully sent to the uPower.
  */
-int upwr_pwm_freq_setup(soc_domain_t domain, uint32_t rail, uint32_t stage, uint32_t target_freq,
-			upwr_callb   callb)
+int upwr_pwm_freq_setup(soc_domain_t domain, uint32_t rail, uint32_t stage,
+			uint32_t target_freq, upwr_callb callb)
 {
-	upwr_pwm_freq_msg txmsg = {0};
+	upwr_pwm_freq_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -2180,12 +2184,11 @@ int upwr_pwm_freq_setup(soc_domain_t domain, uint32_t rail, uint32_t stage, uint
  * it only tells if the request was successfully sent to the uPower.
  */
 
-int upwr_pwm_power_on(const uint32_t swton[],
-		      const uint32_t memon[],
-		      upwr_callb     callb)
+int upwr_pwm_power_on(const uint32_t swton[], const uint32_t memon[],
+		      upwr_callb callb)
 {
-	upwr_pwm_pwron_msg txmsg = {0};
-	unsigned long  ptrval = 0UL; /* needed for X86, ARM64 */
+	upwr_pwm_pwron_msg txmsg = { 0 };
+	unsigned long ptrval = 0UL; /* needed for X86, ARM64 */
 	size_t stsize = 0U;
 
 	if (api_state != UPWR_API_READY) {
@@ -2206,11 +2209,9 @@ int upwr_pwm_power_on(const uint32_t swton[],
 	} else if (ptrval == 0U) {
 		return -2; /* pointer conversion failed */
 	} else {
-		txmsg.ptrs.ptr0 = upwr_ptr2offset(ptrval,
-						  UPWR_SG_PWRMGMT,
-						  (stsize = UPWR_PMC_SWT_WORDS * 4U),
-						  0U,
-						  swton);
+		txmsg.ptrs.ptr0 = upwr_ptr2offset(
+			ptrval, UPWR_SG_PWRMGMT,
+			(stsize = UPWR_PMC_SWT_WORDS * 4U), 0U, swton);
 	}
 
 	ptrval = (unsigned long)os_ptr2phy((void *)memon);
@@ -2220,11 +2221,9 @@ int upwr_pwm_power_on(const uint32_t swton[],
 	} else if (ptrval == 0U) {
 		return -2; /* pointer conversion failed */
 	} else {
-		txmsg.ptrs.ptr1 = upwr_ptr2offset(ptrval,
-						  UPWR_SG_PWRMGMT,
+		txmsg.ptrs.ptr1 = upwr_ptr2offset(ptrval, UPWR_SG_PWRMGMT,
 						  UPWR_PMC_MEM_WORDS * 4U,
-						  stsize,
-						  memon);
+						  stsize, memon);
 	}
 
 	upwr_srv_req(UPWR_SG_PWRMGMT, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
@@ -2275,11 +2274,10 @@ int upwr_pwm_power_on(const uint32_t swton[],
  * Note that this is not the error response from the request itself:
  * it only tells if the request was successfully sent to the uPower.
  */
-int upwr_pwm_power_off(const uint32_t swtoff[],
-		       const uint32_t memoff[],
-		       upwr_callb     callb)
+int upwr_pwm_power_off(const uint32_t swtoff[], const uint32_t memoff[],
+		       upwr_callb callb)
 {
-	upwr_pwm_pwroff_msg txmsg = {0};
+	upwr_pwm_pwroff_msg txmsg = { 0 };
 	unsigned long ptrval = 0UL; /* needed for X86, ARM64 */
 	size_t stsize = 0;
 
@@ -2301,11 +2299,9 @@ int upwr_pwm_power_off(const uint32_t swtoff[],
 	} else if (ptrval == 0U) {
 		return -2; /* pointer conversion failed */
 	} else {
-		txmsg.ptrs.ptr0 = upwr_ptr2offset(ptrval,
-						  UPWR_SG_PWRMGMT,
-						  (stsize = UPWR_PMC_SWT_WORDS * 4U),
-						  0U,
-						  swtoff);
+		txmsg.ptrs.ptr0 = upwr_ptr2offset(
+			ptrval, UPWR_SG_PWRMGMT,
+			(stsize = UPWR_PMC_SWT_WORDS * 4U), 0U, swtoff);
 	}
 
 	ptrval = (unsigned long)os_ptr2phy((void *)memoff);
@@ -2314,11 +2310,9 @@ int upwr_pwm_power_off(const uint32_t swtoff[],
 	} else if (ptrval == 0U) {
 		return -2; /* pointer conversion failed */
 	} else {
-		txmsg.ptrs.ptr1 = upwr_ptr2offset(ptrval,
-						  UPWR_SG_PWRMGMT,
+		txmsg.ptrs.ptr1 = upwr_ptr2offset(ptrval, UPWR_SG_PWRMGMT,
 						  UPWR_PMC_MEM_WORDS * 4U,
-						  stsize,
-						  memoff);
+						  stsize, memoff);
 	}
 
 	upwr_srv_req(UPWR_SG_PWRMGMT, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
@@ -2362,7 +2356,7 @@ int upwr_pwm_power_off(const uint32_t swtoff[],
  */
 int upwr_pwm_mem_retain(const uint32_t mem[], upwr_callb callb)
 {
-	upwr_pwm_retain_msg txmsg = {0};
+	upwr_pwm_retain_msg txmsg = { 0 };
 	unsigned long ptrval = 0UL; /* needed for X86, ARM64 */
 
 	if (api_state != UPWR_API_READY) {
@@ -2382,11 +2376,8 @@ int upwr_pwm_mem_retain(const uint32_t mem[], upwr_callb callb)
 		return -2; /* pointer conversion failed */
 	}
 
-	txmsg.ptr = upwr_ptr2offset(ptrval,
-				    UPWR_SG_PWRMGMT,
-				    UPWR_PMC_MEM_WORDS * 4U,
-				    0U,
-				    mem);
+	txmsg.ptr = upwr_ptr2offset(ptrval, UPWR_SG_PWRMGMT,
+				    UPWR_PMC_MEM_WORDS * 4U, 0U, mem);
 
 	upwr_srv_req(UPWR_SG_PWRMGMT, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
 
@@ -2451,11 +2442,11 @@ int upwr_pwm_mem_retain(const uint32_t mem[], upwr_callb callb)
  * it only tells if the request was successfully sent to the uPower.
  */
 
-int upwr_pwm_chng_switch_mem(const struct upwr_switch_board_t  swt[],
-			     const struct upwr_mem_switches_t  mem[],
+int upwr_pwm_chng_switch_mem(const struct upwr_switch_board_t swt[],
+			     const struct upwr_mem_switches_t mem[],
 			     upwr_callb callb)
 {
-	upwr_pwm_switch_msg txmsg = {0};
+	upwr_pwm_switch_msg txmsg = { 0 };
 	unsigned long ptrval = 0UL; /* needed for X86, ARM64 */
 	size_t stsize = 0U;
 
@@ -2477,11 +2468,11 @@ int upwr_pwm_chng_switch_mem(const struct upwr_switch_board_t  swt[],
 	} else if (ptrval == 0U) {
 		return -2; /* pointer conversion failed */
 	} else {
-		txmsg.ptrs.ptr0 = upwr_ptr2offset(ptrval,
-						  UPWR_SG_PWRMGMT,
-						  (stsize = UPWR_PMC_SWT_WORDS * sizeof(struct upwr_switch_board_t)),
-						  0U,
-						  swt);
+		txmsg.ptrs.ptr0 = upwr_ptr2offset(
+			ptrval, UPWR_SG_PWRMGMT,
+			(stsize = UPWR_PMC_SWT_WORDS *
+				  sizeof(struct upwr_switch_board_t)),
+			0U, swt);
 	}
 
 	ptrval = (unsigned long)os_ptr2phy((void *)mem);
@@ -2490,11 +2481,10 @@ int upwr_pwm_chng_switch_mem(const struct upwr_switch_board_t  swt[],
 	} else if (ptrval == 0U) {
 		return -2; /* pointer conversion failed */
 	} else {
-		txmsg.ptrs.ptr1 = upwr_ptr2offset(ptrval,
-						  UPWR_SG_PWRMGMT,
-						  UPWR_PMC_MEM_WORDS * sizeof(struct upwr_mem_switches_t),
-						  stsize,
-						  mem);
+		txmsg.ptrs.ptr1 = upwr_ptr2offset(
+			ptrval, UPWR_SG_PWRMGMT,
+			UPWR_PMC_MEM_WORDS * sizeof(struct upwr_mem_switches_t),
+			stsize, mem);
 	}
 
 	upwr_srv_req(UPWR_SG_PWRMGMT, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
@@ -2532,12 +2522,10 @@ int upwr_pwm_chng_switch_mem(const struct upwr_switch_board_t  swt[],
  * Note that this is not the error response from the request itself:
  * it only tells if the request was successfully sent to the uPower.
  */
-int upwr_pwm_pmode_config(soc_domain_t domain,
-			  abs_pwr_mode_t pmode,
-			  const void *config,
-			  upwr_callb callb)
+int upwr_pwm_pmode_config(soc_domain_t domain, abs_pwr_mode_t pmode,
+			  const void *config, upwr_callb callb)
 {
-	upwr_pwm_pmode_cfg_msg txmsg = {0};
+	upwr_pwm_pmode_cfg_msg txmsg = { 0 };
 	unsigned long ptrval = 0UL; /* needed for X86, ARM64 */
 
 	if (api_state != UPWR_API_READY) {
@@ -2604,9 +2592,9 @@ int upwr_pwm_pmode_config(soc_domain_t domain,
  */
 
 int upwr_pwm_reg_config(const struct upwr_reg_config_t *config,
-			upwr_callb   callb)
+			upwr_callb callb)
 {
-	upwr_pwm_regcfg_msg txmsg = {0};
+	upwr_pwm_regcfg_msg txmsg = { 0 };
 	unsigned long ptrval = 0UL; /* needed for X86, ARM64 */
 
 	if (api_state != UPWR_API_READY) {
@@ -2626,10 +2614,8 @@ int upwr_pwm_reg_config(const struct upwr_reg_config_t *config,
 		return -2; /* pointer conversion failed */
 	}
 
-	txmsg.ptr = upwr_ptr2offset(ptrval,
-				    UPWR_SG_PWRMGMT,
-				    sizeof(struct upwr_reg_config_t),
-				    0U,
+	txmsg.ptr = upwr_ptr2offset(ptrval, UPWR_SG_PWRMGMT,
+				    sizeof(struct upwr_reg_config_t), 0U,
 				    config);
 
 	upwr_srv_req(UPWR_SG_PWRMGMT, (uint32_t *)&txmsg, sizeof(txmsg) / 4U);
@@ -2665,7 +2651,7 @@ int upwr_pwm_reg_config(const struct upwr_reg_config_t *config,
 int upwr_pwm_chng_dom_bias(const struct upwr_dom_bias_cfg_t *bias,
 			   upwr_callb callb)
 {
-	upwr_pwm_dom_bias_msg txmsg = {0};
+	upwr_pwm_dom_bias_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -2718,7 +2704,7 @@ int upwr_pwm_chng_mem_bias(soc_domain_t domain,
 			   const struct upwr_mem_bias_cfg_t *bias,
 			   upwr_callb callb)
 {
-	upwr_pwm_mem_bias_msg txmsg = {0};
+	upwr_pwm_mem_bias_msg txmsg = { 0 };
 
 	if (api_state != UPWR_API_READY) {
 		return -3;
@@ -2770,7 +2756,7 @@ int upwr_pwm_chng_mem_bias(soc_domain_t domain,
  */
 int upwr_dgn_mode(upwr_dgn_mode_t mode, const upwr_callb callb)
 {
-	upwr_dgn_mode_msg txmsg = {0};
+	upwr_dgn_mode_msg txmsg = { 0 };
 
 	if (UPWR_SG_BUSY(UPWR_SG_DIAG)) {
 		return -1;
@@ -2856,10 +2842,8 @@ uint32_t upwr_ram_version(uint32_t *vminor, uint32_t *vfixes)
  * Context: no sleep, no locks taken/released.
  * Return: service request status: succeeded, failed, or ongoing (busy)
  */
-upwr_req_status_t upwr_req_status(upwr_sg_t sg,
-				  uint32_t *sgfptr,
-				  upwr_resp_t *errptr,
-				  int *retptr)
+upwr_req_status_t upwr_req_status(upwr_sg_t sg, uint32_t *sgfptr,
+				  upwr_resp_t *errptr, int *retptr)
 {
 	upwr_req_status_t status;
 
@@ -2874,10 +2858,11 @@ upwr_req_status_t upwr_req_status(upwr_sg_t sg,
 
 	if (retptr != NULL) {
 		*retptr = (int)((sg_rsp_siz[sg] == 2U) ?
-			  sg_rsp_msg[sg].word2 : sg_rsp_msg[sg].hdr.ret);
+					sg_rsp_msg[sg].word2 :
+					sg_rsp_msg[sg].hdr.ret);
 	}
 
-	status = ((sg_busy & (1UL << sg)) == 1U) ? UPWR_REQ_BUSY :
+	status = ((sg_busy & (1UL << sg)) == 1U)	      ? UPWR_REQ_BUSY :
 		 (sg_rsp_msg[sg].hdr.errcode == UPWR_RESP_OK) ? UPWR_REQ_OK :
 								UPWR_REQ_ERR;
 	upwr_lock(0);
@@ -2908,17 +2893,16 @@ upwr_req_status_t upwr_req_status(upwr_sg_t sg,
  * Context: no sleep, no locks taken/released.
  * Return: service request status: succeeded, failed, or ongoing (busy)
  */
-upwr_req_status_t upwr_poll_req_status(upwr_sg_t sg,
-				       uint32_t *sgfptr,
-				       upwr_resp_t *errptr,
-				       int *retptr,
+upwr_req_status_t upwr_poll_req_status(upwr_sg_t sg, uint32_t *sgfptr,
+				       upwr_resp_t *errptr, int *retptr,
 				       uint32_t attempts)
 {
 	uint32_t i;
 	upwr_req_status_t ret;
 
 	if (attempts == 0U) {
-		while ((ret = upwr_req_status(sg, sgfptr, errptr, retptr)) == UPWR_REQ_BUSY) {
+		while ((ret = upwr_req_status(sg, sgfptr, errptr, retptr)) ==
+		       UPWR_REQ_BUSY) {
 		};
 
 		return ret;
@@ -2980,8 +2964,7 @@ void upwr_copy2tr(struct MU_t *local_mu, const uint32_t *msg, unsigned int size)
  *         -1 if the queue was already full when upwr_tx was called, or
  *         -2 if any argument is invalid (like size off-range)
  */
-int upwr_tx(const uint32_t *msg,
-	    unsigned int size,
+int upwr_tx(const uint32_t *msg, unsigned int size,
 	    UPWR_TX_CALLB_FUNC_T callback)
 {
 	if (size > UPWR_MU_MSG_SIZE) {
@@ -2993,7 +2976,7 @@ int upwr_tx(const uint32_t *msg,
 	}
 
 	if (mu->TSR.R != UPWR_MU_TSR_EMPTY) {
-		return -1;  /* not all TE bits in 1: some data to send still */
+		return -1; /* not all TE bits in 1: some data to send still */
 	}
 
 	mu_tx_callb = callback;
@@ -3025,18 +3008,18 @@ int upwr_rx(char *msg, unsigned int *size)
 
 	len = (len == 0x0U) ? 0U :
 	      (len == 0x1U) ? 1U :
-	      #if UPWR_MU_MSG_SIZE > 1
+#if UPWR_MU_MSG_SIZE > 1
 	      (len == 0x3U) ? 2U :
-	      #if UPWR_MU_MSG_SIZE > 2
+#if UPWR_MU_MSG_SIZE > 2
 	      (len == 0x7U) ? 3U :
-	      #if UPWR_MU_MSG_SIZE > 3
+#if UPWR_MU_MSG_SIZE > 3
 	      (len == 0xFU) ? 4U :
-	      #endif
-	      #endif
-	      #endif
-	      0xFFFFFFFFU; /* something wrong */
+#endif
+#endif
+#endif
+			      0xFFFFFFFFU; /* something wrong */
 
-	if (len  == 0xFFFFFFFFU) {
+	if (len == 0xFFFFFFFFU) {
 		return -3;
 	}
 

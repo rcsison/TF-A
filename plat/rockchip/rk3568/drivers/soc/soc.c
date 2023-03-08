@@ -1,14 +1,14 @@
 /*
- * Copyright (c) 2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
 #include <mmio.h>
-#include <platform_def.h>
-
 #include <soc.h>
 
 const mmap_region_t plat_rk_mmap[] = {
@@ -97,7 +97,6 @@ void plat_rockchip_soc_init(void)
 	secure_timer_init();
 	sgrf_init();
 	rockchip_system_reset_init();
-	NOTICE("BL31: Rockchip release version: v%d.%d\n",
-		MAJOR_VERSION, MINOR_VERSION);
+	NOTICE("BL31: Rockchip release version: v%d.%d\n", MAJOR_VERSION,
+	       MINOR_VERSION);
 }
-

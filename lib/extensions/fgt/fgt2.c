@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -24,4 +24,3 @@ void fgt2_enable(cpu_context_t *context)
 	reg |= SCR_FGTEN2_BIT;
 	write_ctx_reg(state, CTX_SCR_EL3, reg);
 }
-

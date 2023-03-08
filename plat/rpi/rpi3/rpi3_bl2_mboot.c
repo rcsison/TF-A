@@ -8,7 +8,9 @@
 #include <stdarg.h>
 #include <stdint.h>
 
-#include "./include/rpi3_measured_boot.h"
+#include <plat/common/common_def.h>
+#include <plat/common/platform.h>
+#include <platform_def.h>
 
 #include <drivers/auth/crypto_mod.h>
 #include <drivers/gpio_spi.h>
@@ -17,10 +19,9 @@
 #include <drivers/tpm/tpm2.h>
 #include <drivers/tpm/tpm2_chip.h>
 #include <drivers/tpm/tpm2_slb9670/slb9670_gpio.h>
-#include <plat/common/common_def.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 #include <tools_share/tbbr_oid.h>
+
+#include "./include/rpi3_measured_boot.h"
 
 /* RPI3 table with platform specific image IDs, names and PCRs */
 const event_log_metadata_t rpi3_event_log_metadata[] = {
@@ -28,7 +29,7 @@ const event_log_metadata_t rpi3_event_log_metadata[] = {
 	{ BL33_IMAGE_ID, MBOOT_BL33_IMAGE_STRING, PCR_0 },
 	{ NT_FW_CONFIG_ID, MBOOT_NT_FW_CONFIG_STRING, PCR_0 },
 
-	{ EVLOG_INVALID_ID, NULL, (unsigned int)(-1) }	/* Terminator */
+	{ EVLOG_INVALID_ID, NULL, (unsigned int)(-1) } /* Terminator */
 };
 
 #if DISCRETE_TPM
@@ -88,8 +89,7 @@ void bl2_plat_mboot_finish(void)
 	/* write the eventlog addr and size to NT_FW_CONFIG TPM entry */
 	rc = rpi3_set_nt_fw_info(event_log_cur_size, &ns_log_addr);
 	if (rc != 0) {
-		ERROR("%s(): Unable to update %s_FW_CONFIG\n",
-			__func__, "NT");
+		ERROR("%s(): Unable to update %s_FW_CONFIG\n", __func__, "NT");
 		/*
 		 * fatal error due to Bl33 maintaining the assumption
 		 * that the eventlog is successfully passed via
@@ -126,13 +126,15 @@ int plat_mboot_measure_image(unsigned int image_id, image_info_t *image_data)
 	const event_log_metadata_t *metadata_ptr = rpi3_event_log_metadata;
 
 	/* Measure the payload with algorithm selected by EventLog driver */
-	rc = event_log_measure(image_data->image_base, image_data->image_size, hash_data);
+	rc = event_log_measure(image_data->image_base, image_data->image_size,
+			       hash_data);
 	if (rc != 0) {
 		return rc;
 	}
 
 #if DISCRETE_TPM
-	rc = tpm_pcr_extend(&tpm_chip_data, 0, TPM_ALG_ID, hash_data, TCG_DIGEST_SIZE);
+	rc = tpm_pcr_extend(&tpm_chip_data, 0, TPM_ALG_ID, hash_data,
+			    TCG_DIGEST_SIZE);
 	if (rc != 0) {
 		ERROR("BL2: TPM PCR-0 extend failed\n");
 		panic();
@@ -140,7 +142,7 @@ int plat_mboot_measure_image(unsigned int image_id, image_info_t *image_data)
 #endif
 
 	while ((metadata_ptr->id != EVLOG_INVALID_ID) &&
-		(metadata_ptr->id != image_id)) {
+	       (metadata_ptr->id != image_id)) {
 		metadata_ptr++;
 	}
 	assert(metadata_ptr->id != EVLOG_INVALID_ID);

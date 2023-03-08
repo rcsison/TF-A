@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,8 +7,7 @@
 #include <assert.h>
 #include <string.h>
 
-#include <libfdt.h>
-
+#include <plat/common/platform.h>
 #include <platform_def.h>
 
 #include <arch_features.h>
@@ -21,31 +20,27 @@
 #include <lib/optee_utils.h>
 #include <lib/transfer_list.h>
 #include <lib/utils.h>
-#include <plat/common/platform.h>
+#include <libfdt.h>
 
 #include "qemu_private.h"
 
-#define MAP_BL2_TOTAL		MAP_REGION_FLAT(			\
-					bl2_tzram_layout.total_base,	\
-					bl2_tzram_layout.total_size,	\
-					MT_MEMORY | MT_RW | EL3_PAS)
+#define MAP_BL2_TOTAL                                \
+	MAP_REGION_FLAT(bl2_tzram_layout.total_base, \
+			bl2_tzram_layout.total_size, \
+			MT_MEMORY | MT_RW | EL3_PAS)
 
-#define MAP_BL2_RO		MAP_REGION_FLAT(			\
-					BL_CODE_BASE,			\
-					BL_CODE_END - BL_CODE_BASE,	\
-					MT_CODE | EL3_PAS),		\
-				MAP_REGION_FLAT(			\
-					BL_RO_DATA_BASE,		\
-					BL_RO_DATA_END			\
-						- BL_RO_DATA_BASE,	\
-					MT_RO_DATA | EL3_PAS)
+#define MAP_BL2_RO                                                \
+	MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE, \
+			MT_CODE | EL3_PAS),                       \
+		MAP_REGION_FLAT(BL_RO_DATA_BASE,                  \
+				BL_RO_DATA_END - BL_RO_DATA_BASE, \
+				MT_RO_DATA | EL3_PAS)
 
 #if USE_COHERENT_MEM
-#define MAP_BL_COHERENT_RAM	MAP_REGION_FLAT(			\
-					BL_COHERENT_RAM_BASE,		\
-					BL_COHERENT_RAM_END		\
-						- BL_COHERENT_RAM_BASE,	\
-					MT_DEVICE | MT_RW | EL3_PAS)
+#define MAP_BL_COHERENT_RAM                                         \
+	MAP_REGION_FLAT(BL_COHERENT_RAM_BASE,                       \
+			BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE, \
+			MT_DEVICE | MT_RW | EL3_PAS)
 #endif
 
 /* Data structure which holds the extents of the trusted SRAM for BL2 */
@@ -150,19 +145,17 @@ void qemu_bl2_sync_transfer_list(void)
 
 void bl2_plat_arch_setup(void)
 {
-	const mmap_region_t bl_regions[] = {
-		MAP_BL2_TOTAL,
-		MAP_BL2_RO,
+	const mmap_region_t bl_regions[] = { MAP_BL2_TOTAL,
+					     MAP_BL2_RO,
 #if USE_COHERENT_MEM
-		MAP_BL_COHERENT_RAM,
+					     MAP_BL_COHERENT_RAM,
 #endif
 #if ENABLE_RME
-		MAP_RMM_DRAM,
-		MAP_GPT_L0_REGION,
-		MAP_GPT_L1_REGION,
+					     MAP_RMM_DRAM,
+					     MAP_GPT_L0_REGION,
+					     MAP_GPT_L1_REGION,
 #endif
-		{0}
-	};
+					     { 0 } };
 
 	setup_page_tables(bl_regions, plat_qemu_get_mmap());
 
@@ -216,9 +209,8 @@ static uint32_t qemu_get_spsr_for_bl33_entry(void)
 	 */
 	spsr = SPSR_64(mode, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS);
 #else
-	spsr = SPSR_MODE32(MODE32_svc,
-		    plat_get_ns_image_entrypoint() & 0x1,
-		    SPSR_E_LITTLE, DISABLE_ALL_EXCEPTIONS);
+	spsr = SPSR_MODE32(MODE32_svc, plat_get_ns_image_entrypoint() & 0x1,
+			   SPSR_E_LITTLE, DISABLE_ALL_EXCEPTIONS);
 #endif
 	return spsr;
 }
@@ -251,8 +243,8 @@ static int load_sps_from_tb_fw_config(struct image_info *image_info)
 			ERROR("Can't find property uuid in node %s", name);
 			return -1;
 		}
-		if (fdt_read_uint32(dtb, sp_node, "load-address",
-				    &load_addr) < 0) {
+		if (fdt_read_uint32(dtb, sp_node, "load-address", &load_addr) <
+		    0) {
 			ERROR("Can't read load-address in node %s", name);
 			return -1;
 		}
@@ -310,12 +302,14 @@ static int qemu_bl2_handle_post_image_load(unsigned int image_id)
 #ifdef __aarch64__
 		if (GET_RW(bl_mem_params->ep_info.spsr) == MODE_RW_64) {
 			bl_mem_params->ep_info.args.arg1 =
-				TRANSFER_LIST_HANDOFF_X1_VALUE(REGISTER_CONVENTION_VERSION);
+				TRANSFER_LIST_HANDOFF_X1_VALUE(
+					REGISTER_CONVENTION_VERSION);
 		} else
 #endif
 		{
 			bl_mem_params->ep_info.args.arg1 =
-				TRANSFER_LIST_HANDOFF_R1_VALUE(REGISTER_CONVENTION_VERSION);
+				TRANSFER_LIST_HANDOFF_R1_VALUE(
+					REGISTER_CONVENTION_VERSION);
 		}
 
 		bl_mem_params->ep_info.args.arg3 = (uintptr_t)bl2_tl;
@@ -344,9 +338,8 @@ static int qemu_bl2_handle_post_image_load(unsigned int image_id)
 
 		INFO("Handoff to BL32\n");
 		bl_mem_params->ep_info.spsr = qemu_get_spsr_for_bl32_entry();
-		if (TRANSFER_LIST &&
-			transfer_list_set_handoff_args(bl2_tl,
-				&bl_mem_params->ep_info))
+		if (TRANSFER_LIST && transfer_list_set_handoff_args(
+					     bl2_tl, &bl_mem_params->ep_info))
 			break;
 
 		INFO("Using default arguments\n");
@@ -368,7 +361,7 @@ static int qemu_bl2_handle_post_image_load(unsigned int image_id)
 		bl_mem_params->ep_info.args.arg3 = ARM_PRELOADED_DTB_BASE;
 #elif defined(AARCH32_SP_OPTEE)
 		bl_mem_params->ep_info.args.arg0 =
-					bl_mem_params->ep_info.args.arg1;
+			bl_mem_params->ep_info.args.arg1;
 		bl_mem_params->ep_info.args.arg1 = 0;
 		bl_mem_params->ep_info.args.arg2 = ARM_PRELOADED_DTB_BASE;
 		bl_mem_params->ep_info.args.arg3 = 0;
@@ -400,12 +393,12 @@ static int qemu_bl2_handle_post_image_load(unsigned int image_id)
 #elif TRANSFER_LIST
 		if (bl2_tl) {
 			/* relocate the tl to pre-allocate NS memory */
-			ns_tl = transfer_list_relocate(bl2_tl,
-					(void *)(uintptr_t)FW_NS_HANDOFF_BASE,
-					bl2_tl->max_size);
+			ns_tl = transfer_list_relocate(
+				bl2_tl, (void *)(uintptr_t)FW_NS_HANDOFF_BASE,
+				bl2_tl->max_size);
 			if (!ns_tl) {
 				ERROR("Relocate TL to 0x%lx failed\n",
-					(unsigned long)FW_NS_HANDOFF_BASE);
+				      (unsigned long)FW_NS_HANDOFF_BASE);
 				return -1;
 			}
 		}
@@ -414,7 +407,8 @@ static int qemu_bl2_handle_post_image_load(unsigned int image_id)
 		if (!transfer_list_set_handoff_args(ns_tl,
 						    &bl_mem_params->ep_info)) {
 			INFO("Invalid TL, fallback to default arguments\n");
-			bl_mem_params->ep_info.args.arg0 = 0xffff & read_mpidr();
+			bl_mem_params->ep_info.args.arg0 = 0xffff &
+							   read_mpidr();
 		}
 #else
 		/* BL33 expects to receive the primary CPU MPID (through r0) */
@@ -432,7 +426,7 @@ static int qemu_bl2_handle_post_image_load(unsigned int image_id)
 		/* An SPMC expects TOS_FW_CONFIG in x0/r0 */
 		bl32_mem_params = get_bl_mem_params_node(BL32_IMAGE_ID);
 		bl32_mem_params->ep_info.args.arg0 =
-					bl_mem_params->image_info.image_base;
+			bl_mem_params->image_info.image_base;
 		break;
 #endif
 	default:

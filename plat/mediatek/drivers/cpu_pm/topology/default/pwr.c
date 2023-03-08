@@ -7,12 +7,13 @@
 #include <assert.h>
 #include <stdint.h>
 
-#include <lib/spinlock.h>
 #include <platform_def.h>
 
-#include "../inc/pwr_topology.h"
 #include <lib/pm/mtk_pm.h>
+#include <lib/spinlock.h>
 #include <lpm/mt_lp_rm.h>
+
+#include "../inc/pwr_topology.h"
 
 #ifdef MT_CPU_PM_USING_BAKERY_LOCK
 DEFINE_BAKERY_LOCK(mt_pwr_lock);
@@ -31,18 +32,14 @@ spinlock_t mt_pwr_lock;
 #define plat_pwr_unlock() spin_unlock(&mt_pwr_lock)
 #endif
 
-enum mt_pwr_domain_node {
-	MT_PWR_NONMCUSYS = 0,
-	MT_PWR_MCUSYS_PDN,
-	MT_PWR_MAX
-};
+enum mt_pwr_domain_node { MT_PWR_NONMCUSYS = 0, MT_PWR_MCUSYS_PDN, MT_PWR_MAX };
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN && \
-!CPU_PM_DOMAIN_CORE_ONLY
+	!CPU_PM_DOMAIN_CORE_ONLY
 static int mt_pwr_domain_st[MT_PWR_MAX];
 #endif
 
-#define ALL_IN_ONE_GROUP	0xFF
+#define ALL_IN_ONE_GROUP 0xFF
 unsigned int pwr_domain_coordination(enum pwr_domain_status pwr,
 				     const mtk_pstate_type psci_state,
 				     const struct mtk_cpupm_pwrstate *state,
@@ -51,7 +48,7 @@ unsigned int pwr_domain_coordination(enum pwr_domain_status pwr,
 	unsigned int pstate = 0;
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN && \
-!CPU_PM_DOMAIN_CORE_ONLY
+	!CPU_PM_DOMAIN_CORE_ONLY
 	unsigned int is_flush = 0;
 	struct pwr_toplogy tp = {
 		.cur_group_bit = ALL_IN_ONE_GROUP,

@@ -21,10 +21,11 @@
 #ifdef CONFIG_MTK_APUSYS_SEC_CTRL
 #include "apusys_security_ctrl_perm.h"
 #endif
-#include "apusys_security_ctrl_plat.h"
 #include <drivers/apusys_rv_public.h>
 #include <mtk_mmap_pool.h>
 #include <mtk_sip_svc.h>
+
+#include "apusys_security_ctrl_plat.h"
 
 #ifdef CONFIG_MTK_APUSYS_RV_APUMMU_SUPPORT
 #include "apusys_ammu.h"
@@ -38,14 +39,17 @@ void apusys_rv_mbox_mpu_init(void)
 
 	for (i = 0; i < APU_MBOX_NUM; i++) {
 		mmio_write_32(APU_MBOX_FUNC_CFG(i),
-			      (MBOX_CTRL_LOCK |
-			       (mbox_mpu_setting_tab[i].no_mpu << MBOX_NO_MPU_SHIFT)));
-		mmio_write_32(APU_MBOX_DOMAIN_CFG(i),
-			      (MBOX_CTRL_LOCK |
-			       (mbox_mpu_setting_tab[i].rx_ns << MBOX_RX_NS_SHIFT) |
-			       (mbox_mpu_setting_tab[i].rx_domain << MBOX_RX_DOMAIN_SHIFT) |
-			       (mbox_mpu_setting_tab[i].tx_ns << MBOX_TX_NS_SHIFT) |
-			       (mbox_mpu_setting_tab[i].tx_domain << MBOX_TX_DOMAIN_SHIFT)));
+			      (MBOX_CTRL_LOCK | (mbox_mpu_setting_tab[i].no_mpu
+						 << MBOX_NO_MPU_SHIFT)));
+		mmio_write_32(
+			APU_MBOX_DOMAIN_CFG(i),
+			(MBOX_CTRL_LOCK |
+			 (mbox_mpu_setting_tab[i].rx_ns << MBOX_RX_NS_SHIFT) |
+			 (mbox_mpu_setting_tab[i].rx_domain
+			  << MBOX_RX_DOMAIN_SHIFT) |
+			 (mbox_mpu_setting_tab[i].tx_ns << MBOX_TX_NS_SHIFT) |
+			 (mbox_mpu_setting_tab[i].tx_domain
+			  << MBOX_TX_DOMAIN_SHIFT)));
 	}
 }
 
@@ -59,17 +63,22 @@ int apusys_kernel_apusys_rv_setup_reviser(void)
 	mmio_write_32(UP_IOMMU_CTRL, MMU_CTRL_LOCK | MMU_CTRL | MMU_EN);
 
 	mmio_write_32(UP_NORMAL_DOMAIN_NS,
-		      (UP_NORMAL_DOMAIN << UP_DOMAIN_SHIFT) | (UP_NORMAL_NS << UP_NS_SHIFT));
-	mmio_write_32(UP_PRI_DOMAIN_NS,
-		      (UP_PRI_DOMAIN << UP_DOMAIN_SHIFT) | (UP_PRI_NS << UP_NS_SHIFT));
+		      (UP_NORMAL_DOMAIN << UP_DOMAIN_SHIFT) |
+			      (UP_NORMAL_NS << UP_NS_SHIFT));
+	mmio_write_32(UP_PRI_DOMAIN_NS, (UP_PRI_DOMAIN << UP_DOMAIN_SHIFT) |
+						(UP_PRI_NS << UP_NS_SHIFT));
 
 	mmio_write_32(UP_CORE0_VABASE0,
-		      VLD | PARTIAL_ENABLE | (THREAD_NUM_PRI << THREAD_NUM_SHIFT));
-	mmio_write_32(UP_CORE0_MVABASE0, VASIZE_1MB | (APU_SEC_FW_IOVA >> MVA_34BIT_SHIFT));
+		      VLD | PARTIAL_ENABLE |
+			      (THREAD_NUM_PRI << THREAD_NUM_SHIFT));
+	mmio_write_32(UP_CORE0_MVABASE0,
+		      VASIZE_1MB | (APU_SEC_FW_IOVA >> MVA_34BIT_SHIFT));
 
 	mmio_write_32(UP_CORE0_VABASE1,
-		      VLD | PARTIAL_ENABLE | (THREAD_NUM_NORMAL << THREAD_NUM_SHIFT));
-	mmio_write_32(UP_CORE0_MVABASE1, VASIZE_1MB | (APU_SEC_FW_IOVA >> MVA_34BIT_SHIFT));
+		      VLD | PARTIAL_ENABLE |
+			      (THREAD_NUM_NORMAL << THREAD_NUM_SHIFT));
+	mmio_write_32(UP_CORE0_MVABASE1,
+		      VASIZE_1MB | (APU_SEC_FW_IOVA >> MVA_34BIT_SHIFT));
 
 	spin_unlock(&apusys_rv_lock);
 
@@ -85,13 +94,16 @@ int apusys_kernel_apusys_rv_reset_mp(void)
 	dsb();
 	udelay(RESET_DEALY_US);
 
-	mmio_write_32(MD32_SYS_CTRL, MD32_G2B_CG_EN | MD32_DBG_EN | MD32_DM_AWUSER_IOMMU_EN |
-		      MD32_DM_ARUSER_IOMMU_EN | MD32_PM_AWUSER_IOMMU_EN | MD32_PM_ARUSER_IOMMU_EN |
-		      MD32_SOFT_RSTN);
+	mmio_write_32(MD32_SYS_CTRL,
+		      MD32_G2B_CG_EN | MD32_DBG_EN | MD32_DM_AWUSER_IOMMU_EN |
+			      MD32_DM_ARUSER_IOMMU_EN |
+			      MD32_PM_AWUSER_IOMMU_EN |
+			      MD32_PM_ARUSER_IOMMU_EN | MD32_SOFT_RSTN);
 
 	mmio_write_32(MD32_CLK_CTRL, MD32_CLK_EN);
 	mmio_write_32(UP_WAKE_HOST_MASK0, WDT_IRQ_EN);
-	mmio_write_32(UP_WAKE_HOST_MASK1, MBOX0_IRQ_EN | MBOX1_IRQ_EN | MBOX2_IRQ_EN);
+	mmio_write_32(UP_WAKE_HOST_MASK1,
+		      MBOX0_IRQ_EN | MBOX1_IRQ_EN | MBOX2_IRQ_EN);
 
 	spin_unlock(&apusys_rv_lock);
 
@@ -104,9 +116,11 @@ int apusys_kernel_apusys_rv_setup_boot(void)
 
 	mmio_write_32(MD32_BOOT_CTRL, APU_SEC_FW_IOVA);
 
-	mmio_write_32(MD32_PRE_DEFINE, (PREDEFINE_CACHE_TCM << PREDEF_1G_OFS) |
-		      (PREDEFINE_CACHE << PREDEF_2G_OFS) | (PREDEFINE_CACHE << PREDEF_3G_OFS) |
-		      (PREDEFINE_CACHE << PREDEF_4G_OFS));
+	mmio_write_32(MD32_PRE_DEFINE,
+		      (PREDEFINE_CACHE_TCM << PREDEF_1G_OFS) |
+			      (PREDEFINE_CACHE << PREDEF_2G_OFS) |
+			      (PREDEFINE_CACHE << PREDEF_3G_OFS) |
+			      (PREDEFINE_CACHE << PREDEF_4G_OFS));
 
 	apusys_infra_dcm_setup();
 
@@ -180,7 +194,8 @@ int apusys_kernel_apusys_rv_setup_sec_mem(void)
 
 	ret = apusys_plat_setup_sec_mem();
 	if (ret != 0)
-		ERROR(MODULE_TAG "%s: set emimpu protection failed\n", __func__);
+		ERROR(MODULE_TAG "%s: set emimpu protection failed\n",
+		      __func__);
 
 	spin_unlock(&apusys_rv_lock);
 	return ret;
@@ -275,14 +290,15 @@ int apusys_kernel_apusys_rv_setup_apummu(void)
 	else if (APU_MD32_TCM_SZ <= 0x100000)
 		apummu_tcm_sz_select = APUMMU_PAGE_LEN_1MB;
 	else {
-		ERROR("%s: APU_MD32_TCM_SZ = 0x%x > 1MB", __func__, APU_MD32_TCM_SZ);
+		ERROR("%s: APU_MD32_TCM_SZ = 0x%x > 1MB", __func__,
+		      APU_MD32_TCM_SZ);
 		spin_unlock(&apusys_rv_lock);
 		return -EINVAL;
 	}
 
 	INFO("%s: apummu_tcm_sz_select = %u\n", __func__, apummu_tcm_sz_select);
-	rv_boot(APU_SEC_FW_IOVA, 0, APUMMU_PAGE_LEN_1MB,
-		APU_MD32_TCM, apummu_tcm_sz_select);
+	rv_boot(APU_SEC_FW_IOVA, 0, APUMMU_PAGE_LEN_1MB, APU_MD32_TCM,
+		apummu_tcm_sz_select);
 #endif
 
 	spin_unlock(&apusys_rv_lock);
@@ -295,7 +311,8 @@ int apusys_kernel_apusys_rv_pwr_ctrl(enum APU_PWR_OP op)
 }
 
 #ifdef CONFIG_MTK_APUSYS_LOGTOP_SUPPORT
-int apusys_kernel_apusys_logtop_reg_dump(uint32_t op, struct smccc_res *smccc_ret)
+int apusys_kernel_apusys_logtop_reg_dump(uint32_t op,
+					 struct smccc_res *smccc_ret)
 {
 	int ret = 0;
 	uint8_t smc_op;
@@ -360,7 +377,8 @@ int apusys_kernel_apusys_logtop_reg_dump(uint32_t op, struct smccc_res *smccc_re
 }
 
 static int apusys_kernel_apusys_logtop_reg_rw(uint32_t op, uint32_t write_val,
-					      bool w1c, struct smccc_res *smccc_ret)
+					      bool w1c,
+					      struct smccc_res *smccc_ret)
 {
 	int ret = 0;
 	uint32_t reg_addr = 0, reg_val = 0;
@@ -399,10 +417,12 @@ static int apusys_kernel_apusys_logtop_reg_rw(uint32_t op, uint32_t write_val,
 int apusys_kernel_apusys_logtop_reg_write(uint32_t op, uint32_t write_val,
 					  struct smccc_res *smccc_ret)
 {
-	return apusys_kernel_apusys_logtop_reg_rw(op, write_val, false, smccc_ret);
+	return apusys_kernel_apusys_logtop_reg_rw(op, write_val, false,
+						  smccc_ret);
 }
 
-int apusys_kernel_apusys_logtop_reg_w1c(uint32_t op, struct smccc_res *smccc_ret)
+int apusys_kernel_apusys_logtop_reg_w1c(uint32_t op,
+					struct smccc_res *smccc_ret)
 {
 	return apusys_kernel_apusys_logtop_reg_rw(op, 0, true, smccc_ret);
 }
@@ -444,20 +464,24 @@ int apusys_rv_setup_ce_bin(void)
 
 	apusys_rv_sec_buf_pa = APU_RESERVE_MEMORY;
 	/* create mapping */
-	ret = mmap_add_dynamic_region(apusys_rv_sec_buf_pa, apusys_rv_sec_buf_pa,
+	ret = mmap_add_dynamic_region(apusys_rv_sec_buf_pa,
+				      apusys_rv_sec_buf_pa,
 				      round_up(APU_RESERVE_SIZE, PAGE_SIZE),
 				      MT_MEMORY | MT_RW | MT_NS);
 	if (ret) {
-		ERROR("%s: mmap_add_dynamic_region() fail, ret=0x%x\n", __func__, ret);
+		ERROR("%s: mmap_add_dynamic_region() fail, ret=0x%x\n",
+		      __func__, ret);
 		return ret;
 	}
 
-	apusys_secure_info = (struct apusys_secure_info_t *)
-				(apusys_rv_sec_buf_pa + APU_SEC_INFO_OFFSET);
+	apusys_secure_info =
+		(struct apusys_secure_info_t *)(apusys_rv_sec_buf_pa +
+						APU_SEC_INFO_OFFSET);
 
 	ce_main_hdr = (struct ce_main_hdr_t *)(apusys_rv_sec_buf_pa +
-		apusys_secure_info->ce_bin_ofs);
-	ce_sub_hdr = (struct ce_sub_hdr_t *)((uintptr_t)ce_main_hdr + ce_main_hdr->hdr_size);
+					       apusys_secure_info->ce_bin_ofs);
+	ce_sub_hdr = (struct ce_sub_hdr_t *)((uintptr_t)ce_main_hdr +
+					     ce_main_hdr->hdr_size);
 
 	if (ce_main_hdr->magic != CE_MAIN_MAGIC) {
 		ERROR("%s: invalid header\n", __func__);
@@ -466,7 +490,8 @@ int apusys_rv_setup_ce_bin(void)
 
 	cnt = 0;
 
-	while (ce_sub_hdr->magic == CE_SUB_MAGIC && cnt < ce_main_hdr->bin_count) {
+	while (ce_sub_hdr->magic == CE_SUB_MAGIC &&
+	       cnt < ce_main_hdr->bin_count) {
 		VERBOSE("%s: job (%d), magic (0x%x)\n", __func__,
 			ce_sub_hdr->ce_enum, ce_sub_hdr->magic);
 
@@ -479,12 +504,15 @@ int apusys_rv_setup_ce_bin(void)
 
 		if (ce_sub_hdr->hw_entry) {
 			mmio_clrsetbits_32(ce_sub_hdr->hw_entry,
-					   ce_sub_hdr->hw_entry_mask << ce_sub_hdr->hw_entry_bit,
-					   (ce_sub_hdr->hw_entry_val & ce_sub_hdr->hw_entry_mask)
-					   << ce_sub_hdr->hw_entry_bit);
+					   ce_sub_hdr->hw_entry_mask
+						   << ce_sub_hdr->hw_entry_bit,
+					   (ce_sub_hdr->hw_entry_val &
+					    ce_sub_hdr->hw_entry_mask)
+						   << ce_sub_hdr->hw_entry_bit);
 		}
 
-		ce_sub_hdr = (struct ce_sub_hdr_t *)(ce_sub_hdr_bin + ce_sub_hdr->bin_size);
+		ce_sub_hdr = (struct ce_sub_hdr_t *)(ce_sub_hdr_bin +
+						     ce_sub_hdr->bin_size);
 		cnt++;
 	}
 

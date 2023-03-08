@@ -5,12 +5,10 @@
  */
 
 #include <lib/libc/errno.h>
-
 #include <lib/mmio.h>
-
 #include <pmic_wrap/inc/mt_spm_pmic_wrap.h>
 
-#define SPM_DATA_SHIFT	16
+#define SPM_DATA_SHIFT 16
 
 static struct pmic_wrap_setting *pmic_wrap;
 
@@ -38,8 +36,8 @@ int mt_spm_pmic_wrap_set_phase(unsigned int phase)
 	return 0;
 }
 
-int mt_spm_pmic_wrap_set_cmd(unsigned int phase,
-			     unsigned int idx, unsigned int cmd_data)
+int mt_spm_pmic_wrap_set_cmd(unsigned int phase, unsigned int idx,
+			     unsigned int cmd_data)
 {
 	uint32_t cmd_addr;
 	struct pmic_wrap_phase_setting *current_phase;

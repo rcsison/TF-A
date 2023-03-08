@@ -4,24 +4,24 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <mt_plat_spm_setting.h>
+
 #include <constraints/mt_spm_rc_api.h>
 #include <constraints/mt_spm_rc_internal.h>
 #include <lpm_v2/mt_lpm_smc.h>
-#include <mt_plat_spm_setting.h>
 #include <mt_spm.h>
 #include <mt_spm_common.h>
 
-#define SPM_RC_VALID_SET(dest, src)	({ (dest) |= (src); })
-#define SPM_RC_VALID_CLR(dest, src)	({ (dest) &= ~(src); })
+#define SPM_RC_VALID_SET(dest, src) ({ (dest) |= (src); })
+#define SPM_RC_VALID_CLR(dest, src) ({ (dest) &= ~(src); })
 
-int spm_rc_constraint_status_get(uint32_t id, uint32_t type,
-				 uint32_t act,
+int spm_rc_constraint_status_get(uint32_t id, uint32_t type, uint32_t act,
 				 enum mt_spm_rm_rc_type dest_rc_id,
-				 struct constraint_status * const src,
-				 struct constraint_status * const dest)
+				 struct constraint_status *const src,
+				 struct constraint_status *const dest)
 {
-	if (((id != MT_RM_CONSTRAINT_ID_ALL) &&
-	    (id != dest_rc_id)) || !dest || !src)
+	if (((id != MT_RM_CONSTRAINT_ID_ALL) && (id != dest_rc_id)) || !dest ||
+	    !src)
 		return -1;
 	spm_lock_get();
 
@@ -55,14 +55,12 @@ int spm_rc_constraint_status_get(uint32_t id, uint32_t type,
 	return 0;
 }
 
-int spm_rc_constraint_status_set(uint32_t id, uint32_t type,
-				 uint32_t act,
+int spm_rc_constraint_status_set(uint32_t id, uint32_t type, uint32_t act,
 				 enum mt_spm_rm_rc_type dest_rc_id,
-				 struct constraint_status * const src,
-				 struct constraint_status * const dest)
+				 struct constraint_status *const src,
+				 struct constraint_status *const dest)
 {
-	if (((id != MT_RM_CONSTRAINT_ID_ALL) &&
-	    (id != dest_rc_id)) || !dest)
+	if (((id != MT_RM_CONSTRAINT_ID_ALL) && (id != dest_rc_id)) || !dest)
 		return -1;
 
 	spm_lock_get();
@@ -92,10 +90,9 @@ int spm_rc_constraint_status_set(uint32_t id, uint32_t type,
 int spm_rc_constraint_valid_set(enum mt_spm_rm_rc_type id,
 				enum mt_spm_rm_rc_type dest_rc_id,
 				uint32_t valid,
-				struct constraint_status * const dest)
+				struct constraint_status *const dest)
 {
-	if (((id != MT_RM_CONSTRAINT_ID_ALL) &&
-	    (id != dest_rc_id)) || !dest)
+	if (((id != MT_RM_CONSTRAINT_ID_ALL) && (id != dest_rc_id)) || !dest)
 		return -1;
 
 	spm_lock_get();
@@ -108,10 +105,9 @@ int spm_rc_constraint_valid_set(enum mt_spm_rm_rc_type id,
 int spm_rc_constraint_valid_clr(enum mt_spm_rm_rc_type id,
 				enum mt_spm_rm_rc_type dest_rc_id,
 				uint32_t valid,
-				struct constraint_status * const dest)
+				struct constraint_status *const dest)
 {
-	if (((id != MT_RM_CONSTRAINT_ID_ALL) &&
-	    (id != dest_rc_id)) || !dest)
+	if (((id != MT_RM_CONSTRAINT_ID_ALL) && (id != dest_rc_id)) || !dest)
 		return -1;
 
 	spm_lock_get();
@@ -133,14 +129,11 @@ static void mt_spm_irq_remain_dump(struct mt_irqremain *irqs,
 				   struct wake_status *wakeup)
 {
 	INFO("[SPM] r12=0x%08x(0x%08x), irq:%u(0x%08x) set pending\n",
-	     wakeup->tr.comm.r12,
-	     wakeup->md32pcm_wakeup_sta,
-	     irqs->wakeupsrc[irq_index],
-	     irqs->irqs[irq_index]);
+	     wakeup->tr.comm.r12, wakeup->md32pcm_wakeup_sta,
+	     irqs->wakeupsrc[irq_index], irqs->irqs[irq_index]);
 }
 
-void do_irqs_delivery(struct mt_irqremain *irqs,
-		      struct wake_status *wakeup)
+void do_irqs_delivery(struct mt_irqremain *irqs, struct wake_status *wakeup)
 {
 	uint32_t idx;
 

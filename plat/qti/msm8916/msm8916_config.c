@@ -6,14 +6,15 @@
 
 #include <assert.h>
 
+#include <platform_def.h>
+
 #include <arch.h>
 #include <drivers/arm/cci.h>
 #include <lib/mmio.h>
+#include <msm8916_mmap.h>
 
 #include "msm8916_config.h"
 #include "msm8916_gicv2.h"
-#include <msm8916_mmap.h>
-#include <platform_def.h>
 
 static const int cci_map[] = { 3, 4 };
 
@@ -39,15 +40,15 @@ static void msm8916_configure_timer(uintptr_t base)
  * be cleared to 0 to only allow secure access. Since BL31 handles most of
  * the CPU power management, most of them can be cleared to secure access only.
  */
-#define APCS_GLB_SECURE_STS_NS		BIT_32(0)
-#define APCS_GLB_SECURE_PWR_NS		BIT_32(1)
+#define APCS_GLB_SECURE_STS_NS BIT_32(0)
+#define APCS_GLB_SECURE_PWR_NS BIT_32(1)
 #if PLATFORM_CORE_COUNT > 1
-#define APCS_BOOT_START_ADDR_SEC	0x04
-#define APCS_AA64NAA32_REG		0x0c
+#define APCS_BOOT_START_ADDR_SEC 0x04
+#define APCS_AA64NAA32_REG 0x0c
 #else
-#define APCS_BOOT_START_ADDR_SEC	0x18
+#define APCS_BOOT_START_ADDR_SEC 0x18
 #endif
-#define REMAP_EN			BIT_32(0)
+#define REMAP_EN BIT_32(0)
 
 static void msm8916_configure_apcs_cluster(unsigned int cluster)
 {
@@ -116,24 +117,24 @@ static void msm8916_configure_apcs(void)
  * ("TZ/HYP/NS"). Route all interrupts to the non-secure interrupt number
  * by default to avoid special setup on the non-secure side.
  */
-#define CLK_OFF					BIT_32(31)
-#define GCC_APSS_TCU_CBCR			(GCC_BASE + 0x12018)
-#define GCC_GFX_TCU_CBCR			(GCC_BASE + 0x12020)
-#define GCC_SMMU_CFG_CBCR			(GCC_BASE + 0x12038)
-#define GCC_RPM_SMMU_CLOCK_BRANCH_ENA_VOTE	(GCC_BASE + 0x3600c)
-#define GCC_APCS_SMMU_CLOCK_BRANCH_ENA_VOTE	(GCC_BASE + 0x4500c)
-#define APSS_TCU_CLK_ENA			BIT_32(1)
-#define GFX_TCU_CLK_ENA				BIT_32(2)
-#define GFX_TBU_CLK_ENA				BIT_32(3)
-#define SMMU_CFG_CLK_ENA			BIT_32(12)
-#define APPS_SMMU_INTR_SEL_NS			(APPS_SMMU_QCOM + 0x2000)
-#define APPS_SMMU_INTR_SEL_NS_EN_ALL		U(0xffffffff)
+#define CLK_OFF BIT_32(31)
+#define GCC_APSS_TCU_CBCR (GCC_BASE + 0x12018)
+#define GCC_GFX_TCU_CBCR (GCC_BASE + 0x12020)
+#define GCC_SMMU_CFG_CBCR (GCC_BASE + 0x12038)
+#define GCC_RPM_SMMU_CLOCK_BRANCH_ENA_VOTE (GCC_BASE + 0x3600c)
+#define GCC_APCS_SMMU_CLOCK_BRANCH_ENA_VOTE (GCC_BASE + 0x4500c)
+#define APSS_TCU_CLK_ENA BIT_32(1)
+#define GFX_TCU_CLK_ENA BIT_32(2)
+#define GFX_TBU_CLK_ENA BIT_32(3)
+#define SMMU_CFG_CLK_ENA BIT_32(12)
+#define APPS_SMMU_INTR_SEL_NS (APPS_SMMU_QCOM + 0x2000)
+#define APPS_SMMU_INTR_SEL_NS_EN_ALL U(0xffffffff)
 
-#define SMMU_SACR				0x010
-#define SMMU_SACR_CACHE_LOCK			BIT_32(26)
-#define SMMU_IDR7				0x03c
-#define SMMU_IDR7_MINOR(val)			(((val) >> 0) & 0xf)
-#define SMMU_IDR7_MAJOR(val)			(((val) >> 4) & 0xf)
+#define SMMU_SACR 0x010
+#define SMMU_SACR_CACHE_LOCK BIT_32(26)
+#define SMMU_IDR7 0x03c
+#define SMMU_IDR7_MINOR(val) (((val) >> 0) & 0xf)
+#define SMMU_IDR7_MAJOR(val) (((val) >> 4) & 0xf)
 
 static void msm8916_smmu_cache_unlock(uintptr_t smmu_base, uintptr_t clk_cbcr)
 {
@@ -144,8 +145,8 @@ static void msm8916_smmu_cache_unlock(uintptr_t smmu_base, uintptr_t clk_cbcr)
 	}
 
 	version = mmio_read_32(smmu_base + SMMU_IDR7);
-	VERBOSE("SMMU(0x%lx) r%dp%d\n", smmu_base,
-		SMMU_IDR7_MAJOR(version), SMMU_IDR7_MINOR(version));
+	VERBOSE("SMMU(0x%lx) r%dp%d\n", smmu_base, SMMU_IDR7_MAJOR(version),
+		SMMU_IDR7_MINOR(version));
 
 	/* For SMMU r2p0+ clear CACHE_LOCK to allow writes to CBn_ACTLR */
 	if (SMMU_IDR7_MAJOR(version) >= 2) {

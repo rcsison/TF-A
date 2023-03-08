@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -123,7 +123,6 @@ typedef struct el1_ls64_regs {
 } el1_ls64_regs_t;
 
 typedef struct el1_sysregs {
-
 	el1_common_regs_t common;
 
 #if CTX_INCLUDE_AARCH32_REGS
@@ -183,143 +182,139 @@ typedef struct el1_sysregs {
 #endif
 } el1_sysregs_t;
 
-
 /*
  * Macros to access members related to individual features of the el1_sysregs_t
  * structures.
  */
 
-#define read_el1_ctx_common(ctx, reg)		(((ctx)->common).reg)
+#define read_el1_ctx_common(ctx, reg) (((ctx)->common).reg)
 
-#define write_el1_ctx_common(ctx, reg, val)	((((ctx)->common).reg)	\
-							= (uint64_t) (val))
+#define write_el1_ctx_common(ctx, reg, val) \
+	((((ctx)->common).reg) = (uint64_t)(val))
 
-#define write_el1_ctx_common_sysreg128(ctx, reg, val)	((((ctx)->common).reg)	\
-							= (sysreg_t) (val))
+#define write_el1_ctx_common_sysreg128(ctx, reg, val) \
+	((((ctx)->common).reg) = (sysreg_t)(val))
 
 #if NS_TIMER_SWITCH
-#define read_el1_ctx_arch_timer(ctx, reg)		(((ctx)->arch_timer).reg)
-#define write_el1_ctx_arch_timer(ctx, reg, val)	((((ctx)->arch_timer).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_arch_timer(ctx, reg) (((ctx)->arch_timer).reg)
+#define write_el1_ctx_arch_timer(ctx, reg, val) \
+	((((ctx)->arch_timer).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_arch_timer(ctx, reg)		ULL(0)
+#define read_el1_ctx_arch_timer(ctx, reg) ULL(0)
 #define write_el1_ctx_arch_timer(ctx, reg, val)
 #endif /* NS_TIMER_SWITCH */
 
 #if CTX_INCLUDE_AARCH32_REGS
-#define read_el1_ctx_aarch32(ctx, reg)		(((ctx)->el1_aarch32).reg)
-#define write_el1_ctx_aarch32(ctx, reg, val)	((((ctx)->el1_aarch32).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_aarch32(ctx, reg) (((ctx)->el1_aarch32).reg)
+#define write_el1_ctx_aarch32(ctx, reg, val) \
+	((((ctx)->el1_aarch32).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_aarch32(ctx, reg)		ULL(0)
+#define read_el1_ctx_aarch32(ctx, reg) ULL(0)
 #define write_el1_ctx_aarch32(ctx, reg, val)
 #endif /* CTX_INCLUDE_AARCH32_REGS */
 
 #if ENABLE_FEAT_MTE2
-#define read_el1_ctx_mte2(ctx, reg)		(((ctx)->mte2).reg)
-#define write_el1_ctx_mte2(ctx, reg, val)	((((ctx)->mte2).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_mte2(ctx, reg) (((ctx)->mte2).reg)
+#define write_el1_ctx_mte2(ctx, reg, val) \
+	((((ctx)->mte2).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_mte2(ctx, reg)		ULL(0)
+#define read_el1_ctx_mte2(ctx, reg) ULL(0)
 #define write_el1_ctx_mte2(ctx, reg, val)
 #endif /* ENABLE_FEAT_MTE2 */
 
 #if ENABLE_FEAT_RAS
-#define read_el1_ctx_ras(ctx, reg)		(((ctx)->ras).reg)
-#define write_el1_ctx_ras(ctx, reg, val)	((((ctx)->ras).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_ras(ctx, reg) (((ctx)->ras).reg)
+#define write_el1_ctx_ras(ctx, reg, val) ((((ctx)->ras).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_ras(ctx, reg)		ULL(0)
+#define read_el1_ctx_ras(ctx, reg) ULL(0)
 #define write_el1_ctx_ras(ctx, reg, val)
 #endif /* ENABLE_FEAT_RAS */
 
 #if ENABLE_FEAT_S1PIE
-#define read_el1_ctx_s1pie(ctx, reg)		(((ctx)->s1pie).reg)
-#define write_el1_ctx_s1pie(ctx, reg, val)	((((ctx)->s1pie).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_s1pie(ctx, reg) (((ctx)->s1pie).reg)
+#define write_el1_ctx_s1pie(ctx, reg, val) \
+	((((ctx)->s1pie).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_s1pie(ctx, reg)		ULL(0)
+#define read_el1_ctx_s1pie(ctx, reg) ULL(0)
 #define write_el1_ctx_s1pie(ctx, reg, val)
 #endif /* ENABLE_FEAT_S1PIE */
 
 #if ENABLE_FEAT_S1POE
-#define read_el1_ctx_s1poe(ctx, reg)		(((ctx)->s1poe).reg)
-#define write_el1_ctx_s1poe(ctx, reg, val)	((((ctx)->s1poe).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_s1poe(ctx, reg) (((ctx)->s1poe).reg)
+#define write_el1_ctx_s1poe(ctx, reg, val) \
+	((((ctx)->s1poe).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_s1poe(ctx, reg)		ULL(0)
+#define read_el1_ctx_s1poe(ctx, reg) ULL(0)
 #define write_el1_ctx_s1poe(ctx, reg, val)
 #endif /* ENABLE_FEAT_S1POE */
 
 #if ENABLE_FEAT_S2POE
-#define read_el1_ctx_s2poe(ctx, reg)		(((ctx)->s2poe).reg)
-#define write_el1_ctx_s2poe(ctx, reg, val)	((((ctx)->s2poe).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_s2poe(ctx, reg) (((ctx)->s2poe).reg)
+#define write_el1_ctx_s2poe(ctx, reg, val) \
+	((((ctx)->s2poe).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_s2poe(ctx, reg)		ULL(0)
+#define read_el1_ctx_s2poe(ctx, reg) ULL(0)
 #define write_el1_ctx_s2poe(ctx, reg, val)
 #endif /* ENABLE_FEAT_S2POE */
 
 #if ENABLE_FEAT_TCR2
-#define read_el1_ctx_tcr2(ctx, reg)		(((ctx)->tcr2).reg)
-#define write_el1_ctx_tcr2(ctx, reg, val)	((((ctx)->tcr2).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_tcr2(ctx, reg) (((ctx)->tcr2).reg)
+#define write_el1_ctx_tcr2(ctx, reg, val) \
+	((((ctx)->tcr2).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_tcr2(ctx, reg)		ULL(0)
+#define read_el1_ctx_tcr2(ctx, reg) ULL(0)
 #define write_el1_ctx_tcr2(ctx, reg, val)
 #endif /* ENABLE_FEAT_TCR2 */
 
 #if ENABLE_TRF_FOR_NS
-#define read_el1_ctx_trf(ctx, reg)		(((ctx)->trf).reg)
-#define write_el1_ctx_trf(ctx, reg, val)	((((ctx)->trf).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_trf(ctx, reg) (((ctx)->trf).reg)
+#define write_el1_ctx_trf(ctx, reg, val) ((((ctx)->trf).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_trf(ctx, reg)		ULL(0)
+#define read_el1_ctx_trf(ctx, reg) ULL(0)
 #define write_el1_ctx_trf(ctx, reg, val)
 #endif /* ENABLE_TRF_FOR_NS */
 
 #if ENABLE_FEAT_CSV2_2
-#define read_el1_ctx_csv2_2(ctx, reg)		(((ctx)->csv2_2).reg)
-#define write_el1_ctx_csv2_2(ctx, reg, val)	((((ctx)->csv2_2).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_csv2_2(ctx, reg) (((ctx)->csv2_2).reg)
+#define write_el1_ctx_csv2_2(ctx, reg, val) \
+	((((ctx)->csv2_2).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_csv2_2(ctx, reg)		ULL(0)
+#define read_el1_ctx_csv2_2(ctx, reg) ULL(0)
 #define write_el1_ctx_csv2_2(ctx, reg, val)
 #endif /* ENABLE_FEAT_CSV2_2 */
 
 #if ENABLE_FEAT_GCS
-#define read_el1_ctx_gcs(ctx, reg)		(((ctx)->gcs).reg)
-#define write_el1_ctx_gcs(ctx, reg, val)	((((ctx)->gcs).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_gcs(ctx, reg) (((ctx)->gcs).reg)
+#define write_el1_ctx_gcs(ctx, reg, val) ((((ctx)->gcs).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_gcs(ctx, reg)		ULL(0)
+#define read_el1_ctx_gcs(ctx, reg) ULL(0)
 #define write_el1_ctx_gcs(ctx, reg, val)
 #endif /* ENABLE_FEAT_GCS */
 
 #if ENABLE_FEAT_THE
-#define read_el1_ctx_the(ctx, reg)		(((ctx)->the).reg)
-#define write_el1_ctx_the_sysreg128(ctx, reg, val)	((((ctx)->the).reg)	\
-							= (sysreg_t) (val))
+#define read_el1_ctx_the(ctx, reg) (((ctx)->the).reg)
+#define write_el1_ctx_the_sysreg128(ctx, reg, val) \
+	((((ctx)->the).reg) = (sysreg_t)(val))
 #else
-#define read_el1_ctx_the(ctx, reg)		ULL(0)
+#define read_el1_ctx_the(ctx, reg) ULL(0)
 #define write_el1_ctx_the_sysreg128(ctx, reg, val)
 #endif /* ENABLE_FEAT_THE */
 
 #if ENABLE_FEAT_SCTLR2
-#define read_el1_ctx_sctlr2(ctx, reg)		(((ctx)->sctlr2).reg)
-#define write_el1_ctx_sctlr2(ctx, reg, val)	((((ctx)->sctlr2).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_sctlr2(ctx, reg) (((ctx)->sctlr2).reg)
+#define write_el1_ctx_sctlr2(ctx, reg, val) \
+	((((ctx)->sctlr2).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_sctlr2(ctx, reg)		ULL(0)
+#define read_el1_ctx_sctlr2(ctx, reg) ULL(0)
 #define write_el1_ctx_sctlr2(ctx, reg, val)
 #endif /* ENABLE_FEAT_SCTLR2 */
 
 #if ENABLE_FEAT_LS64_ACCDATA
-#define read_el1_ctx_ls64(ctx, reg)		(((ctx)->ls64).reg)
-#define write_el1_ctx_ls64(ctx, reg, val)	((((ctx)->ls64).reg)	\
-							= (uint64_t) (val))
+#define read_el1_ctx_ls64(ctx, reg) (((ctx)->ls64).reg)
+#define write_el1_ctx_ls64(ctx, reg, val) \
+	((((ctx)->ls64).reg) = (uint64_t)(val))
 #else
-#define read_el1_ctx_ls64(ctx, reg)		ULL(0)
+#define read_el1_ctx_ls64(ctx, reg) ULL(0)
 #define write_el1_ctx_ls64(ctx, reg, val)
 #endif /* ENABLE_FEAT_LS64_ACCDATA */
 /******************************************************************************/

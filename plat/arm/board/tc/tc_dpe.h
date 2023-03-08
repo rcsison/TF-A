@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -30,11 +30,11 @@
  *                                                      +--------------------------------+     +--------------------+
  */
 
-#define DPE_AP_FW_CERT_ID		0x300 /* Includes: FW_CONF - SP1 */
-#define DPE_HYPERVISOR_CERT_ID		0x400 /* Includes: AP_BL33 - PVMFW */
+#define DPE_AP_FW_CERT_ID 0x300 /* Includes: FW_CONF - SP1 */
+#define DPE_HYPERVISOR_CERT_ID 0x400 /* Includes: AP_BL33 - PVMFW */
 
 /* Common definition */
-#define DPE_CERT_ID_SAME_AS_PARENT	0xFFFFFFFF
+#define DPE_CERT_ID_SAME_AS_PARENT 0xFFFFFFFF
 
 /*
  * Target Locality:
@@ -44,10 +44,10 @@
  *    communication.
  *    Defines here must match with RSE side:
  */
-#define LOCALITY_NONE		-1
-/* #define LOCALITY_RSE_S	0 */  /* Not applicable on AP side */
-/* #define LOCALITY_RSE_NS	1 */  /* Not applicable on AP side */
-#define LOCALITY_AP_S		 2
-#define LOCALITY_AP_NS		 3
+#define LOCALITY_NONE -1
+/* #define LOCALITY_RSE_S	0 */ /* Not applicable on AP side */
+/* #define LOCALITY_RSE_NS	1 */ /* Not applicable on AP side */
+#define LOCALITY_AP_S 2
+#define LOCALITY_AP_NS 3
 
 #endif /* TC_DPE_H */

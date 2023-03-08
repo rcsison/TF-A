@@ -8,15 +8,13 @@
 #include <errno.h>
 #include <stdint.h>
 
-#include <common/fdt_wrappers.h>
+#include <platform_def.h>
 
+#include <common/fdt_wrappers.h>
 #include <drivers/delay_timer.h>
 #include <drivers/st/regulator.h>
 #include <drivers/st/stm32mp_ddr.h>
-
 #include <libfdt.h>
-
-#include <platform_def.h>
 
 #if STM32MP_DDR3_TYPE
 struct ddr3_supply {
@@ -38,7 +36,8 @@ static int ddr_power_init(void *fdt, int node)
 	struct ddr3_supply supply;
 
 	ddr3_supply_read(fdt, node, &supply);
-	if ((supply.vdd == NULL) || (supply.vref == NULL) || (supply.vtt == NULL)) {
+	if ((supply.vdd == NULL) || (supply.vref == NULL) ||
+	    (supply.vtt == NULL)) {
 		return -ENOENT;
 	}
 
@@ -87,8 +86,8 @@ static int ddr_power_init(void *fdt, int node)
 	struct ddr4_supply supply;
 
 	ddr4_supply_read(fdt, node, &supply);
-	if ((supply.vpp == NULL) || (supply.vdd == NULL) || (supply.vref == NULL) ||
-	    (supply.vtt == NULL)) {
+	if ((supply.vpp == NULL) || (supply.vdd == NULL) ||
+	    (supply.vref == NULL) || (supply.vtt == NULL)) {
 		return -ENOENT;
 	}
 
@@ -133,7 +132,8 @@ struct lpddr4_supply {
 	struct rdev *vddq;
 };
 
-static void lpddr4_supply_read(void *fdt, int node, struct lpddr4_supply *supply)
+static void lpddr4_supply_read(void *fdt, int node,
+			       struct lpddr4_supply *supply)
 {
 	supply->vdd1 = regulator_get_by_supply_name(fdt, node, "vdd1");
 	supply->vdd2 = regulator_get_by_supply_name(fdt, node, "vdd2");
@@ -146,7 +146,8 @@ static int ddr_power_init(void *fdt, int node)
 	struct lpddr4_supply supply;
 
 	lpddr4_supply_read(fdt, node, &supply);
-	if ((supply.vdd1 == NULL) || (supply.vdd2 == NULL) || (supply.vddq == NULL)) {
+	if ((supply.vdd1 == NULL) || (supply.vdd2 == NULL) ||
+	    (supply.vddq == NULL)) {
 		return -ENOENT;
 	}
 

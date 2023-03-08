@@ -3,14 +3,14 @@
  * Copyright 2021-2024 NXP
  */
 
-#include <cdefs.h>
 #include <string.h>
 
-#include "common.h"
-
+#include <cdefs.h>
 #include <drivers/scmi-msg.h>
 #include <drivers/scmi.h>
 #include <lib/utils_def.h>
+
+#include "common.h"
 
 static bool message_id_is_supported(size_t message_id);
 
@@ -53,12 +53,14 @@ int32_t plat_scmi_sensor_reading_get(uint32_t agent_id __unused,
 	return 0;
 }
 
-uint32_t plat_scmi_sensor_description_get(uint32_t agent_id __unused,
-					  uint16_t desc_index __unused,
-					  struct scmi_sensor_desc *desc __unused)
+uint32_t
+plat_scmi_sensor_description_get(uint32_t agent_id __unused,
+				 uint16_t desc_index __unused,
+				 struct scmi_sensor_desc *desc __unused)
 {
 	if (sensor_ops.sensor_description_get != NULL) {
-		return sensor_ops.sensor_description_get(agent_id, desc_index, desc);
+		return sensor_ops.sensor_description_get(agent_id, desc_index,
+							 desc);
 	}
 
 	return 0U;
@@ -174,13 +176,14 @@ static void scmi_sensor_description_get(struct scmi_msg *msg)
 
 	desc_index = SPECULATION_SAFE_VALUE(in_args->desc_index);
 
-	num_sensor_flags = plat_scmi_sensor_description_get(msg->agent_id, desc_index,
-							    &desc);
+	num_sensor_flags = plat_scmi_sensor_description_get(msg->agent_id,
+							    desc_index, &desc);
 	return_values.num_sensor_flags = num_sensor_flags;
 
 	memcpy(msg->out, &return_values, sizeof(return_values));
 	memcpy(msg->out + sizeof(return_values), &desc, sizeof(desc));
-	msg->out_size_out = sizeof(return_values) + sizeof(struct scmi_sensor_desc);
+	msg->out_size_out =
+		sizeof(return_values) + sizeof(struct scmi_sensor_desc);
 }
 
 static void scmi_sensor_config_get(struct scmi_msg *msg)
@@ -204,10 +207,12 @@ static void scmi_sensor_config_get(struct scmi_msg *msg)
 		return;
 	}
 
-	update_interval = plat_scmi_sensor_update_interval(msg->agent_id, sensor_id);
+	update_interval =
+		plat_scmi_sensor_update_interval(msg->agent_id, sensor_id);
 	state = plat_scmi_sensor_state(msg->agent_id, sensor_id);
 	timestamped = plat_scmi_sensor_timestamped(msg->agent_id, sensor_id);
-	return_values.sensor_config = (update_interval << 11) | (timestamped << 1) | state;
+	return_values.sensor_config = (update_interval << 11) |
+				      (timestamped << 1) | state;
 
 	scmi_write_response(msg, &return_values, sizeof(return_values));
 }
@@ -234,7 +239,7 @@ static void scmi_sensor_reading_get(struct scmi_msg *msg)
 	}
 
 	ret = plat_scmi_sensor_reading_get(msg->agent_id, sensor_id,
-					  (uint32_t *)&return_values.val);
+					   (uint32_t *)&return_values.val);
 	if (ret) {
 		scmi_status_response(msg, SCMI_HARDWARE_ERROR);
 		return;

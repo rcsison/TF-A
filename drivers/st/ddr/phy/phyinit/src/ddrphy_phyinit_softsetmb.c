@@ -8,7 +8,6 @@
 #include <string.h>
 
 #include <common/debug.h>
-
 #include <ddrphy_phyinit.h>
 
 /*
@@ -25,8 +24,8 @@
  * - -1 : message block field specified by the input \c field string is not
  * found in the message block data structure.
  */
-int ddrphy_phyinit_softsetmb(struct pmu_smb_ddr_1d *mb_ddr_1d, enum message_block_field field,
-			     uint32_t value)
+int ddrphy_phyinit_softsetmb(struct pmu_smb_ddr_1d *mb_ddr_1d,
+			     enum message_block_field field, uint32_t value)
 {
 	int ret = 0;
 

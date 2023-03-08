@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-#include <lib/utils_def.h>
 #include <platform_def.h>
 
 #include <apusys_devapc.h>
 #include <apusys_devapc_def.h>
+#include <common/debug.h>
+#include <lib/utils_def.h>
 #include <mtk_mmap_pool.h>
 
 /* AO CONTROL DEVAPC - apu_rcx_ao_infra_dapc_con */
@@ -95,7 +95,6 @@ static const struct apc_dom_16 APUSYS_CTRL_DAPC_AO[] = {
 	SLAVE_NCX_BULK("apu_sae2ncx_o-0"),
 	SLAVE_NCX_AO("apu_sae2ncx_o-1"),
 };
-
 
 /* RCX CONTROL DEVAPC - apu_rcx_infra_dapc_con */
 static const struct apc_dom_16 APUSYS_CTRL_DAPC_RCX[] = {
@@ -215,10 +214,10 @@ static const struct apc_dom_16 APUSYS_CTRL_DAPC_RCX[] = {
 	SLAVE_ACC("acc"),
 };
 
-static enum apusys_apc_err_status set_slave_ctrl_apc(uint32_t slave,
-						     enum apusys_apc_type type,
-						     enum apusys_apc_domain_id domain_id,
-						     enum apusys_apc_perm_type perm)
+static enum apusys_apc_err_status
+set_slave_ctrl_apc(uint32_t slave, enum apusys_apc_type type,
+		   enum apusys_apc_domain_id domain_id,
+		   enum apusys_apc_perm_type perm)
 {
 	uint32_t apc_register_index;
 	uint32_t apc_set_index;
@@ -230,7 +229,8 @@ static enum apusys_apc_err_status set_slave_ctrl_apc(uint32_t slave,
 	uint32_t dapc_base;
 
 	if (perm >= PERM_NUM) {
-		ERROR("%s: permission type:0x%x is not supported!\n", __func__, perm);
+		ERROR("%s: permission type:0x%x is not supported!\n", __func__,
+		      perm);
 		return APUSYS_APC_ERR_PERMISSION_NOT_SUPPORTED;
 	}
 
@@ -259,11 +259,11 @@ static enum apusys_apc_err_status set_slave_ctrl_apc(uint32_t slave,
 	set_bit = (uint32_t)perm << (apc_set_index * DEVAPC_DOM_SHIFT);
 
 	if (slave < slave_num && domain_id < dom_num) {
-		base = dapc_base + domain_id * DEVAPC_DOM_SIZE
-		       + apc_register_index * DEVAPC_REG_SIZE;
+		base = dapc_base + domain_id * DEVAPC_DOM_SIZE +
+		       apc_register_index * DEVAPC_REG_SIZE;
 	} else {
 		ERROR("%s: out of boundary, devapc type: %d, slave: 0x%x, domain_id: 0x%x\n",
-			__func__, type, slave, domain_id);
+		      __func__, type, slave, domain_id);
 		return APUSYS_APC_ERR_OUT_OF_BOUNDARY;
 	}
 
@@ -274,16 +274,16 @@ static enum apusys_apc_err_status set_slave_ctrl_apc(uint32_t slave,
 	return APUSYS_APC_OK;
 }
 
-static enum apusys_apc_err_status set_slave_ao_ctrl_apc(uint32_t slave,
-							enum apusys_apc_domain_id domain_id,
-							enum apusys_apc_perm_type perm)
+static enum apusys_apc_err_status
+set_slave_ao_ctrl_apc(uint32_t slave, enum apusys_apc_domain_id domain_id,
+		      enum apusys_apc_perm_type perm)
 {
 	return set_slave_ctrl_apc(slave, DAPC_AO, domain_id, perm);
 }
 
-static enum apusys_apc_err_status set_slave_rcx_ctrl_apc(uint32_t slave,
-							 enum apusys_apc_domain_id domain_id,
-							 enum apusys_apc_perm_type perm)
+static enum apusys_apc_err_status
+set_slave_rcx_ctrl_apc(uint32_t slave, enum apusys_apc_domain_id domain_id,
+		       enum apusys_apc_perm_type perm)
 {
 	return set_slave_ctrl_apc(slave, DAPC_RCX, domain_id, perm);
 }
@@ -302,7 +302,8 @@ int apusys_devapc_ao_init(void)
 	ret = SET_APUSYS_DAPC_V1(APUSYS_CTRL_DAPC_AO, set_slave_ao_ctrl_apc);
 
 	if (ret) {
-		ERROR("[APUAPC_AO] %s: set_apusys_ao_ctrl_dapc failed\n", __func__);
+		ERROR("[APUAPC_AO] %s: set_apusys_ao_ctrl_dapc failed\n",
+		      __func__);
 		return ret;
 	}
 
@@ -323,7 +324,8 @@ int apusys_devapc_rcx_init(void)
 
 	ret = SET_APUSYS_DAPC_V1(APUSYS_CTRL_DAPC_RCX, set_slave_rcx_ctrl_apc);
 	if (ret) {
-		ERROR("[APUAPC_RCX] %s: set_slave_rcx_ctrl_apc failed\n", __func__);
+		ERROR("[APUAPC_RCX] %s: set_slave_rcx_ctrl_apc failed\n",
+		      __func__);
 		return ret;
 	}
 

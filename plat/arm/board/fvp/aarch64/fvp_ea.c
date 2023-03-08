@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,13 +7,14 @@
 #include <inttypes.h>
 #include <stdint.h>
 
+#include <plat/common/platform.h>
+
 #include <arch_helpers.h>
 #include <bl31/ea_handle.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <context.h>
 #include <lib/el3_runtime/context_mgmt.h>
-#include <plat/common/platform.h>
 
 /*
  * This source file with custom plat_ea_handler function is compiled only when
@@ -21,10 +22,10 @@
  */
 
 /* Test address(non-existent) used in tftf to cause External aborts */
-#define TEST_ADDRESS	UL(0x7FFFF000)
+#define TEST_ADDRESS UL(0x7FFFF000)
 
 void plat_ea_handler(unsigned int ea_reason, uint64_t syndrome, void *cookie,
-		void *handle, uint64_t flags)
+		     void *handle, uint64_t flags)
 {
 #ifdef PLATFORM_TEST_EA_FFH
 	u_register_t elr_el3;
@@ -38,14 +39,16 @@ void plat_ea_handler(unsigned int ea_reason, uint64_t syndrome, void *cookie,
 
 	if ((level < MODE_EL3) && (fault_address == TEST_ADDRESS)) {
 		if (ea_reason == ERROR_EA_SYNC) {
-			INFO("Handled sync EA from lower EL at address 0x%lx\n", fault_address);
+			INFO("Handled sync EA from lower EL at address 0x%lx\n",
+			     fault_address);
 			/* To avoid continuous faults, forward return address */
 			elr_el3 = read_ctx_reg(el3_ctx, CTX_ELR_EL3);
 			elr_el3 += 4;
 			write_ctx_reg(el3_ctx, CTX_ELR_EL3, elr_el3);
 			return;
 		} else if (ea_reason == ERROR_EA_ASYNC) {
-			INFO("Handled Serror from lower EL at address 0x%lx\n", fault_address);
+			INFO("Handled Serror from lower EL at address 0x%lx\n",
+			     fault_address);
 			return;
 		}
 	}

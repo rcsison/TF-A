@@ -4,11 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <lib/mtk_init/mtk_init.h>
 #include <lpm/mt_lp_api.h>
-#include <platform_def.h>
 
 int mt_usb_init(void)
 {

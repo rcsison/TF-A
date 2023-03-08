@@ -45,11 +45,11 @@
 #if __has_builtin(__builtin_isfinite)
 #define crt_isfinite(x) __builtin_isfinite((x))
 #elif defined(__GNUC__)
-#define crt_isfinite(x)                                                        \
-  __extension__(({                                                             \
-    __typeof((x)) x_ = (x);                                                    \
-    !crt_isinf(x_) && !crt_isnan(x_);                                          \
-  }))
+#define crt_isfinite(x)                           \
+	__extension__(({                          \
+		__typeof((x)) x_ = (x);           \
+		!crt_isinf(x_) && !crt_isnan(x_); \
+	}))
 #else
 #error "Do not know how to check for infinity"
 #endif // __has_builtin(__builtin_isfinite)

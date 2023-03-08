@@ -6,92 +6,79 @@
 
 #include <errno.h>
 
-#include <common/debug.h>
-#include <drivers/delay_timer.h>
-#include <lib/mmio.h>
+#include <mt_plat_spm_setting.h>
+#include <mt_vcore_dvfsrc_plat_def.h>
 
+#include <common/debug.h>
 #include <drivers/dbgtop.h>
+#include <drivers/delay_timer.h>
 #include <drivers/dramc.h>
 #include <drivers/spmi/spmi_common.h>
 #include <drivers/spmi_api.h>
 #include <drivers/sramrc.h>
+#include <lib/mmio.h>
 #include <lib/mtk_init/mtk_init.h>
-#include <mt_plat_spm_setting.h>
 #include <mt_spm.h>
 #include <mt_spm_reg.h>
 #include <mt_spm_vcorefs.h>
 #include <mt_spm_vcorefs_common.h>
 #include <mt_spm_vcorefs_ext.h>
 #include <mt_spm_vcorefs_reg.h>
-#include <mt_vcore_dvfsrc_plat_def.h>
 #include <mtk_mmap_pool.h>
 #include <mtk_sip_svc.h>
 #include <pmic_wrap/inc/mt_spm_pmic_wrap.h>
 #include <sleep_def.h>
 
-#define VCORE_SPM_INIT_PCM_FLAG	 (SPM_FLAG_RUN_COMMON_SCENARIO | \
-				  SPM_FLAG_DISABLE_VLP_PDN)
+#define VCORE_SPM_INIT_PCM_FLAG \
+	(SPM_FLAG_RUN_COMMON_SCENARIO | SPM_FLAG_DISABLE_VLP_PDN)
 
-#define V_VB_EN			BIT(5)
-#define V_DRM_ENABLE		BIT(31)
-#define V_B0_EN_SHIFT		BIT(23)
+#define V_VB_EN BIT(5)
+#define V_DRM_ENABLE BIT(31)
+#define V_B0_EN_SHIFT BIT(23)
 
-#define V_VMODE_SHIFT		0
-#define V_VMODE_MASK		0x3
-#define V_OPP_TYPE_SHIFT	20
-#define V_OPP_TYPE_SHIFT_MASK	0x3
+#define V_VMODE_SHIFT 0
+#define V_VMODE_MASK 0x3
+#define V_OPP_TYPE_SHIFT 20
+#define V_OPP_TYPE_SHIFT_MASK 0x3
 
-#define DVFSRC_DISABLE_DVS	0x1
-#define DVFSRC_DISABLE_DFS	0x2
+#define DVFSRC_DISABLE_DVS 0x1
+#define DVFSRC_DISABLE_DFS 0x2
 
 #define CFG_DVFSRC_BW_ASYM_ENABLE
 
 #ifdef MT8196_VCORE_SUPPORT
-#define VCORE_MAX_OPP		6
-#define DRAM_MAX_OPP		11
+#define VCORE_MAX_OPP 6
+#define DRAM_MAX_OPP 11
 
-#define VCORE_OPP0_UV		850000
-#define VCORE_OPP1_UV		750000
-#define VCORE_OPP2_UV		675000
-#define VCORE_OPP3_UV		625000
-#define VCORE_OPP4_UV		600000
+#define VCORE_OPP0_UV 850000
+#define VCORE_OPP1_UV 750000
+#define VCORE_OPP2_UV 675000
+#define VCORE_OPP3_UV 625000
+#define VCORE_OPP4_UV 600000
 
-static unsigned int v_opp_uv[VCORE_MAX_OPP] = {
-	VCORE_OPP0_UV,
-	VCORE_OPP0_UV,
-	VCORE_OPP1_UV,
-	VCORE_OPP2_UV,
-	VCORE_OPP3_UV,
-	VCORE_OPP4_UV
-};
+static unsigned int v_opp_uv[VCORE_MAX_OPP] = { VCORE_OPP0_UV, VCORE_OPP0_UV,
+						VCORE_OPP1_UV, VCORE_OPP2_UV,
+						VCORE_OPP3_UV, VCORE_OPP4_UV };
 
 #else
-#define VCORE_MAX_OPP		6
-#define DRAM_MAX_OPP		11
+#define VCORE_MAX_OPP 6
+#define DRAM_MAX_OPP 11
 
-#define VCORE_OPP0_UV		875000
-#define VCORE_OPP1_UV		825000
-#define VCORE_OPP2_UV		725000
-#define VCORE_OPP3_UV		650000
-#define VCORE_OPP4_UV		600000
-#define VCORE_OPP5_UV		575000
+#define VCORE_OPP0_UV 875000
+#define VCORE_OPP1_UV 825000
+#define VCORE_OPP2_UV 725000
+#define VCORE_OPP3_UV 650000
+#define VCORE_OPP4_UV 600000
+#define VCORE_OPP5_UV 575000
 
 static unsigned int v_opp_uv[VCORE_MAX_OPP] = {
-	VCORE_OPP0_UV,
-	VCORE_OPP1_UV,
-	VCORE_OPP2_UV,
-	VCORE_OPP3_UV,
-	VCORE_OPP4_UV,
-	VCORE_OPP5_UV,
+	VCORE_OPP0_UV, VCORE_OPP1_UV, VCORE_OPP2_UV,
+	VCORE_OPP3_UV, VCORE_OPP4_UV, VCORE_OPP5_UV,
 };
 
 static unsigned int v_opp_df_uv[VCORE_MAX_OPP] = {
-	VCORE_OPP0_UV,
-	VCORE_OPP1_UV,
-	VCORE_OPP2_UV,
-	VCORE_OPP3_UV,
-	VCORE_OPP4_UV,
-	VCORE_OPP5_UV,
+	VCORE_OPP0_UV, VCORE_OPP1_UV, VCORE_OPP2_UV,
+	VCORE_OPP3_UV, VCORE_OPP4_UV, VCORE_OPP5_UV,
 };
 #endif
 
@@ -130,9 +117,9 @@ static void dvfsrc_init(void)
 			      dvfsrc_init_configs[i].val);
 
 #ifdef MT8196_VCORE_SUPPORT
-		for (i = 0; i < ARRAY_SIZE(lp5_8533_init_configs_auto); i++)
-			mmio_write_32(lp5_8533_init_configs_auto[i].offset,
-				      lp5_8533_init_configs_auto[i].val);
+	for (i = 0; i < ARRAY_SIZE(lp5_8533_init_configs_auto); i++)
+		mmio_write_32(lp5_8533_init_configs_auto[i].offset,
+			      lp5_8533_init_configs_auto[i].val);
 #endif
 
 	if (opp_type == 2) {
@@ -195,16 +182,14 @@ static void spm_vcorefs_vcore_setting(void)
 	dvfsrc_rsrv = mmio_read_32(DVFSRC_RSRV_4);
 	dvfs_v_mode = (dvfsrc_rsrv >> V_VMODE_SHIFT) & V_VMODE_MASK;
 
-	if (dvfs_v_mode == 3) {	/* LV */
+	if (dvfs_v_mode == 3) { /* LV */
 		for (i = 0; i < VCORE_MAX_OPP; i++)
-			v_opp_uv[i] =
-				v_rounddown((v_opp_uv[i] * 95) / 100,
-					    VCORE_STEP_UV);
-	} else if (dvfs_v_mode == 1) {	/* HV */
+			v_opp_uv[i] = v_rounddown((v_opp_uv[i] * 95) / 100,
+						  VCORE_STEP_UV);
+	} else if (dvfs_v_mode == 1) { /* HV */
 		for (i = 0; i < VCORE_MAX_OPP; i++)
-			v_opp_uv[i] =
-				v_roundup((v_opp_uv[i] * 105) / 100,
-					   VCORE_STEP_UV);
+			v_opp_uv[i] = v_roundup((v_opp_uv[i] * 105) / 100,
+						VCORE_STEP_UV);
 	}
 #ifndef MT8196_VCORE_SUPPORT
 	else if (dvfsrc_rsrv & V_VB_EN) { /* NV & AVS1.0 */
@@ -245,8 +230,8 @@ static void spm_vcorefs_vcore_setting(void)
 #endif
 }
 
-int spm_vcorefs_plat_init(uint32_t dvfsrc_flag,
-			  uint32_t dvfsrc_vmode, uint32_t *dram_type)
+int spm_vcorefs_plat_init(uint32_t dvfsrc_flag, uint32_t dvfsrc_vmode,
+			  uint32_t *dram_type)
 {
 	uint64_t spm_flags = VCORE_SPM_INIT_PCM_FLAG;
 	uint32_t dvfsrc_rsrv = 0;
@@ -265,17 +250,16 @@ int spm_vcorefs_plat_init(uint32_t dvfsrc_flag,
 		spm_flags |= SPM_FLAG_DISABLE_VCORE_DVS;
 
 	if (dvfsrc_flag & DVFSRC_DISABLE_DFS) {
-		spm_flags |= (SPM_FLAG_DISABLE_DDR_DFS |
-			      SPM_FLAG_DISABLE_EMI_DFS |
-			      SPM_FLAG_DISABLE_BUS_DFS);
+		spm_flags |=
+			(SPM_FLAG_DISABLE_DDR_DFS | SPM_FLAG_DISABLE_EMI_DFS |
+			 SPM_FLAG_DISABLE_BUS_DFS);
 		mmio_write_32(DVFSRC_SW_BW_8, 0x3FF);
 	}
 
 	if (dvfsrc_rsrv & V_DRM_ENABLE) {
-		spm_flags |= (SPM_FLAG_DISABLE_VCORE_DVS |
-			      SPM_FLAG_DISABLE_DDR_DFS |
-			      SPM_FLAG_DISABLE_EMI_DFS |
-			      SPM_FLAG_DISABLE_BUS_DFS);
+		spm_flags |=
+			(SPM_FLAG_DISABLE_VCORE_DVS | SPM_FLAG_DISABLE_DDR_DFS |
+			 SPM_FLAG_DISABLE_EMI_DFS | SPM_FLAG_DISABLE_BUS_DFS);
 		return MTK_SIP_E_NOT_SUPPORTED;
 	}
 
@@ -314,8 +298,8 @@ int spm_vcorefs_plat_kick(void)
 	return MTK_SIP_E_NOT_SUPPORTED;
 }
 
-int spm_vcorefs_plat_init(uint32_t dvfsrc_flag,
-			  uint32_t dvfsrc_vmode, uint32_t *dram_type)
+int spm_vcorefs_plat_init(uint32_t dvfsrc_flag, uint32_t dvfsrc_vmode,
+			  uint32_t *dram_type)
 {
 	return MTK_SIP_E_NOT_SUPPORTED;
 }
@@ -415,7 +399,6 @@ int spm_vcorefs_qos_mode(uint32_t data)
 #endif
 
 	return MTK_SIP_E_NOT_SUPPORTED;
-
 }
 
 int spm_vcorefs_pause_enable(uint32_t enable)
@@ -435,7 +418,7 @@ static int vcorefs_rsc_ctrl(unsigned int rsc, bool hold)
 
 	if (!vcorefs_res_user.uid) {
 		ret = mt_lp_resource_user_register("VCOREFS",
-						    &vcorefs_res_user);
+						   &vcorefs_res_user);
 		if (ret) {
 			WARN("%s: register lp resource failed", __func__);
 			return ret;
@@ -448,8 +431,8 @@ static int vcorefs_rsc_ctrl(unsigned int rsc, bool hold)
 		ret = vcorefs_res_user.release(&vcorefs_res_user);
 
 	if (ret)
-		WARN("%s: RSC_%d %s failed",
-		     __func__, rsc, hold ? "req" : "rel");
+		WARN("%s: RSC_%d %s failed", __func__, rsc,
+		     hold ? "req" : "rel");
 
 	return ret;
 }

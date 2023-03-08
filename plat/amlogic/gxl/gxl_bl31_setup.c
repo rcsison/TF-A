@@ -4,16 +4,18 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 #include <assert.h>
+
 #include <common/bl_common.h>
 #ifdef AML_STDPARAMS
 #include <common/desc_image_load.h>
 #endif
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <common/interrupt_props.h>
 #include <drivers/arm/gicv2.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_mmu_helpers.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
 
 #include "aml_private.h"
 
@@ -80,10 +82,10 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 #ifdef AML_STDPARAMS
 	/* Parse arguments passed to BL31 from U-Boot SPL */
 	bl31_params_parse_helper(arg0, &bl33_image_ep_info,
-		&bl33_image_ep_info);
+				 &bl33_image_ep_info);
 #else
 	/* Check that params passed from BL2 are not NULL. */
-	from_bl2 = (struct gxl_bl31_param *) arg0;
+	from_bl2 = (struct gxl_bl31_param *)arg0;
 
 	/* Check params passed from BL2 are not NULL. */
 	assert(from_bl2 != NULL);
@@ -104,8 +106,8 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 
 #ifdef AML_STDPARAMS
 	/* Hardcode SCP_BL2 image info */
-	bl30_image_info.image_base  = 0x13c0000;
-	bl30_image_info.image_size  = 0xa000;
+	bl30_image_info.image_base = 0x13c0000;
+	bl30_image_info.image_size = 0xa000;
 	bl301_image_info.image_base = 0x13ca000;
 	bl301_image_info.image_size = 0x3400;
 #else

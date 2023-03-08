@@ -9,8 +9,8 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#define MHZ	UL(1000000)
-#define GHZ	(UL(1000) * MHZ)
+#define MHZ UL(1000000)
+#define GHZ (UL(1000) * MHZ)
 
 enum s32cc_clkm_type {
 	s32cc_osc_t,
@@ -55,7 +55,7 @@ struct s32cc_osc {
 };
 
 #define S32CC_OSC_INIT_FREQ(SOURCE, FREQ) \
-{                                         \
+	{                                         \
 	.desc = {                         \
 		.type = s32cc_osc_t,      \
 	},                                \
@@ -63,8 +63,7 @@ struct s32cc_osc {
 	.freq = (FREQ),                   \
 }
 
-#define S32CC_OSC_INIT(SOURCE) \
-	S32CC_OSC_INIT_FREQ(SOURCE, 0)
+#define S32CC_OSC_INIT(SOURCE) S32CC_OSC_INIT_FREQ(SOURCE, 0)
 
 struct s32cc_clkmux {
 	struct s32cc_clk_obj desc;
@@ -76,7 +75,7 @@ struct s32cc_clkmux {
 };
 
 #define S32CC_CLKMUX_TYPE_INIT(TYPE, MODULE, INDEX, NCLKS, ...) \
-{                                                               \
+	{                                                               \
 	.desc = {                                               \
 		.type = (TYPE),                                 \
 	},                                                      \
@@ -86,13 +85,13 @@ struct s32cc_clkmux {
 	.clkids = {__VA_ARGS__},                                \
 }
 
-#define S32CC_CLKMUX_INIT(MODULE, INDEX, NCLKS, ...)     \
-	S32CC_CLKMUX_TYPE_INIT(s32cc_clkmux_t, MODULE,   \
-			       INDEX, NCLKS, __VA_ARGS__)
+#define S32CC_CLKMUX_INIT(MODULE, INDEX, NCLKS, ...)                 \
+	S32CC_CLKMUX_TYPE_INIT(s32cc_clkmux_t, MODULE, INDEX, NCLKS, \
+			       __VA_ARGS__)
 
-#define S32CC_SHARED_CLKMUX_INIT(MODULE, INDEX, NCLKS, ...)   \
-	S32CC_CLKMUX_TYPE_INIT(s32cc_shared_clkmux_t, MODULE, \
-			       INDEX, NCLKS, __VA_ARGS__)
+#define S32CC_SHARED_CLKMUX_INIT(MODULE, INDEX, NCLKS, ...)                 \
+	S32CC_CLKMUX_TYPE_INIT(s32cc_shared_clkmux_t, MODULE, INDEX, NCLKS, \
+			       __VA_ARGS__)
 
 struct s32cc_pll {
 	struct s32cc_clk_obj desc;
@@ -104,7 +103,7 @@ struct s32cc_pll {
 };
 
 #define S32CC_PLL_INIT(PLL_MUX_CLK, INSTANCE, NDIVIDERS) \
-{                                                        \
+	{                                                        \
 	.desc = {                                        \
 		.type = s32cc_pll_t,                     \
 	},                                               \
@@ -120,8 +119,8 @@ struct s32cc_pll_out_div {
 	unsigned long freq;
 };
 
-#define S32CC_PLL_OUT_DIV_INIT(PARENT, INDEX)  \
-{                                              \
+#define S32CC_PLL_OUT_DIV_INIT(PARENT, INDEX) \
+	{                                              \
 	.desc = {                              \
 		.type = s32cc_pll_out_div_t,   \
 	},                                     \
@@ -129,8 +128,8 @@ struct s32cc_pll_out_div {
 	.index = (INDEX),                      \
 }
 
-#define S32CC_PLL_OUT_DIV_INIT(PARENT, INDEX)  \
-{                                              \
+#define S32CC_PLL_OUT_DIV_INIT(PARENT, INDEX) \
+	{                                              \
 	.desc = {                              \
 		.type = s32cc_pll_out_div_t,   \
 	},                                     \
@@ -146,7 +145,7 @@ struct s32cc_dfs {
 };
 
 #define S32CC_DFS_INIT(PARENT, INSTANCE) \
-{                                        \
+	{                                        \
 	.desc = {                        \
 		.type = s32cc_dfs_t,     \
 	},                               \
@@ -162,7 +161,7 @@ struct s32cc_dfs_div {
 };
 
 #define S32CC_DFS_DIV_INIT(PARENT, INDEX) \
-{                                         \
+	{                                         \
 	.desc = {                         \
 		.type = s32cc_dfs_div_t,  \
 	},                                \
@@ -177,7 +176,7 @@ struct s32cc_fixed_div {
 };
 
 #define S32CC_FIXED_DIV_INIT(PARENT, RATE_DIV) \
-{                                              \
+	{                                              \
 	.desc = {                              \
 		.type = s32cc_fixed_div_t,     \
 	},                                     \
@@ -200,7 +199,7 @@ struct s32cc_clk_array {
 };
 
 #define S32CC_FREQ_CLK(PARENT_MODULE, PARENT, MIN_F, MAX_F) \
-{                                                           \
+	{                                                           \
 	.desc = {                                           \
 		.type = s32cc_clk_t,                        \
 	},                                                  \
@@ -224,8 +223,8 @@ struct s32cc_part {
 	uint32_t partition_id;
 };
 
-#define S32CC_PART(PART_NUM)          \
-{                                     \
+#define S32CC_PART(PART_NUM) \
+	{                                     \
 	.desc = {                     \
 		.type = s32cc_part_t, \
 	},                            \
@@ -259,7 +258,7 @@ struct s32cc_part_block {
 };
 
 #define S32CC_PART_BLOCK_STATUS(PART_META, BLOCK_TYPE, STATUS) \
-{                                                              \
+	{                                                              \
 	.desc = {                                              \
 		.type = s32cc_part_block_t,                    \
 	},                                                     \
@@ -280,8 +279,8 @@ struct s32cc_part_block_link {
 	struct s32cc_part_block *block;
 };
 
-#define S32CC_PART_BLOCK_LINK(PARENT, BLOCK)     \
-{                                                \
+#define S32CC_PART_BLOCK_LINK(PARENT, BLOCK) \
+	{                                                \
 	.desc = {                                \
 		.type = s32cc_part_block_link_t, \
 	},                                       \
@@ -297,7 +296,7 @@ struct s32cc_cgm_div {
 };
 
 #define S32CC_CGM_DIV_INIT(PARENT, INDEX) \
-{                                         \
+	{                                         \
 	.desc = {                         \
 		.type = s32cc_cgm_div_t,  \
 	},                                \
@@ -331,10 +330,11 @@ static inline bool is_s32cc_clk_mux(const struct s32cc_clk *clk)
 	}
 
 	return (module->type == s32cc_clkmux_t) ||
-	    (module->type == s32cc_shared_clkmux_t);
+	       (module->type == s32cc_shared_clkmux_t);
 }
 
-static inline struct s32cc_clkmux *s32cc_obj2clkmux(const struct s32cc_clk_obj *mod)
+static inline struct s32cc_clkmux *
+s32cc_obj2clkmux(const struct s32cc_clk_obj *mod)
 {
 	uintptr_t cmux_addr;
 
@@ -359,15 +359,18 @@ static inline struct s32cc_pll *s32cc_obj2pll(const struct s32cc_clk_obj *mod)
 	return (struct s32cc_pll *)pll_addr;
 }
 
-static inline struct s32cc_pll_out_div *s32cc_obj2plldiv(const struct s32cc_clk_obj *mod)
+static inline struct s32cc_pll_out_div *
+s32cc_obj2plldiv(const struct s32cc_clk_obj *mod)
 {
 	uintptr_t plldiv_addr;
 
-	plldiv_addr = ((uintptr_t)mod) - offsetof(struct s32cc_pll_out_div, desc);
+	plldiv_addr =
+		((uintptr_t)mod) - offsetof(struct s32cc_pll_out_div, desc);
 	return (struct s32cc_pll_out_div *)plldiv_addr;
 }
 
-static inline struct s32cc_fixed_div *s32cc_obj2fixeddiv(const struct s32cc_clk_obj *mod)
+static inline struct s32cc_fixed_div *
+s32cc_obj2fixeddiv(const struct s32cc_clk_obj *mod)
 {
 	uintptr_t fdiv_addr;
 
@@ -383,7 +386,8 @@ static inline struct s32cc_dfs *s32cc_obj2dfs(const struct s32cc_clk_obj *mod)
 	return (struct s32cc_dfs *)dfs_addr;
 }
 
-static inline struct s32cc_dfs_div *s32cc_obj2dfsdiv(const struct s32cc_clk_obj *mod)
+static inline struct s32cc_dfs_div *
+s32cc_obj2dfsdiv(const struct s32cc_clk_obj *mod)
 {
 	uintptr_t dfs_div_addr;
 
@@ -404,7 +408,8 @@ s32cc_obj2partblock(const struct s32cc_clk_obj *mod)
 {
 	uintptr_t part_blk_addr;
 
-	part_blk_addr = ((uintptr_t)mod) - offsetof(struct s32cc_part_block, desc);
+	part_blk_addr =
+		((uintptr_t)mod) - offsetof(struct s32cc_part_block, desc);
 	return (struct s32cc_part_block *)part_blk_addr;
 }
 
@@ -413,11 +418,13 @@ s32cc_obj2partblocklink(const struct s32cc_clk_obj *mod)
 {
 	uintptr_t blk_link;
 
-	blk_link = ((uintptr_t)mod) - offsetof(struct s32cc_part_block_link, desc);
+	blk_link =
+		((uintptr_t)mod) - offsetof(struct s32cc_part_block_link, desc);
 	return (struct s32cc_part_block_link *)blk_link;
 }
 
-static inline struct s32cc_cgm_div *s32cc_obj2cgmdiv(const struct s32cc_clk_obj *mod)
+static inline struct s32cc_cgm_div *
+s32cc_obj2cgmdiv(const struct s32cc_clk_obj *mod)
 {
 	uintptr_t cgm_div_addr;
 

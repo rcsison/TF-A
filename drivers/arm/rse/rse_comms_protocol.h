@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,10 +8,11 @@
 #ifndef __RSE_COMMS_PROTOCOL_H__
 #define __RSE_COMMS_PROTOCOL_H__
 
-#include <cdefs.h>
 #include <stdint.h>
 
+#include <cdefs.h>
 #include <psa/client.h>
+
 #include "rse_comms_protocol_embed.h"
 #include "rse_comms_protocol_pointer_access.h"
 
@@ -49,19 +50,15 @@ struct __packed serialized_rse_comms_reply_t {
  */
 CASSERT(PSA_MAX_IOVEC <= UINT8_MAX, assert_rse_comms_max_iovec_too_large);
 
-psa_status_t rse_protocol_serialize_msg(psa_handle_t handle,
-					int16_t type,
-					const psa_invec *in_vec,
-					uint8_t in_len,
+psa_status_t rse_protocol_serialize_msg(psa_handle_t handle, int16_t type,
+					const psa_invec *in_vec, uint8_t in_len,
 					const psa_outvec *out_vec,
 					uint8_t out_len,
 					struct serialized_rse_comms_msg_t *msg,
 					size_t *msg_len);
 
-psa_status_t rse_protocol_deserialize_reply(psa_outvec *out_vec,
-					    uint8_t out_len,
-					    psa_status_t *return_val,
-					    const struct serialized_rse_comms_reply_t *reply,
-					    size_t reply_size);
+psa_status_t rse_protocol_deserialize_reply(
+	psa_outvec *out_vec, uint8_t out_len, psa_status_t *return_val,
+	const struct serialized_rse_comms_reply_t *reply, size_t reply_size);
 
 #endif /* __RSE_COMMS_PROTOCOL_H__ */

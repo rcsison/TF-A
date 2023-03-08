@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,11 +9,9 @@
 /******************************************************************************
  * The power domain tree descriptor.
  ******************************************************************************/
-static const unsigned char sgi575_pd_tree_desc[] = {
-	PLAT_ARM_CLUSTER_COUNT,
-	NRD_MAX_CPUS_PER_CLUSTER,
-	NRD_MAX_CPUS_PER_CLUSTER
-};
+static const unsigned char sgi575_pd_tree_desc[] = { PLAT_ARM_CLUSTER_COUNT,
+						     NRD_MAX_CPUS_PER_CLUSTER,
+						     NRD_MAX_CPUS_PER_CLUSTER };
 
 /*******************************************************************************
  * This function returns the topology tree information.

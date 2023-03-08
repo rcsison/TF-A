@@ -7,8 +7,8 @@
 #ifndef SOCFPGA_DT_H
 #define SOCFPGA_DT_H
 
-
 #include <stdlib.h>
+
 #include <drivers/arm/gicv3.h>
 #include <drivers/delay_timer.h>
 /*
@@ -17,13 +17,12 @@
  *   name:	property namespace
  *   callback:	populate() function
  */
-#define SOCFPGA_REGISTER_POPULATOR(config, name, callback)			\
-	__section(".socfpga_populator") __used			\
-	static const struct socfpga_populator (name##__populator) = {		\
-		.config_type = (#config),					\
-		.info = (#name),						\
-		.populate = (callback)						\
-	}
+#define SOCFPGA_REGISTER_POPULATOR(config, name, callback)               \
+	__section(".socfpga_populator")                                  \
+		__used static const struct socfpga_populator(            \
+			name##__populator) = { .config_type = (#config), \
+					       .info = (#name),          \
+					       .populate = (callback) }
 
 /*
  * Populator callback
@@ -47,7 +46,8 @@ struct socfpga_populator {
 
 /* Function Definitions */
 int socfpga_dt_open_and_check(uintptr_t dt_addr, char *compatible_str);
-int socfpga_dt_populate_gicv3_config(uintptr_t dt_addr, gicv3_driver_data_t *plat_driver_data);
+int socfpga_dt_populate_gicv3_config(uintptr_t dt_addr,
+				     gicv3_driver_data_t *plat_driver_data);
 int socfpga_dt_populate_dram_layout(uintptr_t dt_addr);
 
 #endif

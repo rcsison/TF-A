@@ -10,11 +10,12 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+
 #include <lib/utils_def.h>
 
 #include "socfpga_handoff.h"
 
-#define CONFIG_NR_DRAM_BANKS	1
+#define CONFIG_NR_DRAM_BANKS 1
 
 typedef unsigned long long phys_addr_t;
 typedef unsigned long long phys_size_t;

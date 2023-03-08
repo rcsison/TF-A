@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  * Copyright (c) 2022-2023, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -30,8 +30,10 @@ uintptr_t gic600_multichip_gicd_base_for_spi(uint32_t spi_id)
 
 	/* Find the multichip instance */
 	for (i = 0U; i < GIC600_MAX_MULTICHIP; i++) {
-		if ((spi_id <= plat_gic_multichip_data->spi_ids[i].spi_id_max) &&
-		     (spi_id >= plat_gic_multichip_data->spi_ids[i].spi_id_min)) {
+		if ((spi_id <=
+		     plat_gic_multichip_data->spi_ids[i].spi_id_max) &&
+		    (spi_id >=
+		     plat_gic_multichip_data->spi_ids[i].spi_id_min)) {
 			break;
 		}
 	}
@@ -52,7 +54,7 @@ static void gicd_dchipr_wait_for_power_update_progress(uintptr_t base)
 	while ((read_gicd_dchipr(base) & GICD_DCHIPR_PUP_BIT) != 0U) {
 		if (retry-- == 0U) {
 			ERROR("GIC-600 connection to Routing Table Owner timed "
-					 "out\n");
+			      "out\n");
 			panic();
 		}
 	}
@@ -68,18 +70,19 @@ static void set_gicd_dchipr_rt_owner(uintptr_t base, unsigned int rt_owner)
 	 * register writes to GICD_CTLR.
 	 */
 	if ((gicd_read_ctlr(base) &
-			(CTLR_ENABLE_G0_BIT | CTLR_ENABLE_G1S_BIT |
-			 CTLR_ENABLE_G1NS_BIT | GICD_CTLR_RWP_BIT)) != 0) {
+	     (CTLR_ENABLE_G0_BIT | CTLR_ENABLE_G1S_BIT | CTLR_ENABLE_G1NS_BIT |
+	      GICD_CTLR_RWP_BIT)) != 0) {
 		ERROR("GICD_CTLR group interrupts are either enabled or have "
-				"pending writes. Cannot set RT owner.\n");
+		      "pending writes. Cannot set RT owner.\n");
 		panic();
 	}
 
 	/* Poll till PUP is zero before initiating write */
 	gicd_dchipr_wait_for_power_update_progress(base);
 
-	write_gicd_dchipr(base, read_gicd_dchipr(base) |
-			(rt_owner << GICD_DCHIPR_RT_OWNER_SHIFT));
+	write_gicd_dchipr(base,
+			  read_gicd_dchipr(base) |
+				  (rt_owner << GICD_DCHIPR_RT_OWNER_SHIFT));
 
 	/* Poll till PUP is zero to ensure write is complete */
 	gicd_dchipr_wait_for_power_update_progress(base);
@@ -89,11 +92,9 @@ static void set_gicd_dchipr_rt_owner(uintptr_t base, unsigned int rt_owner)
  * Configures the Chip Register to make connections to GICDs on
  * a multichip platform.
  ******************************************************************************/
-static void set_gicd_chipr_n(uintptr_t base,
-				unsigned int chip_id,
-				uint64_t chip_addr,
-				unsigned int spi_id_min,
-				unsigned int spi_id_max)
+static void set_gicd_chipr_n(uintptr_t base, unsigned int chip_id,
+			     uint64_t chip_addr, unsigned int spi_id_min,
+			     unsigned int spi_id_max)
 {
 	unsigned int spi_block_min, spi_blocks;
 	unsigned int gicd_iidr_val = gicd_read_iidr(base);
@@ -104,10 +105,10 @@ static void set_gicd_chipr_n(uintptr_t base,
 	 * register writes to GICD_CTLR.
 	 */
 	if ((gicd_read_ctlr(base) &
-			(CTLR_ENABLE_G0_BIT | CTLR_ENABLE_G1S_BIT |
-			 CTLR_ENABLE_G1NS_BIT | GICD_CTLR_RWP_BIT)) != 0) {
+	     (CTLR_ENABLE_G0_BIT | CTLR_ENABLE_G1S_BIT | CTLR_ENABLE_G1NS_BIT |
+	      GICD_CTLR_RWP_BIT)) != 0) {
 		ERROR("GICD_CTLR group interrupts are either enabled or have "
-				"pending writes. Cannot set CHIPR register.\n");
+		      "pending writes. Cannot set CHIPR register.\n");
 		panic();
 	}
 
@@ -124,10 +125,9 @@ static void set_gicd_chipr_n(uintptr_t base,
 	switch ((gicd_iidr_val & IIDR_MODEL_MASK)) {
 	case IIDR_MODEL_ARM_GIC_600:
 		spi_block_min = SPI_BLOCK_MIN_VALUE(spi_id_min);
-		spi_blocks    = SPI_BLOCKS_VALUE(spi_id_min, spi_id_max);
+		spi_blocks = SPI_BLOCKS_VALUE(spi_id_min, spi_id_max);
 
-		chipr_n_val = GICD_CHIPR_VALUE_GIC_600(chip_addr,
-						       spi_block_min,
+		chipr_n_val = GICD_CHIPR_VALUE_GIC_600(chip_addr, spi_block_min,
 						       spi_blocks);
 		break;
 	case IIDR_MODEL_ARM_GIC_700:
@@ -135,7 +135,7 @@ static void set_gicd_chipr_n(uintptr_t base,
 		if (spi_id_min >= GIC700_ESPI_ID_MIN) {
 			spi_block_min = ESPI_BLOCK_MIN_VALUE(spi_id_min);
 			spi_block_min += SPI_BLOCKS_VALUE(GIC700_SPI_ID_MIN,
-				GIC700_SPI_ID_MAX);
+							  GIC700_SPI_ID_MAX);
 		} else {
 			spi_block_min = SPI_BLOCK_MIN_VALUE(spi_id_min);
 		}
@@ -143,8 +143,7 @@ static void set_gicd_chipr_n(uintptr_t base,
 		/* Calculate the total number of blocks */
 		spi_blocks = SPI_BLOCKS_VALUE(spi_id_min, spi_id_max);
 
-		chipr_n_val = GICD_CHIPR_VALUE_GIC_700(chip_addr,
-						       spi_block_min,
+		chipr_n_val = GICD_CHIPR_VALUE_GIC_700(chip_addr, spi_block_min,
 						       spi_blocks);
 		break;
 	default:
@@ -184,10 +183,9 @@ static void set_gicd_chipr_n(uintptr_t base,
 
 	/* Ensure that chip is in consistent state */
 	if (((read_gicd_chipsr(base) & GICD_CHIPSR_RTS_MASK) >>
-				GICD_CHIPSR_RTS_SHIFT) !=
-			GICD_CHIPSR_RTS_STATE_CONSISTENT) {
+	     GICD_CHIPSR_RTS_SHIFT) != GICD_CHIPSR_RTS_STATE_CONSISTENT) {
 		ERROR("Chip %u routing table is not in consistent state\n",
-				chip_id);
+		      chip_id);
 		panic();
 	}
 }
@@ -195,8 +193,8 @@ static void set_gicd_chipr_n(uintptr_t base,
 /*******************************************************************************
  * Validates the GIC-600 Multichip data structure passed by the platform.
  ******************************************************************************/
-static void gic600_multichip_validate_data(
-		struct gic600_multichip_data *multichip_data)
+static void
+gic600_multichip_validate_data(struct gic600_multichip_data *multichip_data)
 {
 	unsigned int i, spi_id_min, spi_id_max, blocks_of_32;
 	unsigned int multichip_spi_blocks = 0;
@@ -205,7 +203,7 @@ static void gic600_multichip_validate_data(
 
 	if (multichip_data->chip_count > GIC600_MAX_MULTICHIP) {
 		ERROR("GIC-600 Multichip count should not exceed %d\n",
-				GIC600_MAX_MULTICHIP);
+		      GIC600_MAX_MULTICHIP);
 		panic();
 	}
 
@@ -214,15 +212,14 @@ static void gic600_multichip_validate_data(
 		spi_id_max = multichip_data->spi_ids[i].spi_id_max;
 
 		if ((spi_id_min != 0U) || (spi_id_max != 0U)) {
-
 			/* SPI IDs range check */
 			if (!(spi_id_min >= GIC600_SPI_ID_MIN) ||
 			    !(spi_id_max <= GIC600_SPI_ID_MAX) ||
 			    !(spi_id_min <= spi_id_max) ||
 			    !((spi_id_max - spi_id_min + 1) % 32 == 0)) {
 				ERROR("Invalid SPI IDs {%u, %u} passed for "
-						"Chip %u\n", spi_id_min,
-						spi_id_max, i);
+				      "Chip %u\n",
+				      spi_id_min, spi_id_max, i);
 				panic();
 			}
 
@@ -240,8 +237,8 @@ static void gic600_multichip_validate_data(
 /*******************************************************************************
  * Validates the GIC-700 Multichip data structure passed by the platform.
  ******************************************************************************/
-static void gic700_multichip_validate_data(
-		struct gic600_multichip_data *multichip_data)
+static void
+gic700_multichip_validate_data(struct gic600_multichip_data *multichip_data)
 {
 	unsigned int i, spi_id_min, spi_id_max, blocks_of_32;
 	unsigned int multichip_spi_blocks = 0U, multichip_espi_blocks = 0U;
@@ -250,7 +247,7 @@ static void gic700_multichip_validate_data(
 
 	if (multichip_data->chip_count > GIC600_MAX_MULTICHIP) {
 		ERROR("GIC-700 Multichip count (%u) should not exceed %u\n",
-				multichip_data->chip_count, GIC600_MAX_MULTICHIP);
+		      multichip_data->chip_count, GIC600_MAX_MULTICHIP);
 		panic();
 	}
 
@@ -267,15 +264,16 @@ static void gic700_multichip_validate_data(
 		    ((spi_id_min >= GIC700_SPI_ID_MAX) &&
 		     (spi_id_min < GIC700_ESPI_ID_MIN))) {
 			ERROR("Invalid MIN SPI ID {%u} passed for "
-					"Chip %u\n", spi_id_min, i);
+			      "Chip %u\n",
+			      spi_id_min, i);
 			panic();
 		}
 
 		if ((spi_id_min > spi_id_max) ||
 		    ((spi_id_max - spi_id_min + 1) % 32 != 0)) {
 			ERROR("Unaligned SPI IDs {%u, %u} passed for "
-					"Chip %u\n", spi_id_min,
-					spi_id_max, i);
+			      "Chip %u\n",
+			      spi_id_min, spi_id_max, i);
 			panic();
 		}
 
@@ -283,18 +281,17 @@ static void gic700_multichip_validate_data(
 		if ((spi_id_min >= GIC700_ESPI_ID_MIN) &&
 		    (spi_id_max > GIC700_ESPI_ID_MAX)) {
 			ERROR("Invalid ESPI IDs {%u, %u} passed for "
-					"Chip %u\n", spi_id_min,
-					spi_id_max, i);
+			      "Chip %u\n",
+			      spi_id_min, spi_id_max, i);
 			panic();
-
 		}
 
 		/* SPI IDs range check */
 		if (((spi_id_min < GIC700_SPI_ID_MAX) &&
 		     (spi_id_max > GIC700_SPI_ID_MAX))) {
 			ERROR("Invalid SPI IDs {%u, %u} passed for "
-					"Chip %u\n", spi_id_min,
-					spi_id_max, i);
+			      "Chip %u\n",
+			      spi_id_min, spi_id_max, i);
 			panic();
 		}
 
@@ -310,8 +307,9 @@ static void gic700_multichip_validate_data(
 
 		/* ESPI IDs overlap check */
 		if (spi_id_max > GIC700_ESPI_ID_MIN) {
-			blocks_of_32 = BLOCKS_OF_32(spi_id_min - GIC700_ESPI_ID_MIN,
-					spi_id_max - GIC700_ESPI_ID_MIN);
+			blocks_of_32 =
+				BLOCKS_OF_32(spi_id_min - GIC700_ESPI_ID_MIN,
+					     spi_id_max - GIC700_ESPI_ID_MIN);
 			if ((multichip_espi_blocks & blocks_of_32) != 0) {
 				ERROR("SPI IDs of Chip %u overlapping\n", i);
 				panic();
@@ -325,8 +323,8 @@ static void gic700_multichip_validate_data(
  * Initialize GIC-600 and GIC-700 Multichip operation in LCA mode by setting up
  * the routing table first.
  ******************************************************************************/
-static void gic600_multichip_lca_init(
-		struct gic600_multichip_data *multichip_data)
+static void
+gic600_multichip_lca_init(struct gic600_multichip_data *multichip_data)
 {
 	unsigned int i, j;
 	unsigned int rt_owner = multichip_data->rt_owner;
@@ -334,17 +332,17 @@ static void gic600_multichip_lca_init(
 	for (i = 0; i < multichip_data->chip_count; i++) {
 		for (j = 0; j < multichip_data->chip_count; j++) {
 			INFO("RT(LCA): CHIP%u -> CHIP%u 0x%lx\n", i, j,
-					multichip_data->chip_addrs[i][j]);
+			     multichip_data->chip_addrs[i][j]);
 			set_gicd_chipr_n(multichip_data->base_addrs[i], j,
-				multichip_data->chip_addrs[i][j],
-				multichip_data->spi_ids[j].spi_id_min,
-				multichip_data->spi_ids[j].spi_id_max);
+					 multichip_data->chip_addrs[i][j],
+					 multichip_data->spi_ids[j].spi_id_min,
+					 multichip_data->spi_ids[j].spi_id_max);
 		}
 	}
 
 	/* Initialize the GICD which is marked as routing table owner last */
 	set_gicd_dchipr_rt_owner(multichip_data->base_addrs[rt_owner],
-			rt_owner);
+				 rt_owner);
 }
 
 /*******************************************************************************
@@ -355,7 +353,7 @@ void gic600_multichip_init(struct gic600_multichip_data *multichip_data)
 	unsigned int i;
 	unsigned int rt_owner = multichip_data->rt_owner;
 	uint32_t gicd_iidr_val =
-			gicd_read_iidr(multichip_data->base_addrs[rt_owner]);
+		gicd_read_iidr(multichip_data->base_addrs[rt_owner]);
 
 	if ((gicd_iidr_val & IIDR_MODEL_MASK) == IIDR_MODEL_ARM_GIC_600) {
 		gic600_multichip_validate_data(multichip_data);
@@ -370,36 +368,36 @@ void gic600_multichip_init(struct gic600_multichip_data *multichip_data)
 	 * that GIC-600 Multichip configuration is done first.
 	 */
 	if ((gicd_read_ctlr(multichip_data->base_addrs[rt_owner]) &
-		 (CTLR_ENABLE_G0_BIT | CTLR_ENABLE_G1S_BIT |
-		  CTLR_ENABLE_G1NS_BIT | GICD_CTLR_RWP_BIT)) != 0) {
+	     (CTLR_ENABLE_G0_BIT | CTLR_ENABLE_G1S_BIT | CTLR_ENABLE_G1NS_BIT |
+	      GICD_CTLR_RWP_BIT)) != 0) {
 		ERROR("GICD_CTLR group interrupts are either enabled or have "
-				"pending writes.\n");
+		      "pending writes.\n");
 		panic();
 	}
 
 	/* Ensure that the routing table owner is in disconnected state */
 	if (((read_gicd_chipsr(multichip_data->base_addrs[rt_owner]) &
-		GICD_CHIPSR_RTS_MASK) >> GICD_CHIPSR_RTS_SHIFT) !=
-			GICD_CHIPSR_RTS_STATE_DISCONNECTED) {
+	      GICD_CHIPSR_RTS_MASK) >>
+	     GICD_CHIPSR_RTS_SHIFT) != GICD_CHIPSR_RTS_STATE_DISCONNECTED) {
 		ERROR("GIC-600 routing table owner is not in disconnected "
-				"state to begin multichip configuration\n");
+		      "state to begin multichip configuration\n");
 		panic();
 	}
 
 	/* If LCA is not enabled */
 	if ((read_gicd_cfgid(multichip_data->base_addrs[rt_owner]) &
-			GICD_CFGID_LCA_BIT) == 0) {
+	     GICD_CFGID_LCA_BIT) == 0) {
 		/*
 		 * Initialize the GICD which is marked as routing table
 		 * owner first.
 		 */
 		set_gicd_dchipr_rt_owner(multichip_data->base_addrs[rt_owner],
-			rt_owner);
+					 rt_owner);
 
 		set_gicd_chipr_n(multichip_data->base_addrs[rt_owner], rt_owner,
-			multichip_data->chip_addrs[rt_owner][rt_owner],
-			multichip_data->spi_ids[rt_owner].spi_id_min,
-			multichip_data->spi_ids[rt_owner].spi_id_max);
+				 multichip_data->chip_addrs[rt_owner][rt_owner],
+				 multichip_data->spi_ids[rt_owner].spi_id_min,
+				 multichip_data->spi_ids[rt_owner].spi_id_max);
 
 		for (i = 0; i < multichip_data->chip_count; i++) {
 			if (i == rt_owner)

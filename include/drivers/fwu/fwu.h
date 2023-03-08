@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,11 +9,11 @@
 
 #include <stdbool.h>
 
-#define FWU_BANK_STATE_ACCEPTED		0xFCU
-#define FWU_BANK_STATE_VALID		0xFEU
-#define FWU_BANK_STATE_INVALID		0xFFU
+#define FWU_BANK_STATE_ACCEPTED 0xFCU
+#define FWU_BANK_STATE_VALID 0xFEU
+#define FWU_BANK_STATE_INVALID 0xFFU
 
-#define INVALID_BOOT_IDX		0xFFFFFFFFU
+#define INVALID_BOOT_IDX 0xFFFFFFFFU
 
 void fwu_init(void);
 uint32_t fwu_get_active_bank_state(void);

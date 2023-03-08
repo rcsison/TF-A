@@ -6,14 +6,14 @@
 
 #include <stdbool.h>
 
+#include <plat_imx8.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-
-#include <plat_imx8.h>
 #include <pwr_ctrl.h>
 
 #define CORE_PWR_STATE(state) ((state)->pwr_domain_state[MPIDR_AFFLVL0])
@@ -36,7 +36,7 @@ int imx_validate_ns_entrypoint(uintptr_t ns_entrypoint)
 }
 
 int imx_validate_power_state(unsigned int power_state,
-			 psci_power_state_t *req_state)
+			     psci_power_state_t *req_state)
 {
 	int pwr_lvl = psci_get_pstate_pwrlvl(power_state);
 	int pwr_type = psci_get_pstate_type(power_state);
@@ -62,7 +62,8 @@ int imx_validate_power_state(unsigned int power_state,
 void imx_set_cpu_boot_entry(unsigned int core_id, uint64_t boot_entry)
 {
 	/* set the cpu core reset entry: BLK_CTRL_S */
-	mmio_write_32(BLK_CTRL_S_BASE + CA55_RVBADDR0_L + core_id * 8, boot_entry >> 2);
+	mmio_write_32(BLK_CTRL_S_BASE + CA55_RVBADDR0_L + core_id * 8,
+		      boot_entry >> 2);
 }
 
 int imx_pwr_domain_on(u_register_t mpidr)
@@ -80,9 +81,11 @@ int imx_pwr_domain_on(u_register_t mpidr)
 	 */
 	if (boot_stage) {
 		/* assert CPU core SW reset */
-		mmio_clrbits_32(SRC_SLICE(SRC_A55C0 + core_id) + 0x24, BIT(2) | BIT(0));
+		mmio_clrbits_32(SRC_SLICE(SRC_A55C0 + core_id) + 0x24,
+				BIT(2) | BIT(0));
 		/* deassert CPU core SW reset */
-		mmio_setbits_32(SRC_SLICE(SRC_A55C0 + core_id) + 0x24, BIT(2) | BIT(0));
+		mmio_setbits_32(SRC_SLICE(SRC_A55C0 + core_id) + 0x24,
+				BIT(2) | BIT(0));
 		/* release the cpuwait to kick the cpu */
 		mmio_clrbits_32(BLK_CTRL_S_BASE + CA55_CPUWAIT, BIT(core_id));
 	} else {

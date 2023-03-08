@@ -10,7 +10,6 @@
 #include <common/debug.h>
 #include <drivers/console.h>
 #include <lib/spinlock.h>
-
 #include <lpm_v2/mt_lp_rm.h>
 #include <lpm_v2/mt_lp_rqm.h>
 
@@ -101,7 +100,6 @@ int mt_lp_resource_request_manager_register(struct mt_resource_req_manager *rm)
 	return MT_LP_RQ_STA_OK;
 }
 
-
 int mt_lp_resource_user_register(char *user, struct mt_lp_resource_user *ru)
 {
 	int i, len;
@@ -180,7 +178,8 @@ int mt_lp_rq_get_status(int type, void *p)
 		break;
 	case PLAT_RQ_PER_USER_NAME:
 		rq_sta->val = (rq_sta->id < plat_mt_rqm.user_num) ?
-			      plat_mt_rqm.uname[rq_sta->id] : 0;
+				      plat_mt_rqm.uname[rq_sta->id] :
+				      0;
 		break;
 	case PLAT_RQ_REQ_NUM:
 		rq_sta->val = plat_mt_rqm.resource_num;
@@ -206,9 +205,10 @@ int mt_lp_rq_update_status(int type, void *p)
 		if (rq_sta->id >= plat_mt_rqm.user_num)
 			break;
 		user = BIT(rq_sta->id);
-		plat_mt_rqm.user_valid = (rq_sta->val == 0) ?
-					 (plat_mt_rqm.user_valid & ~(user)) :
-					 (plat_mt_rqm.user_valid | user);
+		plat_mt_rqm.user_valid =
+			(rq_sta->val == 0) ?
+				(plat_mt_rqm.user_valid & ~(user)) :
+				(plat_mt_rqm.user_valid | user);
 		plat_mt_rqm.flag = MT_LP_RQ_FLAG_NEED_UPDATE;
 		break;
 	default:

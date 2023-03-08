@@ -14,39 +14,38 @@
 #include <s32cc-mc-me.h>
 #include <s32cc-mc-rgm.h>
 
-#define MC_ME_MAX_PARTITIONS		(4U)
+#define MC_ME_MAX_PARTITIONS (4U)
 
-#define MC_ME_CTL_KEY(MC_ME)		((MC_ME) + 0x0UL)
-#define MC_ME_CTL_KEY_KEY		(0x5AF0U)
-#define MC_ME_CTL_KEY_INVERTEDKEY	(0xA50FU)
+#define MC_ME_CTL_KEY(MC_ME) ((MC_ME) + 0x0UL)
+#define MC_ME_CTL_KEY_KEY (0x5AF0U)
+#define MC_ME_CTL_KEY_INVERTEDKEY (0xA50FU)
 
-#define MC_ME_PRTN_N(MC_ME, PART)	((MC_ME) + 0x100UL + ((PART) * 0x200UL))
-#define MC_ME_PRTN_N_PCONF(MC_ME, PART)	(MC_ME_PRTN_N(MC_ME, PART))
-#define MC_ME_PRTN_N_PCE		BIT_32(0)
-#define MC_ME_PRTN_N_OSSE		BIT_32(2)
-#define MC_ME_PRTN_N_PUPD(MC_ME, PART)	(MC_ME_PRTN_N(MC_ME, PART) + 0x4UL)
-#define MC_ME_PRTN_N_PCUD		BIT_32(0)
-#define MC_ME_PRTN_N_OSSUD		BIT_32(2)
-#define MC_ME_PRTN_N_STAT(MC_ME, PART)	(MC_ME_PRTN_N(MC_ME, PART) + 0x8UL)
-#define MC_ME_PRTN_N_PCS		BIT_32(0)
+#define MC_ME_PRTN_N(MC_ME, PART) ((MC_ME) + 0x100UL + ((PART) * 0x200UL))
+#define MC_ME_PRTN_N_PCONF(MC_ME, PART) (MC_ME_PRTN_N(MC_ME, PART))
+#define MC_ME_PRTN_N_PCE BIT_32(0)
+#define MC_ME_PRTN_N_OSSE BIT_32(2)
+#define MC_ME_PRTN_N_PUPD(MC_ME, PART) (MC_ME_PRTN_N(MC_ME, PART) + 0x4UL)
+#define MC_ME_PRTN_N_PCUD BIT_32(0)
+#define MC_ME_PRTN_N_OSSUD BIT_32(2)
+#define MC_ME_PRTN_N_STAT(MC_ME, PART) (MC_ME_PRTN_N(MC_ME, PART) + 0x8UL)
+#define MC_ME_PRTN_N_PCS BIT_32(0)
 #define MC_ME_PRTN_N_COFB0_STAT(MC_ME, PART) \
-					(MC_ME_PRTN_N(MC_ME, PART) + 0x10UL)
+	(MC_ME_PRTN_N(MC_ME, PART) + 0x10UL)
 #define MC_ME_PRTN_N_COFB0_CLKEN(MC_ME, PART) \
-					(MC_ME_PRTN_N(MC_ME, PART) + 0x30UL)
-#define MC_ME_PRTN_N_REQ(PART)		BIT_32(PART)
+	(MC_ME_PRTN_N(MC_ME, PART) + 0x30UL)
+#define MC_ME_PRTN_N_REQ(PART) BIT_32(PART)
 
-#define RDC_RD_CTRL(RDC, PART)		((RDC) + ((PART) * 0x4UL))
-#define RDC_CTRL_UNLOCK			BIT_32(31)
-#define RDC_RD_INTERCONNECT_DISABLE	BIT_32(3)
+#define RDC_RD_CTRL(RDC, PART) ((RDC) + ((PART) * 0x4UL))
+#define RDC_CTRL_UNLOCK BIT_32(31)
+#define RDC_RD_INTERCONNECT_DISABLE BIT_32(3)
 
-#define RDC_RD_N_STATUS(RDC, PART)	((RDC) + ((PART) * 0x4UL) + 0x80UL)
-#define RDC_RD_INTERCONNECT_DISABLE_STAT \
-					BIT_32(4)
+#define RDC_RD_N_STATUS(RDC, PART) ((RDC) + ((PART) * 0x4UL) + 0x80UL)
+#define RDC_RD_INTERCONNECT_DISABLE_STAT BIT_32(4)
 
 static bool is_interconnect_disabled(uintptr_t rdc, uint32_t part)
 {
 	return ((mmio_read_32(RDC_RD_N_STATUS(rdc, part)) &
-		  RDC_RD_INTERCONNECT_DISABLE_STAT) != 0U);
+		 RDC_RD_INTERCONNECT_DISABLE_STAT) != 0U);
 }
 
 static void enable_interconnect(uintptr_t rdc, uint32_t part)
@@ -151,8 +150,8 @@ int mc_me_enable_partition(uintptr_t mc_me, uintptr_t mc_rgm, uintptr_t rdc,
 	return 0;
 }
 
-void mc_me_enable_part_cofb(uintptr_t mc_me, uint32_t partition_n, uint32_t block,
-			    bool check_status)
+void mc_me_enable_part_cofb(uintptr_t mc_me, uint32_t partition_n,
+			    uint32_t block, bool check_status)
 {
 	uint32_t block_mask = MC_ME_PRTN_N_REQ(block);
 	uintptr_t cofb_stat_addr;

@@ -1,19 +1,19 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <drivers/arm/css/dsu.h>
-
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
 
 /*
  * Context structure that saves the state of DSU PMU registers
@@ -55,7 +55,7 @@ void save_dsu_pmu_state(cluster_pmu_state_t *cluster_pmu_state)
 	save_pmu_reg(cluster_pmu_state, clusterpmcr);
 
 	write_clusterpmcr(cluster_pmu_state->clusterpmcr &
-			~(CLUSTERPMCR_E_BIT));
+			  ~(CLUSTERPMCR_E_BIT));
 
 	save_pmu_reg(cluster_pmu_state, clusterpmcntenset);
 
@@ -65,7 +65,7 @@ void save_dsu_pmu_state(cluster_pmu_state_t *cluster_pmu_state)
 
 	save_pmu_reg(cluster_pmu_state, clusterpmselr);
 
-	for (idx = 0U ; idx < cluster_eventctr_num ; idx++) {
+	for (idx = 0U; idx < cluster_eventctr_num; idx++) {
 		write_clusterpmselr(idx);
 		cluster_pmu_state->counter_val[idx] = read_clusterpmxevcntr();
 		cluster_pmu_state->counter_type[idx] = read_clusterpmxevtyper();
@@ -76,7 +76,7 @@ void cluster_off_dsu_pmu_context_save(void)
 {
 	unsigned int cluster_pos;
 
-	cluster_pos = (unsigned int) plat_cluster_id_by_mpidr(read_mpidr_el1());
+	cluster_pos = (unsigned int)plat_cluster_id_by_mpidr(read_mpidr_el1());
 
 	save_dsu_pmu_state(&cluster_pmu_context[cluster_pos]);
 }
@@ -105,7 +105,7 @@ void restore_dsu_pmu_state(cluster_pmu_state_t *cluster_pmu_state)
 
 	assert(cluster_pmu_state != 0);
 
-	for (idx = 0U ; idx < cluster_eventctr_num ; idx++) {
+	for (idx = 0U; idx < cluster_eventctr_num; idx++) {
 		write_clusterpmselr(idx);
 		write_clusterpmxevcntr(cluster_pmu_state->counter_val[idx]);
 		write_clusterpmxevtyper(cluster_pmu_state->counter_type[idx]);
@@ -128,8 +128,7 @@ void cluster_on_dsu_pmu_context_restore(void)
 {
 	unsigned int cluster_pos;
 
-	cluster_pos = (unsigned int) plat_cluster_id_by_mpidr(read_mpidr_el1());
+	cluster_pos = (unsigned int)plat_cluster_id_by_mpidr(read_mpidr_el1());
 
 	restore_dsu_pmu_state(&cluster_pmu_context[cluster_pos]);
 }
-

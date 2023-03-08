@@ -7,92 +7,91 @@
 #include <assert.h>
 #include <stdbool.h>
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <bl31/interrupt_mgmt.h>
 #include <common/runtime_svc.h>
+#include <dram.h>
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
-#include <plat/common/platform.h>
-
-#include <platform_def.h>
-
-#include <dram.h>
 #include <upower_api.h>
 
-#define PHY_FREQ_SEL_INDEX(x)		((x) << 16)
-#define PHY_FREQ_MULTICAST_EN(x)	((x) << 8)
-#define DENALI_PHY_1537			U(0x5804)
+#define PHY_FREQ_SEL_INDEX(x) ((x) << 16)
+#define PHY_FREQ_MULTICAST_EN(x) ((x) << 8)
+#define DENALI_PHY_1537 U(0x5804)
 
-#define IMX_DDRC_BASE			U(0x2E060000)
-#define SAVED_DRAM_DATA_BASE		U(0x20055000)
-#define DENALI_CTL_143			U(0x23C)
-#define DENALI_CTL_144			U(0x240)
-#define DENALI_CTL_146			U(0x248)
-#define LP_STATE_CS_IDLE		U(0x404000)
-#define LP_STATE_CS_PD_CG		U(0x4F4F00)
-#define LPI_WAKEUP_EN_SHIFT		U(8)
-#define IMX_LPAV_SIM_BASE		0x2DA50000
-#define LPDDR_CTRL			0x14
-#define LPDDR_AUTO_LP_MODE_DISABLE	BIT(24)
-#define SOC_LP_CMD_SHIFT		U(15)
-#define LPDDR_CTRL2			0x18
-#define LPDDR_EN_CLKGATE		(0x1<<17)
-#define LPDDR_MAX_CLKDIV_EN		(0x1 << 16)
-#define LP_AUTO_ENTRY_EN		0x4
-#define LP_AUTO_EXIT_EN			0xF
+#define IMX_DDRC_BASE U(0x2E060000)
+#define SAVED_DRAM_DATA_BASE U(0x20055000)
+#define DENALI_CTL_143 U(0x23C)
+#define DENALI_CTL_144 U(0x240)
+#define DENALI_CTL_146 U(0x248)
+#define LP_STATE_CS_IDLE U(0x404000)
+#define LP_STATE_CS_PD_CG U(0x4F4F00)
+#define LPI_WAKEUP_EN_SHIFT U(8)
+#define IMX_LPAV_SIM_BASE 0x2DA50000
+#define LPDDR_CTRL 0x14
+#define LPDDR_AUTO_LP_MODE_DISABLE BIT(24)
+#define SOC_LP_CMD_SHIFT U(15)
+#define LPDDR_CTRL2 0x18
+#define LPDDR_EN_CLKGATE (0x1 << 17)
+#define LPDDR_MAX_CLKDIV_EN (0x1 << 16)
+#define LP_AUTO_ENTRY_EN 0x4
+#define LP_AUTO_EXIT_EN 0xF
 
-#define DENALI_CTL_00			U(0x0)
-#define DENALI_CTL_23			U(0x5c)
-#define DFIBUS_FREQ_INIT_SHIFT		U(24)
-#define TSREF2PHYMSTR_SHIFT		U(8)
-#define TSREF2PHYMSTR_MASK		GENMASK(13, 8)
+#define DENALI_CTL_00 U(0x0)
+#define DENALI_CTL_23 U(0x5c)
+#define DFIBUS_FREQ_INIT_SHIFT U(24)
+#define TSREF2PHYMSTR_SHIFT U(8)
+#define TSREF2PHYMSTR_MASK GENMASK(13, 8)
 
-#define DENALI_CTL_24			U(0x60)
-#define DENALI_CTL_25			U(0x64)
+#define DENALI_CTL_24 U(0x60)
+#define DENALI_CTL_25 U(0x64)
 
-#define DENALI_CTL_93			U(0x174)
-#define PWRUP_SREFRESH_EXIT		BIT(0)
+#define DENALI_CTL_93 U(0x174)
+#define PWRUP_SREFRESH_EXIT BIT(0)
 
-#define DENALI_CTL_127				U(0x1fc)
-#define PHYMSTR_TRAIN_AFTER_INIT_COMPLETE	BIT(16)
+#define DENALI_CTL_127 U(0x1fc)
+#define PHYMSTR_TRAIN_AFTER_INIT_COMPLETE BIT(16)
 
-#define DENALI_CTL_147			U(0x24c)
-#define DENALI_CTL_153			U(0x264)
-#define PCPCS_PD_EN			BIT(8)
+#define DENALI_CTL_147 U(0x24c)
+#define DENALI_CTL_153 U(0x264)
+#define PCPCS_PD_EN BIT(8)
 
-#define DENALI_CTL_249			U(0x3E4)
-#define DENALI_CTL_266			U(0x428)
+#define DENALI_CTL_249 U(0x3E4)
+#define DENALI_CTL_266 U(0x428)
 
-#define DENALI_PHY_1547			U(0x582c)
-#define PHY_LP4_BOOT_DISABLE		BIT(8)
+#define DENALI_PHY_1547 U(0x582c)
+#define PHY_LP4_BOOT_DISABLE BIT(8)
 
-#define DENALI_PHY_1559			U(0x585c)
-#define DENALI_PHY_1590			U(0x58D8)
+#define DENALI_PHY_1559 U(0x585c)
+#define DENALI_PHY_1590 U(0x58D8)
 
-#define DENALI_PI_00			U(0x2000)
-#define DENALI_PI_04			U(0x2010)
-#define DENALI_PI_52			U(0x20D0)
-#define DENALI_PI_26			U(0x2068)
-#define DENALI_PI_33			U(0x2084)
-#define DENALI_PI_65			U(0x2104)
-#define DENALI_PI_77			U(0x2134)
-#define DENALI_PI_134			U(0x2218)
-#define DENALI_PI_131			U(0x220C)
-#define DENALI_PI_132			U(0x2210)
-#define DENALI_PI_134			U(0x2218)
-#define DENALI_PI_137			U(0x2224)
-#define DENALI_PI_174			U(0x22B8)
-#define DENALI_PI_175			U(0x22BC)
-#define DENALI_PI_181			U(0x22D4)
-#define DENALI_PI_182			U(0x22D8)
-#define DENALI_PI_191			U(0x22FC)
-#define DENALI_PI_192			U(0x2300)
-#define DENALI_PI_212			U(0x2350)
-#define DENALI_PI_214			U(0x2358)
-#define DENALI_PI_217			U(0x2364)
+#define DENALI_PI_00 U(0x2000)
+#define DENALI_PI_04 U(0x2010)
+#define DENALI_PI_52 U(0x20D0)
+#define DENALI_PI_26 U(0x2068)
+#define DENALI_PI_33 U(0x2084)
+#define DENALI_PI_65 U(0x2104)
+#define DENALI_PI_77 U(0x2134)
+#define DENALI_PI_134 U(0x2218)
+#define DENALI_PI_131 U(0x220C)
+#define DENALI_PI_132 U(0x2210)
+#define DENALI_PI_134 U(0x2218)
+#define DENALI_PI_137 U(0x2224)
+#define DENALI_PI_174 U(0x22B8)
+#define DENALI_PI_175 U(0x22BC)
+#define DENALI_PI_181 U(0x22D4)
+#define DENALI_PI_182 U(0x22D8)
+#define DENALI_PI_191 U(0x22FC)
+#define DENALI_PI_192 U(0x2300)
+#define DENALI_PI_212 U(0x2350)
+#define DENALI_PI_214 U(0x2358)
+#define DENALI_PI_217 U(0x2364)
 
-#define LPDDR3_TYPE	U(0x7)
-#define LPDDR4_TYPE	U(0xB)
+#define LPDDR3_TYPE U(0x7)
+#define LPDDR4_TYPE U(0xB)
 
 extern void upower_wait_resp(void);
 
@@ -121,11 +120,11 @@ struct dram_timing_info {
 	unsigned int fsp_table[3];
 };
 
-#define CTL_NUM		U(680)
-#define PI_NUM		U(298)
-#define PHY_NUM		U(1654)
-#define PHY_DIFF_NUM	U(49)
-#define AUTO_LP_NUM	U(3)
+#define CTL_NUM U(680)
+#define PI_NUM U(298)
+#define PHY_NUM U(1654)
+#define PHY_DIFF_NUM U(49)
+#define AUTO_LP_NUM U(3)
 struct dram_cfg {
 	uint32_t ctl_cfg[CTL_NUM];
 	uint32_t pi_cfg[PI_NUM];
@@ -144,11 +143,10 @@ static uint32_t dram_class, dram_ctl_143;
 
 /* PHY register index for frequency diff */
 uint32_t freq_specific_reg_array[PHY_DIFF_NUM] = {
-90, 92, 93, 96, 97, 100, 101, 102, 103, 104, 114,
-346, 348, 349, 352, 353, 356, 357, 358, 359, 360,
-370, 602, 604, 605, 608, 609, 612, 613, 614, 615,
-616, 626, 858, 860, 861, 864, 865, 868, 869, 870,
-871, 872, 882, 1063, 1319, 1566, 1624, 1625
+	90,  92,  93,  96,  97,	 100,  101,  102,  103,	 104, 114, 346, 348,
+	349, 352, 353, 356, 357, 358,  359,  360,  370,	 602, 604, 605, 608,
+	609, 612, 613, 614, 615, 616,  626,  858,  860,	 861, 864, 865, 868,
+	869, 870, 871, 872, 882, 1063, 1319, 1566, 1624, 1625
 };
 
 /* lock used for DDR DVFS */
@@ -164,16 +162,17 @@ static void ddr_init(void)
 
 	/* restore the ddr ctl config */
 	for (i = 0U; i < CTL_NUM; i++) {
-		mmio_write_32(IMX_DDRC_BASE + i * 4, dram_timing_cfg->ctl_cfg[i]);
+		mmio_write_32(IMX_DDRC_BASE + i * 4,
+			      dram_timing_cfg->ctl_cfg[i]);
 	}
 
 	/* load the PI registers */
 	for (i = 0U; i < PI_NUM; i++) {
-		mmio_write_32(IMX_DDRC_BASE + 0x2000 + i * 4, dram_timing_cfg->pi_cfg[i]);
+		mmio_write_32(IMX_DDRC_BASE + 0x2000 + i * 4,
+			      dram_timing_cfg->pi_cfg[i]);
 	}
 
-
-	 /* restore all PHY registers for all the fsp. */
+	/* restore all PHY registers for all the fsp. */
 	mmio_write_32(IMX_DDRC_BASE + DENALI_PHY_1537, 0x100);
 	/* restore all the phy configs */
 	for (i = 0U; i < PHY_NUM; i++) {
@@ -196,20 +195,23 @@ static void ddr_init(void)
 		if (i >= 1321U && i <= 1535U) {
 			continue;
 		}
-		mmio_write_32(IMX_DDRC_BASE + 0x4000 + i * 4, dram_timing_cfg->phy_full[i]);
+		mmio_write_32(IMX_DDRC_BASE + 0x4000 + i * 4,
+			      dram_timing_cfg->phy_full[i]);
 	}
 
 	if (dram_class == LPDDR4_TYPE) {
 		/* restore only the diff. */
 		mmio_write_32(IMX_DDRC_BASE + DENALI_PHY_1537, 0x0);
 		for (i = 0U; i < PHY_DIFF_NUM; i++) {
-			mmio_write_32(IMX_DDRC_BASE + 0x4000 + freq_specific_reg_array[i] * 4,
+			mmio_write_32(IMX_DDRC_BASE + 0x4000 +
+					      freq_specific_reg_array[i] * 4,
 				      dram_timing_cfg->phy_diff[i]);
 		}
 	}
 
 	/* Re-enable MULTICAST mode */
-	mmio_write_32(IMX_DDRC_BASE + DENALI_PHY_1537, PHY_FREQ_MULTICAST_EN(1));
+	mmio_write_32(IMX_DDRC_BASE + DENALI_PHY_1537,
+		      PHY_FREQ_MULTICAST_EN(1));
 }
 
 void dram_lp_auto_disable(void)
@@ -218,19 +220,24 @@ void dram_lp_auto_disable(void)
 
 	dram_timing_cfg = (struct dram_cfg *)(SAVED_DRAM_DATA_BASE +
 					      sizeof(struct dram_timing_info));
-	lp_auto_en = (mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_146) & (LP_AUTO_ENTRY_EN << 24));
+	lp_auto_en = (mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_146) &
+		      (LP_AUTO_ENTRY_EN << 24));
 	/* Save initial config */
 	dram_ctl_143 = mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_143);
 
 	if (lp_auto_en && !dram_auto_lp_true) {
 		/* 0.a Save DDRC auto low-power mode parameter */
-		dram_timing_cfg->auto_lp_cfg[0] = mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_144);
-		dram_timing_cfg->auto_lp_cfg[1] = mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_147);
-		dram_timing_cfg->auto_lp_cfg[2] = mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_146);
+		dram_timing_cfg->auto_lp_cfg[0] =
+			mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_144);
+		dram_timing_cfg->auto_lp_cfg[1] =
+			mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_147);
+		dram_timing_cfg->auto_lp_cfg[2] =
+			mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_146);
 		/* Set LPI_SRPD_LONG_MCCLK_GATE_WAKEUP_F2 to Maximum */
 		mmio_setbits_32(IMX_DDRC_BASE + DENALI_CTL_143, 0xF << 24);
 		/* 0.b Disable DDRC auto low-power mode interface */
-		mmio_clrbits_32(IMX_DDRC_BASE + DENALI_CTL_146, LP_AUTO_ENTRY_EN << 24);
+		mmio_clrbits_32(IMX_DDRC_BASE + DENALI_CTL_146,
+				LP_AUTO_ENTRY_EN << 24);
 		/* 0.c Read any location to get DRAM out of Self-refresh */
 		mmio_read_32(DEVICE2_BASE);
 		/* 0.d Confirm DRAM is out of Self-refresh */
@@ -239,7 +246,8 @@ void dram_lp_auto_disable(void)
 			;
 		}
 		/* 0.e Disable DDRC auto low-power exit */
-		mmio_clrbits_32(IMX_DDRC_BASE + DENALI_CTL_147, LP_AUTO_EXIT_EN);
+		mmio_clrbits_32(IMX_DDRC_BASE + DENALI_CTL_147,
+				LP_AUTO_EXIT_EN);
 		/* dram low power mode flag */
 		dram_auto_lp_true = true;
 	}
@@ -263,10 +271,13 @@ void dram_lp_auto_enable(void)
 		 * 12.d Reconfigure DENALI_CTL_144 [LPI_WAKEUP_EN[5:0]] bit
 		 * LPI_WAKEUP_EN[3] = 1b'1.
 		 */
-		mmio_write_32(IMX_DDRC_BASE + DENALI_CTL_144, dram_timing_cfg->auto_lp_cfg[0]);
-		mmio_write_32(IMX_DDRC_BASE + DENALI_CTL_147, dram_timing_cfg->auto_lp_cfg[1]);
+		mmio_write_32(IMX_DDRC_BASE + DENALI_CTL_144,
+			      dram_timing_cfg->auto_lp_cfg[0]);
+		mmio_write_32(IMX_DDRC_BASE + DENALI_CTL_147,
+			      dram_timing_cfg->auto_lp_cfg[1]);
 		/* 12.e Re-enable DDRC auto low-power mode interface */
-		mmio_write_32(IMX_DDRC_BASE + DENALI_CTL_146, dram_timing_cfg->auto_lp_cfg[2]);
+		mmio_write_32(IMX_DDRC_BASE + DENALI_CTL_146,
+			      dram_timing_cfg->auto_lp_cfg[2]);
 		/* restore ctl config */
 		mmio_write_32(IMX_DDRC_BASE + DENALI_CTL_143, dram_ctl_143);
 		/* dram low power mode flag */
@@ -289,7 +300,8 @@ void dram_enter_self_refresh(void)
 	 * long with mem and ctlr clk gating or self-refresh power-down long
 	 * with mem and ctlr clk gating'
 	 */
-	mmio_setbits_32(IMX_DDRC_BASE + DENALI_CTL_144, BIT(3) << LPI_WAKEUP_EN_SHIFT);
+	mmio_setbits_32(IMX_DDRC_BASE + DENALI_CTL_144,
+			BIT(3) << LPI_WAKEUP_EN_SHIFT);
 	/* TODO: Needed ? 2.a DENALI_CTL_144[LPI_TIMER_WAKEUP_F2] */
 	//mmio_setbits_32(IMX_DDRC_BASE + DENALI_CTL_144, BIT(0));
 
@@ -301,7 +313,8 @@ void dram_enter_self_refresh(void)
 	 * self_refresh with both DDR controller and DRAM clock gate. THis is mandatory
 	 * since LPPDR logic will be power gated).
 	 */
-	mmio_clrbits_32(IMX_LPAV_SIM_BASE + LPDDR_CTRL, LPDDR_AUTO_LP_MODE_DISABLE);
+	mmio_clrbits_32(IMX_LPAV_SIM_BASE + LPDDR_CTRL,
+			LPDDR_AUTO_LP_MODE_DISABLE);
 	mmio_clrsetbits_32(IMX_LPAV_SIM_BASE + LPDDR_CTRL,
 			   0x3f << SOC_LP_CMD_SHIFT, 0x29 << SOC_LP_CMD_SHIFT);
 	/* 3.c clock gate ddr controller */
@@ -330,7 +343,8 @@ void dram_enter_retention(void)
 	 * long with mem and ctlr clk gating or self-refresh  power-down
 	 * long with mem and ctlr clk gating'
 	 */
-	mmio_setbits_32(IMX_DDRC_BASE + DENALI_CTL_144, BIT(3) << LPI_WAKEUP_EN_SHIFT);
+	mmio_setbits_32(IMX_DDRC_BASE + DENALI_CTL_144,
+			BIT(3) << LPI_WAKEUP_EN_SHIFT);
 
 	/*
 	 * 3a. Config SIM_LPAV LPDDR_CTRL[LPDDR_AUTO_LP_MODE_DISABLE] to 1b'0(enable
@@ -340,7 +354,8 @@ void dram_enter_retention(void)
 	 * self_refresh with both DDR controller and DRAM clock gate. THis is mandatory
 	 * since LPPDR logic will be power gated).
 	 */
-	mmio_clrbits_32(IMX_LPAV_SIM_BASE + LPDDR_CTRL, LPDDR_AUTO_LP_MODE_DISABLE);
+	mmio_clrbits_32(IMX_LPAV_SIM_BASE + LPDDR_CTRL,
+			LPDDR_AUTO_LP_MODE_DISABLE);
 	mmio_clrsetbits_32(IMX_LPAV_SIM_BASE + LPDDR_CTRL,
 			   0x3f << SOC_LP_CMD_SHIFT, 0x29 << SOC_LP_CMD_SHIFT);
 
@@ -351,8 +366,9 @@ void dram_enter_retention(void)
 	 */
 	if (!dram_cfg_saved) {
 		info = (struct dram_timing_info *)SAVED_DRAM_DATA_BASE;
-		dram_timing_cfg = (struct dram_cfg *)(SAVED_DRAM_DATA_BASE +
-					sizeof(struct dram_timing_info));
+		dram_timing_cfg =
+			(struct dram_cfg *)(SAVED_DRAM_DATA_BASE +
+					    sizeof(struct dram_timing_info));
 
 		/* get the dram type */
 		dram_class = mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_00);
@@ -360,15 +376,19 @@ void dram_enter_retention(void)
 
 		/* save the ctl registers */
 		for (i = 0U; i < CTL_NUM; i++) {
-			dram_timing_cfg->ctl_cfg[i] = mmio_read_32(IMX_DDRC_BASE + i * 4);
+			dram_timing_cfg->ctl_cfg[i] =
+				mmio_read_32(IMX_DDRC_BASE + i * 4);
 		}
-		dram_timing_cfg->ctl_cfg[0] = dram_timing_cfg->ctl_cfg[0] & 0xFFFFFFFE;
+		dram_timing_cfg->ctl_cfg[0] = dram_timing_cfg->ctl_cfg[0] &
+					      0xFFFFFFFE;
 
 		/* save the PI registers */
 		for (i = 0U; i < PI_NUM; i++) {
-			dram_timing_cfg->pi_cfg[i] = mmio_read_32(IMX_DDRC_BASE + 0x2000 + i * 4);
+			dram_timing_cfg->pi_cfg[i] =
+				mmio_read_32(IMX_DDRC_BASE + 0x2000 + i * 4);
 		}
-		dram_timing_cfg->pi_cfg[0] = dram_timing_cfg->pi_cfg[0] & 0xFFFFFFFE;
+		dram_timing_cfg->pi_cfg[0] = dram_timing_cfg->pi_cfg[0] &
+					     0xFFFFFFFE;
 
 		/*
 		 * Read and store all PHY registers. full array is a full
@@ -381,7 +401,9 @@ void dram_enter_retention(void)
 				if (i == 1537U) {
 					dram_timing_cfg->phy_full[i] = 0x100;
 				} else {
-					dram_timing_cfg->phy_full[i] = mmio_read_32(IMX_DDRC_BASE + 0x4000 + i * 4);
+					dram_timing_cfg->phy_full[i] =
+						mmio_read_32(IMX_DDRC_BASE +
+							     0x4000 + i * 4);
 				}
 			}
 
@@ -392,13 +414,15 @@ void dram_enter_retention(void)
 			mmio_write_32(IMX_DDRC_BASE + DENALI_PHY_1537, 0x0);
 			/* save only the frequency based diff config to save memory */
 			for (i = 0U; i < PHY_DIFF_NUM; i++) {
-				dram_timing_cfg->phy_diff[i] = mmio_read_32(IMX_DDRC_BASE + 0x4000 +
-									    freq_specific_reg_array[i] * 4);
+				dram_timing_cfg->phy_diff[i] = mmio_read_32(
+					IMX_DDRC_BASE + 0x4000 +
+					freq_specific_reg_array[i] * 4);
 			}
 		} else {
 			/* LPDDR3, only f1 need to save */
 			for (i = 0U; i < info->phy_f1_cfg_num; i++) {
-				info->phy_f1_cfg[i].val = mmio_read_32(info->phy_f1_cfg[i].reg);
+				info->phy_f1_cfg[i].val =
+					mmio_read_32(info->phy_f1_cfg[i].reg);
 			}
 		}
 
@@ -530,7 +554,8 @@ void dram_exit_retention(void)
 
 	/* 9. DENALI_CTL_266:  Wait for INT_STATUS_INIT=0x2 */
 	do {
-		val = (mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_266) >> 8) & 0xFF;
+		val = (mmio_read_32(IMX_DDRC_BASE + DENALI_CTL_266) >> 8) &
+		      0xFF;
 	} while (val != 0x2);
 
 	/*
@@ -538,22 +563,33 @@ void dram_exit_retention(void)
 	 * PI_RDLVL_REQ,PI_WDQLVL_REQ(NA for LPDDR3) in same order.
 	 */
 	if (dram_class == LPDDR4_TYPE) {
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_52, 0x10000); /* CALVL */
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_26, 0x100); /* WRLVL */
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_33, 0x10000); /* RDGATE */
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_33, 0x100); /* RDQLVL */
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_65, 0x10000); /* WDQLVL */
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_52,
+				0x10000); /* CALVL */
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_26,
+				0x100); /* WRLVL */
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_33,
+				0x10000); /* RDGATE */
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_33,
+				0x100); /* RDQLVL */
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_65,
+				0x10000); /* WDQLVL */
 
 		/* 11. Wait for trainings to get complete by polling PI_INT_STATUS */
-		while ((mmio_read_32(IMX_DDRC_BASE + DENALI_PI_77) & 0x07E00000) != 0x07E00000) {
+		while ((mmio_read_32(IMX_DDRC_BASE + DENALI_PI_77) &
+			0x07E00000) != 0x07E00000) {
 			;
 		}
 	} else {
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_52, 0x10000); /* CALVL */
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_26, 0x100); /* WRLVL */
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_33, 0x10000); /* RDGATE */
-		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_33, 0x100); /* RDQLVL */
-		while ((mmio_read_32(IMX_DDRC_BASE + DENALI_PI_77) & 0x05E00000) != 0x05E00000) {
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_52,
+				0x10000); /* CALVL */
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_26,
+				0x100); /* WRLVL */
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_33,
+				0x10000); /* RDGATE */
+		mmio_setbits_32(IMX_DDRC_BASE + DENALI_PI_33,
+				0x100); /* RDQLVL */
+		while ((mmio_read_32(IMX_DDRC_BASE + DENALI_PI_77) &
+			0x05E00000) != 0x05E00000) {
 			;
 		}
 	}
@@ -561,15 +597,14 @@ void dram_exit_retention(void)
 	dram_lp_auto_enable();
 }
 
-#define LPDDR_DONE       (0x1<<4)
-#define SOC_FREQ_CHG_ACK (0x1<<6)
-#define SOC_FREQ_CHG_REQ (0x1<<7)
-#define LPI_WAKEUP_EN    (0x4<<8)
-#define SOC_FREQ_REQ     (0x1<<11)
+#define LPDDR_DONE (0x1 << 4)
+#define SOC_FREQ_CHG_ACK (0x1 << 6)
+#define SOC_FREQ_CHG_REQ (0x1 << 7)
+#define LPI_WAKEUP_EN (0x4 << 8)
+#define SOC_FREQ_REQ (0x1 << 11)
 
 static void set_cgc2_ddrclk(uint8_t src, uint8_t div)
 {
-
 	/* Wait until the reg is unlocked for writing */
 	while (mmio_read_32(IMX_CGC2_BASE + 0x40) & BIT(31))
 		;
@@ -613,11 +648,11 @@ static void set_ddr_clk(uint32_t ddr_freq)
 	}
 }
 
-#define AVD_SIM_LPDDR_CTRL	(IMX_LPAV_SIM_BASE + 0x14)
-#define AVD_SIM_LPDDR_CTRL2	(IMX_LPAV_SIM_BASE + 0x18)
-#define MAX_FSP_NUM	U(3)
-#define DDR_DFS_GET_FSP_COUNT	0x10
-#define DDR_BYPASS_DRATE	U(400)
+#define AVD_SIM_LPDDR_CTRL (IMX_LPAV_SIM_BASE + 0x14)
+#define AVD_SIM_LPDDR_CTRL2 (IMX_LPAV_SIM_BASE + 0x18)
+#define MAX_FSP_NUM U(3)
+#define DDR_DFS_GET_FSP_COUNT 0x10
+#define DDR_BYPASS_DRATE U(400)
 
 extern int upower_pmic_i2c_write(uint32_t reg_addr, uint32_t reg_val);
 
@@ -651,7 +686,8 @@ int lpddr4_dfs(uint32_t freq_index)
 
 	/* put DRAM into long self-refresh & clock gating */
 	lpddr_ctrl = mmio_read_32(AVD_SIM_LPDDR_CTRL);
-	lpddr_ctrl = (lpddr_ctrl & ~((0x3f << 15) | (0x3 << 9))) | (0x28 << 15) | (freq_index << 9);
+	lpddr_ctrl = (lpddr_ctrl & ~((0x3f << 15) | (0x3 << 9))) |
+		     (0x28 << 15) | (freq_index << 9);
 	mmio_write_32(AVD_SIM_LPDDR_CTRL, lpddr_ctrl);
 
 	/* Gating the clock */
@@ -677,7 +713,8 @@ int lpddr4_dfs(uint32_t freq_index)
 				set_ddr_clk(info->fsp_table[freq_index] >> 1);
 			}
 
-			mmio_clrsetbits_32(AVD_SIM_LPDDR_CTRL, SOC_FREQ_CHG_REQ, SOC_FREQ_CHG_ACK);
+			mmio_clrsetbits_32(AVD_SIM_LPDDR_CTRL, SOC_FREQ_CHG_REQ,
+					   SOC_FREQ_CHG_ACK);
 			continue;
 		}
 	} while ((lpddr_ctrl & LPDDR_DONE) != 0); /* several try? */
@@ -705,8 +742,8 @@ int lpddr4_dfs(uint32_t freq_index)
 }
 
 /* for the non-primary core, waiting for DFS done */
-static uint64_t waiting_dvfs(uint32_t id, uint32_t flags,
-		void *handle, void *cookie)
+static uint64_t waiting_dvfs(uint32_t id, uint32_t flags, void *handle,
+			     void *cookie)
 {
 	uint32_t irq;
 
@@ -728,8 +765,8 @@ static uint64_t waiting_dvfs(uint32_t id, uint32_t flags,
 	return 0;
 }
 
-int dram_dvfs_handler(uint32_t smc_fid, void *handle,
-		u_register_t x1, u_register_t x2, u_register_t x3)
+int dram_dvfs_handler(uint32_t smc_fid, void *handle, u_register_t x1,
+		      u_register_t x2, u_register_t x3)
 {
 	unsigned int fsp_index = x1;
 	uint32_t online_cpus = x2 - 1;
@@ -780,7 +817,8 @@ void dram_init(void)
 
 	/* Register the EL3 handler for DDR DVFS */
 	set_interrupt_rm_flag(flags, NON_SECURE);
-	rc = register_interrupt_type_handler(INTR_TYPE_EL3, waiting_dvfs, flags);
+	rc = register_interrupt_type_handler(INTR_TYPE_EL3, waiting_dvfs,
+					     flags);
 	if (rc) {
 		panic();
 	}

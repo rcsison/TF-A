@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2020-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022-2023, Advanced Micro Devices, Inc. All rights reserved.
  *
@@ -13,13 +13,13 @@
 #include <errno.h>
 #include <string.h>
 
+#include <plat_private.h>
+
 #include <common/debug.h>
 #include <common/runtime_svc.h>
+#include <ipi.h>
 #include <lib/bakery_lock.h>
 #include <lib/mmio.h>
-
-#include <ipi.h>
-#include <plat_private.h>
 
 /*********************************************************************
  * Macros definitions
@@ -27,11 +27,11 @@
 
 /* IPI registers offsets macros */
 #define IPI_TRIG_OFFSET 0x00U
-#define IPI_OBR_OFFSET  0x04U
-#define IPI_ISR_OFFSET  0x10U
-#define IPI_IMR_OFFSET  0x14U
-#define IPI_IER_OFFSET  0x18U
-#define IPI_IDR_OFFSET  0x1CU
+#define IPI_OBR_OFFSET 0x04U
+#define IPI_ISR_OFFSET 0x10U
+#define IPI_IMR_OFFSET 0x14U
+#define IPI_IER_OFFSET 0x18U
+#define IPI_IDR_OFFSET 0x1CU
 
 /* IPI register start offset */
 #define IPI_REG_BASE(I) (ipi_table[(I)].ipi_reg_base)
@@ -114,10 +114,8 @@ void ipi_mb_open(uint32_t local, uint32_t remote)
 	uint64_t idr_offset = (uint64_t)(IPI_REG_BASE(local) + IPI_IDR_OFFSET);
 	uint64_t isr_offset = (uint64_t)(IPI_REG_BASE(local) + IPI_ISR_OFFSET);
 
-	mmio_write_32(idr_offset,
-		      IPI_BIT_MASK(remote));
-	mmio_write_32(isr_offset,
-		      IPI_BIT_MASK(remote));
+	mmio_write_32(idr_offset, IPI_BIT_MASK(remote));
+	mmio_write_32(isr_offset, IPI_BIT_MASK(remote));
 }
 
 /**
@@ -130,8 +128,7 @@ void ipi_mb_release(uint32_t local, uint32_t remote)
 {
 	uint64_t idr_offset = (uint64_t)(IPI_REG_BASE(local) + IPI_IDR_OFFSET);
 
-	mmio_write_32(idr_offset,
-		      IPI_BIT_MASK(remote));
+	mmio_write_32(idr_offset, IPI_BIT_MASK(remote));
 }
 
 /**
@@ -174,11 +171,11 @@ int ipi_mb_enquire_status(uint32_t local, uint32_t remote)
 void ipi_mb_notify(uint32_t local, uint32_t remote, uint32_t is_blocking)
 {
 	uint32_t status;
-	uint64_t trig_offset = (uint64_t)(IPI_REG_BASE(local) + IPI_TRIG_OFFSET);
+	uint64_t trig_offset =
+		(uint64_t)(IPI_REG_BASE(local) + IPI_TRIG_OFFSET);
 	uint64_t obr_offset = (uint64_t)(IPI_REG_BASE(local) + IPI_OBR_OFFSET);
 
-	mmio_write_32(trig_offset,
-		      IPI_BIT_MASK(remote));
+	mmio_write_32(trig_offset, IPI_BIT_MASK(remote));
 	if (is_blocking != 0U) {
 		do {
 			status = mmio_read_32(obr_offset);
@@ -198,8 +195,7 @@ void ipi_mb_ack(uint32_t local, uint32_t remote)
 {
 	uint64_t isr_offset = (uint64_t)(IPI_REG_BASE(local) + IPI_ISR_OFFSET);
 
-	mmio_write_32(isr_offset,
-		      IPI_BIT_MASK(remote));
+	mmio_write_32(isr_offset, IPI_BIT_MASK(remote));
 }
 
 /**
@@ -214,8 +210,7 @@ void ipi_mb_disable_irq(uint32_t local, uint32_t remote)
 {
 	uint64_t idr_offset = (uint64_t)(IPI_REG_BASE(local) + IPI_IDR_OFFSET);
 
-	mmio_write_32(idr_offset,
-		      IPI_BIT_MASK(remote));
+	mmio_write_32(idr_offset, IPI_BIT_MASK(remote));
 }
 
 /**
@@ -230,6 +225,5 @@ void ipi_mb_enable_irq(uint32_t local, uint32_t remote)
 {
 	uint64_t ier_offset = (uint64_t)(IPI_REG_BASE(local) + IPI_IER_OFFSET);
 
-	mmio_write_32(ier_offset,
-		      IPI_BIT_MASK(remote));
+	mmio_write_32(ier_offset, IPI_BIT_MASK(remote));
 }

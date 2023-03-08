@@ -7,6 +7,8 @@
 #include <assert.h>
 #include <limits.h>
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <drivers/st/bsec.h>
@@ -15,18 +17,16 @@
 #include <lib/spinlock.h>
 #include <libfdt.h>
 
-#include <platform_def.h>
-
-#define BSEC_IP_VERSION_1_1	U(0x11)
-#define BSEC_IP_VERSION_2_0	U(0x20)
-#define BSEC_IP_ID_2		U(0x100032)
+#define BSEC_IP_VERSION_1_1 U(0x11)
+#define BSEC_IP_VERSION_2_0 U(0x20)
+#define BSEC_IP_ID_2 U(0x100032)
 
 /*
  * IP configuration
  */
-#define BSEC_OTP_MASK			GENMASK(4, 0)
-#define BSEC_OTP_BANK_SHIFT		5
-#define BSEC_TIMEOUT_VALUE		U(0xFFFF)
+#define BSEC_OTP_MASK GENMASK(4, 0)
+#define BSEC_OTP_BANK_SHIFT 5
+#define BSEC_TIMEOUT_VALUE U(0xFFFF)
 
 #define OTP_ACCESS_SIZE (round_up(OTP_MAX_SIZE, __WORD_BIT) / __WORD_BIT)
 
@@ -58,7 +58,8 @@ static void bsec_unlock(void)
 
 static bool is_otp_invalid_mode(void)
 {
-	bool ret = ((bsec_get_status() & BSEC_OTP_STATUS_INVALID) == BSEC_OTP_STATUS_INVALID);
+	bool ret = ((bsec_get_status() & BSEC_OTP_STATUS_INVALID) ==
+		    BSEC_OTP_STATUS_INVALID);
 
 	if (ret) {
 		ERROR("OTP mode is OTP-INVALID\n");
@@ -91,8 +92,8 @@ static void enable_non_secure_access(uint32_t otp)
 
 static bool non_secure_can_access(uint32_t otp)
 {
-	return (otp_nsec_access[otp / __WORD_BIT] &
-		BIT(otp % __WORD_BIT)) != 0U;
+	return (otp_nsec_access[otp / __WORD_BIT] & BIT(otp % __WORD_BIT)) !=
+	       0U;
 }
 
 static void bsec_dt_otp_nsec_access(void *fdt, int bsec_node)
@@ -119,9 +120,9 @@ static void bsec_dt_otp_nsec_access(void *fdt, int bsec_node)
 		otp = offset / sizeof(uint32_t);
 
 		if (otp < STM32MP1_UPPER_OTP_START) {
-			unsigned int otp_end = round_up(offset + length,
-						       sizeof(uint32_t)) /
-					       sizeof(uint32_t);
+			unsigned int otp_end =
+				round_up(offset + length, sizeof(uint32_t)) /
+				sizeof(uint32_t);
 
 			if (otp_end > STM32MP1_UPPER_OTP_START) {
 				/*
@@ -130,7 +131,8 @@ static void bsec_dt_otp_nsec_access(void *fdt, int bsec_node)
 				 */
 				otp = STM32MP1_UPPER_OTP_START;
 				length -= (STM32MP1_UPPER_OTP_START *
-					   sizeof(uint32_t)) - offset;
+					   sizeof(uint32_t)) -
+					  offset;
 				offset = STM32MP1_UPPER_OTP_START *
 					 sizeof(uint32_t);
 
@@ -140,8 +142,8 @@ static void bsec_dt_otp_nsec_access(void *fdt, int bsec_node)
 			}
 		}
 
-		if ((fdt_getprop(fdt, bsec_subnode,
-				 "st,non-secure-otp", NULL)) == NULL) {
+		if ((fdt_getprop(fdt, bsec_subnode, "st,non-secure-otp",
+				 NULL)) == NULL) {
 			continue;
 		}
 
@@ -242,7 +244,8 @@ uint32_t bsec_probe(void)
 	if (((version != BSEC_IP_VERSION_1_1) &&
 	     (version != BSEC_IP_VERSION_2_0)) ||
 	    (id != BSEC_IP_ID_2)) {
-		EARLY_ERROR("%s: version = 0x%x, id = 0x%x\n", __func__, version, id);
+		EARLY_ERROR("%s: version = 0x%x, id = 0x%x\n", __func__,
+			    version, id);
 		panic();
 	}
 
@@ -360,8 +363,8 @@ uint32_t bsec_write_otp(uint32_t val, uint32_t otp)
 	/* Ensure integrity of each register access sequence */
 	bsec_lock();
 
-	mmio_write_32(BSEC_BASE + BSEC_OTP_DATA_OFF +
-		      (otp * sizeof(uint32_t)), val);
+	mmio_write_32(BSEC_BASE + BSEC_OTP_DATA_OFF + (otp * sizeof(uint32_t)),
+		      val);
 
 	bsec_unlock();
 
@@ -403,7 +406,8 @@ uint32_t bsec_program_otp(uint32_t val, uint32_t otp)
 		return BSEC_PROG_FAIL;
 	}
 
-	if ((mmio_read_32(BSEC_BASE + BSEC_OTP_LOCK_OFF) & GPLOCK_LOCK_MASK) != 0U) {
+	if ((mmio_read_32(BSEC_BASE + BSEC_OTP_LOCK_OFF) & GPLOCK_LOCK_MASK) !=
+	    0U) {
 		WARN("BSEC: GPLOCK activated, prog will be ignored\n");
 	}
 
@@ -477,12 +481,12 @@ uint32_t bsec_permanent_lock_otp(uint32_t otp)
 
 	if (otp < STM32MP1_UPPER_OTP_START) {
 		addr = otp >> ADDR_LOWER_OTP_PERLOCK_SHIFT;
-		data = DATA_LOWER_OTP_PERLOCK_BIT <<
-		       ((otp & DATA_LOWER_OTP_PERLOCK_MASK) << 1U);
+		data = DATA_LOWER_OTP_PERLOCK_BIT
+		       << ((otp & DATA_LOWER_OTP_PERLOCK_MASK) << 1U);
 	} else {
 		addr = (otp >> ADDR_UPPER_OTP_PERLOCK_SHIFT) + 2U;
-		data = DATA_UPPER_OTP_PERLOCK_BIT <<
-		       (otp & DATA_UPPER_OTP_PERLOCK_MASK);
+		data = DATA_UPPER_OTP_PERLOCK_BIT
+		       << (otp & DATA_UPPER_OTP_PERLOCK_MASK);
 	}
 
 	bsec_lock();
@@ -834,7 +838,8 @@ uint32_t bsec_get_secure_state(void)
 		result = BSEC_STATE_INVALID;
 	} else {
 		if ((status & BSEC_OTP_STATUS_SECURE) != 0U) {
-			if (stm32mp_check_closed_device() == STM32MP_CHIP_SEC_CLOSED) {
+			if (stm32mp_check_closed_device() ==
+			    STM32MP_CHIP_SEC_CLOSED) {
 				result = BSEC_STATE_SEC_CLOSED;
 			} else {
 				result = BSEC_STATE_SEC_OPEN;

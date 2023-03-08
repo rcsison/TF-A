@@ -1,6 +1,6 @@
 
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -21,47 +21,50 @@
 #endif
 
 #include <plat/common/platform.h>
+
 #include "qemu_private.h"
 
-#define MAP_DEVICE0	MAP_REGION_FLAT(DEVICE0_BASE,			\
-					DEVICE0_SIZE,			\
-					MT_DEVICE | MT_RW | EL3_PAS)
+#define MAP_DEVICE0 \
+	MAP_REGION_FLAT(DEVICE0_BASE, DEVICE0_SIZE, MT_DEVICE | MT_RW | EL3_PAS)
 
 #ifdef DEVICE1_BASE
-#define MAP_DEVICE1	MAP_REGION_FLAT(DEVICE1_BASE,			\
-					DEVICE1_SIZE,			\
-					MT_DEVICE | MT_RW | EL3_PAS)
+#define MAP_DEVICE1 \
+	MAP_REGION_FLAT(DEVICE1_BASE, DEVICE1_SIZE, MT_DEVICE | MT_RW | EL3_PAS)
 #endif
 
 #ifdef DEVICE2_BASE
-#define MAP_DEVICE2	MAP_REGION_FLAT(DEVICE2_BASE,			\
-					DEVICE2_SIZE,			\
-					MT_DEVICE | MT_RW | EL3_PAS)
+#define MAP_DEVICE2 \
+	MAP_REGION_FLAT(DEVICE2_BASE, DEVICE2_SIZE, MT_DEVICE | MT_RW | EL3_PAS)
 #endif
 
-#define MAP_SHARED_RAM	MAP_REGION_FLAT(SHARED_RAM_BASE,		\
-					SHARED_RAM_SIZE,		\
-					MT_DEVICE  | MT_RW | EL3_PAS)
+#define MAP_SHARED_RAM                                    \
+	MAP_REGION_FLAT(SHARED_RAM_BASE, SHARED_RAM_SIZE, \
+			MT_DEVICE | MT_RW | EL3_PAS)
 
-#define MAP_BL32_MEM	MAP_REGION_FLAT(BL32_MEM_BASE, BL32_MEM_SIZE,	\
-					MT_MEMORY | MT_RW | EL3_PAS)
+#define MAP_BL32_MEM                                  \
+	MAP_REGION_FLAT(BL32_MEM_BASE, BL32_MEM_SIZE, \
+			MT_MEMORY | MT_RW | EL3_PAS)
 
-#define MAP_NS_DRAM0	MAP_REGION_FLAT(NS_DRAM0_BASE, NS_DRAM0_SIZE,	\
-					MT_MEMORY | MT_RW | MT_NS)
+#define MAP_NS_DRAM0 \
+	MAP_REGION_FLAT(NS_DRAM0_BASE, NS_DRAM0_SIZE, MT_MEMORY | MT_RW | MT_NS)
 
-#define MAP_FLASH0	MAP_REGION_FLAT(QEMU_FLASH0_BASE, QEMU_FLASH0_SIZE, \
-					MT_MEMORY | MT_RO | EL3_PAS)
+#define MAP_FLASH0                                          \
+	MAP_REGION_FLAT(QEMU_FLASH0_BASE, QEMU_FLASH0_SIZE, \
+			MT_MEMORY | MT_RO | EL3_PAS)
 
-#define MAP_FLASH1	MAP_REGION_FLAT(QEMU_FLASH1_BASE, QEMU_FLASH1_SIZE, \
-					MT_MEMORY | MT_RO | EL3_PAS)
+#define MAP_FLASH1                                          \
+	MAP_REGION_FLAT(QEMU_FLASH1_BASE, QEMU_FLASH1_SIZE, \
+			MT_MEMORY | MT_RO | EL3_PAS)
 
 #ifdef FW_HANDOFF_BASE
-#define MAP_FW_HANDOFF MAP_REGION_FLAT(FW_HANDOFF_BASE, FW_HANDOFF_SIZE, \
-				       MT_MEMORY | MT_RW | EL3_PAS)
+#define MAP_FW_HANDOFF                                    \
+	MAP_REGION_FLAT(FW_HANDOFF_BASE, FW_HANDOFF_SIZE, \
+			MT_MEMORY | MT_RW | EL3_PAS)
 #endif
 #ifdef FW_NS_HANDOFF_BASE
-#define MAP_FW_NS_HANDOFF MAP_REGION_FLAT(FW_NS_HANDOFF_BASE, FW_HANDOFF_SIZE, \
-					  MT_MEMORY | MT_RW | MT_NS)
+#define MAP_FW_NS_HANDOFF                                    \
+	MAP_REGION_FLAT(FW_NS_HANDOFF_BASE, FW_HANDOFF_SIZE, \
+			MT_MEMORY | MT_RW | MT_NS)
 #endif
 /*
  * Table of regions for various BL stages to map using the MMU.
@@ -69,94 +72,82 @@
  * arm_configure_mmu_elx() will give the available subset of that,
  */
 #ifdef IMAGE_BL1
-static const mmap_region_t plat_qemu_mmap[] = {
-	MAP_FLASH0,
-	MAP_FLASH1,
-	MAP_SHARED_RAM,
-	MAP_DEVICE0,
+static const mmap_region_t plat_qemu_mmap[] = { MAP_FLASH0,	MAP_FLASH1,
+						MAP_SHARED_RAM, MAP_DEVICE0,
 #ifdef MAP_DEVICE1
-	MAP_DEVICE1,
+						MAP_DEVICE1,
 #endif
 #ifdef MAP_DEVICE2
-	MAP_DEVICE2,
+						MAP_DEVICE2,
 #endif
-	{0}
-};
+						{ 0 } };
 #endif
 #ifdef IMAGE_BL2
-static const mmap_region_t plat_qemu_mmap[] = {
-	MAP_FLASH0,
-	MAP_FLASH1,
-	MAP_SHARED_RAM,
-	MAP_DEVICE0,
+static const mmap_region_t plat_qemu_mmap[] = { MAP_FLASH0,
+						MAP_FLASH1,
+						MAP_SHARED_RAM,
+						MAP_DEVICE0,
 #ifdef MAP_DEVICE1
-	MAP_DEVICE1,
+						MAP_DEVICE1,
 #endif
 #ifdef MAP_DEVICE2
-	MAP_DEVICE2,
+						MAP_DEVICE2,
 #endif
-	MAP_NS_DRAM0,
+						MAP_NS_DRAM0,
 #if SPM_MM
-	QEMU_SP_IMAGE_MMAP,
+						QEMU_SP_IMAGE_MMAP,
 #else
-	MAP_BL32_MEM,
+						MAP_BL32_MEM,
 #endif
 #ifdef MAP_FW_HANDOFF
-	MAP_FW_HANDOFF,
+						MAP_FW_HANDOFF,
 #endif
-	{0}
-};
+						{ 0 } };
 #endif
 #ifdef IMAGE_BL31
-static const mmap_region_t plat_qemu_mmap[] = {
-	MAP_SHARED_RAM,
-	MAP_DEVICE0,
+static const mmap_region_t plat_qemu_mmap[] = { MAP_SHARED_RAM,
+						MAP_DEVICE0,
 #ifdef MAP_DEVICE1
-	MAP_DEVICE1,
+						MAP_DEVICE1,
 #endif
 #ifdef MAP_DEVICE2
-	MAP_DEVICE2,
+						MAP_DEVICE2,
 #endif
 #ifdef MAP_FW_HANDOFF
-	MAP_FW_HANDOFF,
+						MAP_FW_HANDOFF,
 #endif
 #ifdef MAP_FW_NS_HANDOFF
-	MAP_FW_NS_HANDOFF,
+						MAP_FW_NS_HANDOFF,
 #endif
 #if SPM_MM
-	MAP_NS_DRAM0,
-	QEMU_SPM_BUF_EL3_MMAP,
+						MAP_NS_DRAM0,
+						QEMU_SPM_BUF_EL3_MMAP,
 #elif !SPMC_AT_EL3
-	MAP_BL32_MEM,
+						MAP_BL32_MEM,
 #endif
-	{0}
-};
+						{ 0 } };
 #endif
 #ifdef IMAGE_BL32
-static const mmap_region_t plat_qemu_mmap[] = {
-	MAP_SHARED_RAM,
-	MAP_DEVICE0,
+static const mmap_region_t plat_qemu_mmap[] = { MAP_SHARED_RAM,
+						MAP_DEVICE0,
 #ifdef MAP_DEVICE1
-	MAP_DEVICE1,
+						MAP_DEVICE1,
 #endif
 #ifdef MAP_DEVICE2
-	MAP_DEVICE2,
+						MAP_DEVICE2,
 #endif
-	{0}
-};
+						{ 0 } };
 #endif
 
 #ifdef IMAGE_RMM
-const mmap_region_t plat_qemu_mmap[] = {
-	MAP_DEVICE0,
+const mmap_region_t plat_qemu_mmap[] = { MAP_DEVICE0,
 #ifdef MAP_DEVICE1
-	MAP_DEVICE1,
+					 MAP_DEVICE1,
 #endif
 #ifdef MAP_DEVICE2
-	MAP_DEVICE2,
+					 MAP_DEVICE2,
 #endif
-	{0}
-};
+					 { 0 } };
 #endif
 
 /*******************************************************************************
@@ -181,7 +172,8 @@ int plat_get_mbedtls_heap(void **heap_addr, size_t *heap_size)
  */
 #define PLAT_SPMC_SHMEM_DATASTORE_SIZE 64 * 1024
 
-uint8_t plat_spmc_shmem_datastore[PLAT_SPMC_SHMEM_DATASTORE_SIZE] __aligned(2 * sizeof(long));
+uint8_t plat_spmc_shmem_datastore[PLAT_SPMC_SHMEM_DATASTORE_SIZE] __aligned(
+	2 * sizeof(long));
 
 int plat_spmc_shmem_datastore_get(uint8_t **datastore, size_t *size)
 {
@@ -235,7 +227,7 @@ static uint32_t plat_get_num_memnodes(void)
 
 static void plat_get_memory_node(int index, struct memory_bank *bank_ptr)
 {
-	(void) index;
+	(void)index;
 	bank_ptr->base = NS_DRAM0_BASE;
 	bank_ptr->size = NS_DRAM0_SIZE;
 }
@@ -247,7 +239,7 @@ static uint32_t plat_get_num_memnodes(void)
 
 static void plat_get_memory_node(int index, struct memory_bank *bank_ptr)
 {
-	struct platform_memory_data data = {0, 0, 0};
+	struct platform_memory_data data = { 0, 0, 0 };
 
 	if (index < sbsa_platform_num_memnodes()) {
 		data = sbsa_platform_memory_node(index);
@@ -333,11 +325,11 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	 * |   120    |  flags       |              |
 	 * +----------+--------------+--------------+
 	 */
-	bank_ptr = (struct memory_bank *)
-		(((uintptr_t)manifest) + sizeof(*manifest));
+	bank_ptr = (struct memory_bank *)(((uintptr_t)manifest) +
+					  sizeof(*manifest));
 
-	console_ptr = (struct console_info *)
-		((uintptr_t)bank_ptr + (num_banks * sizeof(*bank_ptr)));
+	console_ptr = (struct console_info *)((uintptr_t)bank_ptr +
+					      (num_banks * sizeof(*bank_ptr)));
 
 	manifest->plat_dram.banks = bank_ptr;
 	manifest->plat_console.consoles = console_ptr;
@@ -382,7 +374,8 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	checksum = num_consoles + (uint64_t)console_ptr;
 
 	/* Zero out the console info struct */
-	memset((void *)console_ptr, 0, sizeof(struct console_info) * num_consoles);
+	memset((void *)console_ptr, 0,
+	       sizeof(struct console_info) * num_consoles);
 
 	console_ptr[0].map_pages = 1;
 	console_ptr[0].base = PLAT_QEMU_BOOT_UART_BASE;
@@ -412,7 +405,7 @@ int plat_rmmd_mecid_key_update(uint16_t mecid)
 	 */
 	return 0;
 }
-#endif  /* ENABLE_RME */
+#endif /* ENABLE_RME */
 
 /**
  * plat_qemu_dt_runtime_address() - Get the final DT location in RAM

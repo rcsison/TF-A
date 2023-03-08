@@ -8,49 +8,46 @@
 #include <stdio.h>
 #include <string.h>
 
-#include <common/debug.h>
-#include <lib/mmio.h>
+#include <mt_plat_spm_setting.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 
+#include <common/debug.h>
 #include <drivers/spmi_api.h>
+#include <lib/mmio.h>
 #include <lib/pm/mtk_pm.h>
-#include <mt_plat_spm_setting.h>
 #include <mt_spm.h>
 #include <mt_spm_internal.h>
 #include <mt_spm_reg.h>
 #include <pmic_wrap/inc/mt_spm_pmic_wrap.h>
 
-#define VCORE_BASE_UV		0
+#define VCORE_BASE_UV 0
 #ifdef MT8196_VCORE_SUPPORT
-#define VCORE_STEP_UV		6250
+#define VCORE_STEP_UV 6250
 #else
-#define VCORE_STEP_UV		5000
+#define VCORE_STEP_UV 5000
 #endif
 
-#define VCORE_UV_TO_PMIC(uv)	/* pmic >= uv */	\
+#define VCORE_UV_TO_PMIC(uv) /* pmic >= uv */ \
 	((((uv) - VCORE_BASE_UV) + (VCORE_STEP_UV - 1)) / VCORE_STEP_UV)
-#define VCORE_PMIC_TO_UV(pmic)	\
-	(((pmic) * VCORE_STEP_UV) + VCORE_BASE_UV)
+#define VCORE_PMIC_TO_UV(pmic) (((pmic) * VCORE_STEP_UV) + VCORE_BASE_UV)
 
-#define VSRAM_BASE_UV		0
-#define VSRAM_STEP_UV		6250
+#define VSRAM_BASE_UV 0
+#define VSRAM_STEP_UV 6250
 
-#define VSRAM_UV_TO_PMIC(uv)	/* pmic >= uv */	\
+#define VSRAM_UV_TO_PMIC(uv) /* pmic >= uv */ \
 	((((uv) - VSRAM_BASE_UV) + (VSRAM_STEP_UV - 1)) / VSRAM_STEP_UV)
-#define VSRAM_PMIC_TO_UV(pmic)	\
-	(((pmic) * VSRAM_STEP_UV) + VSRAM_BASE_UV)
+#define VSRAM_PMIC_TO_UV(pmic) (((pmic) * VSRAM_STEP_UV) + VSRAM_BASE_UV)
 
 static int spm_dvfs_init_done;
 
 static struct pwr_ctrl vcorefs_ctrl = {
-	.wake_src		= R12_CPU_WAKEUP,
+	.wake_src = R12_CPU_WAKEUP,
 
 	/* default VCORE DVFS is disabled */
 	.pcm_flags = (SPM_FLAG_RUN_COMMON_SCENARIO |
-		SPM_FLAG_DISABLE_VCORE_DVS |
-		SPM_FLAG_DISABLE_DDR_DFS |
-		SPM_FLAG_DISABLE_EMI_DFS | SPM_FLAG_DISABLE_BUS_DFS),
+		      SPM_FLAG_DISABLE_VCORE_DVS | SPM_FLAG_DISABLE_DDR_DFS |
+		      SPM_FLAG_DISABLE_EMI_DFS | SPM_FLAG_DISABLE_BUS_DFS),
 
 	/* SPM_SRC_REQ */
 	.reg_spm_adsp_mailbox_req = 0,
@@ -495,7 +492,7 @@ static struct pwr_ctrl vcorefs_ctrl = {
 	/* SPM_SRC_MASK_18 */
 	.reg_spm_sw_srcclkena_mb = 0,
 
-	/* SPM_WAKE_MASK*/
+/* SPM_WAKE_MASK*/
 #ifdef MT_SPM_COMMON_SODI_SUPPORT
 #if defined(CFG_MICROTRUST_TEE_SUPPORT)
 	.reg_wake_mask = 0x81302012,
@@ -545,7 +542,8 @@ static int get_vcore_pmic_voltage(void)
 	if (spmi_dev == NULL)
 		return vcore_pmic;
 
-	spmi_ret = spmi_ext_register_readl(spmi_dev, vcore_addr, &vcore_pmic, 1);
+	spmi_ret =
+		spmi_ext_register_readl(spmi_dev, vcore_addr, &vcore_pmic, 1);
 #endif
 	if (spmi_ret != 0)
 		vcore_pmic = 0x91;
@@ -566,7 +564,8 @@ void spm_dvfsfw_init(uint64_t boot_up_opp, uint64_t dram_issue)
 	if (spm_dvfs_init_done)
 		return;
 
-	mmio_clrsetbits_32(SPM_DVFS_CON, SPM_DVFS_FORCE_ENABLE_LSB, SPM_DVFSRC_ENABLE_LSB);
+	mmio_clrsetbits_32(SPM_DVFS_CON, SPM_DVFS_FORCE_ENABLE_LSB,
+			   SPM_DVFSRC_ENABLE_LSB);
 
 	mmio_write_32(SPM_SW_RSV_3, 0x08000000);
 	mmio_write_32(SPM_DVS_DFS_LEVEL, 0x10080080);
@@ -578,19 +577,17 @@ void spm_dvfsfw_init(uint64_t boot_up_opp, uint64_t dram_issue)
 void __spm_sync_vcore_dvfs_pcm_flags(uint32_t *dest_pcm_flags,
 				     const uint32_t *src_pcm_flags)
 {
-	uint32_t dvfs_mask = SPM_FLAG_DISABLE_VCORE_DVS |
-			     SPM_FLAG_DISABLE_DDR_DFS |
-			     SPM_FLAG_DISABLE_EMI_DFS |
-			     SPM_FLAG_DISABLE_BUS_DFS;
+	uint32_t dvfs_mask =
+		SPM_FLAG_DISABLE_VCORE_DVS | SPM_FLAG_DISABLE_DDR_DFS |
+		SPM_FLAG_DISABLE_EMI_DFS | SPM_FLAG_DISABLE_BUS_DFS;
 
 	*dest_pcm_flags = (*dest_pcm_flags & (~dvfs_mask)) |
-					(*src_pcm_flags & dvfs_mask);
+			  (*src_pcm_flags & dvfs_mask);
 }
 
 void __spm_sync_vcore_dvfs_power_control(struct pwr_ctrl *dest_pwr_ctrl,
 					 const struct pwr_ctrl *src_pwr_ctrl)
 {
-
 	__spm_sync_vcore_dvfs_pcm_flags(&dest_pwr_ctrl->pcm_flags,
 					&src_pwr_ctrl->pcm_flags);
 

@@ -8,18 +8,18 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include <mtk_plat_common.h>
+#include <plat/common/common_def.h>
+#include <plat/common/platform.h>
+#include <plat_private.h>
+#include <platform_def.h>
+
 #include <bl31/interrupt_mgmt.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <gicv3_private.h>
-#include <plat/common/common_def.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
-
 #include <lib/mtk_init/mtk_init.h>
 #include <mt_gic_v3.h>
-#include <mtk_plat_common.h>
-#include <plat_private.h>
 
 uintptr_t rdistif_base_addrs[PLATFORM_CORE_COUNT];
 
@@ -27,9 +27,8 @@ static gicv3_redist_ctx_t rdist_ctx;
 static gicv3_dist_ctx_t dist_ctx;
 
 /* Configure Secure IRQs */
-static const interrupt_prop_t mt_interrupt_props[] = {
-	PLATFORM_G1S_PROPS(INTR_GROUP1S)
-};
+static const interrupt_prop_t mt_interrupt_props[] = { PLATFORM_G1S_PROPS(
+	INTR_GROUP1S) };
 
 static unsigned int mt_mpidr_to_core_pos(u_register_t mpidr)
 {
@@ -53,8 +52,7 @@ int32_t mt_irq_get_pending(uint32_t irq)
 	if (!IS_SPI(irq))
 		return -EINVAL;
 
-	val = mmio_read_32(BASE_GICD_BASE + GICD_ISPENDR +
-		irq / 32 * 4);
+	val = mmio_read_32(BASE_GICD_BASE + GICD_ISPENDR + irq / 32 * 4);
 	val = (val >> (irq % 32)) & 1U;
 
 	return (int32_t)val;
@@ -67,8 +65,7 @@ int32_t mt_irq_set_pending(uint32_t irq)
 	if (!IS_SPI(irq))
 		return -EINVAL;
 
-	mmio_write_32(BASE_GICD_BASE + GICD_ISPENDR +
-		irq / 32 * 4, bit);
+	mmio_write_32(BASE_GICD_BASE + GICD_ISPENDR + irq / 32 * 4, bit);
 
 	return 0;
 }
@@ -78,8 +75,8 @@ uint32_t gicr_get_sgi_pending(void)
 	uint32_t result = 0, ispendr0, proc_num;
 
 	for (proc_num = 0; proc_num < PLATFORM_CORE_COUNT; proc_num++) {
-		ispendr0 =
-			gicr_read_ispendr0(MT_GIC_RDIST_BASE + proc_num * SZ_64K * 2);
+		ispendr0 = gicr_read_ispendr0(MT_GIC_RDIST_BASE +
+					      proc_num * SZ_64K * 2);
 		result |= ((ispendr0 & SGI_MASK) ? 1 : 0) << proc_num;
 	}
 

@@ -7,12 +7,12 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include <drivers/cirq.h>
-
 #include <platform_def.h>
 
+#include <drivers/cirq.h>
 #include <lib/pm/mtk_pm.h>
 #include <lpm_v2/mt_lp_rm.h>
+
 #include "mt_cpu_pm.h"
 #include "mt_lp_irqremain.h"
 
@@ -35,8 +35,7 @@ int mt_lp_irqremain_pop(void)
 	return 0;
 }
 
-int mt_lp_irqremain_set(unsigned int type,
-			const struct mt_lp_irqinfo *info)
+int mt_lp_irqremain_set(unsigned int type, const struct mt_lp_irqinfo *info)
 {
 	unsigned int idx;
 

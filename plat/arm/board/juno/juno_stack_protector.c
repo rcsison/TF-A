@@ -1,14 +1,15 @@
 /*
- * Copyright (c) 2017, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/plat_trng.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <lib/utils.h>
-#include <plat/common/plat_trng.h>
-#include <platform_def.h>
 
 u_register_t plat_get_stack_protector_canary(void)
 {

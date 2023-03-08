@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-#include <drivers/arm/gicv3.h>
-#include <lib/xlat_tables/xlat_tables_v2.h>
 #include <plat/common/platform.h>
 #include <plat_console.h>
 
+#include <common/debug.h>
+#include <drivers/arm/gicv3.h>
+#include <lib/xlat_tables/xlat_tables_v2.h>
 #include <s32cc-bl-common.h>
 
 static entry_point_info_t bl33_image_ep_info;
@@ -57,8 +57,7 @@ static int mmap_gic(const gicv3_driver_data_t *gic_data)
 	size_t gicr_size;
 	int ret;
 
-	ret = mmap_add_dynamic_region(gic_data->gicd_base,
-				      gic_data->gicd_base,
+	ret = mmap_add_dynamic_region(gic_data->gicd_base, gic_data->gicd_base,
 				      PAGE_SIZE_64KB,
 				      MT_DEVICE | MT_RW | MT_SECURE);
 	if (ret != 0) {
@@ -66,8 +65,7 @@ static int mmap_gic(const gicv3_driver_data_t *gic_data)
 	}
 
 	gicr_size = gicv3_redist_size(0x0U);
-	ret = mmap_add_dynamic_region(gic_data->gicr_base,
-				      gic_data->gicr_base,
+	ret = mmap_add_dynamic_region(gic_data->gicr_base, gic_data->gicr_base,
 				      gicr_size * gic_data->rdistif_num,
 				      MT_DEVICE | MT_RW | MT_SECURE);
 	if (ret != 0) {
@@ -112,4 +110,3 @@ static unsigned int s32g2_mpidr_to_core_pos(unsigned long mpidr)
 
 	return (unsigned int)core;
 }
-

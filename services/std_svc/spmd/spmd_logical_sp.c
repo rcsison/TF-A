@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,7 +7,6 @@
 #include <assert.h>
 #include <errno.h>
 #include <string.h>
-#include "spmd_private.h"
 
 #include <common/debug.h>
 #include <common/uuid.h>
@@ -16,6 +15,7 @@
 #include <services/spmc_svc.h>
 #include <smccc_helpers.h>
 
+#include "spmd_private.h"
 
 /*
  * Maximum ffa_partition_info entries that can be returned by an invocation
@@ -24,7 +24,7 @@
  * ffa_partition_info. For this ABI, arg3-arg17 in ffa_value can be used, i.e.
  * 15 uint64_t fields. For FF-A v1.1, this value should be 5.
  */
-#define MAX_INFO_REGS_ENTRIES_PER_CALL \
+#define MAX_INFO_REGS_ENTRIES_PER_CALL      \
 	(uint8_t)((15 * sizeof(uint64_t)) / \
 		  sizeof(struct ffa_partition_info_v1_1))
 CASSERT(MAX_INFO_REGS_ENTRIES_PER_CALL == 5, assert_too_many_info_reg_entries);
@@ -39,7 +39,7 @@ static bool is_spmc_inited;
  */
 static struct spmd_lp_desc *get_spmd_el3_lp_array(void)
 {
-	return (struct spmd_lp_desc *) SPMD_LP_DESCS_START;
+	return (struct spmd_lp_desc *)SPMD_LP_DESCS_START;
 }
 
 /*******************************************************************************
@@ -135,8 +135,8 @@ static void spmd_encode_ffa_error(struct ffa_value *retval, int32_t error_code)
 }
 
 static void spmd_build_direct_message_req(spmd_spm_core_context_t *ctx,
-					  uint64_t x1, uint64_t x2,
-					  uint64_t x3, uint64_t x4)
+					  uint64_t x1, uint64_t x2, uint64_t x3,
+					  uint64_t x4)
 {
 	gp_regs_t *gpregs = get_gpregs_ctx(&ctx->cpu_ctx);
 
@@ -221,8 +221,8 @@ static void spmd_logical_sp_set_info_regs_ongoing(spmd_spm_core_context_t *ctx)
 	ctx->spmd_lp_sync_req_ongoing |= SPMD_LP_FFA_INFO_GET_REG_ONGOING;
 }
 
-static void spmd_logical_sp_reset_info_regs_ongoing(
-		spmd_spm_core_context_t *ctx)
+static void
+spmd_logical_sp_reset_info_regs_ongoing(spmd_spm_core_context_t *ctx)
 {
 	ctx->spmd_lp_sync_req_ongoing &= ~SPMD_LP_FFA_INFO_GET_REG_ONGOING;
 }
@@ -253,11 +253,11 @@ static void spmd_fill_lp_info_array(
 			(*partitions)[array_index].execution_ctx_count = 1;
 			(*partitions)[array_index].properties = lp->properties;
 			(*partitions)[array_index].properties |=
-				(FFA_PARTITION_INFO_GET_AARCH64_STATE <<
-				 FFA_PARTITION_INFO_GET_EXEC_STATE_SHIFT);
+				(FFA_PARTITION_INFO_GET_AARCH64_STATE
+				 << FFA_PARTITION_INFO_GET_EXEC_STATE_SHIFT);
 			if (uuid_is_null) {
 				memcpy(&((*partitions)[array_index].uuid),
-					  &lp->uuid, sizeof(lp->uuid));
+				       &lp->uuid, sizeof(lp->uuid));
 			}
 		}
 	}
@@ -265,9 +265,9 @@ static void spmd_fill_lp_info_array(
 	*lp_count_out = lp_count;
 }
 
-static inline void spmd_pack_lp_count_props(
-	uint64_t *xn, uint16_t ep_id, uint16_t vcpu_count,
-	uint32_t properties)
+static inline void spmd_pack_lp_count_props(uint64_t *xn, uint16_t ep_id,
+					    uint16_t vcpu_count,
+					    uint32_t properties)
 {
 	*xn = (uint64_t)ep_id;
 	*xn |= (uint64_t)vcpu_count << 16;
@@ -385,7 +385,8 @@ bool ffa_partition_info_regs_get_part_info(
 	uuid_high = *arg_ptrs;
 
 	partition_info->ep_id = (uint16_t)(info & 0xFFFFU);
-	partition_info->execution_ctx_count = (uint16_t)((info >> 16) & 0xFFFFU);
+	partition_info->execution_ctx_count =
+		(uint16_t)((info >> 16) & 0xFFFFU);
 	partition_info->properties = (uint32_t)(info >> 32);
 	partition_info->uuid[0] = (uint32_t)(uuid_lo & 0xFFFFFFFFU);
 	partition_info->uuid[1] = (uint32_t)((uuid_lo >> 32) & 0xFFFFFFFFU);
@@ -466,7 +467,8 @@ uint64_t spmd_el3_populate_logical_partition_info(void *handle, uint64_t x1,
 	assert(curr_idx <= max_idx);
 
 	ret.func = FFA_SUCCESS_SMC64;
-	ret.arg2 = (uint64_t)((sizeof(struct ffa_partition_info_v1_1) & 0xFFFFU) << 48);
+	ret.arg2 = (uint64_t)((sizeof(struct ffa_partition_info_v1_1) & 0xFFFFU)
+			      << 48);
 	ret.arg2 |= (uint64_t)(curr_idx << 16);
 	ret.arg2 |= (uint64_t)max_idx;
 
@@ -497,11 +499,10 @@ uint64_t spmd_el3_populate_logical_partition_info(void *handle, uint64_t x1,
  * tag and the partition information are returned in an ffa_value structure
  * and can be consumed by using appropriate helper functions.
  */
-bool spmd_el3_invoke_partition_info_get(
-				const uint32_t target_uuid[4],
-				const uint16_t start_index,
-				const uint16_t tag,
-				struct ffa_value *retval)
+bool spmd_el3_invoke_partition_info_get(const uint32_t target_uuid[4],
+					const uint16_t start_index,
+					const uint16_t tag,
+					struct ffa_value *retval)
 {
 #if ENABLE_SPMD_LP
 	uint64_t rc = UINT64_MAX;
@@ -516,14 +517,13 @@ bool spmd_el3_invoke_partition_info_get(
 	if (!is_spmc_inited) {
 		VERBOSE("Cannot discover partition before,"
 			" SPMC is initialized.\n");
-			spmd_encode_ffa_error(retval, FFA_ERROR_DENIED);
+		spmd_encode_ffa_error(retval, FFA_ERROR_DENIED);
 		return true;
 	}
 
 	if (tag != 0) {
 		VERBOSE("Tag must be zero. other tags unsupported\n");
-			spmd_encode_ffa_error(retval,
-					      FFA_ERROR_INVALID_PARAMETER);
+		spmd_encode_ffa_error(retval, FFA_ERROR_INVALID_PARAMETER);
 		return true;
 	}
 
@@ -576,11 +576,8 @@ bool spmd_el3_invoke_partition_info_get(
  * retval is used to pass the direct response values to the caller.
  * The function returns true if retval has valid values, and false otherwise.
  ******************************************************************************/
-bool spmd_el3_ffa_msg_direct_req(uint64_t x1,
-				 uint64_t x2,
-				 uint64_t x3,
-				 uint64_t x4,
-				 void *handle,
+bool spmd_el3_ffa_msg_direct_req(uint64_t x1, uint64_t x2, uint64_t x3,
+				 uint64_t x4, void *handle,
 				 struct ffa_value *retval)
 {
 #if ENABLE_SPMD_LP
@@ -597,7 +594,7 @@ bool spmd_el3_ffa_msg_direct_req(uint64_t x1,
 	if (!is_spmd_lp_inited || !is_spmc_inited) {
 		VERBOSE("Cannot send SPMD logical partition direct message,"
 			" Partitions not initialized or SPMC not initialized.\n");
-			spmd_encode_ffa_error(retval, FFA_ERROR_DENIED);
+		spmd_encode_ffa_error(retval, FFA_ERROR_DENIED);
 		return true;
 	}
 
@@ -610,7 +607,7 @@ bool spmd_el3_ffa_msg_direct_req(uint64_t x1,
 	 */
 	if (x2 != 0) {
 		VERBOSE("x2 must be zero. Cannot send framework message.\n");
-			spmd_encode_ffa_error(retval, FFA_ERROR_DENIED);
+		spmd_encode_ffa_error(retval, FFA_ERROR_DENIED);
 		return true;
 	}
 
@@ -627,44 +624,39 @@ bool spmd_el3_ffa_msg_direct_req(uint64_t x1,
 	 */
 	if (handle != cm_get_context(NON_SECURE)) {
 		VERBOSE("Handle must be for the non-secure context.\n");
-			spmd_encode_ffa_error(retval, FFA_ERROR_DENIED);
+		spmd_encode_ffa_error(retval, FFA_ERROR_DENIED);
 		return true;
 	}
 
 	if (!is_spmd_lp_id(ffa_endpoint_source(x1))) {
 		VERBOSE("Source ID must be valid SPMD logical partition"
 			" ID.\n");
-			spmd_encode_ffa_error(retval,
-					      FFA_ERROR_INVALID_PARAMETER);
+		spmd_encode_ffa_error(retval, FFA_ERROR_INVALID_PARAMETER);
 		return true;
 	}
 
 	if (is_spmd_lp_id(ffa_endpoint_destination(x1))) {
 		VERBOSE("Destination ID must not be SPMD logical partition"
 			" ID.\n");
-			spmd_encode_ffa_error(retval,
-					      FFA_ERROR_INVALID_PARAMETER);
+		spmd_encode_ffa_error(retval, FFA_ERROR_INVALID_PARAMETER);
 		return true;
 	}
 
 	if (!ffa_is_secure_world_id(ffa_endpoint_destination(x1))) {
 		VERBOSE("Destination ID must be secure world ID.\n");
-			spmd_encode_ffa_error(retval,
-					      FFA_ERROR_INVALID_PARAMETER);
+		spmd_encode_ffa_error(retval, FFA_ERROR_INVALID_PARAMETER);
 		return true;
 	}
 
 	if (ffa_endpoint_destination(x1) == SPMD_DIRECT_MSG_ENDPOINT_ID) {
 		VERBOSE("Destination ID must not be SPMD ID.\n");
-			spmd_encode_ffa_error(retval,
-					      FFA_ERROR_INVALID_PARAMETER);
+		spmd_encode_ffa_error(retval, FFA_ERROR_INVALID_PARAMETER);
 		return true;
 	}
 
 	if (ffa_endpoint_destination(x1) == spmd_spmc_id_get()) {
 		VERBOSE("Destination ID must not be SPMC ID.\n");
-			spmd_encode_ffa_error(retval,
-					      FFA_ERROR_INVALID_PARAMETER);
+		spmd_encode_ffa_error(retval, FFA_ERROR_INVALID_PARAMETER);
 		return true;
 	}
 
@@ -703,11 +695,11 @@ bool spmd_el3_ffa_msg_direct_req(uint64_t x1,
 		 */
 		assert(is_ffa_error(retval) || is_ffa_direct_msg_resp(retval));
 		assert(is_ffa_error(retval) ||
-			(ffa_endpoint_destination(retval->arg1) ==
-				ffa_endpoint_source(x1)));
+		       (ffa_endpoint_destination(retval->arg1) ==
+			ffa_endpoint_source(x1)));
 		assert(is_ffa_error(retval) ||
-			(ffa_endpoint_source(retval->arg1) ==
-				ffa_endpoint_destination(x1)));
+		       (ffa_endpoint_source(retval->arg1) ==
+			ffa_endpoint_destination(x1)));
 	}
 
 #if SPMD_SPM_AT_SEL2
@@ -723,12 +715,13 @@ bool spmd_el3_ffa_msg_direct_req(uint64_t x1,
 #endif
 }
 
-bool
-is_spmd_logical_sp_info_regs_req_in_progress(const spmd_spm_core_context_t *ctx)
+bool is_spmd_logical_sp_info_regs_req_in_progress(
+	const spmd_spm_core_context_t *ctx)
 {
 #if ENABLE_SPMD_LP
-	return ((ctx->spmd_lp_sync_req_ongoing & SPMD_LP_FFA_INFO_GET_REG_ONGOING)
-			== SPMD_LP_FFA_INFO_GET_REG_ONGOING);
+	return ((ctx->spmd_lp_sync_req_ongoing &
+		 SPMD_LP_FFA_INFO_GET_REG_ONGOING) ==
+		SPMD_LP_FFA_INFO_GET_REG_ONGOING);
 #else
 	return false;
 #endif
@@ -737,8 +730,8 @@ is_spmd_logical_sp_info_regs_req_in_progress(const spmd_spm_core_context_t *ctx)
 bool is_spmd_logical_sp_dir_req_in_progress(const spmd_spm_core_context_t *ctx)
 {
 #if ENABLE_SPMD_LP
-	return ((ctx->spmd_lp_sync_req_ongoing & SPMD_LP_FFA_DIR_REQ_ONGOING)
-		== SPMD_LP_FFA_DIR_REQ_ONGOING);
+	return ((ctx->spmd_lp_sync_req_ongoing & SPMD_LP_FFA_DIR_REQ_ONGOING) ==
+		SPMD_LP_FFA_DIR_REQ_ONGOING);
 #else
 	return false;
 #endif

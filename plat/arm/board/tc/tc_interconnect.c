@@ -1,12 +1,13 @@
 /*
- * Copyright (c) 2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/arm/common/plat_arm.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
-#include <plat/arm/common/plat_arm.h>
 
 /*
  * For Total Compute we should not do anything in these interface functions.

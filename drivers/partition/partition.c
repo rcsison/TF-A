@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,14 +9,15 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <plat/common/platform.h>
+
 #include <common/debug.h>
 #include <common/tf_crc32.h>
 #include <drivers/io/io_storage.h>
 #include <drivers/partition/efi.h>
-#include <drivers/partition/partition.h>
 #include <drivers/partition/gpt.h>
 #include <drivers/partition/mbr.h>
-#include <plat/common/platform.h>
+#include <drivers/partition/partition.h>
 
 static uint8_t mbr_sector[PLAT_PARTITION_BLOCK_SIZE];
 static partition_entry_list_t list;
@@ -34,12 +35,13 @@ static void dump_entries(int num)
 			name[len + j] = ' ';
 		}
 		name[EFI_NAMELEN - 1] = '\0';
-		VERBOSE("%d: %s %" PRIx64 "-%" PRIx64 "\n", i + 1, name, list.list[i].start,
+		VERBOSE("%d: %s %" PRIx64 "-%" PRIx64 "\n", i + 1, name,
+			list.list[i].start,
 			list.list[i].start + list.list[i].length - 4);
 	}
 }
 #else
-#define dump_entries(num)	((void)num)
+#define dump_entries(num) ((void)num)
 #endif
 
 /*
@@ -67,8 +69,10 @@ static int load_mbr_header(uintptr_t image_handle, mbr_entry_t *mbr_entry)
 	}
 
 	/* Check MBR boot signature. */
-	if ((mbr_sector[LEGACY_PARTITION_BLOCK_SIZE - 2] != MBR_SIGNATURE_FIRST) ||
-	    (mbr_sector[LEGACY_PARTITION_BLOCK_SIZE - 1] != MBR_SIGNATURE_SECOND)) {
+	if ((mbr_sector[LEGACY_PARTITION_BLOCK_SIZE - 2] !=
+	     MBR_SIGNATURE_FIRST) ||
+	    (mbr_sector[LEGACY_PARTITION_BLOCK_SIZE - 1] !=
+	     MBR_SIGNATURE_SECOND)) {
 		VERBOSE("MBR boot signature failure\n");
 		return -ENOENT;
 	}
@@ -106,16 +110,16 @@ static int load_gpt_header(uintptr_t image_handle, size_t header_offset,
 			header_offset);
 		return result;
 	}
-	result = io_read(image_handle, (uintptr_t)header,
-			 sizeof(gpt_header_t), &bytes_read);
+	result = io_read(image_handle, (uintptr_t)header, sizeof(gpt_header_t),
+			 &bytes_read);
 	if ((result != 0) || (sizeof(gpt_header_t) != bytes_read)) {
 		VERBOSE("GPT header read error(%i) or read mismatch occurred,"
-			"expected(%zu) and actual(%zu)\n", result,
-			sizeof(gpt_header_t), bytes_read);
+			"expected(%zu) and actual(%zu)\n",
+			result, sizeof(gpt_header_t), bytes_read);
 		return result;
 	}
 	if (memcmp(header->signature, GPT_SIGNATURE,
-			   sizeof(header->signature)) != 0) {
+		   sizeof(header->signature)) != 0) {
 		VERBOSE("GPT header signature failure\n");
 		return -EINVAL;
 	}
@@ -171,14 +175,15 @@ static int load_mbr_entry(uintptr_t image_handle, mbr_entry_t *mbr_entry,
 	}
 
 	/* Check MBR boot signature. */
-	if ((mbr_sector[LEGACY_PARTITION_BLOCK_SIZE - 2] != MBR_SIGNATURE_FIRST) ||
-	    (mbr_sector[LEGACY_PARTITION_BLOCK_SIZE - 1] != MBR_SIGNATURE_SECOND)) {
+	if ((mbr_sector[LEGACY_PARTITION_BLOCK_SIZE - 2] !=
+	     MBR_SIGNATURE_FIRST) ||
+	    (mbr_sector[LEGACY_PARTITION_BLOCK_SIZE - 1] !=
+	     MBR_SIGNATURE_SECOND)) {
 		VERBOSE("MBR Entry boot signature failure\n");
 		return -ENOENT;
 	}
-	offset = (uintptr_t)&mbr_sector +
-		MBR_PRIMARY_ENTRY_OFFSET +
-		MBR_PRIMARY_ENTRY_SIZE * part_number;
+	offset = (uintptr_t)&mbr_sector + MBR_PRIMARY_ENTRY_OFFSET +
+		 MBR_PRIMARY_ENTRY_SIZE * part_number;
 	memcpy(mbr_entry, (void *)offset, sizeof(mbr_entry_t));
 
 	return 0;
@@ -214,11 +219,11 @@ static int load_gpt_entry(uintptr_t image_handle, gpt_entry_t *entry)
 
 	assert(entry != NULL);
 	result = io_read(image_handle, (uintptr_t)entry, sizeof(gpt_entry_t),
-			&bytes_read);
+			 &bytes_read);
 	if ((result != 0) || (sizeof(gpt_entry_t) != bytes_read)) {
 		VERBOSE("GPT Entry read error(%i) or read mismatch occurred,"
-			"expected(%zu) and actual(%zu)\n", result,
-			sizeof(gpt_entry_t), bytes_read);
+			"expected(%zu) and actual(%zu)\n",
+			result, sizeof(gpt_entry_t), bytes_read);
 		return -EINVAL;
 	}
 
@@ -240,7 +245,8 @@ static int load_partition_gpt(uintptr_t image_handle, gpt_header_t header)
 	result = io_seek(image_handle, IO_SEEK_SET, gpt_entry_offset);
 	if (result != 0) {
 		VERBOSE("Failed to seek (%i), Failed loading GPT partition"
-			"table entries\n", result);
+			"table entries\n",
+			result);
 		return result;
 	}
 
@@ -254,8 +260,9 @@ static int load_partition_gpt(uintptr_t image_handle, gpt_header_t header)
 
 		result = parse_gpt_entry(&entry, &list.list[i]);
 		if (result != 0) {
-			result = io_seek(image_handle, IO_SEEK_SET,
-					(gpt_entry_offset + (i * sizeof(gpt_entry_t))));
+			result = io_seek(
+				image_handle, IO_SEEK_SET,
+				(gpt_entry_offset + (i * sizeof(gpt_entry_t))));
 			if (result != 0) {
 				VERBOSE("Failed to seek (%i)\n", result);
 				return result;
@@ -267,7 +274,8 @@ static int load_partition_gpt(uintptr_t image_handle, gpt_header_t header)
 		 * Calculate CRC of Partition entry array to compare with CRC
 		 * value in header
 		 */
-		calc_crc = tf_crc32(calc_crc, (uint8_t *)&entry, sizeof(gpt_entry_t));
+		calc_crc = tf_crc32(calc_crc, (uint8_t *)&entry,
+				    sizeof(gpt_entry_t));
 	}
 	if (i == 0) {
 		VERBOSE("No Valid GPT Entries found\n");
@@ -295,12 +303,14 @@ static int load_partition_gpt(uintptr_t image_handle, gpt_header_t header)
 			return result;
 		}
 
-		calc_crc = tf_crc32(calc_crc, (uint8_t *)&entry, sizeof(gpt_entry_t));
+		calc_crc = tf_crc32(calc_crc, (uint8_t *)&entry,
+				    sizeof(gpt_entry_t));
 	}
 
 	if (header.part_crc != calc_crc) {
 		ERROR("Invalid GPT Partition Array Entry CRC: Expected 0x%x"
-				" but got 0x%x.\n", header.part_crc, calc_crc);
+		      " but got 0x%x.\n",
+		      header.part_crc, calc_crc);
 		return -EINVAL;
 	}
 
@@ -411,13 +421,15 @@ int load_partition_table(unsigned int image_id)
 
 	result = io_open(dev_handle, image_spec, &image_handle);
 	if (result != 0) {
-		VERBOSE("Failed to access image id=%u (%i)\n", image_id, result);
+		VERBOSE("Failed to access image id=%u (%i)\n", image_id,
+			result);
 		return result;
 	}
 
 	result = load_mbr_header(image_handle, &mbr_entry);
 	if (result != 0) {
-		VERBOSE("Failed to access image id=%u (%i)\n", image_id, result);
+		VERBOSE("Failed to access image id=%u (%i)\n", image_id,
+			result);
 		goto out;
 	}
 	if (mbr_entry.type == PARTITION_TYPE_GPT) {
@@ -454,8 +466,8 @@ const partition_entry_t *get_partition_entry(const char *name)
 /*
  * Try retrieving a partition table entry based on the partition type GUID.
  */
-const partition_entry_t *get_partition_entry_by_type(
-	const struct efi_guid *type_guid)
+const partition_entry_t *
+get_partition_entry_by_type(const struct efi_guid *type_guid)
 {
 	unsigned int i;
 
@@ -471,8 +483,8 @@ const partition_entry_t *get_partition_entry_by_type(
 /*
  * Try retrieving a partition table entry based on the unique partition GUID.
  */
-const partition_entry_t *get_partition_entry_by_guid(
-	const struct efi_guid *part_guid)
+const partition_entry_t *
+get_partition_entry_by_guid(const struct efi_guid *part_guid)
 {
 	unsigned int i;
 

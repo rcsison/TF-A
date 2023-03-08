@@ -9,23 +9,23 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <common/fdt_wrappers.h>
 #include <drivers/clk.h>
 #include <drivers/delay_timer.h>
-#include <drivers/st/stm32mp_clkfunc.h>
 #include <drivers/st/stm32mp1_clk.h>
 #include <drivers/st/stm32mp1_rcc.h>
+#include <drivers/st/stm32mp_clkfunc.h>
 #include <dt-bindings/clock/stm32mp1-clksrc.h>
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
 #include <lib/utils_def.h>
 #include <libfdt.h>
-#include <plat/common/platform.h>
-
-#include <platform_def.h>
 
 enum stm32mp1_pllcfg {
 	PLLCFG_M,
@@ -38,8 +38,8 @@ enum stm32mp1_pllcfg {
 	PLLCFG_NB
 };
 
-#define PLL_DIV_MN_NB	2
-#define PLL_DIV_PQR_NB	3
+#define PLL_DIV_MN_NB 2
+#define PLL_DIV_PQR_NB 3
 
 enum stm32mp1_pllcsg {
 	PLLCSG_MOD_PER,
@@ -92,17 +92,17 @@ static int clk_stm32_init(struct stm32_clk_priv *priv, uintptr_t base)
 	return 0;
 }
 
-#define MAX_HSI_HZ		64000000
-#define USB_PHY_48_MHZ		48000000
+#define MAX_HSI_HZ 64000000
+#define USB_PHY_48_MHZ 48000000
 
-#define TIMEOUT_US_200MS	U(200000)
-#define TIMEOUT_US_1S		U(1000000)
+#define TIMEOUT_US_200MS U(200000)
+#define TIMEOUT_US_1S U(1000000)
 
-#define PLLRDY_TIMEOUT		TIMEOUT_US_200MS
-#define CLKSRC_TIMEOUT		TIMEOUT_US_200MS
-#define CLKDIV_TIMEOUT		TIMEOUT_US_200MS
-#define HSIDIV_TIMEOUT		TIMEOUT_US_200MS
-#define OSCRDY_TIMEOUT		TIMEOUT_US_1S
+#define PLLRDY_TIMEOUT TIMEOUT_US_200MS
+#define CLKSRC_TIMEOUT TIMEOUT_US_200MS
+#define CLKDIV_TIMEOUT TIMEOUT_US_200MS
+#define HSIDIV_TIMEOUT TIMEOUT_US_200MS
+#define OSCRDY_TIMEOUT TIMEOUT_US_1S
 
 struct mux_cfg {
 	uint16_t offset;
@@ -120,12 +120,12 @@ struct div_cfg {
 
 #define DIV_NO_BIT_RDY UINT8_MAX
 
-#define DIV_CFG(_id, _offset, _shift, _width,  _bitrdy)\
-	[(_id)] = {\
-		.offset	= (_offset),\
-		.shift	= (_shift),\
-		.width	= (_width),\
-		.bitrdy	= (_bitrdy),\
+#define DIV_CFG(_id, _offset, _shift, _width, _bitrdy) \
+	[(_id)] = {                                    \
+		.offset = (_offset),                   \
+		.shift = (_shift),                     \
+		.width = (_width),                     \
+		.bitrdy = (_bitrdy),                   \
 	}
 
 static const struct div_cfg dividers_mp15[] = {
@@ -148,64 +148,64 @@ static const struct div_cfg dividers_mp15[] = {
  * MUX CONFIG
  */
 
-#define MUX_NO_BIT_RDY		UINT8_MAX
+#define MUX_NO_BIT_RDY UINT8_MAX
 
-#define MUXRDY_CFG(_id, _offset, _shift, _width,  _bitrdy)\
-	[(_id)] = {\
-		.offset	= (_offset),\
-		.shift	= (_shift),\
-		.width	= (_width),\
-		.bitrdy = (_bitrdy),\
+#define MUXRDY_CFG(_id, _offset, _shift, _width, _bitrdy) \
+	[(_id)] = {                                       \
+		.offset = (_offset),                      \
+		.shift = (_shift),                        \
+		.width = (_width),                        \
+		.bitrdy = (_bitrdy),                      \
 	}
 
-#define MUX_CFG(_id, _offset, _shift, _width)\
-	MUXRDY_CFG(_id, _offset, _shift, _width,  MUX_NO_BIT_RDY)
+#define MUX_CFG(_id, _offset, _shift, _width) \
+	MUXRDY_CFG(_id, _offset, _shift, _width, MUX_NO_BIT_RDY)
 
 static const struct mux_cfg parent_mp15[MUX_NB] = {
-	MUX_CFG(MUX_PLL12,	RCC_RCK12SELR, 0, 2),
-	MUX_CFG(MUX_PLL3,	RCC_RCK3SELR, 0, 2),
-	MUX_CFG(MUX_PLL4,	RCC_RCK4SELR, 0, 2),
-	MUX_CFG(MUX_CKPER,	RCC_CPERCKSELR, 0, 2),
-	MUXRDY_CFG(MUX_MPU,	RCC_MPCKSELR, 0, 2, 31),
-	MUXRDY_CFG(MUX_AXI,	RCC_ASSCKSELR, 0, 3, 31),
-	MUXRDY_CFG(MUX_MCU,	RCC_MSSCKSELR, 0, 2, 31),
-	MUX_CFG(MUX_RTC,	RCC_BDCR, 16, 2),
-	MUX_CFG(MUX_SDMMC12,	RCC_SDMMC12CKSELR, 0, 3),
-	MUX_CFG(MUX_SPI2S23,	RCC_SPI2S23CKSELR, 0, 3),
-	MUX_CFG(MUX_SPI45,	RCC_SPI45CKSELR, 0, 3),
-	MUX_CFG(MUX_I2C12,	RCC_I2C12CKSELR, 0, 3),
-	MUX_CFG(MUX_I2C35,	RCC_I2C35CKSELR, 0, 3),
-	MUX_CFG(MUX_LPTIM23,	RCC_LPTIM23CKSELR, 0, 3),
-	MUX_CFG(MUX_LPTIM45,	RCC_LPTIM45CKSELR, 0, 3),
-	MUX_CFG(MUX_UART24,	RCC_UART24CKSELR, 0, 3),
-	MUX_CFG(MUX_UART35,	RCC_UART35CKSELR, 0, 3),
-	MUX_CFG(MUX_UART78,	RCC_UART78CKSELR, 0, 3),
-	MUX_CFG(MUX_SAI1,	RCC_SAI1CKSELR, 0, 3),
-	MUX_CFG(MUX_ETH,	RCC_ETHCKSELR, 0, 2),
-	MUX_CFG(MUX_I2C46,	RCC_I2C46CKSELR, 0, 3),
-	MUX_CFG(MUX_RNG2,	RCC_RNG2CKSELR, 0, 2),
-	MUX_CFG(MUX_SDMMC3,	RCC_SDMMC3CKSELR, 0, 3),
-	MUX_CFG(MUX_FMC,	RCC_FMCCKSELR, 0, 2),
-	MUX_CFG(MUX_QSPI,	RCC_QSPICKSELR, 0, 2),
-	MUX_CFG(MUX_USBPHY,	RCC_USBCKSELR, 0, 2),
-	MUX_CFG(MUX_USBO,	RCC_USBCKSELR, 4, 1),
-	MUX_CFG(MUX_SPDIF,	RCC_SPDIFCKSELR, 0, 2),
-	MUX_CFG(MUX_SPI2S1,	RCC_SPI2S1CKSELR, 0, 3),
-	MUX_CFG(MUX_CEC,	RCC_CECCKSELR, 0, 2),
-	MUX_CFG(MUX_LPTIM1,	RCC_LPTIM1CKSELR, 0, 3),
-	MUX_CFG(MUX_UART6,	RCC_UART6CKSELR, 0, 3),
-	MUX_CFG(MUX_FDCAN,	RCC_FDCANCKSELR, 0, 2),
-	MUX_CFG(MUX_SAI2,	RCC_SAI2CKSELR, 0, 3),
-	MUX_CFG(MUX_SAI3,	RCC_SAI3CKSELR, 0, 3),
-	MUX_CFG(MUX_SAI4,	RCC_SAI4CKSELR, 0, 3),
-	MUX_CFG(MUX_ADC,	RCC_ADCCKSELR, 0, 2),
-	MUX_CFG(MUX_DSI,	RCC_DSICKSELR, 0, 1),
-	MUX_CFG(MUX_RNG1,	RCC_RNG1CKSELR, 0, 2),
-	MUX_CFG(MUX_STGEN,	RCC_STGENCKSELR, 0, 2),
-	MUX_CFG(MUX_UART1,	RCC_UART1CKSELR, 0, 3),
-	MUX_CFG(MUX_SPI6,	RCC_SPI6CKSELR, 0, 3),
-	MUX_CFG(MUX_MCO1,	RCC_MCO1CFGR, 0, 3),
-	MUX_CFG(MUX_MCO2,	RCC_MCO2CFGR, 0, 3),
+	MUX_CFG(MUX_PLL12, RCC_RCK12SELR, 0, 2),
+	MUX_CFG(MUX_PLL3, RCC_RCK3SELR, 0, 2),
+	MUX_CFG(MUX_PLL4, RCC_RCK4SELR, 0, 2),
+	MUX_CFG(MUX_CKPER, RCC_CPERCKSELR, 0, 2),
+	MUXRDY_CFG(MUX_MPU, RCC_MPCKSELR, 0, 2, 31),
+	MUXRDY_CFG(MUX_AXI, RCC_ASSCKSELR, 0, 3, 31),
+	MUXRDY_CFG(MUX_MCU, RCC_MSSCKSELR, 0, 2, 31),
+	MUX_CFG(MUX_RTC, RCC_BDCR, 16, 2),
+	MUX_CFG(MUX_SDMMC12, RCC_SDMMC12CKSELR, 0, 3),
+	MUX_CFG(MUX_SPI2S23, RCC_SPI2S23CKSELR, 0, 3),
+	MUX_CFG(MUX_SPI45, RCC_SPI45CKSELR, 0, 3),
+	MUX_CFG(MUX_I2C12, RCC_I2C12CKSELR, 0, 3),
+	MUX_CFG(MUX_I2C35, RCC_I2C35CKSELR, 0, 3),
+	MUX_CFG(MUX_LPTIM23, RCC_LPTIM23CKSELR, 0, 3),
+	MUX_CFG(MUX_LPTIM45, RCC_LPTIM45CKSELR, 0, 3),
+	MUX_CFG(MUX_UART24, RCC_UART24CKSELR, 0, 3),
+	MUX_CFG(MUX_UART35, RCC_UART35CKSELR, 0, 3),
+	MUX_CFG(MUX_UART78, RCC_UART78CKSELR, 0, 3),
+	MUX_CFG(MUX_SAI1, RCC_SAI1CKSELR, 0, 3),
+	MUX_CFG(MUX_ETH, RCC_ETHCKSELR, 0, 2),
+	MUX_CFG(MUX_I2C46, RCC_I2C46CKSELR, 0, 3),
+	MUX_CFG(MUX_RNG2, RCC_RNG2CKSELR, 0, 2),
+	MUX_CFG(MUX_SDMMC3, RCC_SDMMC3CKSELR, 0, 3),
+	MUX_CFG(MUX_FMC, RCC_FMCCKSELR, 0, 2),
+	MUX_CFG(MUX_QSPI, RCC_QSPICKSELR, 0, 2),
+	MUX_CFG(MUX_USBPHY, RCC_USBCKSELR, 0, 2),
+	MUX_CFG(MUX_USBO, RCC_USBCKSELR, 4, 1),
+	MUX_CFG(MUX_SPDIF, RCC_SPDIFCKSELR, 0, 2),
+	MUX_CFG(MUX_SPI2S1, RCC_SPI2S1CKSELR, 0, 3),
+	MUX_CFG(MUX_CEC, RCC_CECCKSELR, 0, 2),
+	MUX_CFG(MUX_LPTIM1, RCC_LPTIM1CKSELR, 0, 3),
+	MUX_CFG(MUX_UART6, RCC_UART6CKSELR, 0, 3),
+	MUX_CFG(MUX_FDCAN, RCC_FDCANCKSELR, 0, 2),
+	MUX_CFG(MUX_SAI2, RCC_SAI2CKSELR, 0, 3),
+	MUX_CFG(MUX_SAI3, RCC_SAI3CKSELR, 0, 3),
+	MUX_CFG(MUX_SAI4, RCC_SAI4CKSELR, 0, 3),
+	MUX_CFG(MUX_ADC, RCC_ADCCKSELR, 0, 2),
+	MUX_CFG(MUX_DSI, RCC_DSICKSELR, 0, 1),
+	MUX_CFG(MUX_RNG1, RCC_RNG1CKSELR, 0, 2),
+	MUX_CFG(MUX_STGEN, RCC_STGENCKSELR, 0, 2),
+	MUX_CFG(MUX_UART1, RCC_UART1CKSELR, 0, 3),
+	MUX_CFG(MUX_SPI6, RCC_SPI6CKSELR, 0, 3),
+	MUX_CFG(MUX_MCO1, RCC_MCO1CFGR, 0, 3),
+	MUX_CFG(MUX_MCO2, RCC_MCO2CFGR, 0, 3),
 };
 
 #define MASK_WIDTH_SHIFT(_width, _shift) \
@@ -227,7 +227,8 @@ int clk_mux_get_parent(struct stm32_clk_priv *priv, uint32_t mux_id)
 	return (mmio_read_32(priv->base + mux->offset) & mask) >> mux->shift;
 }
 
-static int clk_mux_set_parent(struct stm32_clk_priv *priv, uint16_t pid, uint8_t sel)
+static int clk_mux_set_parent(struct stm32_clk_priv *priv, uint16_t pid,
+			      uint8_t sel)
 {
 	const struct mux_cfg *mux = &priv->parents[pid];
 	uintptr_t address = priv->base + mux->offset;
@@ -264,7 +265,8 @@ static int stm32_clk_configure_mux(struct stm32_clk_priv *priv, uint32_t val)
 	return clk_mux_set_parent(priv, mux, sel);
 }
 
-int clk_stm32_set_div(struct stm32_clk_priv *priv, uint32_t div_id, uint32_t value)
+int clk_stm32_set_div(struct stm32_clk_priv *priv, uint32_t div_id,
+		      uint32_t value)
 {
 	const struct div_cfg *divider;
 	uintptr_t address;
@@ -298,18 +300,14 @@ int clk_stm32_set_div(struct stm32_clk_priv *priv, uint32_t div_id, uint32_t val
 }
 
 const char *stm32mp_osc_node_label[NB_OSC] = {
-	[_LSI] = "clk-lsi",
-	[_LSE] = "clk-lse",
-	[_HSI] = "clk-hsi",
-	[_HSE] = "clk-hse",
-	[_CSI] = "clk-csi",
-	[_I2S_CKIN] = "i2s_ckin",
+	[_LSI] = "clk-lsi", [_LSE] = "clk-lse", [_HSI] = "clk-hsi",
+	[_HSE] = "clk-hse", [_CSI] = "clk-csi", [_I2S_CKIN] = "i2s_ckin",
 };
 
 enum stm32mp1_parent_id {
-/* Oscillators are defined in enum stm32mp_osc_id */
+	/* Oscillators are defined in enum stm32mp_osc_id */
 
-/* Other parent source */
+	/* Other parent source */
 	_HSI_KER = NB_OSC,
 	_HSE_KER,
 	_HSE_KER_DIV2,
@@ -421,13 +419,7 @@ static unsigned int clock_id2parent_id(unsigned long id)
 	return _UNKNOWN_ID;
 }
 
-enum stm32mp1_pll_id {
-	_PLL1,
-	_PLL2,
-	_PLL3,
-	_PLL4,
-	_PLL_NB
-};
+enum stm32mp1_pll_id { _PLL1, _PLL2, _PLL3, _PLL4, _PLL_NB };
 
 enum stm32mp1_div_id {
 	_DIV_P,
@@ -464,11 +456,7 @@ enum stm32mp1_clkdiv_id {
 	CLKDIV_NB
 };
 
-enum stm32mp1_plltype {
-	PLL_800,
-	PLL_1600,
-	PLL_TYPE_NB
-};
+enum stm32mp1_plltype { PLL_800, PLL_1600, PLL_TYPE_NB };
 
 struct stm32mp1_pll {
 	uint8_t refclk_min;
@@ -506,84 +494,81 @@ struct stm32mp1_clk_pll {
 };
 
 /* Clocks with selectable source and non set/clr register access */
-#define _CLK_SELEC(sec, off, b, idx, s)			\
-	{						\
-		.offset = (off),			\
-		.bit = (b),				\
-		.index = (idx),				\
-		.set_clr = 0,				\
-		.secure = (sec),			\
-		.sel = (s),				\
-		.fixed = _UNKNOWN_ID,			\
+#define _CLK_SELEC(sec, off, b, idx, s) \
+	{                               \
+		.offset = (off),        \
+		.bit = (b),             \
+		.index = (idx),         \
+		.set_clr = 0,           \
+		.secure = (sec),        \
+		.sel = (s),             \
+		.fixed = _UNKNOWN_ID,   \
 	}
 
 /* Clocks with fixed source and non set/clr register access */
-#define _CLK_FIXED(sec, off, b, idx, f)			\
-	{						\
-		.offset = (off),			\
-		.bit = (b),				\
-		.index = (idx),				\
-		.set_clr = 0,				\
-		.secure = (sec),			\
-		.sel = _UNKNOWN_SEL,			\
-		.fixed = (f),				\
+#define _CLK_FIXED(sec, off, b, idx, f) \
+	{                               \
+		.offset = (off),        \
+		.bit = (b),             \
+		.index = (idx),         \
+		.set_clr = 0,           \
+		.secure = (sec),        \
+		.sel = _UNKNOWN_SEL,    \
+		.fixed = (f),           \
 	}
 
 /* Clocks with selectable source and set/clr register access */
-#define _CLK_SC_SELEC(sec, off, b, idx, s)			\
-	{						\
-		.offset = (off),			\
-		.bit = (b),				\
-		.index = (idx),				\
-		.set_clr = 1,				\
-		.secure = (sec),			\
-		.sel = (s),				\
-		.fixed = _UNKNOWN_ID,			\
+#define _CLK_SC_SELEC(sec, off, b, idx, s) \
+	{                                  \
+		.offset = (off),           \
+		.bit = (b),                \
+		.index = (idx),            \
+		.set_clr = 1,              \
+		.secure = (sec),           \
+		.sel = (s),                \
+		.fixed = _UNKNOWN_ID,      \
 	}
 
 /* Clocks with fixed source and set/clr register access */
-#define _CLK_SC_FIXED(sec, off, b, idx, f)			\
-	{						\
-		.offset = (off),			\
-		.bit = (b),				\
-		.index = (idx),				\
-		.set_clr = 1,				\
-		.secure = (sec),			\
-		.sel = _UNKNOWN_SEL,			\
-		.fixed = (f),				\
+#define _CLK_SC_FIXED(sec, off, b, idx, f) \
+	{                                  \
+		.offset = (off),           \
+		.bit = (b),                \
+		.index = (idx),            \
+		.set_clr = 1,              \
+		.secure = (sec),           \
+		.sel = _UNKNOWN_SEL,       \
+		.fixed = (f),              \
 	}
 
-#define _CLK_PARENT_SEL(_label, _rcc_selr, _parents)		\
-	[_ ## _label ## _SEL] = {				\
-		.offset = _rcc_selr,				\
-		.src = _rcc_selr ## _ ## _label ## SRC_SHIFT,	\
-		.msk = (_rcc_selr ## _ ## _label ## SRC_MASK) >> \
-		       (_rcc_selr ## _ ## _label ## SRC_SHIFT), \
-		.parent = (_parents),				\
-		.nb_parent = ARRAY_SIZE(_parents)		\
+#define _CLK_PARENT_SEL(_label, _rcc_selr, _parents)                     \
+	[_##_label##_SEL] = { .offset = _rcc_selr,                       \
+			      .src = _rcc_selr##_##_label##SRC_SHIFT,    \
+			      .msk = (_rcc_selr##_##_label##SRC_MASK) >> \
+				     (_rcc_selr##_##_label##SRC_SHIFT),  \
+			      .parent = (_parents),                      \
+			      .nb_parent = ARRAY_SIZE(_parents) }
+
+#define _CLK_PLL(idx, type, off1, off2, off3, off4, off5, off6, p1, p2, p3, \
+		 p4)                                                        \
+	[(idx)] = {                                                         \
+		.plltype = (type),                                          \
+		.rckxselr = (off1),                                         \
+		.pllxcfgr1 = (off2),                                        \
+		.pllxcfgr2 = (off3),                                        \
+		.pllxfracr = (off4),                                        \
+		.pllxcr = (off5),                                           \
+		.pllxcsgr = (off6),                                         \
+		.refclk[0] = (p1),                                          \
+		.refclk[1] = (p2),                                          \
+		.refclk[2] = (p3),                                          \
+		.refclk[3] = (p4),                                          \
 	}
 
-#define _CLK_PLL(idx, type, off1, off2, off3,		\
-		 off4, off5, off6,			\
-		 p1, p2, p3, p4)			\
-	[(idx)] = {					\
-		.plltype = (type),			\
-		.rckxselr = (off1),			\
-		.pllxcfgr1 = (off2),			\
-		.pllxcfgr2 = (off3),			\
-		.pllxfracr = (off4),			\
-		.pllxcr = (off5),			\
-		.pllxcsgr = (off6),			\
-		.refclk[0] = (p1),			\
-		.refclk[1] = (p2),			\
-		.refclk[2] = (p3),			\
-		.refclk[3] = (p4),			\
-	}
+#define NB_GATES ARRAY_SIZE(stm32mp1_clk_gate)
 
-#define NB_GATES	ARRAY_SIZE(stm32mp1_clk_gate)
-
-#define SEC		1
-#define N_S		0
+#define SEC 1
+#define N_S 0
 
 static const struct stm32mp1_clk_gate stm32mp1_clk_gate[] = {
 	_CLK_FIXED(SEC, RCC_DDRITFCR, 0, DDRC1, _ACLK),
@@ -672,85 +657,55 @@ static const struct stm32mp1_clk_gate stm32mp1_clk_gate[] = {
 	_CLK_SELEC(N_S, RCC_DBGCFGR, 8, CK_DBG, _UNKNOWN_SEL),
 };
 
-static const uint8_t i2c12_parents[] = {
-	_PCLK1, _PLL4_R, _HSI_KER, _CSI_KER
-};
+static const uint8_t i2c12_parents[] = { _PCLK1, _PLL4_R, _HSI_KER, _CSI_KER };
 
-static const uint8_t i2c35_parents[] = {
-	_PCLK1, _PLL4_R, _HSI_KER, _CSI_KER
-};
+static const uint8_t i2c35_parents[] = { _PCLK1, _PLL4_R, _HSI_KER, _CSI_KER };
 
-static const uint8_t stgen_parents[] = {
-	_HSI_KER, _HSE_KER
-};
+static const uint8_t stgen_parents[] = { _HSI_KER, _HSE_KER };
 
-static const uint8_t i2c46_parents[] = {
-	_PCLK5, _PLL3_Q, _HSI_KER, _CSI_KER
-};
+static const uint8_t i2c46_parents[] = { _PCLK5, _PLL3_Q, _HSI_KER, _CSI_KER };
 
-static const uint8_t spi6_parents[] = {
-	_PCLK5, _PLL4_Q, _HSI_KER, _CSI_KER, _HSE_KER, _PLL3_Q
-};
+static const uint8_t spi6_parents[] = { _PCLK5,	  _PLL4_Q,  _HSI_KER,
+					_CSI_KER, _HSE_KER, _PLL3_Q };
 
-static const uint8_t usart1_parents[] = {
-	_PCLK5, _PLL3_Q, _HSI_KER, _CSI_KER, _PLL4_Q, _HSE_KER
-};
+static const uint8_t usart1_parents[] = { _PCLK5,   _PLL3_Q, _HSI_KER,
+					  _CSI_KER, _PLL4_Q, _HSE_KER };
 
-static const uint8_t rng1_parents[] = {
-	_CSI, _PLL4_R, _LSE, _LSI
-};
+static const uint8_t rng1_parents[] = { _CSI, _PLL4_R, _LSE, _LSI };
 
-static const uint8_t uart6_parents[] = {
-	_PCLK2, _PLL4_Q, _HSI_KER, _CSI_KER, _HSE_KER
-};
+static const uint8_t uart6_parents[] = { _PCLK2, _PLL4_Q, _HSI_KER, _CSI_KER,
+					 _HSE_KER };
 
-static const uint8_t uart234578_parents[] = {
-	_PCLK1, _PLL4_Q, _HSI_KER, _CSI_KER, _HSE_KER
-};
+static const uint8_t uart234578_parents[] = { _PCLK1, _PLL4_Q, _HSI_KER,
+					      _CSI_KER, _HSE_KER };
 
-static const uint8_t sdmmc12_parents[] = {
-	_HCLK6, _PLL3_R, _PLL4_P, _HSI_KER
-};
+static const uint8_t sdmmc12_parents[] = { _HCLK6, _PLL3_R, _PLL4_P, _HSI_KER };
 
-static const uint8_t sdmmc3_parents[] = {
-	_HCLK2, _PLL3_R, _PLL4_P, _HSI_KER
-};
+static const uint8_t sdmmc3_parents[] = { _HCLK2, _PLL3_R, _PLL4_P, _HSI_KER };
 
-static const uint8_t qspi_parents[] = {
-	_ACLK, _PLL3_R, _PLL4_P, _CK_PER
-};
+static const uint8_t qspi_parents[] = { _ACLK, _PLL3_R, _PLL4_P, _CK_PER };
 
-static const uint8_t fmc_parents[] = {
-	_ACLK, _PLL3_R, _PLL4_P, _CK_PER
-};
+static const uint8_t fmc_parents[] = { _ACLK, _PLL3_R, _PLL4_P, _CK_PER };
 
-static const uint8_t axiss_parents[] = {
-	_HSI, _HSE, _PLL2_P
-};
+static const uint8_t axiss_parents[] = { _HSI, _HSE, _PLL2_P };
 
-static const uint8_t mcuss_parents[] = {
-	_HSI, _HSE, _CSI, _PLL3_P
-};
+static const uint8_t mcuss_parents[] = { _HSI, _HSE, _CSI, _PLL3_P };
 
-static const uint8_t usbphy_parents[] = {
-	_HSE_KER, _PLL4_R, _HSE_KER_DIV2
-};
+static const uint8_t usbphy_parents[] = { _HSE_KER, _PLL4_R, _HSE_KER_DIV2 };
 
-static const uint8_t usbo_parents[] = {
-	_PLL4_R, _USB_PHY_48
-};
+static const uint8_t usbo_parents[] = { _PLL4_R, _USB_PHY_48 };
 
 static const uint8_t mpu_parents[] = {
 	_HSI, _HSE, _PLL1_P, _PLL1_P /* specific div */
 };
 
 static const uint8_t per_parents[] = {
-	_HSI, _HSE, _CSI,
+	_HSI,
+	_HSE,
+	_CSI,
 };
 
-static const uint8_t rtc_parents[] = {
-	_UNKNOWN_ID, _LSE, _LSI, _HSE_RTC
-};
+static const uint8_t rtc_parents[] = { _UNKNOWN_ID, _LSE, _LSI, _HSE_RTC };
 
 static const struct stm32mp1_clk_sel stm32mp1_clk_sel[_PARENT_SEL_NB] = {
 	_CLK_PARENT_SEL(I2C12, RCC_I2C12CKSELR, i2c12_parents),
@@ -778,17 +733,17 @@ static const struct stm32mp1_clk_sel stm32mp1_clk_sel[_PARENT_SEL_NB] = {
 };
 
 /* Define characteristic of PLL according type */
-#define POST_DIVM_MIN	8000000U
-#define POST_DIVM_MAX	16000000U
-#define DIVM_MIN	0U
-#define DIVM_MAX	63U
-#define DIVN_MIN	24U
-#define DIVN_MAX	99U
-#define DIVP_MIN	0U
-#define DIVP_MAX	127U
-#define FRAC_MAX	8192U
-#define VCO_MIN		800000000U
-#define VCO_MAX		1600000000U
+#define POST_DIVM_MIN 8000000U
+#define POST_DIVM_MAX 16000000U
+#define DIVM_MIN 0U
+#define DIVM_MAX 63U
+#define DIVN_MIN 24U
+#define DIVN_MAX 99U
+#define DIVP_MIN 0U
+#define DIVP_MAX 127U
+#define FRAC_MAX 8192U
+#define VCO_MIN 800000000U
+#define VCO_MAX 1600000000U
 
 static const struct stm32mp1_pll stm32mp1_pll[PLL_TYPE_NB] = {
 	[PLL_800] = {
@@ -809,43 +764,34 @@ static const uint8_t pllncfgr2[_DIV_NB] = {
 };
 
 static const struct stm32mp1_clk_pll stm32mp1_clk_pll[_PLL_NB] = {
-	_CLK_PLL(_PLL1, PLL_1600,
-		 RCC_RCK12SELR, RCC_PLL1CFGR1, RCC_PLL1CFGR2,
-		 RCC_PLL1FRACR, RCC_PLL1CR, RCC_PLL1CSGR,
-		 _HSI, _HSE, _UNKNOWN_OSC_ID, _UNKNOWN_OSC_ID),
-	_CLK_PLL(_PLL2, PLL_1600,
-		 RCC_RCK12SELR, RCC_PLL2CFGR1, RCC_PLL2CFGR2,
-		 RCC_PLL2FRACR, RCC_PLL2CR, RCC_PLL2CSGR,
-		 _HSI, _HSE, _UNKNOWN_OSC_ID, _UNKNOWN_OSC_ID),
-	_CLK_PLL(_PLL3, PLL_800,
-		 RCC_RCK3SELR, RCC_PLL3CFGR1, RCC_PLL3CFGR2,
-		 RCC_PLL3FRACR, RCC_PLL3CR, RCC_PLL3CSGR,
-		 _HSI, _HSE, _CSI, _UNKNOWN_OSC_ID),
-	_CLK_PLL(_PLL4, PLL_800,
-		 RCC_RCK4SELR, RCC_PLL4CFGR1, RCC_PLL4CFGR2,
-		 RCC_PLL4FRACR, RCC_PLL4CR, RCC_PLL4CSGR,
-		 _HSI, _HSE, _CSI, _I2S_CKIN),
+	_CLK_PLL(_PLL1, PLL_1600, RCC_RCK12SELR, RCC_PLL1CFGR1, RCC_PLL1CFGR2,
+		 RCC_PLL1FRACR, RCC_PLL1CR, RCC_PLL1CSGR, _HSI, _HSE,
+		 _UNKNOWN_OSC_ID, _UNKNOWN_OSC_ID),
+	_CLK_PLL(_PLL2, PLL_1600, RCC_RCK12SELR, RCC_PLL2CFGR1, RCC_PLL2CFGR2,
+		 RCC_PLL2FRACR, RCC_PLL2CR, RCC_PLL2CSGR, _HSI, _HSE,
+		 _UNKNOWN_OSC_ID, _UNKNOWN_OSC_ID),
+	_CLK_PLL(_PLL3, PLL_800, RCC_RCK3SELR, RCC_PLL3CFGR1, RCC_PLL3CFGR2,
+		 RCC_PLL3FRACR, RCC_PLL3CR, RCC_PLL3CSGR, _HSI, _HSE, _CSI,
+		 _UNKNOWN_OSC_ID),
+	_CLK_PLL(_PLL4, PLL_800, RCC_RCK4SELR, RCC_PLL4CFGR1, RCC_PLL4CFGR2,
+		 RCC_PLL4FRACR, RCC_PLL4CR, RCC_PLL4CSGR, _HSI, _HSE, _CSI,
+		 _I2S_CKIN),
 };
 
 /* Prescaler table lookups for clock computation */
 /* div = /1 /2 /4 /8 / 16 /64 /128 /512 */
-static const uint8_t stm32mp1_mcu_div[16] = {
-	0, 1, 2, 3, 4, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9
-};
+static const uint8_t stm32mp1_mcu_div[16] = { 0, 1, 2, 3, 4, 6, 7, 8,
+					      9, 9, 9, 9, 9, 9, 9, 9 };
 
 /* div = /1 /2 /4 /8 /16 : same divider for PMU and APBX */
 #define stm32mp1_mpu_div stm32mp1_mpu_apbx_div
 #define stm32mp1_apbx_div stm32mp1_mpu_apbx_div
-static const uint8_t stm32mp1_mpu_apbx_div[8] = {
-	0, 1, 2, 3, 4, 4, 4, 4
-};
+static const uint8_t stm32mp1_mpu_apbx_div[8] = { 0, 1, 2, 3, 4, 4, 4, 4 };
 
 /* div = /1 /2 /3 /4 */
-static const uint8_t stm32mp1_axi_div[8] = {
-	1, 2, 3, 4, 4, 4, 4, 4
-};
+static const uint8_t stm32mp1_axi_div[8] = { 1, 2, 3, 4, 4, 4, 4, 4 };
 
-static const char * const stm32mp1_clk_parent_name[_PARENT_NB] __unused = {
+static const char *const stm32mp1_clk_parent_name[_PARENT_NB] __unused = {
 	[_HSI] = "HSI",
 	[_HSE] = "HSE",
 	[_CSI] = "CSI",
@@ -1021,7 +967,8 @@ static int stm32mp1_clk_get_parent(unsigned long id)
 
 	sel = clk_sel_ref(s);
 	p_sel = (mmio_read_32(rcc_base + sel->offset) &
-		 (sel->msk << sel->src)) >> sel->src;
+		 (sel->msk << sel->src)) >>
+		sel->src;
 	if (p_sel < sel->nb_parent) {
 		return (int)sel->parent[p_sel];
 	}
@@ -1106,7 +1053,7 @@ static unsigned long get_clock_rate(int p)
 
 	switch (p) {
 	case _CK_MPU:
-	/* MPU sub system */
+		/* MPU sub system */
 		reg = mmio_read_32(rcc_base + RCC_MPCKSELR);
 		switch (reg & RCC_SELR_SRC_MASK) {
 		case RCC_MPCKSELR_HSI:
@@ -1245,7 +1192,9 @@ static unsigned long get_clock_rate(int p)
 		break;
 	case _HSE_RTC:
 		clock = stm32mp1_clk_get_fixed(_HSE);
-		clock /= (mmio_read_32(rcc_base + RCC_RTCDIVR) & RCC_DIVR_DIV_MASK) + 1U;
+		clock /= (mmio_read_32(rcc_base + RCC_RTCDIVR) &
+			  RCC_DIVR_DIV_MASK) +
+			 1U;
 		break;
 	case _LSI:
 		clock = stm32mp1_clk_get_fixed(_LSI);
@@ -1580,7 +1529,8 @@ static void stm32mp1_lse_enable(bool bypass, bool digbyp, uint32_t lsedrv)
 	uintptr_t rcc_base = stm32mp_rcc_base();
 
 	/* Do not reconfigure LSE if it is already ON */
-	if ((mmio_read_32(rcc_base + RCC_BDCR) & RCC_BDCR_LSEON) == RCC_BDCR_LSEON) {
+	if ((mmio_read_32(rcc_base + RCC_BDCR) & RCC_BDCR_LSEON) ==
+	    RCC_BDCR_LSEON) {
 		return;
 	}
 
@@ -1606,8 +1556,7 @@ static void stm32mp1_lse_enable(bool bypass, bool digbyp, uint32_t lsedrv)
 			value++;
 		}
 
-		mmio_clrsetbits_32(rcc_base + RCC_BDCR,
-				   RCC_BDCR_LSEDRV_MASK,
+		mmio_clrsetbits_32(rcc_base + RCC_BDCR, RCC_BDCR_LSEDRV_MASK,
 				   value << RCC_BDCR_LSEDRV_SHIFT);
 	}
 
@@ -1681,15 +1630,14 @@ static int stm32mp1_set_hsidiv(uint8_t hsidiv)
 	uintptr_t rcc_base = stm32mp_rcc_base();
 	uintptr_t address = rcc_base + RCC_OCRDYR;
 
-	mmio_clrsetbits_32(rcc_base + RCC_HSICFGR,
-			   RCC_HSICFGR_HSIDIV_MASK,
+	mmio_clrsetbits_32(rcc_base + RCC_HSICFGR, RCC_HSICFGR_HSIDIV_MASK,
 			   RCC_HSICFGR_HSIDIV_MASK & (uint32_t)hsidiv);
 
 	timeout = timeout_init_us(HSIDIV_TIMEOUT);
 	while ((mmio_read_32(address) & RCC_OCRDYR_HSIDIVRDY) == 0U) {
 		if (timeout_elapsed(timeout)) {
-			ERROR("HSIDIV failed @ 0x%lx: 0x%x\n",
-			      address, mmio_read_32(address));
+			ERROR("HSIDIV failed @ 0x%lx: 0x%x\n", address,
+			      mmio_read_32(address));
 			return -ETIMEDOUT;
 		}
 	}
@@ -1723,8 +1671,8 @@ static int stm32mp1_hsidiv(unsigned long hsifreq)
 }
 
 static bool stm32mp1_check_pll_conf(enum stm32mp1_pll_id pll_id,
-				    unsigned int clksrc,
-				    uint32_t *pllcfg, uint32_t fracv)
+				    unsigned int clksrc, uint32_t *pllcfg,
+				    uint32_t fracv)
 {
 	const struct stm32mp1_clk_pll *pll = pll_ref(pll_id);
 	uintptr_t rcc_base = stm32mp_rcc_base();
@@ -1800,7 +1748,7 @@ static void stm32mp1_pll_start(enum stm32mp1_pll_id pll_id)
 	/* Preserve RCC_PLLNCR_SSCG_CTRL value */
 	mmio_clrsetbits_32(pllxcr,
 			   RCC_PLLNCR_DIVPEN | RCC_PLLNCR_DIVQEN |
-			   RCC_PLLNCR_DIVREN,
+				   RCC_PLLNCR_DIVREN,
 			   RCC_PLLNCR_PLLON);
 }
 
@@ -1833,7 +1781,7 @@ static int stm32mp1_pll_stop(enum stm32mp1_pll_id pll_id)
 
 	/* Stop all output */
 	mmio_clrbits_32(pllxcr, RCC_PLLNCR_DIVPEN | RCC_PLLNCR_DIVQEN |
-			RCC_PLLNCR_DIVREN);
+					RCC_PLLNCR_DIVREN);
 
 	/* Stop PLL */
 	mmio_clrbits_32(pllxcr, RCC_PLLNCR_PLLON);
@@ -1842,8 +1790,8 @@ static int stm32mp1_pll_stop(enum stm32mp1_pll_id pll_id)
 	/* Wait PLL stopped */
 	while ((mmio_read_32(pllxcr) & RCC_PLLNCR_PLLRDY) != 0U) {
 		if (timeout_elapsed(timeout)) {
-			EARLY_ERROR("PLL%u stop failed @ 0x%lx: 0x%x\n",
-				    pll_id, pllxcr, mmio_read_32(pllxcr));
+			EARLY_ERROR("PLL%u stop failed @ 0x%lx: 0x%x\n", pll_id,
+				    pllxcr, mmio_read_32(pllxcr));
 			return -ETIMEDOUT;
 		}
 	}
@@ -1867,8 +1815,8 @@ static void stm32mp1_pll_config_output(enum stm32mp1_pll_id pll_id,
 	mmio_write_32(rcc_base + pll->pllxcfgr2, value);
 }
 
-static int stm32mp1_pll_config(enum stm32mp1_pll_id pll_id,
-			       uint32_t *pllcfg, uint32_t fracv)
+static int stm32mp1_pll_config(enum stm32mp1_pll_id pll_id, uint32_t *pllcfg,
+			       uint32_t fracv)
 {
 	const struct stm32mp1_clk_pll *pll = pll_ref(pll_id);
 	uintptr_t rcc_base = stm32mp_rcc_base();
@@ -1877,8 +1825,7 @@ static int stm32mp1_pll_config(enum stm32mp1_pll_id pll_id,
 	uint32_t ifrge = 0;
 	uint32_t src, value;
 
-	src = mmio_read_32(rcc_base + pll->rckxselr) &
-		RCC_SELR_REFCLK_SRC_MASK;
+	src = mmio_read_32(rcc_base + pll->rckxselr) & RCC_SELR_REFCLK_SRC_MASK;
 
 	refclk = stm32mp1_clk_get_fixed(pll->refclk[src]) /
 		 (pllcfg[PLLCFG_M] + 1U);
@@ -1921,23 +1868,22 @@ static void stm32mp1_pll_csg(enum stm32mp1_pll_id pll_id, uint32_t *csg)
 	uint32_t pllxcsg = 0;
 
 	pllxcsg |= (csg[PLLCSG_MOD_PER] << RCC_PLLNCSGR_MOD_PER_SHIFT) &
-		    RCC_PLLNCSGR_MOD_PER_MASK;
+		   RCC_PLLNCSGR_MOD_PER_MASK;
 
 	pllxcsg |= (csg[PLLCSG_INC_STEP] << RCC_PLLNCSGR_INC_STEP_SHIFT) &
-		    RCC_PLLNCSGR_INC_STEP_MASK;
+		   RCC_PLLNCSGR_INC_STEP_MASK;
 
 	pllxcsg |= (csg[PLLCSG_SSCG_MODE] << RCC_PLLNCSGR_SSCG_MODE_SHIFT) &
-		    RCC_PLLNCSGR_SSCG_MODE_MASK;
+		   RCC_PLLNCSGR_SSCG_MODE_MASK;
 
 	mmio_write_32(stm32mp_rcc_base() + pll->pllxcsgr, pllxcsg);
 
-	mmio_setbits_32(stm32mp_rcc_base() + pll->pllxcr,
-			RCC_PLLNCR_SSCG_CTRL);
+	mmio_setbits_32(stm32mp_rcc_base() + pll->pllxcr, RCC_PLLNCR_SSCG_CTRL);
 }
 
 static int clk_compute_pll1_settings(unsigned long input_freq,
-				     uint32_t freq_khz,
-				     uint32_t *pllcfg, uint32_t *fracv)
+				     uint32_t freq_khz, uint32_t *pllcfg,
+				     uint32_t *fracv)
 {
 	unsigned long long best_diff = ULLONG_MAX;
 	unsigned int divm;
@@ -1951,7 +1897,8 @@ static int clk_compute_pll1_settings(unsigned long input_freq,
 		unsigned long post_divm = input_freq / divm;
 		unsigned int divp;
 
-		if ((post_divm < POST_DIVM_MIN) || (post_divm > POST_DIVM_MAX)) {
+		if ((post_divm < POST_DIVM_MIN) ||
+		    (post_divm > POST_DIVM_MAX)) {
 			continue;
 		}
 
@@ -1969,7 +1916,8 @@ static int clk_compute_pll1_settings(unsigned long input_freq,
 				continue;
 			}
 
-			frac = ((freq * FRAC_MAX) / input_freq) - ((divn + 1U) * FRAC_MAX);
+			frac = ((freq * FRAC_MAX) / input_freq) -
+			       ((divn + 1U) * FRAC_MAX);
 
 			/* 2 loops to refine the fractional part */
 			for (i = 2U; i != 0U; i--) {
@@ -1980,9 +1928,11 @@ static int clk_compute_pll1_settings(unsigned long input_freq,
 					break;
 				}
 
-				vco = (post_divm * (divn + 1U)) + ((post_divm * frac) / FRAC_MAX);
+				vco = (post_divm * (divn + 1U)) +
+				      ((post_divm * frac) / FRAC_MAX);
 
-				if ((vco < (VCO_MIN / 2U)) || (vco > (VCO_MAX / 2U))) {
+				if ((vco < (VCO_MIN / 2U)) ||
+				    (vco > (VCO_MAX / 2U))) {
 					frac++;
 					continue;
 				}
@@ -1994,7 +1944,7 @@ static int clk_compute_pll1_settings(unsigned long input_freq,
 					diff = output_freq - freq;
 				}
 
-				if (diff < best_diff)  {
+				if (diff < best_diff) {
 					pllcfg[PLLCFG_M] = divm - 1U;
 					pllcfg[PLLCFG_N] = (uint32_t)divn;
 					pllcfg[PLLCFG_P] = divp;
@@ -2072,20 +2022,24 @@ static int stm32_clk_configure_clk(struct stm32_clk_priv *priv, uint32_t data)
 {
 	uint32_t sel = (data & CLK_SEL_MASK) >> CLK_SEL_SHIFT;
 	uint32_t enable = (data & CLK_ON_MASK) >> CLK_ON_SHIFT;
-	unsigned long binding_id = ((unsigned long)data & CLK_ID_MASK) >> CLK_ID_SHIFT;
+	unsigned long binding_id = ((unsigned long)data & CLK_ID_MASK) >>
+				   CLK_ID_SHIFT;
 	struct stm32_clk_platdata *pdata = priv->pdata;
 
 	if (binding_id == RTC) {
 		uintptr_t address = stm32mp_rcc_base() + RCC_BDCR;
 
-		if (((mmio_read_32(address) & RCC_BDCR_RTCCKEN) == 0U) || (enable != 0U)) {
+		if (((mmio_read_32(address) & RCC_BDCR_RTCCKEN) == 0U) ||
+		    (enable != 0U)) {
 			mmio_clrsetbits_32(address, RCC_BDCR_RTCSRC_MASK,
-					   (sel & RCC_SELR_SRC_MASK) << RCC_BDCR_RTCSRC_SHIFT);
+					   (sel & RCC_SELR_SRC_MASK)
+						   << RCC_BDCR_RTCSRC_SHIFT);
 
 			mmio_setbits_32(address, RCC_BDCR_RTCCKEN);
 			/* Configure LSE CSS */
 			if (pdata->lse_css) {
-				mmio_setbits_32(priv->base + RCC_BDCR, RCC_BDCR_LSECSSON);
+				mmio_setbits_32(priv->base + RCC_BDCR,
+						RCC_BDCR_LSECSSON);
 			}
 		}
 	}
@@ -2116,7 +2070,8 @@ static int stm32_clk_source_configure(struct stm32_clk_priv *priv)
 		int ret;
 
 		if (val & CMD_ADDR_BIT) {
-			ret = stm32_clk_configure_by_addr_val(priv, val & ~CMD_ADDR_BIT);
+			ret = stm32_clk_configure_by_addr_val(
+				priv, val & ~CMD_ADDR_BIT);
 			if (ret != 0) {
 				return ret;
 			}
@@ -2190,8 +2145,10 @@ int stm32mp1_clk_init(void)
 	uint32_t usbreg_bootrom = 0U;
 
 	if (!pll_conf[_PLL1].status) {
-		ret = clk_get_pll1_settings(pll_conf[_PLL2].src, PLL1_NOMINAL_FREQ_IN_KHZ,
-					    pll_conf[_PLL1].cfg, &pll_conf[_PLL1].frac);
+		ret = clk_get_pll1_settings(pll_conf[_PLL2].src,
+					    PLL1_NOMINAL_FREQ_IN_KHZ,
+					    pll_conf[_PLL1].cfg,
+					    &pll_conf[_PLL1].frac);
 		if (ret != 0) {
 			return ret;
 		}
@@ -2395,16 +2352,14 @@ int stm32mp1_clk_init(void)
 	stm32mp_stgen_config(stm32mp_clk_get_rate(STGEN_K));
 
 	/* Software Self-Refresh mode (SSR) during DDR initilialization */
-	mmio_clrsetbits_32(priv->base + RCC_DDRITFCR,
-			   RCC_DDRITFCR_DDRCKMOD_MASK,
-			   RCC_DDRITFCR_DDRCKMOD_SSR <<
-			   RCC_DDRITFCR_DDRCKMOD_SHIFT);
+	mmio_clrsetbits_32(
+		priv->base + RCC_DDRITFCR, RCC_DDRITFCR_DDRCKMOD_MASK,
+		RCC_DDRITFCR_DDRCKMOD_SSR << RCC_DDRITFCR_DDRCKMOD_SHIFT);
 
 	return 0;
 }
 
-static void stm32mp1_osc_clk_init(const char *name,
-				  enum stm32mp_osc_id index)
+static void stm32mp1_osc_clk_init(const char *name, enum stm32mp_osc_id index)
 {
 	uint32_t frequency;
 
@@ -2417,7 +2372,7 @@ static void stm32mp1_osc_init(void)
 {
 	enum stm32mp_osc_id i;
 
-	for (i = (enum stm32mp_osc_id)0 ; i < NB_OSC; i++) {
+	for (i = (enum stm32mp_osc_id)0; i < NB_OSC; i++) {
 		stm32mp1_osc_clk_init(stm32mp_osc_node_label[i], i);
 	}
 }
@@ -2597,16 +2552,9 @@ static void sync_earlyboot_clocks_state(void)
 {
 	unsigned int idx;
 	const unsigned long secure_enable[] = {
-		AXIDCG,
-		BSEC,
-		DDRC1, DDRC1LP,
-		DDRC2, DDRC2LP,
-		DDRCAPB, DDRPHYCAPB, DDRPHYCAPBLP,
-		DDRPHYC, DDRPHYCLP,
-		RTCAPB,
-		TZC1, TZC2,
-		TZPC,
-		STGEN_K,
+		AXIDCG,	 BSEC,	     DDRC1,	   DDRC1LP, DDRC2,     DDRC2LP,
+		DDRCAPB, DDRPHYCAPB, DDRPHYCAPBLP, DDRPHYC, DDRPHYCLP, RTCAPB,
+		TZC1,	 TZC2,	     TZPC,	   STGEN_K,
 	};
 
 	for (idx = 0U; idx < ARRAY_SIZE(secure_enable); idx++) {
@@ -2615,11 +2563,11 @@ static void sync_earlyboot_clocks_state(void)
 }
 
 static const struct clk_ops stm32mp_clk_ops = {
-	.enable		= stm32mp_clk_enable,
-	.disable	= stm32mp_clk_disable,
-	.is_enabled	= stm32mp_clk_is_enabled,
-	.get_rate	= stm32mp_clk_get_rate,
-	.get_parent	= stm32mp1_clk_get_parent,
+	.enable = stm32mp_clk_enable,
+	.disable = stm32mp_clk_disable,
+	.is_enabled = stm32mp_clk_is_enabled,
+	.get_rate = stm32mp_clk_get_rate,
+	.get_parent = stm32mp1_clk_get_parent,
 };
 
 struct stm32_pll_dt_cfg mp15_pll[_PLL_NB];
@@ -2627,21 +2575,21 @@ uint32_t mp15_clksrc[MUX_NB];
 uint32_t mp15_clkdiv[DIV_NB];
 
 struct stm32_clk_platdata stm32mp15_clock_pdata = {
-	.pll		= mp15_pll,
-	.npll		= _PLL_NB,
-	.clksrc		= mp15_clksrc,
-	.nclksrc	= MUX_NB,
-	.clkdiv		= mp15_clkdiv,
-	.nclkdiv	= DIV_NB,
+	.pll = mp15_pll,
+	.npll = _PLL_NB,
+	.clksrc = mp15_clksrc,
+	.nclksrc = MUX_NB,
+	.clkdiv = mp15_clkdiv,
+	.nclkdiv = DIV_NB,
 };
 
 static struct stm32_clk_priv stm32mp15_clock_data = {
-	.base		= RCC_BASE,
-	.parents	= parent_mp15,
-	.nb_parents	= ARRAY_SIZE(parent_mp15),
-	.div		= dividers_mp15,
-	.nb_div		= ARRAY_SIZE(dividers_mp15),
-	.pdata		= &stm32mp15_clock_pdata,
+	.base = RCC_BASE,
+	.parents = parent_mp15,
+	.nb_parents = ARRAY_SIZE(parent_mp15),
+	.div = dividers_mp15,
+	.nb_div = ARRAY_SIZE(dividers_mp15),
+	.pdata = &stm32mp15_clock_pdata,
 };
 
 static int stm32_clk_parse_fdt_by_name(void *fdt, int node, const char *name,
@@ -2668,16 +2616,19 @@ static int stm32_clk_parse_fdt_by_name(void *fdt, int node, const char *name,
 
 #define RCC_PLL_NAME_SIZE 12
 
-static int clk_stm32_load_vco_config(void *fdt, int subnode, struct stm32_pll_dt_cfg *pll)
+static int clk_stm32_load_vco_config(void *fdt, int subnode,
+				     struct stm32_pll_dt_cfg *pll)
 {
 	int err;
 
-	err = fdt_read_uint32_array(fdt, subnode, "divmn", (int)PLL_DIV_MN_NB, &pll->cfg[PLLCFG_M]);
+	err = fdt_read_uint32_array(fdt, subnode, "divmn", (int)PLL_DIV_MN_NB,
+				    &pll->cfg[PLLCFG_M]);
 	if (err != 0) {
 		return err;
 	}
 
-	err = fdt_read_uint32_array(fdt, subnode, "csg", (int)PLLCSG_NB, pll->csg);
+	err = fdt_read_uint32_array(fdt, subnode, "csg", (int)PLLCSG_NB,
+				    pll->csg);
 	if (err == 0) {
 		pll->csg_enabled = true;
 	} else if (err == -FDT_ERR_NOTFOUND) {
@@ -2695,12 +2646,13 @@ static int clk_stm32_load_vco_config(void *fdt, int subnode, struct stm32_pll_dt
 	return 0;
 }
 
-static int clk_stm32_load_output_config(void *fdt, int subnode, struct stm32_pll_dt_cfg *pll)
+static int clk_stm32_load_output_config(void *fdt, int subnode,
+					struct stm32_pll_dt_cfg *pll)
 {
 	int err;
 
-	err = fdt_read_uint32_array(fdt, subnode, "st,pll_div_pqr", (int)PLL_DIV_PQR_NB,
-				    &pll->cfg[PLLCFG_P]);
+	err = fdt_read_uint32_array(fdt, subnode, "st,pll_div_pqr",
+				    (int)PLL_DIV_PQR_NB, &pll->cfg[PLLCFG_P]);
 	if (err != 0) {
 		return err;
 	}
@@ -2710,7 +2662,8 @@ static int clk_stm32_load_output_config(void *fdt, int subnode, struct stm32_pll
 	return 0;
 }
 
-static int clk_stm32_parse_pll_fdt(void *fdt, int subnode, struct stm32_pll_dt_cfg *pll)
+static int clk_stm32_parse_pll_fdt(void *fdt, int subnode,
+				   struct stm32_pll_dt_cfg *pll)
 {
 	const fdt32_t *cuint;
 	int subnode_pll;
@@ -2751,7 +2704,8 @@ static int clk_stm32_parse_pll_fdt(void *fdt, int subnode, struct stm32_pll_dt_c
 	return 0;
 }
 
-static int stm32_clk_parse_fdt_all_pll(void *fdt, int node, struct stm32_clk_platdata *pdata)
+static int stm32_clk_parse_fdt_all_pll(void *fdt, int node,
+				       struct stm32_clk_platdata *pdata)
 {
 	size_t i = 0U;
 
@@ -2797,12 +2751,14 @@ static int stm32_clk_parse_fdt(struct stm32_clk_platdata *pdata)
 		return err;
 	}
 
-	err = stm32_clk_parse_fdt_by_name(fdt, node, "st,clkdiv", pdata->clkdiv, &pdata->nclkdiv);
+	err = stm32_clk_parse_fdt_by_name(fdt, node, "st,clkdiv", pdata->clkdiv,
+					  &pdata->nclkdiv);
 	if (err != 0) {
 		return err;
 	}
 
-	err = stm32_clk_parse_fdt_by_name(fdt, node, "st,clksrc", pdata->clksrc, &pdata->nclksrc);
+	err = stm32_clk_parse_fdt_by_name(fdt, node, "st,clksrc", pdata->clksrc,
+					  &pdata->nclksrc);
 	if (err != 0) {
 		return err;
 	}

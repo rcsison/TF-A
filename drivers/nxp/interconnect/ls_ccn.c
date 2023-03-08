@@ -5,10 +5,10 @@
  *
  */
 
+#include <plat_arm.h>
+
 #include <arch.h>
 #include <ccn.h>
-
-#include <plat_arm.h>
 
 /******************************************************************************
  * Helper function to place current master into coherency

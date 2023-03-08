@@ -34,6 +34,7 @@
 
 #include <errno.h>
 #include <stddef.h>
+
 #include <arch_helpers.h>
 #include <drivers/arm/dcc.h>
 #include <drivers/console.h>
@@ -41,9 +42,9 @@
 #include <lib/mmio.h>
 
 /* DCC Status Bits */
-#define DCC_STATUS_RX		BIT(30)
-#define DCC_STATUS_TX		BIT(29)
-#define TIMEOUT_COUNT_US	U(0x10624)
+#define DCC_STATUS_RX BIT(30)
+#define DCC_STATUS_TX BIT(29)
+#define TIMEOUT_COUNT_US U(0x10624)
 
 struct dcc_console {
 	console_t console;

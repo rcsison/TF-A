@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,12 +8,13 @@
 #include <stdint.h>
 #include <string.h>
 
-#include <lib/mmio.h>
-#include <lib/fconf/fconf.h>
-#include <plat/arm/common/plat_arm.h>
 #include <plat/arm/common/fconf_nv_cntr_getter.h>
+#include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
+
+#include <lib/fconf/fconf.h>
+#include <lib/mmio.h>
 #include <tools_share/cca_oid.h>
 
 /*
@@ -47,14 +48,14 @@ static int plat_get_nv_ctr_addr(void *cookie, uintptr_t *nv_ctr_addr)
 
 	if (strcmp(oid, TRUSTED_FW_NVCOUNTER_OID) == 0) {
 		*nv_ctr_addr = FCONF_GET_PROPERTY(cot, nv_cntr_addr,
-						TRUSTED_NV_CTR_ID);
+						  TRUSTED_NV_CTR_ID);
 	} else if (strcmp(oid, NON_TRUSTED_FW_NVCOUNTER_OID) == 0) {
 		*nv_ctr_addr = FCONF_GET_PROPERTY(cot, nv_cntr_addr,
-						NON_TRUSTED_NV_CTR_ID);
+						  NON_TRUSTED_NV_CTR_ID);
 	} else if (strcmp(oid, CCA_FW_NVCOUNTER_OID) == 0) {
 		/* FVP does not support the CCA NV Counter so use the Trusted NV */
 		*nv_ctr_addr = FCONF_GET_PROPERTY(cot, nv_cntr_addr,
-						TRUSTED_NV_CTR_ID);
+						  TRUSTED_NV_CTR_ID);
 	} else {
 		return 1;
 	}

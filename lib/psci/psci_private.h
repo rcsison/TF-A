@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -21,34 +21,34 @@
  * The PSCI capability which are provided by the generic code but does not
  * depend on the platform or spd capabilities.
  */
-#define PSCI_GENERIC_CAP	\
-			(define_psci_cap(PSCI_VERSION) |		\
-			define_psci_cap(PSCI_AFFINITY_INFO_AARCH64) |	\
-			define_psci_cap(PSCI_FEATURES))
+#define PSCI_GENERIC_CAP                               \
+	(define_psci_cap(PSCI_VERSION) |               \
+	 define_psci_cap(PSCI_AFFINITY_INFO_AARCH64) | \
+	 define_psci_cap(PSCI_FEATURES))
 
 /*
  * The PSCI capabilities mask for 64 bit functions.
  */
-#define PSCI_CAP_64BIT_MASK	\
-			(define_psci_cap(PSCI_CPU_SUSPEND_AARCH64) |	\
-			define_psci_cap(PSCI_CPU_ON_AARCH64) |		\
-			define_psci_cap(PSCI_AFFINITY_INFO_AARCH64) |	\
-			define_psci_cap(PSCI_MIG_AARCH64) |		\
-			define_psci_cap(PSCI_MIG_INFO_UP_CPU_AARCH64) |	\
-			define_psci_cap(PSCI_NODE_HW_STATE_AARCH64) |	\
-			define_psci_cap(PSCI_SYSTEM_SUSPEND_AARCH64) |	\
-			define_psci_cap(PSCI_STAT_RESIDENCY_AARCH64) |	\
-			define_psci_cap(PSCI_STAT_COUNT_AARCH64) |	\
-			define_psci_cap(PSCI_SYSTEM_RESET2_AARCH64) |	\
-			define_psci_cap(PSCI_MEM_CHK_RANGE_AARCH64))
+#define PSCI_CAP_64BIT_MASK                              \
+	(define_psci_cap(PSCI_CPU_SUSPEND_AARCH64) |     \
+	 define_psci_cap(PSCI_CPU_ON_AARCH64) |          \
+	 define_psci_cap(PSCI_AFFINITY_INFO_AARCH64) |   \
+	 define_psci_cap(PSCI_MIG_AARCH64) |             \
+	 define_psci_cap(PSCI_MIG_INFO_UP_CPU_AARCH64) | \
+	 define_psci_cap(PSCI_NODE_HW_STATE_AARCH64) |   \
+	 define_psci_cap(PSCI_SYSTEM_SUSPEND_AARCH64) |  \
+	 define_psci_cap(PSCI_STAT_RESIDENCY_AARCH64) |  \
+	 define_psci_cap(PSCI_STAT_COUNT_AARCH64) |      \
+	 define_psci_cap(PSCI_SYSTEM_RESET2_AARCH64) |   \
+	 define_psci_cap(PSCI_MEM_CHK_RANGE_AARCH64))
 
 /* Internally PSCI uses a uint16_t for various cpu indexes so
  * define a limit to number of CPUs that can be initialised.
  */
-#define PSCI_MAX_CPUS_INDEX	0xFFFFU
+#define PSCI_MAX_CPUS_INDEX 0xFFFFU
 
 /* Invalid parent */
-#define PSCI_PARENT_NODE_INVALID	0xFFFFFFFFU
+#define PSCI_PARENT_NODE_INVALID 0xFFFFFFFFU
 
 /*
  * Helper functions to get/set the fields of PSCI per-cpu data.
@@ -65,15 +65,13 @@ static inline aff_info_state_t psci_get_aff_info_state(void)
 
 static inline aff_info_state_t psci_get_aff_info_state_by_idx(unsigned int idx)
 {
-	return get_cpu_data_by_index(idx,
-				     psci_svc_cpu_data.aff_info_state);
+	return get_cpu_data_by_index(idx, psci_svc_cpu_data.aff_info_state);
 }
 
 static inline void psci_set_aff_info_state_by_idx(unsigned int idx,
 						  aff_info_state_t aff_state)
 {
-	set_cpu_data_by_index(idx,
-			      psci_svc_cpu_data.aff_info_state, aff_state);
+	set_cpu_data_by_index(idx, psci_svc_cpu_data.aff_info_state, aff_state);
 }
 
 static inline unsigned int psci_get_suspend_pwrlvl(void)
@@ -96,11 +94,10 @@ static inline plat_local_state_t psci_get_cpu_local_state(void)
 	return get_cpu_data(psci_svc_cpu_data.local_state);
 }
 
-static inline plat_local_state_t psci_get_cpu_local_state_by_idx(
-		unsigned int idx)
+static inline plat_local_state_t
+psci_get_cpu_local_state_by_idx(unsigned int idx)
 {
-	return get_cpu_data_by_index(idx,
-				     psci_svc_cpu_data.local_state);
+	return get_cpu_data_by_index(idx, psci_svc_cpu_data.local_state);
 }
 
 /* Helper function to identify a CPU standby request in PSCI Suspend call */
@@ -167,10 +164,7 @@ typedef struct cpu_pwr_domain_node {
 /*******************************************************************************
  * The supported power state coordination modes that can be used in CPU_SUSPEND.
  ******************************************************************************/
-typedef enum suspend_mode {
-	PLAT_COORD = 0,
-	OS_INIT = 1
-} suspend_mode_t;
+typedef enum suspend_mode { PLAT_COORD = 0, OS_INIT = 1 } suspend_mode_t;
 #endif
 
 /*******************************************************************************
@@ -181,8 +175,8 @@ typedef enum suspend_mode {
  * On systems where participant CPUs are cache-coherent, we can use spinlocks
  * instead of bakery locks.
  */
-#define DEFINE_PSCI_LOCK(_name)		spinlock_t _name
-#define DECLARE_PSCI_LOCK(_name)	extern DEFINE_PSCI_LOCK(_name)
+#define DEFINE_PSCI_LOCK(_name) spinlock_t _name
+#define DECLARE_PSCI_LOCK(_name) extern DEFINE_PSCI_LOCK(_name)
 
 /* One lock is required per non-CPU power domain node */
 DECLARE_PSCI_LOCK(psci_locks[PSCI_NUM_NON_CPU_PWR_DOMAINS]);
@@ -221,8 +215,8 @@ static inline void psci_lock_release(non_cpu_pd_node_t *non_cpu_pd_node)
  * Use bakery locks for state coordination as not all PSCI participants are
  * cache coherent.
  */
-#define DEFINE_PSCI_LOCK(_name)		DEFINE_BAKERY_LOCK(_name)
-#define DECLARE_PSCI_LOCK(_name)	DECLARE_BAKERY_LOCK(_name)
+#define DEFINE_PSCI_LOCK(_name) DEFINE_BAKERY_LOCK(_name)
+#define DECLARE_PSCI_LOCK(_name) DECLARE_BAKERY_LOCK(_name)
 
 /* One lock is required per non-CPU power domain node */
 DECLARE_PSCI_LOCK(psci_locks[PSCI_NUM_NON_CPU_PWR_DOMAINS]);
@@ -236,8 +230,8 @@ static inline void psci_flush_dcache_range(uintptr_t addr, size_t size)
 	flush_dcache_range(addr, size);
 }
 
-#define psci_flush_cpu_data(member)		flush_cpu_data(member)
-#define psci_inv_cpu_data(member)		inv_cpu_data(member)
+#define psci_flush_cpu_data(member) flush_cpu_data(member)
+#define psci_inv_cpu_data(member) inv_cpu_data(member)
 
 static inline void psci_dsbish(void)
 {
@@ -295,19 +289,22 @@ void psci_update_req_local_pwr_states(unsigned int end_pwrlvl,
 void psci_restore_req_local_pwr_states(unsigned int cpu_idx,
 				       plat_local_state_t *prev);
 #endif
-void psci_get_target_local_pwr_states(unsigned int cpu_idx, unsigned int end_pwrlvl,
+void psci_get_target_local_pwr_states(unsigned int cpu_idx,
+				      unsigned int end_pwrlvl,
 				      psci_power_state_t *target_state);
-void psci_set_target_local_pwr_states(unsigned int cpu_idx, unsigned int end_pwrlvl,
+void psci_set_target_local_pwr_states(unsigned int cpu_idx,
+				      unsigned int end_pwrlvl,
 				      const psci_power_state_t *target_state);
-int psci_validate_entry_point(entry_point_info_t *ep,
-			uintptr_t entrypoint, u_register_t context_id);
+int psci_validate_entry_point(entry_point_info_t *ep, uintptr_t entrypoint,
+			      u_register_t context_id);
 void psci_get_parent_pwr_domain_nodes(unsigned int cpu_idx,
 				      unsigned int end_lvl,
 				      unsigned int *node_index);
 void psci_do_state_coordination(unsigned int cpu_idx, unsigned int end_pwrlvl,
 				psci_power_state_t *state_info);
 #if PSCI_OS_INIT_MODE
-int psci_validate_state_coordination(unsigned int cpu_idx, unsigned int end_pwrlvl,
+int psci_validate_state_coordination(unsigned int cpu_idx,
+				     unsigned int end_pwrlvl,
 				     psci_power_state_t *state_info);
 #endif
 void psci_acquire_pwr_domain_locks(unsigned int end_pwrlvl,
@@ -334,22 +331,23 @@ void prepare_cpu_pwr_dwn(unsigned int power_level);
 void apply_cpu_pwr_dwn_errata(void);
 
 /* Private exported functions from psci_on.c */
-int psci_cpu_on_start(u_register_t target_cpu,
-		      const entry_point_info_t *ep);
+int psci_cpu_on_start(u_register_t target_cpu, const entry_point_info_t *ep);
 
-void psci_cpu_on_finish(unsigned int cpu_idx, const psci_power_state_t *state_info);
+void psci_cpu_on_finish(unsigned int cpu_idx,
+			const psci_power_state_t *state_info);
 
 /* Private exported functions from psci_off.c */
 int psci_do_cpu_off(unsigned int end_pwrlvl);
 
 /* Private exported functions from psci_suspend.c */
-int psci_cpu_suspend_start(unsigned int idx,
-			   const entry_point_info_t *ep,
+int psci_cpu_suspend_start(unsigned int idx, const entry_point_info_t *ep,
 			   unsigned int end_pwrlvl,
 			   psci_power_state_t *state_info,
 			   unsigned int is_power_down_state);
 
-void psci_cpu_suspend_to_powerdown_finish(unsigned int cpu_idx, unsigned int max_off_lvl, const psci_power_state_t *state_info);
+void psci_cpu_suspend_to_powerdown_finish(unsigned int cpu_idx,
+					  unsigned int max_off_lvl,
+					  const psci_power_state_t *state_info);
 
 /* Private exported functions from psci_helpers.S */
 void psci_do_pwrdown_cache_maintenance(unsigned int pwr_level);
@@ -362,13 +360,12 @@ u_register_t psci_system_reset2(uint32_t reset_type, u_register_t cookie);
 
 /* Private exported functions from psci_stat.c */
 void psci_stats_update_pwr_down(unsigned int cpu_idx, unsigned int end_pwrlvl,
-			const psci_power_state_t *state_info);
+				const psci_power_state_t *state_info);
 void psci_stats_update_pwr_up(unsigned int cpu_idx, unsigned int end_pwrlvl,
-			const psci_power_state_t *state_info);
+			      const psci_power_state_t *state_info);
 u_register_t psci_stat_residency(u_register_t target_cpu,
-			unsigned int power_state);
-u_register_t psci_stat_count(u_register_t target_cpu,
-			unsigned int power_state);
+				 unsigned int power_state);
+u_register_t psci_stat_count(u_register_t target_cpu, unsigned int power_state);
 
 /* Private exported functions from psci_mem_protect.c */
 u_register_t psci_mem_protect(unsigned int enable);

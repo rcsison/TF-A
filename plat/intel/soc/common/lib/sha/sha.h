@@ -9,41 +9,41 @@
 
 #include <stdlib.h>
 
-
-#define SHA384_SUM_LEN			48
-#define SHA384_DER_LEN			19
-#define SHA512_SUM_LEN			64
-#define SHA512_DER_LEN			19
-#define SHA512_BLOCK_SIZE		128
-
+#define SHA384_SUM_LEN 48
+#define SHA384_DER_LEN 19
+#define SHA512_SUM_LEN 64
+#define SHA512_DER_LEN 19
+#define SHA512_BLOCK_SIZE 128
 
 /* MACRO Function */
-#define GET_UINT64_BE(n, b, i) {	\
-	(n) = ((unsigned long long) (b)[(i)] << 56) |\
-	((unsigned long long) (b)[(i) + 1] << 48) |\
-	((unsigned long long) (b)[(i) + 2] << 40) |\
-	((unsigned long long) (b)[(i) + 3] << 32) |\
-	((unsigned long long) (b)[(i) + 4] << 24) |\
-	((unsigned long long) (b)[(i) + 5] << 16) |\
-	((unsigned long long) (b)[(i) + 6] <<  8) |\
-	((unsigned long long) (b)[(i) + 7]);\
-}
+#define GET_UINT64_BE(n, b, i)                                   \
+	{                                                        \
+		(n) = ((unsigned long long)(b)[(i)] << 56) |     \
+		      ((unsigned long long)(b)[(i) + 1] << 48) | \
+		      ((unsigned long long)(b)[(i) + 2] << 40) | \
+		      ((unsigned long long)(b)[(i) + 3] << 32) | \
+		      ((unsigned long long)(b)[(i) + 4] << 24) | \
+		      ((unsigned long long)(b)[(i) + 5] << 16) | \
+		      ((unsigned long long)(b)[(i) + 6] << 8) |  \
+		      ((unsigned long long)(b)[(i) + 7]);        \
+	}
 
-#define PUT_UINT64_BE(n, b, i) {	\
-	(b)[(i)] = (unsigned char) ((n) >> 56);\
-	(b)[(i) + 1] = (unsigned char) ((n) >> 48);\
-	(b)[(i) + 2] = (unsigned char) ((n) >> 40);\
-	(b)[(i) + 3] = (unsigned char) ((n) >> 32);\
-	(b)[(i) + 4] = (unsigned char) ((n) >> 24);\
-	(b)[(i) + 5] = (unsigned char) ((n) >> 16);\
-	(b)[(i) + 6] = (unsigned char) ((n) >>  8);\
-	(b)[(i) + 7] = (unsigned char) ((n));\
-}
+#define PUT_UINT64_BE(n, b, i)                             \
+	{                                                  \
+		(b)[(i)] = (unsigned char)((n) >> 56);     \
+		(b)[(i) + 1] = (unsigned char)((n) >> 48); \
+		(b)[(i) + 2] = (unsigned char)((n) >> 40); \
+		(b)[(i) + 3] = (unsigned char)((n) >> 32); \
+		(b)[(i) + 4] = (unsigned char)((n) >> 24); \
+		(b)[(i) + 5] = (unsigned char)((n) >> 16); \
+		(b)[(i) + 6] = (unsigned char)((n) >> 8);  \
+		(b)[(i) + 7] = (unsigned char)((n));       \
+	}
 
-#define e0(x)		(ror64(x, 28) ^ ror64(x, 34) ^ ror64(x, 39))
-#define e1(x)		(ror64(x, 14) ^ ror64(x, 18) ^ ror64(x, 41))
-#define s0(x)		(ror64(x, 1) ^ ror64(x, 8) ^ (x >> 7))
-#define s1(x)		(ror64(x, 19) ^ ror64(x, 61) ^ (x >> 6))
+#define e0(x) (ror64(x, 28) ^ ror64(x, 34) ^ ror64(x, 39))
+#define e1(x) (ror64(x, 14) ^ ror64(x, 18) ^ ror64(x, 41))
+#define s0(x) (ror64(x, 1) ^ ror64(x, 8) ^ (x >> 7))
+#define s1(x) (ror64(x, 19) ^ ror64(x, 61) ^ (x >> 6))
 
 /* Inline Function Definitions */
 /* ror64() to rotate its right in 64 bits. */
@@ -64,12 +64,13 @@ static inline uint64_t Maj(uint64_t x, uint64_t y, uint64_t z)
 
 static inline void LOAD_OP(int I, uint64_t *W, const uint8_t *input)
 {
-	GET_UINT64_BE(W[I], input, I*8);
+	GET_UINT64_BE(W[I], input, I * 8);
 }
 
 static inline void BLEND_OP(int I, uint64_t *W)
 {
-	W[I & 15] += s1(W[(I-2) & 15]) + W[(I-7) & 15] + s0(W[(I-15) & 15]);
+	W[I & 15] +=
+		s1(W[(I - 2) & 15]) + W[(I - 7) & 15] + s0(W[(I - 15) & 15]);
 }
 
 #if __BYTE_ORDER == __LITTLE_ENDIAN
@@ -114,28 +115,28 @@ static const uint64_t sha512_K[80] = {
 	0x5fcb6fab3ad6faecULL, 0x6c44198c4a475817ULL,
 };
 
-#define	__cpu_to_le64(x)	((__force __le64)(__u64)(x))
+#define __cpu_to_le64(x) ((__force __le64)(__u64)(x))
 
-#define _uswap_64(x, sfx)	\
-	((((x) & 0xff00000000000000##sfx) >> 56) |\
-	(((x) & 0x00ff000000000000##sfx) >> 40) |\
-	(((x) & 0x0000ff0000000000##sfx) >> 24) |\
-	(((x) & 0x000000ff00000000##sfx) >>  8) |\
-	(((x) & 0x00000000ff000000##sfx) <<  8) |\
-	(((x) & 0x0000000000ff0000##sfx) << 24) |\
-	(((x) & 0x000000000000ff00##sfx) << 40) |\
-	(((x) & 0x00000000000000ff##sfx) << 56))
+#define _uswap_64(x, sfx)                          \
+	((((x) & 0xff00000000000000##sfx) >> 56) | \
+	 (((x) & 0x00ff000000000000##sfx) >> 40) | \
+	 (((x) & 0x0000ff0000000000##sfx) >> 24) | \
+	 (((x) & 0x000000ff00000000##sfx) >> 8) |  \
+	 (((x) & 0x00000000ff000000##sfx) << 8) |  \
+	 (((x) & 0x0000000000ff0000##sfx) << 24) | \
+	 (((x) & 0x000000000000ff00##sfx) << 40) | \
+	 (((x) & 0x00000000000000ff##sfx) << 56))
 
 #if defined(__GNUC__)
-#define uswap_64(x)		_uswap_64(x, ull)
+#define uswap_64(x) _uswap_64(x, ull)
 #else
-#define uswap_64(x)		_uswap_64(x)
+#define uswap_64(x) _uswap_64(x)
 #endif
 
 #if __BYTE_ORDER == __LITTLE_ENDIAN
-#define cpu_to_be64(x)		uswap_64(x)
+#define cpu_to_be64(x) uswap_64(x)
 #else
-#define cpu_to_be64(x)		(x)
+#define cpu_to_be64(x) (x)
 #endif
 
 typedef struct {
@@ -150,17 +151,17 @@ void sha384_init(sha512_context *ctx);
 void sha384_update(sha512_context *ctx, const uint8_t *input, uint32_t length);
 void sha384_finish(sha512_context *ctx, uint8_t digest[SHA384_SUM_LEN]);
 void sha384_start(const unsigned char *input, unsigned int len,
-			unsigned char *output, unsigned int chunk_sz);
+		  unsigned char *output, unsigned int chunk_sz);
 /* SHA512 Start Here */
 void sha512_init(sha512_context *ctx);
 void sha512_update(sha512_context *ctx, const uint8_t *input, uint32_t length);
 void sha512_finish(sha512_context *ctx, uint8_t digest[SHA512_SUM_LEN]);
 void sha512_start(const unsigned char *input, unsigned int len,
-			unsigned char *output);
+		  unsigned char *output);
 void sha512_transform(uint64_t *state, const uint8_t *input);
 void sha512_block_fn(sha512_context *sst, const uint8_t *src, int blocks);
 void sha512_base_do_finalize(sha512_context *sctx);
 void sha512_base_do_update(sha512_context *sctx, const uint8_t *data,
-				unsigned int len);
+			   unsigned int len);
 
 #endif

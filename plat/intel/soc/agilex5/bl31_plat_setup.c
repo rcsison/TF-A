@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2019-2023, Intel Corporation. All rights reserved.
  * Copyright (c) 2024-2025, Altera Corporation. All rights reserved.
  *
@@ -7,6 +7,9 @@
  */
 
 #include <assert.h>
+
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/bl_common.h>
@@ -16,7 +19,6 @@
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_mmu_helpers.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
 
 #include "agilex5_cache.h"
 #include "agilex5_power_manager.h"
@@ -41,8 +43,8 @@ entry_point_info_t *bl31_plat_get_next_image_ep_info(uint32_t type)
 {
 	entry_point_info_t *next_image_info;
 
-	next_image_info = (type == NON_SECURE) ?
-			  &bl33_image_ep_info : &bl32_image_ep_info;
+	next_image_info = (type == NON_SECURE) ? &bl33_image_ep_info :
+						 &bl32_image_ep_info;
 
 	/* None of the images on this platform can have 0x0 as the entrypoint */
 	if (next_image_info->pc)
@@ -62,30 +64,27 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 			       PLAT_BAUDRATE, &console);
 
 	/* Enable TF-A BL31 logs when running from non-secure world also. */
-	console_set_scope(&console,
-		(CONSOLE_FLAG_BOOT | CONSOLE_FLAG_RUNTIME | CONSOLE_FLAG_CRASH));
+	console_set_scope(&console, (CONSOLE_FLAG_BOOT | CONSOLE_FLAG_RUNTIME |
+				     CONSOLE_FLAG_CRASH));
 
 	setup_smmu_stream_id();
 
 	/*
 	 * Check params passed from BL31 should not be NULL,
 	 */
-	void *from_bl2 = (void *) arg0;
+	void *from_bl2 = (void *)arg0;
 
 #if RESET_TO_BL31
 	/* There are no parameters from BL2 if BL31 is a reset vector */
 	assert(from_bl2 == NULL);
-	void *plat_params_from_bl2 = (void *) arg3;
+	void *plat_params_from_bl2 = (void *)arg3;
 
 	assert(plat_params_from_bl2 == NULL);
 
 	/* Populate entry point information for BL33 */
-	SET_PARAM_HEAD(&bl33_image_ep_info,
-				PARAM_EP,
-				VERSION_1,
-				0);
+	SET_PARAM_HEAD(&bl33_image_ep_info, PARAM_EP, VERSION_1, 0);
 
-# if ARM_LINUX_KERNEL_AS_BL33
+#if ARM_LINUX_KERNEL_AS_BL33
 	/*
 	 * According to the file ``Documentation/arm64/booting.txt`` of the
 	 * Linux kernel tree, Linux expects the physical address of the device
@@ -96,7 +95,7 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	bl33_image_ep_info.args.arg1 = 0U;
 	bl33_image_ep_info.args.arg2 = 0U;
 	bl33_image_ep_info.args.arg3 = 0U;
-# endif
+#endif
 
 #else /* RESET_TO_BL31 */
 	bl_params_t *params_from_bl2 = (bl_params_t *)from_bl2;
@@ -109,19 +108,18 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	 */
 
 	if (params_from_bl2->h.type == PARAM_BL_PARAMS &&
-		params_from_bl2->h.version >= VERSION_2) {
-
+	    params_from_bl2->h.version >= VERSION_2) {
 		bl_params_node_t *bl_params = params_from_bl2->head;
 
 		while (bl_params) {
 			if (bl_params->image_id == BL33_IMAGE_ID) {
 				bl33_image_ep_info = *bl_params->ep_info;
 			}
-				bl_params = bl_params->next_params_info;
+			bl_params = bl_params->next_params_info;
 		}
 	} else {
 		struct socfpga_bl31_params *arg_from_bl2 =
-			(struct socfpga_bl31_params *) from_bl2;
+			(struct socfpga_bl31_params *)from_bl2;
 
 		assert(arg_from_bl2->h.type == PARAM_BL31);
 		assert(arg_from_bl2->h.version >= VERSION_1);
@@ -184,11 +182,12 @@ const mmap_region_t plat_agilex_mmap[] = {
 	MAP_REGION_FLAT(DRAM_BASE, DRAM_SIZE, MT_MEMORY | MT_RW | MT_NS),
 	MAP_REGION_FLAT(PSS_BASE, PSS_SIZE, MT_DEVICE | MT_RW | MT_NS),
 	MAP_REGION_FLAT(MPFE_BASE, MPFE_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
-	MAP_REGION_FLAT(OCRAM_BASE, OCRAM_SIZE, MT_NON_CACHEABLE | MT_RW | MT_SECURE),
+	MAP_REGION_FLAT(OCRAM_BASE, OCRAM_SIZE,
+			MT_NON_CACHEABLE | MT_RW | MT_SECURE),
 	MAP_REGION_FLAT(CCU_BASE, CCU_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
 	MAP_REGION_FLAT(MEM64_BASE, MEM64_SIZE, MT_DEVICE | MT_RW | MT_NS),
 	MAP_REGION_FLAT(GIC_BASE, GIC_SIZE, MT_DEVICE | MT_RW | MT_SECURE),
-	{0}
+	{ 0 }
 };
 
 /*******************************************************************************
@@ -257,20 +256,22 @@ void bl31_plat_set_secondary_cpu_entrypoint(unsigned int cpu_id)
 	if (boot_core == 0x00) {
 		/* Update reset vector to 0x00 */
 		mmio_write_64(RSTMGR_CPUxRESETBASELOW_CPU2,
-(uint64_t) plat_secondary_cpus_bl31_entry >> 2);
+			      (uint64_t)plat_secondary_cpus_bl31_entry >> 2);
 	} else {
 		/* Update reset vector to 0x00 */
 		mmio_write_64(RSTMGR_CPUxRESETBASELOW_CPU0,
-(uint64_t) plat_secondary_cpus_bl31_entry >> 2);
+			      (uint64_t)plat_secondary_cpus_bl31_entry >> 2);
 	}
 
 	/* Update reset vector to 0x00 */
-	mmio_write_64(RSTMGR_CPUxRESETBASELOW_CPU1, (uint64_t) plat_secondary_cpus_bl31_entry >> 2);
-	mmio_write_64(RSTMGR_CPUxRESETBASELOW_CPU3, (uint64_t) plat_secondary_cpus_bl31_entry >> 2);
+	mmio_write_64(RSTMGR_CPUxRESETBASELOW_CPU1,
+		      (uint64_t)plat_secondary_cpus_bl31_entry >> 2);
+	mmio_write_64(RSTMGR_CPUxRESETBASELOW_CPU3,
+		      (uint64_t)plat_secondary_cpus_bl31_entry >> 2);
 
 	/* On all cores - temporary */
 	pchctlr_old = mmio_read_32(AGX5_PWRMGR(MPU_PCHCTLR));
-	pchctlr_new = pchctlr_old | (pch_cpu<<1);
+	pchctlr_new = pchctlr_old | (pch_cpu << 1);
 	mmio_write_32(AGX5_PWRMGR(MPU_PCHCTLR), pchctlr_new);
 
 	/* We will only release the target secondary CPUs */

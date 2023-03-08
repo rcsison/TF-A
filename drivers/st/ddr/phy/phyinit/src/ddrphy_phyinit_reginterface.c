@@ -14,13 +14,11 @@
 
 #include <stdint.h>
 
-#include <common/debug.h>
-
-#include <ddrphy_phyinit.h>
-
-#include <lib/mmio.h>
-
 #include <platform_def.h>
+
+#include <common/debug.h>
+#include <ddrphy_phyinit.h>
+#include <lib/mmio.h>
 
 /*
  * MAX_NUM_RET_REGS default Max number of retention registers.
@@ -30,20 +28,21 @@
  * as desired if a larger number of registers need to be restored.
  */
 #if STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE
-#define MAX_NUM_RET_REGS	129
+#define MAX_NUM_RET_REGS 129
 #else /* STM32MP_LPDDR4_TYPE */
-#define MAX_NUM_RET_REGS	283
+#define MAX_NUM_RET_REGS 283
 #endif /* STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE */
 
 /*
  * Array of Address/value pairs used to store register values for the purpose
  * of retention restore.
  */
-#define RETREG_AREA	(MAX_NUM_RET_REGS + 1) * sizeof(struct reg_addr_val)
-#define RETREG_BASE	RETRAM_BASE + RETRAM_SIZE - RETREG_AREA
+#define RETREG_AREA (MAX_NUM_RET_REGS + 1) * sizeof(struct reg_addr_val)
+#define RETREG_BASE RETRAM_BASE + RETRAM_SIZE - RETREG_AREA
 
 static int *retregsize = (int *)(RETREG_BASE);
-static struct reg_addr_val *retreglist = (struct reg_addr_val *)(RETREG_BASE + sizeof(int));
+static struct reg_addr_val *retreglist =
+	(struct reg_addr_val *)(RETREG_BASE + sizeof(int));
 
 static int numregsaved; /* Current Number of registers saved. */
 static int tracken = 1; /* Enabled tracking of registers */
@@ -81,7 +80,8 @@ int ddrphy_phyinit_trackreg(uint32_t adr)
 	if (numregsaved > MAX_NUM_RET_REGS) {
 		ERROR("numregsaved > MAX_NUM_RET_REGS\n");
 		VERBOSE("[ddrphy_phyinit_reginterface:%s]\n", __func__);
-		VERBOSE("Max Number of Restore Registers reached: %d.\n", numregsaved);
+		VERBOSE("Max Number of Restore Registers reached: %d.\n",
+			numregsaved);
 		VERBOSE("Please recompile PhyInit with larger MAX_NUM_RET_REG value.\n");
 		return -1;
 	}
@@ -122,7 +122,8 @@ int ddrphy_phyinit_trackreg(uint32_t adr)
  *  \endcode
  * \return 0 on success.
  */
-int ddrphy_phyinit_reginterface(enum reginstr myreginstr, uint32_t adr, uint16_t dat)
+int ddrphy_phyinit_reginterface(enum reginstr myreginstr, uint32_t adr,
+				uint16_t dat)
 {
 	if (myreginstr == SAVEREGS) {
 		int regindx;
@@ -134,8 +135,9 @@ int ddrphy_phyinit_reginterface(enum reginstr myreginstr, uint32_t adr, uint16_t
 		for (regindx = 0; regindx < numregsaved; regindx++) {
 			uint16_t data;
 
-			data = mmio_read_16((uintptr_t)(DDRPHYC_BASE +
-							(4U * retreglist[regindx].address)));
+			data = mmio_read_16((
+				uintptr_t)(DDRPHYC_BASE +
+					   (4U * retreglist[regindx].address)));
 			retreglist[regindx].value = data;
 		}
 
@@ -150,9 +152,10 @@ int ddrphy_phyinit_reginterface(enum reginstr myreginstr, uint32_t adr, uint16_t
 		 * retreglist.
 		 */
 		for (regindx = 0; regindx < *retregsize; regindx++) {
-			mmio_write_16((uintptr_t)
-				      (DDRPHYC_BASE + (4U * retreglist[regindx].address)),
-				      retreglist[regindx].value);
+			mmio_write_16(
+				(uintptr_t)(DDRPHYC_BASE +
+					    (4U * retreglist[regindx].address)),
+				retreglist[regindx].value);
 		}
 
 		return 0;

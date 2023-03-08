@@ -12,21 +12,22 @@
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+#include <plat_ipi.h>
+#include <platform_def.h>
+
 #include <drivers/arm/gic_common.h>
 #include <drivers/arm/gicv3.h>
 #include <lib/bakery_lock.h>
 #include <lib/mmio.h>
 #include <lib/utils.h>
-#include <plat/common/platform.h>
+#include <versal_def.h>
 
-#include <plat_ipi.h>
-#include <platform_def.h>
 #include "pm_api_sys.h"
 #include "pm_client.h"
 #include "pm_defs.h"
-#include <versal_def.h>
 
-#define UNDEFINED_CPUID		(~0U)
+#define UNDEFINED_CPUID (~0U)
 
 DEFINE_BAKERY_LOCK(pm_client_secure_lock);
 
@@ -197,7 +198,7 @@ void pm_client_suspend(const struct pm_proc *proc, uint32_t state)
 
 	/* Set powerdown request */
 	mmio_write_32(FPD_APU_PWRCTL, mmio_read_32(FPD_APU_PWRCTL) |
-		      (uint32_t)proc->pwrdn_mask);
+					      (uint32_t)proc->pwrdn_mask);
 
 	bakery_lock_release(&pm_client_secure_lock);
 }
@@ -217,8 +218,9 @@ void pm_client_abort_suspend(void)
 	bakery_lock_get(&pm_client_secure_lock);
 
 	/* Clear powerdown request */
-	mmio_write_32(FPD_APU_PWRCTL, mmio_read_32(FPD_APU_PWRCTL) &
-		      ~((uint32_t)primary_proc->pwrdn_mask));
+	mmio_write_32(FPD_APU_PWRCTL,
+		      mmio_read_32(FPD_APU_PWRCTL) &
+			      ~((uint32_t)primary_proc->pwrdn_mask));
 
 	bakery_lock_release(&pm_client_secure_lock);
 }

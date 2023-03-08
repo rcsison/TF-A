@@ -37,8 +37,8 @@ bool is_cmd23_enabled(void)
 	return ((mmc_flags & MMC_FLAG_CMD23) != 0U);
 }
 
-int sdmmc_send_cmd(unsigned int idx, unsigned int arg,
-			unsigned int r_type, unsigned int *r_data)
+int sdmmc_send_cmd(unsigned int idx, unsigned int arg, unsigned int r_type,
+		   unsigned int *r_data)
 {
 	struct mmc_cmd cmd;
 	int ret;
@@ -82,7 +82,7 @@ int sdmmc_device_state(void)
 		}
 
 		ret = sdmmc_send_cmd(MMC_CMD(13), rca << RCA_SHIFT_OFFSET,
-				   MMC_RESPONSE_R1, &resp_data[0]);
+				     MMC_RESPONSE_R1, &resp_data[0]);
 		if (ret != 0) {
 			retries--;
 			continue;
@@ -113,9 +113,7 @@ size_t sdmmc_write_blocks(int lba, const uintptr_t buf, size_t size)
 	int ret;
 	unsigned int cmd_idx, cmd_arg;
 
-	assert((ops != NULL) &&
-	       (ops->write != NULL) &&
-	       (size != 0U) &&
+	assert((ops != NULL) && (ops->write != NULL) && (size != 0U) &&
 	       ((buf & MMC_BLOCK_MASK) == 0U) &&
 	       ((size & MMC_BLOCK_MASK) == 0U));
 
@@ -127,7 +125,7 @@ size_t sdmmc_write_blocks(int lba, const uintptr_t buf, size_t size)
 	if (is_cmd23_enabled()) {
 		/* Set block count */
 		ret = sdmmc_send_cmd(MMC_CMD(23), size / MMC_BLOCK_SIZE,
-				   MMC_RESPONSE_R1, NULL);
+				     MMC_RESPONSE_R1, NULL);
 		if (ret != 0) {
 			return 0;
 		}

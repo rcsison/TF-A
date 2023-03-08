@@ -7,7 +7,7 @@
 #ifndef VCP_HELPER_H
 #define VCP_HELPER_H
 
-#define MTK_VCP_SRAM_SIZE		(0x60000)
+#define MTK_VCP_SRAM_SIZE (0x60000)
 
 /* Export extern API */
 uint32_t get_mmup_fw_size(void);

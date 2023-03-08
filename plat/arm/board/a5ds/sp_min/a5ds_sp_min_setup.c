@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <drivers/arm/scu.h>
 #include <plat/arm/common/plat_arm.h>
 
+#include <drivers/arm/scu.h>
 
 void plat_arm_sp_min_early_platform_setup(u_register_t arg0, u_register_t arg1,
-			u_register_t arg2, u_register_t arg3)
+					  u_register_t arg2, u_register_t arg3)
 {
 	arm_sp_min_early_platform_setup(arg0, arg1, arg2, arg3);
 
@@ -24,4 +24,3 @@ void plat_arm_sp_min_early_platform_setup(u_register_t arg0, u_register_t arg1,
 void plat_arm_pwrc_setup(void)
 {
 }
-

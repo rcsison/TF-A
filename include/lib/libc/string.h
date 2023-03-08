@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /*
- * Portions copyright (c) 2018-2020, Arm Limited and Contributors.
+ * Portions copyright (c) 2018-2025, Arm Limited and Contributors.
  * Portions copyright (c) 2023, Intel Corporation. All rights reserved.
  * All rights reserved.
  */
@@ -27,10 +27,11 @@ void *memset(void *dst, int val, size_t count);
 size_t strlen(const char *s);
 size_t strnlen(const char *s, size_t maxlen);
 char *strrchr(const char *p, int ch);
-size_t strlcpy(char * dst, const char * src, size_t dsize);
-size_t strlcat(char * dst, const char * src, size_t dsize);
+size_t strlcpy(char *dst, const char *src, size_t dsize);
+size_t strlcat(char *dst, const char *src, size_t dsize);
 char *strtok_r(char *s, const char *delim, char **last);
 size_t strnlen_secure(const char *str, size_t maxlen);
-int strcpy_secure(char *restrict dest, size_t dest_size, const char *restrict src);
+int strcpy_secure(char *restrict dest, size_t dest_size,
+		  const char *restrict src);
 
 #endif /* STRING_H */

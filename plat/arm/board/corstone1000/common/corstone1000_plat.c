@@ -1,33 +1,31 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
-#include <common/bl_common.h>
-
-#include <drivers/generic_delay_timer.h>
-#include <drivers/io/io_storage.h>
-#include <plat/common/platform.h>
 #include <plat/arm/common/arm_fconf_getter.h>
 #include <plat/arm/common/arm_fconf_io_storage.h>
 #include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
 #include <platform_def.h>
+
+#include <common/bl_common.h>
+#include <drivers/generic_delay_timer.h>
+#include <drivers/io/io_storage.h>
 
 /*
  * Table of regions to map using the MMU.
  * Replace or extend the below regions as required
  */
 
-const mmap_region_t plat_arm_mmap[] = {
-	ARM_MAP_SHARED_RAM,
-	ARM_MAP_NS_DRAM1,
-	CORSTONE1000_MAP_DEVICE,
-	CORSTONE1000_EXTERNAL_FLASH,
-	{0}
-};
+const mmap_region_t plat_arm_mmap[] = { ARM_MAP_SHARED_RAM,
+					ARM_MAP_NS_DRAM1,
+					CORSTONE1000_MAP_DEVICE,
+					CORSTONE1000_EXTERNAL_FLASH,
+					{ 0 } };
 
 static void set_fip_image_source(void)
 {
@@ -41,7 +39,6 @@ static void set_fip_image_source(void)
 	io_block_spec_t *spec = (io_block_spec_t *)policy->image_spec;
 	spec->offset += FIP_SIGNATURE_AREA_SIZE;
 	spec->length -= FIP_SIGNATURE_AREA_SIZE;
-
 }
 
 void bl2_platform_setup(void)
@@ -66,7 +63,6 @@ unsigned int plat_get_syscnt_freq2(void)
 	/* Returning the Generic Timer Frequency */
 	return SYS_COUNTER_FREQ_IN_TICKS;
 }
-
 
 /*
  * Helper function to initialize ARM interconnect driver.

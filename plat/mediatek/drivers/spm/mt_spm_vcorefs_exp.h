@@ -7,8 +7,8 @@
 #ifndef MT_SPM_VCOREFS_EXP_H
 #define MT_SPM_VCOREFS_EXP_H
 
-int spm_vcorefs_plat_init(uint32_t dvfsrc_flag,
-uint32_t dvfsrc_vmode, uint32_t *dram_type);
+int spm_vcorefs_plat_init(uint32_t dvfsrc_flag, uint32_t dvfsrc_vmode,
+			  uint32_t *dram_type);
 int spm_vcorefs_plat_kick(void);
 int spm_vcorefs_get_opp_type(uint32_t *val);
 int spm_vcorefs_get_fw_type(uint32_t *val);

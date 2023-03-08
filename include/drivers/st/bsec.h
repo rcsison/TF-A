@@ -15,16 +15,16 @@
 /*
  * Return status
  */
-#define BSEC_OK				0U
-#define BSEC_ERROR			0xFFFFFFFFU
-#define BSEC_DISTURBED			0xFFFFFFFEU
-#define BSEC_INVALID_PARAM		0xFFFFFFFCU
-#define BSEC_PROG_FAIL			0xFFFFFFFBU
-#define BSEC_LOCK_FAIL			0xFFFFFFFAU
-#define BSEC_TIMEOUT			0xFFFFFFF9U
-#define BSEC_RETRY			0xFFFFFFF8U
-#define BSEC_NOT_SUPPORTED		0xFFFFFFF7U
-#define BSEC_WRITE_LOCKED		0xFFFFFFF6U
+#define BSEC_OK 0U
+#define BSEC_ERROR 0xFFFFFFFFU
+#define BSEC_DISTURBED 0xFFFFFFFEU
+#define BSEC_INVALID_PARAM 0xFFFFFFFCU
+#define BSEC_PROG_FAIL 0xFFFFFFFBU
+#define BSEC_LOCK_FAIL 0xFFFFFFFAU
+#define BSEC_TIMEOUT 0xFFFFFFF9U
+#define BSEC_RETRY 0xFFFFFFF8U
+#define BSEC_NOT_SUPPORTED 0xFFFFFFF7U
+#define BSEC_WRITE_LOCKED 0xFFFFFFF6U
 
 /*
  * get BSEC global state: result for bsec_get_secure_state()
@@ -35,10 +35,10 @@
  *             11b: Invalid
  *           [8]: Hardware Key set = 1b
  */
-#define BSEC_STATE_SEC_OPEN		U(0x0)
-#define BSEC_STATE_SEC_CLOSED		U(0x1)
-#define BSEC_STATE_INVALID		U(0x3)
-#define BSEC_STATE_MASK			GENMASK_32(1, 0)
+#define BSEC_STATE_SEC_OPEN U(0x0)
+#define BSEC_STATE_SEC_CLOSED U(0x1)
+#define BSEC_STATE_INVALID U(0x3)
+#define BSEC_STATE_MASK GENMASK_32(1, 0)
 
 uint32_t bsec_probe(void);
 
@@ -62,7 +62,8 @@ uint32_t bsec_read_sp_lock(uint32_t otp, bool *value);
 uint32_t bsec_get_secure_state(void);
 static inline bool bsec_mode_is_closed_device(void)
 {
-	return (bsec_get_secure_state() & BSEC_STATE_MASK) == BSEC_STATE_SEC_CLOSED;
+	return (bsec_get_secure_state() & BSEC_STATE_MASK) ==
+	       BSEC_STATE_SEC_CLOSED;
 }
 
 #if defined(IMAGE_BL32)

@@ -7,13 +7,13 @@
 #include <errno.h>
 #include <stdbool.h>
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <drivers/st/stm32mp_reset.h>
 #include <lib/mmio.h>
 #include <lib/utils_def.h>
-
-#include <platform_def.h>
 
 static uint32_t id2reg_offset(unsigned int reset_id)
 {
@@ -43,7 +43,8 @@ static int reset_toggle(uint32_t id, unsigned int to_us, bool reset_status)
 	if (to_us != 0U) {
 		uint64_t timeout_ref = timeout_init_us(to_us);
 
-		while ((mmio_read_32(rcc_base + offset) & bitmsk) != bit_check) {
+		while ((mmio_read_32(rcc_base + offset) & bitmsk) !=
+		       bit_check) {
 			if (timeout_elapsed(timeout_ref)) {
 				return -ETIMEDOUT;
 			}

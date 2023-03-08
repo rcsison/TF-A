@@ -4,16 +4,13 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
-
 #include <common/debug.h>
-
 #include <ddrphy_phyinit.h>
 #include <ddrphy_wrapper.h>
-
 #include <lib/mmio.h>
-
-#include <platform_def.h>
 
 struct phyinit_timings {
 	int tstaoff;
@@ -37,8 +34,8 @@ static struct phyinit_timings timings;
  * phy_rx_insertion_dly = 200ps
  * phy_rx_fifo_dly      = 200ps + 4UI
  */
-static void dfimrl_program(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_1d *mb_ddr_1d,
-			   int ardptrinitval)
+static void dfimrl_program(struct stm32mp_ddr_config *config,
+			   struct pmu_smb_ddr_1d *mb_ddr_1d, int ardptrinitval)
 {
 	uint32_t byte;
 	int dfimrl_in_dficlk;
@@ -56,8 +53,10 @@ static void dfimrl_program(struct stm32mp_ddr_config *config, struct pmu_smb_ddr
 	phy_rx_fifo_dly = (int)(((200 * 1000) + (4 * uifs)) / 1000);
 
 	dfimrl_in_fs = (ardptrinitval * uifs) +
-		       ((phy_tx_insertion_dly + phy_rx_insertion_dly + phy_rx_fifo_dly +
-			 timings.tstaoff + timings.tcasl_add + timings.tpdm) * 1000);
+		       ((phy_tx_insertion_dly + phy_rx_insertion_dly +
+			 phy_rx_fifo_dly + timings.tstaoff + timings.tcasl_add +
+			 timings.tpdm) *
+			1000);
 
 	dfimrl_in_dficlk = (int)(dfimrl_in_fs / dficlk_period_x1000);
 	if ((dfimrl_in_fs % dficlk_period_x1000) != 0) {
@@ -73,12 +72,15 @@ static void dfimrl_program(struct stm32mp_ddr_config *config, struct pmu_smb_ddr
 		uint32_t c_addr;
 
 		c_addr = byte << 12;
-		mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TDBYTE | c_addr |
-								CSR_DFIMRL_ADDR))),
-			      dfimrl);
+		mmio_write_16(
+			(uintptr_t)(DDRPHYC_BASE +
+				    (4U * (TDBYTE | c_addr | CSR_DFIMRL_ADDR))),
+			dfimrl);
 	}
 
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_HWTMRL_ADDR))), dfimrl);
+	mmio_write_16(
+		(uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_HWTMRL_ADDR))),
+		dfimrl);
 }
 
 /*
@@ -101,7 +103,8 @@ static void dfimrl_program(struct stm32mp_ddr_config *config, struct pmu_smb_ddr
  * else
  *      num_timingroup = numrank_dfi0 + numrank_dfi1 * dfi1exists;
  */
-static void txdqsdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_1d *mb_ddr_1d,
+static void txdqsdlytg_program(struct stm32mp_ddr_config *config,
+			       struct pmu_smb_ddr_1d *mb_ddr_1d,
 			       uint16_t *txdqsdly)
 {
 	uint32_t byte;
@@ -114,9 +117,10 @@ static void txdqsdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb
 
 	uifs = (1000 * 1000000) / ((int)config->uib.frequency * 2);
 
-	txdqsdlytg_9to6 = (int)(((int)((txdqsdlytg_coarse_default * uifs) / 1000) +
-				 timings.tstaoff + timings.tcasl_add
-				 - timings.tpdm) / (int)(uifs / 1000));
+	txdqsdlytg_9to6 =
+		(int)(((int)((txdqsdlytg_coarse_default * uifs) / 1000) +
+		       timings.tstaoff + timings.tcasl_add - timings.tpdm) /
+		      (int)(uifs / 1000));
 
 	tmp_value = fmodll(((txdqsdlytg_fine_default * uifs / 32) +
 			    ((timings.tstaoff + timings.tcasl_add) * 1000) -
@@ -143,7 +147,8 @@ static void txdqsdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb
 		for (nibble = 0U; nibble < 2U; nibble++) {
 			uint32_t u_addr;
 
-			if (ddrphy_phyinit_isdbytedisabled(config, mb_ddr_1d, byte) != 0) {
+			if (ddrphy_phyinit_isdbytedisabled(config, mb_ddr_1d,
+							   byte) != 0) {
 				continue;
 			}
 
@@ -155,19 +160,23 @@ static void txdqsdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb
 			if (((mb_ddr_1d->cspresentcha & 0x1U) |
 			     (mb_ddr_1d->cspresentchb & 0x1U)) != 0U) {
 #endif /* STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE */
-				mmio_write_16((uintptr_t)
-					      (DDRPHYC_BASE + (4U * (TDBYTE | c_addr | u_addr |
-								     CSR_TXDQSDLYTG0_ADDR))),
-					      *txdqsdly);
+				mmio_write_16(
+					(uintptr_t)(DDRPHYC_BASE +
+						    (4U *
+						     (TDBYTE | c_addr | u_addr |
+						      CSR_TXDQSDLYTG0_ADDR))),
+					*txdqsdly);
 			}
 
 #if STM32MP_LPDDR4_TYPE
 			if ((((mb_ddr_1d->cspresentcha & 0x2U) >> 1) |
 			     ((mb_ddr_1d->cspresentchb & 0x2U) >> 1)) != 0U) {
-				mmio_write_16((uintptr_t)
-					      (DDRPHYC_BASE + (4U * (TDBYTE | c_addr | u_addr |
-								     CSR_TXDQSDLYTG1_ADDR))),
-					      *txdqsdly);
+				mmio_write_16(
+					(uintptr_t)(DDRPHYC_BASE +
+						    (4U *
+						     (TDBYTE | c_addr | u_addr |
+						      CSR_TXDQSDLYTG1_ADDR))),
+					*txdqsdly);
 			}
 #endif /* STM32MP_LPDDR4_TYPE */
 		}
@@ -184,7 +193,8 @@ static void txdqsdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb
  *
  * ##############################################################
  */
-static void txdqdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_1d *mb_ddr_1d,
+static void txdqdlytg_program(struct stm32mp_ddr_config *config,
+			      struct pmu_smb_ddr_1d *mb_ddr_1d,
 			      uint16_t txdqsdly)
 {
 	uint32_t byte;
@@ -199,7 +209,8 @@ static void txdqdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb_
 
 	txdqsdlytg_5to0 = (int)txdqsdly & 0x3F;
 
-	txdqdly_8to6 = (int)(((txdqsdlytg_5to0 * uifs / 32) + (uifs / 2)) / uifs);
+	txdqdly_8to6 =
+		(int)(((txdqsdlytg_5to0 * uifs / 32) + (uifs / 2)) / uifs);
 	tmp_value = fmodll(((txdqsdlytg_5to0 * uifs / 32) + (uifs / 2)), uifs);
 	txdqdly_5to0 = (int)(((tmp_value * 32) / uifs));
 	if ((tmp_value % uifs) != 0) {
@@ -222,7 +233,8 @@ static void txdqdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb_
 		for (lane = 0U; lane < 9U; lane++) {
 			uint32_t r_addr;
 
-			if (ddrphy_phyinit_isdbytedisabled(config, mb_ddr_1d, byte) != 0) {
+			if (ddrphy_phyinit_isdbytedisabled(config, mb_ddr_1d,
+							   byte) != 0) {
 				continue;
 			}
 
@@ -234,19 +246,23 @@ static void txdqdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb_
 			if (((mb_ddr_1d->cspresentcha & 0x1U) |
 			     (mb_ddr_1d->cspresentchb & 0x1U)) != 0U) {
 #endif /* STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE */
-				mmio_write_16((uintptr_t)
-					      (DDRPHYC_BASE + (4U * (TDBYTE | c_addr | r_addr |
-								     CSR_TXDQDLYTG0_ADDR))),
-					      txdqdly);
+				mmio_write_16(
+					(uintptr_t)(DDRPHYC_BASE +
+						    (4U *
+						     (TDBYTE | c_addr | r_addr |
+						      CSR_TXDQDLYTG0_ADDR))),
+					txdqdly);
 			}
 
 #if STM32MP_LPDDR4_TYPE
 			if ((((mb_ddr_1d->cspresentcha & 0x2U) >> 1) |
 			     ((mb_ddr_1d->cspresentchb & 0x2U) >> 1)) != 0U) {
-				mmio_write_16((uintptr_t)
-					      (DDRPHYC_BASE + (4U * (TDBYTE | c_addr | r_addr |
-								     CSR_TXDQDLYTG1_ADDR))),
-					      txdqdly);
+				mmio_write_16(
+					(uintptr_t)(DDRPHYC_BASE +
+						    (4U *
+						     (TDBYTE | c_addr | r_addr |
+						      CSR_TXDQDLYTG1_ADDR))),
+					txdqdly);
 			}
 #endif /* STM32MP_LPDDR4_TYPE */
 		}
@@ -261,7 +277,8 @@ static void txdqdlytg_program(struct stm32mp_ddr_config *config, struct pmu_smb_
  *
  * tDQSCK, tstaoff and UI expressed in ps
  */
-static void rxendly_program(struct stm32mp_ddr_config *config, struct pmu_smb_ddr_1d *mb_ddr_1d)
+static void rxendly_program(struct stm32mp_ddr_config *config,
+			    struct pmu_smb_ddr_1d *mb_ddr_1d)
 {
 	int rxendly_coarse_default = 4;
 	int rxendly_fine_default = 0;
@@ -273,7 +290,8 @@ static void rxendly_program(struct stm32mp_ddr_config *config, struct pmu_smb_dd
 	int rxendly_5to0; /* Fine delay - 1/32UI per increment */
 	int totfinestep;
 	long long finestepfs; /* Fine steps in fs */
-	long long rxendly_offset_x1000000 = 0; /* 0 Offset is 1UI before the first DQS. */
+	long long rxendly_offset_x1000000 =
+		0; /* 0 Offset is 1UI before the first DQS. */
 	long long totfs;
 	long long uifs;
 	uint16_t rxendly;
@@ -286,12 +304,14 @@ static void rxendly_program(struct stm32mp_ddr_config *config, struct pmu_smb_dd
 	if (config->uia.lp4rxpreamblemode == 1U) {
 		backoff_x1000 = 1000 - ((1000 * 2) / 32);
 	} else {
-		backoff_x1000 = (1000 * (int)config->uia.rxenbackoff) - ((1000 * 2) / 32);
+		backoff_x1000 = (1000 * (int)config->uia.rxenbackoff) -
+				((1000 * 2) / 32);
 	}
 
 	if (config->uia.disableretraining == 0U) {
 		rxendly_offset_x1000000 = config->uib.frequency < 333U ?
-					  backoff_x1000 * uifs : zerobackoff_x1000 * uifs;
+						  backoff_x1000 * uifs :
+						  zerobackoff_x1000 * uifs;
 	} else {
 		rxendly_offset_x1000000 = zerobackoff_x1000 * uifs;
 	}
@@ -300,12 +320,12 @@ static void rxendly_program(struct stm32mp_ddr_config *config, struct pmu_smb_dd
 	finestepfs = uifs / 32;
 	totfs = ((32 * rxendly_coarse_default * finestepfs) +
 		 (rxendly_fine_default * finestepfs) +
-		 ((timings.tstaoff + timings.tcasl_add +
-		   timings.tpdm) * 1000) + (rxendly_offset_x1000000 / 1000));
+		 ((timings.tstaoff + timings.tcasl_add + timings.tpdm) * 1000) +
+		 (rxendly_offset_x1000000 / 1000));
 	totfinestep = totfs / finestepfs;
 
 	rxendly_10to6 = totfinestep / 32;
-	rxendly_5to0  = fmodi(totfinestep, 32);
+	rxendly_5to0 = fmodi(totfinestep, 32);
 
 	/* Bit-5 of LCDL is no longer used, so bumping bit-5 of fine_dly up to coarse_dly */
 	if (rxendly_5to0 >= 32) {
@@ -323,7 +343,8 @@ static void rxendly_program(struct stm32mp_ddr_config *config, struct pmu_smb_dd
 		for (nibble = 0U; nibble < 2U; nibble++) {
 			uint32_t u_addr;
 
-			if (ddrphy_phyinit_isdbytedisabled(config, mb_ddr_1d, byte) != 0) {
+			if (ddrphy_phyinit_isdbytedisabled(config, mb_ddr_1d,
+							   byte) != 0) {
 				continue;
 			}
 
@@ -335,19 +356,23 @@ static void rxendly_program(struct stm32mp_ddr_config *config, struct pmu_smb_dd
 			if (((mb_ddr_1d->cspresentcha & 0x1U) |
 			     (mb_ddr_1d->cspresentchb & 0x1U)) != 0U) {
 #endif /* STM32MP_DDR3_TYPE || STM32MP_DDR4_TYPE */
-				mmio_write_16((uintptr_t)
-					      (DDRPHYC_BASE + (4U * (TDBYTE | c_addr | u_addr |
-								     CSR_RXENDLYTG0_ADDR))),
-					      rxendly);
+				mmio_write_16(
+					(uintptr_t)(DDRPHYC_BASE +
+						    (4U *
+						     (TDBYTE | c_addr | u_addr |
+						      CSR_RXENDLYTG0_ADDR))),
+					rxendly);
 			}
 
 #if STM32MP_LPDDR4_TYPE
 			if ((((mb_ddr_1d->cspresentcha & 0x2U) >> 1) |
 			     ((mb_ddr_1d->cspresentchb & 0x2U) >> 1)) != 0U) {
-				mmio_write_16((uintptr_t)
-					      (DDRPHYC_BASE + (4U * (TDBYTE | c_addr | u_addr |
-								     CSR_RXENDLYTG1_ADDR))),
-					      rxendly);
+				mmio_write_16(
+					(uintptr_t)(DDRPHYC_BASE +
+						    (4U *
+						     (TDBYTE | c_addr | u_addr |
+						      CSR_RXENDLYTG1_ADDR))),
+					rxendly);
 			}
 #endif /* STM32MP_LPDDR4_TYPE */
 		}
@@ -369,42 +394,42 @@ static void seq0bgpr_program(struct stm32mp_ddr_config *config)
 	uint16_t mr_wls;
 	uint16_t regdata;
 
-	mr_rl = (uint16_t)config->uia.lp4rl;	/* RL[2:0] */
-	mr_wl = (uint16_t)config->uia.lp4wl;	/* WL[5:3] */
-	mr_wls = (uint16_t)config->uia.lp4wls;	/* WLS */
+	mr_rl = (uint16_t)config->uia.lp4rl; /* RL[2:0] */
+	mr_wl = (uint16_t)config->uia.lp4wl; /* WL[5:3] */
+	mr_wls = (uint16_t)config->uia.lp4wls; /* WLS */
 	mr_dbi_rd = (uint16_t)config->uia.lp4dbird; /* DBI-RD */
 
 	switch ((mr_dbi_rd << 3) | mr_rl) {
 		/* DBI-RD Disabled */
-	case  0U:
+	case 0U:
 		rl = 6U;
 		break;
-	case  1U:
+	case 1U:
 		rl = 10U;
 		break;
-	case  2U:
+	case 2U:
 		rl = 14U;
 		break;
-	case  3U:
+	case 3U:
 		rl = 20U;
 		break;
-	case  4U:
+	case 4U:
 		rl = 24U;
 		break;
-	case  5U:
+	case 5U:
 		rl = 28U;
 		break;
-	case  6U:
+	case 6U:
 		rl = 32U;
 		break;
-	case  7U:
+	case 7U:
 		rl = 36U;
 		break;
 		/* DBI-RD Enabled */
-	case  8U:
+	case 8U:
 		rl = 6U;
 		break;
-	case  9U:
+	case 9U:
 		rl = 12U;
 		break;
 	case 10U:
@@ -432,35 +457,35 @@ static void seq0bgpr_program(struct stm32mp_ddr_config *config)
 
 	switch ((mr_wls << 3) | mr_wl) {
 		/* DBI-RD Disabled */
-	case  0U:
+	case 0U:
 		wl = 4U;
 		break;
-	case  1U:
+	case 1U:
 		wl = 6U;
 		break;
-	case  2U:
+	case 2U:
 		wl = 8U;
 		break;
-	case  3U:
+	case 3U:
 		wl = 10U;
 		break;
-	case  4U:
+	case 4U:
 		wl = 12U;
 		break;
-	case  5U:
+	case 5U:
 		wl = 14U;
 		break;
-	case  6U:
+	case 6U:
 		wl = 16U;
 		break;
-	case  7U:
+	case 7U:
 		wl = 18U;
 		break;
 		/* DBI-RD Enabled */
-	case  8U:
+	case 8U:
 		wl = 4U;
 		break;
-	case  9U:
+	case 9U:
 		wl = 8U;
 		break;
 	case 10U:
@@ -488,19 +513,23 @@ static void seq0bgpr_program(struct stm32mp_ddr_config *config)
 
 	/* Program Seq0b_GPRx */
 	regdata = (uint16_t)((rl - 5U + extradly) << CSR_ACSMRCASLAT_LSB);
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (P0 | C0 | TINITENG | R2 |
-							CSR_SEQ0BGPR1_ADDR))),
-		      regdata);
+	mmio_write_16(
+		(uintptr_t)(DDRPHYC_BASE + (4U * (P0 | C0 | TINITENG | R2 |
+						  CSR_SEQ0BGPR1_ADDR))),
+		regdata);
 
 	regdata = (uint16_t)((wl - 5U + extradly) << CSR_ACSMWCASLAT_LSB);
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (P0 | C0 | TINITENG | R2 |
-							CSR_SEQ0BGPR2_ADDR))),
-		      regdata);
+	mmio_write_16(
+		(uintptr_t)(DDRPHYC_BASE + (4U * (P0 | C0 | TINITENG | R2 |
+						  CSR_SEQ0BGPR2_ADDR))),
+		regdata);
 
-	regdata = (uint16_t)((rl - 5U + extradly + 4U + 8U) << CSR_ACSMRCASLAT_LSB);
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (P0 | C0 | TINITENG | R2 |
-							CSR_SEQ0BGPR3_ADDR))),
-		      regdata);
+	regdata = (uint16_t)((rl - 5U + extradly + 4U + 8U)
+			     << CSR_ACSMRCASLAT_LSB);
+	mmio_write_16(
+		(uintptr_t)(DDRPHYC_BASE + (4U * (P0 | C0 | TINITENG | R2 |
+						  CSR_SEQ0BGPR3_ADDR))),
+		regdata);
 }
 
 /*
@@ -524,26 +553,35 @@ static void hwtlpcsen_program(struct stm32mp_ddr_config *config)
 
 	/* Channel A - 1'b01 if signal-rank, 2'b11 if dual-rank */
 	hwtlpcsena = (uint16_t)config->uib.numrank_dfi0 | 0x1U;
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_HWTLPCSENA_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TMASTER | CSR_HWTLPCSENA_ADDR))),
 		      hwtlpcsena);
 
 	/*
 	 * Channel B - 1'b01 if signal-rank, 2'b11 if dual-rank
 	 * If DFI1 exists but disabled, numrank_dfi0 is used to program CsEnB
 	 */
-	if ((config->uib.dfi1exists != 0U) && (config->uib.numactivedbytedfi1 == 0U)) {
+	if ((config->uib.dfi1exists != 0U) &&
+	    (config->uib.numactivedbytedfi1 == 0U)) {
 		hwtlpcsenb = (uint16_t)config->uib.numrank_dfi0 | 0x1U;
-		mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_HWTLPCSENB_ADDR))),
-			      hwtlpcsenb);
-	} else if ((config->uib.dfi1exists != 0U) && (config->uib.numactivedbytedfi1 > 0U)) {
+		mmio_write_16(
+			(uintptr_t)(DDRPHYC_BASE +
+				    (4U * (TMASTER | CSR_HWTLPCSENB_ADDR))),
+			hwtlpcsenb);
+	} else if ((config->uib.dfi1exists != 0U) &&
+		   (config->uib.numactivedbytedfi1 > 0U)) {
 		hwtlpcsenb = (uint16_t)config->uib.numrank_dfi1 | 0x1U;
-		mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_HWTLPCSENB_ADDR))),
-			      hwtlpcsenb);
+		mmio_write_16(
+			(uintptr_t)(DDRPHYC_BASE +
+				    (4U * (TMASTER | CSR_HWTLPCSENB_ADDR))),
+			hwtlpcsenb);
 	} else {
 		/* Disable Channel B */
 		hwtlpcsenb = 0x0U;
-		mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_HWTLPCSENB_ADDR))),
-			      hwtlpcsenb);
+		mmio_write_16(
+			(uintptr_t)(DDRPHYC_BASE +
+				    (4U * (TMASTER | CSR_HWTLPCSENB_ADDR))),
+			hwtlpcsenb);
 	}
 }
 
@@ -583,15 +621,19 @@ static void pptdqscntinvtrntg_program(struct stm32mp_ddr_config *config)
 
 			c_addr = byte << 12;
 			if (rank == 0U) {
-				mmio_write_16((uintptr_t)
-					      (DDRPHYC_BASE + (4U * (TDBYTE | c_addr |
-							       CSR_PPTDQSCNTINVTRNTG0_ADDR))),
-					      0U);
+				mmio_write_16(
+					(uintptr_t)(DDRPHYC_BASE +
+						    (4U *
+						     (TDBYTE | c_addr |
+						      CSR_PPTDQSCNTINVTRNTG0_ADDR))),
+					0U);
 			} else if (rank == 1U) {
-				mmio_write_16((uintptr_t)
-					      (DDRPHYC_BASE + (4U * (TDBYTE | c_addr |
-							       CSR_PPTDQSCNTINVTRNTG1_ADDR))),
-					      0U);
+				mmio_write_16(
+					(uintptr_t)(DDRPHYC_BASE +
+						    (4U *
+						     (TDBYTE | c_addr |
+						      CSR_PPTDQSCNTINVTRNTG1_ADDR))),
+					0U);
 			}
 		}
 	}
@@ -641,22 +683,28 @@ static void pptctlstatic_program(struct stm32mp_ddr_config *config)
 			docbytetg0 = 0x1U & (config->uia.drambyteswap >> byte);
 			docbytetg1 = 0x1U & (config->uia.drambyteswap >> byte);
 		} else {
-			docbytetg0 = 0x1U & (~(config->uia.drambyteswap >> byte));
-			docbytetg1 = 0x1U & (~(config->uia.drambyteswap >> byte));
+			docbytetg0 = 0x1U &
+				     (~(config->uia.drambyteswap >> byte));
+			docbytetg1 = 0x1U &
+				     (~(config->uia.drambyteswap >> byte));
 		}
 
-		pptentg1 = ((config->uib.numrank_dfi0 == 2U) || (config->uib.numrank_dfi1 == 2U)) ?
-			   0x1U : 0x0U;
+		pptentg1 = ((config->uib.numrank_dfi0 == 2U) ||
+			    (config->uib.numrank_dfi1 == 2U)) ?
+				   0x1U :
+				   0x0U;
 		regdata = (uint16_t)((0x1U << CSR_PPTENDQS2DQTG0_LSB) |
 				     (pptentg1 << CSR_PPTENDQS2DQTG1_LSB) |
 				     (0x1U << CSR_PPTENRXENDLYTG0_LSB) |
 				     (pptentg1 << CSR_PPTENRXENDLYTG1_LSB) |
-				     (pptenrxenbackoff << CSR_PPTENRXENBACKOFF_LSB) |
+				     (pptenrxenbackoff
+				      << CSR_PPTENRXENBACKOFF_LSB) |
 				     (docbytetg0 << CSR_DOCBYTESELTG0_LSB) |
 				     (docbytetg1 << CSR_DOCBYTESELTG1_LSB));
 
-		mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (c_addr | TDBYTE |
-								CSR_PPTCTLSTATIC_ADDR))),
+		mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+					  (4U * (c_addr | TDBYTE |
+						 CSR_PPTCTLSTATIC_ADDR))),
 			      regdata);
 	}
 }
@@ -700,7 +748,9 @@ static void hwtcamode_program(void)
 			       (hwtd4camode << CSR_HWTD4CAMODE_LSB) |
 			       (hwtlp3camode << CSR_HWTLP3CAMODE_LSB));
 
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_HWTCAMODE_ADDR))), hwtcamode);
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TMASTER | CSR_HWTCAMODE_ADDR))),
+		      hwtcamode);
 }
 
 /*
@@ -712,7 +762,7 @@ static void dllgainctl_dlllockparam_program(struct stm32mp_ddr_config *config)
 	uint32_t dllgaintv;
 	uint32_t lcdlseed;
 	uint32_t memck_freq;
-	uint32_t stepsize_x10 = 47U;	/*
+	uint32_t stepsize_x10 = 47U; /*
 					 * Nominal stepsize, in units of tenths of a ps,
 					 * if nominal=4.7ps use 47
 					 */
@@ -746,7 +796,8 @@ static void dllgainctl_dlllockparam_program(struct stm32mp_ddr_config *config)
 	 * lcdlseed= (1000000/(2*memck_freq)) * (100/(120*(stepsize_nominal)));
 	 * *100/105 is to bias the seed low.
 	 */
-	lcdlseed = (1000000U * 10U * 100U) / (2U * memck_freq * stepsize_x10 * 105U);
+	lcdlseed = (1000000U * 10U * 100U) /
+		   (2U * memck_freq * stepsize_x10 * 105U);
 
 	if (lcdlseed > (511U - 32U)) {
 		lcdlseed = 511U - 32U;
@@ -756,16 +807,21 @@ static void dllgainctl_dlllockparam_program(struct stm32mp_ddr_config *config)
 		lcdlseed = 32U;
 	}
 
-	wddllgainctl = (uint16_t)((CSR_DLLGAINTV_MASK & (dllgaintv << CSR_DLLGAINTV_LSB)) |
-				  (CSR_DLLGAINIV_MASK & (dllgainiv << CSR_DLLGAINIV_LSB)));
+	wddllgainctl = (uint16_t)((CSR_DLLGAINTV_MASK &
+				   (dllgaintv << CSR_DLLGAINTV_LSB)) |
+				  (CSR_DLLGAINIV_MASK &
+				   (dllgainiv << CSR_DLLGAINIV_LSB)));
 
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_DLLGAINCTL_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TMASTER | CSR_DLLGAINCTL_ADDR))),
 		      wddllgainctl);
 
-	wddlllockparam = (uint16_t)((CSR_LCDLSEED0_MASK & (lcdlseed << CSR_LCDLSEED0_LSB)) |
+	wddlllockparam = (uint16_t)((CSR_LCDLSEED0_MASK &
+				     (lcdlseed << CSR_LCDLSEED0_LSB)) |
 				    (CSR_DISDLLGAINIVSEED_MASK & 0xFFFFU));
 
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_DLLLOCKPARAM_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TMASTER | CSR_DLLLOCKPARAM_ADDR))),
 		      wddlllockparam);
 }
 
@@ -781,7 +837,8 @@ static void acsmctrl23_program(void)
 	uint16_t regdata;
 
 	regdata = (0x0FU << CSR_ACSMCSMASK_LSB) | (0x1U << CSR_ACSMCSMODE_LSB);
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (C0 | TACSM | CSR_ACSMCTRL23_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (C0 | TACSM | CSR_ACSMCTRL23_ADDR))),
 		      regdata);
 }
 
@@ -799,12 +856,15 @@ static void pllforcecal_plldacvalin_program(void)
 
 	pllctrl3_startup = (uint16_t)((dacval_in << CSR_PLLDACVALIN_LSB) |
 				      (maxrange << CSR_PLLMAXRANGE_LSB));
-	pllctrl3_gpr = pllctrl3_startup | (uint16_t)((force_cal << CSR_PLLFORCECAL_LSB) |
-						     (pllencal << CSR_PLLENCAL_LSB));
+	pllctrl3_gpr = pllctrl3_startup |
+		       (uint16_t)((force_cal << CSR_PLLFORCECAL_LSB) |
+				  (pllencal << CSR_PLLENCAL_LSB));
 
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TMASTER | CSR_PLLCTRL3_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TMASTER | CSR_PLLCTRL3_ADDR))),
 		      pllctrl3_startup);
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TINITENG | CSR_SEQ0BGPR6_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TINITENG | CSR_SEQ0BGPR6_ADDR))),
 		      pllctrl3_gpr);
 }
 
@@ -832,7 +892,8 @@ static void pllforcecal_plldacvalin_program(void)
  * \returns \c void
  */
 void ddrphy_phyinit_progcsrskiptrain(struct stm32mp_ddr_config *config,
-				     struct pmu_smb_ddr_1d *mb_ddr_1d, uint32_t ardptrinitval)
+				     struct pmu_smb_ddr_1d *mb_ddr_1d,
+				     uint32_t ardptrinitval)
 {
 	uint16_t txdqsdly;
 
@@ -889,5 +950,7 @@ void ddrphy_phyinit_progcsrskiptrain(struct stm32mp_ddr_config *config,
 	 * status interface handshake. In order to see this behavior, the first dfi_freq
 	 * should be in the range of 0x0f < dfi_freq_sel[4:0] < 0x14.
 	 */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TINITENG | CSR_PHYINLP3_ADDR))), 0x0U);
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TINITENG | CSR_PHYINLP3_ADDR))),
+		      0x0U);
 }

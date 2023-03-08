@@ -5,8 +5,10 @@
  */
 
 #include <assert.h>
-#include <mtgpio.h>
+
 #include <platform_def.h>
+
+#include <mtgpio.h>
 
 uintptr_t mt_gpio_find_reg_addr(uint32_t pin)
 {

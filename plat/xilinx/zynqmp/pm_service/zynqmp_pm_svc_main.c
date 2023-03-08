@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2022, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2023, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -12,14 +12,15 @@
 
 #include <errno.h>
 
+#include <plat/common/platform.h>
+#include <plat_private.h>
+
 #include <arch_helpers.h>
 #include <common/runtime_svc.h>
 #include <drivers/arm/gicv2.h>
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
-#include <plat/common/platform.h>
 
-#include <plat_private.h>
 #include "pm_client.h"
 #include "pm_ipi.h"
 #include "pm_svc_main.h"
@@ -157,7 +158,7 @@ static uint64_t __unused __dead2 zynqmp_sgi7_irq(uint32_t id, uint32_t flags,
 
 	for (i = 0; i < 4; i++) {
 		mmio_write_32(BASE_GICD_BASE + GICD_CPENDSGIR + 4 * i,
-				0xffffffff);
+			      0xffffffff);
 	}
 
 	dsb();
@@ -227,14 +228,15 @@ int32_t pm_setup(void)
 	err = pm_get_api_version(&pm_ctx.api_version);
 	if (err != PM_RET_SUCCESS) {
 		ERROR("BL31: Failed to read Platform Management API version. "
-		      "Return: %d\n", err);
+		      "Return: %d\n",
+		      err);
 		goto exit_label;
 	}
 	if (pm_ctx.api_version < PM_VERSION) {
 		ERROR("BL31: Platform Management API version error. Expected: "
-		      "v%d.%d - Found: v%d.%d\n", PM_VERSION_MAJOR,
-		      PM_VERSION_MINOR, pm_ctx.api_version >> 16,
-		      pm_ctx.api_version & 0xFFFFU);
+		      "v%d.%d - Found: v%d.%d\n",
+		      PM_VERSION_MAJOR, PM_VERSION_MINOR,
+		      pm_ctx.api_version >> 16, pm_ctx.api_version & 0xFFFFU);
 		goto exit_label;
 	}
 
@@ -282,7 +284,8 @@ exit_label:
  *
  */
 uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
-			uint64_t x4, const void *cookie, void *handle, uint64_t flags)
+			uint64_t x4, const void *cookie, void *handle,
+			uint64_t flags)
 {
 	(void)x4;
 	(void)cookie;
@@ -291,7 +294,7 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 	uint32_t payload[PAYLOAD_ARG_CNT];
 
 	uint32_t pm_arg[5];
-	uint32_t result[RET_PAYLOAD_ARG_CNT] = {0};
+	uint32_t result[RET_PAYLOAD_ARG_CNT] = { 0 };
 	uint32_t api_id;
 
 	/* Handle case where PM wasn't initialized properly */
@@ -318,15 +321,13 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 				     pm_arg[3]);
 		SMC_RET1(handle, (uint64_t)ret);
 
-	case PM_REQ_WAKEUP:
-	{
+	case PM_REQ_WAKEUP: {
 		/* Use address flag is encoded in the 1st bit of the low-word */
 		uint32_t set_addr = pm_arg[1] & 0x1U;
 		uint64_t address = (uint64_t)pm_arg[2] << 32U;
 
 		address |= (uint64_t)(pm_arg[1] & (~0x1U));
-		ret = pm_req_wakeup(pm_arg[0], set_addr, address,
-				    pm_arg[3]);
+		ret = pm_req_wakeup(pm_arg[0], set_addr, address, pm_arg[3]);
 		SMC_RET1(handle, (uint64_t)ret);
 	}
 
@@ -367,13 +368,12 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 			ipi_irq_flag = 1U;
 		}
 		SMC_RET1(handle, (uint64_t)PM_RET_SUCCESS |
-			 ((uint64_t)pm_ctx.api_version << 32));
+					 ((uint64_t)pm_ctx.api_version << 32));
 	case PM_FPGA_LOAD:
 		ret = pm_fpga_load(pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3]);
 		SMC_RET1(handle, (uint64_t)ret);
 
-	case PM_FPGA_GET_STATUS:
-	{
+	case PM_FPGA_GET_STATUS: {
 		uint32_t value = 0U;
 
 		ret = pm_fpga_get_status(&value);
@@ -394,22 +394,20 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 		SMC_RET2(handle,
 			 ((uint64_t)result[0] | ((uint64_t)result[1] << 32)),
 			 ((uint64_t)result[2] | ((uint64_t)result[3] << 32)));
-	case PM_IOCTL:
-	{
+	case PM_IOCTL: {
 		uint32_t value = 0U;
 
-		ret = pm_ioctl(pm_arg[0], pm_arg[1], pm_arg[2],
-			       pm_arg[3], &value);
+		ret = pm_ioctl(pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3],
+			       &value);
 		SMC_RET1(handle, ((uint64_t)ret | (((uint64_t)value) << 32)));
 	}
 
-	case PM_QUERY_DATA:
-	{
+	case PM_QUERY_DATA: {
 		uint32_t data[4] = { 0 };
 
-		pm_query_data(pm_arg[0], pm_arg[1], pm_arg[2],
-			      pm_arg[3], data);
-		SMC_RET2(handle, ((uint64_t)data[0]  | ((uint64_t)data[1] << 32)),
+		pm_query_data(pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3], data);
+		SMC_RET2(handle,
+			 ((uint64_t)data[0] | ((uint64_t)data[1] << 32)),
 			 ((uint64_t)data[2] | ((uint64_t)data[3] << 32)));
 	}
 
@@ -421,8 +419,7 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 		ret = pm_clock_disable(pm_arg[0]);
 		SMC_RET1(handle, (uint64_t)ret);
 
-	case PM_CLOCK_GETSTATE:
-	{
+	case PM_CLOCK_GETSTATE: {
 		uint32_t value = 0U;
 
 		ret = pm_clock_getstate(pm_arg[0], &value);
@@ -433,8 +430,7 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 		ret = pm_clock_setdivider(pm_arg[0], pm_arg[1]);
 		SMC_RET1(handle, (uint64_t)ret);
 
-	case PM_CLOCK_GETDIVIDER:
-	{
+	case PM_CLOCK_GETDIVIDER: {
 		uint32_t value = 0U;
 
 		ret = pm_clock_getdivider(pm_arg[0], &value);
@@ -445,8 +441,7 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 		ret = pm_clock_setparent(pm_arg[0], pm_arg[1]);
 		SMC_RET1(handle, (uint64_t)ret);
 
-	case PM_CLOCK_GETPARENT:
-	{
+	case PM_CLOCK_GETPARENT: {
 		uint32_t value = 0U;
 
 		ret = pm_clock_getparent(pm_arg[0], &value);
@@ -455,32 +450,28 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 
 	case PM_GET_TRUSTZONE_VERSION:
 		SMC_RET1(handle, (uint64_t)PM_RET_SUCCESS |
-			 ((uint64_t)ZYNQMP_TZ_VERSION << 32U));
+					 ((uint64_t)ZYNQMP_TZ_VERSION << 32U));
 
 	case PM_SET_SUSPEND_MODE:
 		ret = pm_set_suspend_mode(pm_arg[0]);
 		SMC_RET1(handle, (uint64_t)ret);
 
 	case PM_SECURE_SHA:
-		ret = pm_sha_hash(pm_arg[0], pm_arg[1], pm_arg[2],
-				pm_arg[3]);
+		ret = pm_sha_hash(pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3]);
 		SMC_RET1(handle, (uint64_t)ret);
 
 	case PM_SECURE_RSA:
-		ret = pm_rsa_core(pm_arg[0], pm_arg[1], pm_arg[2],
-				       pm_arg[3]);
+		ret = pm_rsa_core(pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3]);
 		SMC_RET1(handle, (uint64_t)ret);
 
-	case PM_SECURE_IMAGE:
-	{
+	case PM_SECURE_IMAGE: {
 		ret = pm_secure_image(pm_arg[0], pm_arg[1], pm_arg[2],
 				      pm_arg[3], &result[0]);
 		SMC_RET2(handle, ((uint64_t)ret | ((uint64_t)result[0] << 32U)),
 			 result[1]);
 	}
 
-	case PM_FPGA_READ:
-	{
+	case PM_FPGA_READ: {
 		uint32_t value = 0U;
 
 		ret = pm_fpga_read(pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3],
@@ -488,8 +479,7 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 		SMC_RET1(handle, ((uint64_t)ret | (((uint64_t)value) << 32U)));
 	}
 
-	case PM_SECURE_AES:
-	{
+	case PM_SECURE_AES: {
 		uint32_t value = 0U;
 
 		ret = pm_aes_engine(pm_arg[0], pm_arg[1], &value);
@@ -500,8 +490,7 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 		ret = pm_pll_set_parameter(pm_arg[0], pm_arg[1], pm_arg[2]);
 		SMC_RET1(handle, (uint64_t)ret);
 
-	case PM_PLL_GET_PARAMETER:
-	{
+	case PM_PLL_GET_PARAMETER: {
 		uint32_t value = 0U;
 
 		ret = pm_pll_get_parameter(pm_arg[0], pm_arg[1], &value);
@@ -512,16 +501,14 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 		ret = pm_pll_set_mode(pm_arg[0], pm_arg[1]);
 		SMC_RET1(handle, (uint64_t)ret);
 
-	case PM_PLL_GET_MODE:
-	{
+	case PM_PLL_GET_MODE: {
 		uint32_t mode = 0U;
 
 		ret = pm_pll_get_mode(pm_arg[0], &mode);
 		SMC_RET1(handle, ((uint64_t)ret | ((uint64_t)mode << 32U)));
 	}
 
-	case PM_REGISTER_ACCESS:
-	{
+	case PM_REGISTER_ACCESS: {
 		uint32_t value = 0U;
 
 		ret = pm_register_access(pm_arg[0], pm_arg[1], pm_arg[2],
@@ -529,15 +516,14 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 		SMC_RET1(handle, ((uint64_t)ret | (((uint64_t)value) << 32U)));
 	}
 
-	case PM_EFUSE_ACCESS:
-	{
+	case PM_EFUSE_ACCESS: {
 		uint32_t value = 0U;
 
 #if defined(ZYNQMP_SECURE_EFUSES)
 		if (is_caller_non_secure(flags)) {
 			SMC_RET1(handle,
 				 (((uint64_t)PM_RET_ERROR_NOT_ENABLED) << 32U) |
-				 (uint64_t)PM_RET_ERROR_ACCESS);
+					 (uint64_t)PM_RET_ERROR_ACCESS);
 		}
 #endif
 		ret = pm_efuse_access(pm_arg[0], pm_arg[1], &value);
@@ -545,26 +531,28 @@ uint64_t pm_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2, uint64_t x3,
 	}
 
 	case PM_FPGA_GET_VERSION:
-	case PM_FPGA_GET_FEATURE_LIST:
-	{
+	case PM_FPGA_GET_FEATURE_LIST: {
 		uint32_t ret_payload[PAYLOAD_ARG_CNT];
 
-		PM_PACK_PAYLOAD5(payload, smc_fid & FUNCID_NUM_MASK,
-				 pm_arg[0], pm_arg[1], pm_arg[2], pm_arg[3]);
+		PM_PACK_PAYLOAD5(payload, smc_fid & FUNCID_NUM_MASK, pm_arg[0],
+				 pm_arg[1], pm_arg[2], pm_arg[3]);
 		ret = pm_ipi_send_sync(primary_proc, payload, ret_payload, 3U);
-		SMC_RET2(handle, ((uint64_t)ret | ((uint64_t)ret_payload[0] << 32U)),
-			 ((uint64_t)ret_payload[1] | ((uint64_t)ret_payload[2] << 32U)));
+		SMC_RET2(handle,
+			 ((uint64_t)ret | ((uint64_t)ret_payload[0] << 32U)),
+			 ((uint64_t)ret_payload[1] |
+			  ((uint64_t)ret_payload[2] << 32U)));
 	}
 
-	case PM_FEATURE_CHECK:
-	{
+	case PM_FEATURE_CHECK: {
 		uint32_t version_type = 0;
-		uint32_t bit_mask[2] = {0};
+		uint32_t bit_mask[2] = { 0 };
 
 		ret = pm_feature_check(pm_arg[0], &version_type, bit_mask,
 				       (uint8_t)ARRAY_SIZE(bit_mask));
-		SMC_RET2(handle, ((uint64_t)ret | ((uint64_t)version_type << 32U)),
-			 ((uint64_t)bit_mask[0] | ((uint64_t)bit_mask[1] << 32U)));
+		SMC_RET2(handle,
+			 ((uint64_t)ret | ((uint64_t)version_type << 32U)),
+			 ((uint64_t)bit_mask[0] |
+			  ((uint64_t)bit_mask[1] << 32U)));
 	}
 
 	default:

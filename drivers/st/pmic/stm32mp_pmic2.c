@@ -7,6 +7,8 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <drivers/st/regulator.h>
@@ -18,9 +20,7 @@
 #include <lib/utils_def.h>
 #include <libfdt.h>
 
-#include <platform_def.h>
-
-#define PMIC_NODE_NOT_FOUND	1
+#define PMIC_NODE_NOT_FOUND 1
 
 struct regul_handle_s {
 	const uint32_t id;
@@ -139,29 +139,28 @@ bool initialize_pmic_i2c(void)
 	}
 
 	/* Initialize PMIC I2C */
-	i2c->i2c_base_addr		= i2c_info.base;
-	i2c->dt_status			= i2c_info.status;
-	i2c->clock			= i2c_info.clock;
-	i2c->i2c_state			= I2C_STATE_RESET;
-	i2c_init.own_address1		= i2c_addr;
-	i2c_init.addressing_mode	= I2C_ADDRESSINGMODE_7BIT;
-	i2c_init.dual_address_mode	= I2C_DUALADDRESS_DISABLE;
-	i2c_init.own_address2		= 0;
-	i2c_init.own_address2_masks	= I2C_OAR2_OA2NOMASK;
-	i2c_init.general_call_mode	= I2C_GENERALCALL_DISABLE;
-	i2c_init.no_stretch_mode	= I2C_NOSTRETCH_DISABLE;
-	i2c_init.analog_filter		= 1;
-	i2c_init.digital_filter_coef	= 0;
+	i2c->i2c_base_addr = i2c_info.base;
+	i2c->dt_status = i2c_info.status;
+	i2c->clock = i2c_info.clock;
+	i2c->i2c_state = I2C_STATE_RESET;
+	i2c_init.own_address1 = i2c_addr;
+	i2c_init.addressing_mode = I2C_ADDRESSINGMODE_7BIT;
+	i2c_init.dual_address_mode = I2C_DUALADDRESS_DISABLE;
+	i2c_init.own_address2 = 0;
+	i2c_init.own_address2_masks = I2C_OAR2_OA2NOMASK;
+	i2c_init.general_call_mode = I2C_GENERALCALL_DISABLE;
+	i2c_init.no_stretch_mode = I2C_NOSTRETCH_DISABLE;
+	i2c_init.analog_filter = 1;
+	i2c_init.digital_filter_coef = 0;
 
 	ret = stm32_i2c_init(i2c, &i2c_init);
 	if (ret != 0) {
-		ERROR("Cannot initialize I2C %x (%d)\n",
-		      i2c->i2c_base_addr, ret);
+		ERROR("Cannot initialize I2C %x (%d)\n", i2c->i2c_base_addr,
+		      ret);
 		panic();
 	}
 
-	if (!stm32_i2c_is_device_ready(i2c, i2c_addr, 1,
-				       I2C_TIMEOUT_BUSY_MS)) {
+	if (!stm32_i2c_is_device_ready(i2c, i2c_addr, 1, I2C_TIMEOUT_BUSY_MS)) {
 		ERROR("I2C device not ready\n");
 		panic();
 	}
@@ -175,7 +174,8 @@ bool initialize_pmic_i2c(void)
 
 static int pmic2_set_state(const struct regul_description *desc, bool enable)
 {
-	struct regul_handle_s *regul = (struct regul_handle_s *)desc->driver_data;
+	struct regul_handle_s *regul =
+		(struct regul_handle_s *)desc->driver_data;
 
 	VERBOSE("%s: set state to %d\n", desc->node_name, enable);
 
@@ -184,7 +184,8 @@ static int pmic2_set_state(const struct regul_description *desc, bool enable)
 
 static int pmic2_get_state(const struct regul_description *desc)
 {
-	struct regul_handle_s *regul = (struct regul_handle_s *)desc->driver_data;
+	struct regul_handle_s *regul =
+		(struct regul_handle_s *)desc->driver_data;
 	bool enabled;
 
 	VERBOSE("%s: get state\n", desc->node_name);
@@ -198,7 +199,8 @@ static int pmic2_get_state(const struct regul_description *desc)
 
 static int pmic2_get_voltage(const struct regul_description *desc)
 {
-	struct regul_handle_s *regul = (struct regul_handle_s *)desc->driver_data;
+	struct regul_handle_s *regul =
+		(struct regul_handle_s *)desc->driver_data;
 	uint16_t mv;
 
 	VERBOSE("%s: get volt\n", desc->node_name);
@@ -207,7 +209,8 @@ static int pmic2_get_voltage(const struct regul_description *desc)
 		int ret;
 
 		/* If the regul is in bypass mode, return bypass value */
-		ret = stpmic2_regulator_get_prop(pmic2, regul->id, STPMIC2_BYPASS);
+		ret = stpmic2_regulator_get_prop(pmic2, regul->id,
+						 STPMIC2_BYPASS);
 		if (ret < 0) {
 			return ret;
 		}
@@ -226,7 +229,8 @@ static int pmic2_get_voltage(const struct regul_description *desc)
 
 static int pmic2_set_voltage(const struct regul_description *desc, uint16_t mv)
 {
-	struct regul_handle_s *regul = (struct regul_handle_s *)desc->driver_data;
+	struct regul_handle_s *regul =
+		(struct regul_handle_s *)desc->driver_data;
 
 	VERBOSE("%s: set volt\n", desc->node_name);
 
@@ -234,7 +238,8 @@ static int pmic2_set_voltage(const struct regul_description *desc, uint16_t mv)
 		int ret;
 
 		/* If the regul is in bypass mode, authorize bypass mV */
-		ret = stpmic2_regulator_get_prop(pmic2, regul->id, STPMIC2_BYPASS);
+		ret = stpmic2_regulator_get_prop(pmic2, regul->id,
+						 STPMIC2_BYPASS);
 		if (ret < 0) {
 			return ret;
 		}
@@ -250,14 +255,16 @@ static int pmic2_set_voltage(const struct regul_description *desc, uint16_t mv)
 static int pmic2_list_voltages(const struct regul_description *desc,
 			       const uint16_t **levels, size_t *count)
 {
-	struct regul_handle_s *regul = (struct regul_handle_s *)desc->driver_data;
+	struct regul_handle_s *regul =
+		(struct regul_handle_s *)desc->driver_data;
 
 	VERBOSE("%s: list volt\n", desc->node_name);
 
 	if (regul->bypass_mv != 0U) {
 		int ret;
 
-		ret = stpmic2_regulator_get_prop(pmic2, regul->id, STPMIC2_BYPASS);
+		ret = stpmic2_regulator_get_prop(pmic2, regul->id,
+						 STPMIC2_BYPASS);
 		if (ret < 0) {
 			return ret;
 		}
@@ -279,7 +286,8 @@ static int pmic2_list_voltages(const struct regul_description *desc,
 
 static int pmic2_set_flag(const struct regul_description *desc, uint16_t flag)
 {
-	struct regul_handle_s *regul = (struct regul_handle_s *)desc->driver_data;
+	struct regul_handle_s *regul =
+		(struct regul_handle_s *)desc->driver_data;
 	uint32_t id = regul->id;
 	int ret = -EPERM;
 
@@ -287,19 +295,22 @@ static int pmic2_set_flag(const struct regul_description *desc, uint16_t flag)
 
 	switch (flag) {
 	case REGUL_PULL_DOWN:
-		ret = stpmic2_regulator_set_prop(pmic2, id, STPMIC2_PULL_DOWN, 1U);
+		ret = stpmic2_regulator_set_prop(pmic2, id, STPMIC2_PULL_DOWN,
+						 1U);
 		break;
 	case REGUL_OCP:
 		ret = stpmic2_regulator_set_prop(pmic2, id, STPMIC2_OCP, 1U);
 		break;
 	case REGUL_SINK_SOURCE:
-		ret = stpmic2_regulator_set_prop(pmic2, id, STPMIC2_SINK_SOURCE, 1U);
+		ret = stpmic2_regulator_set_prop(pmic2, id, STPMIC2_SINK_SOURCE,
+						 1U);
 		break;
 	case REGUL_ENABLE_BYPASS:
 		ret = stpmic2_regulator_set_prop(pmic2, id, STPMIC2_BYPASS, 1U);
 		break;
 	case REGUL_MASK_RESET:
-		ret = stpmic2_regulator_set_prop(pmic2, id, STPMIC2_MASK_RESET, 1U);
+		ret = stpmic2_regulator_set_prop(pmic2, id, STPMIC2_MASK_RESET,
+						 1U);
 		break;
 	default:
 		ERROR("Invalid flag %u", flag);
@@ -313,9 +324,11 @@ static int pmic2_set_flag(const struct regul_description *desc, uint16_t flag)
 	return 0;
 }
 
-int stpmic2_set_prop(const struct regul_description *desc, uint16_t prop, uint32_t value)
+int stpmic2_set_prop(const struct regul_description *desc, uint16_t prop,
+		     uint32_t value)
 {
-	struct regul_handle_s *regul = (struct regul_handle_s *)desc->driver_data;
+	struct regul_handle_s *regul =
+		(struct regul_handle_s *)desc->driver_data;
 	int ret;
 
 	VERBOSE("%s: set_prop 0x%x val=%u\n", desc->node_name, prop, value);
@@ -337,9 +350,9 @@ static struct regul_ops pmic2_ops = {
 };
 
 #define DEFINE_PMIC_REGUL_HANDLE(rid) \
-[(rid)] = { \
-	.id = (rid), \
-}
+	[(rid)] = {                   \
+		.id = (rid),          \
+	}
 
 static struct regul_handle_s pmic2_regul_handles[STPMIC2_NB_REG] = {
 	DEFINE_PMIC_REGUL_HANDLE(STPMIC2_BUCK1),
@@ -362,12 +375,12 @@ static struct regul_handle_s pmic2_regul_handles[STPMIC2_NB_REG] = {
 	DEFINE_PMIC_REGUL_HANDLE(STPMIC2_REFDDR),
 };
 
-#define DEFINE_REGUL(rid, name) \
-[rid] = { \
-	.node_name = name, \
-	.ops = &pmic2_ops, \
-	.driver_data = &pmic2_regul_handles[rid], \
-}
+#define DEFINE_REGUL(rid, name)                           \
+	[rid] = {                                         \
+		.node_name = name,                        \
+		.ops = &pmic2_ops,                        \
+		.driver_data = &pmic2_regul_handles[rid], \
+	}
 
 static const struct regul_description pmic2_descs[STPMIC2_NB_REG] = {
 	DEFINE_REGUL(STPMIC2_BUCK1, "buck1"),
@@ -433,16 +446,19 @@ static int register_pmic2(void)
 			return ret;
 		}
 
-		cuint = fdt_getprop(fdt, subnode, "st,regulator-bypass-microvolt", NULL);
+		cuint = fdt_getprop(fdt, subnode,
+				    "st,regulator-bypass-microvolt", NULL);
 		if (cuint != NULL) {
-			struct regul_handle_s *regul = (struct regul_handle_s *)desc->driver_data;
+			struct regul_handle_s *regul =
+				(struct regul_handle_s *)desc->driver_data;
 
-			regul->bypass_mv = (uint16_t)(fdt32_to_cpu(*cuint) / 1000U);
+			regul->bypass_mv =
+				(uint16_t)(fdt32_to_cpu(*cuint) / 1000U);
 			VERBOSE("%s: bypass voltage=%umV\n", desc->node_name,
 				regul->bypass_mv);
 		}
 
-		if (fdt_getprop(fdt, subnode, "st,mask-reset", NULL)  != NULL) {
+		if (fdt_getprop(fdt, subnode, "st,mask-reset", NULL) != NULL) {
 			VERBOSE("%s: set mask-reset\n", desc->node_name);
 			ret = pmic2_set_flag(desc, REGUL_MASK_RESET);
 			if (ret != 0) {
@@ -451,8 +467,10 @@ static int register_pmic2(void)
 			}
 		}
 
-		if (fdt_getprop(fdt, subnode, "st,regulator-sink-source", NULL) != NULL) {
-			VERBOSE("%s: set regulator-sink-source\n", desc->node_name);
+		if (fdt_getprop(fdt, subnode, "st,regulator-sink-source",
+				NULL) != NULL) {
+			VERBOSE("%s: set regulator-sink-source\n",
+				desc->node_name);
 			ret = pmic2_set_flag(desc, REGUL_SINK_SOURCE);
 			if (ret != 0) {
 				ERROR("set regulator-sink-source failed\n");

@@ -35,35 +35,30 @@ enum spmi_regs {
 };
 
 /* DEBUG MARCO */
-#define SPMITAG			"[SPMI] "
-#define SPMI_ERR(fmt, arg...)	ERROR(SPMITAG fmt, ##arg)
-#define SPMI_ERRL(fmt, arg...)	ERROR(fmt, ##arg)
-#define SPMI_INFO(fmt, arg...)	INFO(SPMITAG fmt, ##arg)
+#define SPMITAG "[SPMI] "
+#define SPMI_ERR(fmt, arg...) ERROR(SPMITAG fmt, ##arg)
+#define SPMI_ERRL(fmt, arg...) ERROR(fmt, ##arg)
+#define SPMI_INFO(fmt, arg...) INFO(SPMITAG fmt, ##arg)
 
-#define wait_us(cond, timeout)			\
-({						\
-	uint64_t __now, __end, __ret;		\
-						\
-	__end = sched_clock() + timeout;	\
-	for (;;) {				\
-		if (cond) {			\
-			__ret = timeout;	\
-			break;			\
-		}				\
-		__now = sched_clock();		\
-		if (__end <= __now) {		\
-			__ret = 0;		\
-			break;			\
-		}				\
-	}					\
-	__ret;					\
-})
+#define wait_us(cond, timeout)                   \
+	({                                       \
+		uint64_t __now, __end, __ret;    \
+                                                 \
+		__end = sched_clock() + timeout; \
+		for (;;) {                       \
+			if (cond) {              \
+				__ret = timeout; \
+				break;           \
+			}                        \
+			__now = sched_clock();   \
+			if (__end <= __now) {    \
+				__ret = 0;       \
+				break;           \
+			}                        \
+		}                                \
+		__ret;                           \
+	})
 
-enum {
-	SPMI_RESET = 0,
-	SPMI_SLEEP,
-	SPMI_SHUTDOWN,
-	SPMI_WAKEUP
-};
+enum { SPMI_RESET = 0, SPMI_SLEEP, SPMI_SHUTDOWN, SPMI_WAKEUP };
 
 #endif

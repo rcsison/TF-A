@@ -4,17 +4,18 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include "msm8916_setup.h"
+
 #include <common/bl_common.h>
 #include <drivers/console.h>
 #include <drivers/generic_delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_mmu_helpers.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
+#include <msm8916_mmap.h>
+#include <uartdm_console.h>
 
 #include "msm8916_gicv2.h"
-#include <msm8916_mmap.h>
-#include "msm8916_setup.h"
-#include <uartdm_console.h>
 
 static const mmap_region_t msm8916_mmap[] = {
 	MAP_REGION_FLAT(PCNOC_BASE, PCNOC_SIZE,
@@ -31,16 +32,16 @@ unsigned int plat_get_syscnt_freq2(void)
 	return PLAT_SYSCNT_FREQ;
 }
 
-#define GPIO_CFG_FUNC(n)		((n) << 2)
-#define GPIO_CFG_DRV_STRENGTH_MA(ma)	(((ma) / 2 - 1) << 6)
+#define GPIO_CFG_FUNC(n) ((n) << 2)
+#define GPIO_CFG_DRV_STRENGTH_MA(ma) (((ma) / 2 - 1) << 6)
 
-#define CLK_ENABLE			BIT_32(0)
-#define CLK_OFF				BIT_32(31)
-#define GCC_BLSP1_AHB_CBCR		(GCC_BASE + 0x01008)
-#define GCC_BLSP1_UART_APPS_CBCR(n)	(GCC_BASE + \
-	(((n) == 2) ? (0x0302c) : (0x0203c + (((n) - 1) * 0x1000))))
-#define GCC_APCS_CLOCK_BRANCH_ENA_VOTE	(GCC_BASE + 0x45004)
-#define BLSP1_AHB_CLK_ENA		BIT_32(10)
+#define CLK_ENABLE BIT_32(0)
+#define CLK_OFF BIT_32(31)
+#define GCC_BLSP1_AHB_CBCR (GCC_BASE + 0x01008)
+#define GCC_BLSP1_UART_APPS_CBCR(n) \
+	(GCC_BASE + (((n) == 2) ? (0x0302c) : (0x0203c + (((n) - 1) * 0x1000))))
+#define GCC_APCS_CLOCK_BRANCH_ENA_VOTE (GCC_BASE + 0x45004)
+#define BLSP1_AHB_CLK_ENA BIT_32(10)
 
 struct uartdm_gpios {
 	unsigned int tx, rx, func;
@@ -48,12 +49,14 @@ struct uartdm_gpios {
 
 static const struct uartdm_gpios uartdm_gpio_map[] = {
 #if defined(PLAT_msm8909)
-	{4, 5, 0x2}, {20, 21, 0x3},
+	{ 4, 5, 0x2 },
+	{ 20, 21, 0x3 },
 #elif defined(PLAT_msm8916) || defined(PLAT_msm8939)
-	{0, 1, 0x2}, {4, 5, 0x2},
+	{ 0, 1, 0x2 },
+	{ 4, 5, 0x2 },
 #elif defined(PLAT_mdm9607)
-	{12, 13, 0x2}, {4, 5, 0x2}, {0, 1, 0x1},
-	{16, 17, 0x2}, {8, 9, 0x2}, {20, 21, 0x2},
+	{ 12, 13, 0x2 }, { 4, 5, 0x2 }, { 0, 1, 0x1 },
+	{ 16, 17, 0x2 }, { 8, 9, 0x2 }, { 20, 21, 0x2 },
 #endif
 };
 
@@ -69,10 +72,10 @@ static void msm8916_enable_blsp_uart(void)
 		assert_qti_blsp_uart_valid);
 
 	/* Route GPIOs to BLSP UART */
-	mmio_write_32(TLMM_GPIO_CFG(gpios->tx), GPIO_CFG_FUNC(gpios->func) |
-		      GPIO_CFG_DRV_STRENGTH_MA(8));
-	mmio_write_32(TLMM_GPIO_CFG(gpios->rx), GPIO_CFG_FUNC(gpios->func) |
-		      GPIO_CFG_DRV_STRENGTH_MA(8));
+	mmio_write_32(TLMM_GPIO_CFG(gpios->tx),
+		      GPIO_CFG_FUNC(gpios->func) | GPIO_CFG_DRV_STRENGTH_MA(8));
+	mmio_write_32(TLMM_GPIO_CFG(gpios->rx),
+		      GPIO_CFG_FUNC(gpios->func) | GPIO_CFG_DRV_STRENGTH_MA(8));
 
 	/* Enable AHB clock */
 	mmio_setbits_32(GCC_APCS_CLOCK_BRANCH_ENA_VOTE, BLSP1_AHB_CLK_ENA);
@@ -94,15 +97,15 @@ void msm8916_early_platform_setup(void)
 	if (QTI_RUNTIME_UART) {
 		/* Mark UART as runtime usable */
 		console_set_scope(&console, CONSOLE_FLAG_BOOT |
-				  CONSOLE_FLAG_RUNTIME | CONSOLE_FLAG_CRASH);
+						    CONSOLE_FLAG_RUNTIME |
+						    CONSOLE_FLAG_CRASH);
 	}
 }
 
 void msm8916_plat_arch_setup(uintptr_t base, size_t size)
 {
 	mmap_add_region(base, base, size, MT_RW_DATA | MT_SECURE);
-	mmap_add_region(BL_CODE_BASE, BL_CODE_BASE,
-			BL_CODE_END - BL_CODE_BASE,
+	mmap_add_region(BL_CODE_BASE, BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE,
 			MT_CODE | MT_SECURE);
 	mmap_add_region(BL_RO_DATA_BASE, BL_RO_DATA_BASE,
 			BL_RO_DATA_END - BL_RO_DATA_BASE,

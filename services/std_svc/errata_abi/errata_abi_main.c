@@ -1,17 +1,19 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
-#include "cpu_errata_info.h"
+
 #include <lib/cpus/cpu_ops.h>
 #include <lib/cpus/errata.h>
 #include <lib/smccc.h>
 #include <lib/utils_def.h>
 #include <services/errata_abi_svc.h>
 #include <smccc_helpers.h>
+
+#include "cpu_errata_info.h"
 
 /*
  * Global pointer that points to the specific
@@ -142,15 +144,16 @@ static int32_t non_arm_interconnect_errata(uint32_t errata_id, long rev_var)
 		 * If the cpu partnumber in the cpu list, matches the midr
 		 * part number, check to see if the errata ID matches
 		 */
-		if (EXTRACT_PARTNUM(midr_val) == EXTRACT_PARTNUM(cpu_ptr->cpu_midr)) {
-
+		if (EXTRACT_PARTNUM(midr_val) ==
+		    EXTRACT_PARTNUM(cpu_ptr->cpu_midr)) {
 			struct em_cpu *ptr = NULL;
 
 			for (int j = 0; j < MAX_PLAT_CPU_ERRATA_ENTRIES; j++) {
 				ptr = &cpu_ptr->cpu_errata_list[j];
 				assert(ptr != NULL);
 				if (errata_id == ptr->em_errata_id) {
-					if (RXPX_RANGE(rev_var, ptr->em_rxpx_lo, ptr->em_rxpx_hi)) {
+					if (RXPX_RANGE(rev_var, ptr->em_rxpx_lo,
+						       ptr->em_rxpx_hi)) {
 						ret_val = EM_AFFECTED;
 						break;
 					}
@@ -215,44 +218,42 @@ int32_t verify_errata_implemented(uint32_t errata_id, uint32_t forward_flag)
 /* Predicate indicating that a function id is part of EM_ABI */
 bool is_errata_fid(uint32_t smc_fid)
 {
-	return ((smc_fid == ARM_EM_VERSION) ||
-		(smc_fid == ARM_EM_FEATURES) ||
+	return ((smc_fid == ARM_EM_VERSION) || (smc_fid == ARM_EM_FEATURES) ||
 		(smc_fid == ARM_EM_CPU_ERRATUM_FEATURES));
-
 }
 
 bool validate_spsr_mode(void)
 {
 	/* In AArch64, if the caller is EL1, return true */
 
-	#if __aarch64__
-		if (GET_EL(read_spsr_el3()) == MODE_EL1) {
-			return true;
-		}
-		return false;
-	#else
+#if __aarch64__
+	if (GET_EL(read_spsr_el3()) == MODE_EL1) {
+		return true;
+	}
+	return false;
+#else
 
 	/* In AArch32, if in system/svc mode, return true */
-		uint8_t read_el_state = GET_M32(read_spsr());
+	uint8_t read_el_state = GET_M32(read_spsr());
 
-		if ((read_el_state == (MODE32_svc)) || (read_el_state == MODE32_sys)) {
-			return true;
-		}
-		return false;
-	#endif /* __aarch64__ */
+	if ((read_el_state == (MODE32_svc)) || (read_el_state == MODE32_sys)) {
+		return true;
+	}
+	return false;
+#endif /* __aarch64__ */
 }
 
 uintptr_t errata_abi_smc_handler(uint32_t smc_fid, u_register_t x1,
-				u_register_t x2, u_register_t x3, u_register_t x4,
-				void *cookie, void *handle, u_register_t flags)
+				 u_register_t x2, u_register_t x3,
+				 u_register_t x4, void *cookie, void *handle,
+				 u_register_t flags)
 {
 	int32_t ret_id = EM_UNKNOWN_ERRATUM;
 
 	switch (smc_fid) {
 	case ARM_EM_VERSION:
-		SMC_RET1(handle, MAKE_SMCCC_VERSION(
-			EM_VERSION_MAJOR, EM_VERSION_MINOR
-		));
+		SMC_RET1(handle, MAKE_SMCCC_VERSION(EM_VERSION_MAJOR,
+						    EM_VERSION_MINOR));
 		break; /* unreachable */
 	case ARM_EM_FEATURES:
 		if (is_errata_fid((uint32_t)x1)) {
@@ -274,11 +275,10 @@ uintptr_t errata_abi_smc_handler(uint32_t smc_fid, u_register_t x1,
 		ret_id = verify_errata_implemented((uint32_t)x1, (uint32_t)x2);
 		SMC_RET1(handle, ret_id);
 		break; /* unreachable */
-	default:
-		{
-		   WARN("Unimplemented Errata ABI Service Call: 0x%x\n", smc_fid);
-		   SMC_RET1(handle, EM_UNKNOWN_ERRATUM);
-		   break; /* unreachable */
-		}
+	default: {
+		WARN("Unimplemented Errata ABI Service Call: 0x%x\n", smc_fid);
+		SMC_RET1(handle, EM_UNKNOWN_ERRATUM);
+		break; /* unreachable */
+	}
 	}
 }

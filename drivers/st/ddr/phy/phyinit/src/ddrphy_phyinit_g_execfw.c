@@ -4,13 +4,11 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-
-#include <ddrphy_phyinit.h>
-
-#include <lib/mmio.h>
-
 #include <platform_def.h>
+
+#include <common/debug.h>
+#include <ddrphy_phyinit.h>
+#include <lib/mmio.h>
 
 /*
  * Execute the Training Firmware
@@ -39,15 +37,20 @@ int ddrphy_phyinit_g_execfw(void)
 	 * Then rewrite the CSR so that only the StallToMicro remains set (all other fields should
 	 * be zero).
 	 */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICROCONTMUXSEL_ADDR))),
 		      CSR_STALLTOMICRO_MASK);
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICRORESET_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICRORESET_ADDR))),
 		      CSR_RESETTOMICRO_MASK | CSR_STALLTOMICRO_MASK);
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICRORESET_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICRORESET_ADDR))),
 		      CSR_STALLTOMICRO_MASK);
 
 	/* 2. Begin execution of the training firmware by setting the MicroReset CSR to 0 */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICRORESET_ADDR))), 0x0U);
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICRORESET_ADDR))),
+		      0x0U);
 
 	/*
 	 * 3. Wait for the training firmware to complete by following the procedure
@@ -59,7 +62,8 @@ int ddrphy_phyinit_g_execfw(void)
 	}
 
 	/* 4. Halt the microcontroller */
-	mmio_write_16((uintptr_t)(DDRPHYC_BASE + (4U * (TAPBONLY | CSR_MICRORESET_ADDR))),
+	mmio_write_16((uintptr_t)(DDRPHYC_BASE +
+				  (4U * (TAPBONLY | CSR_MICRORESET_ADDR))),
 		      CSR_STALLTOMICRO_MASK);
 
 	return 0;

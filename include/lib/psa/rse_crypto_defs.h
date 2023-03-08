@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,14 +12,14 @@
 #include "psa/crypto_types.h"
 
 /* Value identifying random number generating API */
-#define RSE_CRYPTO_GENERATE_RANDOM_SID		(uint16_t)(0x100)
+#define RSE_CRYPTO_GENERATE_RANDOM_SID (uint16_t)(0x100)
 
 /*
  * Value identifying export public key function API, used to dispatch the request
  * to the corresponding API implementation in the Crypto service backend.
  *
  */
-#define RSE_CRYPTO_EXPORT_PUBLIC_KEY_SID	(uint16_t)(0x206)
+#define RSE_CRYPTO_EXPORT_PUBLIC_KEY_SID (uint16_t)(0x206)
 
 /*
  * The persistent key identifiers for RSE builtin keys.
@@ -44,17 +44,17 @@ struct rse_crypto_aead_pack_input {
  * Structure used to pack non-pointer types in a call to PSA Crypto APIs
  */
 struct rse_crypto_pack_iovec {
-	psa_key_id_t key_id;		/* !< Key id */
-	psa_algorithm_t alg;		/* !< Algorithm */
-	uint32_t op_handle;		/*
+	psa_key_id_t key_id; /* !< Key id */
+	psa_algorithm_t alg; /* !< Algorithm */
+	uint32_t op_handle; /*
 					 * !< Frontend context handle
 					 * associated to a multipart operation
 					 */
-	uint32_t ad_length;		/*
+	uint32_t ad_length; /*
 					 * !< Additional Data length for
 					 *    multipart AEAD
 					 */
-	uint32_t plaintext_length;	/*
+	uint32_t plaintext_length; /*
 					 * !< Plaintext length for multipart
 					 *    AEAD
 					 */
@@ -64,15 +64,15 @@ struct rse_crypto_pack_iovec {
 						    *    inputs
 						    */
 
-	uint16_t function_id;	/*
+	uint16_t function_id; /*
 				 * !< Used to identify the function in the
 				 *    API dispatcher to the service backend
 				 *    See rse_crypto_func_sid for detail
 				 */
-	uint16_t step;		/* !< Key derivation step */
+	uint16_t step; /* !< Key derivation step */
 	union {
-		size_t capacity;	/* !< Key derivation capacity */
-		uint64_t value;		/*
+		size_t capacity; /* !< Key derivation capacity */
+		uint64_t value; /*
 					 * !< Key derivation integer for
 					 *    update
 					 */

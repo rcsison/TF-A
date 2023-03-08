@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 
+#include <plat/common/platform.h>
 #include <platform_def.h>
 
 #include <common/debug.h>
@@ -18,17 +19,15 @@
 #include <drivers/auth/img_parser_mod.h>
 #include <drivers/fwu/fwu.h>
 #include <lib/fconf/fconf_tbbr_getter.h>
-#include <plat/common/platform.h>
-
 #include <tools_share/zero_oid.h>
 
 /* ASN.1 tags */
-#define ASN1_INTEGER                 0x02
+#define ASN1_INTEGER 0x02
 
 #pragma weak plat_set_nv_ctr2
 
 static int cmp_auth_param_type_desc(const auth_param_type_desc_t *a,
-		const auth_param_type_desc_t *b)
+				    const auth_param_type_desc_t *b)
 {
 	if ((a->type == b->type) && (a->cookie == b->cookie)) {
 		return 0;
@@ -41,17 +40,18 @@ static int cmp_auth_param_type_desc(const auth_param_type_desc_t *a,
  * information extracted from the parent image after its authentication.
  */
 static int auth_get_param(const auth_param_type_desc_t *param_type_desc,
-			  const auth_img_desc_t *img_desc,
-			  void **param, unsigned int *len)
+			  const auth_img_desc_t *img_desc, void **param,
+			  unsigned int *len)
 {
 	int i;
 
 	if (img_desc->authenticated_data == NULL)
 		return 1;
 
-	for (i = 0 ; i < COT_MAX_VERIFIED_PARAMS ; i++) {
-		if (0 == cmp_auth_param_type_desc(param_type_desc,
-				img_desc->authenticated_data[i].type_desc)) {
+	for (i = 0; i < COT_MAX_VERIFIED_PARAMS; i++) {
+		if (0 == cmp_auth_param_type_desc(
+				 param_type_desc,
+				 img_desc->authenticated_data[i].type_desc)) {
 			*param = img_desc->authenticated_data[i].data.ptr;
 			*len = img_desc->authenticated_data[i].data.len;
 			return 0;
@@ -87,8 +87,8 @@ static int auth_get_param(const auth_param_type_desc_t *param_type_desc,
  *   0 = success, Otherwise = error
  */
 static int auth_hash(const auth_method_param_hash_t *param,
-		     const auth_img_desc_t *img_desc,
-		     void *img, unsigned int img_len)
+		     const auth_img_desc_t *img_desc, void *img,
+		     unsigned int img_len)
 {
 	void *data_ptr, *hash_der_ptr;
 	unsigned int data_len, hash_der_len;
@@ -96,29 +96,29 @@ static int auth_hash(const auth_method_param_hash_t *param,
 
 	/* Get the hash from the parent image. This hash will be DER encoded
 	 * and contain the hash algorithm */
-	rc = auth_get_param(param->hash, img_desc->parent,
-			&hash_der_ptr, &hash_der_len);
+	rc = auth_get_param(param->hash, img_desc->parent, &hash_der_ptr,
+			    &hash_der_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
 	/* Get the data to be hashed from the current image */
-	rc = img_parser_get_auth_param(img_desc->img_type, param->data,
-			img, img_len, &data_ptr, &data_len);
+	rc = img_parser_get_auth_param(img_desc->img_type, param->data, img,
+				       img_len, &data_ptr, &data_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
 	/* Ask the crypto module to verify this hash */
-	rc = crypto_mod_verify_hash(data_ptr, data_len,
-				    hash_der_ptr, hash_der_len);
+	rc = crypto_mod_verify_hash(data_ptr, data_len, hash_der_ptr,
+				    hash_der_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
@@ -153,38 +153,40 @@ static int auth_hash(const auth_method_param_hash_t *param,
  * Return: 0 = success, Otherwise = error
  */
 static int auth_signature(const auth_method_param_sig_t *param,
-			  const auth_img_desc_t *img_desc,
-			  void *img, unsigned int img_len)
+			  const auth_img_desc_t *img_desc, void *img,
+			  unsigned int img_len)
 {
-	void *data_ptr, *pk_ptr, *cnv_pk_ptr, *pk_plat_ptr, *sig_ptr, *sig_alg_ptr, *pk_oid;
-	unsigned int data_len, pk_len, cnv_pk_len, pk_plat_len, sig_len, sig_alg_len;
+	void *data_ptr, *pk_ptr, *cnv_pk_ptr, *pk_plat_ptr, *sig_ptr,
+		*sig_alg_ptr, *pk_oid;
+	unsigned int data_len, pk_len, cnv_pk_len, pk_plat_len, sig_len,
+		sig_alg_len;
 	unsigned int flags = 0;
 	int rc;
 
 	/* Get the data to be signed from current image */
-	rc = img_parser_get_auth_param(img_desc->img_type, param->data,
-			img, img_len, &data_ptr, &data_len);
+	rc = img_parser_get_auth_param(img_desc->img_type, param->data, img,
+				       img_len, &data_ptr, &data_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
 	/* Get the signature from current image */
-	rc = img_parser_get_auth_param(img_desc->img_type, param->sig,
-			img, img_len, &sig_ptr, &sig_len);
+	rc = img_parser_get_auth_param(img_desc->img_type, param->sig, img,
+				       img_len, &sig_ptr, &sig_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
 	/* Get the signature algorithm from current image */
-	rc = img_parser_get_auth_param(img_desc->img_type, param->alg,
-			img, img_len, &sig_alg_ptr, &sig_alg_len);
+	rc = img_parser_get_auth_param(img_desc->img_type, param->alg, img,
+				       img_len, &sig_alg_ptr, &sig_alg_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
@@ -192,8 +194,8 @@ static int auth_signature(const auth_method_param_sig_t *param,
 	 * the certificate has been signed with the ROTPK, so we have to get
 	 * the PK from the platform */
 	if (img_desc->parent != NULL) {
-		rc = auth_get_param(param->pk, img_desc->parent,
-				&pk_ptr, &pk_len);
+		rc = auth_get_param(param->pk, img_desc->parent, &pk_ptr,
+				    &pk_len);
 		if (rc != 0) {
 			VERBOSE("[TBB] %s():%d failed with error code %d.\n",
 				__func__, __LINE__, rc);
@@ -215,9 +217,8 @@ static int auth_signature(const auth_method_param_sig_t *param,
 		assert(is_rotpk_flags_valid(flags));
 
 		/* Also retrieve the key from the image. */
-		rc = img_parser_get_auth_param(img_desc->img_type,
-					       param->pk, img, img_len,
-					       &pk_ptr, &pk_len);
+		rc = img_parser_get_auth_param(img_desc->img_type, param->pk,
+					       img, img_len, &pk_ptr, &pk_len);
 		if (rc != 0) {
 			VERBOSE("[TBB] %s():%d failed with error code %d.\n",
 				__func__, __LINE__, rc);
@@ -234,13 +235,14 @@ static int auth_signature(const auth_method_param_sig_t *param,
 		 */
 		if ((flags & ROTPK_NOT_DEPLOYED) != 0U) {
 			NOTICE("ROTPK is not deployed on platform. "
-				"Skipping ROTPK verification.\n");
+			       "Skipping ROTPK verification.\n");
 		} else if ((flags & ROTPK_IS_HASH) != 0U) {
 			/*
 			 * platform may store the hash of a prefixed,
 			 * suffixed or modified pk
 			 */
-			rc = crypto_mod_convert_pk(pk_ptr, pk_len, &cnv_pk_ptr, &cnv_pk_len);
+			rc = crypto_mod_convert_pk(pk_ptr, pk_len, &cnv_pk_ptr,
+						   &cnv_pk_len);
 			if (rc != 0) {
 				VERBOSE("[TBB] %s():%d failed with error code %d.\n",
 					__func__, __LINE__, rc);
@@ -289,13 +291,12 @@ static int auth_signature(const auth_method_param_sig_t *param,
 	}
 
 	/* Ask the crypto module to verify the signature */
-	rc = crypto_mod_verify_signature(data_ptr, data_len,
-					 sig_ptr, sig_len,
-					 sig_alg_ptr, sig_alg_len,
-					 pk_ptr, pk_len);
+	rc = crypto_mod_verify_signature(data_ptr, data_len, sig_ptr, sig_len,
+					 sig_alg_ptr, sig_alg_len, pk_ptr,
+					 pk_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
@@ -318,9 +319,8 @@ static int auth_signature(const auth_method_param_sig_t *param,
  * need_nv_ctr_upgrade = 1 -> platform NV counter upgrade is needed
  */
 static int auth_nvctr(const auth_method_param_nv_ctr_t *param,
-		      const auth_img_desc_t *img_desc,
-		      void *img, unsigned int img_len,
-		      unsigned int *cert_nv_ctr,
+		      const auth_img_desc_t *img_desc, void *img,
+		      unsigned int img_len, unsigned int *cert_nv_ctr,
 		      bool *need_nv_ctr_upgrade)
 {
 	unsigned char *p;
@@ -334,8 +334,8 @@ static int auth_nvctr(const auth_method_param_nv_ctr_t *param,
 	rc = img_parser_get_auth_param(img_desc->img_type, param->cert_nv_ctr,
 				       img, img_len, &data_ptr, &data_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
@@ -377,8 +377,8 @@ static int auth_nvctr(const auth_method_param_nv_ctr_t *param,
 	/* Get the counter from the platform */
 	rc = plat_get_nv_ctr(param->plat_nv_ctr->cookie, &plat_nv_ctr);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
@@ -401,7 +401,7 @@ static int auth_nvctr(const auth_method_param_nv_ctr_t *param,
 }
 
 int plat_set_nv_ctr2(void *cookie, const auth_img_desc_t *img_desc __unused,
-		unsigned int nv_ctr)
+		     unsigned int nv_ctr)
 {
 	return plat_set_nv_ctr(cookie, nv_ctr);
 }
@@ -453,8 +453,7 @@ void auth_mod_init(void)
  *
  * Return: 0 = success, Otherwise = error
  */
-int auth_mod_verify_img(unsigned int img_id,
-			void *img_ptr,
+int auth_mod_verify_img(unsigned int img_id, void *img_ptr,
 			unsigned int img_len)
 {
 	const auth_img_desc_t *img_desc = NULL;
@@ -474,8 +473,8 @@ int auth_mod_verify_img(unsigned int img_id,
 	/* Ask the parser to check the image integrity */
 	rc = img_parser_check_integrity(img_desc->img_type, img_ptr, img_len);
 	if (rc != 0) {
-		VERBOSE("[TBB] %s():%d failed with error code %d.\n",
-			__func__, __LINE__, rc);
+		VERBOSE("[TBB] %s():%d failed with error code %d.\n", __func__,
+			__LINE__, rc);
 		return rc;
 	}
 
@@ -483,26 +482,26 @@ int auth_mod_verify_img(unsigned int img_id,
 	 * descriptor. */
 	if (img_desc->img_auth_methods == NULL)
 		return 1;
-	for (i = 0 ; i < AUTH_METHOD_NUM ; i++) {
+	for (i = 0; i < AUTH_METHOD_NUM; i++) {
 		auth_method = &img_desc->img_auth_methods[i];
 		switch (auth_method->type) {
 		case AUTH_METHOD_NONE:
 			rc = 0;
 			break;
 		case AUTH_METHOD_HASH:
-			rc = auth_hash(&auth_method->param.hash,
-					img_desc, img_ptr, img_len);
+			rc = auth_hash(&auth_method->param.hash, img_desc,
+				       img_ptr, img_len);
 			break;
 		case AUTH_METHOD_SIG:
-			rc = auth_signature(&auth_method->param.sig,
-					img_desc, img_ptr, img_len);
+			rc = auth_signature(&auth_method->param.sig, img_desc,
+					    img_ptr, img_len);
 			sig_auth_done = true;
 			break;
 		case AUTH_METHOD_NV_CTR:
 			nv_ctr_param = &auth_method->param.nv_ctr;
-			rc = auth_nvctr(nv_ctr_param,
-					img_desc, img_ptr, img_len,
-					&cert_nv_ctr, &need_nv_ctr_upgrade);
+			rc = auth_nvctr(nv_ctr_param, img_desc, img_ptr,
+					img_len, &cert_nv_ctr,
+					&need_nv_ctr_upgrade);
 			break;
 		default:
 			/* Unknown authentication method */
@@ -533,15 +532,16 @@ int auth_mod_verify_img(unsigned int img_id,
 	/* Extract the parameters indicated in the image descriptor to
 	 * authenticate the children images. */
 	if (img_desc->authenticated_data != NULL) {
-		for (i = 0 ; i < COT_MAX_VERIFIED_PARAMS ; i++) {
+		for (i = 0; i < COT_MAX_VERIFIED_PARAMS; i++) {
 			if (img_desc->authenticated_data[i].type_desc == NULL) {
 				continue;
 			}
 
 			/* Get the parameter from the image parser module */
-			rc = img_parser_get_auth_param(img_desc->img_type,
-					img_desc->authenticated_data[i].type_desc,
-					img_ptr, img_len, &param_ptr, &param_len);
+			rc = img_parser_get_auth_param(
+				img_desc->img_type,
+				img_desc->authenticated_data[i].type_desc,
+				img_ptr, img_len, &param_ptr, &param_len);
 			if (rc != 0) {
 				VERBOSE("[TBB] %s():%d failed with error code %d.\n",
 					__func__, __LINE__, rc);
@@ -549,13 +549,14 @@ int auth_mod_verify_img(unsigned int img_id,
 			}
 
 			/* Check parameter size */
-			if (param_len > img_desc->authenticated_data[i].data.len) {
+			if (param_len >
+			    img_desc->authenticated_data[i].data.len) {
 				return 1;
 			}
 
 			/* Copy the parameter for later use */
 			memcpy((void *)img_desc->authenticated_data[i].data.ptr,
-					(void *)param_ptr, param_len);
+			       (void *)param_ptr, param_len);
 
 			/*
 			 * If this is a public key then measure and publicise

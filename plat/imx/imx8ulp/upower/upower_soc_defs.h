@@ -21,48 +21,48 @@
 
 #include "upower_defs.h"
 
-#define UPWR_MU_MSG_SIZE            (2U) /* words */
+#define UPWR_MU_MSG_SIZE (2U) /* words */
 
 #ifdef NUM_PMC_SWT_WORDS
-#define UPWR_PMC_SWT_WORDS          NUM_PMC_SWT_WORDS
+#define UPWR_PMC_SWT_WORDS NUM_PMC_SWT_WORDS
 #endif
 
 #ifdef NUM_PMC_RAM_WORDS
-#define UPWR_PMC_MEM_WORDS          NUM_PMC_RAM_WORDS
+#define UPWR_PMC_MEM_WORDS NUM_PMC_RAM_WORDS
 #endif
 
 #ifndef UPWR_DRAM_SHARED_BASE_ADDR
-#define UPWR_DRAM_SHARED_BASE_ADDR      (0x28330000U)
+#define UPWR_DRAM_SHARED_BASE_ADDR (0x28330000U)
 #endif
 
 #ifndef UPWR_DRAM_SHARED_SIZE
-#define UPWR_DRAM_SHARED_SIZE           (2048U)
+#define UPWR_DRAM_SHARED_SIZE (2048U)
 #endif
 
-#define UPWR_DRAM_SHARED_ENDPLUS        (UPWR_DRAM_SHARED_BASE_ADDR+\
-					 UPWR_DRAM_SHARED_SIZE)
+#define UPWR_DRAM_SHARED_ENDPLUS \
+	(UPWR_DRAM_SHARED_BASE_ADDR + UPWR_DRAM_SHARED_SIZE)
 
 #ifndef UPWR_API_BUFFER_BASE
-#define UPWR_API_BUFFER_BASE            (0x28330600U)
+#define UPWR_API_BUFFER_BASE (0x28330600U)
 #endif
 
 #ifndef UPWR_API_BUFFER_ENDPLUS
-#define UPWR_API_BUFFER_ENDPLUS         (UPWR_DRAM_SHARED_ENDPLUS - 64U)
+#define UPWR_API_BUFFER_ENDPLUS (UPWR_DRAM_SHARED_ENDPLUS - 64U)
 #endif
 
 #ifndef UPWR_PMC_SWT_WORDS
-#define UPWR_PMC_SWT_WORDS              (1U)
+#define UPWR_PMC_SWT_WORDS (1U)
 #endif
 
 #ifndef UPWR_PMC_MEM_WORDS
-#define UPWR_PMC_MEM_WORDS              (2U)
+#define UPWR_PMC_MEM_WORDS (2U)
 #endif
 
-#define UPWR_OSC_HI_FREQ               (64U) // MHz
-#define UPWR_OSC_LO_FREQ               (16U) // MHz
+#define UPWR_OSC_HI_FREQ (64U) // MHz
+#define UPWR_OSC_LO_FREQ (16U) // MHz
 
 #ifndef UPWR_I2C_FREQ
-#define UPWR_I2C_FREQ                  (UPWR_OSC_HI_FREQ * 1000000U)
+#define UPWR_I2C_FREQ (UPWR_OSC_HI_FREQ * 1000000U)
 #endif
 
 /*
@@ -123,51 +123,59 @@ typedef struct {
 	uint32_t rail : 16U;
 } upwr_pwm_dom_pmic_rail_args;
 
-#define UPWR_FILL_DOMBIAS_ARGS(dom, bias, args)           \
-do {                                                      \
-	(args).B.domapply = (args).B.avdapply = 0U;            \
-	switch ((bias)->apply) {                            \
-	case BIAS_APPLY_RTD_AVD:                  \
-		(args).B.avdapply = 1U;              \
-	/* fall through */                        \
-	case BIAS_APPLY_RTD:                      \
-		(dom) = (uint32_t)RTD_DOMAIN;       \
-		(args).B.domapply = 1U;              \
-		break;                            \
-	case BIAS_APPLY_APD_AVD:                  \
-		(args).B.avdapply = 1U;              \
-	/* fall through */                      \
-	case BIAS_APPLY_APD:                      \
-		(dom) = (uint32_t)APD_DOMAIN;       \
-		(args).B.domapply = 1U;              \
-		break;                            \
-	case BIAS_APPLY_AVD:                      \
-		(args).B.avdapply = 1U;              \
-		break;                            \
-	default:                              \
-		break;                            \
-	}                                                 \
-	(args).B.dommode = (uint32_t)((bias)->dommode);         \
-	(args).B.avdmode = (uint32_t)((bias)->avdmode);         \
-	uint32_t sat = UPWR_BIAS2MILIV((1UL << UPWR_DOMBIAS_RBB_BITS) - 1UL);\
-	(args).B.domrbbn = ((bias)->dombias.rbbn > sat) ? sat : \
-			   UPWR_BIAS_MILIV((bias)->dombias.rbbn); \
-	(args).B.domrbbp = ((bias)->dombias.rbbp > sat) ? sat : \
-			   UPWR_BIAS_MILIV((bias)->dombias.rbbp); \
-	(args).B.avdrbbn = ((bias)->avdbias.rbbn > sat) ? sat : \
-			   UPWR_BIAS_MILIV((bias)->avdbias.rbbn); \
-	(args).B.avdrbbp = ((bias)->avdbias.rbbp > sat) ? sat : \
-			   UPWR_BIAS_MILIV((bias)->avdbias.rbbp); \
-} while (false)
+#define UPWR_FILL_DOMBIAS_ARGS(dom, bias, args)                                \
+	do {                                                                   \
+		(args).B.domapply = (args).B.avdapply = 0U;                    \
+		switch ((bias)->apply) {                                       \
+		case BIAS_APPLY_RTD_AVD:                                       \
+			(args).B.avdapply = 1U;                                \
+		/* fall through */                                             \
+		case BIAS_APPLY_RTD:                                           \
+			(dom) = (uint32_t)RTD_DOMAIN;                          \
+			(args).B.domapply = 1U;                                \
+			break;                                                 \
+		case BIAS_APPLY_APD_AVD:                                       \
+			(args).B.avdapply = 1U;                                \
+		/* fall through */                                             \
+		case BIAS_APPLY_APD:                                           \
+			(dom) = (uint32_t)APD_DOMAIN;                          \
+			(args).B.domapply = 1U;                                \
+			break;                                                 \
+		case BIAS_APPLY_AVD:                                           \
+			(args).B.avdapply = 1U;                                \
+			break;                                                 \
+		default:                                                       \
+			break;                                                 \
+		}                                                              \
+		(args).B.dommode = (uint32_t)((bias)->dommode);                \
+		(args).B.avdmode = (uint32_t)((bias)->avdmode);                \
+		uint32_t sat =                                                 \
+			UPWR_BIAS2MILIV((1UL << UPWR_DOMBIAS_RBB_BITS) - 1UL); \
+		(args).B.domrbbn =                                             \
+			((bias)->dombias.rbbn > sat) ?                         \
+				sat :                                          \
+				UPWR_BIAS_MILIV((bias)->dombias.rbbn);         \
+		(args).B.domrbbp =                                             \
+			((bias)->dombias.rbbp > sat) ?                         \
+				sat :                                          \
+				UPWR_BIAS_MILIV((bias)->dombias.rbbp);         \
+		(args).B.avdrbbn =                                             \
+			((bias)->avdbias.rbbn > sat) ?                         \
+				sat :                                          \
+				UPWR_BIAS_MILIV((bias)->avdbias.rbbn);         \
+		(args).B.avdrbbp =                                             \
+			((bias)->avdbias.rbbp > sat) ?                         \
+				sat :                                          \
+				UPWR_BIAS_MILIV((bias)->avdbias.rbbp);         \
+	} while (false)
 
-#define UPWR_FILL_MEMBIAS_ARGS(bias, args)		\
-do {							\
-	(args).B.en = (bias)->en;			\
-} while (false)
+#define UPWR_FILL_MEMBIAS_ARGS(bias, args) \
+	do {                               \
+		(args).B.en = (bias)->en;  \
+	} while (false)
 
-
-#define UPWR_APD_CORES      (2U)
-#define UPWR_RTD_CORES      (1U)
+#define UPWR_APD_CORES (2U)
+#define UPWR_RTD_CORES (1U)
 
 #define RTD_DOMAIN (0U)
 #define APD_DOMAIN (1U)
@@ -186,13 +194,16 @@ typedef uint32_t soc_domain_t;
  *=========================================================================
  */
 
-#define UPWR_VOLT_MILIV(v) (v)        /* voltage in mV    to argument value */
-#define UPWR_VOLT_MICROV(v)((v) / 1000U) /* voltage in uV    to argument value */
-#define UPWR_BIAS_MILIV(v) (((v) + 49UL) / 50UL)   /* bias voltage(mV) to argument value */
-#define UPWR_BIAS2MILIV(v) ((v) * 50UL)   /* inverse of UPWR_BIAS_MILIV         */
-#define UPWR_FREQ_KHZ(f)   (f)        /* frequency (kHz)  to argument value */
+#define UPWR_VOLT_MILIV(v) (v) /* voltage in mV    to argument value */
+#define UPWR_VOLT_MICROV(v) \
+	((v) / 1000U) /* voltage in uV    to argument value */
+#define UPWR_BIAS_MILIV(v) \
+	(((v) + 49UL) / 50UL) /* bias voltage(mV) to argument value */
+#define UPWR_BIAS2MILIV(v) ((v) * 50UL) /* inverse of UPWR_BIAS_MILIV         */
+#define UPWR_FREQ_KHZ(f) (f) /* frequency (kHz)  to argument value */
 
-#define UPWR_DOMBIAS_MAX_MV      (UPWR_BIAS2MILIV((1U << UPWR_DOMBIAS_RBB_BITS) - 1U))
+#define UPWR_DOMBIAS_MAX_MV \
+	(UPWR_BIAS2MILIV((1U << UPWR_DOMBIAS_RBB_BITS) - 1U))
 
 /**---------------------------------------------------------------
  * EXCEPTION SERVICE GROUP
@@ -242,11 +253,11 @@ typedef union {
  *
  */
 
-#define	UPWR_ALARM_INTERNAL   (0U) /* internal error */
-#define	UPWR_ALARM_EXCEPTION  (1U) /* core exception */
-#define	UPWR_ALARM_SLACK      (2U) /* delay path too slow */
-#define	UPWR_ALARM_VOLTAGE    (3U) /* voltage drop */
-#define	UPWR_ALARM_LAST       UPWR_ALARM_VOLTAGE
+#define UPWR_ALARM_INTERNAL (0U) /* internal error */
+#define UPWR_ALARM_EXCEPTION (1U) /* core exception */
+#define UPWR_ALARM_SLACK (2U) /* delay path too slow */
+#define UPWR_ALARM_VOLTAGE (3U) /* voltage drop */
+#define UPWR_ALARM_LAST UPWR_ALARM_VOLTAGE
 
 typedef uint32_t upwr_alarm_t;
 
@@ -255,25 +266,25 @@ typedef uint32_t upwr_alarm_t;
  */
 
 /* values in mV: */
-#define UPWR_RTD_RBBN_MAX     (1300U) /* max. RTD Reverse Back Bias N-Well */
-#define UPWR_RTD_RBBN_MIN      (100U) /* min. RTD Reverse Back Bias N-Well */
+#define UPWR_RTD_RBBN_MAX (1300U) /* max. RTD Reverse Back Bias N-Well */
+#define UPWR_RTD_RBBN_MIN (100U) /* min. RTD Reverse Back Bias N-Well */
 
-#define UPWR_RTD_RBBP_MAX     (1300U) /* max. RTD Reverse Back Bias P-Well */
-#define UPWR_RTD_RBBP_MIN      (100U) /* min. RTD Reverse Back Bias P-Well */
+#define UPWR_RTD_RBBP_MAX (1300U) /* max. RTD Reverse Back Bias P-Well */
+#define UPWR_RTD_RBBP_MIN (100U) /* min. RTD Reverse Back Bias P-Well */
 
 /* APD bias can only two values (mV): */
-#define UPWR_APD_RBBN_LO      (1000U) /* low  APD Reverse Back Bias N-Well */
-#define UPWR_APD_RBBN_HI      (1300U) /* high APD Reverse Back Bias N-Well */
+#define UPWR_APD_RBBN_LO (1000U) /* low  APD Reverse Back Bias N-Well */
+#define UPWR_APD_RBBN_HI (1300U) /* high APD Reverse Back Bias N-Well */
 
-#define UPWR_APD_RBBP_LO      (1000U) /* low  APD Reverse Back Bias P-Well */
-#define UPWR_APD_RBBP_HI      (1300U) /* high APD Reverse Back Bias P-Well */
+#define UPWR_APD_RBBP_LO (1000U) /* low  APD Reverse Back Bias P-Well */
+#define UPWR_APD_RBBP_HI (1300U) /* high APD Reverse Back Bias P-Well */
 
 /* AVD bias can only two values (mV): */
-#define UPWR_AVD_RBBN_LO      (1000U) /* low  AVD Reverse Back Bias N-Well */
-#define UPWR_AVD_RBBN_HI      (1300U) /* high AVD Reverse Back Bias N-Well */
+#define UPWR_AVD_RBBN_LO (1000U) /* low  AVD Reverse Back Bias N-Well */
+#define UPWR_AVD_RBBN_HI (1300U) /* high AVD Reverse Back Bias N-Well */
 
-#define UPWR_AVD_RBBP_LO      (1000U) /* low  AVD Reverse Back Bias P-Well */
-#define UPWR_AVD_RBBP_HI      (1300U) /* high AVD Reverse Back Bias P-Well */
+#define UPWR_AVD_RBBP_LO (1000U) /* low  AVD Reverse Back Bias P-Well */
+#define UPWR_AVD_RBBP_HI (1300U) /* high AVD Reverse Back Bias P-Well */
 
 /**+
  * upwr_pwm_param()
@@ -586,35 +597,35 @@ typedef enum {
 /* argument struct for service upwr_pwm_chng_dom_bias:
  */
 
-typedef enum {               /* bias modes (both domain and memory): */
-	NBB_BIAS_MODE  = 0,  /* bias disabled */
-	RBB_BIAS_MODE  = 1,  /* reverse back bias enabled */
-	AFBB_BIAS_MODE = 2,  /* asymmetrical forward bias */
-	ARBB_BIAS_MODE = 3   /* asymmetrical reverse bias */
+typedef enum { /* bias modes (both domain and memory): */
+	       NBB_BIAS_MODE = 0, /* bias disabled */
+	       RBB_BIAS_MODE = 1, /* reverse back bias enabled */
+	       AFBB_BIAS_MODE = 2, /* asymmetrical forward bias */
+	       ARBB_BIAS_MODE = 3 /* asymmetrical reverse bias */
 } upwr_bias_mode_t;
 
 /* Domain Bias config (one per domain) */
 
 typedef enum {
-	BIAS_APPLY_RTD,      /* apply to RTD only    */
-	BIAS_APPLY_RTD_AVD,  /* apply to RTD and AVD */
-	BIAS_APPLY_APD,      /* apply to APD only    */
-	BIAS_APPLY_APD_AVD,  /* apply to APD and AVD */
-	BIAS_APPLY_AVD,      /* apply to AVD only    */
-	BIAS_APPLY_COUNT     /* number of apply options */
+	BIAS_APPLY_RTD, /* apply to RTD only    */
+	BIAS_APPLY_RTD_AVD, /* apply to RTD and AVD */
+	BIAS_APPLY_APD, /* apply to APD only    */
+	BIAS_APPLY_APD_AVD, /* apply to APD and AVD */
+	BIAS_APPLY_AVD, /* apply to AVD only    */
+	BIAS_APPLY_COUNT /* number of apply options */
 } upwr_bias_apply_t;
 
 typedef struct {
-	uint16_t rbbn;    /* reverse back bias N well (mV) */
-	uint16_t rbbp;    /* reverse back bias P well (mV) */
+	uint16_t rbbn; /* reverse back bias N well (mV) */
+	uint16_t rbbp; /* reverse back bias P well (mV) */
 } upwr_rbb_t;
 
 struct upwr_dom_bias_cfg_t {
-	upwr_bias_apply_t apply;   /* bias application option  */
-	upwr_bias_mode_t  dommode; /* RTD/APD bias mode config */
-	upwr_bias_mode_t  avdmode; /* AVD     bias mode config */
-	upwr_rbb_t        dombias; /* RTD/APD reverse back bias */
-	upwr_rbb_t        avdbias; /* AVD     reverse back bias */
+	upwr_bias_apply_t apply; /* bias application option  */
+	upwr_bias_mode_t dommode; /* RTD/APD bias mode config */
+	upwr_bias_mode_t avdmode; /* AVD     bias mode config */
+	upwr_rbb_t dombias; /* RTD/APD reverse back bias */
+	upwr_rbb_t avdbias; /* AVD     reverse back bias */
 };
 
 /* bias struct used in power mode config definitions */
@@ -694,21 +705,21 @@ struct upwr_pmc_bias_cfg_t {
 
 /* from msb->lsb: Azure bit, dual boot bit, low power boot bit */
 typedef enum {
-	SOC_BOOT_SINGLE   = 0,
-	SOC_BOOT_LOW_PWR  = 1,
-	SOC_BOOT_DUAL     = 2,
-	SOC_BOOT_AZURE    = 4
+	SOC_BOOT_SINGLE = 0,
+	SOC_BOOT_LOW_PWR = 1,
+	SOC_BOOT_DUAL = 2,
+	SOC_BOOT_AZURE = 4
 } SOC_BOOT_TYPE_T;
 
 #ifdef UPWR_COMP_RAM
 /* Power modes for RTD domain  */
 typedef enum {
 	DPD_RTD_PWR_MODE, /* Real Time Deep Power Down mode */
-	PD_RTD_PWR_MODE,  /* Real Time Power Down mode */
+	PD_RTD_PWR_MODE, /* Real Time Power Down mode */
 	DSL_RTD_PWR_MODE, /* Real Time Domain Deep Sleep Mode */
 	HLD_RTD_PWR_MODE, /* Real Time Domain Hold Mode */
 	SLP_RTD_PWR_MODE, /* Sleep Mode */
-	ADMA_RTD_PWR_MODE,/* Active DMA Mode */
+	ADMA_RTD_PWR_MODE, /* Active DMA Mode */
 	ACT_RTD_PWR_MODE, /* Active Domain Mode */
 	NUM_RTD_PWR_MODES
 } upwr_ps_rtd_pwr_mode_t;
@@ -725,35 +736,35 @@ typedef enum {
 	ACT_PWR_MODE,
 	NUM_PWR_MODES,
 	NUM_APD_PWR_MODES = NUM_PWR_MODES,
-	TRANS_PWR_MODE    = NUM_PWR_MODES,
-	INVALID_PWR_MODE  = TRANS_PWR_MODE + 1
+	TRANS_PWR_MODE = NUM_PWR_MODES,
+	INVALID_PWR_MODE = TRANS_PWR_MODE + 1
 } abs_pwr_mode_t;
 #else /* UPWR_COMP_RAM */
 /* Power modes for RTD domain  */
-#define	DPD_RTD_PWR_MODE   (0U)  /* Real Time Deep Power Down mode */
-#define	PD_RTD_PWR_MODE    (1U)  /* Real Time Power Down mode */
-#define	DSL_RTD_PWR_MODE   (2U)  /* Real Time Domain Deep Sleep Mode */
-#define	HLD_RTD_PWR_MODE   (3U)  /* Real Time Domain Hold Mode */
-#define	SLP_RTD_PWR_MODE   (4U)  /* Sleep Mode */
-#define	ADMA_RTD_PWR_MODE  (5U)  /* Active DMA Mode */
-#define	ACT_RTD_PWR_MODE   (6U)  /* Active Domain Mode */
-#define	NUM_RTD_PWR_MODES  (7U)
+#define DPD_RTD_PWR_MODE (0U) /* Real Time Deep Power Down mode */
+#define PD_RTD_PWR_MODE (1U) /* Real Time Power Down mode */
+#define DSL_RTD_PWR_MODE (2U) /* Real Time Domain Deep Sleep Mode */
+#define HLD_RTD_PWR_MODE (3U) /* Real Time Domain Hold Mode */
+#define SLP_RTD_PWR_MODE (4U) /* Sleep Mode */
+#define ADMA_RTD_PWR_MODE (5U) /* Active DMA Mode */
+#define ACT_RTD_PWR_MODE (6U) /* Active Domain Mode */
+#define NUM_RTD_PWR_MODES (7U)
 
 typedef uint32_t upwr_ps_rtd_pwr_mode_t;
 
 /* Abstract power modes */
-#define	DPD_PWR_MODE       (0U)
-#define	PD_PWR_MODE        (1U)
-#define	PACT_PWR_MODE      (2U)
-#define	DSL_PWR_MODE       (3U)
-#define	HLD_PWR_MODE       (4U)
-#define	SLP_PWR_MODE       (5U)
-#define	ADMA_PWR_MODE      (6U)
-#define	ACT_PWR_MODE       (7U)
-#define	NUM_PWR_MODES      (8U)
-#define	NUM_APD_PWR_MODES NUM_PWR_MODES
-#define	TRANS_PWR_MODE    NUM_PWR_MODES
-#define	INVALID_PWR_MODE  (TRANS_PWR_MODE + 1U)
+#define DPD_PWR_MODE (0U)
+#define PD_PWR_MODE (1U)
+#define PACT_PWR_MODE (2U)
+#define DSL_PWR_MODE (3U)
+#define HLD_PWR_MODE (4U)
+#define SLP_PWR_MODE (5U)
+#define ADMA_PWR_MODE (6U)
+#define ACT_PWR_MODE (7U)
+#define NUM_PWR_MODES (8U)
+#define NUM_APD_PWR_MODES NUM_PWR_MODES
+#define TRANS_PWR_MODE NUM_PWR_MODES
+#define INVALID_PWR_MODE (TRANS_PWR_MODE + 1U)
 
 typedef uint32_t abs_pwr_mode_t;
 #endif /* UPWR_COMP_RAM */
@@ -791,19 +802,19 @@ struct upwr_powersys_cfg_t {
  *=*************************************************************************/
 /* Config pmc PADs */
 struct upwr_pmc_pad_cfg_t {
-	uint32_t pad_close;   /* PMC PAD close config */
-	uint32_t pad_reset;   /* PMC PAD reset config */
+	uint32_t pad_close; /* PMC PAD close config */
+	uint32_t pad_reset; /* PMC PAD reset config */
 	uint32_t pad_tqsleep; /* PMC PAD TQ Sleep config */
 };
 
 /* Config regulator (internal and external) */
 struct upwr_reg_cfg_t {
-	uint32_t volt;  /* Regulator voltage config */
-	uint32_t mode;  /* Regulator mode config */
+	uint32_t volt; /* Regulator voltage config */
+	uint32_t mode; /* Regulator mode config */
 };
 
 /* Config pmc monitors */
-struct  upwr_pmc_mon_cfg_t {
+struct upwr_pmc_mon_cfg_t {
 	uint32_t mon_hvd_en; /* PMC mon HVD */
 	uint32_t mon_lvd_en; /* PMC mon LVD */
 	uint32_t mon_lvdlvl; /* PMC mon LVDLVL */
@@ -829,20 +840,20 @@ struct upwr_pmic_cfg_t {
 typedef uint32_t offs_t;
 
 struct ps_apd_pwr_mode_cfg_t {
-	#ifdef UPWR_SIMULATOR_ONLY
+#ifdef UPWR_SIMULATOR_ONLY
 	struct upwr_switch_board_t *swt_board_offs;
 	struct upwr_mem_switches_t *swt_mem_offs;
-	#else
+#else
 	offs_t swt_board_offs;
 	offs_t swt_mem_offs;
-	#endif
+#endif
 	struct upwr_pmic_cfg_t pmic_cfg;
 	struct upwr_pmc_pad_cfg_t pad_cfg;
 	struct upwr_pmc_bias_cfg_t bias_cfg;
 };
 
 /* Get the pointer to swt config */
-static inline struct upwr_switch_board_t*
+static inline struct upwr_switch_board_t *
 get_apd_swt_cfg(volatile struct ps_apd_pwr_mode_cfg_t *cfg)
 {
 	char *ptr;
@@ -853,7 +864,7 @@ get_apd_swt_cfg(volatile struct ps_apd_pwr_mode_cfg_t *cfg)
 }
 
 /* Get the pointer to mem config */
-static inline struct upwr_mem_switches_t*
+static inline struct upwr_mem_switches_t *
 get_apd_mem_cfg(volatile struct ps_apd_pwr_mode_cfg_t *cfg)
 {
 	char *ptr;
@@ -872,21 +883,21 @@ typedef uint32_t swt_board_ptr_t;
 typedef uint32_t swt_mem_ptr_t;
 
 struct upwr_power_mode_cfg_t {
-	#ifdef UPWR_SIMULATOR_ONLY
+#ifdef UPWR_SIMULATOR_ONLY
 	struct upwr_switch_board_t *swt_board; /* Swt board for mem. */
-	struct upwr_mem_switches_t *swt_mem;   /* Swt to mem. arrays, perif */
-	#else
-	#ifdef __LP64__
+	struct upwr_mem_switches_t *swt_mem; /* Swt to mem. arrays, perif */
+#else
+#ifdef __LP64__
 	uint32_t swt_board;
 	uint32_t swt_mem;
-	#else
+#else
 	struct upwr_switch_board_t *swt_board; /* Swt board for mem. */
-	struct upwr_mem_switches_t *swt_mem;   /* Swt to mem. arrays, perif */
-	#endif
-	#endif
+	struct upwr_mem_switches_t *swt_mem; /* Swt to mem. arrays, perif */
+#endif
+#endif
 	struct upwr_reg_cfg_t in_reg_cfg; /* internal regulator config*/
-	struct upwr_reg_cfg_t pmic_cfg;  /* external regulator - pmic*/
-	struct upwr_pmc_pad_cfg_t pad_cfg;  /* Pad conf for power trans*/
+	struct upwr_reg_cfg_t pmic_cfg; /* external regulator - pmic*/
+	struct upwr_pmc_pad_cfg_t pad_cfg; /* Pad conf for power trans*/
 	struct upwr_pmc_mon_rtd_cfg_t mon_cfg; /*monitor configuration */
 	struct upwr_pmc_bias_cfg_t bias_cfg; /* Memory/Domain Bias conf */
 	struct upwr_powersys_cfg_t pwrsys_lpm_cfg; /* pwrsys low power config*/
@@ -897,19 +908,19 @@ static inline unsigned int upwr_sizeof_pmode_cfg(uint32_t domain)
 	switch (domain) {
 	case RTD_DOMAIN:
 		return sizeof(struct upwr_power_mode_cfg_t) +
-					(sizeof(struct upwr_switch_board_t)*
-					 UPWR_PMC_SWT_WORDS) +
-					(sizeof(struct upwr_mem_switches_t)*
-					 UPWR_PMC_MEM_WORDS) -
-					2U * (sizeof(void *) - sizeof(swt_board_ptr_t));
+		       (sizeof(struct upwr_switch_board_t) *
+			UPWR_PMC_SWT_WORDS) +
+		       (sizeof(struct upwr_mem_switches_t) *
+			UPWR_PMC_MEM_WORDS) -
+		       2U * (sizeof(void *) - sizeof(swt_board_ptr_t));
 
 		/* fall through */
 	case APD_DOMAIN:
 		return sizeof(struct ps_apd_pwr_mode_cfg_t) +
-					(sizeof(struct upwr_switch_board_t)*
-					 UPWR_PMC_SWT_WORDS) +
-					(sizeof(struct upwr_mem_switches_t)*
-					 UPWR_PMC_MEM_WORDS);
+		       (sizeof(struct upwr_switch_board_t) *
+			UPWR_PMC_SWT_WORDS) +
+		       (sizeof(struct upwr_mem_switches_t) *
+			UPWR_PMC_MEM_WORDS);
 
 		/* fall through */
 	default:
@@ -933,46 +944,50 @@ typedef union upwr_mon_cfg_union_t {
 	volatile uint32_t R;
 	struct {
 		/* Original config, not change */
-		volatile uint32_t rsrv_1          : 8;
+		volatile uint32_t rsrv_1 : 8;
 		/* DOM */
 		volatile uint32_t dom_lvd_irq_ena : 1;
 		volatile uint32_t dom_lvd_rst_ena : 1;
 		volatile uint32_t dom_hvd_irq_ena : 1;
 		volatile uint32_t dom_hvd_rst_ena : 1;
-		volatile uint32_t dom_lvd_lvl     : 4;
-		volatile uint32_t dom_lvd_ena     : 1;
-		volatile uint32_t dom_hvd_ena     : 1;
+		volatile uint32_t dom_lvd_lvl : 4;
+		volatile uint32_t dom_lvd_ena : 1;
+		volatile uint32_t dom_hvd_ena : 1;
 		/* AVD */
 		volatile uint32_t avd_lvd_irq_ena : 1;
 		volatile uint32_t avd_lvd_rst_ena : 1;
 		volatile uint32_t avd_hvd_irq_ena : 1;
 		volatile uint32_t avd_hvd_rst_ena : 1;
-		volatile uint32_t avd_lvd_lvl     : 4;
-		volatile uint32_t avd_lvd_ena     : 1;
-		volatile uint32_t avd_hvd_ena     : 1;
-	}                         B;
+		volatile uint32_t avd_lvd_lvl : 4;
+		volatile uint32_t avd_lvd_ena : 1;
+		volatile uint32_t avd_hvd_ena : 1;
+	} B;
 } upwr_mon_cfg_t;
 
 /* Get the monitor config word from RAM (domaind and AVD) */
 static inline uint32_t get_mon_cfg(uint8_t dom, void *mode_cfg)
 {
 	if (dom == RTD_DOMAIN) {
-		return ((struct ps_rtd_pwr_mode_cfg_t *)mode_cfg)->mon_cfg.mon_hvd_en;
+		return ((struct ps_rtd_pwr_mode_cfg_t *)mode_cfg)
+			->mon_cfg.mon_hvd_en;
 	} else {
-		return ((struct ps_apd_pwr_mode_cfg_t *)mode_cfg)->pad_cfg.pad_tqsleep;
+		return ((struct ps_apd_pwr_mode_cfg_t *)mode_cfg)
+			->pad_cfg.pad_tqsleep;
 	}
 }
 
 /* Set the monitor config word in RAM (domaind and AVD) */
 static inline void set_mon_cfg(uint8_t dom, void *mode_cfg,
-				upwr_mon_cfg_t mon_cfg)
+			       upwr_mon_cfg_t mon_cfg)
 {
 	uint32_t *cfg;
 
 	if (dom == RTD_DOMAIN) {
-		cfg = (uint32_t *)&((struct ps_rtd_pwr_mode_cfg_t *)mode_cfg)->mon_cfg.mon_hvd_en;
+		cfg = (uint32_t *)&((struct ps_rtd_pwr_mode_cfg_t *)mode_cfg)
+			      ->mon_cfg.mon_hvd_en;
 	} else {
-		cfg = (uint32_t *)&((struct ps_apd_pwr_mode_cfg_t *)mode_cfg)->pad_cfg.pad_tqsleep;
+		cfg = (uint32_t *)&((struct ps_apd_pwr_mode_cfg_t *)mode_cfg)
+			      ->pad_cfg.pad_tqsleep;
 	}
 
 	*cfg = mon_cfg.R;
@@ -1015,10 +1030,10 @@ typedef union {
 typedef union {
 	uint32_t R;
 	struct {
-		uint8_t mode;     /* Domain PMIC mode */
-		uint8_t msk;      /* Domain PMIC mode mask */
+		uint8_t mode; /* Domain PMIC mode */
+		uint8_t msk; /* Domain PMIC mode mask */
 		uint8_t avd_mode; /* AVD PMIC mode */
-		uint8_t avd_msk;  /* AVD PMIC mode mask */
+		uint8_t avd_msk; /* AVD PMIC mode mask */
 	} B;
 } pmic_mode_cfg_t;
 
@@ -1048,7 +1063,7 @@ static inline void set_pmic_mode(uint8_t dom, pmic_cfg_t *cfg, uint8_t mode)
 
 static inline uint32_t get_pmic_mode_msk(uint8_t dom, pmic_cfg_t *cfg)
 {
-	pmic_mode_cfg_t   *mode_cfg;
+	pmic_mode_cfg_t *mode_cfg;
 
 	if (dom == RTD_DOMAIN) {
 		mode_cfg = (pmic_mode_cfg_t *)&cfg->RTD.mode;
@@ -1074,8 +1089,7 @@ static inline uint8_t get_avd_pmic_mode_msk(uint8_t dom, pmic_cfg_t *cfg)
 	return get_pmic_mode_cfg(dom, cfg)->B.avd_msk;
 }
 
-static inline void set_avd_pmic_mode_msk(uint8_t dom,
-					 pmic_cfg_t *cfg,
+static inline void set_avd_pmic_mode_msk(uint8_t dom, pmic_cfg_t *cfg,
 					 uint8_t msk)
 {
 	get_pmic_mode_cfg(dom, cfg)->B.avd_msk = msk;
@@ -1084,7 +1098,7 @@ static inline void set_avd_pmic_mode_msk(uint8_t dom,
 struct ps_delay_cfg_t {
 	uint32_t tag : 8U;
 	uint32_t rsv : 8U;
-	uint32_t exitdelay : 16U;   // exit delay in us
+	uint32_t exitdelay : 16U; // exit delay in us
 };
 
 #define PS_DELAY_TAG 0xA5U
@@ -1097,23 +1111,24 @@ typedef struct ps_delay_cfg_t ps_apd_delay_cfgs_t[NUM_APD_PWR_MODES];
 
 typedef struct ps_rtd_pwr_mode_cfg_t ps_rtd_pwr_mode_cfgs_t[NUM_RTD_PWR_MODES];
 typedef struct ps_apd_pwr_mode_cfg_t ps_apd_pwr_mode_cfgs_t[NUM_APD_PWR_MODES];
-typedef struct ps_pmic_reg_data_cfg_t ps_rtd_pmic_reg_data_cfgs_t[MAX_PMIC_REG_COUNT];
-typedef struct ps_pmic_reg_data_cfg_t ps_apd_pmic_reg_data_cfgs_t[MAX_PMIC_REG_COUNT];
+typedef struct ps_pmic_reg_data_cfg_t
+	ps_rtd_pmic_reg_data_cfgs_t[MAX_PMIC_REG_COUNT];
+typedef struct ps_pmic_reg_data_cfg_t
+	ps_apd_pmic_reg_data_cfgs_t[MAX_PMIC_REG_COUNT];
 
 struct ps_pwr_mode_cfg_t {
-	ps_rtd_pwr_mode_cfgs_t  ps_rtd_pwr_mode_cfg;
-	ps_rtd_swt_cfgs_t       ps_rtd_swt_cfg;
-	ps_apd_pwr_mode_cfgs_t  ps_apd_pwr_mode_cfg;
-	ps_apd_swt_cfgs_t       ps_apd_swt_cfg;
+	ps_rtd_pwr_mode_cfgs_t ps_rtd_pwr_mode_cfg;
+	ps_rtd_swt_cfgs_t ps_rtd_swt_cfg;
+	ps_apd_pwr_mode_cfgs_t ps_apd_pwr_mode_cfg;
+	ps_apd_swt_cfgs_t ps_apd_swt_cfg;
 	ps_rtd_pmic_reg_data_cfgs_t ps_rtd_pmic_reg_data_cfg;
 	ps_apd_pmic_reg_data_cfgs_t ps_apd_pmic_reg_data_cfg;
-	ps_rtd_delay_cfgs_t    ps_rtd_delay_cfg;
-	ps_apd_delay_cfgs_t    ps_apd_delay_cfg;
-
+	ps_rtd_delay_cfgs_t ps_rtd_delay_cfg;
+	ps_apd_delay_cfgs_t ps_apd_delay_cfg;
 };
 
-#define UPWR_XCP_MIN_ADDR   (0x28350000U)
-#define UPWR_XCP_MAX_ADDR   (0x2836FFFCU)
+#define UPWR_XCP_MIN_ADDR (0x28350000U)
+#define UPWR_XCP_MAX_ADDR (0x2836FFFCU)
 
 struct upwr_reg_access_t {
 	uint32_t addr;
@@ -1132,13 +1147,13 @@ typedef union {
 typedef union {
 	struct {
 		struct ps_rtd_pwr_mode_cfg_t rtd_struct;
-		struct upwr_switch_board_t   rtd_switch;
-		struct upwr_mem_switches_t   rtd_memory;
+		struct upwr_switch_board_t rtd_switch;
+		struct upwr_mem_switches_t rtd_memory;
 	} rtd_pwr_mode;
 	struct {
 		struct ps_apd_pwr_mode_cfg_t apd_struct;
-		struct upwr_switch_board_t   apd_switch;
-		struct upwr_mem_switches_t   apd_memory;
+		struct upwr_switch_board_t apd_switch;
+		struct upwr_mem_switches_t apd_memory;
 	} apd_pwr_mode;
 } upwr_pwm_union_t;
 

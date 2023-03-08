@@ -5,13 +5,13 @@
  * https://spdx.org/licenses
  */
 
-#include <lib/mmio.h>
+#include <marvell_plat_priv.h>
+#include <plat_marvell.h>
 
 #include <armada_common.h>
 #include <dram_win.h>
 #include <io_addr_dec.h>
-#include <marvell_plat_priv.h>
-#include <plat_marvell.h>
+#include <lib/mmio.h>
 
 /* This routine does MPP initialization */
 static void marvell_bl31_mpp_init(void)

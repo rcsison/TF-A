@@ -5,9 +5,9 @@
  * https://spdx.org/licenses
  */
 
-#include <lib/mmio.h>
-
 #include <plat_marvell.h>
+
+#include <lib/mmio.h>
 
 void marvell_bl1_setup_mpps(void)
 {

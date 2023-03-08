@@ -1,19 +1,19 @@
 /*
- * Copyright (c) 2021-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+
 #include <common/debug.h>
-#include <common/tf_crc32.h>
 #include <common/tbbr/tbbr_img_def.h>
+#include <common/tf_crc32.h>
 #include <drivers/fwu/fwu.h>
 #include <drivers/fwu/fwu_metadata.h>
 #include <drivers/io/io_storage.h>
-
-#include <plat/common/platform.h>
 
 /*
  * Assert that crc_32 is the first member of fwu_metadata structure.
@@ -32,8 +32,8 @@ CASSERT((offsetof(struct fwu_metadata, crc_32) == 0),
 CASSERT((NR_OF_FW_BANKS > 0) && (NR_OF_FW_BANKS <= NR_OF_MAX_FW_BANKS),
 	assert_fwu_num_banks_invalid_value);
 
-#define FWU_METADATA_VERSION		2U
-#define FWU_FW_STORE_DESC_OFFSET	0x20U
+#define FWU_METADATA_VERSION 2U
+#define FWU_FW_STORE_DESC_OFFSET 0x20U
 
 static struct fwu_metadata metadata;
 static bool is_metadata_initialized __unused;
@@ -48,9 +48,9 @@ static int fwu_metadata_crc_check(void)
 {
 	unsigned char *data = (unsigned char *)&metadata;
 
-	uint32_t calc_crc = tf_crc32(0U, data + sizeof(metadata.crc_32),
-				     (sizeof(metadata) -
-				      sizeof(metadata.crc_32)));
+	uint32_t calc_crc =
+		tf_crc32(0U, data + sizeof(metadata.crc_32),
+			 (sizeof(metadata) - sizeof(metadata.crc_32)));
 
 	if (metadata.crc_32 != calc_crc) {
 		return -1;
@@ -130,19 +130,17 @@ static int fwu_metadata_load(unsigned int image_id)
 	assert((image_id == FWU_METADATA_IMAGE_ID) ||
 	       (image_id == BKUP_FWU_METADATA_IMAGE_ID));
 
-	result = plat_fwu_set_metadata_image_source(image_id,
-						    &dev_handle,
+	result = plat_fwu_set_metadata_image_source(image_id, &dev_handle,
 						    &image_spec);
 	if (result != 0) {
-		WARN("Failed to set reference to image id=%u (%i)\n",
-		     image_id, result);
+		WARN("Failed to set reference to image id=%u (%i)\n", image_id,
+		     result);
 		return result;
 	}
 
 	result = io_open(dev_handle, image_spec, &image_handle);
 	if (result != 0) {
-		WARN("Failed to load image id id=%u (%i)\n",
-		     image_id, result);
+		WARN("Failed to load image id id=%u (%i)\n", image_id, result);
 		return result;
 	}
 

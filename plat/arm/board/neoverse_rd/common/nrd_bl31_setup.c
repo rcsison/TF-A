@@ -6,7 +6,9 @@
 
 #include <assert.h>
 
-#include <libfdt.h>
+#include <plat/arm/common/plat_arm.h>
+#include <plat/arm/css/common/css_pm.h>
+#include <plat/common/platform.h>
 
 #include <common/bl_common.h>
 #include <common/debug.h>
@@ -15,21 +17,18 @@
 #include <drivers/generic_delay_timer.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/arm/css/common/css_pm.h>
-#include <plat/common/platform.h>
-
+#include <libfdt.h>
 #include <nrd_ras.h>
 #include <nrd_variant.h>
 
 nrd_platform_info_t nrd_plat_info;
 
 static scmi_channel_plat_info_t sgi575_scmi_plat_info = {
-		.scmi_mbx_mem = CSS_SCMI_PAYLOAD_BASE,
-		.db_reg_addr = PLAT_CSS_MHU_BASE + CSS_SCMI_MHU_DB_REG_OFF,
-		.db_preserve_mask = 0xfffffffe,
-		.db_modify_mask = 0x1,
-		.ring_doorbell = &mhu_ring_doorbell,
+	.scmi_mbx_mem = CSS_SCMI_PAYLOAD_BASE,
+	.db_reg_addr = PLAT_CSS_MHU_BASE + CSS_SCMI_MHU_DB_REG_OFF,
+	.db_preserve_mask = 0xfffffffe,
+	.db_modify_mask = 0x1,
+	.ring_doorbell = &mhu_ring_doorbell,
 };
 
 static scmi_channel_plat_info_t plat_rd_scmi_info[] = {
@@ -40,39 +39,42 @@ static scmi_channel_plat_info_t plat_rd_scmi_info[] = {
 		.db_modify_mask = 0x1,
 		.ring_doorbell = &mhuv2_ring_doorbell,
 	},
-	#if (NRD_CHIP_COUNT > 1)
+#if (NRD_CHIP_COUNT > 1)
 	{
-		.scmi_mbx_mem = CSS_SCMI_PAYLOAD_BASE +
-			NRD_REMOTE_CHIP_MEM_OFFSET(1),
-		.db_reg_addr = PLAT_CSS_MHU_BASE
-			+ NRD_REMOTE_CHIP_MEM_OFFSET(1) + SENDER_REG_SET(0),
-		.db_preserve_mask = 0xfffffffe,
-		.db_modify_mask = 0x1,
-		.ring_doorbell = &mhuv2_ring_doorbell,
-	},
-	#endif
-	#if (NRD_CHIP_COUNT > 2)
-	{
-		.scmi_mbx_mem = CSS_SCMI_PAYLOAD_BASE +
-			NRD_REMOTE_CHIP_MEM_OFFSET(2),
+		.scmi_mbx_mem =
+			CSS_SCMI_PAYLOAD_BASE + NRD_REMOTE_CHIP_MEM_OFFSET(1),
 		.db_reg_addr = PLAT_CSS_MHU_BASE +
-			NRD_REMOTE_CHIP_MEM_OFFSET(2) + SENDER_REG_SET(0),
+			       NRD_REMOTE_CHIP_MEM_OFFSET(1) +
+			       SENDER_REG_SET(0),
 		.db_preserve_mask = 0xfffffffe,
 		.db_modify_mask = 0x1,
 		.ring_doorbell = &mhuv2_ring_doorbell,
 	},
-	#endif
-	#if (NRD_CHIP_COUNT > 3)
+#endif
+#if (NRD_CHIP_COUNT > 2)
 	{
-		.scmi_mbx_mem = CSS_SCMI_PAYLOAD_BASE +
-			NRD_REMOTE_CHIP_MEM_OFFSET(3),
+		.scmi_mbx_mem =
+			CSS_SCMI_PAYLOAD_BASE + NRD_REMOTE_CHIP_MEM_OFFSET(2),
 		.db_reg_addr = PLAT_CSS_MHU_BASE +
-			NRD_REMOTE_CHIP_MEM_OFFSET(3) + SENDER_REG_SET(0),
+			       NRD_REMOTE_CHIP_MEM_OFFSET(2) +
+			       SENDER_REG_SET(0),
 		.db_preserve_mask = 0xfffffffe,
 		.db_modify_mask = 0x1,
 		.ring_doorbell = &mhuv2_ring_doorbell,
 	},
-	#endif
+#endif
+#if (NRD_CHIP_COUNT > 3)
+	{
+		.scmi_mbx_mem =
+			CSS_SCMI_PAYLOAD_BASE + NRD_REMOTE_CHIP_MEM_OFFSET(3),
+		.db_reg_addr = PLAT_CSS_MHU_BASE +
+			       NRD_REMOTE_CHIP_MEM_OFFSET(3) +
+			       SENDER_REG_SET(0),
+		.db_preserve_mask = 0xfffffffe,
+		.db_modify_mask = 0x1,
+		.ring_doorbell = &mhuv2_ring_doorbell,
+	},
+#endif
 };
 
 static scmi_channel_plat_info_t plat3_rd_scmi_info[] = {
@@ -83,59 +85,59 @@ static scmi_channel_plat_info_t plat3_rd_scmi_info[] = {
 		.db_modify_mask = 0x1,
 		.ring_doorbell = &mhu_ring_doorbell,
 	},
-	#if (NRD_CHIP_COUNT > 1)
+#if (NRD_CHIP_COUNT > 1)
 	{
-		.scmi_mbx_mem = CSS_SCMI_PAYLOAD_BASE +
-					NRD_REMOTE_CHIP_MEM_OFFSET(1),
+		.scmi_mbx_mem =
+			CSS_SCMI_PAYLOAD_BASE + NRD_REMOTE_CHIP_MEM_OFFSET(1),
 		.db_reg_addr = PLAT_CSS_MHU_BASE +
-					NRD_REMOTE_CHIP_MEM_OFFSET(1) +
-					MHU_V3_SENDER_REG_SET(0),
+			       NRD_REMOTE_CHIP_MEM_OFFSET(1) +
+			       MHU_V3_SENDER_REG_SET(0),
 		.db_preserve_mask = 0xfffffffe,
 		.db_modify_mask = 0x1,
 		.ring_doorbell = &mhu_ring_doorbell,
 	},
-	#endif
-	#if (NRD_CHIP_COUNT > 2)
+#endif
+#if (NRD_CHIP_COUNT > 2)
 	{
-		.scmi_mbx_mem = CSS_SCMI_PAYLOAD_BASE +
-					NRD_REMOTE_CHIP_MEM_OFFSET(2),
+		.scmi_mbx_mem =
+			CSS_SCMI_PAYLOAD_BASE + NRD_REMOTE_CHIP_MEM_OFFSET(2),
 		.db_reg_addr = PLAT_CSS_MHU_BASE +
-					NRD_REMOTE_CHIP_MEM_OFFSET(2) +
-					MHU_V3_SENDER_REG_SET(0),
+			       NRD_REMOTE_CHIP_MEM_OFFSET(2) +
+			       MHU_V3_SENDER_REG_SET(0),
 		.db_preserve_mask = 0xfffffffe,
 		.db_modify_mask = 0x1,
 		.ring_doorbell = &mhu_ring_doorbell,
 	},
-	#endif
-	#if (NRD_CHIP_COUNT > 3)
+#endif
+#if (NRD_CHIP_COUNT > 3)
 	{
-		.scmi_mbx_mem = CSS_SCMI_PAYLOAD_BASE +
-					NRD_REMOTE_CHIP_MEM_OFFSET(3),
+		.scmi_mbx_mem =
+			CSS_SCMI_PAYLOAD_BASE + NRD_REMOTE_CHIP_MEM_OFFSET(3),
 		.db_reg_addr = PLAT_CSS_MHU_BASE +
-					NRD_REMOTE_CHIP_MEM_OFFSET(3) +
-					MHU_V3_SENDER_REG_SET(0),
+			       NRD_REMOTE_CHIP_MEM_OFFSET(3) +
+			       MHU_V3_SENDER_REG_SET(0),
 		.db_preserve_mask = 0xfffffffe,
 		.db_modify_mask = 0x1,
 		.ring_doorbell = &mhu_ring_doorbell,
 	},
-	#endif
+#endif
 };
 
 scmi_channel_plat_info_t *plat_css_get_scmi_info(unsigned int channel_id)
 {
 	if (nrd_plat_info.platform_id == RD_N1E1_EDGE_SID_VER_PART_NUM ||
-		nrd_plat_info.platform_id == RD_V1_SID_VER_PART_NUM ||
-		nrd_plat_info.platform_id == RD_N2_SID_VER_PART_NUM ||
-		nrd_plat_info.platform_id == RD_V2_SID_VER_PART_NUM ||
-		nrd_plat_info.platform_id == RD_N2_CFG1_SID_VER_PART_NUM ||
-		nrd_plat_info.platform_id == RD_N2_CFG3_SID_VER_PART_NUM) {
+	    nrd_plat_info.platform_id == RD_V1_SID_VER_PART_NUM ||
+	    nrd_plat_info.platform_id == RD_N2_SID_VER_PART_NUM ||
+	    nrd_plat_info.platform_id == RD_V2_SID_VER_PART_NUM ||
+	    nrd_plat_info.platform_id == RD_N2_CFG1_SID_VER_PART_NUM ||
+	    nrd_plat_info.platform_id == RD_N2_CFG3_SID_VER_PART_NUM) {
 		if (channel_id >= ARRAY_SIZE(plat_rd_scmi_info)) {
 			panic();
 		}
 		return &plat_rd_scmi_info[channel_id];
 	} else if (nrd_plat_info.platform_id == RD_V3_SID_VER_PART_NUM ||
-		nrd_plat_info.platform_id == RD_V3_CFG1_SID_VER_PART_NUM ||
-		nrd_plat_info.platform_id == RD_V3_CFG2_SID_VER_PART_NUM) {
+		   nrd_plat_info.platform_id == RD_V3_CFG1_SID_VER_PART_NUM ||
+		   nrd_plat_info.platform_id == RD_V3_CFG2_SID_VER_PART_NUM) {
 		if (channel_id >= ARRAY_SIZE(plat3_rd_scmi_info)) {
 			panic();
 		}
@@ -243,7 +245,6 @@ static int append_config_node(uintptr_t fdt_base_addr, uintptr_t fdt_base_size)
 
 void nrd_bl31_common_platform_setup(void)
 {
-
 	arm_bl31_platform_setup();
 
 	/* Configure the warm reboot SGI for primary core */
@@ -252,12 +253,12 @@ void nrd_bl31_common_platform_setup(void)
 #if CSS_SYSTEM_GRACEFUL_RESET
 	/* Register priority level handlers for reboot */
 	ehf_register_priority_handler(PLAT_REBOOT_PRI,
-			css_reboot_interrupt_handler);
+				      css_reboot_interrupt_handler);
 #endif
 
 #if RESET_TO_BL31
 	int ret = append_config_node(NRD_CSS_BL31_PRELOAD_DTB_BASE,
-			NRD_CSS_BL31_PRELOAD_DTB_SIZE);
+				     NRD_CSS_BL31_PRELOAD_DTB_SIZE);
 
 	if (ret != 0) {
 		panic();
@@ -272,7 +273,7 @@ const plat_psci_ops_t *plat_arm_psci_override_pm_ops(plat_psci_ops_t *ops)
 	 * supported.
 	 */
 	if (((nrd_plat_info.platform_id == RD_N1E1_EDGE_SID_VER_PART_NUM) &&
-	    (nrd_plat_info.config_id == RD_E1_EDGE_CONFIG_ID))) {
+	     (nrd_plat_info.config_id == RD_E1_EDGE_CONFIG_ID))) {
 		ops->cpu_standby = NULL;
 		ops->system_off = NULL;
 		ops->system_reset = NULL;

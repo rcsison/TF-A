@@ -8,9 +8,9 @@
 #define DBG_CTRL_H
 
 /* SPM_WAKEUP_MISC */
-#define WAKE_MISC_TWAM		BIT(18)
-#define WAKE_MISC_PCM_TIMER	BIT(19)
-#define WAKE_MISC_CPU_WAKE	BIT(20)
+#define WAKE_MISC_TWAM BIT(18)
+#define WAKE_MISC_PCM_TIMER BIT(19)
+#define WAKE_MISC_CPU_WAKE BIT(20)
 
 struct dbg_ctrl {
 	uint32_t count;

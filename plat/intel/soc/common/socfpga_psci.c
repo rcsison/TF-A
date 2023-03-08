@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2019-2023, Intel Corporation. All rights reserved.
  * Copyright (c) 2024, Altera Corporation. All rights reserved.
  *
@@ -14,9 +14,10 @@
 #else
 #include <drivers/arm/gicv3.h>
 #endif
+#include <plat/common/platform.h>
+
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-#include <plat/common/platform.h>
 #if PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX5
 #include "agilex5_cache.h"
 #endif
@@ -102,7 +103,6 @@ void socfpga_pwr_domain_off(const psci_power_state_t *target_state)
 #else
 	gicv2_cpuif_disable();
 #endif
-
 }
 
 /*******************************************************************************
@@ -190,7 +190,7 @@ static void __dead2 socfpga_system_reset(void)
 	uint32_t addr_buf[2];
 
 	memcpy_s(addr_buf, sizeof(intel_rsu_update_address),
-		&intel_rsu_update_address, sizeof(intel_rsu_update_address));
+		 &intel_rsu_update_address, sizeof(intel_rsu_update_address));
 
 	if (intel_rsu_update_address) {
 		mailbox_rsu_update(addr_buf);
@@ -211,9 +211,8 @@ static void __dead2 socfpga_system_reset(void)
 }
 
 static int socfpga_system_reset2(int is_vendor, int reset_type,
-					u_register_t cookie)
+				 u_register_t cookie)
 {
-
 #if CACHE_FLUSH
 	/*
 	 * ATF Flush and Invalidate Cache due to hardware limitation
@@ -261,7 +260,7 @@ static int socfpga_system_reset2(int is_vendor, int reset_type,
 }
 
 int socfpga_validate_power_state(unsigned int power_state,
-				psci_power_state_t *req_state)
+				 psci_power_state_t *req_state)
 {
 	VERBOSE("%s: power_state: 0x%x\n", __func__, power_state);
 

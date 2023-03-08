@@ -6,6 +6,8 @@
 
 #include <errno.h>
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <common/fdt_wrappers.h>
@@ -16,53 +18,59 @@
 #include <drivers/st/stm32mp_ddr.h>
 #include <drivers/st/stm32mp_ddr_test.h>
 #include <drivers/st/stm32mp_ram.h>
-
 #include <lib/mmio.h>
 #include <libfdt.h>
-
-#include <platform_def.h>
 
 static struct stm32mp_ddr_priv ddr_priv_data;
 static bool ddr_self_refresh;
 
-static int ddr_dt_get_ui_param(void *fdt, int node, struct stm32mp_ddr_config *config)
+static int ddr_dt_get_ui_param(void *fdt, int node,
+			       struct stm32mp_ddr_config *config)
 {
 	int ret;
 	uint32_t size;
 
 	size = sizeof(struct user_input_basic) / sizeof(int);
-	ret = fdt_read_uint32_array(fdt, node, "st,phy-basic", size, (uint32_t *)&config->uib);
+	ret = fdt_read_uint32_array(fdt, node, "st,phy-basic", size,
+				    (uint32_t *)&config->uib);
 
 	VERBOSE("%s: %s[0x%x] = %d\n", __func__, "st,phy-basic", size, ret);
 	if (ret != 0) {
-		ERROR("%s: can't read %s, error=%d\n", __func__, "st,phy-basic", ret);
+		ERROR("%s: can't read %s, error=%d\n", __func__, "st,phy-basic",
+		      ret);
 		return -EINVAL;
 	}
 
 	size = sizeof(struct user_input_advanced) / sizeof(int);
-	ret = fdt_read_uint32_array(fdt, node, "st,phy-advanced", size, (uint32_t *)&config->uia);
+	ret = fdt_read_uint32_array(fdt, node, "st,phy-advanced", size,
+				    (uint32_t *)&config->uia);
 
 	VERBOSE("%s: %s[0x%x] = %d\n", __func__, "st,phy-advanced", size, ret);
 	if (ret != 0) {
-		ERROR("%s: can't read %s, error=%d\n", __func__, "st,phy-advanced", ret);
+		ERROR("%s: can't read %s, error=%d\n", __func__,
+		      "st,phy-advanced", ret);
 		return -EINVAL;
 	}
 
 	size = sizeof(struct user_input_mode_register) / sizeof(int);
-	ret = fdt_read_uint32_array(fdt, node, "st,phy-mr", size, (uint32_t *)&config->uim);
+	ret = fdt_read_uint32_array(fdt, node, "st,phy-mr", size,
+				    (uint32_t *)&config->uim);
 
 	VERBOSE("%s: %s[0x%x] = %d\n", __func__, "st,phy-mr", size, ret);
 	if (ret != 0) {
-		ERROR("%s: can't read %s, error=%d\n", __func__, "st,phy-mr", ret);
+		ERROR("%s: can't read %s, error=%d\n", __func__, "st,phy-mr",
+		      ret);
 		return -EINVAL;
 	}
 
 	size = sizeof(struct user_input_swizzle) / sizeof(int);
-	ret = fdt_read_uint32_array(fdt, node, "st,phy-swizzle", size, (uint32_t *)&config->uis);
+	ret = fdt_read_uint32_array(fdt, node, "st,phy-swizzle", size,
+				    (uint32_t *)&config->uis);
 
 	VERBOSE("%s: %s[0x%x] = %d\n", __func__, "st,phy-swizzle", size, ret);
 	if (ret != 0) {
-		ERROR("%s: can't read %s, error=%d\n", __func__, "st,phy-swizzle", ret);
+		ERROR("%s: can't read %s, error=%d\n", __func__,
+		      "st,phy-swizzle", ret);
 		return -EINVAL;
 	}
 
@@ -78,12 +86,10 @@ static int stm32mp2_ddr_setup(void)
 	uintptr_t uret;
 	void *fdt;
 
-	const struct stm32mp_ddr_param param[] = {
-		CTL_PARAM(reg),
-		CTL_PARAM(timing),
-		CTL_PARAM(map),
-		CTL_PARAM(perf)
-	};
+	const struct stm32mp_ddr_param param[] = { CTL_PARAM(reg),
+						   CTL_PARAM(timing),
+						   CTL_PARAM(map),
+						   CTL_PARAM(perf) };
 
 	if (fdt_get_address(&fdt) == 0) {
 		return -ENOENT;
@@ -100,7 +106,8 @@ static int stm32mp2_ddr_setup(void)
 		return ret;
 	}
 
-	ret = stm32mp_ddr_dt_get_param(fdt, node, param, ARRAY_SIZE(param), (uintptr_t)&config);
+	ret = stm32mp_ddr_dt_get_param(fdt, node, param, ARRAY_SIZE(param),
+				       (uintptr_t)&config);
 	if (ret < 0) {
 		return ret;
 	}
@@ -130,7 +137,8 @@ static int stm32mp2_ddr_setup(void)
 
 	priv->info.size = config.info.size;
 
-	VERBOSE("%s : ram size(%lx, %lx)\n", __func__, priv->info.base, priv->info.size);
+	VERBOSE("%s : ram size(%lx, %lx)\n", __func__, priv->info.base,
+		priv->info.size);
 
 	if (stm32mp_map_ddr_non_cacheable() != 0) {
 		panic();
@@ -139,7 +147,8 @@ static int stm32mp2_ddr_setup(void)
 	if (config.self_refresh) {
 		uret = stm32mp_ddr_test_rw_access();
 		if (uret != 0UL) {
-			ERROR("DDR rw test: can't access memory @ 0x%lx\n", uret);
+			ERROR("DDR rw test: can't access memory @ 0x%lx\n",
+			      uret);
 			panic();
 		}
 
@@ -150,13 +159,15 @@ static int stm32mp2_ddr_setup(void)
 
 		uret = stm32mp_ddr_test_data_bus();
 		if (uret != 0UL) {
-			ERROR("DDR data bus test: can't access memory @ 0x%lx\n", uret);
+			ERROR("DDR data bus test: can't access memory @ 0x%lx\n",
+			      uret);
 			panic();
 		}
 
 		uret = stm32mp_ddr_test_addr_bus(config.info.size);
 		if (uret != 0UL) {
-			ERROR("DDR addr bus test: can't access memory @ 0x%lx\n", uret);
+			ERROR("DDR addr bus test: can't access memory @ 0x%lx\n",
+			      uret);
 			panic();
 		}
 
@@ -167,7 +178,8 @@ static int stm32mp2_ddr_setup(void)
 			panic();
 		}
 
-		INFO("Memory size = 0x%zx (%zu MB)\n", retsize, retsize / (1024U * 1024U));
+		INFO("Memory size = 0x%zx (%zu MB)\n", retsize,
+		     retsize / (1024U * 1024U));
 	}
 
 	/*

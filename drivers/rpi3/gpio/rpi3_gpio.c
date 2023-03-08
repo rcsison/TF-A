@@ -1,17 +1,19 @@
 /*
  * Copyright (c) 2019, Linaro Limited
  * Copyright (c) 2019, Ying-Chun Liu (PaulLiu) <paul.liu@linaro.org>
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <string.h>
 #include <assert.h>
-#include <lib/mmio.h>
+#include <string.h>
+
+#include <platform_def.h>
+
 #include <drivers/delay_timer.h>
 #include <drivers/rpi3/gpio/rpi3_gpio.h>
-#include <platform_def.h>
+#include <lib/mmio.h>
 
 static uintptr_t reg_base;
 
@@ -22,11 +24,11 @@ static void rpi3_gpio_set_value(int gpio, int value);
 static void rpi3_gpio_set_pull(int gpio, int pull);
 
 static const gpio_ops_t rpi3_gpio_ops = {
-	.get_direction  = rpi3_gpio_get_direction,
-	.set_direction  = rpi3_gpio_set_direction,
-	.get_value      = rpi3_gpio_get_value,
-	.set_value      = rpi3_gpio_set_value,
-	.set_pull       = rpi3_gpio_set_pull,
+	.get_direction = rpi3_gpio_get_direction,
+	.set_direction = rpi3_gpio_set_direction,
+	.get_value = rpi3_gpio_get_value,
+	.set_value = rpi3_gpio_set_value,
+	.set_pull = rpi3_gpio_set_pull,
 };
 
 /**

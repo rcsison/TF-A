@@ -36,7 +36,7 @@ typedef union {
 } MU_PAR_t;
 
 /* CR Register */
-typedef union  {
+typedef union {
 	vuint32_t R;
 	struct {
 		vuint32_t MUR : 1;
@@ -67,7 +67,7 @@ typedef union {
 	vuint32_t R;
 	struct {
 		vuint32_t NMI : 1;
-		vuint32_t HR  : 1;
+		vuint32_t HR : 1;
 		vuint32_t HRM : 1;
 		vuint32_t CLKE : 1;
 		vuint32_t RSTH : 1;
@@ -99,7 +99,7 @@ typedef union {
 	struct {
 		vuint32_t NMIC : 1;
 		vuint32_t HRIP : 1;
-		vuint32_t RUN  : 1;
+		vuint32_t RUN : 1;
 		vuint32_t RAIP : 1;
 		vuint32_t HALT : 1;
 		vuint32_t WAIT : 1;
@@ -178,7 +178,7 @@ typedef union {
 } MU_GSR_t;
 
 /* TCR Register */
-typedef union{
+typedef union {
 	vuint32_t R;
 	struct {
 		vuint32_t TIE0 : 1;

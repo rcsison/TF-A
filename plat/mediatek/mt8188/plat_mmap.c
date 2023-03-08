@@ -5,8 +5,10 @@
  */
 
 #include <stdint.h>
-#include <mtk_mmap_pool.h>
+
 #include <platform_def.h>
+
+#include <mtk_mmap_pool.h>
 
 static const mmap_region_t plat_mmap[] = {
 	MAP_REGION_FLAT(MTK_DEV_RNG0_BASE, MTK_DEV_RNG0_SIZE,

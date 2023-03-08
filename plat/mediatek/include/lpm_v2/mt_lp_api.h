@@ -44,18 +44,17 @@ struct mt_lp_publish_event {
 };
 
 #if MTK_PUBEVENT_ENABLE
-#define MT_LP_PUBLISH_EVENT(x) ({ \
-	PUBLISH_EVENT_ARG(lpm_publish_event, (const void *)(x)); })
-#define MT_LP_SUSPEND_PUBLISH_EVENT(x) ({ \
-	PUBLISH_EVENT_ARG(suspend_publish_event, (const void *)(x)); })
+#define MT_LP_PUBLISH_EVENT(x) \
+	({ PUBLISH_EVENT_ARG(lpm_publish_event, (const void *)(x)); })
+#define MT_LP_SUSPEND_PUBLISH_EVENT(x) \
+	({ PUBLISH_EVENT_ARG(suspend_publish_event, (const void *)(x)); })
 
 #define MT_LP_SUBSCRIBE_SUSPEND(func) \
 	SUBSCRIBE_TO_EVENT(suspend_publish_event, func)
-#define MT_LP_SUBSCRIBE_LPM(func) \
-	SUBSCRIBE_TO_EVENT(lpm_publish_event, func)
+#define MT_LP_SUBSCRIBE_LPM(func) SUBSCRIBE_TO_EVENT(lpm_publish_event, func)
 #else
-#define MT_LP_PUBLISH_EVENT(x)	({ (void)x; })
-#define MT_LP_SUSPEND_PUBLISH_EVENT(x)	({ (void)x; })
+#define MT_LP_PUBLISH_EVENT(x) ({ (void)x; })
+#define MT_LP_SUSPEND_PUBLISH_EVENT(x) ({ (void)x; })
 #define MT_LP_SUBSCRIBE_SUSPEND(func)
 #define MT_LP_SUBSCRIBE_LPM(func)
 #endif
@@ -97,14 +96,13 @@ enum mt_lp_api_ccci_type {
 };
 
 /* System power level */
-#define MT_LP_SYSPOWER_LEVEL_APMCU	BIT(0)
-#define MT_LP_SYSPOWER_LEVEL_DRAM	BIT(1)
-#define MT_LP_SYSPOWER_LEVEL_SYSPLL	BIT(2)
-#define MT_LP_SYSPOWER_LEVEL_PMIC_LP	BIT(3)
-#define MT_LP_SYSPOWER_LEVEL_BUS26M	BIT(4)
-#define MT_LP_SYSPOWER_LEVEL_VCORE0V	BIT(5)
-#define MT_LP_SYSPOWER_LEVEL_SUSPEND	BIT(6)
-
+#define MT_LP_SYSPOWER_LEVEL_APMCU BIT(0)
+#define MT_LP_SYSPOWER_LEVEL_DRAM BIT(1)
+#define MT_LP_SYSPOWER_LEVEL_SYSPLL BIT(2)
+#define MT_LP_SYSPOWER_LEVEL_PMIC_LP BIT(3)
+#define MT_LP_SYSPOWER_LEVEL_BUS26M BIT(4)
+#define MT_LP_SYSPOWER_LEVEL_VCORE0V BIT(5)
+#define MT_LP_SYSPOWER_LEVEL_SUSPEND BIT(6)
 
 enum mt_lpm_pubevent_wake_src {
 	MT_LPM_WAKE_MD_WAKEUP_CCIF0 = 1,

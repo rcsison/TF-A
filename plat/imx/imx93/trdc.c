@@ -24,24 +24,18 @@ struct trdc_mgr_info trdc_mgr_blks[] = {
 unsigned int trdc_mgr_num = ARRAY_SIZE(trdc_mgr_blks);
 
 struct trdc_config_info trdc_cfg_info[] = {
-	{	TRDC_A_BASE,
-		trdc_a_mbc_glbac, ARRAY_SIZE(trdc_a_mbc_glbac),
-		trdc_a_mbc, ARRAY_SIZE(trdc_a_mbc),
-		trdc_a_mrc_glbac, ARRAY_SIZE(trdc_a_mrc_glbac),
-		trdc_a_mrc, ARRAY_SIZE(trdc_a_mrc)
-	}, /* TRDC_A */
-	{	TRDC_W_BASE,
-		trdc_w_mbc_glbac, ARRAY_SIZE(trdc_w_mbc_glbac),
-		trdc_w_mbc, ARRAY_SIZE(trdc_w_mbc),
-		trdc_w_mrc_glbac, ARRAY_SIZE(trdc_w_mrc_glbac),
-		trdc_w_mrc, ARRAY_SIZE(trdc_w_mrc)
-	}, /* TRDC_W */
-	{	TRDC_N_BASE,
-		trdc_n_mbc_glbac, ARRAY_SIZE(trdc_n_mbc_glbac),
-		trdc_n_mbc, ARRAY_SIZE(trdc_n_mbc),
-		trdc_n_mrc_glbac, ARRAY_SIZE(trdc_n_mrc_glbac),
-		trdc_n_mrc, ARRAY_SIZE(trdc_n_mrc)
-	}, /* TRDC_N */
+	{ TRDC_A_BASE, trdc_a_mbc_glbac, ARRAY_SIZE(trdc_a_mbc_glbac),
+	  trdc_a_mbc, ARRAY_SIZE(trdc_a_mbc), trdc_a_mrc_glbac,
+	  ARRAY_SIZE(trdc_a_mrc_glbac), trdc_a_mrc,
+	  ARRAY_SIZE(trdc_a_mrc) }, /* TRDC_A */
+	{ TRDC_W_BASE, trdc_w_mbc_glbac, ARRAY_SIZE(trdc_w_mbc_glbac),
+	  trdc_w_mbc, ARRAY_SIZE(trdc_w_mbc), trdc_w_mrc_glbac,
+	  ARRAY_SIZE(trdc_w_mrc_glbac), trdc_w_mrc,
+	  ARRAY_SIZE(trdc_w_mrc) }, /* TRDC_W */
+	{ TRDC_N_BASE, trdc_n_mbc_glbac, ARRAY_SIZE(trdc_n_mbc_glbac),
+	  trdc_n_mbc, ARRAY_SIZE(trdc_n_mbc), trdc_n_mrc_glbac,
+	  ARRAY_SIZE(trdc_n_mrc_glbac), trdc_n_mrc,
+	  ARRAY_SIZE(trdc_n_mrc) }, /* TRDC_N */
 };
 
 void trdc_config(void)

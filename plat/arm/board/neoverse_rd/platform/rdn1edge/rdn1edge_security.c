@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,10 +9,8 @@
 #include <common/debug.h>
 #include <nrd_dmc620_tzc_regions.h>
 
-uintptr_t rdn1edge_dmc_base[] = {
-	RDN1EDGE_DMC620_BASE0,
-	RDN1EDGE_DMC620_BASE1
-};
+uintptr_t rdn1edge_dmc_base[] = { RDN1EDGE_DMC620_BASE0,
+				  RDN1EDGE_DMC620_BASE1 };
 
 static const tzc_dmc620_driver_data_t rdn1edge_plat_driver_data = {
 	.dmc_base = rdn1edge_dmc_base,

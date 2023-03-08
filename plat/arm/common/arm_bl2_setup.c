@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -25,9 +25,10 @@
 #ifdef SPD_opteed
 #include <lib/optee_utils.h>
 #endif
-#include <lib/utils.h>
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
+
+#include <lib/utils.h>
 
 /* Data structure which holds the extents of the trusted SRAM for BL2 */
 static meminfo_t bl2_tzram_layout __aligned(CACHE_WRITEBACK_GRANULE);
@@ -52,10 +53,10 @@ CASSERT(BL2_BASE >= ARM_FW_CONFIG_LIMIT, assert_bl2_base_overflows);
 #pragma weak bl2_plat_arch_setup
 #pragma weak bl2_plat_sec_mem_layout
 
-#define MAP_BL2_TOTAL		MAP_REGION_FLAT(			\
-					bl2_tzram_layout.total_base,	\
-					bl2_tzram_layout.total_size,	\
-					MT_MEMORY | MT_RW | EL3_PAS)
+#define MAP_BL2_TOTAL                                \
+	MAP_REGION_FLAT(bl2_tzram_layout.total_base, \
+			bl2_tzram_layout.total_size, \
+			MT_MEMORY | MT_RW | EL3_PAS)
 
 #pragma weak arm_bl2_plat_handle_post_image_load
 
@@ -105,7 +106,8 @@ void arm_bl2_early_platform_setup(uintptr_t fw_config,
 #endif /* ARM_GPT_SUPPORT */
 }
 
-void bl2_early_platform_setup2(u_register_t arg0, u_register_t arg1, u_register_t arg2, u_register_t arg3)
+void bl2_early_platform_setup2(u_register_t arg0, u_register_t arg1,
+			       u_register_t arg2, u_register_t arg3)
 {
 	arm_bl2_early_platform_setup((uintptr_t)arg0, (meminfo_t *)arg1);
 
@@ -176,21 +178,19 @@ void arm_bl2_plat_arch_setup(void)
 	assert((BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE) == 0U);
 #endif
 
-	const mmap_region_t bl_regions[] = {
-		MAP_BL2_TOTAL,
-		ARM_MAP_BL_RO,
+	const mmap_region_t bl_regions[] = { MAP_BL2_TOTAL,
+					     ARM_MAP_BL_RO,
 #if USE_ROMLIB
-		ARM_MAP_ROMLIB_CODE,
-		ARM_MAP_ROMLIB_DATA,
+					     ARM_MAP_ROMLIB_CODE,
+					     ARM_MAP_ROMLIB_DATA,
 #endif
 #if !TRANSFER_LIST
-		ARM_MAP_BL_CONFIG_REGION,
+					     ARM_MAP_BL_CONFIG_REGION,
 #endif /* TRANSFER_LIST */
 #if ENABLE_RME
-		ARM_MAP_L0_GPT_REGION,
+					     ARM_MAP_L0_GPT_REGION,
 #endif
-		{ 0 }
-	};
+					     { 0 } };
 
 #if ENABLE_RME
 	/* Initialise the secure environment */
@@ -260,8 +260,8 @@ int arm_bl2_handle_post_image_load(unsigned int image_id)
 		assert(paged_mem_params);
 
 		err = parse_optee_header(&bl_mem_params->ep_info,
-				&pager_mem_params->image_info,
-				&paged_mem_params->image_info);
+					 &pager_mem_params->image_info,
+					 &paged_mem_params->image_info);
 		if (err != 0) {
 			WARN("OPTEE header parse error.\n");
 		}
@@ -302,7 +302,7 @@ int arm_bl2_plat_handle_post_image_load(unsigned int image_id)
 #if defined(SPD_spmd) && BL2_ENABLE_SP_LOAD
 	/* For Secure Partitions we don't need post processing */
 	if ((image_id >= (MAX_NUMBER_IDS - MAX_SP_IDS)) &&
-		(image_id < MAX_NUMBER_IDS)) {
+	    (image_id < MAX_NUMBER_IDS)) {
 		return 0;
 	}
 #endif

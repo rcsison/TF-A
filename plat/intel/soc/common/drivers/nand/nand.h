@@ -8,6 +8,7 @@
 #define DDR_H
 
 #include <lib/mmio.h>
+
 #include "socfpga_handoff.h"
 
 /* FUNCTION DEFINATION */

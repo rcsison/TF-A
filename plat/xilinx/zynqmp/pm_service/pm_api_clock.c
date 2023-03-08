@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022-2023, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -12,9 +12,10 @@
 #include <stdbool.h>
 #include <string.h>
 
+#include <plat/common/platform.h>
+
 #include <arch_helpers.h>
 #include <lib/mmio.h>
-#include <plat/common/platform.h>
 
 #include "pm_api_clock.h"
 #include "pm_client.h"
@@ -22,179 +23,173 @@
 #include "pm_ipi.h"
 #include "zynqmp_pm_api_sys.h"
 
-#define CLK_NODE_MAX			(6U)
+#define CLK_NODE_MAX (6U)
 
-#define CLK_PARENTS_ID_LEN		(16U)
-#define CLK_TOPOLOGY_NODE_OFFSET	(16U)
-#define CLK_TOPOLOGY_PAYLOAD_LEN	(12U)
-#define CLK_PARENTS_PAYLOAD_LEN		(12U)
-#define CLK_TYPE_SHIFT			(2U)
-#define CLK_CLKFLAGS_SHIFT		(8U)
-#define CLK_TYPEFLAGS_SHIFT		(24U)
-#define CLK_TYPEFLAGS2_SHIFT		(4U)
-#define CLK_TYPEFLAGS_BITS_MASK		(0xFFU)
-#define CLK_TYPEFLAGS2_BITS_MASK	(0x0F00U)
-#define CLK_TYPEFLAGS_BITS		(8U)
+#define CLK_PARENTS_ID_LEN (16U)
+#define CLK_TOPOLOGY_NODE_OFFSET (16U)
+#define CLK_TOPOLOGY_PAYLOAD_LEN (12U)
+#define CLK_PARENTS_PAYLOAD_LEN (12U)
+#define CLK_TYPE_SHIFT (2U)
+#define CLK_CLKFLAGS_SHIFT (8U)
+#define CLK_TYPEFLAGS_SHIFT (24U)
+#define CLK_TYPEFLAGS2_SHIFT (4U)
+#define CLK_TYPEFLAGS_BITS_MASK (0xFFU)
+#define CLK_TYPEFLAGS2_BITS_MASK (0x0F00U)
+#define CLK_TYPEFLAGS_BITS (8U)
 
-#define CLK_EXTERNAL_PARENT	(PARENT_CLK_EXTERNAL << CLK_PARENTS_ID_LEN)
+#define CLK_EXTERNAL_PARENT (PARENT_CLK_EXTERNAL << CLK_PARENTS_ID_LEN)
 
-#define NA_MULT					(0U)
-#define NA_DIV					(0U)
-#define NA_SHIFT				(0U)
-#define NA_WIDTH				(0U)
-#define NA_CLK_FLAGS				(0U)
-#define NA_TYPE_FLAGS				(0U)
+#define NA_MULT (0U)
+#define NA_DIV (0U)
+#define NA_SHIFT (0U)
+#define NA_WIDTH (0U)
+#define NA_CLK_FLAGS (0U)
+#define NA_TYPE_FLAGS (0U)
 
 /* PLL nodes related definitions */
-#define PLL_PRESRC_MUX_SHIFT			(20U)
-#define PLL_PRESRC_MUX_WIDTH			(3U)
-#define PLL_POSTSRC_MUX_SHIFT			(24U)
-#define PLL_POSTSRC_MUX_WIDTH			(3U)
-#define PLL_DIV2_MUX_SHIFT			(16U)
-#define PLL_DIV2_MUX_WIDTH			(1U)
-#define PLL_BYPASS_MUX_SHIFT			(3U)
-#define PLL_BYPASS_MUX_WIDTH			(1U)
+#define PLL_PRESRC_MUX_SHIFT (20U)
+#define PLL_PRESRC_MUX_WIDTH (3U)
+#define PLL_POSTSRC_MUX_SHIFT (24U)
+#define PLL_POSTSRC_MUX_WIDTH (3U)
+#define PLL_DIV2_MUX_SHIFT (16U)
+#define PLL_DIV2_MUX_WIDTH (1U)
+#define PLL_BYPASS_MUX_SHIFT (3U)
+#define PLL_BYPASS_MUX_WIDTH (1U)
 
 /* Peripheral nodes related definitions */
 /* Peripheral Clocks */
-#define PERIPH_MUX_SHIFT			(0U)
-#define PERIPH_MUX_WIDTH			(3U)
-#define PERIPH_DIV1_SHIFT			(8U)
-#define PERIPH_DIV1_WIDTH			(6U)
-#define PERIPH_DIV2_SHIFT			(16U)
-#define PERIPH_DIV2_WIDTH			(6U)
-#define PERIPH_GATE_SHIFT			(24U)
-#define PERIPH_GATE_WIDTH			(1U)
+#define PERIPH_MUX_SHIFT (0U)
+#define PERIPH_MUX_WIDTH (3U)
+#define PERIPH_DIV1_SHIFT (8U)
+#define PERIPH_DIV1_WIDTH (6U)
+#define PERIPH_DIV2_SHIFT (16U)
+#define PERIPH_DIV2_WIDTH (6U)
+#define PERIPH_GATE_SHIFT (24U)
+#define PERIPH_GATE_WIDTH (1U)
 
-#define USB_GATE_SHIFT				(25U)
+#define USB_GATE_SHIFT (25U)
 
 /* External clock related definitions */
 
-#define EXT_CLK_MIO_DATA(mio)				\
-	[EXT_CLK_INDEX(EXT_CLK_MIO##mio)] = {		\
-		.name = "mio_clk_"#mio,			\
+#define EXT_CLK_MIO_DATA(mio)                 \
+	[EXT_CLK_INDEX(EXT_CLK_MIO##mio)] = { \
+		.name = "mio_clk_" #mio,      \
 	}
 
-#define EXT_CLK_INDEX(n)	(n - CLK_MAX_OUTPUT_CLK)
+#define EXT_CLK_INDEX(n) (n - CLK_MAX_OUTPUT_CLK)
 
 /* Clock control related definitions */
 #define BIT_MASK(x, y) (((1U << (y)) - 1) << (x))
 
-#define ISPLL(id)	(id == CLK_APLL_INT ||	\
-			 id == CLK_DPLL_INT ||  \
-			 id == CLK_VPLL_INT ||  \
-			 id == CLK_IOPLL_INT || \
-			 id == CLK_RPLL_INT)
+#define ISPLL(id)                                                          \
+	(id == CLK_APLL_INT || id == CLK_DPLL_INT || id == CLK_VPLL_INT || \
+	 id == CLK_IOPLL_INT || id == CLK_RPLL_INT)
 
+#define PLLCTRL_BP_MASK BIT(3)
+#define PLLCTRL_RESET_MASK (1U)
+#define PLL_FRAC_OFFSET (8U)
+#define PLL_FRAC_MODE (1U)
+#define PLL_INT_MODE (0U)
+#define PLL_FRAC_MODE_MASK (0x80000000U)
+#define PLL_FRAC_MODE_SHIFT (31U)
+#define PLL_FRAC_DATA_MASK (0xFFFFU)
+#define PLL_FRAC_DATA_SHIFT (0U)
+#define PLL_FBDIV_MASK (0x7F00U)
+#define PLL_FBDIV_WIDTH (7U)
+#define PLL_FBDIV_SHIFT (8U)
 
-#define PLLCTRL_BP_MASK				BIT(3)
-#define PLLCTRL_RESET_MASK			(1U)
-#define PLL_FRAC_OFFSET				(8U)
-#define PLL_FRAC_MODE				(1U)
-#define PLL_INT_MODE				(0U)
-#define PLL_FRAC_MODE_MASK			(0x80000000U)
-#define PLL_FRAC_MODE_SHIFT			(31U)
-#define PLL_FRAC_DATA_MASK			(0xFFFFU)
-#define PLL_FRAC_DATA_SHIFT			(0U)
-#define PLL_FBDIV_MASK				(0x7F00U)
-#define PLL_FBDIV_WIDTH				(7U)
-#define PLL_FBDIV_SHIFT				(8U)
-
-#define CLK_PLL_RESET_ASSERT			(1U)
-#define CLK_PLL_RESET_RELEASE			(2U)
-#define CLK_PLL_RESET_PULSE	(CLK_PLL_RESET_ASSERT | CLK_PLL_RESET_RELEASE)
+#define CLK_PLL_RESET_ASSERT (1U)
+#define CLK_PLL_RESET_RELEASE (2U)
+#define CLK_PLL_RESET_PULSE (CLK_PLL_RESET_ASSERT | CLK_PLL_RESET_RELEASE)
 
 /* Common topology definitions */
-#define GENERIC_MUX					\
-	{						\
-		.type = TYPE_MUX,			\
-		.offset = PERIPH_MUX_SHIFT,		\
-		.width = PERIPH_MUX_WIDTH,		\
-		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |\
-			    CLK_IS_BASIC),		\
-		.typeflags = NA_TYPE_FLAGS,		\
-		.mult = NA_MULT,			\
-		.div = NA_DIV,				\
+#define GENERIC_MUX                                                          \
+	{                                                                    \
+		.type = TYPE_MUX,                                            \
+		.offset = PERIPH_MUX_SHIFT,                                  \
+		.width = PERIPH_MUX_WIDTH,                                   \
+		.clkflags =                                                  \
+			(uint16_t)(CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC), \
+		.typeflags = NA_TYPE_FLAGS,                                  \
+		.mult = NA_MULT,                                             \
+		.div = NA_DIV,                                               \
 	}
 
-#define IGNORE_UNUSED_MUX				\
-	{						\
-		.type = TYPE_MUX,			\
-		.offset = PERIPH_MUX_SHIFT,		\
-		.width = PERIPH_MUX_WIDTH,		\
-		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED |\
-			    CLK_SET_RATE_NO_REPARENT |	\
-			    CLK_IS_BASIC),		\
-		.typeflags = NA_TYPE_FLAGS,		\
-		.mult = NA_MULT,			\
-		.div = NA_DIV,				\
+#define IGNORE_UNUSED_MUX                                                    \
+	{                                                                    \
+		.type = TYPE_MUX,                                            \
+		.offset = PERIPH_MUX_SHIFT,                                  \
+		.width = PERIPH_MUX_WIDTH,                                   \
+		.clkflags =                                                  \
+			(uint16_t)(CLK_IGNORE_UNUSED |                       \
+				   CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC), \
+		.typeflags = NA_TYPE_FLAGS,                                  \
+		.mult = NA_MULT,                                             \
+		.div = NA_DIV,                                               \
 	}
 
-#define GENERIC_DIV1						\
-	{							\
-		.type = TYPE_DIV1,				\
-		.offset = PERIPH_DIV1_SHIFT,			\
-		.width = PERIPH_DIV1_WIDTH,			\
-		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |\
-			    CLK_IS_BASIC),			\
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |	\
-			     CLK_DIVIDER_ALLOW_ZERO),		\
-		.mult = NA_MULT,				\
-		.div = NA_DIV,					\
+#define GENERIC_DIV1                                                         \
+	{                                                                    \
+		.type = TYPE_DIV1,                                           \
+		.offset = PERIPH_DIV1_SHIFT,                                 \
+		.width = PERIPH_DIV1_WIDTH,                                  \
+		.clkflags =                                                  \
+			(uint16_t)(CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC), \
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |              \
+					CLK_DIVIDER_ALLOW_ZERO),             \
+		.mult = NA_MULT,                                             \
+		.div = NA_DIV,                                               \
 	}
 
-#define GENERIC_DIV2						\
-	{							\
-		.type = TYPE_DIV2,				\
-		.offset = PERIPH_DIV2_SHIFT,			\
-		.width = PERIPH_DIV2_WIDTH,			\
-		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |\
-			    CLK_SET_RATE_PARENT |		\
-			    CLK_IS_BASIC),			\
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |	\
-			     CLK_DIVIDER_ALLOW_ZERO),		\
-		.mult = NA_MULT,				\
-		.div = NA_DIV,					\
+#define GENERIC_DIV2                                                        \
+	{                                                                   \
+		.type = TYPE_DIV2,                                          \
+		.offset = PERIPH_DIV2_SHIFT,                                \
+		.width = PERIPH_DIV2_WIDTH,                                 \
+		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |           \
+				       CLK_SET_RATE_PARENT | CLK_IS_BASIC), \
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |             \
+					CLK_DIVIDER_ALLOW_ZERO),            \
+		.mult = NA_MULT,                                            \
+		.div = NA_DIV,                                              \
 	}
 
-#define IGNORE_UNUSED_DIV(id)					\
-	{							\
-		.type = TYPE_DIV##id,				\
-		.offset = PERIPH_DIV##id##_SHIFT,		\
-		.width = PERIPH_DIV##id##_WIDTH,		\
-		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED |	\
-			    CLK_SET_RATE_NO_REPARENT |		\
-			    CLK_IS_BASIC),			\
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |	\
-			     CLK_DIVIDER_ALLOW_ZERO),		\
-		.mult = NA_MULT,				\
-		.div = NA_DIV,					\
+#define IGNORE_UNUSED_DIV(id)                                                \
+	{                                                                    \
+		.type = TYPE_DIV##id,                                        \
+		.offset = PERIPH_DIV##id##_SHIFT,                            \
+		.width = PERIPH_DIV##id##_WIDTH,                             \
+		.clkflags =                                                  \
+			(uint16_t)(CLK_IGNORE_UNUSED |                       \
+				   CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC), \
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |              \
+					CLK_DIVIDER_ALLOW_ZERO),             \
+		.mult = NA_MULT,                                             \
+		.div = NA_DIV,                                               \
 	}
 
-#define GENERIC_GATE						\
-	{							\
-		.type = TYPE_GATE,				\
-		.offset = PERIPH_GATE_SHIFT,			\
-		.width = PERIPH_GATE_WIDTH,			\
-		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |	\
-			    CLK_SET_RATE_GATE |			\
-			    CLK_IS_BASIC),			\
-		.typeflags = NA_TYPE_FLAGS,			\
-		.mult = NA_MULT,				\
-		.div = NA_DIV,					\
+#define GENERIC_GATE                                                      \
+	{                                                                 \
+		.type = TYPE_GATE,                                        \
+		.offset = PERIPH_GATE_SHIFT,                              \
+		.width = PERIPH_GATE_WIDTH,                               \
+		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |              \
+				       CLK_SET_RATE_GATE | CLK_IS_BASIC), \
+		.typeflags = NA_TYPE_FLAGS,                               \
+		.mult = NA_MULT,                                          \
+		.div = NA_DIV,                                            \
 	}
 
-#define IGNORE_UNUSED_GATE					\
-	{							\
-		.type = TYPE_GATE,				\
-		.offset = PERIPH_GATE_SHIFT,			\
-		.width = PERIPH_GATE_WIDTH,			\
-		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |	\
-			    CLK_IGNORE_UNUSED |			\
-			    CLK_IS_BASIC),			\
-		.typeflags = NA_TYPE_FLAGS,			\
-		.mult = NA_MULT,				\
-		.div = NA_DIV,					\
+#define IGNORE_UNUSED_GATE                                                \
+	{                                                                 \
+		.type = TYPE_GATE,                                        \
+		.offset = PERIPH_GATE_SHIFT,                              \
+		.width = PERIPH_GATE_WIDTH,                               \
+		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |              \
+				       CLK_IGNORE_UNUSED | CLK_IS_BASIC), \
+		.typeflags = NA_TYPE_FLAGS,                               \
+		.mult = NA_MULT,                                          \
+		.div = NA_DIV,                                            \
 	}
 
 /**
@@ -214,8 +209,8 @@ struct pm_clock_node {
 	uint8_t type;
 	uint8_t offset;
 	uint8_t width;
-	uint8_t mult:4;
-	uint8_t div:4;
+	uint8_t mult : 4;
+	uint8_t div : 4;
 };
 
 /**
@@ -235,7 +230,7 @@ struct pm_clock {
 	uint32_t control_reg;
 	uint32_t status_reg;
 	int32_t (*parents)[];
-	struct pm_clock_node(*nodes)[];
+	struct pm_clock_node (*nodes)[];
 };
 
 /**
@@ -265,7 +260,8 @@ static struct pm_clock_node ignore_unused_pll_nodes[] = {
 		.type = TYPE_PLL,
 		.offset = NA_SHIFT,
 		.width = NA_WIDTH,
-		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED | CLK_SET_RATE_NO_REPARENT),
+		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED |
+				       CLK_SET_RATE_NO_REPARENT),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -289,7 +285,8 @@ static struct pm_clock_node generic_pll_half_nodes[] = {
 		.type = TYPE_FIXEDFACTOR,
 		.offset = NA_SHIFT,
 		.width = NA_WIDTH,
-		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT | CLK_SET_RATE_PARENT),
+		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |
+				       CLK_SET_RATE_PARENT),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = 1,
 		.div = 2,
@@ -300,10 +297,9 @@ static struct pm_clock_node generic_pll_int_nodes[] = {
 	{
 		.type = TYPE_MUX,
 		.offset = PLL_DIV2_MUX_SHIFT,
-		.width =  PLL_DIV2_MUX_WIDTH,
+		.width = PLL_DIV2_MUX_WIDTH,
 		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |
-			    CLK_SET_RATE_PARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_PARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -328,8 +324,7 @@ static struct pm_clock_node generic_pll_system_nodes[] = {
 		.offset = PLL_BYPASS_MUX_SHIFT,
 		.width = PLL_BYPASS_MUX_WIDTH,
 		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |
-			    CLK_SET_RATE_PARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_PARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -351,7 +346,8 @@ static struct pm_clock_node acpu_nodes[] = {
 		.offset = PERIPH_DIV1_SHIFT,
 		.width = PERIPH_DIV1_WIDTH,
 		.clkflags = (uint16_t)CLK_IS_BASIC,
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -387,7 +383,7 @@ static struct pm_clock_node dp_audio_video_ref_nodes[] = {
 		.offset = PERIPH_MUX_SHIFT,
 		.width = PERIPH_MUX_WIDTH,
 		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |
-			    CLK_SET_RATE_PARENT | CLK_IS_BASIC),
+				       CLK_SET_RATE_PARENT | CLK_IS_BASIC),
 		.typeflags = (uint16_t)CLK_FRAC,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -396,10 +392,10 @@ static struct pm_clock_node dp_audio_video_ref_nodes[] = {
 		.type = TYPE_DIV1,
 		.offset = PERIPH_DIV1_SHIFT,
 		.width = PERIPH_DIV1_WIDTH,
-		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT | CLK_SET_RATE_PARENT |
-			    CLK_IS_BASIC),
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO |
-			     CLK_FRAC),
+		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |
+				       CLK_SET_RATE_PARENT | CLK_IS_BASIC),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO | CLK_FRAC),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -407,10 +403,10 @@ static struct pm_clock_node dp_audio_video_ref_nodes[] = {
 		.type = TYPE_DIV2,
 		.offset = PERIPH_DIV2_SHIFT,
 		.width = PERIPH_DIV2_WIDTH,
-		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT | CLK_SET_RATE_PARENT |
-			    CLK_IS_BASIC),
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO |
-			     CLK_FRAC),
+		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT |
+				       CLK_SET_RATE_PARENT | CLK_IS_BASIC),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO | CLK_FRAC),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -418,9 +414,8 @@ static struct pm_clock_node dp_audio_video_ref_nodes[] = {
 		.type = TYPE_GATE,
 		.offset = PERIPH_GATE_SHIFT,
 		.width = PERIPH_GATE_WIDTH,
-		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_GATE |
-			    CLK_IS_BASIC),
+		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT | CLK_SET_RATE_GATE |
+				       CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -436,7 +431,7 @@ static struct pm_clock_node usb_nodes[] = {
 		.offset = USB_GATE_SHIFT,
 		.width = PERIPH_GATE_WIDTH,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT | CLK_IS_BASIC |
-			    CLK_SET_RATE_GATE),
+				       CLK_SET_RATE_GATE),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -449,7 +444,8 @@ static struct pm_clock_node generic_domain_crossing_nodes[] = {
 		.offset = 8,
 		.width = 6,
 		.clkflags = (uint16_t)CLK_IS_BASIC,
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -461,7 +457,8 @@ static struct pm_clock_node rpll_to_fpd_nodes[] = {
 		.offset = 8,
 		.width = 6,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT | CLK_IS_BASIC),
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -481,9 +478,8 @@ static struct pm_clock_node acpu_half_nodes[] = {
 		.type = TYPE_GATE,
 		.offset = 25,
 		.width = PERIPH_GATE_WIDTH,
-		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED |
-			    CLK_SET_RATE_PARENT |
-			    CLK_IS_BASIC),
+		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED | CLK_SET_RATE_PARENT |
+				       CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -495,9 +491,8 @@ static struct pm_clock_node acpu_full_nodes[] = {
 		.type = TYPE_GATE,
 		.offset = 24,
 		.width = PERIPH_GATE_WIDTH,
-		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED |
-			    CLK_SET_RATE_PARENT |
-			    CLK_IS_BASIC),
+		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED | CLK_SET_RATE_PARENT |
+				       CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -510,8 +505,7 @@ static struct pm_clock_node wdt_nodes[] = {
 		.offset = 0,
 		.width = 1,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -525,7 +519,8 @@ static struct pm_clock_node ddr_nodes[] = {
 		.offset = 8,
 		.width = 6,
 		.clkflags = (uint16_t)(CLK_IS_BASIC | CLK_IS_CRITICAL),
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -538,7 +533,8 @@ static struct pm_clock_node pl_nodes[] = {
 		.offset = PERIPH_DIV1_SHIFT,
 		.width = PERIPH_DIV1_WIDTH,
 		.clkflags = (uint16_t)(CLK_IS_BASIC),
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -547,7 +543,8 @@ static struct pm_clock_node pl_nodes[] = {
 		.offset = PERIPH_DIV2_SHIFT,
 		.width = PERIPH_DIV2_WIDTH,
 		.clkflags = (uint16_t)(CLK_IS_BASIC | CLK_SET_RATE_PARENT),
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -593,7 +590,8 @@ static struct pm_clock_node gem_ref_ungated_nodes[] = {
 		.offset = 8,
 		.width = 6,
 		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -602,8 +600,9 @@ static struct pm_clock_node gem_ref_ungated_nodes[] = {
 		.offset = 16,
 		.width = 6,
 		.clkflags = (uint16_t)(CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC |
-			    CLK_SET_RATE_PARENT),
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+				       CLK_SET_RATE_PARENT),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -615,8 +614,7 @@ static struct pm_clock_node gem0_ref_nodes[] = {
 		.offset = 1,
 		.width = 1,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -629,8 +627,7 @@ static struct pm_clock_node gem1_ref_nodes[] = {
 		.offset = 6,
 		.width = 1,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -643,8 +640,7 @@ static struct pm_clock_node gem2_ref_nodes[] = {
 		.offset = 11,
 		.width = 1,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -657,8 +653,7 @@ static struct pm_clock_node gem3_ref_nodes[] = {
 		.offset = 16,
 		.width = 1,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -695,8 +690,7 @@ static struct pm_clock_node gem_tsu_nodes[] = {
 		.offset = 20,
 		.width = 2,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -709,8 +703,7 @@ static struct pm_clock_node can0_mio_nodes[] = {
 		.offset = 0,
 		.width = 7,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -723,8 +716,7 @@ static struct pm_clock_node can1_mio_nodes[] = {
 		.offset = 15,
 		.width = 1,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -737,8 +729,7 @@ static struct pm_clock_node can0_nodes[] = {
 		.offset = 7,
 		.width = 1,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -751,8 +742,7 @@ static struct pm_clock_node can1_nodes[] = {
 		.offset = 22,
 		.width = 1,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -764,8 +754,7 @@ static struct pm_clock_node cpu_r5_core_nodes[] = {
 		.type = TYPE_GATE,
 		.offset = 25,
 		.width = PERIPH_GATE_WIDTH,
-		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED |
-			    CLK_IS_BASIC),
+		.clkflags = (uint16_t)(CLK_IGNORE_UNUSED | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -778,8 +767,7 @@ static struct pm_clock_node dll_ref_nodes[] = {
 		.offset = 0,
 		.width = 3,
 		.clkflags = (uint16_t)(CLK_SET_RATE_PARENT |
-			    CLK_SET_RATE_NO_REPARENT |
-			    CLK_IS_BASIC),
+				       CLK_SET_RATE_NO_REPARENT | CLK_IS_BASIC),
 		.typeflags = NA_TYPE_FLAGS,
 		.mult = NA_MULT,
 		.div = NA_DIV,
@@ -793,7 +781,8 @@ static struct pm_clock_node timestamp_ref_nodes[] = {
 		.offset = 8,
 		.width = 6,
 		.clkflags = (uint16_t)CLK_IS_BASIC,
-		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO),
+		.typeflags = (uint16_t)(CLK_DIVIDER_ONE_BASED |
+					CLK_DIVIDER_ALLOW_ZERO),
 		.mult = NA_MULT,
 		.div = NA_DIV,
 	},
@@ -801,9 +790,9 @@ static struct pm_clock_node timestamp_ref_nodes[] = {
 };
 
 static int32_t can_mio_parents[] = {
-	EXT_CLK_MIO0, EXT_CLK_MIO1, EXT_CLK_MIO2, EXT_CLK_MIO3,
-	EXT_CLK_MIO4, EXT_CLK_MIO5, EXT_CLK_MIO6, EXT_CLK_MIO7,
-	EXT_CLK_MIO8, EXT_CLK_MIO9, EXT_CLK_MIO10, EXT_CLK_MIO11,
+	EXT_CLK_MIO0,  EXT_CLK_MIO1,  EXT_CLK_MIO2,  EXT_CLK_MIO3,
+	EXT_CLK_MIO4,  EXT_CLK_MIO5,  EXT_CLK_MIO6,  EXT_CLK_MIO7,
+	EXT_CLK_MIO8,  EXT_CLK_MIO9,  EXT_CLK_MIO10, EXT_CLK_MIO11,
 	EXT_CLK_MIO12, EXT_CLK_MIO13, EXT_CLK_MIO14, EXT_CLK_MIO15,
 	EXT_CLK_MIO16, EXT_CLK_MIO17, EXT_CLK_MIO18, EXT_CLK_MIO19,
 	EXT_CLK_MIO20, EXT_CLK_MIO21, EXT_CLK_MIO22, EXT_CLK_MIO23,
@@ -2367,26 +2356,13 @@ static struct pm_ext_clock ext_clocks[] = {
 };
 
 /* Array of clock which are invalid for this variant */
-static uint32_t pm_clk_invalid_list[] = {CLK_USB0, CLK_USB1, CLK_CSU_SPB,
-	CLK_ACPU_FULL,
-	CLK_ACPU_HALF,
-	CLK_APLL_TO_LPD,
-	CLK_DBG_FPD,
-	CLK_DBG_LPD,
-	CLK_DBG_TRACE,
-	CLK_DBG_TSTMP,
-	CLK_DDR_REF,
-	CLK_TOPSW_MAIN,
-	CLK_GTGREF0_REF,
-	CLK_LPD_SWITCH,
-	CLK_CPU_R5,
-	CLK_CPU_R5_CORE,
-	CLK_CSU_SPB,
-	CLK_CSU_PLL,
-	CLK_PCAP,
-	CLK_IOU_SWITCH,
-	CLK_DLL_REF,
-	CLK_TIMESTAMP_REF,
+static uint32_t pm_clk_invalid_list[] = {
+	CLK_USB0,	 CLK_USB1,	    CLK_CSU_SPB, CLK_ACPU_FULL,
+	CLK_ACPU_HALF,	 CLK_APLL_TO_LPD,   CLK_DBG_FPD, CLK_DBG_LPD,
+	CLK_DBG_TRACE,	 CLK_DBG_TSTMP,	    CLK_DDR_REF, CLK_TOPSW_MAIN,
+	CLK_GTGREF0_REF, CLK_LPD_SWITCH,    CLK_CPU_R5,	 CLK_CPU_R5_CORE,
+	CLK_CSU_SPB,	 CLK_CSU_PLL,	    CLK_PCAP,	 CLK_IOU_SWITCH,
+	CLK_DLL_REF,	 CLK_TIMESTAMP_REF,
 };
 
 /**
@@ -2428,8 +2404,8 @@ static bool pm_clock_valid(uint32_t clock_id)
  */
 static uint32_t pm_clock_type(uint32_t clock_id)
 {
-	return (clock_id < CLK_MAX_OUTPUT_CLK) ?
-		CLK_TYPE_OUTPUT : CLK_TYPE_EXTERNAL;
+	return (clock_id < CLK_MAX_OUTPUT_CLK) ? CLK_TYPE_OUTPUT :
+						 CLK_TYPE_EXTERNAL;
 }
 
 /**
@@ -2462,15 +2438,20 @@ void pm_api_clock_get_name(uint32_t clock_id, char *name)
 	uint32_t clock_id_num = clock_id;
 
 	if (clock_id_num == CLK_MAX) {
-		(void)memcpy(name, END_OF_CLK, ((sizeof(END_OF_CLK) > CLK_NAME_LEN) ?
-					 CLK_NAME_LEN : sizeof(END_OF_CLK)));
+		(void)memcpy(name, END_OF_CLK,
+			     ((sizeof(END_OF_CLK) > CLK_NAME_LEN) ?
+				      CLK_NAME_LEN :
+				      sizeof(END_OF_CLK)));
 	} else if ((clock_id > CLK_MAX) || (!pm_clock_valid(clock_id))) {
 		(void)memset(name, 0, CLK_NAME_LEN);
 	} else if (clock_id_num < (uint32_t)CLK_MAX_OUTPUT_CLK) {
 		(void)memcpy(name, clocks[clock_id_num].name, CLK_NAME_LEN);
 	} else {
-		(void)memcpy(name, ext_clocks[clock_id_num - (uint32_t)CLK_MAX_OUTPUT_CLK].name,
-		       CLK_NAME_LEN);
+		(void)memcpy(
+			name,
+			ext_clocks[clock_id_num - (uint32_t)CLK_MAX_OUTPUT_CLK]
+				.name,
+			CLK_NAME_LEN);
 	}
 }
 
@@ -2488,8 +2469,7 @@ void pm_api_clock_get_name(uint32_t clock_id, char *name)
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_api_clock_get_topology(uint32_t clock_id,
-					     uint32_t index,
+enum pm_ret_status pm_api_clock_get_topology(uint32_t clock_id, uint32_t index,
 					     uint32_t *topology)
 {
 	const struct pm_clock_node *clock_nodes;
@@ -2523,13 +2503,14 @@ enum pm_ret_status pm_api_clock_get_topology(uint32_t clock_id,
 		}
 
 		topology[i] = clock_nodes[index + i].type;
-		topology[i] |= ((uint32_t)clock_nodes[index + i].clkflags <<
-					CLK_CLKFLAGS_SHIFT);
+		topology[i] |= ((uint32_t)clock_nodes[index + i].clkflags
+				<< CLK_CLKFLAGS_SHIFT);
 		typeflags = clock_nodes[index + i].typeflags;
-		topology[i] |= ((uint32_t)(typeflags & CLK_TYPEFLAGS_BITS_MASK) <<
-					CLK_TYPEFLAGS_SHIFT);
-		topology[i] |= ((uint32_t)(typeflags & CLK_TYPEFLAGS2_BITS_MASK) >>
-				(CLK_TYPEFLAGS_BITS - CLK_TYPEFLAGS2_SHIFT));
+		topology[i] |= ((uint32_t)(typeflags & CLK_TYPEFLAGS_BITS_MASK)
+				<< CLK_TYPEFLAGS_SHIFT);
+		topology[i] |=
+			((uint32_t)(typeflags & CLK_TYPEFLAGS2_BITS_MASK) >>
+			 (CLK_TYPEFLAGS_BITS - CLK_TYPEFLAGS2_SHIFT));
 	}
 
 	status = PM_RET_SUCCESS;
@@ -2573,7 +2554,7 @@ enum pm_ret_status pm_api_clock_get_fixedfactor_params(uint32_t clock_id,
 	num_nodes = clocks[clock_id].num_nodes;
 
 	for (i = 0; i < num_nodes; i++) {
-		type =  clock_nodes[i].type;
+		type = clock_nodes[i].type;
 		if (type == TYPE_FIXEDFACTOR) {
 			*mul = clock_nodes[i].mult;
 			*div = clock_nodes[i].div;
@@ -2608,8 +2589,7 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_api_clock_get_parents(uint32_t clock_id,
-					    uint32_t index,
+enum pm_ret_status pm_api_clock_get_parents(uint32_t clock_id, uint32_t index,
 					    uint32_t *parents)
 {
 	uint32_t i;
@@ -2711,12 +2691,14 @@ enum pm_ret_status pm_api_clock_get_max_divisor(enum clock_id clock_id,
 	nodes = *clocks[clock_id].nodes;
 	for (i = 0; i < clocks[clock_id].num_nodes; i++) {
 		if (nodes[i].type == div_type) {
-			if ((CLK_DIVIDER_POWER_OF_TWO &
-						nodes[i].typeflags) != 0U) {
-				*max_div = (((uint32_t)1U <<
-						((uint32_t)BIT(nodes[i].width) - (uint32_t)1U)));
+			if ((CLK_DIVIDER_POWER_OF_TWO & nodes[i].typeflags) !=
+			    0U) {
+				*max_div = (((uint32_t)1U
+					     << ((uint32_t)BIT(nodes[i].width) -
+						 (uint32_t)1U)));
 			} else {
-				*max_div = (uint32_t)BIT(nodes[i].width) - (uint32_t)1U;
+				*max_div = (uint32_t)BIT(nodes[i].width) -
+					   (uint32_t)1U;
 			}
 			status = PM_RET_SUCCESS;
 			break;
@@ -2757,28 +2739,32 @@ static struct pm_pll pm_plls[] = {
 		.post_src = CLK_IOPLL_POST_SRC,
 		.div2 = CLK_IOPLL_INT_MUX,
 		.bypass = CLK_IOPLL,
-	}, {
+	},
+	{
 		.nid = NODE_RPLL,
 		.cid = CLK_RPLL_INT,
 		.pre_src = CLK_RPLL_PRE_SRC,
 		.post_src = CLK_RPLL_POST_SRC,
 		.div2 = CLK_RPLL_INT_MUX,
 		.bypass = CLK_RPLL,
-	}, {
+	},
+	{
 		.nid = NODE_APLL,
 		.cid = CLK_APLL_INT,
 		.pre_src = CLK_APLL_PRE_SRC,
 		.post_src = CLK_APLL_POST_SRC,
 		.div2 = CLK_APLL_INT_MUX,
 		.bypass = CLK_APLL,
-	}, {
+	},
+	{
 		.nid = NODE_VPLL,
 		.cid = CLK_VPLL_INT,
 		.pre_src = CLK_VPLL_PRE_SRC,
 		.post_src = CLK_VPLL_POST_SRC,
 		.div2 = CLK_VPLL_INT_MUX,
 		.bypass = CLK_VPLL,
-	}, {
+	},
+	{
 		.nid = NODE_DPLL,
 		.cid = CLK_DPLL_INT,
 		.pre_src = CLK_DPLL_PRE_SRC,
@@ -2875,7 +2861,8 @@ enum pm_ret_status pm_clock_pll_enable(struct pm_pll *pll)
 	if (pll != NULL) {
 		/* Set the PLL mode according to the buffered mode value */
 		if (pll->mode == PLL_FRAC_MODE) {
-			status = pm_pll_set_mode(pll->nid, PM_PLL_MODE_FRACTIONAL);
+			status = pm_pll_set_mode(pll->nid,
+						 PM_PLL_MODE_FRACTIONAL);
 		} else {
 			status = pm_pll_set_mode(pll->nid, PM_PLL_MODE_INTEGER);
 		}
@@ -2916,8 +2903,7 @@ enum pm_ret_status pm_clock_pll_disable(struct pm_pll *pll)
  * Return: PM_RET_ERROR_ARGS error if the argument is not valid, success if
  *         returned state value is valid or an error if returned by PMU.
  */
-enum pm_ret_status pm_clock_pll_get_state(struct pm_pll *pll,
-					  uint32_t *state)
+enum pm_ret_status pm_clock_pll_get_state(struct pm_pll *pll, uint32_t *state)
 {
 	enum pm_ret_status status = PM_RET_ERROR_ARGS;
 	enum pm_pll_mode mode;
@@ -2966,15 +2952,18 @@ enum pm_ret_status pm_clock_pll_set_parent(struct pm_pll *pll,
 		goto exit_label;
 	}
 	if (pll->pre_src == clock_id) {
-		status = pm_pll_set_parameter(pll->nid, PM_PLL_PARAM_PRE_SRC, parent_index);
+		status = pm_pll_set_parameter(pll->nid, PM_PLL_PARAM_PRE_SRC,
+					      parent_index);
 		goto exit_label;
 	}
 	if (pll->post_src == clock_id) {
-		status = pm_pll_set_parameter(pll->nid, PM_PLL_PARAM_POST_SRC, parent_index);
+		status = pm_pll_set_parameter(pll->nid, PM_PLL_PARAM_POST_SRC,
+					      parent_index);
 		goto exit_label;
 	}
 	if (pll->div2 == clock_id) {
-		status = pm_pll_set_parameter(pll->nid, PM_PLL_PARAM_DIV2, parent_index);
+		status = pm_pll_set_parameter(pll->nid, PM_PLL_PARAM_DIV2,
+					      parent_index);
 	}
 
 exit_label:
@@ -3003,17 +2992,17 @@ enum pm_ret_status pm_clock_pll_get_parent(struct pm_pll *pll,
 	}
 	if (pll->pre_src == clock_id) {
 		status = pm_pll_get_parameter(pll->nid, PM_PLL_PARAM_PRE_SRC,
-				parent_index);
+					      parent_index);
 		goto exit_label;
 	}
 	if (pll->post_src == clock_id) {
 		status = pm_pll_get_parameter(pll->nid, PM_PLL_PARAM_POST_SRC,
-				parent_index);
+					      parent_index);
 		goto exit_label;
 	}
 	if (pll->div2 == clock_id) {
 		status = pm_pll_get_parameter(pll->nid, PM_PLL_PARAM_DIV2,
-				parent_index);
+					      parent_index);
 		goto exit_label;
 	}
 	if (pll->bypass == clock_id) {
@@ -3035,13 +3024,13 @@ exit_label:
  * Return: Success if mode is buffered or error if an argument is invalid.
  *
  */
-enum pm_ret_status pm_clock_set_pll_mode(enum clock_id clock_id,
-					 uint32_t mode)
+enum pm_ret_status pm_clock_set_pll_mode(enum clock_id clock_id, uint32_t mode)
 {
 	struct pm_pll *pll = pm_clock_get_pll(clock_id);
 	enum pm_ret_status status = PM_RET_ERROR_ARGS;
 
-	if (!((pll == NULL) || ((mode != PLL_FRAC_MODE) && (mode != PLL_INT_MODE)))) {
+	if (!((pll == NULL) ||
+	      ((mode != PLL_FRAC_MODE) && (mode != PLL_INT_MODE)))) {
 		pll->mode = (uint8_t)mode;
 		status = PM_RET_SUCCESS;
 	}
@@ -3059,8 +3048,7 @@ enum pm_ret_status pm_clock_set_pll_mode(enum clock_id clock_id,
  * Return: Success if mode is stored or error if an argument is invalid.
  *
  */
-enum pm_ret_status pm_clock_get_pll_mode(enum clock_id clock_id,
-					 uint32_t *mode)
+enum pm_ret_status pm_clock_get_pll_mode(enum clock_id clock_id, uint32_t *mode)
 {
 	const struct pm_pll *pll = pm_clock_get_pll(clock_id);
 	enum pm_ret_status status = PM_RET_ERROR_ARGS;

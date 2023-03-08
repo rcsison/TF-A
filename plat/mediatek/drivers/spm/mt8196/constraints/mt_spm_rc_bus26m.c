@@ -6,14 +6,14 @@
 
 #include <stdint.h>
 
-#include <common/debug.h>
+#include <mt_plat_spm_setting.h>
 
+#include <common/debug.h>
 #include <constraints/mt_spm_rc_api.h>
 #include <constraints/mt_spm_rc_internal.h>
 #include <drivers/spm/mt_spm_resource_req.h>
 #include <lib/pm/mtk_pm.h>
 #include <lpm_v2/mt_lp_rm.h>
-#include <mt_plat_spm_setting.h>
 #include <mt_spm.h>
 #include <mt_spm_conservation.h>
 #include <mt_spm_constraint.h>
@@ -24,21 +24,17 @@
 #include <mt_spm_suspend.h>
 #include <notifier/inc/mt_spm_notifier.h>
 
-#define CONSTRAINT_BUS26M_ALLOW (MT_RM_CONSTRAINT_ALLOW_CPU_BUCK_OFF | \
-				 MT_RM_CONSTRAINT_ALLOW_DRAM_S0 | \
-				 MT_RM_CONSTRAINT_ALLOW_DRAM_S1 | \
-				 MT_RM_CONSTRAINT_ALLOW_VCORE_LP | \
-				 MT_RM_CONSTRAINT_ALLOW_LVTS_STATE | \
-				 MT_RM_CONSTRAINT_ALLOW_BUS26M_OFF)
+#define CONSTRAINT_BUS26M_ALLOW                                                \
+	(MT_RM_CONSTRAINT_ALLOW_CPU_BUCK_OFF |                                 \
+	 MT_RM_CONSTRAINT_ALLOW_DRAM_S0 | MT_RM_CONSTRAINT_ALLOW_DRAM_S1 |     \
+	 MT_RM_CONSTRAINT_ALLOW_VCORE_LP | MT_RM_CONSTRAINT_ALLOW_LVTS_STATE | \
+	 MT_RM_CONSTRAINT_ALLOW_BUS26M_OFF)
 
-#define CONSTRAINT_BUS26M_PCM_FLAG (SPM_FLAG_DISABLE_VCORE_DVS | \
-				    SPM_FLAG_DISABLE_DDR_DFS | \
-				    SPM_FLAG_DISABLE_EMI_DFS | \
-				    SPM_FLAG_DISABLE_BUS_DFS | \
-				    SPM_FLAG_ENABLE_AOV | \
-				    SPM_FLAG_DISABLE_VLP_PDN | \
-				    SPM_FLAG_SRAM_SLEEP_CTRL | \
-				    SPM_FLAG_KEEP_CSYSPWRACK_HIGH)
+#define CONSTRAINT_BUS26M_PCM_FLAG                               \
+	(SPM_FLAG_DISABLE_VCORE_DVS | SPM_FLAG_DISABLE_DDR_DFS | \
+	 SPM_FLAG_DISABLE_EMI_DFS | SPM_FLAG_DISABLE_BUS_DFS |   \
+	 SPM_FLAG_ENABLE_AOV | SPM_FLAG_DISABLE_VLP_PDN |        \
+	 SPM_FLAG_SRAM_SLEEP_CTRL | SPM_FLAG_KEEP_CSYSPWRACK_HIGH)
 
 #define CONSTRAINT_BUS26M_PCM_FLAG1 (SPM_FLAG1_ENABLE_ALCO_TRACE)
 /*
@@ -47,9 +43,9 @@
  */
 
 #if defined(MTK_PLAT_SPM_SRAM_SLP_UNSUPPORT) && SPM_SRAM_SLEEP_RC_RES_RESTRICT
-#define CONSTRAINT_BUS26M_RESOURCE_REQ	(MT_SPM_26M | MT_SPM_VCORE)
+#define CONSTRAINT_BUS26M_RESOURCE_REQ (MT_SPM_26M | MT_SPM_VCORE)
 #else
-#define CONSTRAINT_BUS26M_RESOURCE_REQ	(MT_SPM_VCORE)
+#define CONSTRAINT_BUS26M_RESOURCE_REQ (MT_SPM_VCORE)
 #endif
 static uint32_t bus26m_ext_opand;
 static struct mt_irqremain *refer2remain_irq;
@@ -57,10 +53,8 @@ static uint32_t cmd;
 
 static struct constraint_status status = {
 	.id = MT_RM_CONSTRAINT_ID_BUS26,
-	.is_valid = (MT_SPM_RC_VALID_SW |
-		     MT_SPM_RC_VALID_FW |
-		     MT_SPM_RC_VALID_TRACE_TIME |
-		     MT_SPM_RC_VALID_NOTIFY),
+	.is_valid = (MT_SPM_RC_VALID_SW | MT_SPM_RC_VALID_FW |
+		     MT_SPM_RC_VALID_TRACE_TIME | MT_SPM_RC_VALID_NOTIFY),
 	.enter_cnt = 0,
 	.all_pll_dump = 0,
 	.residency = 0,
@@ -118,15 +112,13 @@ int spm_update_rc_bus26m(int state_id, int type, const void *val)
 			return 0;
 
 		if ((st->type == CONSTRAINT_UPDATE_VALID) ||
-			(st->type == CONSTRAINT_RESIDNECY))
-			spm_rc_constraint_status_set(st->id,
-						     st->type, st->act,
+		    (st->type == CONSTRAINT_RESIDNECY))
+			spm_rc_constraint_status_set(st->id, st->type, st->act,
 						     MT_RM_CONSTRAINT_ID_BUS26,
-						     st->value,
-						     &status);
+						     st->value, &status);
 		else
-			INFO("[%s:%d] - Unknown type: 0x%x\n",
-			     __func__, __LINE__, st->type);
+			INFO("[%s:%d] - Unknown type: 0x%x\n", __func__,
+			     __LINE__, st->type);
 	}
 
 	return res;
@@ -152,8 +144,7 @@ int spm_run_rc_bus26m(uint32_t cpu, int state_id)
 	if (IS_PLAT_SUSPEND_ID(state_id)) {
 		cmd |= (MT_RM_CONSTRAINT_ALLOW_AP_PLAT_SUSPEND |
 			MT_RM_CONSTRAINT_ALLOW_AP_SUSPEND);
-		ext_op |= (MT_SPM_EX_OP_CLR_26M_RECORD |
-			   MT_SPM_EX_OP_SET_WDT);
+		ext_op |= (MT_SPM_EX_OP_CLR_26M_RECORD | MT_SPM_EX_OP_SET_WDT);
 
 		if (IS_MT_SPM_RC_NOTIFY_ENABLE(status.is_valid))
 			mt_spm_sspm_notify_u32(MT_SPM_NOTIFY_SUSPEND_VCORE, 0);
@@ -177,8 +168,7 @@ int spm_run_rc_bus26m(uint32_t cpu, int state_id)
 		mt_spm_suspend_enter(state_id, ext_op,
 				     CONSTRAINT_BUS26M_RESOURCE_REQ);
 	else
-		mt_spm_idle_generic_enter(state_id, ext_op,
-					  spm_bus26m_conduct);
+		mt_spm_idle_generic_enter(state_id, ext_op, spm_bus26m_conduct);
 
 	MT_SPM_RC_FP(MT_SPM_RC_FP_ENTER_WAKE_SPM_AFTER);
 	return 0;
@@ -199,8 +189,7 @@ int spm_reset_rc_bus26m(uint32_t cpu, int state_id)
 		if (status.is_valid & MT_SPM_RC_VALID_TRACE_TIME)
 			ext_op |= MT_SPM_EX_OP_TRACE_TIMESTAMP_EN;
 
-		if (spm_unlikely(status.is_valid &
-				 MT_SPM_RC_VALID_TRACE_EVENT))
+		if (spm_unlikely(status.is_valid & MT_SPM_RC_VALID_TRACE_EVENT))
 			ext_op |= MT_SPM_EX_OP_TRACE_LP;
 	}
 
@@ -223,8 +212,8 @@ int spm_reset_rc_bus26m(uint32_t cpu, int state_id)
 		status.enter_cnt++;
 
 		if (spm_unlikely(status.is_valid & MT_SPM_RC_VALID_RESIDNECY))
-			status.residency += waken ?
-					    waken->tr.comm.timer_out : 0;
+			status.residency += waken ? waken->tr.comm.timer_out :
+						    0;
 	}
 
 	MT_SPM_RC_FP(MT_SPM_RC_FP_RESUME_BACKUP_EDGE_INT);
@@ -243,11 +232,9 @@ int spm_get_status_rc_bus26m(uint32_t type, void *priv)
 		if (!st)
 			return MT_RM_STATUS_BAD;
 
-		ret = spm_rc_constraint_status_get(st->id, st->type,
-						   st->act,
+		ret = spm_rc_constraint_status_get(st->id, st->type, st->act,
 						   MT_RM_CONSTRAINT_ID_BUS26,
-						   &status,
-						   st->value);
+						   &status, st->value);
 		if (!ret && (st->id != MT_RM_CONSTRAINT_ID_ALL))
 			ret = MT_RM_STATUS_STOP;
 	}

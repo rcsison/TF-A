@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -12,19 +12,19 @@
 #include <common/debug.h>
 #include <drivers/measured_boot/metadata.h>
 
-#define RSE_MBOOT_INVALID_ID	UINT32_MAX
+#define RSE_MBOOT_INVALID_ID UINT32_MAX
 
 struct rse_mboot_metadata {
 	unsigned int id;
 	uint8_t slot;
 	uint8_t signer_id[SIGNER_ID_MAX_SIZE];
-	size_t  signer_id_size;
+	size_t signer_id_size;
 	uint8_t version[VERSION_MAX_SIZE];
-	size_t  version_size;
+	size_t version_size;
 	uint8_t sw_type[SW_TYPE_MAX_SIZE];
-	size_t  sw_type_size;
-	void    *pk_oid;
-	bool    lock_measurement;
+	size_t sw_type_size;
+	void *pk_oid;
+	bool lock_measurement;
 };
 
 /* Functions' declarations */

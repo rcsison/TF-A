@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,12 +8,13 @@
 #include <stdint.h>
 #include <string.h>
 
+#include <plat/common/common_def.h>
+#include <plat/common/platform.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
 #include <lib/cassert.h>
 #include <lib/fconf/fconf.h>
-#include <plat/common/common_def.h>
-#include <plat/common/platform.h>
 #if defined(ARM_COT_cca)
 #include <tools_share/cca_oid.h>
 #elif defined(ARM_COT_dualroot)
@@ -27,28 +28,25 @@
 #include <platform_def.h>
 
 #if !ARM_ROTPK_LOCATION_ID
-  #error "ARM_ROTPK_LOCATION_ID not defined"
+#error "ARM_ROTPK_LOCATION_ID not defined"
 #endif
 
 #if COT_DESC_IN_DTB && defined(IMAGE_BL2)
 uintptr_t nv_cntr_base_addr[MAX_NV_CTR_IDS];
 #else
-uintptr_t nv_cntr_base_addr[MAX_NV_CTR_IDS] = {
-	TFW_NVCTR_BASE,
-	NTFW_CTR_BASE
-};
+uintptr_t nv_cntr_base_addr[MAX_NV_CTR_IDS] = { TFW_NVCTR_BASE, NTFW_CTR_BASE };
 #endif
-
 
 /* Weak definition may be overridden in specific platform */
 #pragma weak plat_get_nv_ctr
 #pragma weak plat_set_nv_ctr
 
-extern unsigned char arm_rotpk_hash_der_header[], arm_rotpk_key[], arm_rotpk_hash_end[],
-       arm_rotpk_key_end[];
+extern unsigned char arm_rotpk_hash_der_header[], arm_rotpk_key[],
+	arm_rotpk_hash_end[], arm_rotpk_key_end[];
 
 #if (ARM_ROTPK_LOCATION_ID == ARM_ROTPK_REGS_ID)
-static unsigned char rotpk_hash_der[ARM_ROTPK_HASH_DER_HEADER_LEN + ARM_ROTPK_HASH_LEN];
+static unsigned char
+	rotpk_hash_der[ARM_ROTPK_HASH_DER_HEADER_LEN + ARM_ROTPK_HASH_LEN];
 #endif
 
 #if (ARM_ROTPK_LOCATION_ID == ARM_ROTPK_REGS_ID)
@@ -56,7 +54,7 @@ static unsigned char rotpk_hash_der[ARM_ROTPK_HASH_DER_HEADER_LEN + ARM_ROTPK_HA
  * Return the ROTPK hash stored in dedicated registers.
  */
 int arm_get_rotpk_info_regs(void **key_ptr, unsigned int *key_len,
-			unsigned int *flags)
+			    unsigned int *flags)
 {
 	uint8_t *dst;
 	uint32_t *src, tmp;
@@ -68,13 +66,14 @@ int arm_get_rotpk_info_regs(void **key_ptr, unsigned int *key_len,
 
 	/* Copy the DER header */
 
-	memcpy(rotpk_hash_der, arm_rotpk_hash_der_header, ARM_ROTPK_HASH_DER_HEADER_LEN);
+	memcpy(rotpk_hash_der, arm_rotpk_hash_der_header,
+	       ARM_ROTPK_HASH_DER_HEADER_LEN);
 	dst = (uint8_t *)&rotpk_hash_der[ARM_ROTPK_HASH_DER_HEADER_LEN];
 
 	words = ARM_ROTPK_HASH_LEN >> 2;
 
 	src = (uint32_t *)TZ_PUB_KEY_HASH_BASE;
-	for (i = 0 ; i < words ; i++) {
+	for (i = 0; i < words; i++) {
 		tmp = src[words - 1 - i];
 		/* Words are read in little endian */
 		*dst++ = (uint8_t)(tmp & 0xFF);
@@ -91,9 +90,9 @@ int arm_get_rotpk_info_regs(void **key_ptr, unsigned int *key_len,
 #endif
 
 #if (ARM_ROTPK_LOCATION_ID == ARM_ROTPK_DEVEL_RSA_ID) || \
-    (ARM_ROTPK_LOCATION_ID == ARM_ROTPK_DEVEL_ECDSA_ID)
+	(ARM_ROTPK_LOCATION_ID == ARM_ROTPK_DEVEL_ECDSA_ID)
 int arm_get_rotpk_info_dev(void **key_ptr, unsigned int *key_len,
-			unsigned int *flags)
+			   unsigned int *flags)
 {
 	*key_ptr = arm_rotpk_hash_der_header;
 	*key_len = arm_rotpk_hash_end - arm_rotpk_hash_der_header;
@@ -103,9 +102,9 @@ int arm_get_rotpk_info_dev(void **key_ptr, unsigned int *key_len,
 #endif
 
 #if (ARM_ROTPK_LOCATION_ID == ARM_ROTPK_DEVEL_FULL_DEV_RSA_KEY_ID) || \
-    (ARM_ROTPK_LOCATION_ID == ARM_ROTPK_DEVEL_FULL_DEV_ECDSA_KEY_ID)
+	(ARM_ROTPK_LOCATION_ID == ARM_ROTPK_DEVEL_FULL_DEV_ECDSA_KEY_ID)
 int arm_get_rotpk_info_dev(void **key_ptr, unsigned int *key_len,
-			unsigned int *flags)
+			   unsigned int *flags)
 {
 	*key_ptr = arm_rotpk_key;
 	*key_len = arm_rotpk_key_end - arm_rotpk_key;
@@ -118,7 +117,7 @@ int arm_get_rotpk_info_dev(void **key_ptr, unsigned int *key_len,
  * Wrapper function for most Arm platforms to get ROTPK info.
  */
 static int get_rotpk_info(void **key_ptr, unsigned int *key_len,
-				unsigned int *flags)
+			  unsigned int *flags)
 {
 #if ARM_USE_DEVEL_ROTPK
 	return arm_get_rotpk_info_dev(key_ptr, key_len, flags);
@@ -215,10 +214,10 @@ int plat_get_nv_ctr(void *cookie, unsigned int *nv_ctr)
 	oid = (const char *)cookie;
 	if (strcmp(oid, TRUSTED_FW_NVCOUNTER_OID) == 0) {
 		nv_ctr_addr = (uint32_t *)FCONF_GET_PROPERTY(cot, nv_cntr_addr,
-							TRUSTED_NV_CTR_ID);
+							     TRUSTED_NV_CTR_ID);
 	} else if (strcmp(oid, NON_TRUSTED_FW_NVCOUNTER_OID) == 0) {
-		nv_ctr_addr = (uint32_t *)FCONF_GET_PROPERTY(cot, nv_cntr_addr,
-							NON_TRUSTED_NV_CTR_ID);
+		nv_ctr_addr = (uint32_t *)FCONF_GET_PROPERTY(
+			cot, nv_cntr_addr, NON_TRUSTED_NV_CTR_ID);
 #if defined(ARM_COT_cca)
 	} else if (strcmp(oid, CCA_FW_NVCOUNTER_OID) == 0) {
 		/*
@@ -226,7 +225,7 @@ int plat_get_nv_ctr(void *cookie, unsigned int *nv_ctr)
 		 * the CCA NV Counter.
 		 */
 		nv_ctr_addr = (uint32_t *)FCONF_GET_PROPERTY(cot, nv_cntr_addr,
-							TRUSTED_NV_CTR_ID);
+							     TRUSTED_NV_CTR_ID);
 #endif
 	} else {
 		return 1;

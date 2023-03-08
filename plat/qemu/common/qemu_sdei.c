@@ -1,16 +1,17 @@
 /*
- * Copyright (c) 2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /* SDEI configuration for ARM platforms */
 
+#include <platform_def.h>
+
 #include <bl31/ehf.h>
 #include <common/debug.h>
 #include <lib/utils_def.h>
 #include <services/sdei.h>
-#include <platform_def.h>
 
 /* Private event mappings */
 static sdei_ev_map_t qemu_sdei_private[] = {
@@ -18,8 +19,7 @@ static sdei_ev_map_t qemu_sdei_private[] = {
 };
 
 /* Shared event mappings */
-static sdei_ev_map_t qemu_sdei_shared[] = {
-};
+static sdei_ev_map_t qemu_sdei_shared[] = {};
 
 void plat_sdei_setup(void)
 {

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * Copyright (c) 2017-2023 Nuvoton Technology Corp.
  *
@@ -35,8 +35,8 @@ int npcm845x_validate_power_state(unsigned int power_state,
 void npcm845x_get_sys_suspend_power_state(psci_power_state_t *req_state);
 #endif
 
-void __dead2 npcm845x_pwr_domain_pwr_down_wfi(
-	const psci_power_state_t *target_state);
+void __dead2
+npcm845x_pwr_domain_pwr_down_wfi(const psci_power_state_t *target_state);
 void npcm845x_pwr_domain_suspend_finish(const psci_power_state_t *target_state);
 void npcm845x_pwr_domain_suspend(const psci_power_state_t *target_state);
 void npcm845x_pwr_domain_off(const psci_power_state_t *target_state);

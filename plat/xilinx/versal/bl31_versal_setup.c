@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2018-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022-2024, Advanced Micro Devices, Inc. All rights reserved.
  *
@@ -9,24 +9,25 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat/common/platform.h>
+#include <plat_arm.h>
+#include <plat_clkfunc.h>
+#include <plat_console.h>
+#include <plat_fdt.h>
+#include <plat_private.h>
+#include <plat_startup.h>
+
 #include <bl31/bl31.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <drivers/generic_delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
-#include <plat_arm.h>
-#include <plat_console.h>
-#include <plat_clkfunc.h>
-
-#include <plat_fdt.h>
-#include <plat_private.h>
-#include <plat_startup.h>
-#include "pm_api_sys.h"
-#include "pm_client.h"
 #include <pm_ipi.h>
 #include <versal_def.h>
+
+#include "pm_api_sys.h"
+#include "pm_client.h"
 
 static entry_point_info_t bl32_image_ep_info;
 static entry_point_info_t bl33_image_ep_info;
@@ -109,7 +110,8 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 
 	setup_console();
 
-	NOTICE("TF-A running on %s %d\n", board_name_decode(), platform_version);
+	NOTICE("TF-A running on %s %d\n", board_name_decode(),
+	       platform_version);
 
 	/* Populate common information for BL32 and BL33 */
 	SET_PARAM_HEAD(&bl32_image_ep_info, PARAM_EP, VERSION_1, 0);
@@ -117,8 +119,9 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	SET_PARAM_HEAD(&bl33_image_ep_info, PARAM_EP, VERSION_1, 0);
 	SET_SECURITY_STATE(bl33_image_ep_info.h.attr, NON_SECURE);
 
-	PM_PACK_PAYLOAD4(payload, LOADER_MODULE_ID, 1U, PM_LOAD_GET_HANDOFF_PARAMS,
-			(uintptr_t)addr >> 32U, (uintptr_t)addr, max_size);
+	PM_PACK_PAYLOAD4(payload, LOADER_MODULE_ID, 1U,
+			 PM_LOAD_GET_HANDOFF_PARAMS, (uintptr_t)addr >> 32U,
+			 (uintptr_t)addr, max_size);
 	ret_status = pm_ipi_send_sync(primary_proc, payload, NULL, 0);
 	if (ret_status == PM_RET_SUCCESS) {
 		INFO("BL31: GET_HANDOFF_PARAMS call success=%d\n", ret_status);
@@ -128,10 +131,10 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 		tfa_handoff_addr = mmio_read_32(PMC_GLOBAL_GLOB_GEN_STORAGE4);
 	}
 
-	enum xbl_handoff ret = xbl_handover(&bl32_image_ep_info,
-						  &bl33_image_ep_info,
-						  tfa_handoff_addr);
-	if ((ret == XBL_HANDOFF_NO_STRUCT) || (ret == XBL_HANDOFF_INVAL_STRUCT)) {
+	enum xbl_handoff ret = xbl_handover(
+		&bl32_image_ep_info, &bl33_image_ep_info, tfa_handoff_addr);
+	if ((ret == XBL_HANDOFF_NO_STRUCT) ||
+	    (ret == XBL_HANDOFF_INVAL_STRUCT)) {
 		bl31_set_default_config();
 	} else if (ret == XBL_HANDOFF_TOO_MANY_PARTS) {
 		ERROR("BL31: Error too many partitions %u\n", ret);
@@ -232,20 +235,22 @@ void bl31_plat_arch_setup(void)
 
 	const mmap_region_t bl_regions[] = {
 #if (defined(XILINX_OF_BOARD_DTB_ADDR) && !IS_TFA_IN_OCM(BL31_BASE) && \
-	(!defined(PLAT_XLAT_TABLES_DYNAMIC)))
-		MAP_REGION_FLAT(XILINX_OF_BOARD_DTB_ADDR, XILINX_OF_BOARD_DTB_MAX_SIZE,
+     (!defined(PLAT_XLAT_TABLES_DYNAMIC)))
+		MAP_REGION_FLAT(XILINX_OF_BOARD_DTB_ADDR,
+				XILINX_OF_BOARD_DTB_MAX_SIZE,
 				MT_MEMORY | MT_RW | MT_NS),
 #endif
 		MAP_REGION_FLAT(BL31_BASE, BL31_END - BL31_BASE,
-			MT_MEMORY | MT_RW | MT_SECURE),
+				MT_MEMORY | MT_RW | MT_SECURE),
 		MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE,
 				MT_CODE | MT_SECURE),
-		MAP_REGION_FLAT(BL_RO_DATA_BASE, BL_RO_DATA_END - BL_RO_DATA_BASE,
+		MAP_REGION_FLAT(BL_RO_DATA_BASE,
+				BL_RO_DATA_END - BL_RO_DATA_BASE,
 				MT_RO_DATA | MT_SECURE),
 		MAP_REGION_FLAT(BL_COHERENT_RAM_BASE,
 				BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE,
 				MT_DEVICE | MT_RW | MT_SECURE),
-		{0}
+		{ 0 }
 	};
 
 	setup_page_tables(bl_regions, plat_get_mmap());

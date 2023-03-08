@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,14 +9,10 @@
 #include "rse_comms_protocol_common.h"
 #include "rse_comms_protocol_pointer_access.h"
 
-psa_status_t rse_protocol_pointer_access_serialize_msg(psa_handle_t handle,
-						       int16_t type,
-						       const psa_invec *in_vec,
-						       uint8_t in_len,
-						       const psa_outvec *out_vec,
-						       uint8_t out_len,
-						       struct rse_pointer_access_msg_t *msg,
-						       size_t *msg_len)
+psa_status_t rse_protocol_pointer_access_serialize_msg(
+	psa_handle_t handle, int16_t type, const psa_invec *in_vec,
+	uint8_t in_len, const psa_outvec *out_vec, uint8_t out_len,
+	struct rse_pointer_access_msg_t *msg, size_t *msg_len)
 {
 	unsigned int i;
 
@@ -42,11 +38,9 @@ psa_status_t rse_protocol_pointer_access_serialize_msg(psa_handle_t handle,
 	return PSA_SUCCESS;
 }
 
-psa_status_t rse_protocol_pointer_access_deserialize_reply(psa_outvec *out_vec,
-							   uint8_t out_len,
-							   psa_status_t *return_val,
-							   const struct rse_pointer_access_reply_t *reply,
-							   size_t reply_size)
+psa_status_t rse_protocol_pointer_access_deserialize_reply(
+	psa_outvec *out_vec, uint8_t out_len, psa_status_t *return_val,
+	const struct rse_pointer_access_reply_t *reply, size_t reply_size)
 {
 	unsigned int i;
 

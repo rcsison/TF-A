@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2022, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022-2024, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -8,15 +8,16 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
+#include <plat_private.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <drivers/arm/gicv2.h>
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
 
-#include <plat_private.h>
 #include "pm_client.h"
 #include "zynqmp_pm_api_sys.h"
 
@@ -59,7 +60,8 @@ static int32_t zynqmp_pwr_domain_on(u_register_t mpidr)
 	pm_client_wakeup(proc);
 
 	/* Send request to PMU to wake up selected APU CPU core */
-	(void)pm_req_wakeup(proc->node_id, 1, zynqmp_sec_entry, REQ_ACK_BLOCKING);
+	(void)pm_req_wakeup(proc->node_id, 1, zynqmp_sec_entry,
+			    REQ_ACK_BLOCKING);
 
 	result = PSCI_E_SUCCESS;
 
@@ -111,10 +113,12 @@ static void zynqmp_pwr_domain_suspend(const psci_power_state_t *target_state)
 	}
 
 	state = (target_state->pwr_domain_state[1] > PLAT_MAX_RET_STATE) ?
-		PM_STATE_SUSPEND_TO_RAM : PM_STATE_CPU_IDLE;
+			PM_STATE_SUSPEND_TO_RAM :
+			PM_STATE_CPU_IDLE;
 
 	/* Send request to PMU to suspend this core */
-	(void)pm_self_suspend(proc->node_id, MAX_LATENCY, state, zynqmp_sec_entry);
+	(void)pm_self_suspend(proc->node_id, MAX_LATENCY, state,
+			      zynqmp_sec_entry);
 
 	/* APU is to be turned off */
 	if (target_state->pwr_domain_state[1] > PLAT_MAX_RET_STATE) {
@@ -133,7 +137,8 @@ static void zynqmp_pwr_domain_on_finish(const psci_power_state_t *target_state)
 	gicv2_cpuif_enable();
 }
 
-static void zynqmp_pwr_domain_suspend_finish(const psci_power_state_t *target_state)
+static void
+zynqmp_pwr_domain_suspend_finish(const psci_power_state_t *target_state)
 {
 	uint32_t cpu_id = plat_my_core_pos();
 	const struct pm_proc *proc = pm_get_proc(cpu_id);
@@ -172,7 +177,7 @@ static void __dead2 zynqmp_system_off(void)
 
 	/* Send the power down request to the PMU */
 	(void)pm_system_shutdown((uint32_t)PMF_SHUTDOWN_TYPE_SHUTDOWN,
-			   pm_get_shutdown_scope());
+				 pm_get_shutdown_scope());
 
 	while (true) {
 		wfi();
@@ -186,7 +191,7 @@ static void __dead2 zynqmp_system_reset(void)
 
 	/* Send the system reset request to the PMU */
 	(void)pm_system_shutdown((uint32_t)PMF_SHUTDOWN_TYPE_RESET,
-			   pm_get_shutdown_scope());
+				 pm_get_shutdown_scope());
 
 	while (true) {
 		wfi();
@@ -194,7 +199,7 @@ static void __dead2 zynqmp_system_reset(void)
 }
 
 static int32_t zynqmp_validate_power_state(uint32_t power_state,
-				psci_power_state_t *req_state)
+					   psci_power_state_t *req_state)
 {
 	VERBOSE("%s: power_state: 0x%x\n", __func__, power_state);
 
@@ -227,16 +232,16 @@ static void zynqmp_get_sys_suspend_power_state(psci_power_state_t *req_state)
  * Export the platform handlers to enable psci to invoke them
  ******************************************************************************/
 static const struct plat_psci_ops zynqmp_psci_ops = {
-	.cpu_standby			= zynqmp_cpu_standby,
-	.pwr_domain_on			= zynqmp_pwr_domain_on,
-	.pwr_domain_off			= zynqmp_pwr_domain_off,
-	.pwr_domain_suspend		= zynqmp_pwr_domain_suspend,
-	.pwr_domain_on_finish		= zynqmp_pwr_domain_on_finish,
-	.pwr_domain_suspend_finish	= zynqmp_pwr_domain_suspend_finish,
-	.system_off			= zynqmp_system_off,
-	.system_reset			= zynqmp_system_reset,
-	.validate_power_state		= zynqmp_validate_power_state,
-	.get_sys_suspend_power_state	= zynqmp_get_sys_suspend_power_state,
+	.cpu_standby = zynqmp_cpu_standby,
+	.pwr_domain_on = zynqmp_pwr_domain_on,
+	.pwr_domain_off = zynqmp_pwr_domain_off,
+	.pwr_domain_suspend = zynqmp_pwr_domain_suspend,
+	.pwr_domain_on_finish = zynqmp_pwr_domain_on_finish,
+	.pwr_domain_suspend_finish = zynqmp_pwr_domain_suspend_finish,
+	.system_off = zynqmp_system_off,
+	.system_reset = zynqmp_system_reset,
+	.validate_power_state = zynqmp_validate_power_state,
+	.get_sys_suspend_power_state = zynqmp_get_sys_suspend_power_state,
 };
 
 /*******************************************************************************

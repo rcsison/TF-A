@@ -1,13 +1,15 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
-#include <arch_helpers.h>
+#include <plat/common/platform.h>
+
 #include <arch_features.h>
+#include <arch_helpers.h>
 #include <bl1/bl1.h>
 #include <bl2/bl2.h>
 #include <common/bl_common.h>
@@ -20,19 +22,18 @@
 #include <lib/bootmarker_capture.h>
 #include <lib/extensions/pauth.h>
 #include <lib/pmf/pmf.h>
-#include <plat/common/platform.h>
 
 #include "bl2_private.h"
 
 #ifdef __aarch64__
-#define NEXT_IMAGE	"BL31"
+#define NEXT_IMAGE "BL31"
 #else
-#define NEXT_IMAGE	"BL32"
+#define NEXT_IMAGE "BL32"
 #endif
 
 #if ENABLE_RUNTIME_INSTRUMENTATION
-	PMF_REGISTER_SERVICE(bl_svc, PMF_RT_INSTR_SVC_ID,
-		BL_TOTAL_IDS, PMF_DUMP_ENABLE);
+PMF_REGISTER_SERVICE(bl_svc, PMF_RT_INSTR_SVC_ID, BL_TOTAL_IDS,
+		     PMF_DUMP_ENABLE);
 #endif
 
 #if RESET_TO_BL2
@@ -154,7 +155,8 @@ void bl2_main(void)
 	 * control to the BL32 (if present) and BL33 software images will
 	 * be passed to next BL image as an argument.
 	 */
-	smc(BL1_SMC_RUN_IMAGE, (unsigned long)next_bl_ep_info, 0, 0, 0, 0, 0, 0);
+	smc(BL1_SMC_RUN_IMAGE, (unsigned long)next_bl_ep_info, 0, 0, 0, 0, 0,
+	    0);
 #else /* if BL2_RUNS_AT_EL3 */
 
 	NOTICE("BL2: Booting " NEXT_IMAGE "\n");

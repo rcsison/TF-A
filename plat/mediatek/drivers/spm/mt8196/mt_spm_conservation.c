@@ -11,11 +11,11 @@
 #include <stdio.h>
 #include <string.h>
 
-#include <common/debug.h>
-#include <lib/mmio.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 
+#include <common/debug.h>
+#include <lib/mmio.h>
 #include <lib/pm/mtk_pm.h>
 #include <lpm_v2/mt_lp_rqm.h>
 #include <mt_spm.h>
@@ -24,9 +24,8 @@
 #include <mt_spm_reg.h>
 #include <mt_spm_vcorefs.h>
 
-#define MT_RESUMETIME_THRESHOLD_MAX	5
-#define IS_RESUME_OVERTIME(delta) \
-	(delta > MT_RESUMETIME_THRESHOLD_MAX)
+#define MT_RESUMETIME_THRESHOLD_MAX 5
+#define IS_RESUME_OVERTIME(delta) (delta > MT_RESUMETIME_THRESHOLD_MAX)
 
 static struct wake_status spm_wakesta; /* Record last wakesta */
 static wake_reason_t spm_wake_reason = WR_NONE;
@@ -35,8 +34,12 @@ static struct resource_req_status generic_spm_resource_req = {
 	.val = 0,
 };
 
-#define do_spm_init(pwrctrl)	({ int local_ret = 0; local_ret; })
-#define do_spm_run(pwrctrl)	__spm_send_cpu_wakeup_event()
+#define do_spm_init(pwrctrl)       \
+	({                         \
+		int local_ret = 0; \
+		local_ret;         \
+	})
+#define do_spm_run(pwrctrl) __spm_send_cpu_wakeup_event()
 
 static int go_to_spm_before_wfi(int state_id, uint32_t ext_opand,
 				struct spm_lp_scen *spm_lp,

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -64,5 +64,5 @@ void pmuv3_init_el3(void)
 	 */
 
 	write_pmcr(read_pmcr() | PMCR_DP_BIT | PMCR_C_BIT | PMCR_P_BIT |
-		 ~(PMCR_X_BIT | PMCR_E_BIT));
+		   ~(PMCR_X_BIT | PMCR_E_BIT));
 }

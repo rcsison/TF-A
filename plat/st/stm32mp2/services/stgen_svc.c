@@ -4,14 +4,15 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include "stgen_svc.h"
+
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/generic_delay_timer.h>
 #include <drivers/st/stm32mp_clkfunc.h>
 #include <lib/mmio.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
-
-#include "stgen_svc.h"
 #include <stm32mp2_smc.h>
 #include <stm32mp_common.h>
 #include <stm32mp_svc_setup.h>

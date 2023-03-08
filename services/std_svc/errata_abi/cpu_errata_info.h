@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,6 +8,7 @@
 #define ERRATA_CPUSPEC_H
 
 #include <stdint.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 
@@ -25,27 +26,30 @@
 #endif
 
 /* Max number of platform based errata with no workaround in EL3 */
-#define MAX_PLAT_CPU_ERRATA_ENTRIES	2
+#define MAX_PLAT_CPU_ERRATA_ENTRIES 2
 
-#define ERRATA_LIST_END		(MAX_PLAT_CPU_ERRATA_ENTRIES - 1)
+#define ERRATA_LIST_END (MAX_PLAT_CPU_ERRATA_ENTRIES - 1)
 
 /* Default values for unused memory in the array */
-#define UNDEF_ERRATA		{UINT_MAX, UCHAR_MAX, UCHAR_MAX}
+#define UNDEF_ERRATA { UINT_MAX, UCHAR_MAX, UCHAR_MAX }
 
-#define RXPX_RANGE(x, y, z)	(((x >= y) && (x <= z)) ? true : false)
+#define RXPX_RANGE(x, y, z) (((x >= y) && (x <= z)) ? true : false)
 
 /*
  * CPU specific values for errata handling
  */
-struct em_cpu{
+struct em_cpu {
 	unsigned int em_errata_id;
-	unsigned char em_rxpx_lo;	/* lowest revision of errata applicable for the cpu */
-	unsigned char em_rxpx_hi;	/* highest revision of errata applicable for the cpu */
+	unsigned char
+		em_rxpx_lo; /* lowest revision of errata applicable for the cpu */
+	unsigned char
+		em_rxpx_hi; /* highest revision of errata applicable for the cpu */
 };
 
-struct em_cpu_list{
-	unsigned long cpu_midr;	/* cpu specific part number is bit[15:4] of midr value */
-	struct   em_cpu cpu_errata_list[MAX_PLAT_CPU_ERRATA_ENTRIES];
+struct em_cpu_list {
+	unsigned long
+		cpu_midr; /* cpu specific part number is bit[15:4] of midr value */
+	struct em_cpu cpu_errata_list[MAX_PLAT_CPU_ERRATA_ENTRIES];
 };
 
 int32_t verify_errata_implemented(uint32_t errata_id, uint32_t forward_flag);

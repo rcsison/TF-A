@@ -11,7 +11,8 @@
 
 #include <arch_helpers.h>
 
-void rpi3_mboot_fetch_eventlog_info(uint8_t **eventlog_addr, size_t *eventlog_size);
+void rpi3_mboot_fetch_eventlog_info(uint8_t **eventlog_addr,
+				    size_t *eventlog_size);
 
 int rpi3_set_nt_fw_info(size_t log_size, uintptr_t *ns_log_addr);
 

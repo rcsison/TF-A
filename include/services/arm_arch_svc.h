@@ -7,17 +7,17 @@
 #ifndef ARM_ARCH_SVC_H
 #define ARM_ARCH_SVC_H
 
-#define SMCCC_VERSION			U(0x80000000)
-#define SMCCC_ARCH_FEATURES		U(0x80000001)
-#define SMCCC_ARCH_SOC_ID		U(0x80000002)
-#define SMCCC_ARCH_WORKAROUND_1		U(0x80008000)
-#define SMCCC_ARCH_WORKAROUND_2		U(0x80007FFF)
-#define SMCCC_ARCH_WORKAROUND_3		U(0x80003FFF)
-#define SMCCC_ARCH_FEATURE_AVAILABILITY		U(0x80000003)
-#define SMCCC_ARCH_WORKAROUND_4		U(0x80000004)
+#define SMCCC_VERSION U(0x80000000)
+#define SMCCC_ARCH_FEATURES U(0x80000001)
+#define SMCCC_ARCH_SOC_ID U(0x80000002)
+#define SMCCC_ARCH_WORKAROUND_1 U(0x80008000)
+#define SMCCC_ARCH_WORKAROUND_2 U(0x80007FFF)
+#define SMCCC_ARCH_WORKAROUND_3 U(0x80003FFF)
+#define SMCCC_ARCH_FEATURE_AVAILABILITY U(0x80000003)
+#define SMCCC_ARCH_WORKAROUND_4 U(0x80000004)
 
-#define SMCCC_GET_SOC_VERSION		U(0)
-#define SMCCC_GET_SOC_REVISION		U(1)
+#define SMCCC_GET_SOC_VERSION U(0)
+#define SMCCC_GET_SOC_REVISION U(1)
 
 #ifndef __ASSEMBLER__
 #if ARCH_FEATURE_AVAILABILITY
@@ -169,42 +169,21 @@
  * XYZ_EL3_IGNORED - list of all bits that are not relevant for feature
  * enablement and should not be reported to lower ELs
  */
-#define SCR_EL3_FEATS (								\
-	SCR_FEAT_FGT2		|						\
-	SCR_FEAT_FPMR		|						\
-	SCR_FEAT_D128		|						\
-	SCR_FEAT_S1PIE		|						\
-	SCR_FEAT_SCTLR2		|						\
-	SCR_FEAT_TCR2		|						\
-	SCR_FEAT_THE		|						\
-	SCR_FEAT_SME		|						\
-	SCR_FEAT_GCS		|						\
-	SCR_FEAT_HCX		|						\
-	SCR_FEAT_LS64_ACCDATA	|						\
-	SCR_FEAT_AMUv1p1	|						\
-	SCR_FEAT_ECV		|						\
-	SCR_FEAT_FGT		|						\
-	SCR_FEAT_MTE2		|						\
-	SCR_FEAT_CSV2_2		|						\
-	SCR_APK_BIT		| /* FEAT_Pauth */				\
-	SCR_FEAT_RAS		|						\
-	SCR_PLAT_FEATS)
-#define SCR_EL3_FLIPPED (							\
-	SCR_FEAT_RAS		|						\
-	SCR_PLAT_FLIPPED)
-#define SCR_EL3_IGNORED (							\
-	SCR_API_BIT		|						\
-	SCR_RW_BIT		|						\
-	SCR_SIF_BIT		|						\
-	SCR_HCE_BIT		|						\
-	SCR_FIQ_BIT		|						\
-	SCR_IRQ_BIT		|						\
-	SCR_NS_BIT		|						\
-	SCR_RES1_BITS		|						\
-	SCR_FEAT_MEC		|						\
-	SCR_PLAT_IGNORED)
+#define SCR_EL3_FEATS                                                     \
+	(SCR_FEAT_FGT2 | SCR_FEAT_FPMR | SCR_FEAT_D128 | SCR_FEAT_S1PIE | \
+	 SCR_FEAT_SCTLR2 | SCR_FEAT_TCR2 | SCR_FEAT_THE | SCR_FEAT_SME |  \
+	 SCR_FEAT_GCS | SCR_FEAT_HCX | SCR_FEAT_LS64_ACCDATA |            \
+	 SCR_FEAT_AMUv1p1 | SCR_FEAT_ECV | SCR_FEAT_FGT | SCR_FEAT_MTE2 | \
+	 SCR_FEAT_CSV2_2 | SCR_APK_BIT | /* FEAT_Pauth */                 \
+	 SCR_FEAT_RAS | SCR_PLAT_FEATS)
+#define SCR_EL3_FLIPPED (SCR_FEAT_RAS | SCR_PLAT_FLIPPED)
+#define SCR_EL3_IGNORED                                                       \
+	(SCR_API_BIT | SCR_RW_BIT | SCR_SIF_BIT | SCR_HCE_BIT | SCR_FIQ_BIT | \
+	 SCR_IRQ_BIT | SCR_NS_BIT | SCR_RES1_BITS | SCR_FEAT_MEC |            \
+	 SCR_PLAT_IGNORED)
 CASSERT((SCR_EL3_FEATS & SCR_EL3_IGNORED) == 0, scr_feat_is_ignored);
-CASSERT((SCR_EL3_FLIPPED & SCR_EL3_FEATS) == SCR_EL3_FLIPPED, scr_flipped_not_a_feat);
+CASSERT((SCR_EL3_FLIPPED & SCR_EL3_FEATS) == SCR_EL3_FLIPPED,
+	scr_flipped_not_a_feat);
 
 #if ENABLE_SYS_REG_TRACE_FOR_NS
 #define CPTR_SYS_REG_TRACE (TCPAC_BIT | TTA_BIT)
@@ -230,19 +209,13 @@ CASSERT((SCR_EL3_FLIPPED & SCR_EL3_FEATS) == SCR_EL3_FLIPPED, scr_flipped_not_a_
 #define CPTR_FEAT_SVE (0)
 #endif
 
-#define CPTR_EL3_FEATS (							\
-	CPTR_SYS_REG_TRACE	|						\
-	CPTR_FEAT_AMU		|						\
-	CPTR_FEAT_SME		|						\
-	TFP_BIT			|						\
-	CPTR_FEAT_SVE		|						\
-	CPTR_PLAT_FEATS)
-#define CPTR_EL3_FLIPPED (							\
-	CPTR_SYS_REG_TRACE	|						\
-	CPTR_FEAT_AMU		|						\
-	TFP_BIT			|						\
-	CPTR_PLAT_FLIPPED)
-CASSERT((CPTR_EL3_FLIPPED & CPTR_EL3_FEATS) == CPTR_EL3_FLIPPED, cptr_flipped_not_a_feat);
+#define CPTR_EL3_FEATS                                                  \
+	(CPTR_SYS_REG_TRACE | CPTR_FEAT_AMU | CPTR_FEAT_SME | TFP_BIT | \
+	 CPTR_FEAT_SVE | CPTR_PLAT_FEATS)
+#define CPTR_EL3_FLIPPED \
+	(CPTR_SYS_REG_TRACE | CPTR_FEAT_AMU | TFP_BIT | CPTR_PLAT_FLIPPED)
+CASSERT((CPTR_EL3_FLIPPED & CPTR_EL3_FEATS) == CPTR_EL3_FLIPPED,
+	cptr_flipped_not_a_feat);
 
 /*
  * Some features enables are expressed with more than 1 bit in order to cater
@@ -281,51 +254,35 @@ CASSERT((CPTR_EL3_FLIPPED & CPTR_EL3_FEATS) == CPTR_EL3_FLIPPED, cptr_flipped_no
 #define MDCR_FEAT_SPE (0)
 #endif
 
-#define MDCR_EL3_FEATS (							\
-	MDCR_FEAT_BRBE		|						\
-	MDCR_FEAT_FGT		|						\
-	MDCR_FEAT_TRBE		|						\
-	MDCR_FEAT_TRF		|						\
-	MDCR_FEAT_SPE		|						\
-	MDCR_TDOSA_BIT		|						\
-	MDCR_TDA_BIT		|						\
-	MDCR_TPM_BIT		| /* FEAT_PMUv3 */				\
-	MDCR_PLAT_FEATS)
-#define MDCR_EL3_FLIPPED (							\
-	MDCR_FEAT_FGT		|						\
-	MDCR_FEAT_TRF		|						\
-	MDCR_TDOSA_BIT		|						\
-	MDCR_TDA_BIT		|						\
-	MDCR_TPM_BIT		|						\
-	MDCR_PLAT_FLIPPED)
-#define MDCR_EL3_IGNORED (							\
-	MDCR_EBWE_BIT		|						\
-	MDCR_EnPMSN_BIT		|						\
-	MDCR_SBRBE(2UL)		|						\
-	MDCR_MTPME_BIT		|						\
-	MDCR_NSTBE_BIT		|						\
-	MDCR_NSTB(2UL)		|						\
-	MDCR_MCCD_BIT		|						\
-	MDCR_SCCD_BIT		|						\
-	MDCR_SDD_BIT		|						\
-	MDCR_SPD32(3UL)		|						\
-	MDCR_NSPB(2UL)		|						\
-	MDCR_NSPBE_BIT		|						\
-	MDCR_PLAT_IGNORED)
+#define MDCR_EL3_FEATS                                                     \
+	(MDCR_FEAT_BRBE | MDCR_FEAT_FGT | MDCR_FEAT_TRBE | MDCR_FEAT_TRF | \
+	 MDCR_FEAT_SPE | MDCR_TDOSA_BIT | MDCR_TDA_BIT |                   \
+	 MDCR_TPM_BIT | /* FEAT_PMUv3 */                                   \
+	 MDCR_PLAT_FEATS)
+#define MDCR_EL3_FLIPPED                                                 \
+	(MDCR_FEAT_FGT | MDCR_FEAT_TRF | MDCR_TDOSA_BIT | MDCR_TDA_BIT | \
+	 MDCR_TPM_BIT | MDCR_PLAT_FLIPPED)
+#define MDCR_EL3_IGNORED                                                      \
+	(MDCR_EBWE_BIT | MDCR_EnPMSN_BIT | MDCR_SBRBE(2UL) | MDCR_MTPME_BIT | \
+	 MDCR_NSTBE_BIT | MDCR_NSTB(2UL) | MDCR_MCCD_BIT | MDCR_SCCD_BIT |    \
+	 MDCR_SDD_BIT | MDCR_SPD32(3UL) | MDCR_NSPB(2UL) | MDCR_NSPBE_BIT |   \
+	 MDCR_PLAT_IGNORED)
 CASSERT((MDCR_EL3_FEATS & MDCR_EL3_IGNORED) == 0, mdcr_feat_is_ignored);
-CASSERT((MDCR_EL3_FLIPPED & MDCR_EL3_FEATS) == MDCR_EL3_FLIPPED, mdcr_flipped_not_a_feat);
+CASSERT((MDCR_EL3_FLIPPED & MDCR_EL3_FEATS) == MDCR_EL3_FLIPPED,
+	mdcr_flipped_not_a_feat);
 
-#define MPAM3_EL3_FEATS		(MPAM3_EL3_TRAPLOWER_BIT)
-#define MPAM3_EL3_FLIPPED	(MPAM3_EL3_TRAPLOWER_BIT)
-#define MPAM3_EL3_IGNORED	(MPAM3_EL3_MPAMEN_BIT)
+#define MPAM3_EL3_FEATS (MPAM3_EL3_TRAPLOWER_BIT)
+#define MPAM3_EL3_FLIPPED (MPAM3_EL3_TRAPLOWER_BIT)
+#define MPAM3_EL3_IGNORED (MPAM3_EL3_MPAMEN_BIT)
 CASSERT((MPAM3_EL3_FEATS & MPAM3_EL3_IGNORED) == 0, mpam3_feat_is_ignored);
-CASSERT((MPAM3_EL3_FLIPPED & MPAM3_EL3_FEATS) == MPAM3_EL3_FLIPPED, mpam3_flipped_not_a_feat);
+CASSERT((MPAM3_EL3_FLIPPED & MPAM3_EL3_FEATS) == MPAM3_EL3_FLIPPED,
+	mpam3_flipped_not_a_feat);
 
 /* The hex representations of these registers' S3 encoding */
-#define SCR_EL3_OPCODE  			U(0x1E1100)
-#define CPTR_EL3_OPCODE 			U(0x1E1140)
-#define MDCR_EL3_OPCODE 			U(0x1E1320)
-#define MPAM3_EL3_OPCODE 			U(0x1EA500)
+#define SCR_EL3_OPCODE U(0x1E1100)
+#define CPTR_EL3_OPCODE U(0x1E1140)
+#define MDCR_EL3_OPCODE U(0x1E1320)
+#define MPAM3_EL3_OPCODE U(0x1EA500)
 
 #endif /* ARCH_FEATURE_AVAILABILITY */
 #endif /* __ASSEMBLER__ */

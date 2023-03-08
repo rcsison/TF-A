@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020, ARM Limited. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited. All rights reserved.
  * Copyright (c) 2018, Icenowy Zheng <icenowy@aosc.io>
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -16,7 +16,6 @@
 #include <drivers/mentor/mi2cv.h>
 #include <lib/mmio.h>
 #include <libfdt.h>
-
 #include <sunxi_cpucfg.h>
 #include <sunxi_def.h>
 #include <sunxi_mmap.h>
@@ -40,8 +39,10 @@ static enum pmic_type {
 static uint8_t get_rsb_rt_address(uint16_t hw_addr)
 {
 	switch (hw_addr) {
-	case 0x3a3: return 0x2d;
-	case 0x745: return 0x3a;
+	case 0x3a3:
+		return 0x2d;
+	case 0x745:
+		return 0x3a;
 	}
 
 	return 0;
@@ -150,7 +151,8 @@ int sunxi_pmic_setup(uint16_t socid, const void *fdt)
 	}
 
 	if (pmic == UNKNOWN) {
-		node = fdt_node_offset_by_compatible(fdt, 0, "x-powers,axp313a");
+		node = fdt_node_offset_by_compatible(fdt, 0,
+						     "x-powers,axp313a");
 		if (node >= 0) {
 			pmic = AXP313;
 		}
@@ -194,7 +196,7 @@ int sunxi_pmic_setup(uint16_t socid, const void *fdt)
 
 	ret = axp_read(0x03);
 	switch (ret & 0xcf) {
-	case 0x40:				/* AXP305 */
+	case 0x40: /* AXP305 */
 		if (pmic == AXP305) {
 			INFO("PMIC: found AXP305, setting up regulators\n");
 			axp_setup_regulators(fdt);
@@ -202,9 +204,9 @@ int sunxi_pmic_setup(uint16_t socid, const void *fdt)
 			pmic = UNKNOWN;
 		}
 		break;
-	case 0x48:				/* AXP1530 */
-	case 0x4b:				/* AXP313A */
-	case 0x4c:				/* AXP313B */
+	case 0x48: /* AXP1530 */
+	case 0x4b: /* AXP313A */
+	case 0x4c: /* AXP313B */
 		if (pmic == AXP313) {
 			INFO("PMIC: found AXP313\n");
 			/* no regulators to set up */
@@ -212,7 +214,7 @@ int sunxi_pmic_setup(uint16_t socid, const void *fdt)
 			pmic = UNKNOWN;
 		}
 		break;
-	case 0xcf:		/* version reg not implemented on AXP717 */
+	case 0xcf: /* version reg not implemented on AXP717 */
 		if (pmic == AXP717) {
 			INFO("PMIC: found AXP717\n");
 			/* no regulators to set up, U-Boot takes care of this */
@@ -267,7 +269,7 @@ void sunxi_power_down(void)
 void sunxi_cpu_power_off_self(void)
 {
 	u_register_t mpidr = read_mpidr();
-	unsigned int core  = MPIDR_AFFLVL0_VAL(mpidr);
+	unsigned int core = MPIDR_AFFLVL0_VAL(mpidr);
 
 	/* Enable the CPUIDLE hardware (only really needs to be done once). */
 	mmio_write_32(SUNXI_CPUIDLE_EN_REG, 0x16aa0000);

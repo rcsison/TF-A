@@ -6,10 +6,11 @@
 
 #include <errno.h>
 #include <stddef.h>
-#include <string.h>
 #include <stdint.h>
+#include <string.h>
 
-int strcpy_secure(char *restrict dest, size_t dest_size, const char *restrict src)
+int strcpy_secure(char *restrict dest, size_t dest_size,
+		  const char *restrict src)
 {
 	/* Check for null pointers */
 	if ((dest == NULL) || (src == NULL)) {

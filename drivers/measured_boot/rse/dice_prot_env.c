@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,32 +8,31 @@
 #include <stdint.h>
 #include <string.h>
 
-#include <psa/crypto_types.h>
-#include <psa/crypto_values.h>
+#include <platform_def.h>
 
 #include <common/debug.h>
 #include <drivers/auth/crypto_mod.h>
 #include <drivers/measured_boot/rse/dice_prot_env.h>
 #include <lib/cassert.h>
 #include <lib/psa/dice_protection_environment.h>
-
-#include <platform_def.h>
+#include <psa/crypto_types.h>
+#include <psa/crypto_values.h>
 
 #define DPE_ALG_SHA512 0
 #define DPE_ALG_SHA384 1
 #define DPE_ALG_SHA256 2
 
 #if DPE_ALG_ID == DPE_ALG_SHA512
-#define	CRYPTO_MD_ID		CRYPTO_MD_SHA512
-#define PSA_CRYPTO_MD_ID	PSA_ALG_SHA_512
+#define CRYPTO_MD_ID CRYPTO_MD_SHA512
+#define PSA_CRYPTO_MD_ID PSA_ALG_SHA_512
 #elif DPE_ALG_ID == DPE_ALG_SHA384
-#define	CRYPTO_MD_ID		CRYPTO_MD_SHA384
-#define PSA_CRYPTO_MD_ID	PSA_ALG_SHA_384
+#define CRYPTO_MD_ID CRYPTO_MD_SHA384
+#define PSA_CRYPTO_MD_ID PSA_ALG_SHA_384
 #elif DPE_ALG_ID == DPE_ALG_SHA256
-#define	CRYPTO_MD_ID		CRYPTO_MD_SHA256
-#define PSA_CRYPTO_MD_ID	PSA_ALG_SHA_256
+#define CRYPTO_MD_ID CRYPTO_MD_SHA256
+#define PSA_CRYPTO_MD_ID PSA_ALG_SHA_256
 #else
-#  error Invalid DPE hash algorithm.
+#error Invalid DPE hash algorithm.
 #endif /* DPE_ALG_ID */
 
 /* Ensure that computed hash values fits into the DiceInputValues structure */
@@ -43,7 +42,7 @@ CASSERT(DICE_HASH_SIZE >= DPE_DIGEST_SIZE,
 static int initial_context_handle;
 
 static void map_metadata_to_dice_inputs(struct dpe_metadata *metadata,
-					DiceInputValues  *dice_inputs)
+					DiceInputValues *dice_inputs)
 {
 	/* Hash of the content certificate signing key (public part) */
 	memcpy(dice_inputs->authority_hash, metadata->signer_id,
@@ -70,9 +69,8 @@ void dpe_init(struct dpe_metadata *metadata)
 	plat_dpe_get_context_handle(&initial_context_handle);
 }
 
-int dpe_measure_and_record(struct dpe_metadata *metadata,
-			   uintptr_t data_base, uint32_t data_size,
-			   uint32_t data_id)
+int dpe_measure_and_record(struct dpe_metadata *metadata, uintptr_t data_base,
+			   uint32_t data_size, uint32_t data_id)
 {
 	static int current_context_handle;
 	DiceInputValues dice_inputs = { 0 };
@@ -94,9 +92,8 @@ int dpe_measure_and_record(struct dpe_metadata *metadata,
 	}
 
 	/* Calculate hash */
-	rc = crypto_mod_calc_hash(CRYPTO_MD_ID,
-				  (void *)data_base, data_size,
-				   dice_inputs.code_hash);
+	rc = crypto_mod_calc_hash(CRYPTO_MD_ID, (void *)data_base, data_size,
+				  dice_inputs.code_hash);
 	if (rc != 0) {
 		return rc;
 	}
@@ -109,19 +106,17 @@ int dpe_measure_and_record(struct dpe_metadata *metadata,
 	}
 
 	VERBOSE("Calling dpe_derive_context, image_id: %d\n", metadata->id);
-	ret = dpe_derive_context(current_context_handle,
-				 metadata->cert_id,
+	ret = dpe_derive_context(current_context_handle, metadata->cert_id,
 				 metadata->retain_parent_context,
 				 metadata->allow_new_context_to_derive,
-				 metadata->create_certificate,
-				 &dice_inputs,
+				 metadata->create_certificate, &dice_inputs,
 				 metadata->target_locality,
 				 false, /* return_certificate */
 				 true, /* allow_new_context_to_export */
 				 false, /* export_cdi */
 				 &new_context_handle,
-				 &new_parent_context_handle,
-				 NULL, 0, NULL,  /* new_certificate_* */
+				 &new_parent_context_handle, NULL, 0,
+				 NULL, /* new_certificate_* */
 				 NULL, 0, NULL); /* exported_cdi_* */
 	if (ret == DPE_NO_ERROR) {
 		current_context_handle = new_parent_context_handle;
@@ -131,8 +126,9 @@ int dpe_measure_and_record(struct dpe_metadata *metadata,
 			 */
 			VERBOSE("Share new_context_handle with child: 0x%x\n",
 				new_context_handle);
-			plat_dpe_share_context_handle(&new_context_handle,
-						      &new_parent_context_handle);
+			plat_dpe_share_context_handle(
+				&new_context_handle,
+				&new_parent_context_handle);
 		}
 	} else {
 		ERROR("dpe_derive_context failed: %d\n", ret);
@@ -141,10 +137,8 @@ int dpe_measure_and_record(struct dpe_metadata *metadata,
 	return (ret == DPE_NO_ERROR) ? 0 : -1;
 }
 
-int dpe_set_signer_id(struct dpe_metadata *metadata,
-		      const void *pk_oid,
-		      const void *pk_ptr,
-		      size_t pk_len)
+int dpe_set_signer_id(struct dpe_metadata *metadata, const void *pk_oid,
+		      const void *pk_ptr, size_t pk_len)
 {
 	unsigned char hash_data[CRYPTO_MD_MAX_SIZE];
 	int rc;
@@ -181,8 +175,7 @@ int dpe_set_signer_id(struct dpe_metadata *metadata,
 			 * signer ID size field with compile-time decided
 			 * digest size.
 			 */
-			(void)memcpy(metadata->signer_id,
-				     hash_data,
+			(void)memcpy(metadata->signer_id, hash_data,
 				     DPE_DIGEST_SIZE);
 			metadata->signer_id_size = DPE_DIGEST_SIZE;
 		}

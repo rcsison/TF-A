@@ -1,26 +1,24 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
+
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
 
 #include <common/debug.h>
 #include <drivers/arm/sbsa.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
 
 const mmap_region_t plat_arm_mmap[] = {
-	ARM_MAP_SHARED_RAM,
-	RD1AE_MAP_DEVICE,
-	RD1AE_EXTERNAL_FLASH,
-	SOC_PLATFORM_PERIPH_MAP_DEVICE,
+	ARM_MAP_SHARED_RAM,   RD1AE_MAP_DEVICE,
+	RD1AE_EXTERNAL_FLASH, SOC_PLATFORM_PERIPH_MAP_DEVICE,
 #if IMAGE_BL2
 	RD1AE_MAP_NS_DRAM1,
 #endif
-	RD1AE_MAP_S_DRAM1,
-	{0}
+	RD1AE_MAP_S_DRAM1,    { 0 }
 };
 
 void plat_arm_secure_wdt_start(void)

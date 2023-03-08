@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,7 +9,6 @@
 #include <stdint.h>
 
 #include "mhu_v3_x.h"
-
 #include "mhu_v3_x_private.h"
 
 /*
@@ -17,7 +16,7 @@
  * invalid.
  */
 static enum mhu_v3_x_error_t get_dev_base(const struct mhu_v3_x_dev_t *dev,
-	 union _mhu_v3_x_frame_t **base)
+					  union _mhu_v3_x_frame_t **base)
 {
 	if (dev == NULL) {
 		return MHU_V_3_X_ERR_INVALID_PARAM;
@@ -95,9 +94,10 @@ enum mhu_v3_x_error_t mhu_v3_x_driver_init(struct mhu_v3_x_dev_t *dev)
 	return MHU_V_3_X_ERR_NONE;
 }
 
-enum mhu_v3_x_error_t mhu_v3_x_get_num_channel_implemented(
-	 const struct mhu_v3_x_dev_t *dev,
-	 enum mhu_v3_x_channel_type_t ch_type, uint8_t *num_ch)
+enum mhu_v3_x_error_t
+mhu_v3_x_get_num_channel_implemented(const struct mhu_v3_x_dev_t *dev,
+				     enum mhu_v3_x_channel_type_t ch_type,
+				     uint8_t *num_ch)
 {
 	enum mhu_v3_x_error_t status;
 	union _mhu_v3_x_frame_t *p_mhu;
@@ -131,7 +131,8 @@ enum mhu_v3_x_error_t mhu_v3_x_get_num_channel_implemented(
 }
 
 enum mhu_v3_x_error_t mhu_v3_x_doorbell_clear(const struct mhu_v3_x_dev_t *dev,
-	 const uint32_t channel, uint32_t flags)
+					      const uint32_t channel,
+					      uint32_t flags)
 {
 	union _mhu_v3_x_frame_t *p_mhu;
 	struct _mhu_v3_x_mdbcw_reg_t *mdbcw_reg;
@@ -149,8 +150,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_clear(const struct mhu_v3_x_dev_t *dev,
 	}
 
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
-	mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)
-		&(p_mhu->mbx_frame.mdbcw_page);
+	mdbcw_reg =
+		(struct _mhu_v3_x_mdbcw_reg_t *)&(p_mhu->mbx_frame.mdbcw_page);
 
 	/* Clear the bits in the doorbell channel */
 	mdbcw_reg[channel].mdbcw_clr |= flags;
@@ -159,7 +160,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_clear(const struct mhu_v3_x_dev_t *dev,
 }
 
 enum mhu_v3_x_error_t mhu_v3_x_doorbell_write(const struct mhu_v3_x_dev_t *dev,
-	 const uint32_t channel, uint32_t flags)
+					      const uint32_t channel,
+					      uint32_t flags)
 {
 	union _mhu_v3_x_frame_t *p_mhu;
 	struct _mhu_v3_x_pdbcw_reg_t *pdbcw_reg;
@@ -178,8 +180,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_write(const struct mhu_v3_x_dev_t *dev,
 
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
 
-	pdbcw_reg = (struct _mhu_v3_x_pdbcw_reg_t *)
-		&(p_mhu->pbx_frame.pdbcw_page);
+	pdbcw_reg =
+		(struct _mhu_v3_x_pdbcw_reg_t *)&(p_mhu->pbx_frame.pdbcw_page);
 
 	/* Write the value to the doorbell channel */
 	pdbcw_reg[channel].pdbcw_set |= flags;
@@ -188,7 +190,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_write(const struct mhu_v3_x_dev_t *dev,
 }
 
 enum mhu_v3_x_error_t mhu_v3_x_doorbell_read(const struct mhu_v3_x_dev_t *dev,
-	 const uint32_t channel, uint32_t *flags)
+					     const uint32_t channel,
+					     uint32_t *flags)
 {
 	union _mhu_v3_x_frame_t *p_mhu;
 	enum mhu_v3_x_error_t status;
@@ -208,14 +211,14 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_read(const struct mhu_v3_x_dev_t *dev,
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
 
 	if (dev->frame == MHU_V3_X_PBX_FRAME) {
-		pdbcw_reg = (struct _mhu_v3_x_pdbcw_reg_t *)
-			&(p_mhu->pbx_frame.pdbcw_page);
+		pdbcw_reg = (struct _mhu_v3_x_pdbcw_reg_t *)&(
+			p_mhu->pbx_frame.pdbcw_page);
 
 		/* Read the value from Postbox Doorbell status register */
 		*flags = pdbcw_reg[channel].pdbcw_st;
 	} else if (dev->frame == MHU_V3_X_MBX_FRAME) {
-		mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)
-			&(p_mhu->mbx_frame.mdbcw_page);
+		mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)&(
+			p_mhu->mbx_frame.mdbcw_page);
 
 		/* Read the value from Mailbox Doorbell status register */
 		*flags = mdbcw_reg[channel].mdbcw_st;
@@ -227,9 +230,9 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_read(const struct mhu_v3_x_dev_t *dev,
 	return MHU_V_3_X_ERR_NONE;
 }
 
-enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_set(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 uint32_t flags)
+enum mhu_v3_x_error_t
+mhu_v3_x_doorbell_mask_set(const struct mhu_v3_x_dev_t *dev,
+			   const uint32_t channel, uint32_t flags)
 {
 	union _mhu_v3_x_frame_t *p_mhu;
 	struct _mhu_v3_x_mdbcw_reg_t *mdbcw_reg;
@@ -248,8 +251,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_set(
 
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
 
-	mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)
-		&(p_mhu->mbx_frame.mdbcw_page);
+	mdbcw_reg =
+		(struct _mhu_v3_x_mdbcw_reg_t *)&(p_mhu->mbx_frame.mdbcw_page);
 
 	/* Set the Doorbell channel mask */
 	mdbcw_reg[channel].mdbcw_msk_set |= flags;
@@ -257,9 +260,9 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_set(
 	return MHU_V_3_X_ERR_NONE;
 }
 
-enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_clear(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 uint32_t flags)
+enum mhu_v3_x_error_t
+mhu_v3_x_doorbell_mask_clear(const struct mhu_v3_x_dev_t *dev,
+			     const uint32_t channel, uint32_t flags)
 {
 	union _mhu_v3_x_frame_t *p_mhu;
 	struct _mhu_v3_x_mdbcw_reg_t *mdbcw_reg;
@@ -278,8 +281,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_clear(
 
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
 
-	mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)
-		&(p_mhu->mbx_frame.mdbcw_page);
+	mdbcw_reg =
+		(struct _mhu_v3_x_mdbcw_reg_t *)&(p_mhu->mbx_frame.mdbcw_page);
 
 	/* Clear the Doorbell channel mask */
 	mdbcw_reg[channel].mdbcw_msk_clr = flags;
@@ -287,9 +290,9 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_clear(
 	return MHU_V_3_X_ERR_NONE;
 }
 
-enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_get(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 uint32_t *flags)
+enum mhu_v3_x_error_t
+mhu_v3_x_doorbell_mask_get(const struct mhu_v3_x_dev_t *dev,
+			   const uint32_t channel, uint32_t *flags)
 {
 	union _mhu_v3_x_frame_t *p_mhu;
 	struct _mhu_v3_x_mdbcw_reg_t *mdbcw_reg;
@@ -312,8 +315,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_get(
 
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
 
-	mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)
-		&(p_mhu->mbx_frame.mdbcw_page);
+	mdbcw_reg =
+		(struct _mhu_v3_x_mdbcw_reg_t *)&(p_mhu->mbx_frame.mdbcw_page);
 
 	/* Save the Doorbell channel mask status */
 	*flags = mdbcw_reg[channel].mdbcw_msk_st;
@@ -321,9 +324,10 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_get(
 	return MHU_V_3_X_ERR_NONE;
 }
 
-enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_enable(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 enum mhu_v3_x_channel_type_t ch_type)
+enum mhu_v3_x_error_t
+mhu_v3_x_channel_interrupt_enable(const struct mhu_v3_x_dev_t *dev,
+				  const uint32_t channel,
+				  enum mhu_v3_x_channel_type_t ch_type)
 {
 	enum mhu_v3_x_error_t status;
 
@@ -345,8 +349,8 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_enable(
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
 
 	if (dev->frame == MHU_V3_X_PBX_FRAME) {
-		pdbcw_reg = (struct _mhu_v3_x_pdbcw_reg_t *)
-			&(p_mhu->pbx_frame.pdbcw_page);
+		pdbcw_reg = (struct _mhu_v3_x_pdbcw_reg_t *)&(
+			p_mhu->pbx_frame.pdbcw_page);
 
 		/*
 		 * Enable this doorbell channel to generate interrupts for
@@ -360,8 +364,8 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_enable(
 		 */
 		pdbcw_reg[channel].pdbcw_ctrl = MHU_V3_X_PDBCW_CTRL_PBX_COMB_EN;
 	} else if (dev->frame == MHU_V3_X_MBX_FRAME) {
-		mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)
-			&(p_mhu->mbx_frame.mdbcw_page);
+		mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)&(
+			p_mhu->mbx_frame.mdbcw_page);
 
 		/*
 		 * Enable this doorbell channel to contribute to the MBX
@@ -376,9 +380,10 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_enable(
 	return MHU_V_3_X_ERR_NONE;
 }
 
-enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_disable(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 enum mhu_v3_x_channel_type_t ch_type)
+enum mhu_v3_x_error_t
+mhu_v3_x_channel_interrupt_disable(const struct mhu_v3_x_dev_t *dev,
+				   const uint32_t channel,
+				   enum mhu_v3_x_channel_type_t ch_type)
 {
 	enum mhu_v3_x_error_t status;
 
@@ -400,8 +405,8 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_disable(
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
 
 	if (dev->frame == MHU_V3_X_PBX_FRAME) {
-		pdbcw_reg = (struct _mhu_v3_x_pdbcw_reg_t *)
-			&(p_mhu->pbx_frame.pdbcw_page);
+		pdbcw_reg = (struct _mhu_v3_x_pdbcw_reg_t *)&(
+			p_mhu->pbx_frame.pdbcw_page);
 
 		/* Clear channel transfer acknowledge event interrupt */
 		pdbcw_reg[channel].pdbcw_int_clr = MHU_V3_X_PDBCW_INT_X_TFR_ACK;
@@ -417,8 +422,8 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_disable(
 		pdbcw_reg[channel].pdbcw_ctrl &=
 			~(MHU_V3_X_PDBCW_CTRL_PBX_COMB_EN);
 	} else if (dev->frame == MHU_V3_X_MBX_FRAME) {
-		mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)
-			&(p_mhu->mbx_frame.mdbcw_page);
+		mdbcw_reg = (struct _mhu_v3_x_mdbcw_reg_t *)&(
+			p_mhu->mbx_frame.mdbcw_page);
 
 		/*
 		 * Disable this doorbell channel from contributing to the MBX
@@ -434,9 +439,10 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_disable(
 	return MHU_V_3_X_ERR_NONE;
 }
 
-enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_clear(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 enum mhu_v3_x_channel_type_t ch_type)
+enum mhu_v3_x_error_t
+mhu_v3_x_channel_interrupt_clear(const struct mhu_v3_x_dev_t *dev,
+				 const uint32_t channel,
+				 enum mhu_v3_x_channel_type_t ch_type)
 {
 	enum mhu_v3_x_error_t status;
 	union _mhu_v3_x_frame_t *p_mhu;
@@ -465,8 +471,8 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_clear(
 	}
 
 	p_mhu = (union _mhu_v3_x_frame_t *)dev->base;
-	pdbcw_reg = (struct _mhu_v3_x_pdbcw_reg_t *)&(
-			p_mhu->pbx_frame.pdbcw_page);
+	pdbcw_reg =
+		(struct _mhu_v3_x_pdbcw_reg_t *)&(p_mhu->pbx_frame.pdbcw_page);
 
 	/* Clear channel transfer acknowledge event interrupt */
 	pdbcw_reg[channel].pdbcw_int_clr |= 0x1;

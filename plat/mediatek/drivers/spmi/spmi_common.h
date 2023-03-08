@@ -10,12 +10,13 @@
 #include <stdint.h>
 
 #include <platform_def.h>
+
 #include "pmif_common.h"
 
 /* Read/write byte limitation */
-#define PMIF_BYTECNT_MAX	2
+#define PMIF_BYTECNT_MAX 2
 
-#define SPMI_GROUP_ID		0xB
+#define SPMI_GROUP_ID 0xB
 
 /* enum marco for cmd/channel */
 enum spmi_master {
@@ -71,11 +72,7 @@ enum slv_type_id {
 	SLV_TYPE_ID_MAX
 };
 
-enum {
-	SPMI_OP_ST_BUSY = 1,
-	SPMI_OP_ST_ACK = 0,
-	SPMI_OP_ST_NACK = 1
-};
+enum { SPMI_OP_ST_BUSY = 1, SPMI_OP_ST_ACK = 0, SPMI_OP_ST_NACK = 1 };
 
 struct spmi_device {
 	int slvid;
@@ -99,5 +96,6 @@ struct spmi_device {
 	struct pmif *pmif_arb;
 };
 
-int spmi_command_shutdown(int mstid, struct spmi_device *dev, unsigned int grpiden);
+int spmi_command_shutdown(int mstid, struct spmi_device *dev,
+			  unsigned int grpiden);
 #endif

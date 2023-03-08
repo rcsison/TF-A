@@ -1,13 +1,15 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 #include <assert.h>
-#include <drivers/arm/gicv2.h>
-#include <lib/psci/psci.h>
+
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
+
+#include <drivers/arm/gicv2.h>
+#include <lib/psci/psci.h>
 
 /*******************************************************************************
  * Platform handler called when a power domain is about to be turned on. The
@@ -64,7 +66,7 @@ plat_psci_ops_t a5ds_psci_pm_ops = {
 };
 
 int __init plat_setup_psci_ops(uintptr_t sec_entrypoint,
-				const plat_psci_ops_t **psci_ops)
+			       const plat_psci_ops_t **psci_ops)
 {
 	uintptr_t *mailbox = (void *)A5DS_TRUSTED_MAILBOX_BASE;
 	*mailbox = sec_entrypoint;

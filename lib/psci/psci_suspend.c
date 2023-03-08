@@ -7,6 +7,8 @@
 #include <assert.h>
 #include <stddef.h>
 
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/bl_common.h>
@@ -17,7 +19,6 @@
 #include <lib/el3_runtime/pubsub_events.h>
 #include <lib/pmf/pmf.h>
 #include <lib/runtime_instr.h>
-#include <plat/common/platform.h>
 
 #include "psci_private.h"
 
@@ -26,7 +27,7 @@
  * from standby/retention states at multiple power levels.
  ******************************************************************************/
 static void psci_cpu_suspend_to_standby_finish(unsigned int end_pwrlvl,
-					     psci_power_state_t *state_info)
+					       psci_power_state_t *state_info)
 {
 	/*
 	 * Plat. management: Allow the platform to do operations
@@ -115,14 +116,13 @@ static void psci_suspend_to_pwrdown_start(unsigned int idx,
  * the state transition has been done, no further error is expected and it is
  * not possible to undo any of the actions taken beyond that point.
  ******************************************************************************/
-int psci_cpu_suspend_start(unsigned int idx,
-			   const entry_point_info_t *ep,
+int psci_cpu_suspend_start(unsigned int idx, const entry_point_info_t *ep,
 			   unsigned int end_pwrlvl,
 			   psci_power_state_t *state_info,
 			   unsigned int is_power_down_state)
 {
 	int rc = PSCI_E_SUCCESS;
-	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = {0};
+	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = { 0 };
 	unsigned int max_off_lvl = 0;
 #if FEAT_PABANDON
 	cpu_context_t *ctx = cm_get_context(NON_SECURE);
@@ -161,7 +161,8 @@ int psci_cpu_suspend_start(unsigned int idx,
 		 * This function validates the requested state info for
 		 * OS-initiated mode.
 		 */
-		rc = psci_validate_state_coordination(idx, end_pwrlvl, state_info);
+		rc = psci_validate_state_coordination(idx, end_pwrlvl,
+						      state_info);
 		if (rc != PSCI_E_SUCCESS) {
 			goto exit;
 		}
@@ -211,20 +212,26 @@ int psci_cpu_suspend_start(unsigned int idx,
 		 * powerdown never happens we want the old context. Save it in
 		 * case we wake up. EL2/El1 will not be touched by PSCI so don't
 		 * copy */
-		memcpy(&ctx->gpregs_ctx, &old_ctx.gpregs_ctx, sizeof(gp_regs_t));
-		memcpy(&ctx->el3state_ctx, &old_ctx.el3state_ctx, sizeof(el3_state_t));
+		memcpy(&ctx->gpregs_ctx, &old_ctx.gpregs_ctx,
+		       sizeof(gp_regs_t));
+		memcpy(&ctx->el3state_ctx, &old_ctx.el3state_ctx,
+		       sizeof(el3_state_t));
 #if DYNAMIC_WORKAROUND_CVE_2018_3639
-		memcpy(&ctx->cve_2018_3639_ctx, &old_ctx.cve_2018_3639_ctx, sizeof(cve_2018_3639_t));
+		memcpy(&ctx->cve_2018_3639_ctx, &old_ctx.cve_2018_3639_ctx,
+		       sizeof(cve_2018_3639_t));
 #endif
 #if ERRATA_SPECULATIVE_AT
-		memcpy(&ctx->errata_speculative_at_ctx, &old_ctx.errata_speculative_at_ctx, sizeof(errata_speculative_at_t));
+		memcpy(&ctx->errata_speculative_at_ctx,
+		       &old_ctx.errata_speculative_at_ctx,
+		       sizeof(errata_speculative_at_t));
 #endif
 #if CTX_INCLUDE_PAUTH_REGS
 		memcpy(&ctx->pauth_ctx, &old_ctx.pauth_ctx, sizeof(pauth_t));
 #endif
 #endif
 		max_off_lvl = psci_find_max_off_lvl(state_info);
-		psci_suspend_to_pwrdown_start(idx, end_pwrlvl, end_pwrlvl, ep, state_info);
+		psci_suspend_to_pwrdown_start(idx, end_pwrlvl, end_pwrlvl, ep,
+					      state_info);
 	}
 
 	/*
@@ -253,9 +260,8 @@ int psci_cpu_suspend_start(unsigned int idx,
 	 * timestamp cache line will be flushed before return to
 	 * normal world on wakeup.
 	 */
-	PMF_CAPTURE_TIMESTAMP(rt_instr_svc,
-	    RT_INSTR_ENTER_HW_LOW_PWR,
-	    PMF_NO_CACHE_MAINT);
+	PMF_CAPTURE_TIMESTAMP(rt_instr_svc, RT_INSTR_ENTER_HW_LOW_PWR,
+			      PMF_NO_CACHE_MAINT);
 #endif
 
 	if (is_power_down_state != 0U) {
@@ -275,9 +281,8 @@ int psci_cpu_suspend_start(unsigned int idx,
 	}
 
 #if ENABLE_RUNTIME_INSTRUMENTATION
-	PMF_CAPTURE_TIMESTAMP(rt_instr_svc,
-	    RT_INSTR_EXIT_HW_LOW_PWR,
-	    PMF_NO_CACHE_MAINT);
+	PMF_CAPTURE_TIMESTAMP(rt_instr_svc, RT_INSTR_EXIT_HW_LOW_PWR,
+			      PMF_NO_CACHE_MAINT);
 #endif
 
 	psci_acquire_pwr_domain_locks(end_pwrlvl, parent_nodes);
@@ -299,16 +304,22 @@ int psci_cpu_suspend_start(unsigned int idx,
 	 */
 	if (is_power_down_state != 0U) {
 #if FEAT_PABANDON
-		psci_cpu_suspend_to_powerdown_finish(idx, max_off_lvl, state_info);
+		psci_cpu_suspend_to_powerdown_finish(idx, max_off_lvl,
+						     state_info);
 
 		/* we overwrote context ourselves, put it back */
-		memcpy(&ctx->gpregs_ctx, &old_ctx.gpregs_ctx, sizeof(gp_regs_t));
-		memcpy(&ctx->el3state_ctx, &old_ctx.el3state_ctx, sizeof(el3_state_t));
+		memcpy(&ctx->gpregs_ctx, &old_ctx.gpregs_ctx,
+		       sizeof(gp_regs_t));
+		memcpy(&ctx->el3state_ctx, &old_ctx.el3state_ctx,
+		       sizeof(el3_state_t));
 #if DYNAMIC_WORKAROUND_CVE_2018_3639
-		memcpy(&ctx->cve_2018_3639_ctx, &old_ctx.cve_2018_3639_ctx, sizeof(cve_2018_3639_t));
+		memcpy(&ctx->cve_2018_3639_ctx, &old_ctx.cve_2018_3639_ctx,
+		       sizeof(cve_2018_3639_t));
 #endif
 #if ERRATA_SPECULATIVE_AT
-		memcpy(&ctx->errata_speculative_at_ctx, &old_ctx.errata_speculative_at_ctx, sizeof(errata_speculative_at_t));
+		memcpy(&ctx->errata_speculative_at_ctx,
+		       &old_ctx.errata_speculative_at_ctx,
+		       sizeof(errata_speculative_at_t));
 #endif
 #if CTX_INCLUDE_PAUTH_REGS
 		memcpy(&ctx->pauth_ctx, &old_ctx.pauth_ctx, sizeof(pauth_t));
@@ -338,13 +349,15 @@ exit:
  * are called by the common finisher routine in psci_common.c. The `state_info`
  * is the psci_power_state from which this CPU has woken up from.
  ******************************************************************************/
-void psci_cpu_suspend_to_powerdown_finish(unsigned int cpu_idx, unsigned int max_off_lvl, const psci_power_state_t *state_info)
+void psci_cpu_suspend_to_powerdown_finish(unsigned int cpu_idx,
+					  unsigned int max_off_lvl,
+					  const psci_power_state_t *state_info)
 {
 	unsigned int counter_freq;
 
 	/* Ensure we have been woken up from a suspended state */
 	assert((psci_get_aff_info_state() == AFF_STATE_ON) &&
-		(is_local_state_off(
+	       (is_local_state_off(
 			state_info->pwr_domain_state[PSCI_CPU_PWR_LVL]) != 0));
 
 	/*
@@ -376,7 +389,8 @@ void psci_cpu_suspend_to_powerdown_finish(unsigned int cpu_idx, unsigned int max
 	 * Dispatcher to let it do any bookeeping. If the handler encounters an
 	 * error, it's expected to assert within
 	 */
-	if ((psci_spd_pm != NULL) && (psci_spd_pm->svc_suspend_finish != NULL)) {
+	if ((psci_spd_pm != NULL) &&
+	    (psci_spd_pm->svc_suspend_finish != NULL)) {
 		psci_spd_pm->svc_suspend_finish(max_off_lvl);
 	}
 

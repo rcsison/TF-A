@@ -1,31 +1,32 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/debug.h>
-
 #include "ethosn_big_fw.h"
 
+#include <common/debug.h>
+
 /* Magic (FourCC) number to identify the big firmware binary */
-#define ETHOSN_BIG_FW_MAGIC	('E' | ('N' << 8) | ('F' << 16) | ('W' << 24))
+#define ETHOSN_BIG_FW_MAGIC ('E' | ('N' << 8) | ('F' << 16) | ('W' << 24))
 
 /* Supported big firmware version */
-#define ETHOSN_BIG_FW_VERSION_MAJOR	15
+#define ETHOSN_BIG_FW_VERSION_MAJOR 15
 
-#define ETHOSN_ARCH_VER_MAJOR_MASK	U(0xF000)
-#define ETHOSN_ARCH_VER_MAJOR_SHIFT	U(0xC)
-#define ETHOSN_ARCH_VER_MINOR_MASK	U(0xF00)
-#define ETHOSN_ARCH_VER_MINOR_SHIFT	U(0x8)
-#define ETHOSN_ARCH_VER_REV_MASK	U(0xFF)
+#define ETHOSN_ARCH_VER_MAJOR_MASK U(0xF000)
+#define ETHOSN_ARCH_VER_MAJOR_SHIFT U(0xC)
+#define ETHOSN_ARCH_VER_MINOR_MASK U(0xF00)
+#define ETHOSN_ARCH_VER_MINOR_SHIFT U(0x8)
+#define ETHOSN_ARCH_VER_REV_MASK U(0xFF)
 
 /* Convert Arm(R) Ethos(TM)-N NPU architecture version to big firmware format */
-#define ETHOSN_BIG_FW_FORMAT_ARCH_VER(arch_ver)					 \
-	(arch_ver & ETHOSN_ARCH_VER_MAJOR_MASK) << ETHOSN_ARCH_VER_MAJOR_SHIFT | \
-	(arch_ver & ETHOSN_ARCH_VER_MINOR_MASK) << ETHOSN_ARCH_VER_MINOR_SHIFT | \
-	(arch_ver & ETHOSN_ARCH_VER_REV_MASK)
-
+#define ETHOSN_BIG_FW_FORMAT_ARCH_VER(arch_ver)          \
+	(arch_ver & ETHOSN_ARCH_VER_MAJOR_MASK)          \
+			<< ETHOSN_ARCH_VER_MAJOR_SHIFT | \
+		(arch_ver & ETHOSN_ARCH_VER_MINOR_MASK)  \
+			<< ETHOSN_ARCH_VER_MINOR_SHIFT | \
+		(arch_ver & ETHOSN_ARCH_VER_REV_MASK)
 
 bool ethosn_big_fw_verify_header(const struct ethosn_big_fw *big_fw,
 				 uint32_t npu_arch_ver)

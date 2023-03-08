@@ -1,16 +1,16 @@
 /*
- * Copyright (c) 2018-2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <drivers/console.h>
 #include <drivers/ti/uart/uart_16550.h>
-
-#include <platform_def.h>
 
 /*******************************************************************************
  * Functions that set up the console

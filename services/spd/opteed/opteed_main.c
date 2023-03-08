@@ -1,9 +1,8 @@
 /*
- * Copyright (c) 2013-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-
 
 /*******************************************************************************
  * This is the Secure Payload Dispatcher (SPD). The dispatcher is meant to be a
@@ -31,8 +30,9 @@
 #include <lib/xlat_tables/xlat_tables_v2.h>
 #if OPTEE_ALLOW_SMC_LOAD
 #include <libfdt.h>
-#endif  /* OPTEE_ALLOW_SMC_LOAD */
+#endif /* OPTEE_ALLOW_SMC_LOAD */
 #include <plat/common/platform.h>
+
 #include <services/oem/chromeos/widevine_smc_handlers.h>
 #include <tools_share/uuid.h>
 
@@ -58,9 +58,8 @@ uint32_t opteed_rw;
 #if OPTEE_ALLOW_SMC_LOAD
 static bool opteed_allow_load;
 /* OP-TEE image loading service UUID */
-DEFINE_SVC_UUID2(optee_image_load_uuid,
-	0xb1eafba3, 0x5d31, 0x4612, 0xb9, 0x06,
-	0xc4, 0xc7, 0xa4, 0xbe, 0x3c, 0xc0);
+DEFINE_SVC_UUID2(optee_image_load_uuid, 0xb1eafba3, 0x5d31, 0x4612, 0xb9, 0x06,
+		 0xc4, 0xc7, 0xa4, 0xbe, 0x3c, 0xc0);
 
 #define OPTEED_FDT_SIZE 1024
 static uint8_t fdt_buf[OPTEED_FDT_SIZE] __aligned(CACHE_WRITEBACK_GRANULE);
@@ -79,10 +78,8 @@ uint64_t dual32to64(uint32_t high, uint32_t low)
  * OPTEED. It validates the interrupt and upon success arranges entry into
  * the OPTEE at 'optee_fiq_entry()' for handling the interrupt.
  ******************************************************************************/
-static uint64_t opteed_sel1_interrupt_handler(uint32_t id,
-					    uint32_t flags,
-					    void *handle,
-					    void *cookie)
+static uint64_t opteed_sel1_interrupt_handler(uint32_t id, uint32_t flags,
+					      void *handle, void *cookie)
 {
 	uint32_t linear_id;
 	optee_context_t *optee_ctx;
@@ -133,9 +130,8 @@ static void register_opteed_interrupt_handler(void)
 
 	flags = 0;
 	set_interrupt_rm_flag(flags, NON_SECURE);
-	rc = register_interrupt_type_handler(INTR_TYPE_S_EL1,
-			opteed_sel1_interrupt_handler,
-			flags);
+	rc = register_interrupt_type_handler(
+		INTR_TYPE_S_EL1, opteed_sel1_interrupt_handler, flags);
 	if (rc)
 		panic();
 }
@@ -177,8 +173,8 @@ static int32_t opteed_setup(void)
 	optee_ep_info = bl31_plat_get_next_image_ep_info(SECURE);
 	if (!optee_ep_info) {
 		WARN("No OPTEE provided by BL2 boot loader, Booting device"
-			" without OPTEE initialization. SMC`s destined for OPTEE"
-			" will return SMC_UNK\n");
+		     " without OPTEE initialization. SMC`s destined for OPTEE"
+		     " will return SMC_UNK\n");
 		return 1;
 	}
 
@@ -199,7 +195,7 @@ static int32_t opteed_setup(void)
 		if (opteed_rw == OPTEE_AARCH64) {
 			if (optee_ep_info->args.arg1 !=
 			    TRANSFER_LIST_HANDOFF_X1_VALUE(
-				REGISTER_CONVENTION_VERSION))
+				    REGISTER_CONVENTION_VERSION))
 				return 1;
 
 			arg0 = (uint64_t)dt;
@@ -207,7 +203,7 @@ static int32_t opteed_setup(void)
 		} else {
 			if (optee_ep_info->args.arg1 !=
 			    TRANSFER_LIST_HANDOFF_R1_VALUE(
-				REGISTER_CONVENTION_VERSION))
+				    REGISTER_CONVENTION_VERSION))
 				return 1;
 
 			arg0 = 0;
@@ -226,8 +222,8 @@ static int32_t opteed_setup(void)
 	}
 
 	opteed_init_optee_ep_state(optee_ep_info, opteed_rw, optee_ep_info->pc,
-				arg0, arg1, arg2, arg3,
-				&opteed_sp_context[linear_id]);
+				   arg0, arg1, arg2, arg3,
+				   &opteed_sp_context[linear_id]);
 
 	/*
 	 * All OPTEED initialization done. Now register our init function with
@@ -236,7 +232,7 @@ static int32_t opteed_setup(void)
 	bl31_register_bl32_init(&opteed_init);
 
 	return 0;
-#endif  /* OPTEE_ALLOW_SMC_LOAD */
+#endif /* OPTEE_ALLOW_SMC_LOAD */
 }
 
 /*******************************************************************************
@@ -280,7 +276,7 @@ static int32_t opteed_init(void)
 	optee_entry_point = bl31_plat_get_next_image_ep_info(SECURE);
 	return opteed_init_with_entry_point(optee_entry_point);
 }
-#endif  /* !OPTEE_ALLOW_SMC_LOAD */
+#endif /* !OPTEE_ALLOW_SMC_LOAD */
 
 #if OPTEE_ALLOW_SMC_LOAD
 #if COREBOOT
@@ -322,7 +318,7 @@ static int add_coreboot_node(void *fdt)
 	reg_node.addr = cpu_to_fdt64(coreboot_table_addr);
 	reg_node.size = cpu_to_fdt32(coreboot_table_size);
 	ret = fdt_property(fdt, "reg", &reg_node,
-				sizeof(uint64_t) + sizeof(uint32_t));
+			   sizeof(uint64_t) + sizeof(uint32_t));
 	if (ret)
 		return ret;
 
@@ -372,7 +368,8 @@ static int add_options_widevine_node(void *fdt)
 	}
 
 	if (cros_oem_rot.length) {
-		ret = fdt_property(fdt, "google,widevine-root-of-trust-ecc-p256",
+		ret = fdt_property(fdt,
+				   "google,widevine-root-of-trust-ecc-p256",
 				   cros_oem_rot.buffer, cros_oem_rot.length);
 		if (ret)
 			return ret;
@@ -434,10 +431,10 @@ static int32_t create_smc_tl(const void *fdt, uint32_t fdt_sz)
 {
 #if TRANSFER_LIST
 	bl31_tl = transfer_list_init((void *)(uintptr_t)FW_HANDOFF_BASE,
-				FW_HANDOFF_SIZE);
+				     FW_HANDOFF_SIZE);
 	if (!bl31_tl) {
 		ERROR("Failed to initialize Transfer List at 0x%lx\n",
-		(unsigned long)FW_HANDOFF_BASE);
+		      (unsigned long)FW_HANDOFF_BASE);
 		return -1;
 	}
 
@@ -501,7 +498,7 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 	}
 
 	image_ptr = (uint8_t *)data_va + sizeof(optee_header_t) +
-			sizeof(optee_image_t);
+		    sizeof(optee_image_t);
 	if (image_header->arch == 1) {
 		opteed_rw = OPTEE_AARCH64;
 	} else {
@@ -509,8 +506,8 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 	}
 
 	curr_image = &image_header->optee_image_list[0];
-	image_pa = dual32to64(curr_image->load_addr_hi,
-			      curr_image->load_addr_lo);
+	image_pa =
+		dual32to64(curr_image->load_addr_hi, curr_image->load_addr_lo);
 	image_va = image_pa;
 	target_end_pa = image_pa + curr_image->size;
 
@@ -546,8 +543,7 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 	dt_addr = (uint64_t)fdt_buf;
 	flush_dcache_range(dt_addr, OPTEED_FDT_SIZE);
 
-	if (TRANSFER_LIST &&
-	    !create_smc_tl((void *)dt_addr, OPTEED_FDT_SIZE)) {
+	if (TRANSFER_LIST && !create_smc_tl((void *)dt_addr, OPTEED_FDT_SIZE)) {
 		struct transfer_list_entry *te = NULL;
 		void *dt = NULL;
 
@@ -556,11 +552,13 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 
 		if (opteed_rw == OPTEE_AARCH64) {
 			arg0 = (uint64_t)dt;
-			arg1 = TRANSFER_LIST_HANDOFF_X1_VALUE(REGISTER_CONVENTION_VERSION);
+			arg1 = TRANSFER_LIST_HANDOFF_X1_VALUE(
+				REGISTER_CONVENTION_VERSION);
 			arg2 = 0;
 		} else {
 			arg0 = 0;
-			arg1 = TRANSFER_LIST_HANDOFF_R1_VALUE(REGISTER_CONVENTION_VERSION);
+			arg1 = TRANSFER_LIST_HANDOFF_R1_VALUE(
+				REGISTER_CONVENTION_VERSION);
 			arg2 = (uint64_t)dt;
 		}
 
@@ -570,13 +568,8 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 		arg2 = dt_addr;
 	}
 
-	opteed_init_optee_ep_state(&optee_ep_info,
-				   opteed_rw,
-				   image_pa,
-				   arg0,
-				   arg1,
-				   arg2,
-				   arg3,
+	opteed_init_optee_ep_state(&optee_ep_info, opteed_rw, image_pa, arg0,
+				   arg1, arg2, arg3,
 				   &opteed_sp_context[linear_id]);
 	if (opteed_init_with_entry_point(&optee_ep_info) == 0) {
 		rc = -EFAULT;
@@ -588,7 +581,7 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 
 	return rc;
 }
-#endif  /* OPTEE_ALLOW_SMC_LOAD */
+#endif /* OPTEE_ALLOW_SMC_LOAD */
 
 /*******************************************************************************
  * This function is responsible for handling all SMCs in the Trusted OS/App
@@ -598,14 +591,10 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
  * state. Lastly it will also return any information that OPTEE needs to do
  * the work assigned to it.
  ******************************************************************************/
-static uintptr_t opteed_smc_handler(uint32_t smc_fid,
-			 u_register_t x1,
-			 u_register_t x2,
-			 u_register_t x3,
-			 u_register_t x4,
-			 void *cookie,
-			 void *handle,
-			 u_register_t flags)
+static uintptr_t opteed_smc_handler(uint32_t smc_fid, u_register_t x1,
+				    u_register_t x2, u_register_t x3,
+				    u_register_t x4, void *cookie, void *handle,
+				    u_register_t flags)
 {
 	cpu_context_t *ns_cpu_context;
 	uint32_t linear_id = plat_my_core_pos();
@@ -644,10 +633,10 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 				 */
 				SMC_RET1(handle, -EINVAL);
 			}
-			SMC_RET1(handle, opteed_handle_smc_load(
-					data_size, data_pa));
+			SMC_RET1(handle,
+				 opteed_handle_smc_load(data_size, data_pa));
 		}
-#endif  /* OPTEE_ALLOW_SMC_LOAD */
+#endif /* OPTEE_ALLOW_SMC_LOAD */
 		/*
 		 * This is a fresh request from the non-secure client.
 		 * The parameters are in x1 and x2. Figure out which
@@ -687,31 +676,29 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		 * flags as appropriate.
 		 */
 		if (GET_SMC_TYPE(smc_fid) == SMC_TYPE_FAST) {
-			cm_set_elr_el3(SECURE, (uint64_t)
-					&optee_vector_table->fast_smc_entry);
+			cm_set_elr_el3(
+				SECURE,
+				(uint64_t)&optee_vector_table->fast_smc_entry);
 		} else {
-			cm_set_elr_el3(SECURE, (uint64_t)
-					&optee_vector_table->yield_smc_entry);
+			cm_set_elr_el3(
+				SECURE,
+				(uint64_t)&optee_vector_table->yield_smc_entry);
 		}
 
 		cm_el1_sysregs_context_restore(SECURE);
 		cm_set_next_eret_context(SECURE);
 
-		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx),
-			      CTX_GPREG_X4,
+		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx), CTX_GPREG_X4,
 			      read_ctx_reg(get_gpregs_ctx(handle),
 					   CTX_GPREG_X4));
-		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx),
-			      CTX_GPREG_X5,
+		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx), CTX_GPREG_X5,
 			      read_ctx_reg(get_gpregs_ctx(handle),
 					   CTX_GPREG_X5));
-		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx),
-			      CTX_GPREG_X6,
+		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx), CTX_GPREG_X6,
 			      read_ctx_reg(get_gpregs_ctx(handle),
 					   CTX_GPREG_X6));
 		/* Propagate hypervisor client ID */
-		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx),
-			      CTX_GPREG_X7,
+		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx), CTX_GPREG_X7,
 			      read_ctx_reg(get_gpregs_ctx(handle),
 					   CTX_GPREG_X7));
 
@@ -732,7 +719,7 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		 * only once on the primary cpu
 		 */
 		assert(optee_vector_table == NULL);
-		optee_vector_table = (optee_vectors_t *) x1;
+		optee_vector_table = (optee_vectors_t *)x1;
 
 		if (optee_vector_table) {
 			set_optee_pstate(optee_ctx->state, OPTEE_PSTATE_ON);
@@ -756,7 +743,6 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		opteed_synchronous_sp_exit(optee_ctx, x1);
 		break;
 
-
 	/*
 	 * These function IDs is used only by OP-TEE to indicate it has
 	 * finished:
@@ -767,7 +753,6 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 	 */
 	case TEESMC_OPTEED_RETURN_ON_DONE:
 	case TEESMC_OPTEED_RETURN_RESUME_DONE:
-
 
 	/*
 	 * These function IDs is used only by the SP to indicate it has
@@ -832,7 +817,7 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		cm_el1_sysregs_context_restore(NON_SECURE);
 		cm_set_next_eret_context(NON_SECURE);
 
-		SMC_RET0((uint64_t) ns_cpu_context);
+		SMC_RET0((uint64_t)ns_cpu_context);
 
 	default:
 		panic();
@@ -840,23 +825,13 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 }
 
 /* Define an OPTEED runtime service descriptor for fast SMC calls */
-DECLARE_RT_SVC(
-	opteed_fast,
+DECLARE_RT_SVC(opteed_fast,
 
-	OEN_TOS_START,
-	OEN_TOS_END,
-	SMC_TYPE_FAST,
-	opteed_setup,
-	opteed_smc_handler
-);
+	       OEN_TOS_START, OEN_TOS_END, SMC_TYPE_FAST, opteed_setup,
+	       opteed_smc_handler);
 
 /* Define an OPTEED runtime service descriptor for yielding SMC calls */
-DECLARE_RT_SVC(
-	opteed_std,
+DECLARE_RT_SVC(opteed_std,
 
-	OEN_TOS_START,
-	OEN_TOS_END,
-	SMC_TYPE_YIELD,
-	NULL,
-	opteed_smc_handler
-);
+	       OEN_TOS_START, OEN_TOS_END, SMC_TYPE_YIELD, NULL,
+	       opteed_smc_handler);

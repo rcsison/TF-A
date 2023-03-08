@@ -3,9 +3,9 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <lib/mmio.h>
 #include <platform_def.h>
 
+#include <lib/mmio.h>
 #include <s32cc-ncore.h>
 
 static void ncore_diru_online(uint32_t diru)
@@ -16,10 +16,12 @@ static void ncore_diru_online(uint32_t diru)
 
 	/* Initialize all entries maintenance operation for each snoop filter */
 	for (sf = 0U; sf < numsfs; sf++) {
-		mmio_write_32(NCORE_DIRUSFMC(diru), NCORE_DIRUSFMC_SFID(sf) |
-			      NCORE_DIRUSFMC_SFMNTOP_ALL);
+		mmio_write_32(NCORE_DIRUSFMC(diru),
+			      NCORE_DIRUSFMC_SFID(sf) |
+				      NCORE_DIRUSFMC_SFMNTOP_ALL);
 
-		while ((mmio_read_32(NCORE_DIRUSFMA(diru)) & NCORE_DIRUSFMA_MNTOPACTV) != 0U) {
+		while ((mmio_read_32(NCORE_DIRUSFMA(diru)) &
+			NCORE_DIRUSFMA_MNTOPACTV) != 0U) {
 		}
 
 		mmio_setbits_32(NCORE_DIRUSFE(diru), NCORE_DIRUSFE_SFEN(sf));

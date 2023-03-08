@@ -4,11 +4,10 @@
  * Copyright (C) 2014 David Gibson <david@gibson.dropbear.id.au>
  * Copyright (C) 2018 embedded brains GmbH
  */
-#include "libfdt_env.h"
-
 #include <fdt.h>
 #include <libfdt.h>
 
+#include "libfdt_env.h"
 #include "libfdt_internal.h"
 
 static int fdt_cells(const void *fdt, int nodeoffset, const char *name)
@@ -73,7 +72,8 @@ int fdt_appendprop_addrrange(void *fdt, int parent, int nodeoffset,
 	/* check validity of address */
 	prop = data;
 	if (addr_cells == 1) {
-		if ((addr > UINT32_MAX) || (((uint64_t) UINT32_MAX + 1 - addr) < size))
+		if ((addr > UINT32_MAX) ||
+		    (((uint64_t)UINT32_MAX + 1 - addr) < size))
 			return -FDT_ERR_BADVALUE;
 
 		fdt32_st(prop, (uint32_t)addr);

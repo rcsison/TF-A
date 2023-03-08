@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2018-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022-2025, Advanced Micro Devices, Inc. All rights reserved.
  *
@@ -9,27 +9,27 @@
 #include <assert.h>
 #include <errno.h>
 
+#include <plat/common/platform.h>
+#include <plat_arm.h>
+#include <plat_console.h>
+#include <plat_fdt.h>
+#include <plat_private.h>
+#include <plat_startup.h>
+#include <plat_xfer_list.h>
+
 #include <bl31/bl31.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
+#include <def.h>
 #include <drivers/arm/dcc.h>
 #include <drivers/arm/pl011.h>
 #include <drivers/console.h>
 #include <lib/cpus/cpu_ops.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
-#include <plat_arm.h>
-#include <plat_console.h>
-#include <scmi.h>
-
-#include <def.h>
-#include <plat_fdt.h>
-#include <plat_private.h>
-#include <plat_startup.h>
-#include <plat_xfer_list.h>
 #include <pm_api_sys.h>
 #include <pm_client.h>
+#include <scmi.h>
 
 static entry_point_info_t bl32_image_ep_info;
 static entry_point_info_t bl33_image_ep_info;
@@ -66,7 +66,7 @@ static inline void bl31_set_default_config(void)
 #endif
 	bl33_image_ep_info.pc = plat_get_ns_image_entrypoint();
 	bl33_image_ep_info.spsr = (uint32_t)SPSR_64(MODE_EL2, MODE_SP_ELX,
-					  DISABLE_ALL_EXCEPTIONS);
+						    DISABLE_ALL_EXCEPTIONS);
 }
 
 /*
@@ -144,11 +144,10 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	setup_console();
 
 	NOTICE("TF-A running on %s v%d.%d, RTL v%d.%d, PS v%d.%d, PMC v%d.%d\n",
-		board_name_decode(),
-		(platform_version >> 1), platform_version % 10U,
-		(rtlversion >> 1), rtlversion % 10U,
-		(psversion >> 1), psversion % 10U,
-		(pmcversion >> 1), pmcversion % 10U);
+	       board_name_decode(), (platform_version >> 1),
+	       platform_version % 10U, (rtlversion >> 1), rtlversion % 10U,
+	       (psversion >> 1), psversion % 10U, (pmcversion >> 1),
+	       pmcversion % 10U);
 
 	/*
 	 * Do initial security configuration to allow DRAM/device access. On
@@ -164,7 +163,8 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	SET_SECURITY_STATE(bl33_image_ep_info.h.attr, NON_SECURE);
 
 #if (TRANSFER_LIST == 1)
-	rc = transfer_list_populate_ep_info(&bl32_image_ep_info, &bl33_image_ep_info);
+	rc = transfer_list_populate_ep_info(&bl32_image_ep_info,
+					    &bl33_image_ep_info);
 	if (rc == TL_OPS_NON || rc == TL_OPS_CUS) {
 		NOTICE("BL31: TL not found, using default config\n");
 		bl31_set_default_config();
@@ -180,7 +180,6 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	NOTICE("BL31: Executing from 0x%x\n", BL31_BASE);
 	NOTICE("BL31: Secure code at 0x%lx\n", bl32_image_ep_info.pc);
 	NOTICE("BL31: Non secure code at 0x%lx\n", bl33_image_ep_info.pc);
-
 }
 
 static versal_intr_info_type_el3_t type_el3_interrupt_table[MAX_INTR_EL3];
@@ -272,14 +271,16 @@ void bl31_plat_arch_setup(void)
 {
 	const mmap_region_t bl_regions[] = {
 		MAP_REGION_FLAT(BL31_BASE, BL31_END - BL31_BASE,
-			MT_MEMORY | MT_RW | MT_SECURE),
+				MT_MEMORY | MT_RW | MT_SECURE),
 		MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE,
 				MT_CODE | MT_SECURE),
-		MAP_REGION_FLAT(BL_RO_DATA_BASE, BL_RO_DATA_END - BL_RO_DATA_BASE,
+		MAP_REGION_FLAT(BL_RO_DATA_BASE,
+				BL_RO_DATA_END - BL_RO_DATA_BASE,
 				MT_RO_DATA | MT_SECURE),
 		MAP_REGION_FLAT(SMT_BUFFER_BASE, 0x1000,
-			MT_DEVICE | MT_RW | MT_NON_CACHEABLE | MT_EXECUTE_NEVER | MT_NS),
-		{0}
+				MT_DEVICE | MT_RW | MT_NON_CACHEABLE |
+					MT_EXECUTE_NEVER | MT_NS),
+		{ 0 }
 	};
 
 	setup_page_tables(bl_regions, plat_get_mmap());

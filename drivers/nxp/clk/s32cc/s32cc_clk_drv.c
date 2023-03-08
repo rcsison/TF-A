@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 #include <errno.h>
+
 #include <common/debug.h>
 #include <drivers/clk.h>
 #include <lib/mmio.h>
@@ -14,10 +15,10 @@
 #include <s32cc-clk-utils.h>
 #include <s32cc-mc-me.h>
 
-#define MAX_STACK_DEPTH		(40U)
+#define MAX_STACK_DEPTH (40U)
 
 /* This is used for floating-point precision calculations. */
-#define FP_PRECISION		(100000000UL)
+#define FP_PRECISION (100000000UL)
 
 struct s32cc_clk_drv {
 	uintptr_t fxosc_base;
@@ -38,8 +39,7 @@ static int set_module_rate(const struct s32cc_clk_obj *module,
 			   unsigned long rate, unsigned long *orate,
 			   unsigned int *depth);
 static int get_module_rate(const struct s32cc_clk_obj *module,
-			   const struct s32cc_clk_drv *drv,
-			   unsigned long *rate,
+			   const struct s32cc_clk_drv *drv, unsigned long *rate,
 			   unsigned int depth);
 
 static int update_stack_depth(unsigned int *depth)
@@ -73,8 +73,7 @@ static struct s32cc_clk_drv *get_drv(void)
 }
 
 static int enable_module(struct s32cc_clk_obj *module,
-			 const struct s32cc_clk_drv *drv,
-			 unsigned int depth);
+			 const struct s32cc_clk_drv *drv, unsigned int depth);
 
 static struct s32cc_clk_obj *get_clk_parent(const struct s32cc_clk_obj *module)
 {
@@ -91,8 +90,8 @@ static struct s32cc_clk_obj *get_clk_parent(const struct s32cc_clk_obj *module)
 	return NULL;
 }
 
-static int get_base_addr(enum s32cc_clk_source id, const struct s32cc_clk_drv *drv,
-			 uintptr_t *base)
+static int get_base_addr(enum s32cc_clk_source id,
+			 const struct s32cc_clk_drv *drv, uintptr_t *base)
 {
 	int ret = 0;
 
@@ -160,13 +159,13 @@ static void enable_fxosc(const struct s32cc_clk_drv *drv)
 	mmio_setbits_32(FXOSC_CTRL(fxosc_base), FXOSC_CTRL_OSCON);
 
 	/* Wait until the clock is stable. */
-	while ((mmio_read_32(FXOSC_STAT(fxosc_base)) & FXOSC_STAT_OSC_STAT) == U(0)) {
+	while ((mmio_read_32(FXOSC_STAT(fxosc_base)) & FXOSC_STAT_OSC_STAT) ==
+	       U(0)) {
 	}
 }
 
 static int enable_osc(struct s32cc_clk_obj *module,
-		      const struct s32cc_clk_drv *drv,
-		      unsigned int depth)
+		      const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	const struct s32cc_osc *osc = s32cc_obj2osc(module);
 	unsigned int ldepth = depth;
@@ -317,13 +316,16 @@ static int adjust_odiv_settings(const struct s32cc_pll *pll, uintptr_t pll_addr,
 
 		pdiv = PLLDIG_PLLODIV_DIV(pllodiv);
 
-		old_odiv_freq = ((old_vco * FP_PRECISION) / (pdiv + 1U)) / FP_PRECISION;
-		pdiv = (uint32_t)(pll->vco_freq * FP_PRECISION / old_odiv_freq / FP_PRECISION);
+		old_odiv_freq =
+			((old_vco * FP_PRECISION) / (pdiv + 1U)) / FP_PRECISION;
+		pdiv = (uint32_t)(pll->vco_freq * FP_PRECISION / old_odiv_freq /
+				  FP_PRECISION);
 
 		odiv_freq = pll->vco_freq * FP_PRECISION / pdiv / FP_PRECISION;
 
 		if (old_odiv_freq != odiv_freq) {
-			ERROR("Failed to adjust ODIV %" PRIu32 " to match previous frequency\n",
+			ERROR("Failed to adjust ODIV %" PRIu32
+			      " to match previous frequency\n",
 			      i);
 		}
 
@@ -365,7 +367,8 @@ static void enable_pll_hw(uintptr_t pll_addr)
 	mmio_write_32(PLLDIG_PLLCR(pll_addr), 0x0);
 
 	/* Poll until PLL acquires lock. */
-	while ((mmio_read_32(PLLDIG_PLLSR(pll_addr)) & PLLDIG_PLLSR_LOCK) == 0U) {
+	while ((mmio_read_32(PLLDIG_PLLSR(pll_addr)) & PLLDIG_PLLSR_LOCK) ==
+	       0U) {
 	}
 }
 
@@ -453,8 +456,7 @@ static int program_pll(const struct s32cc_pll *pll, uintptr_t pll_addr,
 }
 
 static int enable_pll(struct s32cc_clk_obj *module,
-		      const struct s32cc_clk_drv *drv,
-		      unsigned int depth)
+		      const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	const struct s32cc_pll *pll = s32cc_obj2pll(module);
 	unsigned int clk_src, ldepth = depth;
@@ -496,8 +498,7 @@ static int enable_pll(struct s32cc_clk_obj *module,
 		sclk_id = 1;
 		break;
 	default:
-		ERROR("Invalid source selection for PLL 0x%lx\n",
-		      pll_addr);
+		ERROR("Invalid source selection for PLL 0x%lx\n", pll_addr);
 		return -EINVAL;
 	};
 
@@ -509,15 +510,15 @@ static int enable_pll(struct s32cc_clk_obj *module,
 	pll_enabled = is_pll_enabled(pll_addr);
 	clk_src = mmio_read_32(PLLDIG_PLLCLKMUX(pll_addr));
 
-	if ((clk_src == sclk_id) && pll_enabled &&
-	    (pll_vco == pll->vco_freq)) {
+	if ((clk_src == sclk_id) && pll_enabled && (pll_vco == pll->vco_freq)) {
 		return 0;
 	}
 
 	return program_pll(pll, pll_addr, drv, sclk_id, sclk_freq, ldepth);
 }
 
-static inline struct s32cc_pll *get_div_pll(const struct s32cc_pll_out_div *pdiv)
+static inline struct s32cc_pll *
+get_div_pll(const struct s32cc_pll_out_div *pdiv)
 {
 	const struct s32cc_clk_obj *parent;
 
@@ -535,7 +536,8 @@ static inline struct s32cc_pll *get_div_pll(const struct s32cc_pll_out_div *pdiv
 	return s32cc_obj2pll(parent);
 }
 
-static void config_pll_out_div(uintptr_t pll_addr, uint32_t div_index, uint32_t dc)
+static void config_pll_out_div(uintptr_t pll_addr, uint32_t div_index,
+			       uint32_t dc)
 {
 	uint32_t pllodiv;
 	uint32_t pdiv;
@@ -557,7 +559,8 @@ static void config_pll_out_div(uintptr_t pll_addr, uint32_t div_index, uint32_t 
 	enable_odiv(pll_addr, div_index);
 }
 
-static struct s32cc_clk_obj *get_pll_div_parent(const struct s32cc_clk_obj *module)
+static struct s32cc_clk_obj *
+get_pll_div_parent(const struct s32cc_clk_obj *module)
 {
 	const struct s32cc_pll_out_div *pdiv = s32cc_obj2plldiv(module);
 
@@ -569,8 +572,7 @@ static struct s32cc_clk_obj *get_pll_div_parent(const struct s32cc_clk_obj *modu
 }
 
 static int enable_pll_div(struct s32cc_clk_obj *module,
-			  const struct s32cc_clk_drv *drv,
-			  unsigned int depth)
+			  const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	const struct s32cc_pll_out_div *pdiv = s32cc_obj2plldiv(module);
 	uintptr_t pll_addr = 0x0ULL;
@@ -599,7 +601,8 @@ static int enable_pll_div(struct s32cc_clk_obj *module,
 
 	ret = get_module_rate(&pll->desc, drv, &pll_vco, ldepth);
 	if (ret != 0) {
-		ERROR("Failed to enable the PLL due to unknown rate for 0x%" PRIxPTR "\n",
+		ERROR("Failed to enable the PLL due to unknown rate for 0x%" PRIxPTR
+		      "\n",
 		      pll_addr);
 		return ret;
 	}
@@ -661,21 +664,26 @@ static int cgm_mux_clk_config(uintptr_t cgm_addr, uint32_t mux, uint32_t source,
 	 */
 	css = mmio_read_32(CGM_MUXn_CSS(cgm_addr, mux));
 	if (!safe_clk) {
-		if ((MC_CGM_MUXn_CSS_SWTRG(css) == MC_CGM_MUXn_CSS_SWTRG_SUCCESS) &&
+		if ((MC_CGM_MUXn_CSS_SWTRG(css) ==
+		     MC_CGM_MUXn_CSS_SWTRG_SUCCESS) &&
 		    (MC_CGM_MUXn_CSS_SELSTAT(css) == source)) {
 			return 0;
 		}
 
-		ERROR("Failed to change the source of mux %" PRIu32 " to %" PRIu32 " (CGM=%lu)\n",
+		ERROR("Failed to change the source of mux %" PRIu32
+		      " to %" PRIu32 " (CGM=%lu)\n",
 		      mux, source, cgm_addr);
 	} else {
-		if (((MC_CGM_MUXn_CSS_SWTRG(css) == MC_CGM_MUXn_CSS_SWTRG_SAFE_CLK) ||
-		     (MC_CGM_MUXn_CSS_SWTRG(css) == MC_CGM_MUXn_CSS_SWTRG_SAFE_CLK_INACTIVE)) &&
-		     ((MC_CGM_MUXn_CSS_SAFE_SW & css) != 0U)) {
+		if (((MC_CGM_MUXn_CSS_SWTRG(css) ==
+		      MC_CGM_MUXn_CSS_SWTRG_SAFE_CLK) ||
+		     (MC_CGM_MUXn_CSS_SWTRG(css) ==
+		      MC_CGM_MUXn_CSS_SWTRG_SAFE_CLK_INACTIVE)) &&
+		    ((MC_CGM_MUXn_CSS_SAFE_SW & css) != 0U)) {
 			return 0;
 		}
 
-		ERROR("The switch of mux %" PRIu32 " (CGM=%lu) to safe clock failed\n",
+		ERROR("The switch of mux %" PRIu32
+		      " (CGM=%lu) to safe clock failed\n",
 		      mux, cgm_addr);
 	}
 
@@ -696,8 +704,7 @@ static int enable_cgm_mux(const struct s32cc_clkmux *mux,
 
 	mux_hw_clk = (uint32_t)S32CC_CLK_ID(mux->source_id);
 
-	return cgm_mux_clk_config(cgm_addr, mux->index,
-				  mux_hw_clk, false);
+	return cgm_mux_clk_config(cgm_addr, mux->index, mux_hw_clk, false);
 }
 
 static struct s32cc_clk_obj *get_mux_parent(const struct s32cc_clk_obj *module)
@@ -720,8 +727,7 @@ static struct s32cc_clk_obj *get_mux_parent(const struct s32cc_clk_obj *module)
 }
 
 static int enable_mux(struct s32cc_clk_obj *module,
-		      const struct s32cc_clk_drv *drv,
-		      unsigned int depth)
+		      const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	const struct s32cc_clkmux *mux = s32cc_obj2clkmux(module);
 	unsigned int ldepth = depth;
@@ -780,8 +786,7 @@ static struct s32cc_clk_obj *get_dfs_parent(const struct s32cc_clk_obj *module)
 }
 
 static int enable_dfs(struct s32cc_clk_obj *module,
-		      const struct s32cc_clk_drv *drv,
-		      unsigned int depth)
+		      const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	unsigned int ldepth = depth;
 	int ret = 0;
@@ -795,8 +800,8 @@ static int enable_dfs(struct s32cc_clk_obj *module,
 }
 
 static int get_dfs_freq(const struct s32cc_clk_obj *module,
-			const struct s32cc_clk_drv *drv,
-			unsigned long *rate, unsigned int depth)
+			const struct s32cc_clk_drv *drv, unsigned long *rate,
+			unsigned int depth)
 {
 	const struct s32cc_dfs *dfs = s32cc_obj2dfs(module);
 	unsigned int ldepth = depth;
@@ -829,8 +834,9 @@ static struct s32cc_dfs *get_div_dfs(const struct s32cc_dfs_div *dfs_div)
 	return s32cc_obj2dfs(parent);
 }
 
-static int get_dfs_mfi_mfn(unsigned long dfs_freq, const struct s32cc_dfs_div *dfs_div,
-			   uint32_t *mfi, uint32_t *mfn)
+static int get_dfs_mfi_mfn(unsigned long dfs_freq,
+			   const struct s32cc_dfs_div *dfs_div, uint32_t *mfi,
+			   uint32_t *mfn)
 {
 	uint64_t factor64, tmp64, ofreq;
 	uint32_t factor32;
@@ -852,7 +858,8 @@ static int get_dfs_mfi_mfn(unsigned long dfs_freq, const struct s32cc_dfs_div *d
 	factor32 = (uint32_t)tmp64;
 	*mfi = factor32;
 
-	tmp64 = ((factor64 - ((uint64_t)*mfi * FP_PRECISION)) * 36UL) / FP_PRECISION;
+	tmp64 = ((factor64 - ((uint64_t)*mfi * FP_PRECISION)) * 36UL) /
+		FP_PRECISION;
 	if (tmp64 > UINT32_MAX) {
 		return -EINVAL;
 	}
@@ -875,8 +882,8 @@ static int get_dfs_mfi_mfn(unsigned long dfs_freq, const struct s32cc_dfs_div *d
 	return 0;
 }
 
-static int init_dfs_port(uintptr_t dfs_addr, uint32_t port,
-			 uint32_t mfi, uint32_t mfn)
+static int init_dfs_port(uintptr_t dfs_addr, uint32_t port, uint32_t mfi,
+			 uint32_t mfn)
 {
 	uint32_t portsr, portolsr;
 	uint32_t mask, old_mfi, old_mfn;
@@ -893,8 +900,8 @@ static int init_dfs_port(uintptr_t dfs_addr, uint32_t port,
 
 	/* Skip configuration if it's not needed */
 	if (((portsr & BIT_32(port)) != 0U) &&
-	    ((portolsr & BIT_32(port)) == 0U) &&
-	    (mfi == old_mfi) && (mfn == old_mfn)) {
+	    ((portolsr & BIT_32(port)) == 0U) && (mfi == old_mfi) &&
+	    (mfn == old_mfn)) {
 		return 0;
 	}
 
@@ -926,7 +933,8 @@ static int init_dfs_port(uintptr_t dfs_addr, uint32_t port,
 
 	mmio_clrbits_32(DFS_PORTRESET(dfs_addr), BIT_32(port));
 
-	while ((mmio_read_32(DFS_PORTSR(dfs_addr)) & BIT_32(port)) != BIT_32(port)) {
+	while ((mmio_read_32(DFS_PORTSR(dfs_addr)) & BIT_32(port)) !=
+	       BIT_32(port)) {
 	}
 
 	portolsr = mmio_read_32(DFS_PORTOLSR(dfs_addr));
@@ -951,8 +959,7 @@ get_dfs_div_parent(const struct s32cc_clk_obj *module)
 }
 
 static int enable_dfs_div(struct s32cc_clk_obj *module,
-			  const struct s32cc_clk_drv *drv,
-			  unsigned int depth)
+			  const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	const struct s32cc_dfs_div *dfs_div = s32cc_obj2dfsdiv(module);
 	unsigned int ldepth = depth;
@@ -995,8 +1002,7 @@ typedef int (*enable_clk_t)(struct s32cc_clk_obj *module,
 			    unsigned int depth);
 
 static int enable_part(struct s32cc_clk_obj *module,
-		       const struct s32cc_clk_drv *drv,
-		       unsigned int depth)
+		       const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	const struct s32cc_part *part = s32cc_obj2part(module);
 	uint32_t part_no = part->partition_id;
@@ -1005,7 +1011,8 @@ static int enable_part(struct s32cc_clk_obj *module,
 		return -EINVAL;
 	}
 
-	return mc_me_enable_partition(drv->mc_me, drv->mc_rgm, drv->rdc, part_no);
+	return mc_me_enable_partition(drv->mc_me, drv->mc_rgm, drv->rdc,
+				      part_no);
 }
 
 static int enable_part_block(struct s32cc_clk_obj *module,
@@ -1027,7 +1034,8 @@ static int enable_part_block(struct s32cc_clk_obj *module,
 	if ((block->block >= s32cc_part_block0) &&
 	    (block->block <= s32cc_part_block15)) {
 		cofb = (uint32_t)block->block - (uint32_t)s32cc_part_block0;
-		mc_me_enable_part_cofb(drv->mc_me, part_no, cofb, block->status);
+		mc_me_enable_part_cofb(drv->mc_me, part_no, cofb,
+				       block->status);
 	} else {
 		ERROR("Unknown partition block type: %d\n", block->block);
 		return -EINVAL;
@@ -1052,7 +1060,8 @@ static int enable_part_block_link(struct s32cc_clk_obj *module,
 				  const struct s32cc_clk_drv *drv,
 				  unsigned int depth)
 {
-	const struct s32cc_part_block_link *link = s32cc_obj2partblocklink(module);
+	const struct s32cc_part_block_link *link =
+		s32cc_obj2partblocklink(module);
 	struct s32cc_part_block *block = link->block;
 	unsigned int ldepth = depth;
 	int ret;
@@ -1069,7 +1078,8 @@ static int enable_part_block_link(struct s32cc_clk_obj *module,
 static struct s32cc_clk_obj *
 get_part_block_link_parent(const struct s32cc_clk_obj *module)
 {
-	const struct s32cc_part_block_link *link = s32cc_obj2partblocklink(module);
+	const struct s32cc_part_block_link *link =
+		s32cc_obj2partblocklink(module);
 
 	return link->parent;
 }
@@ -1078,7 +1088,8 @@ static int get_part_block_link_freq(const struct s32cc_clk_obj *module,
 				    const struct s32cc_clk_drv *drv,
 				    unsigned long *rate, unsigned int depth)
 {
-	const struct s32cc_part_block_link *block = s32cc_obj2partblocklink(module);
+	const struct s32cc_part_block_link *block =
+		s32cc_obj2partblocklink(module);
 	unsigned int ldepth = depth;
 	int ret;
 
@@ -1090,11 +1101,12 @@ static int get_part_block_link_freq(const struct s32cc_clk_obj *module,
 	return get_module_rate(block->parent, drv, rate, ldepth);
 }
 
-static void cgm_mux_div_config(uintptr_t cgm_addr, uint32_t mux,
-			       uint32_t dc, uint32_t div_index)
+static void cgm_mux_div_config(uintptr_t cgm_addr, uint32_t mux, uint32_t dc,
+			       uint32_t div_index)
 {
 	uint32_t updstat;
-	uint32_t dc_val = mmio_read_32(MC_CGM_MUXn_DCm(cgm_addr, mux, div_index));
+	uint32_t dc_val =
+		mmio_read_32(MC_CGM_MUXn_DCm(cgm_addr, mux, div_index));
 
 	dc_val &= (MC_CGM_MUXn_DCm_DIV_MASK | MC_CGM_MUXn_DCm_DE);
 
@@ -1112,7 +1124,8 @@ static void cgm_mux_div_config(uintptr_t cgm_addr, uint32_t mux,
 	} while (MC_CGM_MUXn_DIV_UPD_STAT_DIVSTAT(updstat) != 0U);
 }
 
-static inline struct s32cc_clkmux *get_cgm_div_mux(const struct s32cc_cgm_div *cgm_div)
+static inline struct s32cc_clkmux *
+get_cgm_div_mux(const struct s32cc_cgm_div *cgm_div)
 {
 	const struct s32cc_clk_obj *parent = cgm_div->parent;
 	const struct s32cc_clk_obj *mux_obj;
@@ -1199,8 +1212,8 @@ static int enable_cgm_div(struct s32cc_clk_obj *module,
 	if ((pfreq / dc64) != cgm_div->freq) {
 		ERROR("Cannot set CGM divider (mux:%" PRIu8 ", div:%" PRIu32
 		      ") for input = %lu & output = %lu, Nearest freq = %lu\n",
-		mux->index, cgm_div->index, (unsigned long)pfreq,
-		cgm_div->freq, (unsigned long)(pfreq / dc));
+		      mux->index, cgm_div->index, (unsigned long)pfreq,
+		      cgm_div->freq, (unsigned long)(pfreq / dc));
 		return -EINVAL;
 	}
 
@@ -1293,7 +1306,8 @@ static int get_cgm_div_freq(const struct s32cc_clk_obj *module,
 
 	ret = get_module_rate(cgm_div->parent, drv, &pfreq, ldepth);
 	if (ret != 0) {
-		ERROR("Failed to get the frequency of CGM MUX %" PRIu8 "(CGM=0x%" PRIxPTR ")\n",
+		ERROR("Failed to get the frequency of CGM MUX %" PRIu8
+		      "(CGM=0x%" PRIxPTR ")\n",
 		      mux->index, cgm_addr);
 		return ret;
 	}
@@ -1317,15 +1331,14 @@ get_cgm_div_parent(const struct s32cc_clk_obj *module)
 }
 
 static int no_enable(struct s32cc_clk_obj *module,
-		     const struct s32cc_clk_drv *drv,
-		     unsigned int depth)
+		     const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	return 0;
 }
 
 static int exec_cb_with_refcount(enable_clk_t en_cb, struct s32cc_clk_obj *mod,
-				 const struct s32cc_clk_drv *drv, bool leaf_node,
-				 unsigned int depth)
+				 const struct s32cc_clk_drv *drv,
+				 bool leaf_node, unsigned int depth)
 {
 	unsigned int ldepth = depth;
 	int ret = 0;
@@ -1355,11 +1368,11 @@ static int exec_cb_with_refcount(enable_clk_t en_cb, struct s32cc_clk_obj *mod,
 	return ret;
 }
 
-static struct s32cc_clk_obj *get_module_parent(const struct s32cc_clk_obj *module);
+static struct s32cc_clk_obj *
+get_module_parent(const struct s32cc_clk_obj *module);
 
 static int enable_module(struct s32cc_clk_obj *module,
-			 const struct s32cc_clk_drv *drv,
-			 unsigned int depth)
+			 const struct s32cc_clk_drv *drv, unsigned int depth)
 {
 	struct s32cc_clk_obj *parent = get_module_parent(module);
 	static const enable_clk_t enable_clbs[13] = {
@@ -1404,14 +1417,13 @@ static int enable_module(struct s32cc_clk_obj *module,
 
 	parent = get_module_parent(module);
 
-	ret = exec_cb_with_refcount(enable_module, parent, drv,
-				    false, ldepth);
+	ret = exec_cb_with_refcount(enable_module, parent, drv, false, ldepth);
 	if (ret != 0) {
 		return ret;
 	}
 
-	ret = exec_cb_with_refcount(enable_clbs[index], module, drv,
-				    true, ldepth);
+	ret = exec_cb_with_refcount(enable_clbs[index], module, drv, true,
+				    ldepth);
 	if (ret != 0) {
 		return ret;
 	}
@@ -1473,8 +1485,8 @@ static int set_osc_freq(const struct s32cc_clk_obj *module, unsigned long rate,
 }
 
 static int get_osc_freq(const struct s32cc_clk_obj *module,
-			const struct s32cc_clk_drv *drv,
-			unsigned long *rate, unsigned int depth)
+			const struct s32cc_clk_drv *drv, unsigned long *rate,
+			unsigned int depth)
 {
 	const struct s32cc_osc *osc = s32cc_obj2osc(module);
 	unsigned int ldepth = depth;
@@ -1577,8 +1589,8 @@ static int set_pll_freq(const struct s32cc_clk_obj *module, unsigned long rate,
 }
 
 static int get_pll_freq(const struct s32cc_clk_obj *module,
-			const struct s32cc_clk_drv *drv,
-			unsigned long *rate, unsigned int depth)
+			const struct s32cc_clk_drv *drv, unsigned long *rate,
+			unsigned int depth)
 {
 	const struct s32cc_pll *pll = s32cc_obj2pll(module);
 	const struct s32cc_clk *source;
@@ -1615,7 +1627,8 @@ static int get_pll_freq(const struct s32cc_clk_obj *module,
 		clk_src = S32CC_CLK_FXOSC;
 		break;
 	default:
-		ERROR("Failed to identify PLL source id %" PRIu64 "\n", clk_src);
+		ERROR("Failed to identify PLL source id %" PRIu64 "\n",
+		      clk_src);
 		return -EINVAL;
 	};
 
@@ -1650,8 +1663,9 @@ static int get_pll_freq(const struct s32cc_clk_obj *module,
 	return 0;
 }
 
-static int set_pll_div_freq(const struct s32cc_clk_obj *module, unsigned long rate,
-			    unsigned long *orate, unsigned int *depth)
+static int set_pll_div_freq(const struct s32cc_clk_obj *module,
+			    unsigned long rate, unsigned long *orate,
+			    unsigned int *depth)
 {
 	struct s32cc_pll_out_div *pdiv = s32cc_obj2plldiv(module);
 	const struct s32cc_pll *pll;
@@ -1749,8 +1763,9 @@ static int get_pll_div_freq(const struct s32cc_clk_obj *module,
 	return 0;
 }
 
-static int set_fixed_div_freq(const struct s32cc_clk_obj *module, unsigned long rate,
-			      unsigned long *orate, unsigned int *depth)
+static int set_fixed_div_freq(const struct s32cc_clk_obj *module,
+			      unsigned long rate, unsigned long *orate,
+			      unsigned int *depth)
 {
 	const struct s32cc_fixed_div *fdiv = s32cc_obj2fixeddiv(module);
 	int ret;
@@ -1765,7 +1780,8 @@ static int set_fixed_div_freq(const struct s32cc_clk_obj *module, unsigned long 
 		return -EINVAL;
 	}
 
-	ret = set_module_rate(fdiv->parent, rate * fdiv->rate_div, orate, depth);
+	ret = set_module_rate(fdiv->parent, rate * fdiv->rate_div, orate,
+			      depth);
 
 	/* Update the output rate based on the parent's rate */
 	*orate /= fdiv->rate_div;
@@ -1790,7 +1806,8 @@ static int get_fixed_div_freq(const struct s32cc_clk_obj *module,
 	return 0;
 }
 
-static inline struct s32cc_clk_obj *get_fixed_div_parent(const struct s32cc_clk_obj *module)
+static inline struct s32cc_clk_obj *
+get_fixed_div_parent(const struct s32cc_clk_obj *module)
 {
 	const struct s32cc_fixed_div *fdiv = s32cc_obj2fixeddiv(module);
 
@@ -1819,8 +1836,8 @@ static int set_mux_freq(const struct s32cc_clk_obj *module, unsigned long rate,
 }
 
 static int get_mux_freq(const struct s32cc_clk_obj *module,
-			const struct s32cc_clk_drv *drv,
-			unsigned long *rate, unsigned int depth)
+			const struct s32cc_clk_drv *drv, unsigned long *rate,
+			unsigned int depth)
 {
 	const struct s32cc_clkmux *mux = s32cc_obj2clkmux(module);
 	const struct s32cc_clk *clk = s32cc_get_arch_clk(mux->source_id);
@@ -1841,8 +1858,9 @@ static int get_mux_freq(const struct s32cc_clk_obj *module,
 	return get_clk_freq(&clk->desc, drv, rate, ldepth);
 }
 
-static int set_dfs_div_freq(const struct s32cc_clk_obj *module, unsigned long rate,
-			    unsigned long *orate, unsigned int *depth)
+static int set_dfs_div_freq(const struct s32cc_clk_obj *module,
+			    unsigned long rate, unsigned long *orate,
+			    unsigned int *depth)
 {
 	struct s32cc_dfs_div *dfs_div = s32cc_obj2dfsdiv(module);
 	const struct s32cc_dfs *dfs;
@@ -1877,7 +1895,8 @@ static int set_dfs_div_freq(const struct s32cc_clk_obj *module, unsigned long ra
 	return ret;
 }
 
-static unsigned long compute_dfs_div_freq(unsigned long pfreq, uint32_t mfi, uint32_t mfn)
+static unsigned long compute_dfs_div_freq(unsigned long pfreq, uint32_t mfi,
+					  uint32_t mfn)
 {
 	unsigned long freq;
 
@@ -1946,7 +1965,8 @@ static int set_part_block_link_freq(const struct s32cc_clk_obj *module,
 				    unsigned long rate, unsigned long *orate,
 				    const unsigned int *depth)
 {
-	const struct s32cc_part_block_link *link = s32cc_obj2partblocklink(module);
+	const struct s32cc_part_block_link *link =
+		s32cc_obj2partblocklink(module);
 	const struct s32cc_clk_obj *parent = link->parent;
 	unsigned int ldepth = *depth;
 	int ret;
@@ -2025,8 +2045,7 @@ static int set_module_rate(const struct s32cc_clk_obj *module,
 }
 
 static int get_module_rate(const struct s32cc_clk_obj *module,
-			   const struct s32cc_clk_drv *drv,
-			   unsigned long *rate,
+			   const struct s32cc_clk_drv *drv, unsigned long *rate,
 			   unsigned int depth)
 {
 	unsigned int ldepth = depth;
@@ -2099,8 +2118,8 @@ static int s32cc_clk_set_rate(unsigned long id, unsigned long rate,
 
 	ret = set_module_rate(&clk->desc, rate, orate, &depth);
 	if (ret != 0) {
-		ERROR("Failed to set frequency (%lu MHz) for clock %lu\n",
-		      rate, id);
+		ERROR("Failed to set frequency (%lu MHz) for clock %lu\n", rate,
+		      id);
 	}
 
 	return ret;
@@ -2121,8 +2140,8 @@ static unsigned long s32cc_clk_get_rate(unsigned long id)
 
 	ret = get_module_rate(&clk->desc, drv, &rate, depth);
 	if (ret != 0) {
-		ERROR("Failed to get frequency (%lu MHz) for clock %lu\n",
-		      rate, id);
+		ERROR("Failed to get frequency (%lu MHz) for clock %lu\n", rate,
+		      id);
 		return 0;
 	}
 
@@ -2134,9 +2153,11 @@ static struct s32cc_clk_obj *get_no_parent(const struct s32cc_clk_obj *module)
 	return NULL;
 }
 
-typedef struct s32cc_clk_obj *(*get_parent_clb_t)(const struct s32cc_clk_obj *clk_obj);
+typedef struct s32cc_clk_obj *(*get_parent_clb_t)(
+	const struct s32cc_clk_obj *clk_obj);
 
-static struct s32cc_clk_obj *get_module_parent(const struct s32cc_clk_obj *module)
+static struct s32cc_clk_obj *
+get_module_parent(const struct s32cc_clk_obj *module)
 {
 	static const get_parent_clb_t parents_clbs[13] = {
 		[s32cc_clk_t] = get_clk_parent,
@@ -2246,8 +2267,8 @@ static int s32cc_clk_set_parent(unsigned long id, unsigned long parent_id)
 	}
 
 	if (!valid_source) {
-		ERROR("Clock %lu is not a valid clock for mux %lu\n",
-		      parent_id, id);
+		ERROR("Clock %lu is not a valid clock for mux %lu\n", parent_id,
+		      id);
 		return -EINVAL;
 	}
 
@@ -2259,18 +2280,10 @@ static int s32cc_clk_set_parent(unsigned long id, unsigned long parent_id)
 static int s32cc_clk_mmap_regs(const struct s32cc_clk_drv *drv)
 {
 	const uintptr_t base_addrs[12] = {
-		drv->fxosc_base,
-		drv->armpll_base,
-		drv->periphpll_base,
-		drv->armdfs_base,
-		drv->periphdfs_base,
-		drv->cgm0_base,
-		drv->cgm1_base,
-		drv->cgm5_base,
-		drv->ddrpll_base,
-		drv->mc_me,
-		drv->mc_rgm,
-		drv->rdc,
+		drv->fxosc_base,  drv->armpll_base,    drv->periphpll_base,
+		drv->armdfs_base, drv->periphdfs_base, drv->cgm0_base,
+		drv->cgm1_base,	  drv->cgm5_base,      drv->ddrpll_base,
+		drv->mc_me,	  drv->mc_rgm,	       drv->rdc,
 	};
 	size_t i;
 	int ret;
@@ -2292,13 +2305,13 @@ static int s32cc_clk_mmap_regs(const struct s32cc_clk_drv *drv)
 int s32cc_clk_register_drv(bool mmap_regs)
 {
 	static const struct clk_ops s32cc_clk_ops = {
-		.enable		= s32cc_clk_enable,
-		.disable	= s32cc_clk_disable,
-		.is_enabled	= s32cc_clk_is_enabled,
-		.get_rate	= s32cc_clk_get_rate,
-		.set_rate	= s32cc_clk_set_rate,
-		.get_parent	= s32cc_clk_get_parent,
-		.set_parent	= s32cc_clk_set_parent,
+		.enable = s32cc_clk_enable,
+		.disable = s32cc_clk_disable,
+		.is_enabled = s32cc_clk_is_enabled,
+		.get_rate = s32cc_clk_get_rate,
+		.set_rate = s32cc_clk_set_rate,
+		.get_parent = s32cc_clk_get_parent,
+		.set_parent = s32cc_clk_set_parent,
 	};
 	const struct s32cc_clk_drv *drv;
 
@@ -2315,4 +2328,3 @@ int s32cc_clk_register_drv(bool mmap_regs)
 
 	return 0;
 }
-

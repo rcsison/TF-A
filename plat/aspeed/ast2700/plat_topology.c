@@ -4,9 +4,10 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <platform_def.h>
+
 #include <arch.h>
 #include <lib/psci/psci.h>
-#include <platform_def.h>
 
 static const unsigned char ast2700_power_domain_tree_desc[] = {
 	PLATFORM_SYSTEM_COUNT,

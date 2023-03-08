@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,8 +7,8 @@
 #ifndef PAR_H
 #define PAR_H
 
-#include<arch_features.h>
-#include<lib/extensions/sysreg128.h>
+#include <arch_features.h>
+#include <lib/extensions/sysreg128.h>
 
 static inline uint64_t get_par_el1_pa(sysreg_t par)
 {

@@ -6,9 +6,8 @@
 
 #include <errno.h>
 
-#include <lib/mmio.h>
-
 #include <imx_rdc.h>
+#include <lib/mmio.h>
 
 struct imx_uart {
 	int index;
@@ -16,16 +15,23 @@ struct imx_uart {
 };
 
 static const struct imx_uart imx8m_uart_info[] = {
-	{	/* UART 1 */
+	{
+		/* UART 1 */
 		.index = RDC_PDAP_UART1,
 		.uart_base = IMX_UART1_BASE,
-	}, {	/* UART 2 */
+	},
+	{
+		/* UART 2 */
 		.index = RDC_PDAP_UART2,
 		.uart_base = IMX_UART2_BASE,
-	}, {	/* UART 3 */
+	},
+	{
+		/* UART 3 */
 		.index = RDC_PDAP_UART3,
 		.uart_base = IMX_UART3_BASE,
-	}, {	/* UART 4 */
+	},
+	{
+		/* UART 4 */
 		.index = RDC_PDAP_UART4,
 		.uart_base = IMX_UART4_BASE,
 	}
@@ -45,7 +51,7 @@ static int imx_rdc_uart_get_pdap_index(unsigned int uart_base)
 }
 
 static void imx_rdc_console_access_enable(struct imx_rdc_cfg *rdc_cfg,
-				   unsigned int console_base)
+					  unsigned int console_base)
 {
 	struct imx_rdc_cfg *rdc;
 	int console_pdap_index;
@@ -89,9 +95,12 @@ void imx_rdc_init(struct imx_rdc_cfg *rdc_cfg, unsigned int console_base)
 			break;
 		case RDC_MEM_REGION:
 			/* memory region access permission config */
-			mmio_write_32(MRSAn(rdc->index), rdc->setting.rdc_mem_region[0]);
-			mmio_write_32(MREAn(rdc->index), rdc->setting.rdc_mem_region[1]);
-			mmio_write_32(MRCn(rdc->index), rdc->setting.rdc_mem_region[2]);
+			mmio_write_32(MRSAn(rdc->index),
+				      rdc->setting.rdc_mem_region[0]);
+			mmio_write_32(MREAn(rdc->index),
+				      rdc->setting.rdc_mem_region[1]);
+			mmio_write_32(MRCn(rdc->index),
+				      rdc->setting.rdc_mem_region[2]);
 			break;
 		default:
 			break;

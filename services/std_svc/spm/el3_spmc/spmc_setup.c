@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -12,7 +12,6 @@
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <common/fdt_wrappers.h>
-
 #include <context.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #if HOB_LIST
@@ -21,18 +20,19 @@
 #include <lib/hob/mmram.h>
 #include <lib/hob/mpinfo.h>
 #endif
+#include <plat/common/common_def.h>
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <lib/utils.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
 #include <libfdt.h>
-#include <plat/common/common_def.h>
-#include <plat/common/platform.h>
 #include <services/ffa_svc.h>
+#include <tools_share/firmware_image_package.h>
+
 #include "spm_common.h"
 #include "spm_shim_private.h"
 #include "spmc.h"
-#include <tools_share/firmware_image_package.h>
-
-#include <platform_def.h>
 
 /*
  * Statically allocate a page of memory for passing boot information to an SP.
@@ -59,21 +59,20 @@ enum sp_memory_region_type {
 	SP_MEM_REGION_NOT_SPECIFIED
 };
 
-
 #if HOB_LIST
 static int get_memory_region_info(void *sp_manifest, int mem_region_node,
-		const char *name, uint32_t granularity,
-		uint64_t *base_address, uint32_t *size)
+				  const char *name, uint32_t granularity,
+				  uint64_t *base_address, uint32_t *size)
 {
 	char *property;
 	int node, ret;
 
 	if (name != NULL) {
 		node = fdt_subnode_offset_namelen(sp_manifest, mem_region_node,
-				name, strlen(name));
+						  name, strlen(name));
 		if (node < 0) {
 			ERROR("Not found '%s' region in memory regions configuration for SP.\n",
-					name);
+			      name);
 			return -ENOENT;
 		}
 	} else {
@@ -84,7 +83,7 @@ static int get_memory_region_info(void *sp_manifest, int mem_region_node,
 	ret = fdt_read_uint64(sp_manifest, node, property, base_address);
 	if (ret < 0) {
 		ERROR("Not found property(%s) in memory region(%s).\n",
-				property, name);
+		      property, name);
 		return -ENOENT;
 	}
 
@@ -92,7 +91,7 @@ static int get_memory_region_info(void *sp_manifest, int mem_region_node,
 	ret = fdt_read_uint32(sp_manifest, node, property, size);
 	if (ret < 0) {
 		ERROR("Not found property(%s) in memory region(%s).\n",
-				property, name);
+		      property, name);
 		return -ENOENT;
 	}
 
@@ -101,8 +100,9 @@ static int get_memory_region_info(void *sp_manifest, int mem_region_node,
 	return 0;
 }
 
-static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
-		void *sp_manifest, uintptr_t hob_table_start, size_t *hob_table_size)
+static struct efi_hob_handoff_info_table *
+build_sp_boot_hob_list(void *sp_manifest, uintptr_t hob_table_start,
+		       size_t *hob_table_size)
 {
 	struct efi_hob_handoff_info_table *hob_table;
 	uintptr_t base_address;
@@ -116,7 +116,8 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 	struct efi_mmram_descriptor *mmram_desc_data;
 	struct efi_mmram_hob_descriptor_block *mmram_hob_desc_data;
 
-	if (sp_manifest == NULL || hob_table_size == NULL || *hob_table_size == 0) {
+	if (sp_manifest == NULL || hob_table_size == NULL ||
+	    *hob_table_size == 0) {
 		return NULL;
 	}
 
@@ -137,8 +138,8 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 		return NULL;
 	}
 
-	mem_region_node = fdt_subnode_offset_namelen(sp_manifest, 0, "memory-regions",
-			sizeof("memory-regions") - 1);
+	mem_region_node = fdt_subnode_offset_namelen(
+		sp_manifest, 0, "memory-regions", sizeof("memory-regions") - 1);
 	if (node < 0) {
 		ERROR("Not found memory-region configuration for SP.\n");
 		return NULL;
@@ -146,8 +147,8 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 
 	INFO("Generating PHIT_HOB...\n");
 
-	hob_table = create_hob_list(BL32_BASE, BL32_LIMIT,
-			hob_table_start, *hob_table_size);
+	hob_table = create_hob_list(BL32_BASE, BL32_LIMIT, hob_table_start,
+				    *hob_table_size);
 	if (hob_table == NULL) {
 		ERROR("Failed to create Hob Table.\n");
 		return NULL;
@@ -157,15 +158,15 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 	 * Create fv hob.
 	 */
 	ret = get_memory_region_info(sp_manifest, mem_region_node,
-			"stmm_region", granularity, &base_address, &size);
+				     "stmm_region", granularity, &base_address,
+				     &size);
 	if (ret < 0) {
 		return NULL;
 	}
 
-	if (base_address != BL32_BASE &&
-			base_address + size > BL32_LIMIT) {
+	if (base_address != BL32_BASE && base_address + size > BL32_LIMIT) {
 		ERROR("Image is ouf of bound(0x%lx/0x%x), should be in (0x%llx/0x%llx)\n",
-				base_address, size, BL32_BASE, BL32_LIMIT - BL32_BASE);
+		      base_address, size, BL32_BASE, BL32_LIMIT - BL32_BASE);
 		return NULL;
 	}
 
@@ -181,13 +182,15 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 	 * Create Ns Buffer hob.
 	 */
 	ret = get_memory_region_info(sp_manifest, mem_region_node,
-			"ns_comm_buffer", granularity, &base_address, &size);
+				     "ns_comm_buffer", granularity,
+				     &base_address, &size);
 	if (ret < 0) {
 		return NULL;
 	}
 
 	ret = create_guid_hob(hob_table, &ns_buf_guid,
-			sizeof(struct efi_mmram_descriptor), (void **) &mmram_desc_data);
+			      sizeof(struct efi_mmram_descriptor),
+			      (void **)&mmram_desc_data);
 	if (ret < 0) {
 		ERROR("Failed to create ns buffer hob\n");
 		return NULL;
@@ -201,11 +204,12 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 	/*
 	 * Create mmram_resv hob.
 	 */
-	for (node = fdt_first_subnode(sp_manifest, mem_region_node), mem_region_num = 0;
-			node >= 0;
-			node = fdt_next_subnode(sp_manifest, node), mem_region_num++) {
-		ret = get_memory_region_info(sp_manifest, node, NULL, granularity,
-				&base_address, &size);
+	for (node = fdt_first_subnode(sp_manifest, mem_region_node),
+	    mem_region_num = 0;
+	     node >= 0;
+	     node = fdt_next_subnode(sp_manifest, node), mem_region_num++) {
+		ret = get_memory_region_info(sp_manifest, node, NULL,
+					     granularity, &base_address, &size);
 		if (ret < 0) {
 			name = fdt_get_name(sp_manifest, node, NULL);
 			ERROR("Invalid memory region(%s) found!\n", name);
@@ -213,10 +217,11 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 		}
 	}
 
-	ret = create_guid_hob(hob_table, &mmram_resv_guid,
-			(sizeof(struct efi_mmram_hob_descriptor_block) +
-			 (sizeof(struct efi_mmram_descriptor) * mem_region_num)),
-			(void **) &mmram_hob_desc_data);
+	ret = create_guid_hob(
+		hob_table, &mmram_resv_guid,
+		(sizeof(struct efi_mmram_hob_descriptor_block) +
+		 (sizeof(struct efi_mmram_descriptor) * mem_region_num)),
+		(void **)&mmram_hob_desc_data);
 	if (ret < 0) {
 		ERROR("Failed to create mmram_resv hob. ret: %d\n", ret);
 		return NULL;
@@ -224,14 +229,16 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 
 	mmram_hob_desc_data->number_of_mm_reserved_regions = mem_region_num;
 
-	for (node = fdt_first_subnode(sp_manifest, mem_region_node), mem_region_num = 0;
-			node >= 0;
-			node = fdt_next_subnode(sp_manifest, node), mem_region_num++) {
+	for (node = fdt_first_subnode(sp_manifest, mem_region_node),
+	    mem_region_num = 0;
+	     node >= 0;
+	     node = fdt_next_subnode(sp_manifest, node), mem_region_num++) {
 		get_memory_region_info(sp_manifest, node, NULL, granularity,
-				&base_address, &size);
+				       &base_address, &size);
 		name = fdt_get_name(sp_manifest, node, NULL);
 
-		mmram_desc_data = &mmram_hob_desc_data->descriptor[mem_region_num];
+		mmram_desc_data =
+			&mmram_hob_desc_data->descriptor[mem_region_num];
 		mmram_desc_data->physical_start = base_address;
 		mmram_desc_data->physical_size = size;
 		mmram_desc_data->cpu_start = base_address;
@@ -239,18 +246,17 @@ static struct efi_hob_handoff_info_table *build_sp_boot_hob_list(
 		if (!strcmp(name, "heap")) {
 			mmram_desc_data->region_state = EFI_CACHEABLE;
 		} else {
-			mmram_desc_data->region_state = EFI_CACHEABLE | EFI_ALLOCATED;
+			mmram_desc_data->region_state = EFI_CACHEABLE |
+							EFI_ALLOCATED;
 		}
 	}
 
 	*hob_table_size = hob_table->efi_free_memory_bottom -
-		(efi_physical_address_t) hob_table;
+			  (efi_physical_address_t)hob_table;
 
-  return hob_table;
+	return hob_table;
 }
 #endif
-
-
 
 /*
  * This function creates a initialization descriptor in the memory reserved
@@ -270,8 +276,8 @@ static void spmc_create_boot_info(entry_point_info_t *ep_info,
 	 * in the boot information memory region.
 	 */
 	size_t max_sz = sizeof(ffa_boot_info_mem) -
-			  (sizeof(struct ffa_boot_info_header) +
-			   sizeof(struct ffa_boot_info_desc));
+			(sizeof(struct ffa_boot_info_header) +
+			 sizeof(struct ffa_boot_info_desc));
 
 	/*
 	 * The current implementation only supports the FF-A v1.1
@@ -290,14 +296,14 @@ static void spmc_create_boot_info(entry_point_info_t *ep_info,
 	 * Populate the ffa_boot_info_header at the start of the boot info
 	 * region.
 	 */
-	boot_header = (struct ffa_boot_info_header *) ffa_boot_info_mem;
+	boot_header = (struct ffa_boot_info_header *)ffa_boot_info_mem;
 
 	/* Position the ffa_boot_info_desc after the ffa_boot_info_header. */
 	boot_header->offset_boot_info_desc =
-					sizeof(struct ffa_boot_info_header);
-	boot_descriptor = (struct ffa_boot_info_desc *)
-			  (ffa_boot_info_mem +
-			   boot_header->offset_boot_info_desc);
+		sizeof(struct ffa_boot_info_header);
+	boot_descriptor = (struct ffa_boot_info_desc
+				   *)(ffa_boot_info_mem +
+				      boot_header->offset_boot_info_desc);
 
 	/*
 	 * We must use the FF-A version corresponding to the version implemented
@@ -318,9 +324,9 @@ static void spmc_create_boot_info(entry_point_info_t *ep_info,
 		FFA_BOOT_INFO_FLAG_NAME(FFA_BOOT_INFO_FLAG_NAME_UUID) |
 		FFA_BOOT_INFO_FLAG_CONTENT(FFA_BOOT_INFO_FLAG_CONTENT_ADR);
 
-	content_addr = (uintptr_t) (ffa_boot_info_mem +
-				     boot_header->offset_boot_info_desc +
-				     boot_header->size_boot_info_desc);
+	content_addr = (uintptr_t)(ffa_boot_info_mem +
+				   boot_header->offset_boot_info_desc +
+				   boot_header->size_boot_info_desc);
 
 #if HOB_LIST
 	/* Populate the boot information descriptor for the hob_list. */
@@ -328,9 +334,9 @@ static void spmc_create_boot_info(entry_point_info_t *ep_info,
 		FFA_BOOT_INFO_TYPE(FFA_BOOT_INFO_TYPE_STD) |
 		FFA_BOOT_INFO_TYPE_ID(FFA_BOOT_INFO_TYPE_ID_HOB);
 
-	content_addr = (uintptr_t) build_sp_boot_hob_list(
-			(void *) ep_info->args.arg0, content_addr, &max_sz);
-	if (content_addr == (uintptr_t) NULL) {
+	content_addr = (uintptr_t)build_sp_boot_hob_list(
+		(void *)ep_info->args.arg0, content_addr, &max_sz);
+	if (content_addr == (uintptr_t)NULL) {
 		WARN("Unable to create phit hob properly.");
 		return;
 	}
@@ -344,8 +350,8 @@ static void spmc_create_boot_info(entry_point_info_t *ep_info,
 	 */
 	if (ep_info->args.arg1 > max_sz) {
 		WARN("Unable to copy manifest into boot information. ");
-		WARN("Max sz = %lu bytes. Manifest sz = %lu bytes\n",
-		     max_sz, ep_info->args.arg1);
+		WARN("Max sz = %lu bytes. Manifest sz = %lu bytes\n", max_sz,
+		     ep_info->args.arg1);
 		return;
 	}
 
@@ -358,10 +364,9 @@ static void spmc_create_boot_info(entry_point_info_t *ep_info,
 	 * Copy the manifest into boot info region after the boot information
 	 * descriptor.
 	 */
-	boot_descriptor->size_boot_info = (uint32_t) ep_info->args.arg1;
+	boot_descriptor->size_boot_info = (uint32_t)ep_info->args.arg1;
 
-
-	memcpy((void *) content_addr, (void *) ep_info->args.arg0,
+	memcpy((void *)content_addr, (void *)ep_info->args.arg0,
 	       boot_descriptor->size_boot_info);
 
 	boot_descriptor->content = content_addr;
@@ -374,10 +379,8 @@ static void spmc_create_boot_info(entry_point_info_t *ep_info,
 					    boot_header->size_boot_info_desc);
 
 	INFO("SP boot info @ 0x%lx, size: %u bytes.\n",
-	     (uintptr_t) ffa_boot_info_mem,
-	     boot_header->size_boot_info_blob);
-	INFO("SP content @ 0x%lx, size: %u bytes.\n",
-	     boot_descriptor->content,
+	     (uintptr_t)ffa_boot_info_mem, boot_header->size_boot_info_blob);
+	INFO("SP content @ 0x%lx, size: %u bytes.\n", boot_descriptor->content,
 	     boot_descriptor->size_boot_info);
 }
 
@@ -389,8 +392,8 @@ static void spmc_create_boot_info(entry_point_info_t *ep_info,
  */
 unsigned int get_ec_index(struct secure_partition_desc *sp)
 {
-	return (sp->runtime_el == S_EL0) ?
-		SEL0_SP_EC_INDEX : plat_my_core_pos();
+	return (sp->runtime_el == S_EL0) ? SEL0_SP_EC_INDEX :
+					   plat_my_core_pos();
 }
 
 #if SPMC_AT_EL3_SEL0_SP
@@ -401,8 +404,8 @@ void spmc_el0_sp_spsr_setup(entry_point_info_t *ep_info)
 	ep_info->spsr = SPSR_64(MODE_EL0, MODE_SP_EL0, DISABLE_ALL_EXCEPTIONS);
 }
 
-static void read_optional_string(void *manifest, int32_t offset,
-				 char *property, char *out, size_t len)
+static void read_optional_string(void *manifest, int32_t offset, char *property,
+				 char *out, size_t len)
 {
 	const fdt32_t *prop;
 	int lenp;
@@ -428,7 +431,7 @@ static void populate_sp_regions(struct secure_partition_desc *sp,
 {
 	uintptr_t base_address;
 	uint32_t mem_attr, mem_region, size;
-	struct mmap_region sp_mem_regions = {0};
+	struct mmap_region sp_mem_regions = { 0 };
 	int32_t offset, ret;
 	char *compatibility[SP_MEM_REGION_NOT_SPECIFIED] = {
 		"arm,ffa-manifest-device-regions",
@@ -436,10 +439,8 @@ static void populate_sp_regions(struct secure_partition_desc *sp,
 	};
 	char description[10];
 	char *property;
-	char *region[SP_MEM_REGION_NOT_SPECIFIED] = {
-		"device regions",
-		"memory regions"
-	};
+	char *region[SP_MEM_REGION_NOT_SPECIFIED] = { "device regions",
+						      "memory regions" };
 
 	if (type >= SP_MEM_REGION_NOT_SPECIFIED) {
 		WARN("Invalid region type\n");
@@ -448,8 +449,8 @@ static void populate_sp_regions(struct secure_partition_desc *sp,
 
 	INFO("Mapping SP's %s\n", region[type]);
 
-	if (fdt_node_check_compatible(sp_manifest, node,
-				      compatibility[type]) != 0) {
+	if (fdt_node_check_compatible(sp_manifest, node, compatibility[type]) !=
+	    0) {
 		WARN("Incompatible region node in manifest\n");
 		return;
 	}
@@ -464,7 +465,7 @@ static void populate_sp_regions(struct secure_partition_desc *sp,
 
 		property = "base-address";
 		ret = fdt_read_uint64(sp_manifest, offset, property,
-					&base_address);
+				      &base_address);
 		if (ret < 0) {
 			WARN("Missing:%s for %s.\n", property, description);
 			continue;
@@ -512,11 +513,8 @@ static void populate_sp_regions(struct secure_partition_desc *sp,
 		sp_mem_regions.size = size;
 
 		INFO("Adding PA: 0x%llx VA: 0x%lx Size: 0x%lx mem_attr: 0x%x, attr:0x%x\n",
-		     sp_mem_regions.base_pa,
-		     sp_mem_regions.base_va,
-		     sp_mem_regions.size,
-		     mem_attr,
-		     sp_mem_regions.attr);
+		     sp_mem_regions.base_pa, sp_mem_regions.base_va,
+		     sp_mem_regions.size, mem_attr, sp_mem_regions.attr);
 
 		if (type == SP_MEM_REGION_DEVICE) {
 			sp_mem_regions.granularity = XLAT_BLOCK_SIZE(1);
@@ -540,12 +538,12 @@ static void spmc_el0_sp_setup_mmu(struct secure_partition_desc *sp,
 		      EL1_EL0_REGIME);
 
 	write_el1_ctx_common(get_el1_sysregs_ctx(ctx), mair_el1,
-		      mmu_cfg_params[MMU_CFG_MAIR]);
+			     mmu_cfg_params[MMU_CFG_MAIR]);
 
 	write_ctx_tcr_el1_reg_errata(ctx, mmu_cfg_params[MMU_CFG_TCR]);
 
 	write_el1_ctx_common(get_el1_sysregs_ctx(ctx), ttbr0_el1,
-		      mmu_cfg_params[MMU_CFG_TTBR0]);
+			     mmu_cfg_params[MMU_CFG_TTBR0]);
 }
 
 static void spmc_el0_sp_setup_sctlr_el1(cpu_context_t *ctx)
@@ -585,8 +583,7 @@ static void spmc_el0_sp_setup_sctlr_el1(cpu_context_t *ctx)
 		 */
 		SCTLR_A_BIT |
 		/* Accesses to DAIF from EL0 are trapped to EL1. */
-		SCTLR_UMA_BIT
-	);
+		SCTLR_UMA_BIT);
 
 	/* Store the initialised SCTLR_EL1 value in the cpu_context */
 	write_ctx_sctlr_el1_reg_errata(ctx, sctlr_el1_val);
@@ -595,7 +592,6 @@ static void spmc_el0_sp_setup_sctlr_el1(cpu_context_t *ctx)
 static void spmc_el0_sp_setup_system_registers(struct secure_partition_desc *sp,
 					       cpu_context_t *ctx)
 {
-
 	spmc_el0_sp_setup_mmu(sp, ctx);
 
 	spmc_el0_sp_setup_sctlr_el1(ctx);
@@ -604,10 +600,11 @@ static void spmc_el0_sp_setup_system_registers(struct secure_partition_desc *sp,
 
 	/* Shim Exception Vector Base Address */
 	write_el1_ctx_common(get_el1_sysregs_ctx(ctx), vbar_el1,
-			SPM_SHIM_EXCEPTIONS_PTR);
+			     SPM_SHIM_EXCEPTIONS_PTR);
 #if NS_TIMER_SWITCH
 	write_el1_ctx_arch_timer(get_el1_sysregs_ctx(ctx), cntkctl_el1,
-		      EL0PTEN_BIT | EL0VTEN_BIT | EL0PCTEN_BIT | EL0VCTEN_BIT);
+				 EL0PTEN_BIT | EL0VTEN_BIT | EL0PCTEN_BIT |
+					 EL0VCTEN_BIT);
 #endif
 
 	/*
@@ -618,18 +615,16 @@ static void spmc_el0_sp_setup_system_registers(struct secure_partition_desc *sp,
 	 * ZEN (v8.2): Trap SVE instructions and access to SVE registers.
 	 */
 	write_el1_ctx_common(get_el1_sysregs_ctx(ctx), cpacr_el1,
-			CPACR_EL1_FPEN(CPACR_EL1_FP_TRAP_NONE));
+			     CPACR_EL1_FPEN(CPACR_EL1_FP_TRAP_NONE));
 }
 
 /* Setup context of an EL0 Secure Partition.  */
-void spmc_el0_sp_setup(struct secure_partition_desc *sp,
-		       int32_t boot_info_reg,
+void spmc_el0_sp_setup(struct secure_partition_desc *sp, int32_t boot_info_reg,
 		       void *sp_manifest)
 {
-	mmap_region_t sel1_exception_vectors =
-		MAP_REGION_FLAT(SPM_SHIM_EXCEPTIONS_START,
-				SPM_SHIM_EXCEPTIONS_SIZE,
-				MT_CODE | MT_SECURE | MT_PRIVILEGED);
+	mmap_region_t sel1_exception_vectors = MAP_REGION_FLAT(
+		SPM_SHIM_EXCEPTIONS_START, SPM_SHIM_EXCEPTIONS_SIZE,
+		MT_CODE | MT_SECURE | MT_PRIVILEGED);
 	cpu_context_t *ctx;
 	int node;
 	int offset = 0;
@@ -639,8 +634,7 @@ void spmc_el0_sp_setup(struct secure_partition_desc *sp,
 	sp->xlat_ctx_handle->xlat_regime = EL1_EL0_REGIME;
 
 	/* This region contains the exception vectors used at S-EL1. */
-	mmap_add_region_ctx(sp->xlat_ctx_handle,
-			    &sel1_exception_vectors);
+	mmap_add_region_ctx(sp->xlat_ctx_handle, &sel1_exception_vectors);
 
 	/*
 	 * If the SP manifest specified the register to pass the address of the
@@ -648,10 +642,9 @@ void spmc_el0_sp_setup(struct secure_partition_desc *sp,
 	 * information.
 	 */
 	if (boot_info_reg >= 0) {
-		mmap_region_t ffa_boot_info_region = MAP_REGION_FLAT(
-			(uintptr_t) ffa_boot_info_mem,
-			PAGE_SIZE,
-			MT_RO_DATA | MT_SECURE | MT_USER);
+		mmap_region_t ffa_boot_info_region =
+			MAP_REGION_FLAT((uintptr_t)ffa_boot_info_mem, PAGE_SIZE,
+					MT_RO_DATA | MT_SECURE | MT_USER);
 		mmap_add_region_ctx(sp->xlat_ctx_handle, &ffa_boot_info_region);
 	}
 
@@ -659,8 +652,7 @@ void spmc_el0_sp_setup(struct secure_partition_desc *sp,
 	 * Parse the manifest for any device regions that the SP wants to be
 	 * mapped in its translation regime.
 	 */
-	node = fdt_subnode_offset_namelen(sp_manifest, offset,
-					  "device-regions",
+	node = fdt_subnode_offset_namelen(sp_manifest, offset, "device-regions",
 					  sizeof("device-regions") - 1);
 	if (node < 0) {
 		WARN("Not found device-region configuration for SP.\n");
@@ -673,8 +665,7 @@ void spmc_el0_sp_setup(struct secure_partition_desc *sp,
 	 * Parse the manifest for any memory regions that the SP wants to be
 	 * mapped in its translation regime.
 	 */
-	node = fdt_subnode_offset_namelen(sp_manifest, offset,
-					  "memory-regions",
+	node = fdt_subnode_offset_namelen(sp_manifest, offset, "memory-regions",
 					  sizeof("memory-regions") - 1);
 	if (node < 0) {
 		WARN("Not found memory-region configuration for SP.\n");
@@ -696,14 +687,13 @@ void spmc_el1_sp_setup(struct secure_partition_desc *sp,
 	assert(ep_info != NULL);
 
 	/* Initialise the SPSR for S-EL1 SPs. */
-	ep_info->spsr =	SPSR_64(MODE_EL1, MODE_SP_ELX,
-				DISABLE_ALL_EXCEPTIONS);
+	ep_info->spsr = SPSR_64(MODE_EL1, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS);
 
 	/*
 	 * TF-A Implementation defined behaviour to provide the linear
 	 * core ID in the x4 register.
 	 */
-	ep_info->args.arg4 = (uintptr_t) plat_my_core_pos();
+	ep_info->args.arg4 = (uintptr_t)plat_my_core_pos();
 
 	/*
 	 * Check whether setup is being performed for the primary or a secondary
@@ -724,8 +714,7 @@ void spmc_el1_sp_setup(struct secure_partition_desc *sp,
 
 /* Common initialisation for all SPs. */
 void spmc_sp_common_setup(struct secure_partition_desc *sp,
-			  entry_point_info_t *ep_info,
-			  int32_t boot_info_reg)
+			  entry_point_info_t *ep_info, int32_t boot_info_reg)
 {
 	uint16_t sp_id;
 
@@ -769,16 +758,16 @@ void spmc_sp_common_setup(struct secure_partition_desc *sp,
 		 */
 		switch (boot_info_reg) {
 		case 0:
-			ep_info->args.arg0 = (uintptr_t) ffa_boot_info_mem;
+			ep_info->args.arg0 = (uintptr_t)ffa_boot_info_mem;
 			break;
 		case 1:
-			ep_info->args.arg1 = (uintptr_t) ffa_boot_info_mem;
+			ep_info->args.arg1 = (uintptr_t)ffa_boot_info_mem;
 			break;
 		case 2:
-			ep_info->args.arg2 = (uintptr_t) ffa_boot_info_mem;
+			ep_info->args.arg2 = (uintptr_t)ffa_boot_info_mem;
 			break;
 		case 3:
-			ep_info->args.arg3 = (uintptr_t) ffa_boot_info_mem;
+			ep_info->args.arg3 = (uintptr_t)ffa_boot_info_mem;
 			break;
 		default:
 			ERROR("Invalid value for \"gp-register-num\" %d.\n",

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -12,7 +12,8 @@
 
 #ifdef PLATFORM_TEST_RAS_FFH
 static int injected_fault_handler(const struct err_record_info *info,
-		int probe_data, const struct err_handler_data *const data)
+				  int probe_data,
+				  const struct err_handler_data *const data)
 {
 	uint64_t status;
 	int ret;
@@ -23,10 +24,11 @@ static int injected_fault_handler(const struct err_record_info *info,
 	 */
 	status = read_erxstatus_el1();
 
-	ERROR("Fault reported by system error record %d on 0x%lx: status=0x%" PRIx64 "\n",
-			probe_data, read_mpidr_el1(), status);
+	ERROR("Fault reported by system error record %d on 0x%lx: status=0x%" PRIx64
+	      "\n",
+	      probe_data, read_mpidr_el1(), status);
 	ERROR(" exception reason=%u syndrome=0x%" PRIx64 "\n", data->ea_reason,
-			data->flags);
+	      data->flags);
 
 	/* Clear error */
 	write_erxstatus_el1(status);
@@ -52,14 +54,13 @@ void plat_handle_uncontainable_ea(void)
 }
 #endif
 
-struct ras_interrupt fvp_ras_interrupts[] = {
-};
+struct ras_interrupt fvp_ras_interrupts[] = {};
 
 struct err_record_info fvp_err_records[] = {
 #ifdef PLATFORM_TEST_RAS_FFH
 	/* Record for injected fault */
 	ERR_RECORD_SYSREG_V1(0, 2, ras_err_ser_probe_sysreg,
-			injected_fault_handler, NULL),
+			     injected_fault_handler, NULL),
 #endif
 };
 

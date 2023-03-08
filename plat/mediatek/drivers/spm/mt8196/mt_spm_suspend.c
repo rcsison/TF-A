@@ -8,12 +8,11 @@
 #include <stdio.h>
 
 #include <common/debug.h>
+#include <constraints/mt_spm_rc_internal.h>
 #include <drivers/delay_timer.h>
 #include <drivers/gpio.h>
-#include <lib/mmio.h>
-
-#include <constraints/mt_spm_rc_internal.h>
 #include <drivers/spm/mt_spm_resource_req.h>
+#include <lib/mmio.h>
 #include <lib/pm/mtk_pm.h>
 #include <lpm_v2/mt_lp_api.h>
 #include <lpm_v2/mt_lp_rqm.h>
@@ -27,61 +26,40 @@
 #include <mt_spm_vcorefs_exp.h>
 #endif
 
-#define SPM_SUSPEND_SLEEP_PCM_FLAG	(SPM_FLAG_DISABLE_DDR_DFS | \
-					 SPM_FLAG_DISABLE_EMI_DFS | \
-					 SPM_FLAG_DISABLE_VLP_PDN | \
-					 SPM_FLAG_DISABLE_BUS_DFS | \
-					 SPM_FLAG_KEEP_CSYSPWRACK_HIGH | \
-					 SPM_FLAG_ENABLE_AOV | \
-					 SPM_FLAG_ENABLE_MD_MUMTAS | \
-					 SPM_FLAG_SRAM_SLEEP_CTRL)
+#define SPM_SUSPEND_SLEEP_PCM_FLAG                             \
+	(SPM_FLAG_DISABLE_DDR_DFS | SPM_FLAG_DISABLE_EMI_DFS | \
+	 SPM_FLAG_DISABLE_VLP_PDN | SPM_FLAG_DISABLE_BUS_DFS | \
+	 SPM_FLAG_KEEP_CSYSPWRACK_HIGH | SPM_FLAG_ENABLE_AOV | \
+	 SPM_FLAG_ENABLE_MD_MUMTAS | SPM_FLAG_SRAM_SLEEP_CTRL)
 
-#define SPM_SUSPEND_SLEEP_PCM_FLAG1	(SPM_FLAG1_ENABLE_ALCO_TRACE | \
-					 SPM_FLAG1_ENABLE_SUSPEND_AVS)
+#define SPM_SUSPEND_SLEEP_PCM_FLAG1 \
+	(SPM_FLAG1_ENABLE_ALCO_TRACE | SPM_FLAG1_ENABLE_SUSPEND_AVS)
 
-#define SPM_SUSPEND_PCM_FLAG	(SPM_FLAG_DISABLE_VCORE_DVS | \
-				 SPM_FLAG_DISABLE_MCUPM_PDN | \
-				 SPM_FLAG_DISABLE_VLP_PDN | \
-				 SPM_FLAG_DISABLE_DDR_DFS | \
-				 SPM_FLAG_DISABLE_EMI_DFS | \
-				 SPM_FLAG_DISABLE_BUS_DFS | \
-				 SPM_FLAG_ENABLE_MD_MUMTAS | \
-				 SPM_FLAG_SRAM_SLEEP_CTRL)
+#define SPM_SUSPEND_PCM_FLAG                                       \
+	(SPM_FLAG_DISABLE_VCORE_DVS | SPM_FLAG_DISABLE_MCUPM_PDN | \
+	 SPM_FLAG_DISABLE_VLP_PDN | SPM_FLAG_DISABLE_DDR_DFS |     \
+	 SPM_FLAG_DISABLE_EMI_DFS | SPM_FLAG_DISABLE_BUS_DFS |     \
+	 SPM_FLAG_ENABLE_MD_MUMTAS | SPM_FLAG_SRAM_SLEEP_CTRL)
 
-#define SPM_SUSPEND_PCM_FLAG1	(SPM_FLAG1_ENABLE_ALCO_TRACE | \
-				 SPM_FLAG1_ENABLE_SUSPEND_AVS | \
-				 SPM_FLAG1_ENABLE_CSOPLU_OFF)
+#define SPM_SUSPEND_PCM_FLAG1                                         \
+	(SPM_FLAG1_ENABLE_ALCO_TRACE | SPM_FLAG1_ENABLE_SUSPEND_AVS | \
+	 SPM_FLAG1_ENABLE_CSOPLU_OFF)
 
 /* Suspend spm power control */
-#define __WAKE_SRC_FOR_SUSPEND_COMMON__ ( \
-	(R12_KP_IRQ_B) | \
-	(R12_APWDT_EVENT_B) | \
-	(R12_CONN2AP_WAKEUP_B) | \
-	(R12_EINT_EVENT_B) | \
-	(R12_CONN_WDT_IRQ_B) | \
-	(R12_CCIF0_EVENT_B) | \
-	(R12_CCIF1_EVENT_B) | \
-	(R12_SCP2SPM_WAKEUP_B) | \
-	(R12_ADSP2SPM_WAKEUP_B) | \
-	(R12_USB0_CDSC_B) | \
-	(R12_USB0_POWERDWN_B) | \
-	(R12_UART_EVENT_B) |\
-	(R12_SYS_TIMER_EVENT_B) | \
-	(R12_EINT_EVENT_SECURE_B) | \
-	(R12_SYS_CIRQ_IRQ_B) | \
-	(R12_MD_WDT_B) | \
-	(R12_AP2AP_PEER_WAKEUP_B) | \
-	(R12_CPU_WAKEUP) | \
-	(R12_APUSYS_WAKE_HOST_B)|\
-	(R12_PCIE_WAKE_B))
+#define __WAKE_SRC_FOR_SUSPEND_COMMON__                                        \
+	((R12_KP_IRQ_B) | (R12_APWDT_EVENT_B) | (R12_CONN2AP_WAKEUP_B) |       \
+	 (R12_EINT_EVENT_B) | (R12_CONN_WDT_IRQ_B) | (R12_CCIF0_EVENT_B) |     \
+	 (R12_CCIF1_EVENT_B) | (R12_SCP2SPM_WAKEUP_B) |                        \
+	 (R12_ADSP2SPM_WAKEUP_B) | (R12_USB0_CDSC_B) | (R12_USB0_POWERDWN_B) | \
+	 (R12_UART_EVENT_B) | (R12_SYS_TIMER_EVENT_B) |                        \
+	 (R12_EINT_EVENT_SECURE_B) | (R12_SYS_CIRQ_IRQ_B) | (R12_MD_WDT_B) |   \
+	 (R12_AP2AP_PEER_WAKEUP_B) | (R12_CPU_WAKEUP) |                        \
+	 (R12_APUSYS_WAKE_HOST_B) | (R12_PCIE_WAKE_B))
 
 #if defined(CFG_MICROTRUST_TEE_SUPPORT)
-#define WAKE_SRC_FOR_SUSPEND \
-	(__WAKE_SRC_FOR_SUSPEND_COMMON__)
+#define WAKE_SRC_FOR_SUSPEND (__WAKE_SRC_FOR_SUSPEND_COMMON__)
 #else
-#define WAKE_SRC_FOR_SUSPEND \
-	(__WAKE_SRC_FOR_SUSPEND_COMMON__ | \
-	 R12_SEJ_B)
+#define WAKE_SRC_FOR_SUSPEND (__WAKE_SRC_FOR_SUSPEND_COMMON__ | R12_SEJ_B)
 #endif
 static uint32_t gpio_bk1;
 static uint32_t gpio_bk2;
@@ -565,7 +543,6 @@ static uint8_t bak_spm_vcore_req;
 
 int mt_spm_suspend_mode_set(enum mt_spm_suspend_mode mode, void *prv)
 {
-
 	if (mode == MT_SPM_SUSPEND_SLEEP) {
 		suspend_ctrl.pcm_flags = SPM_SUSPEND_SLEEP_PCM_FLAG;
 		suspend_ctrl.pcm_flags1 = SPM_SUSPEND_SLEEP_PCM_FLAG1;
@@ -610,8 +587,8 @@ static void mt_spm_resume_ec_pin(void)
 	mmio_write_32(DOUT_BACKUP_REG, gpio_bk3);
 }
 
-int mt_spm_suspend_enter(int state_id,
-			 uint32_t ext_opand, uint32_t resource_req)
+int mt_spm_suspend_enter(int state_id, uint32_t ext_opand,
+			 uint32_t resource_req)
 {
 	int ret = 0;
 
@@ -619,8 +596,7 @@ int mt_spm_suspend_enter(int state_id,
 
 	/* if FMAudio, ADSP, USB headset is active, change to sleep mode */
 	if (ext_opand & MT_SPM_EX_OP_SET_SUSPEND_MODE)
-		mt_spm_suspend_mode_set(MT_SPM_SUSPEND_SLEEP,
-					&resource_req);
+		mt_spm_suspend_mode_set(MT_SPM_SUSPEND_SLEEP, &resource_req);
 	else
 		mt_spm_suspend_mode_set(MT_SPM_SUSPEND_SYSTEM_PDN,
 					&resource_req);
@@ -634,8 +610,8 @@ int mt_spm_suspend_enter(int state_id,
 	spm_vcorefs_plat_suspend();
 #endif
 
-	ret = spm_conservation(state_id, ext_opand,
-				&__spm_suspend, resource_req);
+	ret = spm_conservation(state_id, ext_opand, &__spm_suspend,
+			       resource_req);
 	if (ret == 0) {
 		struct mt_lp_publish_event event = {
 			.id = MT_LPM_PUBEVENTS_SYS_POWER_OFF,

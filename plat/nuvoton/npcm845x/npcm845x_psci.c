@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * Copyright (C) 2017-2023 Nuvoton Ltd.
  *
@@ -9,6 +9,10 @@
 #include <assert.h>
 #include <stdbool.h>
 
+#include <plat/arm/common/plat_arm.h>
+#include <plat/common/platform.h>
+#include <plat_npcm845x.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
@@ -17,9 +21,6 @@
 #include <lib/psci/psci.h>
 #include <lib/semihosting.h>
 #include <npcm845x_clock.h>
-#include <plat/arm/common/plat_arm.h>
-#include <plat/common/platform.h>
-#include <plat_npcm845x.h>
 
 #define ADP_STOPPED_APPLICATION_EXIT 0x20026
 
@@ -27,18 +28,16 @@
 #if PSCI_EXTENDED_STATE_ID
 /* Not Extended */
 #define npcm845x_make_pwrstate_lvl0(lvl0_state, pwr_lvl, type) \
-		(((lvl0_state) << PSTATE_ID_SHIFT) | \
-		 ((type) << PSTATE_TYPE_SHIFT))
+	(((lvl0_state) << PSTATE_ID_SHIFT) | ((type) << PSTATE_TYPE_SHIFT))
 #else
 #define npcm845x_make_pwrstate_lvl0(lvl0_state, pwr_lvl, type) \
-		(((lvl0_state) << PSTATE_ID_SHIFT) | \
-		 ((pwr_lvl) << PSTATE_PWR_LVL_SHIFT) | \
-		 ((type) << PSTATE_TYPE_SHIFT))
+	(((lvl0_state) << PSTATE_ID_SHIFT) |                   \
+	 ((pwr_lvl) << PSTATE_PWR_LVL_SHIFT) | ((type) << PSTATE_TYPE_SHIFT))
 #endif /* PSCI_EXTENDED_STATE_ID */
 
 #define npcm845x_make_pwrstate_lvl1(lvl1_state, lvl0_state, pwr_lvl, type) \
-		(((lvl1_state) << PLAT_LOCAL_PSTATE_WIDTH) | \
-		 npcm845x_make_pwrstate_lvl0(lvl0_state, pwr_lvl, type))
+	(((lvl1_state) << PLAT_LOCAL_PSTATE_WIDTH) |                       \
+	 npcm845x_make_pwrstate_lvl0(lvl0_state, pwr_lvl, type))
 
 /*
  * The table storing the valid idle power states. Ensure that the
@@ -47,22 +46,22 @@
  * The table must be terminated by a NULL entry.
  */
 static const unsigned int npcm845x_pm_idle_states[] = {
-/*
+	/*
  * Cluster = 0 (RUN) CPU=1 (RET, higest in idle) -
  * Retention. The Power state is Stand-by
  */
 
-/* State-id - 0x01 */
+	/* State-id - 0x01 */
 	npcm845x_make_pwrstate_lvl1(PLAT_LOCAL_STATE_RUN, PLAT_LOCAL_STATE_RET,
-				MPIDR_AFFLVL0, PSTATE_TYPE_STANDBY),
+				    MPIDR_AFFLVL0, PSTATE_TYPE_STANDBY),
 
-/*
+	/*
  * For testing purposes.
  * Only CPU suspend to standby is supported by NPCM845x
  */
 	/* State-id - 0x02 */
 	npcm845x_make_pwrstate_lvl1(PLAT_LOCAL_STATE_RUN, PLAT_LOCAL_STATE_OFF,
-				MPIDR_AFFLVL0, PSTATE_TYPE_POWERDOWN),
+				    MPIDR_AFFLVL0, PSTATE_TYPE_POWERDOWN),
 	0,
 };
 
@@ -79,17 +78,17 @@ int npcm845x_validate_ns_entrypoint(uintptr_t entrypoint)
 	NOTICE("%s() nuvoton_psci\n", __func__);
 #ifdef PLAT_ARM_TRUSTED_DRAM_BASE
 	if ((entrypoint >= PLAT_ARM_TRUSTED_DRAM_BASE) &&
-		(entrypoint < (PLAT_ARM_TRUSTED_DRAM_BASE +
-		PLAT_ARM_TRUSTED_DRAM_SIZE))) {
+	    (entrypoint <
+	     (PLAT_ARM_TRUSTED_DRAM_BASE + PLAT_ARM_TRUSTED_DRAM_SIZE))) {
 		return PSCI_E_INVALID_ADDRESS;
 	}
 #endif /* PLAT_ARM_TRUSTED_DRAM_BASE */
-	/* For TFTS purposes, '0' is also illegal */
-	#ifdef SPD_tspd
-		if (entrypoint == 0) {
-			return PSCI_E_INVALID_ADDRESS;
-		}
-	#endif /* SPD_tspd */
+/* For TFTS purposes, '0' is also illegal */
+#ifdef SPD_tspd
+	if (entrypoint == 0) {
+		return PSCI_E_INVALID_ADDRESS;
+	}
+#endif /* SPD_tspd */
 	return PSCI_E_SUCCESS;
 }
 
@@ -156,7 +155,6 @@ int npcm845x_pwr_domain_on(u_register_t mpidr)
 	return rc;
 }
 
-
 /*******************************************************************************
  * Platform handler called when a power domain is about to be suspended. The
  * target_state encodes the power state that each level should transition to.
@@ -166,15 +164,14 @@ void npcm845x_pwr_domain_suspend(const psci_power_state_t *target_state)
 	NOTICE("%s() nuvoton_psci\n", __func__);
 
 	for (size_t i = 0; (uint64_t)i <= PLAT_MAX_PWR_LVL; i++) {
-		INFO("%s: target_state->pwr_domain_state[%lu]=%x\n",
-			__func__, i, target_state->pwr_domain_state[i]);
+		INFO("%s: target_state->pwr_domain_state[%lu]=%x\n", __func__,
+		     i, target_state->pwr_domain_state[i]);
 	}
 
 	gicv2_cpuif_disable();
 
 	NOTICE("%s() Out of suspend\n", __func__);
 }
-
 
 /*******************************************************************************
  * Platform handler called when a power domain has just been powered on after
@@ -186,17 +183,16 @@ void npcm845x_pwr_domain_on_finish(const psci_power_state_t *target_state)
 	NOTICE("%s() nuvoton_psci\n", __func__);
 
 	for (size_t i = 0; (uint64_t)i <= PLAT_MAX_PWR_LVL; i++) {
-		INFO("%s: target_state->pwr_domain_state[%lu]=%x\n",
-			__func__, i, target_state->pwr_domain_state[i]);
+		INFO("%s: target_state->pwr_domain_state[%lu]=%x\n", __func__,
+		     i, target_state->pwr_domain_state[i]);
 	}
 
 	assert(target_state->pwr_domain_state[MPIDR_AFFLVL0] ==
-			PLAT_LOCAL_STATE_OFF);
+	       PLAT_LOCAL_STATE_OFF);
 
 	gicv2_pcpu_distif_init();
 	gicv2_cpuif_enable();
 }
-
 
 /*******************************************************************************
  * Platform handler called when a power domain has just been powered on after
@@ -208,17 +204,16 @@ void npcm845x_pwr_domain_suspend_finish(const psci_power_state_t *target_state)
 	NOTICE("%s() nuvoton_psci\n", __func__);
 
 	for (size_t i = 0; (uint64_t)i <= PLAT_MAX_PWR_LVL; i++) {
-		INFO("%s: target_state->pwr_domain_state[%lu]=%x\n",
-			__func__, i, target_state->pwr_domain_state[i]);
+		INFO("%s: target_state->pwr_domain_state[%lu]=%x\n", __func__,
+		     i, target_state->pwr_domain_state[i]);
 	}
 
 	assert(target_state->pwr_domain_state[MPIDR_AFFLVL0] ==
-			PLAT_LOCAL_STATE_OFF);
+	       PLAT_LOCAL_STATE_OFF);
 
 	gicv2_pcpu_distif_init();
 	gicv2_cpuif_enable();
 }
-
 
 void __dead2 npcm845x_system_reset(void)
 {
@@ -253,7 +248,7 @@ void __dead2 npcm845x_system_reset(void)
 }
 
 int npcm845x_validate_power_state(unsigned int power_state,
-			 psci_power_state_t *req_state)
+				  psci_power_state_t *req_state)
 {
 	unsigned int state_id;
 	int i;
@@ -283,7 +278,7 @@ int npcm845x_validate_power_state(unsigned int power_state,
 	/* Parse the State ID and populate the state info parameter */
 	while (state_id) {
 		req_state->pwr_domain_state[i++] = (uint8_t)state_id &
-						PLAT_LOCAL_PSTATE_MASK;
+						   PLAT_LOCAL_PSTATE_MASK;
 		state_id >>= PLAT_LOCAL_PSTATE_WIDTH;
 	}
 
@@ -329,8 +324,7 @@ void __dead2 npcm845x_system_off(void)
 
 void __dead2 plat_secondary_cold_boot_setup(void);
 
-void __dead2 npcm845x_pwr_down_wfi(
-		const psci_power_state_t *target_state)
+void __dead2 npcm845x_pwr_down_wfi(const psci_power_state_t *target_state)
 {
 	uintptr_t hold_base = PLAT_NPCM_TM_HOLD_BASE;
 	unsigned int pos = plat_my_core_pos();
@@ -365,8 +359,8 @@ void npcm845x_pwr_domain_off(const psci_power_state_t *target_state)
 	NOTICE("%s() nuvoton_psci\n", __func__);
 
 	for (size_t i = 0; (uint64_t)i <= PLAT_MAX_PWR_LVL; i++) {
-		INFO("%s: target_state->pwr_domain_state[%lu]=%x\n",
-			__func__, i, target_state->pwr_domain_state[i]);
+		INFO("%s: target_state->pwr_domain_state[%lu]=%x\n", __func__,
+		     i, target_state->pwr_domain_state[i]);
 	}
 
 	plat_secondary_cold_boot_setup();

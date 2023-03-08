@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -20,7 +20,7 @@ static bool tainted;
  * routines, if the feature is enabled but not supported by PE.
  ******************************************************************************/
 
-#define feat_detect_panic(a, b)		((a) ? (void)0 : feature_panic(b))
+#define feat_detect_panic(a, b) ((a) ? (void)0 : feature_panic(b))
 
 /*******************************************************************************
  * Function : feature_panic
@@ -65,14 +65,16 @@ check_feature(int state, unsigned long field, const char *feat_name,
  ***********************************************/
 static void read_feat_pauth(void)
 {
-#if (ENABLE_PAUTH == FEAT_STATE_ALWAYS) || (CTX_INCLUDE_PAUTH_REGS == FEAT_STATE_ALWAYS)
+#if (ENABLE_PAUTH == FEAT_STATE_ALWAYS) || \
+	(CTX_INCLUDE_PAUTH_REGS == FEAT_STATE_ALWAYS)
 	feat_detect_panic(is_armv8_3_pauth_present(), "PAUTH");
 #endif
 }
 
 static unsigned int read_feat_rng_trap_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64pfr1_el1(), ID_AA64PFR1_EL1_RNDR_TRAP_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64pfr1_el1(),
+			     ID_AA64PFR1_EL1_RNDR_TRAP_SHIFT,
 			     ID_AA64PFR1_EL1_RNDR_TRAP_MASK);
 }
 
@@ -108,7 +110,8 @@ static unsigned int read_feat_pmuv3_id_field(void)
 
 static unsigned int read_feat_vhe_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr1_el1(), ID_AA64MMFR1_EL1_VHE_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr1_el1(),
+			     ID_AA64MMFR1_EL1_VHE_SHIFT,
 			     ID_AA64MMFR1_EL1_VHE_MASK);
 }
 
@@ -130,7 +133,7 @@ static unsigned int read_feat_dit_id_field(void)
 			     ID_AA64PFR0_DIT_MASK);
 }
 
-static unsigned int  read_feat_amu_id_field(void)
+static unsigned int read_feat_amu_id_field(void)
 {
 	return ISOLATE_FIELD(read_id_aa64pfr0_el1(), ID_AA64PFR0_AMU_SHIFT,
 			     ID_AA64PFR0_AMU_MASK);
@@ -139,9 +142,12 @@ static unsigned int  read_feat_amu_id_field(void)
 static unsigned int read_feat_mpam_version(void)
 {
 	return (unsigned int)((((read_id_aa64pfr0_el1() >>
-		ID_AA64PFR0_MPAM_SHIFT) & ID_AA64PFR0_MPAM_MASK) << 4) |
-			((read_id_aa64pfr1_el1() >>
-		ID_AA64PFR1_MPAM_FRAC_SHIFT) & ID_AA64PFR1_MPAM_FRAC_MASK));
+				 ID_AA64PFR0_MPAM_SHIFT) &
+				ID_AA64PFR0_MPAM_MASK)
+			       << 4) |
+			      ((read_id_aa64pfr1_el1() >>
+				ID_AA64PFR1_MPAM_FRAC_SHIFT) &
+			       ID_AA64PFR1_MPAM_FRAC_MASK));
 }
 
 static unsigned int read_feat_nv_id_field(void)
@@ -158,7 +164,8 @@ static unsigned int read_feat_sel2_id_field(void)
 
 static unsigned int read_feat_trf_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64dfr0_el1(), ID_AA64DFR0_TRACEFILT_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64dfr0_el1(),
+			     ID_AA64DFR0_TRACEFILT_SHIFT,
 			     ID_AA64DFR0_TRACEFILT_MASK);
 }
 static unsigned int get_armv8_5_mte_support(void)
@@ -173,23 +180,27 @@ static unsigned int read_feat_rng_id_field(void)
 }
 static unsigned int read_feat_fgt_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr0_el1(), ID_AA64MMFR0_EL1_FGT_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr0_el1(),
+			     ID_AA64MMFR0_EL1_FGT_SHIFT,
 			     ID_AA64MMFR0_EL1_FGT_MASK);
 }
 static unsigned int read_feat_ecv_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr0_el1(), ID_AA64MMFR0_EL1_ECV_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr0_el1(),
+			     ID_AA64MMFR0_EL1_ECV_SHIFT,
 			     ID_AA64MMFR0_EL1_ECV_MASK);
 }
 static unsigned int read_feat_twed_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr1_el1(), ID_AA64MMFR1_EL1_TWED_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr1_el1(),
+			     ID_AA64MMFR1_EL1_TWED_SHIFT,
 			     ID_AA64MMFR1_EL1_TWED_MASK);
 }
 
 static unsigned int read_feat_hcx_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr1_el1(), ID_AA64MMFR1_EL1_HCX_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr1_el1(),
+			     ID_AA64MMFR1_EL1_HCX_SHIFT,
 			     ID_AA64MMFR1_EL1_HCX_MASK);
 }
 static unsigned int read_feat_ls64_id_field(void)
@@ -199,27 +210,32 @@ static unsigned int read_feat_ls64_id_field(void)
 }
 static unsigned int read_feat_tcr2_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(), ID_AA64MMFR3_EL1_TCRX_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(),
+			     ID_AA64MMFR3_EL1_TCRX_SHIFT,
 			     ID_AA64MMFR3_EL1_TCRX_MASK);
 }
 static unsigned int read_feat_s2pie_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(), ID_AA64MMFR3_EL1_S2PIE_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(),
+			     ID_AA64MMFR3_EL1_S2PIE_SHIFT,
 			     ID_AA64MMFR3_EL1_S2PIE_MASK);
 }
 static unsigned int read_feat_s1pie_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(), ID_AA64MMFR3_EL1_S1PIE_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(),
+			     ID_AA64MMFR3_EL1_S1PIE_SHIFT,
 			     ID_AA64MMFR3_EL1_S1PIE_MASK);
 }
 static unsigned int read_feat_s2poe_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(), ID_AA64MMFR3_EL1_S2POE_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(),
+			     ID_AA64MMFR3_EL1_S2POE_SHIFT,
 			     ID_AA64MMFR3_EL1_S2POE_MASK);
 }
 static unsigned int read_feat_s1poe_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(), ID_AA64MMFR3_EL1_S1POE_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(),
+			     ID_AA64MMFR3_EL1_S1POE_SHIFT,
 			     ID_AA64MMFR3_EL1_S1POE_MASK);
 }
 static unsigned int read_feat_brbe_id_field(void)
@@ -229,7 +245,8 @@ static unsigned int read_feat_brbe_id_field(void)
 }
 static unsigned int read_feat_trbe_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64dfr0_el1(), ID_AA64DFR0_TRACEBUFFER_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64dfr0_el1(),
+			     ID_AA64DFR0_TRACEBUFFER_SHIFT,
 			     ID_AA64DFR0_TRACEBUFFER_MASK);
 }
 static unsigned int read_feat_sme_id_field(void)
@@ -251,7 +268,8 @@ static unsigned int read_feat_rme_id_field(void)
 
 static unsigned int read_feat_pan_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr1_el1(), ID_AA64MMFR1_EL1_PAN_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr1_el1(),
+			     ID_AA64MMFR1_EL1_PAN_SHIFT,
 			     ID_AA64MMFR1_EL1_PAN_MASK);
 }
 
@@ -259,7 +277,6 @@ static unsigned int read_feat_mtpmu_id_field(void)
 {
 	return ISOLATE_FIELD(read_id_aa64dfr0_el1(), ID_AA64DFR0_MTPMU_SHIFT,
 			     ID_AA64DFR0_MTPMU_MASK);
-
 }
 
 static unsigned int read_feat_the_id_field(void)
@@ -270,13 +287,15 @@ static unsigned int read_feat_the_id_field(void)
 
 static unsigned int read_feat_sctlr2_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(), ID_AA64MMFR3_EL1_SCTLR2_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(),
+			     ID_AA64MMFR3_EL1_SCTLR2_SHIFT,
 			     ID_AA64MMFR3_EL1_SCTLR2_MASK);
 }
 
 static unsigned int read_feat_d128_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(), ID_AA64MMFR3_EL1_D128_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64mmfr3_el1(),
+			     ID_AA64MMFR3_EL1_D128_SHIFT,
 			     ID_AA64MMFR3_EL1_D128_MASK);
 }
 
@@ -288,7 +307,8 @@ static unsigned int read_feat_fpmr_id_field(void)
 
 static unsigned int read_feat_mops_id_field(void)
 {
-	return ISOLATE_FIELD(read_id_aa64isar2_el1(), ID_AA64ISAR2_EL1_MOPS_SHIFT,
+	return ISOLATE_FIELD(read_id_aa64isar2_el1(),
+			     ID_AA64ISAR2_EL1_MOPS_SHIFT,
 			     ID_AA64ISAR2_EL1_MOPS_MASK);
 }
 
@@ -321,24 +341,23 @@ void detect_arch_features(void)
 
 	/* v8.0 features */
 	check_feature(ENABLE_FEAT_SB, read_feat_sb_id_field(), "SB", 1, 1);
-	check_feature(ENABLE_FEAT_CSV2_2, read_feat_csv2_id_field(),
-		      "CSV2_2", 2, 3);
+	check_feature(ENABLE_FEAT_CSV2_2, read_feat_csv2_id_field(), "CSV2_2",
+		      2, 3);
 	/*
 	 * Even though the PMUv3 is an OPTIONAL feature, it is always
 	 * implemented and Arm prescribes so. So assume it will be there and do
 	 * away with a flag for it. This is used to check minor PMUv3px
 	 * revisions so that we catch them as they come along
 	 */
-	check_feature(FEAT_STATE_ALWAYS, read_feat_pmuv3_id_field(),
-		      "PMUv3", 1, ID_AA64DFR0_PMUVER_PMUV3P8);
+	check_feature(FEAT_STATE_ALWAYS, read_feat_pmuv3_id_field(), "PMUv3", 1,
+		      ID_AA64DFR0_PMUVER_PMUV3P8);
 
 	/* v8.1 features */
 	check_feature(ENABLE_FEAT_PAN, read_feat_pan_id_field(), "PAN", 1, 3);
 	check_feature(ENABLE_FEAT_VHE, read_feat_vhe_id_field(), "VHE", 1, 1);
 
 	/* v8.2 features */
-	check_feature(ENABLE_SVE_FOR_NS, read_feat_sve_id_field(),
-		      "SVE", 1, 1);
+	check_feature(ENABLE_SVE_FOR_NS, read_feat_sve_id_field(), "SVE", 1, 1);
 	check_feature(ENABLE_FEAT_RAS, read_feat_ras_id_field(), "RAS", 1, 2);
 
 	/* v8.3 features */
@@ -347,18 +366,16 @@ void detect_arch_features(void)
 
 	/* v8.4 features */
 	check_feature(ENABLE_FEAT_DIT, read_feat_dit_id_field(), "DIT", 1, 1);
-	check_feature(ENABLE_FEAT_AMU, read_feat_amu_id_field(),
-		      "AMUv1", 1, 2);
-	check_feature(ENABLE_FEAT_MOPS, read_feat_mops_id_field(),
-		      "MOPS", 1, 1);
-	check_feature(ENABLE_FEAT_MPAM, read_feat_mpam_version(),
-		      "MPAM", 1, 17);
-	check_feature(CTX_INCLUDE_NEVE_REGS, read_feat_nv_id_field(),
-		      "NV2", 2, 2);
-	check_feature(ENABLE_FEAT_SEL2, read_feat_sel2_id_field(),
-		      "SEL2", 1, 1);
-	check_feature(ENABLE_TRF_FOR_NS, read_feat_trf_id_field(),
-		      "TRF", 1, 1);
+	check_feature(ENABLE_FEAT_AMU, read_feat_amu_id_field(), "AMUv1", 1, 2);
+	check_feature(ENABLE_FEAT_MOPS, read_feat_mops_id_field(), "MOPS", 1,
+		      1);
+	check_feature(ENABLE_FEAT_MPAM, read_feat_mpam_version(), "MPAM", 1,
+		      17);
+	check_feature(CTX_INCLUDE_NEVE_REGS, read_feat_nv_id_field(), "NV2", 2,
+		      2);
+	check_feature(ENABLE_FEAT_SEL2, read_feat_sel2_id_field(), "SEL2", 1,
+		      1);
+	check_feature(ENABLE_TRF_FOR_NS, read_feat_trf_id_field(), "TRF", 1, 1);
 
 	/* v8.5 features */
 	check_feature(ENABLE_FEAT_MTE2, get_armv8_5_mte_support(), "MTE2",
@@ -369,13 +386,13 @@ void detect_arch_features(void)
 		      "RNG_TRAP", 1, 1);
 
 	/* v8.6 features */
-	check_feature(ENABLE_FEAT_AMUv1p1, read_feat_amu_id_field(),
-		      "AMUv1p1", 2, 2);
+	check_feature(ENABLE_FEAT_AMUv1p1, read_feat_amu_id_field(), "AMUv1p1",
+		      2, 2);
 	check_feature(ENABLE_FEAT_FGT, read_feat_fgt_id_field(), "FGT", 1, 2);
 	check_feature(ENABLE_FEAT_FGT2, read_feat_fgt_id_field(), "FGT2", 2, 2);
 	check_feature(ENABLE_FEAT_ECV, read_feat_ecv_id_field(), "ECV", 1, 2);
-	check_feature(ENABLE_FEAT_TWED, read_feat_twed_id_field(),
-		      "TWED", 1, 1);
+	check_feature(ENABLE_FEAT_TWED, read_feat_twed_id_field(), "TWED", 1,
+		      1);
 
 	/*
 	 * even though this is a "DISABLE" it does confusingly perform feature
@@ -386,45 +403,44 @@ void detect_arch_features(void)
 
 	/* v8.7 features */
 	check_feature(ENABLE_FEAT_HCX, read_feat_hcx_id_field(), "HCX", 1, 1);
-	check_feature(ENABLE_FEAT_LS64_ACCDATA, read_feat_ls64_id_field(), "LS64", 1, 3);
+	check_feature(ENABLE_FEAT_LS64_ACCDATA, read_feat_ls64_id_field(),
+		      "LS64", 1, 3);
 
 	/* v8.9 features */
-	check_feature(ENABLE_FEAT_TCR2, read_feat_tcr2_id_field(),
-		      "TCR2", 1, 1);
-	check_feature(ENABLE_FEAT_S2PIE, read_feat_s2pie_id_field(),
-		      "S2PIE", 1, 1);
-	check_feature(ENABLE_FEAT_S1PIE, read_feat_s1pie_id_field(),
-		      "S1PIE", 1, 1);
-	check_feature(ENABLE_FEAT_S2POE, read_feat_s2poe_id_field(),
-		      "S2POE", 1, 1);
-	check_feature(ENABLE_FEAT_S1POE, read_feat_s1poe_id_field(),
-		      "S1POE", 1, 1);
-	check_feature(ENABLE_FEAT_CSV2_3, read_feat_csv2_id_field(),
-		      "CSV2_3", 3, 3);
+	check_feature(ENABLE_FEAT_TCR2, read_feat_tcr2_id_field(), "TCR2", 1,
+		      1);
+	check_feature(ENABLE_FEAT_S2PIE, read_feat_s2pie_id_field(), "S2PIE", 1,
+		      1);
+	check_feature(ENABLE_FEAT_S1PIE, read_feat_s1pie_id_field(), "S1PIE", 1,
+		      1);
+	check_feature(ENABLE_FEAT_S2POE, read_feat_s2poe_id_field(), "S2POE", 1,
+		      1);
+	check_feature(ENABLE_FEAT_S1POE, read_feat_s1poe_id_field(), "S1POE", 1,
+		      1);
+	check_feature(ENABLE_FEAT_CSV2_3, read_feat_csv2_id_field(), "CSV2_3",
+		      3, 3);
 	check_feature(ENABLE_FEAT_DEBUGV8P9, read_feat_debugv8p9_id_field(),
-			"DEBUGV8P9", 11, 11);
-	check_feature(ENABLE_FEAT_THE, read_feat_the_id_field(),
-			"THE", 1, 1);
-	check_feature(ENABLE_FEAT_SCTLR2, read_feat_sctlr2_id_field(),
-			"SCTLR2", 1, 1);
+		      "DEBUGV8P9", 11, 11);
+	check_feature(ENABLE_FEAT_THE, read_feat_the_id_field(), "THE", 1, 1);
+	check_feature(ENABLE_FEAT_SCTLR2, read_feat_sctlr2_id_field(), "SCTLR2",
+		      1, 1);
 
 	/* v9.0 features */
-	check_feature(ENABLE_BRBE_FOR_NS, read_feat_brbe_id_field(),
-		      "BRBE", 1, 2);
-	check_feature(ENABLE_TRBE_FOR_NS, read_feat_trbe_id_field(),
-		      "TRBE", 1, 1);
+	check_feature(ENABLE_BRBE_FOR_NS, read_feat_brbe_id_field(), "BRBE", 1,
+		      2);
+	check_feature(ENABLE_TRBE_FOR_NS, read_feat_trbe_id_field(), "TRBE", 1,
+		      1);
 
 	/* v9.2 features */
-	check_feature(ENABLE_SME_FOR_NS, read_feat_sme_id_field(),
-		      "SME", 1, 2);
-	check_feature(ENABLE_SME2_FOR_NS, read_feat_sme_id_field(),
-		      "SME2", 2, 2);
-	check_feature(ENABLE_FEAT_FPMR, read_feat_fpmr_id_field(),
-		      "FPMR", 1, 1);
+	check_feature(ENABLE_SME_FOR_NS, read_feat_sme_id_field(), "SME", 1, 2);
+	check_feature(ENABLE_SME2_FOR_NS, read_feat_sme_id_field(), "SME2", 2,
+		      2);
+	check_feature(ENABLE_FEAT_FPMR, read_feat_fpmr_id_field(), "FPMR", 1,
+		      1);
 
 	/* v9.3 features */
-	check_feature(ENABLE_FEAT_D128, read_feat_d128_id_field(),
-		      "D128", 1, 1);
+	check_feature(ENABLE_FEAT_D128, read_feat_d128_id_field(), "D128", 1,
+		      1);
 
 	/* v9.4 features */
 	check_feature(ENABLE_FEAT_GCS, read_feat_gcs_id_field(), "GCS", 1, 1);

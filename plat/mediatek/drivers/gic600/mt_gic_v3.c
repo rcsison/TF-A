@@ -8,16 +8,18 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "../drivers/arm/gic/v3/gicv3_private.h"
+#include <mtk_plat_common.h>
+#include <plat/common/platform.h>
+#include <plat_private.h>
+#include <platform_def.h>
+
 #include <bl31/interrupt_mgmt.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <lib/mtk_init/mtk_init.h>
 #include <mt_gic_v3.h>
-#include <mtk_plat_common.h>
-#include <plat/common/platform.h>
-#include <plat_private.h>
-#include <platform_def.h>
+
+#include "../drivers/arm/gic/v3/gicv3_private.h"
 
 #define SGI_MASK 0xffff
 
@@ -27,9 +29,8 @@ static uint32_t rdist_has_saved[PLATFORM_CORE_COUNT];
 /* we save and restore the GICv3 context on system suspend */
 gicv3_dist_ctx_t dist_ctx;
 
-static const interrupt_prop_t mtk_interrupt_props[] = {
-	PLAT_MTK_G1S_IRQ_PROPS(INTR_GROUP1S)
-};
+static const interrupt_prop_t mtk_interrupt_props[] = { PLAT_MTK_G1S_IRQ_PROPS(
+	INTR_GROUP1S) };
 
 static unsigned int mt_mpidr_to_core_pos(u_register_t mpidr)
 {
@@ -101,7 +102,7 @@ void mt_gic_rdistif_init(void)
 	/* setup the default PPI/SGI priorities */
 	for (index = 0; index < TOTAL_PCPU_INTR_NUM; index += 4U)
 		gicr_write_ipriorityr(gicr_base, index,
-				GICD_IPRIORITYR_DEF_VAL);
+				      GICD_IPRIORITYR_DEF_VAL);
 }
 
 void mt_gic_rdistif_save(void)
@@ -129,7 +130,8 @@ void mt_gic_rdistif_save(void)
 	gic_data.saved_nsacr = mmio_read_32(gicr_base + GICR_NSACR);
 
 	for (i = 0U; i < 8U; ++i)
-		gic_data.saved_prio[proc_num][i] = gicr_ipriorityr_read(gicr_base, i);
+		gic_data.saved_prio[proc_num][i] =
+			gicr_ipriorityr_read(gicr_base, i);
 
 	rdist_has_saved[proc_num] = 1;
 }
@@ -144,17 +146,22 @@ void mt_gic_rdistif_restore(void)
 		gicr_base = gicv3_driver_data->rdistif_base_addrs[proc_num];
 
 		mmio_write_32(gicr_base + GICR_IGROUPR0, gic_data.saved_group);
-		mmio_write_32(gicr_base + GICR_IGRPMODR0, gic_data.saved_grpmod);
+		mmio_write_32(gicr_base + GICR_IGRPMODR0,
+			      gic_data.saved_grpmod);
 		mmio_write_32(gicr_base + GICR_NSACR, gic_data.saved_nsacr);
 		mmio_write_32(gicr_base + GICR_ICFGR0, gic_data.saved_conf0);
 		mmio_write_32(gicr_base + GICR_ICFGR1, gic_data.saved_conf1);
 
 		for (i = 0U; i < 8U; ++i)
-			gicr_ipriorityr_write(gicr_base, i, gic_data.saved_prio[proc_num][i]);
+			gicr_ipriorityr_write(gicr_base, i,
+					      gic_data.saved_prio[proc_num][i]);
 
-		mmio_write_32(gicr_base + GICR_ISPENDR0, gic_data.saved_ispendr);
-		mmio_write_32(gicr_base + GICR_ISACTIVER0, gic_data.saved_isactiver);
-		mmio_write_32(gicr_base + GICR_ISENABLER0, gic_data.saved_enable);
+		mmio_write_32(gicr_base + GICR_ISPENDR0,
+			      gic_data.saved_ispendr);
+		mmio_write_32(gicr_base + GICR_ISACTIVER0,
+			      gic_data.saved_isactiver);
+		mmio_write_32(gicr_base + GICR_ISENABLER0,
+			      gic_data.saved_enable);
 		mmio_write_32(gicr_base + GICR_CTLR, gic_data.saved_ctlr);
 
 		gicr_wait_for_pending_write(gicr_base);
@@ -170,17 +177,22 @@ void mt_gic_rdistif_restore_all(void)
 		gicr_base = gicv3_driver_data->rdistif_base_addrs[proc_num];
 
 		mmio_write_32(gicr_base + GICR_IGROUPR0, gic_data.saved_group);
-		mmio_write_32(gicr_base + GICR_IGRPMODR0, gic_data.saved_grpmod);
+		mmio_write_32(gicr_base + GICR_IGRPMODR0,
+			      gic_data.saved_grpmod);
 		mmio_write_32(gicr_base + GICR_NSACR, gic_data.saved_nsacr);
 		mmio_write_32(gicr_base + GICR_ICFGR0, gic_data.saved_conf0);
 		mmio_write_32(gicr_base + GICR_ICFGR1, gic_data.saved_conf1);
 
 		for (i = 0U; i < 8U; ++i)
-			gicr_ipriorityr_write(gicr_base, i, gic_data.saved_prio[proc_num][i]);
+			gicr_ipriorityr_write(gicr_base, i,
+					      gic_data.saved_prio[proc_num][i]);
 
-		mmio_write_32(gicr_base + GICR_ISPENDR0, gic_data.saved_ispendr);
-		mmio_write_32(gicr_base + GICR_ISACTIVER0, gic_data.saved_isactiver);
-		mmio_write_32(gicr_base + GICR_ISENABLER0, gic_data.saved_enable);
+		mmio_write_32(gicr_base + GICR_ISPENDR0,
+			      gic_data.saved_ispendr);
+		mmio_write_32(gicr_base + GICR_ISACTIVER0,
+			      gic_data.saved_isactiver);
+		mmio_write_32(gicr_base + GICR_ISENABLER0,
+			      gic_data.saved_enable);
 		mmio_write_32(gicr_base + GICR_CTLR, gic_data.saved_ctlr);
 
 		gicr_wait_for_pending_write(gicr_base);
@@ -208,7 +220,7 @@ void gic_sgi_restore_all(void)
 		gicr_base = gicv3_driver_data->rdistif_base_addrs[proc_num];
 		mmio_write_32(gicr_base + GICR_ICPENDR0, SGI_MASK);
 		mmio_write_32(gicr_base + GICR_ISPENDR0,
-			gic_data.saved_sgi[proc_num] & SGI_MASK);
+			      gic_data.saved_sgi[proc_num] & SGI_MASK);
 	}
 }
 
@@ -223,19 +235,16 @@ uint32_t mt_irq_get_pending(uint32_t irq)
 {
 	uint32_t val;
 
-	val = mmio_read_32(BASE_GICD_BASE + GICD_ISPENDR +
-		irq / 32 * 4);
+	val = mmio_read_32(BASE_GICD_BASE + GICD_ISPENDR + irq / 32 * 4);
 	val = (val >> (irq % 32)) & 1U;
 	return val;
 }
-
 
 void mt_irq_set_pending(uint32_t irq)
 {
 	uint32_t bit = 1U << (irq % 32);
 
-	mmio_write_32(BASE_GICD_BASE + GICD_ISPENDR +
-		irq / 32 * 4, bit);
+	mmio_write_32(BASE_GICD_BASE + GICD_ISPENDR + irq / 32 * 4, bit);
 }
 
 int mt_gic_one_init(void)

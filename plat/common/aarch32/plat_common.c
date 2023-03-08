@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2016-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <lib/xlat_tables/xlat_mmu_helpers.h>
 #include <plat/common/platform.h>
+
+#include <lib/xlat_tables/xlat_mmu_helpers.h>
 
 /* Pointer and function to register platform function to load alernate images */
 const struct plat_try_images_ops *plat_try_img_ops;

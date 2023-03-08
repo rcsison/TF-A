@@ -4,9 +4,8 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <lib/mmio.h>
-
 #include <imx8ulp_caam.h>
+#include <lib/mmio.h>
 
 void imx8ulp_caam_init(void)
 {

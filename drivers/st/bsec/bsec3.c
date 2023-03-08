@@ -7,6 +7,8 @@
 #include <assert.h>
 #include <limits.h>
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <drivers/st/bsec.h>
@@ -16,24 +18,22 @@
 #include <lib/spinlock.h>
 #include <libfdt.h>
 
-#include <platform_def.h>
+#define BSEC_IP_VERSION_1_0 U(0x10)
+#define BSEC_IP_ID_3 U(0x100033)
 
-#define BSEC_IP_VERSION_1_0	U(0x10)
-#define BSEC_IP_ID_3		U(0x100033)
-
-#define MAX_NB_TRIES		U(3)
+#define MAX_NB_TRIES U(3)
 
 /*
  * IP configuration
  */
-#define BSEC_OTP_MASK			GENMASK_32(4, 0)
-#define BSEC_OTP_BANK_SHIFT		U(5)
-#define BSEC_TIMEOUT_VALUE		U(0x800000) /* ~7sec @1.2GHz */
+#define BSEC_OTP_MASK GENMASK_32(4, 0)
+#define BSEC_OTP_BANK_SHIFT U(5)
+#define BSEC_TIMEOUT_VALUE U(0x800000) /* ~7sec @1.2GHz */
 
 /* Magic use to indicated valid SHADOW = 'B' 'S' 'E' 'C' */
-#define BSEC_MAGIC			U(0x42534543)
+#define BSEC_MAGIC U(0x42534543)
 
-#define OTP_MAX_SIZE			(STM32MP2_OTP_MAX_ID + U(1))
+#define OTP_MAX_SIZE (STM32MP2_OTP_MAX_ID + U(1))
 
 struct bsec_shadow {
 	uint32_t magic;
@@ -99,7 +99,8 @@ static void poll_otp_status_busy(void)
 {
 	uint32_t timeout = BSEC_TIMEOUT_VALUE;
 
-	while (((bsec_get_status() & BSEC_OTPSR_BUSY) != 0U) && (timeout != 0U)) {
+	while (((bsec_get_status() & BSEC_OTPSR_BUSY) != 0U) &&
+	       (timeout != 0U)) {
 		timeout--;
 	}
 
@@ -118,7 +119,8 @@ static uint32_t check_read_error(uint32_t otp)
 	}
 
 	if ((status & BSEC_OTPSR_PPLF) != 0U) {
-		VERBOSE("BSEC read %u permanent programming lock detected.\n", otp);
+		VERBOSE("BSEC read %u permanent programming lock detected.\n",
+			otp);
 	}
 
 	if ((status & BSEC_OTPSR_PPLMF) != 0U) {
@@ -126,8 +128,10 @@ static uint32_t check_read_error(uint32_t otp)
 		return BSEC_ERROR;
 	}
 
-	if ((status & (BSEC_OTPSR_DISTURBF | BSEC_OTPSR_DEDF | BSEC_OTPSR_AMEF)) != 0U) {
-		ERROR("BSEC read %u error 0x%x with invalid FVR\n", otp, status);
+	if ((status &
+	     (BSEC_OTPSR_DISTURBF | BSEC_OTPSR_DEDF | BSEC_OTPSR_AMEF)) != 0U) {
+		ERROR("BSEC read %u error 0x%x with invalid FVR\n", otp,
+		      status);
 		return BSEC_RETRY;
 	}
 
@@ -175,7 +179,8 @@ static void check_reset_error(void)
 
 static bool is_bsec_write_locked(void)
 {
-	return (mmio_read_32(BSEC_BASE + BSEC_LOCKR) & BSEC_LOCKR_GWLOCK_MASK) != 0U;
+	return (mmio_read_32(BSEC_BASE + BSEC_LOCKR) &
+		BSEC_LOCKR_GWLOCK_MASK) != 0U;
 }
 
 /*
@@ -188,7 +193,8 @@ uint32_t bsec_probe(void)
 	uint32_t id = bsec_get_id();
 
 	if ((version != BSEC_IP_VERSION_1_0) || (id != BSEC_IP_ID_3)) {
-		EARLY_ERROR("%s: version = 0x%x, id = 0x%x\n", __func__, version, id);
+		EARLY_ERROR("%s: version = 0x%x, id = 0x%x\n", __func__,
+			    version, id);
 		panic();
 	}
 
@@ -212,7 +218,8 @@ static uint32_t bsec_shadow_register(uint32_t otp)
 	if (result != BSEC_OK) {
 		WARN("BSEC: %u Sticky-read bit read Error %u\n", otp, result);
 	} else if (value) {
-		VERBOSE("BSEC: OTP %u is locked and will not be refreshed\n", otp);
+		VERBOSE("BSEC: OTP %u is locked and will not be refreshed\n",
+			otp);
 	}
 
 	for (i = 0U; i < MAX_NB_TRIES; i++) {
@@ -469,7 +476,8 @@ uint32_t bsec_get_secure_state(void)
 
 	if ((status & BSEC_OTPSR_FUSEOK) == BSEC_OTPSR_FUSEOK) {
 		/* NVSTATE is only valid if FUSEOK */
-		uint32_t nvstates = (bsec_sr & BSEC_SR_NVSTATE_MASK) >> BSEC_SR_NVSTATE_SHIFT;
+		uint32_t nvstates = (bsec_sr & BSEC_SR_NVSTATE_MASK) >>
+				    BSEC_SR_NVSTATE_SHIFT;
 
 		if (nvstates == BSEC_SR_NVSTATE_OPEN) {
 			state = BSEC_STATE_SEC_OPEN;

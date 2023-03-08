@@ -8,17 +8,14 @@
 #include <errno.h>
 
 #include <common/debug.h>
-
 #include <drivers/spm/mt_spm_vcorefs_api.h>
 #include <mt_spm_vcorefs_common.h>
 #include <mt_spm_vcorefs_exp.h>
 #include <mt_spm_vcorefs_ext.h>
 #include <mtk_sip_svc.h>
 
-static u_register_t mtk_vcorefs_handler(u_register_t x1,
-					u_register_t x2,
-					u_register_t x3,
-					u_register_t x4,
+static u_register_t mtk_vcorefs_handler(u_register_t x1, u_register_t x2,
+					u_register_t x3, u_register_t x4,
 					void *handle,
 					struct smccc_res *smccc_ret)
 {
@@ -87,10 +84,8 @@ static u_register_t mtk_vcorefs_handler(u_register_t x1,
 DECLARE_SMC_HANDLER(MTK_SIP_VCORE_CONTROL, mtk_vcorefs_handler);
 
 #ifdef CONFIG_MTK_VCOREDVFS_LK_SUPPORT
-static u_register_t mtk_vcorefs_bl_handler(u_register_t x1,
-					   u_register_t x2,
-					   u_register_t x3,
-					   u_register_t x4,
+static u_register_t mtk_vcorefs_bl_handler(u_register_t x1, u_register_t x2,
+					   u_register_t x3, u_register_t x4,
 					   void *handle,
 					   struct smccc_res *smccc_ret)
 {

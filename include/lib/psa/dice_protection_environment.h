@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -15,22 +15,22 @@
 #include <dice.h>
 
 /* Additional defines for max size limit. These limits are set by DPE in RSE. */
-#define DICE_AUTHORITY_DESCRIPTOR_MAX_SIZE	64
-#define DICE_CONFIG_DESCRIPTOR_MAX_SIZE		64
-#define DICE_CODE_DESCRIPTOR_MAX_SIZE		32
+#define DICE_AUTHORITY_DESCRIPTOR_MAX_SIZE 64
+#define DICE_CONFIG_DESCRIPTOR_MAX_SIZE 64
+#define DICE_CODE_DESCRIPTOR_MAX_SIZE 32
 
 typedef int32_t dpe_error_t;
 
-#define DPE_NO_ERROR			((dpe_error_t)0)
-#define DPE_INTERNAL_ERROR		((dpe_error_t)1)
-#define DPE_INVALID_COMMAND		((dpe_error_t)2)
-#define DPE_INVALID_ARGUMENT		((dpe_error_t)3)
-#define DPE_ARGUMENT_NOT_SUPPORTED	((dpe_error_t)4)
-#define DPE_SESSION_EXHAUSTED		((dpe_error_t)5)
+#define DPE_NO_ERROR ((dpe_error_t)0)
+#define DPE_INTERNAL_ERROR ((dpe_error_t)1)
+#define DPE_INVALID_COMMAND ((dpe_error_t)2)
+#define DPE_INVALID_ARGUMENT ((dpe_error_t)3)
+#define DPE_ARGUMENT_NOT_SUPPORTED ((dpe_error_t)4)
+#define DPE_SESSION_EXHAUSTED ((dpe_error_t)5)
 
 /* Custom values in RSE based DPE implementation */
-#define DPE_INSUFFICIENT_MEMORY		((dpe_error_t)128)
-#define DPE_ERR_CBOR_FORMATTING		((dpe_error_t)129)
+#define DPE_INSUFFICIENT_MEMORY ((dpe_error_t)128)
+#define DPE_ERR_CBOR_FORMATTING ((dpe_error_t)129)
 
 /**
  * Client facing API. Parameters are according to the DPE spec version r0.9
@@ -78,23 +78,15 @@ typedef int32_t dpe_error_t;
  *
  * \return Returns error code of type dpe_error_t
  */
-dpe_error_t dpe_derive_context(int      context_handle,
-			       uint32_t cert_id,
-			       bool     retain_parent_context,
-			       bool     allow_new_context_to_derive,
-			       bool     create_certificate,
-			       const DiceInputValues *dice_inputs,
-			       int32_t  target_locality,
-			       bool     return_certificate,
-			       bool     allow_new_context_to_export,
-			       bool     export_cdi,
-			       int     *new_context_handle,
-			       int     *new_parent_context_handle,
-			       uint8_t *new_certificate_buf,
-			       size_t   new_certificate_buf_size,
-			       size_t  *new_certificate_actual_size,
-			       uint8_t *exported_cdi_buf,
-			       size_t   exported_cdi_buf_size,
-			       size_t  *exported_cdi_actual_size);
+dpe_error_t dpe_derive_context(
+	int context_handle, uint32_t cert_id, bool retain_parent_context,
+	bool allow_new_context_to_derive, bool create_certificate,
+	const DiceInputValues *dice_inputs, int32_t target_locality,
+	bool return_certificate, bool allow_new_context_to_export,
+	bool export_cdi, int *new_context_handle,
+	int *new_parent_context_handle, uint8_t *new_certificate_buf,
+	size_t new_certificate_buf_size, size_t *new_certificate_actual_size,
+	uint8_t *exported_cdi_buf, size_t exported_cdi_buf_size,
+	size_t *exported_cdi_actual_size);
 
 #endif /* DICE_PROTECTION_ENVIRONMENT_H */

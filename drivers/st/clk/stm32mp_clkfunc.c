@@ -6,6 +6,8 @@
 
 #include <errno.h>
 
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/fdt_wrappers.h>
 #include <drivers/clk.h>
@@ -14,8 +16,6 @@
 #include <drivers/st/stm32mp_clkfunc.h>
 #include <lib/mmio.h>
 #include <libfdt.h>
-
-#include <platform_def.h>
 
 /*
  * Get the frequency of an oscillator from its name in device tree.
@@ -160,7 +160,8 @@ static int fdt_get_rcc_node(void *fdt)
 	static int node;
 
 	if (node <= 0) {
-		node = fdt_node_offset_by_compatible(fdt, -1, DT_RCC_CLK_COMPAT);
+		node = fdt_node_offset_by_compatible(fdt, -1,
+						     DT_RCC_CLK_COMPAT);
 	}
 
 	return node;
@@ -342,7 +343,8 @@ static unsigned long long stm32mp_stgen_get_counter(void)
 #ifdef __aarch64__
 	return mmio_read_64(STGEN_BASE + CNTCV_OFF);
 #else
-	return (((unsigned long long)mmio_read_32(STGEN_BASE + CNTCVU_OFF) << 32) |
+	return (((unsigned long long)mmio_read_32(STGEN_BASE + CNTCVU_OFF)
+		 << 32) |
 		mmio_read_32(STGEN_BASE + CNTCVL_OFF));
 #endif
 }

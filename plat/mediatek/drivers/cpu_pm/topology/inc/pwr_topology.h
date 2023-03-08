@@ -21,8 +21,7 @@ struct pwr_toplogy {
 	unsigned int group;
 };
 
-typedef int (*afflv_prepare)(unsigned int,
-			     const struct mtk_cpupm_pwrstate *,
+typedef int (*afflv_prepare)(unsigned int, const struct mtk_cpupm_pwrstate *,
 			     const struct pwr_toplogy *);
 
 void pwr_topology_init(void);

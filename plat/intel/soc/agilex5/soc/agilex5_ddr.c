@@ -6,12 +6,13 @@
 
 #include <stddef.h>
 #include <stdlib.h>
+
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
-#include "lib/mmio.h"
 
 #include "agilex5_ddr.h"
 #include "agilex5_iossm_mailbox.h"
+#include "lib/mmio.h"
 
 /*
  * TODO: We need to leverage the legacy products DDR drivers and consider
@@ -19,64 +20,63 @@
  * architecture to address all the products in one view.
  */
 
-#define SYSMGR_BS_COLD3_DDR_RESET_TYPE_MASK		GENMASK(31, 29)
-#define SYSMGR_BS_COLD3_DDR_RESET_TYPE_SHIFT		29
-#define SYSMGR_BS_COLD3_DDR_DBE_MASK			(1 << 1)
-#define SYSMGR_BS_COLD3_OCRAM_DBE_MASK			(1)
-#define SYSMGR_BS_POR0_DDR_PROGRESS_MASK		(1)
+#define SYSMGR_BS_COLD3_DDR_RESET_TYPE_MASK GENMASK(31, 29)
+#define SYSMGR_BS_COLD3_DDR_RESET_TYPE_SHIFT 29
+#define SYSMGR_BS_COLD3_DDR_DBE_MASK (1 << 1)
+#define SYSMGR_BS_COLD3_OCRAM_DBE_MASK (1)
+#define SYSMGR_BS_POR0_DDR_PROGRESS_MASK (1)
 
 /* MPFE NOC registers */
-#define F2SDRAM_SIDEBAND_FLAGOUTSET0			0x50
-#define F2SDRAM_SIDEBAND_FLAGOUTCLR0			0x54
-#define F2SDRAM_SIDEBAND_FLAGOUTSTATUS0			0x58
+#define F2SDRAM_SIDEBAND_FLAGOUTSET0 0x50
+#define F2SDRAM_SIDEBAND_FLAGOUTCLR0 0x54
+#define F2SDRAM_SIDEBAND_FLAGOUTSTATUS0 0x58
 
-#define SOCFPGA_F2SDRAM_MGR_ADDRESS			0x18001000
-#define SOCFPGA_MPFE_SCR_IO96B0				0x18000D00
-#define SOCFPGA_MPFE_SCR_IO96B1				0x18000D04
-#define SOCFPGA_MPFE_NOC_SCHED_CSR			0x18000D08
+#define SOCFPGA_F2SDRAM_MGR_ADDRESS 0x18001000
+#define SOCFPGA_MPFE_SCR_IO96B0 0x18000D00
+#define SOCFPGA_MPFE_SCR_IO96B1 0x18000D04
+#define SOCFPGA_MPFE_NOC_SCHED_CSR 0x18000D08
 
-#define SIDEBANDMGR_FLAGOUTSET0_REG			(SOCFPGA_F2SDRAM_MGR_ADDRESS \
-							+ F2SDRAM_SIDEBAND_FLAGOUTSET0)
-#define SIDEBANDMGR_FLAGOUTSTATUS0_REG			(SOCFPGA_F2SDRAM_MGR_ADDRESS \
-							+F2SDRAM_SIDEBAND_FLAGOUTSTATUS0)
-#define SIDEBANDMGR_FLAGOUTCLR0_REG			(SOCFPGA_F2SDRAM_MGR_ADDRESS \
-							+ F2SDRAM_SIDEBAND_FLAGOUTCLR0)
-#define SZ_8						0x00000008
-
+#define SIDEBANDMGR_FLAGOUTSET0_REG \
+	(SOCFPGA_F2SDRAM_MGR_ADDRESS + F2SDRAM_SIDEBAND_FLAGOUTSET0)
+#define SIDEBANDMGR_FLAGOUTSTATUS0_REG \
+	(SOCFPGA_F2SDRAM_MGR_ADDRESS + F2SDRAM_SIDEBAND_FLAGOUTSTATUS0)
+#define SIDEBANDMGR_FLAGOUTCLR0_REG \
+	(SOCFPGA_F2SDRAM_MGR_ADDRESS + F2SDRAM_SIDEBAND_FLAGOUTCLR0)
+#define SZ_8 0x00000008
 
 /* Firewall MPU DDR SCR registers */
-#define FW_MPU_DDR_SCR_EN				0x00
-#define FW_MPU_DDR_SCR_EN_SET				0x04
-#define FW_MPU_DDR_SCR_MPUREGION0ADDR_BASE		0x10
-#define FW_MPU_DDR_SCR_MPUREGION0ADDR_BASEEXT		0x14
-#define FW_MPU_DDR_SCR_MPUREGION0ADDR_LIMIT		0x18
-#define FW_MPU_DDR_SCR_MPUREGION0ADDR_LIMITEXT		0x1c
+#define FW_MPU_DDR_SCR_EN 0x00
+#define FW_MPU_DDR_SCR_EN_SET 0x04
+#define FW_MPU_DDR_SCR_MPUREGION0ADDR_BASE 0x10
+#define FW_MPU_DDR_SCR_MPUREGION0ADDR_BASEEXT 0x14
+#define FW_MPU_DDR_SCR_MPUREGION0ADDR_LIMIT 0x18
+#define FW_MPU_DDR_SCR_MPUREGION0ADDR_LIMITEXT 0x1c
 
-#define SOCFPGA_FW_DDR_CCU_DMI0_ADDRESS			0x18000800
-#define SOCFPGA_FW_DDR_CCU_DMI1_ADDRESS			0x18000A00
-#define SOCFPGA_FW_TBU2NOC_ADDRESS			0x18000C00
+#define SOCFPGA_FW_DDR_CCU_DMI0_ADDRESS 0x18000800
+#define SOCFPGA_FW_DDR_CCU_DMI1_ADDRESS 0x18000A00
+#define SOCFPGA_FW_TBU2NOC_ADDRESS 0x18000C00
 
-#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_BASE		0x90
-#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_BASEEXT	0x94
-#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMIT		0x98
-#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMITEXT	0x9c
-#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMITEXT_FIELD	0xff
+#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_BASE 0x90
+#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_BASEEXT 0x94
+#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMIT 0x98
+#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMITEXT 0x9c
+#define FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMITEXT_FIELD 0xff
 
 /* Firewall F2SDRAM DDR SCR registers */
-#define FW_F2SDRAM_DDR_SCR_EN				0x00
-#define FW_F2SDRAM_DDR_SCR_EN_SET			0x04
-#define FW_F2SDRAM_DDR_SCR_REGION0ADDR_BASE		0x10
-#define FW_F2SDRAM_DDR_SCR_REGION0ADDR_BASEEXT		0x14
-#define FW_F2SDRAM_DDR_SCR_REGION0ADDR_LIMIT		0x18
-#define FW_F2SDRAM_DDR_SCR_REGION0ADDR_LIMITEXT		0x1c
+#define FW_F2SDRAM_DDR_SCR_EN 0x00
+#define FW_F2SDRAM_DDR_SCR_EN_SET 0x04
+#define FW_F2SDRAM_DDR_SCR_REGION0ADDR_BASE 0x10
+#define FW_F2SDRAM_DDR_SCR_REGION0ADDR_BASEEXT 0x14
+#define FW_F2SDRAM_DDR_SCR_REGION0ADDR_LIMIT 0x18
+#define FW_F2SDRAM_DDR_SCR_REGION0ADDR_LIMITEXT 0x1c
 
-#define FW_MPU_DDR_SCR_WRITEL(data, reg)					\
-	do {									\
-		mmio_write_32(SOCFPGA_FW_DDR_CCU_DMI0_ADDRESS + (reg), data);	\
-		mmio_write_32(SOCFPGA_FW_DDR_CCU_DMI1_ADDRESS + (reg), data);	\
+#define FW_MPU_DDR_SCR_WRITEL(data, reg)                                      \
+	do {                                                                  \
+		mmio_write_32(SOCFPGA_FW_DDR_CCU_DMI0_ADDRESS + (reg), data); \
+		mmio_write_32(SOCFPGA_FW_DDR_CCU_DMI1_ADDRESS + (reg), data); \
 	} while (0)
 
-#define FW_F2SDRAM_DDR_SCR_WRITEL(data, reg)				\
+#define FW_F2SDRAM_DDR_SCR_WRITEL(data, reg) \
 	mmio_write_32(SOCFPGA_FW_TBU2NOC_ADDRESS + (reg), data)
 
 /* DDR banks info set */
@@ -96,7 +96,7 @@ enum reset_type {
 static inline enum reset_type get_reset_type(uint32_t sys_reg)
 {
 	return ((sys_reg & SYSMGR_BS_COLD3_DDR_RESET_TYPE_MASK) >>
-		 SYSMGR_BS_COLD3_DDR_RESET_TYPE_SHIFT);
+		SYSMGR_BS_COLD3_DDR_RESET_TYPE_SHIFT);
 }
 
 /* DDR hang check before the reset */
@@ -125,7 +125,8 @@ static inline void ddr_init_inprogress(bool start)
 }
 
 /* Configure the IO96B CSRs address based on the handoff data */
-static void config_io96b_csr_addr(bool is_dualemif, struct io96b_info *io96b_ctrl)
+static void config_io96b_csr_addr(bool is_dualemif,
+				  struct io96b_info *io96b_ctrl)
 {
 	if (is_dualemif)
 		io96b_ctrl->num_instance = 2;
@@ -198,18 +199,18 @@ static void sdram_set_firewall_non_f2sdram(void)
 
 		FW_MPU_DDR_SCR_WRITEL(lower,
 				      FW_MPU_DDR_SCR_MPUREGION0ADDR_BASE +
-				      (i * 4 * sizeof(uint32_t)));
+					      (i * 4 * sizeof(uint32_t)));
 		FW_MPU_DDR_SCR_WRITEL(upper & 0xff,
 				      FW_MPU_DDR_SCR_MPUREGION0ADDR_BASEEXT +
-				      (i * 4 * sizeof(uint32_t)));
+					      (i * 4 * sizeof(uint32_t)));
 
 		/* Setting non-secure Non-MPU region base and base extended */
 		FW_MPU_DDR_SCR_WRITEL(lower,
 				      FW_MPU_DDR_SCR_NONMPUREGION0ADDR_BASE +
-				      (i * 4 * sizeof(uint32_t)));
+					      (i * 4 * sizeof(uint32_t)));
 		FW_MPU_DDR_SCR_WRITEL(upper & 0xff,
 				      FW_MPU_DDR_SCR_NONMPUREGION0ADDR_BASEEXT +
-				      (i * 4 * sizeof(uint32_t)));
+					      (i * 4 * sizeof(uint32_t)));
 
 		/* Setting non-secure MPU limit and limit extended */
 		value = ddr_info_set[i].start + ddr_info_set[i].size - 1;
@@ -219,18 +220,19 @@ static void sdram_set_firewall_non_f2sdram(void)
 
 		FW_MPU_DDR_SCR_WRITEL(lower,
 				      FW_MPU_DDR_SCR_MPUREGION0ADDR_LIMIT +
-				      (i * 4 * sizeof(uint32_t)));
+					      (i * 4 * sizeof(uint32_t)));
 		FW_MPU_DDR_SCR_WRITEL(upper & 0xff,
 				      FW_MPU_DDR_SCR_MPUREGION0ADDR_LIMITEXT +
-				      (i * 4 * sizeof(uint32_t)));
+					      (i * 4 * sizeof(uint32_t)));
 
 		/* Setting non-secure Non-MPU limit and limit extended */
 		FW_MPU_DDR_SCR_WRITEL(lower,
 				      FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMIT +
-				      (i * 4 * sizeof(uint32_t)));
-		FW_MPU_DDR_SCR_WRITEL(upper & 0xff,
-				      FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMITEXT +
-				      (i * 4 * sizeof(uint32_t)));
+					      (i * 4 * sizeof(uint32_t)));
+		FW_MPU_DDR_SCR_WRITEL(
+			upper & 0xff,
+			FW_MPU_DDR_SCR_NONMPUREGION0ADDR_LIMITEXT +
+				(i * 4 * sizeof(uint32_t)));
 
 		FW_MPU_DDR_SCR_WRITEL(BIT(i) | BIT(i + 8),
 				      FW_MPU_DDR_SCR_EN_SET);
@@ -260,10 +262,10 @@ static void sdram_set_firewall_f2sdram(void)
 		upper = HI(value);
 		FW_F2SDRAM_DDR_SCR_WRITEL(lower,
 					  FW_F2SDRAM_DDR_SCR_REGION0ADDR_BASE +
-					  (i * 4 * sizeof(uint32_t)));
-		FW_F2SDRAM_DDR_SCR_WRITEL(upper & 0xff,
-					  FW_F2SDRAM_DDR_SCR_REGION0ADDR_BASEEXT +
-					  (i * 4 * sizeof(uint32_t)));
+						  (i * 4 * sizeof(uint32_t)));
+		FW_F2SDRAM_DDR_SCR_WRITEL(
+			upper & 0xff, FW_F2SDRAM_DDR_SCR_REGION0ADDR_BASEEXT +
+					      (i * 4 * sizeof(uint32_t)));
 
 		/* Setting limit and limit extended */
 		value = ddr_info_set[i].start + ddr_info_set[i].size - 1;
@@ -273,10 +275,10 @@ static void sdram_set_firewall_f2sdram(void)
 
 		FW_F2SDRAM_DDR_SCR_WRITEL(lower,
 					  FW_F2SDRAM_DDR_SCR_REGION0ADDR_LIMIT +
-					  (i * 4 * sizeof(uint32_t)));
-		FW_F2SDRAM_DDR_SCR_WRITEL(upper & 0xff,
-					  FW_F2SDRAM_DDR_SCR_REGION0ADDR_LIMITEXT +
-					  (i * 4 * sizeof(uint32_t)));
+						  (i * 4 * sizeof(uint32_t)));
+		FW_F2SDRAM_DDR_SCR_WRITEL(
+			upper & 0xff, FW_F2SDRAM_DDR_SCR_REGION0ADDR_LIMITEXT +
+					      (i * 4 * sizeof(uint32_t)));
 
 		FW_F2SDRAM_DDR_SCR_WRITEL(BIT(i), FW_F2SDRAM_DDR_SCR_EN_SET);
 	}
@@ -298,13 +300,15 @@ int agilex5_ddr_init(handoff *hoff_ptr)
 	phys_size_t hw_ddr_size;
 	phys_size_t config_ddr_size;
 	struct io96b_info io96b_ctrl;
-	enum reset_type reset_t = get_reset_type(mmio_read_32(SOCFPGA_SYSMGR(
-						BOOT_SCRATCH_COLD_3)));
+	enum reset_type reset_t = get_reset_type(
+		mmio_read_32(SOCFPGA_SYSMGR(BOOT_SCRATCH_COLD_3)));
 	bool is_dualport = hoff_ptr->ddr_config & BIT(0);
 	bool is_dualemif = hoff_ptr->ddr_config & BIT(1);
 
 	NOTICE("DDR: Reset type is '%s'\n",
-	       (reset_t == POR_RESET ? "Power-On" : (reset_t == COLD_RESET ? "Cold" : "Warm")));
+	       (reset_t == POR_RESET ?
+			"Power-On" :
+			(reset_t == COLD_RESET ? "Cold" : "Warm")));
 
 	/* DDR initialization progress status tracking */
 	bool is_ddr_hang_bfr_rst = is_ddr_init_hang();
@@ -376,8 +380,10 @@ int agilex5_ddr_init(handoff *hoff_ptr)
 	ddr_info_set[0].size = hw_ddr_size;
 
 	if (config_ddr_size != hw_ddr_size) {
-		WARN("DDR: DDR size configured is (%lld MiB)\n", config_ddr_size >> 20);
-		WARN("DDR: Mismatch with hardware size (%lld MiB).\n", hw_ddr_size >> 20);
+		WARN("DDR: DDR size configured is (%lld MiB)\n",
+		     config_ddr_size >> 20);
+		WARN("DDR: Mismatch with hardware size (%lld MiB).\n",
+		     hw_ddr_size >> 20);
 	}
 
 	if (config_ddr_size > hw_ddr_size) {
@@ -399,8 +405,8 @@ int agilex5_ddr_init(handoff *hoff_ptr)
 	if (io96b_ctrl.ecc_status != 0) {
 		full_mem_init = hps_ocram_dbe_status() | ddr_ecc_dbe_status() |
 				is_ddr_hang_bfr_rst;
-		if ((full_mem_init == true) || (reset_t == WARM_RESET ||
-			reset_t == COLD_RESET) == 0) {
+		if ((full_mem_init == true) ||
+		    (reset_t == WARM_RESET || reset_t == COLD_RESET) == 0) {
 			ret = bist_mem_init_start(&io96b_ctrl);
 			if (ret != 0) {
 				ERROR("DDR: Failed to fully initialize DDR memory\n");

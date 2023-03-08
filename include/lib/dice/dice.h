@@ -30,22 +30,22 @@ extern "C" {
 #define DICE_ID_SIZE 20
 
 typedef enum {
-  kDiceResultOk,
-  kDiceResultInvalidInput,
-  kDiceResultBufferTooSmall,
-  kDiceResultPlatformError,
+	kDiceResultOk,
+	kDiceResultInvalidInput,
+	kDiceResultBufferTooSmall,
+	kDiceResultPlatformError,
 } DiceResult;
 
 typedef enum {
-  kDiceModeNotInitialized,
-  kDiceModeNormal,
-  kDiceModeDebug,
-  kDiceModeMaintenance,
+	kDiceModeNotInitialized,
+	kDiceModeNormal,
+	kDiceModeDebug,
+	kDiceModeMaintenance,
 } DiceMode;
 
 typedef enum {
-  kDiceConfigTypeInline,
-  kDiceConfigTypeDescriptor,
+	kDiceConfigTypeInline,
+	kDiceConfigTypeDescriptor,
 } DiceConfigType;
 
 // Contains a full set of input values describing the target program or system.
@@ -82,34 +82,34 @@ typedef enum {
 //    hidden: Additional input which will not appear in certificates. If this is
 //        not used it should be set to all zero bytes.
 typedef struct DiceInputValues_ {
-  uint8_t code_hash[DICE_HASH_SIZE];
-  const uint8_t* code_descriptor;
-  size_t code_descriptor_size;
-  DiceConfigType config_type;
-  uint8_t config_value[DICE_INLINE_CONFIG_SIZE];
-  const uint8_t* config_descriptor;
-  size_t config_descriptor_size;
-  uint8_t authority_hash[DICE_HASH_SIZE];
-  const uint8_t* authority_descriptor;
-  size_t authority_descriptor_size;
-  DiceMode mode;
-  uint8_t hidden[DICE_HIDDEN_SIZE];
+	uint8_t code_hash[DICE_HASH_SIZE];
+	const uint8_t *code_descriptor;
+	size_t code_descriptor_size;
+	DiceConfigType config_type;
+	uint8_t config_value[DICE_INLINE_CONFIG_SIZE];
+	const uint8_t *config_descriptor;
+	size_t config_descriptor_size;
+	uint8_t authority_hash[DICE_HASH_SIZE];
+	const uint8_t *authority_descriptor;
+	size_t authority_descriptor_size;
+	DiceMode mode;
+	uint8_t hidden[DICE_HIDDEN_SIZE];
 } DiceInputValues;
 
 // Derives a |cdi_private_key_seed| from a |cdi_attest| value. On success
 // populates |cdi_private_key_seed| and returns kDiceResultOk.
 DiceResult DiceDeriveCdiPrivateKeySeed(
-    void* context, const uint8_t cdi_attest[DICE_CDI_SIZE],
-    uint8_t cdi_private_key_seed[DICE_PRIVATE_KEY_SEED_SIZE]);
+	void *context, const uint8_t cdi_attest[DICE_CDI_SIZE],
+	uint8_t cdi_private_key_seed[DICE_PRIVATE_KEY_SEED_SIZE]);
 
 // Derives an |id| from a |cdi_public_key| value. Because public keys can vary
 // in length depending on the algorithm, the |cdi_public_key_size| in bytes must
 // be provided. When interpreted as an integer, |id| is big-endian. On success
 // populates |id| and returns kDiceResultOk.
-DiceResult DiceDeriveCdiCertificateId(void* context,
-                                      const uint8_t* cdi_public_key,
-                                      size_t cdi_public_key_size,
-                                      uint8_t id[DICE_ID_SIZE]);
+DiceResult DiceDeriveCdiCertificateId(void *context,
+				      const uint8_t *cdi_public_key,
+				      size_t cdi_public_key_size,
+				      uint8_t id[DICE_ID_SIZE]);
 
 // Executes the main DICE flow.
 //
@@ -149,18 +149,18 @@ DiceResult DiceDeriveCdiCertificateId(void* context,
 //        attestation.
 //    next_cdi_seal: On success, will be populated with the next CDI value for
 //        sealing.
-DiceResult DiceMainFlow(void* context,
-                        const uint8_t current_cdi_attest[DICE_CDI_SIZE],
-                        const uint8_t current_cdi_seal[DICE_CDI_SIZE],
-                        const DiceInputValues* input_values,
-                        size_t next_cdi_certificate_buffer_size,
-                        uint8_t* next_cdi_certificate,
-                        size_t* next_cdi_certificate_actual_size,
-                        uint8_t next_cdi_attest[DICE_CDI_SIZE],
-                        uint8_t next_cdi_seal[DICE_CDI_SIZE]);
+DiceResult DiceMainFlow(void *context,
+			const uint8_t current_cdi_attest[DICE_CDI_SIZE],
+			const uint8_t current_cdi_seal[DICE_CDI_SIZE],
+			const DiceInputValues *input_values,
+			size_t next_cdi_certificate_buffer_size,
+			uint8_t *next_cdi_certificate,
+			size_t *next_cdi_certificate_actual_size,
+			uint8_t next_cdi_attest[DICE_CDI_SIZE],
+			uint8_t next_cdi_seal[DICE_CDI_SIZE]);
 
 #ifdef __cplusplus
-}  // extern "C"
+} // extern "C"
 #endif
 
-#endif  // DICE_DICE_H_
+#endif // DICE_DICE_H_

@@ -1,17 +1,18 @@
 /*
- * Copyright (c) 2018-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <lib/transfer_list.h>
 #include <lib/xlat_tables/xlat_tables_compat.h>
-#include <plat/common/platform.h>
 #include <services/arm_arch_svc.h>
 #include <smccc_helpers.h>
 #include <tools_share/firmware_encrypted.h>
@@ -79,10 +80,10 @@ int plat_get_enc_key_info(enum fw_enc_status_t fw_enc_status, uint8_t *key,
 			  size_t *key_len, unsigned int *flags,
 			  const uint8_t *img_id, size_t img_id_len)
 {
-#define DUMMY_FIP_ENC_KEY { 0x12, 0x34, 0x56, 0x78, 0x90, 0xab, 0xcd, 0xef, \
-			    0x12, 0x34, 0x56, 0x78, 0x90, 0xab, 0xcd, 0xef, \
-			    0x12, 0x34, 0x56, 0x78, 0x90, 0xab, 0xcd, 0xef, \
-			    0x12, 0x34, 0x56, 0x78, 0x90, 0xab, 0xcd, 0xef }
+#define DUMMY_FIP_ENC_KEY                                                   \
+	{ 0x12, 0x34, 0x56, 0x78, 0x90, 0xab, 0xcd, 0xef, 0x12, 0x34, 0x56, \
+	  0x78, 0x90, 0xab, 0xcd, 0xef, 0x12, 0x34, 0x56, 0x78, 0x90, 0xab, \
+	  0xcd, 0xef, 0x12, 0x34, 0x56, 0x78, 0x90, 0xab, 0xcd, 0xef }
 
 	const uint8_t dummy_key[] = DUMMY_FIP_ENC_KEY;
 
@@ -113,9 +114,8 @@ void __init setup_page_tables(const mmap_region_t *bl_regions,
 
 	while (regions->size != 0U) {
 		VERBOSE("Region: 0x%lx - 0x%lx has attributes 0x%x\n",
-				regions->base_va,
-				regions->base_va + regions->size,
-				regions->attr);
+			regions->base_va, regions->base_va + regions->size,
+			regions->attr);
 		regions++;
 	}
 #endif

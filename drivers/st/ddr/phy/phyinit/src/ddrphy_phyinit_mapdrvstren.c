@@ -8,7 +8,6 @@
 #include <string.h>
 
 #include <common/debug.h>
-
 #include <ddrphy_phyinit.h>
 
 /*

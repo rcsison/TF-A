@@ -1,22 +1,22 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/platform.h>
+#include <platform_def.h>
+
 #include <bl31/interrupt_mgmt.h>
 #include <lib/el3_runtime/context_mgmt.h>
-#include <plat/common/platform.h>
+#include <nrd_ras.h>
 #include <services/sdei.h>
 #include <services/spm_mm_svc.h>
 
-#include <platform_def.h>
-#include <nrd_ras.h>
-
 /* Base Element RAM Error Record offsets. */
-#define ERRSTATUS	U(0)
-#define ERRCODE		U(8)
-#define ERRADDR		U(12)
+#define ERRSTATUS U(0)
+#define ERRCODE U(8)
+#define ERRADDR U(12)
 
 /*
  * Base Element RAM error information data structure communicated as part of MM
@@ -32,15 +32,16 @@ typedef struct nrd_sram_err_info {
  * MM Communicate message header GUID to indicate the payload is intended for
  * base element RAM MM driver.
  */
-struct efi_guid sram_ecc_event_guid = {
-	0x7312db4f, 0xd0c4, 0x4fb5,
-	{ 0x81, 0x2c, 0xb7, 0x4b, 0xc6, 0xc4, 0xa9, 0x38 }
-};
+struct efi_guid sram_ecc_event_guid = { 0x7312db4f,
+					0xd0c4,
+					0x4fb5,
+					{ 0x81, 0x2c, 0xb7, 0x4b, 0xc6, 0xc4,
+					  0xa9, 0x38 } };
 
 /* Base element RAM RAS error interrupt handler */
 int nrd_ras_sram_intr_handler(const struct err_record_info *err_rec,
-				int probe_data,
-				const struct err_handler_data *const data)
+			      int probe_data,
+			      const struct err_handler_data *const data)
 {
 	struct nrd_ras_ev_map *ras_map;
 	mm_communicate_header_t *header;
@@ -57,7 +58,7 @@ int nrd_ras_sram_intr_handler(const struct err_record_info *err_rec,
 	/* Determine error record base address to read. */
 	base_addr = 0;
 	if (intr == NRD_CSS_NS_RAM_ECC_CE_INT ||
-		intr == NRD_CSS_NS_RAM_ECC_UE_INT) {
+	    intr == NRD_CSS_NS_RAM_ECC_UE_INT) {
 		base_addr = NRD_CSS_NS_RAM_ERR_REC_BASE;
 	}
 	sram_info.err_status = mmio_read_32(base_addr + ERRSTATUS);
@@ -77,10 +78,10 @@ int nrd_ras_sram_intr_handler(const struct err_record_info *err_rec,
 	memcpy(&header->data, &sram_info, sizeof(sram_info));
 	header->message_len = sizeof(sram_info);
 	memcpy(&header->header_guid, (void *)&sram_ecc_event_guid,
-		sizeof(struct efi_guid));
+	       sizeof(struct efi_guid));
 
 	spm_mm_sp_call(MM_COMMUNICATE_AARCH64, (uint64_t)header, 0,
-			plat_my_core_pos());
+		       plat_my_core_pos());
 
 	plat_ic_end_of_interrupt(intr);
 
@@ -91,7 +92,7 @@ int nrd_ras_sram_intr_handler(const struct err_record_info *err_rec,
 	ras_map = nrd_find_ras_event_map_by_intr(intr);
 	if (ras_map == NULL) {
 		ERROR("NRD: RAS error info for interrupt id: %d not found\n",
-			intr);
+		      intr);
 		return -1;
 	}
 

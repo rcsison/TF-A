@@ -9,11 +9,11 @@
 
 #include <stdint.h>
 
+#include <platform_def.h>
+
 #include <lib/cassert.h>
 #include <lib/utils_def.h>
 #include <lib/xlat_tables/xlat_tables.h>
-
-#include <platform_def.h>
 
 struct image_info;
 

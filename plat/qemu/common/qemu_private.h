@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -25,7 +25,7 @@ void qemu_pwr_gic_on_finish(void);
 void qemu_pwr_gic_off(void);
 
 int qemu_set_tos_fw_info(uintptr_t config_base, uintptr_t log_addr,
-			size_t log_size);
+			 size_t log_size);
 
 int qemu_set_nt_fw_info(
 /*
@@ -33,10 +33,9 @@ int qemu_set_nt_fw_info(
  * and this option should be removed when feature is supported.
  */
 #ifdef SPD_opteed
-			uintptr_t log_addr,
+	uintptr_t log_addr,
 #endif
-			size_t log_size,
-			uintptr_t *ns_log_addr);
+	size_t log_size, uintptr_t *ns_log_addr);
 
 void qemu_bl2_sync_transfer_list(void);
 

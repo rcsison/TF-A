@@ -5,10 +5,10 @@
  */
 
 #include <assert.h>
-#include <lib/mmio.h>
 
 #include <platform_def.h>
 
+#include <lib/mmio.h>
 #include <secure.h>
 #include <soc.h>
 
@@ -30,15 +30,19 @@ static void secure_fw_master_init(void)
 		if (i == 1 || i == 14 || i == 36)
 			continue;
 
-		mmio_write_32(FIREWALL_DDR_BASE + FIREWALL_DDR_MST(i), 0xffffffff);
+		mmio_write_32(FIREWALL_DDR_BASE + FIREWALL_DDR_MST(i),
+			      0xffffffff);
 	}
 
 	/* mcu_pmu can access all sram-regions */
-	mmio_write_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_MST(19), 0x000000ff);
+	mmio_write_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_MST(19),
+		      0x000000ff);
 	/* dsu mp-sec can access all sram-regions */
-	mmio_write_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_MST(38), 0x000000ff);
+	mmio_write_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_MST(38),
+		      0x000000ff);
 	/* nsp_dsu2main_sec can access all sram-regions */
-	mmio_write_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_MST(41), 0x00000000);
+	mmio_write_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_MST(41),
+		      0x00000000);
 
 	/* all ns-master can't access all sram-regions */
 	for (i = 0; i < FIREWALL_SYSMEM_MST_CNT; i++) {
@@ -86,8 +90,7 @@ static void ddr_fw_rgn_config(uint64_t base_mb, uint64_t top_mb, int rgn_id)
 		      RG_MAP_SECURE(top_mb, base_mb));
 
 	/* enable region */
-	mmio_setbits_32(FIREWALL_DDR_BASE + FIREWALL_DDR_CON,
-			BIT(rgn_id));
+	mmio_setbits_32(FIREWALL_DDR_BASE + FIREWALL_DDR_CON, BIT(rgn_id));
 }
 
 /* Unit: Kb */
@@ -102,7 +105,8 @@ static void sram_fw_rgn_config(uint64_t base_kb, uint64_t top_kb, int rgn_id)
 		      RG_MAP_SRAM_SECURE(top_kb, base_kb));
 
 	/* enable region */
-	mmio_setbits_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_CON, BIT(rgn_id));
+	mmio_setbits_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_CON,
+			BIT(rgn_id));
 }
 
 static void secure_region_init(void)
@@ -112,7 +116,8 @@ static void secure_region_init(void)
 	/* disable all region first except region0 */
 	mmio_clrbits_32(FIREWALL_DDR_BASE + FIREWALL_DDR_CON, 0xfffe);
 	for (i = 0; i < FIREWALL_DSU_CON_CNT; i++)
-		mmio_clrbits_32(FIREWALL_DSU_BASE + FIREWALL_DSU_CON(i), 0xfffe);
+		mmio_clrbits_32(FIREWALL_DSU_BASE + FIREWALL_DSU_CON(i),
+				0xfffe);
 	mmio_clrbits_32(FIREWALL_SYSMEM_BASE + FIREWALL_SYSMEM_CON, 0xfe);
 
 	secure_fw_master_init();
@@ -132,8 +137,7 @@ static void secure_region_init(void)
 void secure_timer_init(void)
 {
 	/* gpu's cntvalue comes from stimer1 channel_5 */
-	mmio_write_32(STIMER1_CHN_BASE(5) + TIMER_CONTROL_REG,
-		      TIMER_DIS);
+	mmio_write_32(STIMER1_CHN_BASE(5) + TIMER_CONTROL_REG, TIMER_DIS);
 
 	mmio_write_32(STIMER1_CHN_BASE(5) + TIMER_LOAD_COUNT0, 0xffffffff);
 	mmio_write_32(STIMER1_CHN_BASE(5) + TIMER_LOAD_COUNT1, 0xffffffff);

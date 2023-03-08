@@ -4,13 +4,14 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <common/debug.h>
 #include <drivers/arm/gicv3.h>
 #include <drivers/console.h>
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-#include <plat/common/platform.h>
 
 static uintptr_t sec_ep;
 

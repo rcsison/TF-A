@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2017-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022-2023, Advanced Micro Devices, Inc. All rights reserved.
  *
@@ -10,9 +10,10 @@
  * Zynq UltraScale+ MPSoC IPI agent registers access management
  */
 
-#include <lib/utils_def.h>
-#include <ipi.h>
 #include <plat_ipi.h>
+
+#include <ipi.h>
+#include <lib/utils_def.h>
 
 /* Zynqmp ipi configuration table */
 static const struct ipi_config zynqmp_ipi_table[] = {

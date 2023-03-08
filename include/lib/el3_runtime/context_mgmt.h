@@ -8,10 +8,10 @@
 #define CONTEXT_MGMT_H
 
 #include <assert.h>
-#include <context.h>
 #include <stdint.h>
 
 #include <arch.h>
+#include <context.h>
 
 /*******************************************************************************
  * Forward declarations
@@ -24,8 +24,7 @@ struct entry_point_info;
 void cm_init(void);
 void *cm_get_context_by_index(unsigned int cpu_idx,
 			      unsigned int security_state);
-void cm_set_context_by_index(unsigned int cpu_idx,
-			     void *context,
+void cm_set_context_by_index(unsigned int cpu_idx, void *context,
 			     unsigned int security_state);
 void *cm_get_context(uint32_t security_state);
 void cm_set_context(void *context, uint32_t security_state);
@@ -56,10 +55,9 @@ void cm_el1_sysregs_context_restore(uint32_t security_state);
 #endif /* (CTX_INCLUDE_EL2_REGS && IMAGE_BL31) */
 
 void cm_set_elr_el3(uint32_t security_state, uintptr_t entrypoint);
-void cm_set_elr_spsr_el3(uint32_t security_state,
-			uintptr_t entrypoint, uint32_t spsr);
-void cm_write_scr_el3_bit(uint32_t security_state,
-			  uint32_t bit_pos,
+void cm_set_elr_spsr_el3(uint32_t security_state, uintptr_t entrypoint,
+			 uint32_t spsr);
+void cm_write_scr_el3_bit(uint32_t security_state, uint32_t bit_pos,
 			  uint32_t value);
 void cm_set_next_eret_context(uint32_t security_state);
 u_register_t cm_get_scr_el3(uint32_t security_state);
@@ -80,8 +78,7 @@ static inline void cm_set_next_context(void *context)
 	 * Check that this function is called with SP_EL0 as the stack
 	 * pointer
 	 */
-	__asm__ volatile("mrs	%0, SPSel\n"
-			 : "=r" (sp_mode));
+	__asm__ volatile("mrs	%0, SPSel\n" : "=r"(sp_mode));
 
 	assert(sp_mode == MODE_SP_EL0);
 #endif /* ENABLE_ASSERTIONS */
@@ -89,15 +86,22 @@ static inline void cm_set_next_context(void *context)
 	__asm__ volatile("msr	spsel, #1\n"
 			 "mov	sp, %0\n"
 			 "msr	spsel, #0\n"
-			 : : "r" (context));
+			 :
+			 : "r"(context));
 }
 
 #else
 void *cm_get_next_context(void);
 void cm_set_next_context(void *context);
-static inline void cm_manage_extensions_el3(unsigned int cpu_idx) {}
-static inline void manage_extensions_nonsecure_per_world(void) {}
-static inline void cm_handle_asymmetric_features(void) {}
+static inline void cm_manage_extensions_el3(unsigned int cpu_idx)
+{
+}
+static inline void manage_extensions_nonsecure_per_world(void)
+{
+}
+static inline void cm_handle_asymmetric_features(void)
+{
+}
 #endif /* __aarch64__ */
 
 #endif /* CONTEXT_MGMT_H */

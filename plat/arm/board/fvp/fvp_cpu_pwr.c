@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -22,14 +22,9 @@ bool check_cpupwrctrl_el1_is_available(void)
 {
 	/* Poupulate list of CPU midr that doesn't support CPUPWRCTL_EL1 */
 	const unsigned int midr_no_cpupwrctl[] = {
-		BASE_AEM_MIDR,
-		CORTEX_A35_MIDR,
-		CORTEX_A53_MIDR,
-		CORTEX_A57_MIDR,
-		CORTEX_A72_MIDR,
-		CORTEX_A73_MIDR,
-		CORTEX_A78_AE_MIDR,
-		NEOVERSE_E1_MIDR
+		BASE_AEM_MIDR,	    CORTEX_A35_MIDR, CORTEX_A53_MIDR,
+		CORTEX_A57_MIDR,    CORTEX_A72_MIDR, CORTEX_A73_MIDR,
+		CORTEX_A78_AE_MIDR, NEOVERSE_E1_MIDR
 	};
 	unsigned int midr = (unsigned int)read_midr();
 

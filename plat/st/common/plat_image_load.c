@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2016-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <common/desc_image_load.h>
 #include <plat/common/platform.h>
+
+#include <common/desc_image_load.h>
 
 /*******************************************************************************
  * This function flushes the data structures so that they are visible

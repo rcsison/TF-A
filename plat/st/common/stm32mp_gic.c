@@ -1,8 +1,11 @@
 /*
- * Copyright (c) 2016-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
+
+#include <plat/common/platform.h>
+#include <platform_def.h>
 
 #include <common/bl_common.h>
 #include <common/debug.h>
@@ -11,9 +14,6 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <lib/utils.h>
 #include <libfdt.h>
-#include <plat/common/platform.h>
-
-#include <platform_def.h>
 
 struct stm32mp_gic_instance {
 	uint32_t cells;
@@ -30,7 +30,7 @@ static const interrupt_prop_t stm32mp_interrupt_props[] = {
 };
 
 /* Fix target_mask_array as secondary core is not able to initialize it */
-static unsigned int target_mask_array[PLATFORM_CORE_COUNT] = {1, 2};
+static unsigned int target_mask_array[PLATFORM_CORE_COUNT] = { 1, 2 };
 
 static gicv2_driver_data_t platform_gic_data = {
 	.interrupt_props = stm32mp_interrupt_props,

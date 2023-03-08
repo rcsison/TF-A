@@ -18,7 +18,7 @@
 #include <lib/utils.h>
 
 int cdns_sdmmc_write_phy_reg(uint32_t phy_reg_addr, uint32_t phy_reg_addr_value,
-			uint32_t phy_reg_data, uint32_t phy_reg_data_value)
+			     uint32_t phy_reg_data, uint32_t phy_reg_data_value)
 {
 	uint32_t data = 0U;
 	uint32_t value = 0U;
@@ -54,7 +54,7 @@ int cdns_sd_card_detect(void)
 	/* Card detection */
 	do {
 		value = mmio_read_32(SDMMC_CDN(SRS09));
-	/* Wait for card insertion. SRS09.CI = 1 */
+		/* Wait for card insertion. SRS09.CI = 1 */
 	} while ((value & (1 << SDMMC_CDN_CI)) == 0);
 
 	if ((value & (1 << SDMMC_CDN_CI)) == 0) {
@@ -70,14 +70,17 @@ int cdns_emmc_card_reset(void)
 	uint32_t _status = 0;
 
 	/* Reset embedded card */
-	mmio_write_32(SDMMC_CDN(SRS10), (7 << SDMMC_CDN_BVS) | (1 << SDMMC_CDN_BP) | _status);
+	mmio_write_32(SDMMC_CDN(SRS10),
+		      (7 << SDMMC_CDN_BVS) | (1 << SDMMC_CDN_BP) | _status);
 	mdelay(68680); /* ~68680us */
-	mmio_write_32(SDMMC_CDN(SRS10), (7 << SDMMC_CDN_BVS) | (0 << SDMMC_CDN_BP));
+	mmio_write_32(SDMMC_CDN(SRS10),
+		      (7 << SDMMC_CDN_BVS) | (0 << SDMMC_CDN_BP));
 	udelay(340); /* ~340us */
 
 	/* Turn on supply voltage */
 	/* BVS = 7, BP = 1, BP2 only in UHS2 mode */
-	mmio_write_32(SDMMC_CDN(SRS10), (7 << SDMMC_CDN_BVS) | (1 << SDMMC_CDN_BP) | _status);
+	mmio_write_32(SDMMC_CDN(SRS10),
+		      (7 << SDMMC_CDN_BVS) | (1 << SDMMC_CDN_BP) | _status);
 
 	return 0;
 }

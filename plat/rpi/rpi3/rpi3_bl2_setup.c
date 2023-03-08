@@ -6,21 +6,21 @@
 
 #include <assert.h>
 
-#include "./include/rpi3_measured_boot.h"
+#include <platform_def.h>
 
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <common/desc_image_load.h>
-#include <lib/optee_utils.h>
-#include <lib/xlat_tables/xlat_mmu_helpers.h>
-#include <lib/xlat_tables/xlat_tables_defs.h>
 #include <drivers/generic_delay_timer.h>
 #include <drivers/rpi3/gpio/rpi3_gpio.h>
 #include <drivers/rpi3/sdhost/rpi3_sdhost.h>
-#include <platform_def.h>
-
+#include <lib/optee_utils.h>
+#include <lib/xlat_tables/xlat_mmu_helpers.h>
+#include <lib/xlat_tables/xlat_tables_defs.h>
 #include <rpi_shared.h>
+
+#include "./include/rpi3_measured_boot.h"
 
 /* Data structure which holds the extents of the trusted SRAM for BL2 */
 static meminfo_t bl2_tzram_layout __aligned(CACHE_WRITEBACK_GRANULE);
@@ -40,13 +40,15 @@ static void rpi3_sdhost_setup(void)
 	params.reg_base = RPI3_SDHOST_BASE;
 	params.bus_width = MMC_BUS_WIDTH_1;
 	params.clk_rate = 50000000;
-	params.clk_rate_initial = (RPI3_SDHOST_MAX_CLOCK / HC_CLOCKDIVISOR_MAXVAL);
+	params.clk_rate_initial =
+		(RPI3_SDHOST_MAX_CLOCK / HC_CLOCKDIVISOR_MAXVAL);
 	mmc_info.mmc_dev_type = MMC_IS_SD_HC;
 	mmc_info.ocr_voltage = OCR_3_2_3_3 | OCR_3_3_3_4;
 	rpi3_sdhost_init(&params, &mmc_info);
 }
 
-void rpi3_mboot_fetch_eventlog_info(uint8_t **eventlog_addr, size_t *eventlog_size)
+void rpi3_mboot_fetch_eventlog_info(uint8_t **eventlog_addr,
+				    size_t *eventlog_size)
 {
 	*eventlog_addr = event_log_start;
 	*eventlog_size = event_log_size;
@@ -61,7 +63,7 @@ void rpi3_mboot_fetch_eventlog_info(uint8_t **eventlog_addr, size_t *eventlog_si
 void bl2_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 			       u_register_t arg2, u_register_t arg3)
 {
-	meminfo_t *mem_layout = (meminfo_t *) arg1;
+	meminfo_t *mem_layout = (meminfo_t *)arg1;
 
 	/* Initialize the console to provide early debug support */
 	rpi3_console_init();
@@ -99,13 +101,13 @@ void bl2_platform_setup(void)
 void bl2_plat_arch_setup(void)
 {
 	rpi3_setup_page_tables(bl2_tzram_layout.total_base,
-			       bl2_tzram_layout.total_size,
-			       BL_CODE_BASE, BL_CODE_END,
-			       BL_RO_DATA_BASE, BL_RO_DATA_END
+			       bl2_tzram_layout.total_size, BL_CODE_BASE,
+			       BL_CODE_END, BL_RO_DATA_BASE, BL_RO_DATA_END
 #if USE_COHERENT_MEM
-			       , BL_COHERENT_RAM_BASE, BL_COHERENT_RAM_END
+			       ,
+			       BL_COHERENT_RAM_BASE, BL_COHERENT_RAM_END
 #endif
-			      );
+	);
 
 	enable_mmu_el1(0);
 }
@@ -135,8 +137,8 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 		assert(paged_mem_params);
 
 		err = parse_optee_header(&bl_mem_params->ep_info,
-				&pager_mem_params->image_info,
-				&paged_mem_params->image_info);
+					 &pager_mem_params->image_info,
+					 &paged_mem_params->image_info);
 		if (err != 0)
 			WARN("OPTEE header parse error.\n");
 #endif

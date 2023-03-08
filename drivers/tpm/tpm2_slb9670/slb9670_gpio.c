@@ -11,23 +11,21 @@
 /*
  * Infineon SLB9670 Chip Reset Parameters
  */
-#define t_WRST	2 /* Warm Reset Time (us) */
-#define t_RSTIN	60 /* Reset Inactive Time (ms) */
+#define t_WRST 2 /* Warm Reset Time (us) */
+#define t_RSTIN 60 /* Reset Inactive Time (ms) */
 
 /*
  * RPi3 GPIO pin configuration for TPM via bit-bang SPI
  * References: https://pinout.xyz/pinout/spi
  * - docs/design_documents/measured_boot_dtpm_poc.rst
  */
-const struct gpio_spi_data tpm_rpi3_gpio_data = {
-	.cs_gpio = 7,
-	.sclk_gpio = 11,
-	.mosi_gpio = 10,
-	.miso_gpio = 9,
-	.reset_gpio = 24,
-	.spi_delay_us = 0,
-	.spi_mode = 0
-};
+const struct gpio_spi_data tpm_rpi3_gpio_data = { .cs_gpio = 7,
+						  .sclk_gpio = 11,
+						  .mosi_gpio = 10,
+						  .miso_gpio = 9,
+						  .reset_gpio = 24,
+						  .spi_delay_us = 0,
+						  .spi_mode = 0 };
 
 /*
  * When RST is asserted at certain points in time, then this

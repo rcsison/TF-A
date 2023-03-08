@@ -6,24 +6,23 @@
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+
 #include <arch_helpers.h>
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
-#include <plat/common/platform.h>
-
 #include <lib/pm/mtk_pm.h>
 #include <mcucfg.h>
+
 #include "mt_cpu_pm.h"
 #include "mt_ppu.h"
 #include "mt_smp.h"
 
-#define is_core_power_status_on(_pwr_ctrl)\
+#define is_core_power_status_on(_pwr_ctrl) \
 	(!!((mmio_read_32(_pwr_ctrl->pwr.ppu_pwsr)) & (PPU_PWSR_STATE_ON)))
 
 #ifndef CPU_PM_CORE_ARCH64_ONLY
-void mt_smp_core_init_arch(int cluster,
-			   int cpu,
-			   int arm64,
+void mt_smp_core_init_arch(int cluster, int cpu, int arm64,
 			   struct cpu_pwr_ctrl *pwr_ctrl)
 {
 	CPU_PM_ASSERT(cluster == 0);
@@ -39,8 +38,7 @@ void mt_smp_core_init_arch(int cluster,
 }
 #endif /* CPU_PM_CORE_ARCH64_ONLY */
 
-void mt_smp_core_bootup_address_set(int cluster,
-				    int cpu,
+void mt_smp_core_bootup_address_set(int cluster, int cpu,
 				    struct cpu_pwr_ctrl *pwr_ctrl,
 				    uintptr_t entry)
 {
@@ -75,8 +73,8 @@ int mt_smp_power_core_on(unsigned int cpu_id, struct cpu_pwr_ctrl *pwr_ctrl)
 	} else {
 		mmio_clrbits_32(SPMC_CONTROL_CONFIG,
 				SPMC_CPU_RESET_PWRON_CONFIG << (cpu_id));
-		INFO("[%s:%d] - core_%u have been power on\n",
-		     __func__, __LINE__, cpu_id);
+		INFO("[%s:%d] - core_%u have been power on\n", __func__,
+		     __LINE__, cpu_id);
 	}
 
 	return MTK_CPUPM_E_OK;

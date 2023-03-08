@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * Copyright (C) 2017-2023 Nuvoton Ltd.
  *
@@ -7,6 +7,8 @@
  */
 
 #include <stdbool.h>
+
+#include <plat_npcm845x.h>
 
 #include <arch.h>
 #include <arch_helpers.h>
@@ -19,8 +21,6 @@
 #include <npcm845x_clock.h>
 #include <npcm845x_gcr.h>
 #include <npcm845x_lpuart.h>
-#include <plat_npcm845x.h>
-
 
 uintptr_t npcm845x_get_base_uart(UART_DEV_T devNum)
 {
@@ -39,10 +39,11 @@ uintptr_t npcm845x_get_base_gcr(void)
 
 void npcm845x_wait_for_empty(int uart_n)
 {
-	volatile struct npcmX50_uart *uart = (struct npcmX50_uart *)npcm845x_get_base_uart(uart_n);
+	volatile struct npcmX50_uart *uart =
+		(struct npcmX50_uart *)npcm845x_get_base_uart(uart_n);
 
 	while ((*(uint8_t *)(uintptr_t)(&uart->lsr) & 0x40) == 0x00) {
-/*
+		/*
  * wait for THRE (Transmitter Holding Register Empty)
  * and TSR (Transmitter Shift Register) to be empty.
  * Some delay. notice needed some delay so UartUpdateTool
@@ -57,15 +58,15 @@ void npcm845x_wait_for_empty(int uart_n)
 	}
 }
 
-int UART_Init(UART_DEV_T devNum,  UART_BAUDRATE_T baudRate)
+int UART_Init(UART_DEV_T devNum, UART_BAUDRATE_T baudRate)
 {
 	uint32_t val = 0;
 	uintptr_t clk_base = npcm845x_get_base_clk();
-	uintptr_t gcr_base =  npcm845x_get_base_gcr();
+	uintptr_t gcr_base = npcm845x_get_base_gcr();
 	uintptr_t uart_base = npcm845x_get_base_uart(devNum);
 	volatile struct npcmX50_uart *uart = (struct npcmX50_uart *)uart_base;
 
-/* Use  CLKREF to be independent of CPU frequency */
+	/* Use  CLKREF to be independent of CPU frequency */
 	volatile struct clk_ctl *clk_ctl_obj = (struct clk_ctl *)clk_base;
 	volatile struct npcm845x_gcr *gcr_ctl_obj =
 		(struct npcm845x_gcr *)gcr_base;

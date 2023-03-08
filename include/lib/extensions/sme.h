@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,6 +8,7 @@
 #define SME_H
 
 #include <stdbool.h>
+
 #include <context.h>
 
 /*
@@ -18,7 +19,7 @@
  * lengths will write the max value into SMCR_ELx then read it back to see how
  * many bits are implemented.
  */
-#define SME_SMCR_LEN_MAX	U(0x1FF)
+#define SME_SMCR_LEN_MAX U(0x1FF)
 
 #if ENABLE_SME_FOR_NS
 void sme_init_el3(void);

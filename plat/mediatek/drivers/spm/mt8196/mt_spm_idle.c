@@ -9,9 +9,8 @@
 #include <string.h>
 
 #include <common/debug.h>
-#include <lib/mmio.h>
-
 #include <drivers/spm/mt_spm_resource_req.h>
+#include <lib/mmio.h>
 #include <lib/pm/mtk_pm.h>
 #include <lpm_v2/mt_lp_api.h>
 #include <mt_spm.h>
@@ -21,40 +20,24 @@
 #include <mt_spm_reg.h>
 #include <mt_spm_stats.h>
 
-#define SPM_BYPASS_SYSPWREQ_GENERIC	1
+#define SPM_BYPASS_SYSPWREQ_GENERIC 1
 
 /* Default will be the bus26m or deeper spm's low power mode*/
-#define __WAKE_SRC_FOR_IDLE_COMMON__ ( \
-	(R12_PCM_TIMER_B) | \
-	(R12_KP_IRQ_B) | \
-	(R12_APWDT_EVENT_B) | \
-	(R12_APXGPT_EVENT_B) | \
-	(R12_CONN2AP_WAKEUP_B) | \
-	(R12_EINT_EVENT_B) | \
-	(R12_CONN_WDT_IRQ_B) | \
-	(R12_CCIF0_EVENT_B) | \
-	(R12_CCIF1_EVENT_B) | \
-	(R12_SSPM2SPM_WAKEUP_B) | \
-	(R12_SCP2SPM_WAKEUP_B) | \
-	(R12_ADSP2SPM_WAKEUP_B) | \
-	(R12_USB0_CDSC_B) | \
-	(R12_USB0_POWERDWN_B) | \
-	(R12_UART_EVENT_B) | \
-	(R12_SYS_TIMER_EVENT_B) | \
-	(R12_EINT_EVENT_SECURE_B) | \
-	(R12_AFE_IRQ_MCU_B) | \
-	(R12_SYS_CIRQ_IRQ_B) | \
-	(R12_MD_WDT_B) | \
-	(R12_AP2AP_PEER_WAKEUP_B) | \
-	(R12_CPU_WAKEUP) | \
-	(R12_APUSYS_WAKE_HOST_B) |\
-	(R12_PCIE_WAKE_B))
+#define __WAKE_SRC_FOR_IDLE_COMMON__                                           \
+	((R12_PCM_TIMER_B) | (R12_KP_IRQ_B) | (R12_APWDT_EVENT_B) |            \
+	 (R12_APXGPT_EVENT_B) | (R12_CONN2AP_WAKEUP_B) | (R12_EINT_EVENT_B) |  \
+	 (R12_CONN_WDT_IRQ_B) | (R12_CCIF0_EVENT_B) | (R12_CCIF1_EVENT_B) |    \
+	 (R12_SSPM2SPM_WAKEUP_B) | (R12_SCP2SPM_WAKEUP_B) |                    \
+	 (R12_ADSP2SPM_WAKEUP_B) | (R12_USB0_CDSC_B) | (R12_USB0_POWERDWN_B) | \
+	 (R12_UART_EVENT_B) | (R12_SYS_TIMER_EVENT_B) |                        \
+	 (R12_EINT_EVENT_SECURE_B) | (R12_AFE_IRQ_MCU_B) |                     \
+	 (R12_SYS_CIRQ_IRQ_B) | (R12_MD_WDT_B) | (R12_AP2AP_PEER_WAKEUP_B) |   \
+	 (R12_CPU_WAKEUP) | (R12_APUSYS_WAKE_HOST_B) | (R12_PCIE_WAKE_B))
 
 #if defined(CFG_MICROTRUST_TEE_SUPPORT)
-#define WAKE_SRC_FOR_IDLE	(__WAKE_SRC_FOR_IDLE_COMMON__)
+#define WAKE_SRC_FOR_IDLE (__WAKE_SRC_FOR_IDLE_COMMON__)
 #else
-#define WAKE_SRC_FOR_IDLE \
-	(__WAKE_SRC_FOR_IDLE_COMMON__ | R12_SEJ_B)
+#define WAKE_SRC_FOR_IDLE (__WAKE_SRC_FOR_IDLE_COMMON__ | R12_SEJ_B)
 #endif
 
 static struct pwr_ctrl idle_spm_pwr = {
@@ -529,7 +512,7 @@ static int determine_event_level(int state_id)
 	if (IS_MT_PLAT_PWR_STATE(state_id, MT_PLAT_PWR_STATE_SYSTEM_VCORE))
 		return MT_LP_SYSPOWER_LEVEL_VCORE0V;
 	else if (IS_MT_PLAT_PWR_STATE(state_id, MT_PLAT_PWR_STATE_SYSTEM_BUS))
-		return  MT_LP_SYSPOWER_LEVEL_BUS26M;
+		return MT_LP_SYSPOWER_LEVEL_BUS26M;
 	else if (IS_MT_PLAT_PWR_STATE(state_id, MT_PLAT_PWR_STATE_SYSTEM_PLL))
 		return MT_LP_SYSPOWER_LEVEL_SYSPLL;
 	else if (IS_MT_PLAT_PWR_STATE(state_id, MT_PLAT_PWR_STATE_SYSTEM_MEM))
@@ -594,7 +577,6 @@ void mt_spm_idle_generic_resume(int state_id, uint32_t ext_opand,
 		MT_LP_SUSPEND_PUBLISH_EVENT(&event);
 	} else
 		MT_LP_PUBLISH_EVENT(&event);
-
 }
 
 int mt_spm_idle_generic_get_spm_lp(struct spm_lp_scen **lp)

@@ -10,7 +10,7 @@
 
 #include <lib/utils_def.h>
 
-#define SCMI_PROTOCOL_VERSION_SENSOR	0x20000U
+#define SCMI_PROTOCOL_VERSION_SENSOR 0x20000U
 
 /*
  * Identifiers of the SCMI SENSOR Protocol commands
@@ -39,7 +39,7 @@ struct scmi_protocol_attributes_p2a_sensor {
 	uint32_t sensor_reg_len;
 };
 
-#define SCMI_SENSOR_NAME_LENGTH_MAX	16U
+#define SCMI_SENSOR_NAME_LENGTH_MAX 16U
 
 struct scmi_sensor_desc {
 	uint32_t id;
@@ -98,26 +98,29 @@ typedef struct {
 	uint32_t (*get_sensor_req)(unsigned int agent_id, unsigned int *addr);
 	int32_t (*sensor_reading_get)(uint32_t agent_id, uint16_t sensor_id,
 				      uint32_t *val);
-	uint32_t (*sensor_description_get)(unsigned int agent_id, uint16_t sensor_id,
-					  struct scmi_sensor_desc *desc);
-	uint32_t (*sensor_update_interval)(uint32_t agent_id, uint16_t sensor_id);
+	uint32_t (*sensor_description_get)(unsigned int agent_id,
+					   uint16_t sensor_id,
+					   struct scmi_sensor_desc *desc);
+	uint32_t (*sensor_update_interval)(uint32_t agent_id,
+					   uint16_t sensor_id);
 	uint32_t (*sensor_state)(uint32_t agent_id, uint16_t sensor_id);
 	uint16_t (*sensor_timestamped)(uint32_t agent_id, uint16_t sensor_id);
 } plat_scmi_sensor_ops_t;
 
-#define REGISTER_SCMI_SENSOR_OPS(_sensor_count, _sensor_max_request, \
-				 _get_sensor_req, _sensor_reading_get, \
-				 _sensor_description_get, _sensor_update_interval, \
-				 _sensor_state, _sensor_timestamped) \
-	const plat_scmi_sensor_ops_t sensor_ops = { \
-		.sensor_count = _sensor_count, \
-		.sensor_max_request = _sensor_max_request, \
-		.get_sensor_req = _get_sensor_req, \
-		.sensor_reading_get = _sensor_reading_get, \
-		.sensor_description_get = _sensor_description_get, \
-		.sensor_update_interval = _sensor_update_interval, \
-		.sensor_state = _sensor_state, \
-		.sensor_timestamped = _sensor_timestamped, \
+#define REGISTER_SCMI_SENSOR_OPS(_sensor_count, _sensor_max_request,     \
+				 _get_sensor_req, _sensor_reading_get,   \
+				 _sensor_description_get,                \
+				 _sensor_update_interval, _sensor_state, \
+				 _sensor_timestamped)                    \
+	const plat_scmi_sensor_ops_t sensor_ops = {                      \
+		.sensor_count = _sensor_count,                           \
+		.sensor_max_request = _sensor_max_request,               \
+		.get_sensor_req = _get_sensor_req,                       \
+		.sensor_reading_get = _sensor_reading_get,               \
+		.sensor_description_get = _sensor_description_get,       \
+		.sensor_update_interval = _sensor_update_interval,       \
+		.sensor_state = _sensor_state,                           \
+		.sensor_timestamped = _sensor_timestamped,               \
 	}
 
 extern const plat_scmi_sensor_ops_t sensor_ops;

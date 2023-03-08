@@ -15,14 +15,14 @@
 #include "mt6363_lowpower_reg.h"
 #include "mt6373_lowpower_reg.h"
 
-#define OP_MODE_MU	0
-#define OP_MODE_LP	1
+#define OP_MODE_MU 0
+#define OP_MODE_LP 1
 
-#define HW_OFF		0
-#define HW_ON		0
-#define HW_LP		1
-#define HW_ONLV		(0x10 | 1)
-#define NORMAL_OP_CFG	0x10
+#define HW_OFF 0
+#define HW_ON 0
+#define HW_LP 1
+#define HW_ONLV (0x10 | 1)
+#define NORMAL_OP_CFG 0x10
 
 enum {
 	RC0 = 0,
@@ -55,8 +55,8 @@ enum {
 	HW13,
 };
 
-#define VOTER_EN_SET	1
-#define VOTER_EN_CLR	2
+#define VOTER_EN_SET 1
+#define VOTER_EN_CLR 2
 
 enum {
 	VOTER_EN_LO_BIT0 = 0,
@@ -90,101 +90,119 @@ enum {
 
 extern struct spmi_device *lowpower_sdev[SPMI_MAX_SLAVE_ID];
 
-#define PMIC_BUCK_SET_LP(_chip, _name, _user, _en, _mode, _cfg) \
-{ \
-	uint8_t val = 0; \
-	struct spmi_device *sdev = lowpower_sdev[_chip##_SLAVE]; \
-	if (sdev && \
-	    !spmi_ext_register_readl(sdev, _chip##_RG_BUCK_##_name##_HW0_OP_CFG_ADDR, &val, 1) && \
-	    !(val & NORMAL_OP_CFG)) {\
-		if ((_cfg) == HW_ONLV) { \
-			pmic_spmi_update_bits(sdev, \
-					      _chip##_RG_BUCK_##_name##_ONLV_EN_ADDR, \
-					      (1 << _chip##_RG_BUCK_##_name##_ONLV_EN_SHIFT), \
-					      (1 << _chip##_RG_BUCK_##_name##_ONLV_EN_SHIFT)); \
-		} else if ((_cfg) == HW_LP) { \
-			pmic_spmi_update_bits(sdev, \
-					      _chip##_RG_BUCK_##_name##_ONLV_EN_ADDR, \
-					      (1 << _chip##_RG_BUCK_##_name##_ONLV_EN_SHIFT), \
-					      0); \
-		} \
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_BUCK_##_name##_##_user##_OP_CFG_ADDR, \
-				      1 << (_user), \
-				      ((_cfg) & 0x1) ? 1 << (_user) : 0); \
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_BUCK_##_name##_##_user##_OP_MODE_ADDR, \
-				      1 << (_user), \
-				      (_mode) ? 1 << (_user) : 0); \
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_BUCK_##_name##_##_user##_OP_EN_ADDR, \
-				      1 << (_user), \
-				      (_en) ? 1 << (_user) : 0); \
-	} \
-}
+#define PMIC_BUCK_SET_LP(_chip, _name, _user, _en, _mode, _cfg)                        \
+	{                                                                              \
+		uint8_t val = 0;                                                       \
+		struct spmi_device *sdev = lowpower_sdev[_chip##_SLAVE];               \
+		if (sdev &&                                                            \
+		    !spmi_ext_register_readl(                                          \
+			    sdev, _chip##_RG_BUCK_##_name##_HW0_OP_CFG_ADDR,           \
+			    &val, 1) &&                                                \
+		    !(val & NORMAL_OP_CFG)) {                                          \
+			if ((_cfg) == HW_ONLV) {                                       \
+				pmic_spmi_update_bits(                                 \
+					sdev,                                          \
+					_chip##_RG_BUCK_##_name##_ONLV_EN_ADDR,        \
+					(1                                             \
+					 << _chip##_RG_BUCK_##_name##_ONLV_EN_SHIFT),  \
+					(1                                             \
+					 << _chip##_RG_BUCK_##_name##_ONLV_EN_SHIFT)); \
+			} else if ((_cfg) == HW_LP) {                                  \
+				pmic_spmi_update_bits(                                 \
+					sdev,                                          \
+					_chip##_RG_BUCK_##_name##_ONLV_EN_ADDR,        \
+					(1                                             \
+					 << _chip##_RG_BUCK_##_name##_ONLV_EN_SHIFT),  \
+					0);                                            \
+			}                                                              \
+			pmic_spmi_update_bits(                                         \
+				sdev,                                                  \
+				_chip##_RG_BUCK_##_name##_##_user##_OP_CFG_ADDR,       \
+				1 << (_user),                                          \
+				((_cfg) & 0x1) ? 1 << (_user) : 0);                    \
+			pmic_spmi_update_bits(                                         \
+				sdev,                                                  \
+				_chip##_RG_BUCK_##_name##_##_user##_OP_MODE_ADDR,      \
+				1 << (_user), (_mode) ? 1 << (_user) : 0);             \
+			pmic_spmi_update_bits(                                         \
+				sdev,                                                  \
+				_chip##_RG_BUCK_##_name##_##_user##_OP_EN_ADDR,        \
+				1 << (_user), (_en) ? 1 << (_user) : 0);               \
+		}                                                                      \
+	}
 
-#define PMIC_LDO_SET_LP(_chip, _name, _user, _en, _mode, _cfg) \
-{ \
-	uint8_t val = 0; \
-	struct spmi_device *sdev = lowpower_sdev[_chip##_SLAVE]; \
-	if (sdev && \
-	    !spmi_ext_register_readl(sdev, _chip##_RG_LDO_##_name##_HW0_OP_CFG_ADDR, &val, 1) && \
-	    !(val & NORMAL_OP_CFG)) {\
-		if ((_cfg) == HW_ONLV) { \
-			pmic_spmi_update_bits(sdev, \
-					      _chip##_RG_LDO_##_name##_ONLV_EN_ADDR, \
-					      (1 << _chip##_RG_LDO_##_name##_ONLV_EN_SHIFT), \
-					      (1 << _chip##_RG_LDO_##_name##_ONLV_EN_SHIFT)); \
-		} else { \
-			pmic_spmi_update_bits(sdev, \
-					      _chip##_RG_LDO_##_name##_ONLV_EN_ADDR, \
-					      (1 << _chip##_RG_LDO_##_name##_ONLV_EN_SHIFT), \
-					      0); \
-		} \
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_LDO_##_name##_##_user##_OP_CFG_ADDR, \
-				      1 << (_user), \
-				      ((_cfg) & 0x1) ? 1 << (_user) : 0); \
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_LDO_##_name##_##_user##_OP_MODE_ADDR, \
-				      1 << (_user), \
-				      (_mode) ? 1 << (_user) : 0); \
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_LDO_##_name##_##_user##_OP_EN_ADDR, \
-				      1 << (_user), \
-				      (_en) ? 1 << (_user) : 0); \
-	} \
-}
+#define PMIC_LDO_SET_LP(_chip, _name, _user, _en, _mode, _cfg)                        \
+	{                                                                             \
+		uint8_t val = 0;                                                      \
+		struct spmi_device *sdev = lowpower_sdev[_chip##_SLAVE];              \
+		if (sdev &&                                                           \
+		    !spmi_ext_register_readl(                                         \
+			    sdev, _chip##_RG_LDO_##_name##_HW0_OP_CFG_ADDR,           \
+			    &val, 1) &&                                               \
+		    !(val & NORMAL_OP_CFG)) {                                         \
+			if ((_cfg) == HW_ONLV) {                                      \
+				pmic_spmi_update_bits(                                \
+					sdev,                                         \
+					_chip##_RG_LDO_##_name##_ONLV_EN_ADDR,        \
+					(1                                            \
+					 << _chip##_RG_LDO_##_name##_ONLV_EN_SHIFT),  \
+					(1                                            \
+					 << _chip##_RG_LDO_##_name##_ONLV_EN_SHIFT)); \
+			} else {                                                      \
+				pmic_spmi_update_bits(                                \
+					sdev,                                         \
+					_chip##_RG_LDO_##_name##_ONLV_EN_ADDR,        \
+					(1                                            \
+					 << _chip##_RG_LDO_##_name##_ONLV_EN_SHIFT),  \
+					0);                                           \
+			}                                                             \
+			pmic_spmi_update_bits(                                        \
+				sdev,                                                 \
+				_chip##_RG_LDO_##_name##_##_user##_OP_CFG_ADDR,       \
+				1 << (_user),                                         \
+				((_cfg) & 0x1) ? 1 << (_user) : 0);                   \
+			pmic_spmi_update_bits(                                        \
+				sdev,                                                 \
+				_chip##_RG_LDO_##_name##_##_user##_OP_MODE_ADDR,      \
+				1 << (_user), (_mode) ? 1 << (_user) : 0);            \
+			pmic_spmi_update_bits(                                        \
+				sdev,                                                 \
+				_chip##_RG_LDO_##_name##_##_user##_OP_EN_ADDR,        \
+				1 << (_user), (_en) ? 1 << (_user) : 0);              \
+		}                                                                     \
+	}
 
-#define PMIC_SLVID_BUCK_SET_LP(_chip, _slvid, _name, _user, _en, _mode, _cfg) \
-{ \
-	struct spmi_device *sdev = lowpower_sdev[_chip##_##_slvid##_SLAVE]; \
-	if (sdev) {\
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_BUCK_##_name##_##_user##_OP_CFG_ADDR, \
-				      1 << (_user), \
-				      (_cfg) ? 1 << (_user) : 0); \
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_BUCK_##_name##_##_user##_OP_MODE_ADDR, \
-				      1 << (_user), \
-				      (_mode) ? 1 << (_user) : 0); \
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_BUCK_##_name##_##_user##_OP_EN_ADDR, \
-				      1 << (_user), \
-				      (_en) ? 1 << (_user) : 0); \
-	} \
-}
+#define PMIC_SLVID_BUCK_SET_LP(_chip, _slvid, _name, _user, _en, _mode, _cfg)     \
+	{                                                                         \
+		struct spmi_device *sdev =                                        \
+			lowpower_sdev[_chip##_##_slvid##_SLAVE];                  \
+		if (sdev) {                                                       \
+			pmic_spmi_update_bits(                                    \
+				sdev,                                             \
+				_chip##_RG_BUCK_##_name##_##_user##_OP_CFG_ADDR,  \
+				1 << (_user), (_cfg) ? 1 << (_user) : 0);         \
+			pmic_spmi_update_bits(                                    \
+				sdev,                                             \
+				_chip##_RG_BUCK_##_name##_##_user##_OP_MODE_ADDR, \
+				1 << (_user), (_mode) ? 1 << (_user) : 0);        \
+			pmic_spmi_update_bits(                                    \
+				sdev,                                             \
+				_chip##_RG_BUCK_##_name##_##_user##_OP_EN_ADDR,   \
+				1 << (_user), (_en) ? 1 << (_user) : 0);          \
+		}                                                                 \
+	}
 
-#define PMIC_BUCK_VOTER_EN(_chip, _name, _user, _cfg) \
-{ \
-	struct spmi_device *sdev = lowpower_sdev[_chip##_SLAVE]; \
-	if (sdev) {\
-		pmic_spmi_update_bits(sdev, \
-				      _chip##_RG_BUCK_##_name##_##_user##_ADDR + (_cfg), \
-				      1 << (_user), \
-				      1 << (_user)); \
-	} \
-}
+#define PMIC_BUCK_VOTER_EN(_chip, _name, _user, _cfg)                      \
+	{                                                                  \
+		struct spmi_device *sdev = lowpower_sdev[_chip##_SLAVE];   \
+		if (sdev) {                                                \
+			pmic_spmi_update_bits(                             \
+				sdev,                                      \
+				_chip##_RG_BUCK_##_name##_##_user##_ADDR + \
+					(_cfg),                            \
+				1 << (_user), 1 << (_user));               \
+		}                                                          \
+	}
 
 static inline int pmic_spmi_update_bits(struct spmi_device *sdev, uint16_t reg,
 					uint8_t mask, uint8_t val)

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,14 +8,14 @@
 #include <errno.h>
 #include <stdint.h>
 
+#include <plat/common/common_def.h>
+
 #include <cca_attestation.h>
 #include <common/debug.h>
-#include <plat/common/common_def.h>
 #include <psa/error.h>
 
-int plat_rmmd_get_cca_attest_token(uintptr_t buf, size_t *len,
-				   uintptr_t hash, size_t hash_size,
-				   size_t *remaining_len)
+int plat_rmmd_get_cca_attest_token(uintptr_t buf, size_t *len, uintptr_t hash,
+				   size_t hash_size, size_t *remaining_len)
 {
 	psa_status_t ret;
 

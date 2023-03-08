@@ -6,34 +6,35 @@
 #include <assert.h>
 #include <errno.h>
 
-#include <drivers/scmi.h>
-#include <lib/mmio.h>
+#include <plat_private.h>
 #include <platform_def.h>
 
-#include <plat_private.h>
+#include <drivers/scmi.h>
+#include <lib/mmio.h>
 #include <scmi_clock.h>
 
-#define MUX_ADDR_INFO			0
-#define MUX_SHIFT_INFO			1
-#define MUX_WIDTH_INFO			2
-#define DIV_ADDR_INFO			3
-#define DIV_SHIFT_INFO			4
-#define DIV_WIDTH_INFO			5
-#define GATE_ADDR_INFO			6
-#define GATE_SHIFT_INFO			7
+#define MUX_ADDR_INFO 0
+#define MUX_SHIFT_INFO 1
+#define MUX_WIDTH_INFO 2
+#define DIV_ADDR_INFO 3
+#define DIV_SHIFT_INFO 4
+#define DIV_WIDTH_INFO 5
+#define GATE_ADDR_INFO 6
+#define GATE_SHIFT_INFO 7
 
 #define DIV_ROUND_UP(n, d) (((n) + (d) - 1) / (d))
 
-#define abs(x) ({						\
-		long ret;					\
-		if (sizeof(x) == sizeof(long)) {		\
-			long __x = (x);				\
-			ret = (__x < 0) ? -__x : __x;		\
-		} else {					\
-			int __x = (x);				\
-			ret = (__x < 0) ? -__x : __x;		\
-		}						\
-		ret;						\
+#define abs(x)                                        \
+	({                                            \
+		long ret;                             \
+		if (sizeof(x) == sizeof(long)) {      \
+			long __x = (x);               \
+			ret = (__x < 0) ? -__x : __x; \
+		} else {                              \
+			int __x = (x);                \
+			ret = (__x < 0) ? -__x : __x; \
+		}                                     \
+		ret;                                  \
 	})
 
 static unsigned long clk_scmi_common_get_parent_rate(rk_scmi_clock_t *clock,
@@ -45,8 +46,9 @@ static unsigned long clk_scmi_common_get_parent_rate(rk_scmi_clock_t *clock,
 		p_clock = rockchip_scmi_get_clock(0, clock->parent_table[id]);
 		if (p_clock == NULL)
 			return 0;
-		if ((p_clock->clk_ops != NULL) && (p_clock->clk_ops->get_rate != NULL))
-			return  p_clock->clk_ops->get_rate(p_clock);
+		if ((p_clock->clk_ops != NULL) &&
+		    (p_clock->clk_ops->get_rate != NULL))
+			return p_clock->clk_ops->get_rate(p_clock);
 		else
 			return 0;
 	} else {
@@ -74,8 +76,8 @@ int clk_scmi_common_set_rate(rk_scmi_clock_t *clock, unsigned long rate)
 	unsigned long parent_rate, now, best_rate = 0;
 	int i = 0, sel_mask, div_mask, best_sel = 0, best_div = 0, div;
 
-	if ((rate == 0) ||
-	    (clock->info[MUX_WIDTH_INFO] == 0 && clock->info[DIV_WIDTH_INFO] == 0))
+	if ((rate == 0) || (clock->info[MUX_WIDTH_INFO] == 0 &&
+			    clock->info[DIV_WIDTH_INFO] == 0))
 		return SCMI_INVALID_PARAMETERS;
 
 	sel_mask = BIT(clock->info[MUX_WIDTH_INFO]) - 1;

@@ -10,7 +10,6 @@
 #include <common/debug.h>
 #include <common/runtime_svc.h>
 #include <lib/mmio.h>
-
 #include <stm32mp2_smc.h>
 #include <stm32mp_svc_setup.h>
 
@@ -20,9 +19,8 @@
  * Platform-level Standard Service SIP SMC handler. This handler will dispatch
  * the SMC to the correct feature handler.
  */
-void plat_svc_smc_handler(uint32_t smc_fid, u_register_t x1,
-			  u_register_t x2, u_register_t x3,
-			  u_register_t x4, uint32_t *ret1,
+void plat_svc_smc_handler(uint32_t smc_fid, u_register_t x1, u_register_t x2,
+			  u_register_t x3, u_register_t x4, uint32_t *ret1,
 			  uint32_t *ret2, bool *ret2_enabled,
 			  u_register_t flags)
 {

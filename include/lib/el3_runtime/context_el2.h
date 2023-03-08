@@ -147,7 +147,6 @@ typedef struct el2_brbe_regs {
 } el2_brbe_regs_t;
 
 typedef struct el2_sysregs {
-
 	el2_common_regs_t common;
 
 #if ENABLE_FEAT_MTE2
@@ -228,176 +227,169 @@ typedef struct el2_sysregs {
  * Macros to access members related to individual features of the el2_sysregs_t
  * structures.
  */
-#define read_el2_ctx_common(ctx, reg)		(((ctx)->common).reg)
+#define read_el2_ctx_common(ctx, reg) (((ctx)->common).reg)
 
-#define write_el2_ctx_common(ctx, reg, val)	((((ctx)->common).reg)	\
-							= (uint64_t) (val))
+#define write_el2_ctx_common(ctx, reg, val) \
+	((((ctx)->common).reg) = (uint64_t)(val))
 
-#define write_el2_ctx_common_sysreg128(ctx, reg, val)	((((ctx)->common).reg)	\
-							= (sysreg_t) (val))
+#define write_el2_ctx_common_sysreg128(ctx, reg, val) \
+	((((ctx)->common).reg) = (sysreg_t)(val))
 
 #if ENABLE_FEAT_MTE2
-#define read_el2_ctx_mte2(ctx, reg)		(((ctx)->mte2).reg)
-#define write_el2_ctx_mte2(ctx, reg, val)	((((ctx)->mte2).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_mte2(ctx, reg) (((ctx)->mte2).reg)
+#define write_el2_ctx_mte2(ctx, reg, val) \
+	((((ctx)->mte2).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_mte2(ctx, reg)		ULL(0)
+#define read_el2_ctx_mte2(ctx, reg) ULL(0)
 #define write_el2_ctx_mte2(ctx, reg, val)
 #endif /* ENABLE_FEAT_MTE2 */
 
 #if ENABLE_FEAT_FGT
-#define read_el2_ctx_fgt(ctx, reg)		(((ctx)->fgt).reg)
-#define write_el2_ctx_fgt(ctx, reg, val)	((((ctx)->fgt).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_fgt(ctx, reg) (((ctx)->fgt).reg)
+#define write_el2_ctx_fgt(ctx, reg, val) ((((ctx)->fgt).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_fgt(ctx, reg)		ULL(0)
+#define read_el2_ctx_fgt(ctx, reg) ULL(0)
 #define write_el2_ctx_fgt(ctx, reg, val)
 #endif /* ENABLE_FEAT_FGT */
 
 #if ENABLE_FEAT_FGT2
-#define read_el2_ctx_fgt2(ctx, reg)		(((ctx)->fgt2).reg)
-#define write_el2_ctx_fgt2(ctx, reg, val)	((((ctx)->fgt2).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_fgt2(ctx, reg) (((ctx)->fgt2).reg)
+#define write_el2_ctx_fgt2(ctx, reg, val) \
+	((((ctx)->fgt2).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_fgt2(ctx, reg)		ULL(0)
+#define read_el2_ctx_fgt2(ctx, reg) ULL(0)
 #define write_el2_ctx_fgt2(ctx, reg, val)
 #endif /* ENABLE_FEAT_FGT */
 
 #if ENABLE_FEAT_ECV
-#define read_el2_ctx_ecv(ctx, reg)		(((ctx)->ecv).reg)
-#define write_el2_ctx_ecv(ctx, reg, val)	((((ctx)->ecv).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_ecv(ctx, reg) (((ctx)->ecv).reg)
+#define write_el2_ctx_ecv(ctx, reg, val) ((((ctx)->ecv).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_ecv(ctx, reg)		ULL(0)
+#define read_el2_ctx_ecv(ctx, reg) ULL(0)
 #define write_el2_ctx_ecv(ctx, reg, val)
 #endif /* ENABLE_FEAT_ECV */
 
 #if ENABLE_FEAT_VHE
-#define read_el2_ctx_vhe(ctx, reg)		(((ctx)->vhe).reg)
-#define write_el2_ctx_vhe(ctx, reg, val)	((((ctx)->vhe).reg)	\
-							= (uint64_t) (val))
-#define write_el2_ctx_vhe_sysreg128(ctx, reg, val)	((((ctx)->vhe).reg)	\
-							= (sysreg_t) (val))
+#define read_el2_ctx_vhe(ctx, reg) (((ctx)->vhe).reg)
+#define write_el2_ctx_vhe(ctx, reg, val) ((((ctx)->vhe).reg) = (uint64_t)(val))
+#define write_el2_ctx_vhe_sysreg128(ctx, reg, val) \
+	((((ctx)->vhe).reg) = (sysreg_t)(val))
 #else
-#define read_el2_ctx_vhe(ctx, reg)		ULL(0)
+#define read_el2_ctx_vhe(ctx, reg) ULL(0)
 #define write_el2_ctx_vhe(ctx, reg, val)
 #define write_el2_ctx_vhe_sysreg128(ctx, reg, val)
 #endif /* ENABLE_FEAT_VHE */
 
 #if ENABLE_FEAT_RAS
-#define read_el2_ctx_ras(ctx, reg)		(((ctx)->ras).reg)
-#define write_el2_ctx_ras(ctx, reg, val)	((((ctx)->ras).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_ras(ctx, reg) (((ctx)->ras).reg)
+#define write_el2_ctx_ras(ctx, reg, val) ((((ctx)->ras).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_ras(ctx, reg)		ULL(0)
+#define read_el2_ctx_ras(ctx, reg) ULL(0)
 #define write_el2_ctx_ras(ctx, reg, val)
 #endif /* ENABLE_FEAT_RAS */
 
 #if CTX_INCLUDE_NEVE_REGS
-#define read_el2_ctx_neve(ctx, reg)		(((ctx)->neve).reg)
-#define write_el2_ctx_neve(ctx, reg, val)	((((ctx)->neve).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_neve(ctx, reg) (((ctx)->neve).reg)
+#define write_el2_ctx_neve(ctx, reg, val) \
+	((((ctx)->neve).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_neve(ctx, reg)		ULL(0)
+#define read_el2_ctx_neve(ctx, reg) ULL(0)
 #define write_el2_ctx_neve(ctx, reg, val)
 #endif /* CTX_INCLUDE_NEVE_REGS */
 
 #if ENABLE_TRF_FOR_NS
-#define read_el2_ctx_trf(ctx, reg)		(((ctx)->trf).reg)
-#define write_el2_ctx_trf(ctx, reg, val)	((((ctx)->trf).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_trf(ctx, reg) (((ctx)->trf).reg)
+#define write_el2_ctx_trf(ctx, reg, val) ((((ctx)->trf).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_trf(ctx, reg)		ULL(0)
+#define read_el2_ctx_trf(ctx, reg) ULL(0)
 #define write_el2_ctx_trf(ctx, reg, val)
 #endif /* ENABLE_TRF_FOR_NS */
 
 #if ENABLE_FEAT_CSV2_2
-#define read_el2_ctx_csv2_2(ctx, reg)		(((ctx)->csv2).reg)
-#define write_el2_ctx_csv2_2(ctx, reg, val)	((((ctx)->csv2).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_csv2_2(ctx, reg) (((ctx)->csv2).reg)
+#define write_el2_ctx_csv2_2(ctx, reg, val) \
+	((((ctx)->csv2).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_csv2_2(ctx, reg)		ULL(0)
+#define read_el2_ctx_csv2_2(ctx, reg) ULL(0)
 #define write_el2_ctx_csv2_2(ctx, reg, val)
 #endif /* ENABLE_FEAT_CSV2_2 */
 
 #if ENABLE_FEAT_HCX
-#define read_el2_ctx_hcx(ctx, reg)		(((ctx)->hcx).reg)
-#define write_el2_ctx_hcx(ctx, reg, val)	((((ctx)->hcx).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_hcx(ctx, reg) (((ctx)->hcx).reg)
+#define write_el2_ctx_hcx(ctx, reg, val) ((((ctx)->hcx).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_hcx(ctx, reg)		ULL(0)
+#define read_el2_ctx_hcx(ctx, reg) ULL(0)
 #define write_el2_ctx_hcx(ctx, reg, val)
 #endif /* ENABLE_FEAT_HCX */
 
 #if ENABLE_FEAT_TCR2
-#define read_el2_ctx_tcr2(ctx, reg)		(((ctx)->tcr2).reg)
-#define write_el2_ctx_tcr2(ctx, reg, val)	((((ctx)->tcr2).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_tcr2(ctx, reg) (((ctx)->tcr2).reg)
+#define write_el2_ctx_tcr2(ctx, reg, val) \
+	((((ctx)->tcr2).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_tcr2(ctx, reg)		ULL(0)
+#define read_el2_ctx_tcr2(ctx, reg) ULL(0)
 #define write_el2_ctx_tcr2(ctx, reg, val)
 #endif /* ENABLE_FEAT_TCR2 */
 
 #if (ENABLE_FEAT_S1POE || ENABLE_FEAT_S2POE)
-#define read_el2_ctx_sxpoe(ctx, reg)		(((ctx)->sxpoe).reg)
-#define write_el2_ctx_sxpoe(ctx, reg, val)	((((ctx)->sxpoe).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_sxpoe(ctx, reg) (((ctx)->sxpoe).reg)
+#define write_el2_ctx_sxpoe(ctx, reg, val) \
+	((((ctx)->sxpoe).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_sxpoe(ctx, reg)		ULL(0)
+#define read_el2_ctx_sxpoe(ctx, reg) ULL(0)
 #define write_el2_ctx_sxpoe(ctx, reg, val)
 #endif /*(ENABLE_FEAT_S1POE || ENABLE_FEAT_S2POE) */
 
 #if (ENABLE_FEAT_S1PIE || ENABLE_FEAT_S2PIE)
-#define read_el2_ctx_sxpie(ctx, reg)		(((ctx)->sxpie).reg)
-#define write_el2_ctx_sxpie(ctx, reg, val)	((((ctx)->sxpie).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_sxpie(ctx, reg) (((ctx)->sxpie).reg)
+#define write_el2_ctx_sxpie(ctx, reg, val) \
+	((((ctx)->sxpie).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_sxpie(ctx, reg)		ULL(0)
+#define read_el2_ctx_sxpie(ctx, reg) ULL(0)
 #define write_el2_ctx_sxpie(ctx, reg, val)
 #endif /*(ENABLE_FEAT_S1PIE || ENABLE_FEAT_S2PIE) */
 
 #if ENABLE_FEAT_S2PIE
-#define read_el2_ctx_s2pie(ctx, reg)		(((ctx)->s2pie).reg)
-#define write_el2_ctx_s2pie(ctx, reg, val)	((((ctx)->s2pie).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_s2pie(ctx, reg) (((ctx)->s2pie).reg)
+#define write_el2_ctx_s2pie(ctx, reg, val) \
+	((((ctx)->s2pie).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_s2pie(ctx, reg)		ULL(0)
+#define read_el2_ctx_s2pie(ctx, reg) ULL(0)
 #define write_el2_ctx_s2pie(ctx, reg, val)
 #endif /* ENABLE_FEAT_S2PIE */
 
 #if ENABLE_FEAT_GCS
-#define read_el2_ctx_gcs(ctx, reg)		(((ctx)->gcs).reg)
-#define write_el2_ctx_gcs(ctx, reg, val)	((((ctx)->gcs).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_gcs(ctx, reg) (((ctx)->gcs).reg)
+#define write_el2_ctx_gcs(ctx, reg, val) ((((ctx)->gcs).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_gcs(ctx, reg)		ULL(0)
+#define read_el2_ctx_gcs(ctx, reg) ULL(0)
 #define write_el2_ctx_gcs(ctx, reg, val)
 #endif /* ENABLE_FEAT_GCS */
 
 #if CTX_INCLUDE_MPAM_REGS
-#define read_el2_ctx_mpam(ctx, reg)		(((ctx)->mpam).reg)
-#define write_el2_ctx_mpam(ctx, reg, val)	((((ctx)->mpam).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_mpam(ctx, reg) (((ctx)->mpam).reg)
+#define write_el2_ctx_mpam(ctx, reg, val) \
+	((((ctx)->mpam).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_mpam(ctx, reg)		ULL(0)
+#define read_el2_ctx_mpam(ctx, reg) ULL(0)
 #define write_el2_ctx_mpam(ctx, reg, val)
 #endif /* CTX_INCLUDE_MPAM_REGS */
 
 #if ENABLE_FEAT_SCTLR2
-#define read_el2_ctx_sctlr2(ctx, reg)		(((ctx)->sctlr2).reg)
-#define write_el2_ctx_sctlr2(ctx, reg, val)	((((ctx)->sctlr2).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_sctlr2(ctx, reg) (((ctx)->sctlr2).reg)
+#define write_el2_ctx_sctlr2(ctx, reg, val) \
+	((((ctx)->sctlr2).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_sctlr2(ctx, reg)		ULL(0)
+#define read_el2_ctx_sctlr2(ctx, reg) ULL(0)
 #define write_el2_ctx_sctlr2(ctx, reg, val)
 #endif /* ENABLE_FEAT_SCTLR2 */
 
 #if ENABLE_BRBE_FOR_NS
-#define read_el2_ctx_brbe(ctx, reg)		(((ctx)->brbe).reg)
-#define write_el2_ctx_brbe(ctx, reg, val)	((((ctx)->brbe).reg)	\
-							= (uint64_t) (val))
+#define read_el2_ctx_brbe(ctx, reg) (((ctx)->brbe).reg)
+#define write_el2_ctx_brbe(ctx, reg, val) \
+	((((ctx)->brbe).reg) = (uint64_t)(val))
 #else
-#define read_el2_ctx_brbe(ctx, reg)		ULL(0)
+#define read_el2_ctx_brbe(ctx, reg) ULL(0)
 #define write_el2_ctx_brbe(ctx, reg, val)
 #endif /* ENABLE_BRBE_FOR_NS */
 

@@ -3,16 +3,16 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
+#include <plat_fdt.h>
+#include <plat_xfer_list.h>
+#include <platform_def.h>
+
 #include <common/debug.h>
 #include <common/fdt_fixup.h>
 #include <common/fdt_wrappers.h>
 #include <libfdt.h>
-#include <platform_def.h>
 
-#include <plat_fdt.h>
-#include <plat_xfer_list.h>
-
-#define FIT_CONFS_PATH	"/configurations"
+#define FIT_CONFS_PATH "/configurations"
 
 static bool is_fit_image(void *dtb)
 {
@@ -56,7 +56,6 @@ error:
 /* TODO: Reserve TFA memory in DT through custom TL entry */
 void prepare_dtb(void)
 {
-
 }
 
 uintptr_t plat_retrieve_dt_addr(void)

@@ -10,6 +10,6 @@
 #include <mtk_sip_svc.h>
 
 u_register_t mtk_iommu_handler(u_register_t x1, u_register_t x2,
-			u_register_t x3, u_register_t x4,
-			void *handle, struct smccc_res *smccc_ret);
+			       u_register_t x3, u_register_t x4, void *handle,
+			       struct smccc_res *smccc_ret);
 #endif

@@ -1,14 +1,15 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <assert.h>
-#include <getopt.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include <getopt.h>
 
 /* Suppress OpenSSL engine deprecation warnings */
 #define OPENSSL_SUPPRESS_DEPRECATED
@@ -25,7 +26,7 @@
 #include "key.h"
 #include "sha.h"
 
-#define MAX_FILENAME_LEN		1024
+#define MAX_FILENAME_LEN 1024
 
 cert_key_t *keys;
 unsigned int num_keys;
@@ -248,7 +249,6 @@ static EVP_PKEY *key_load_pkcs11(const char *uri)
 err:
 	ENGINE_free(e);
 	return NULL;
-
 }
 
 unsigned int key_load(cert_key_t *key)
@@ -292,8 +292,8 @@ int key_store(cert_key_t *key)
 		}
 		fp = fopen(key->fn, "w");
 		if (fp) {
-			PEM_write_PrivateKey(fp, key->key,
-					NULL, NULL, 0, NULL, NULL);
+			PEM_write_PrivateKey(fp, key->key, NULL, NULL, 0, NULL,
+					     NULL);
 			fclose(fp);
 			return 1;
 		} else {
@@ -316,7 +316,7 @@ int key_init(void)
 #ifdef PDEF_KEYS
 		      + (num_pdef_keys * sizeof(pdef_keys[0]))
 #endif
-		      );
+	);
 
 	if (keys == NULL) {
 		ERROR("%s:%d Failed to allocate memory.\n", __func__, __LINE__);
@@ -326,13 +326,13 @@ int key_init(void)
 	memcpy(&keys[0], &def_keys[0], (num_def_keys * sizeof(def_keys[0])));
 #ifdef PDEF_KEYS
 	memcpy(&keys[num_def_keys], &pdef_keys[0],
-		(num_pdef_keys * sizeof(pdef_keys[0])));
+	       (num_pdef_keys * sizeof(pdef_keys[0])));
 
 	num_keys = num_def_keys + num_pdef_keys;
 #else
 	num_keys = num_def_keys;
 #endif
-		   ;
+	;
 
 	for (i = 0; i < num_keys; i++) {
 		key = &keys[i];
@@ -381,4 +381,3 @@ void key_cleanup(void)
 	}
 	free(keys);
 }
-

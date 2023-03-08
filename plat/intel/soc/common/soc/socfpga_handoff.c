@@ -10,24 +10,25 @@
 
 #include "socfpga_handoff.h"
 
-#define SWAP_UINT32(x) (((x) >> 24) | (((x) & 0x00FF0000) >> 8) |	\
-				(((x) & 0x0000FF00) << 8) | ((x) << 24))
+#define SWAP_UINT32(x)                                                         \
+	(((x) >> 24) | (((x) & 0x00FF0000) >> 8) | (((x) & 0x0000FF00) << 8) | \
+	 ((x) << 24))
 
 int socfpga_get_handoff(handoff *reverse_hoff_ptr)
 {
 	int i;
 	int j;
 	uint32_t *buffer;
-	uint32_t *handoff_ptr = (uint32_t *) PLAT_HANDOFF_OFFSET;
-	uint32_t *reverse_hoff_ptr_dst = (uint32_t *) reverse_hoff_ptr;
+	uint32_t *handoff_ptr = (uint32_t *)PLAT_HANDOFF_OFFSET;
+	uint32_t *reverse_hoff_ptr_dst = (uint32_t *)reverse_hoff_ptr;
 
 	if (sizeof(*handoff_ptr) > sizeof(handoff)) {
 		return -EOVERFLOW;
 	}
 
 	for (j = 0; j < sizeof(handoff) / 4; j++) {
-		memcpy_s((void *) (reverse_hoff_ptr_dst + j), 1,
-			(void *) (handoff_ptr + j), 1);
+		memcpy_s((void *)(reverse_hoff_ptr_dst + j), 1,
+			 (void *)(handoff_ptr + j), 1);
 	}
 
 	buffer = (uint32_t *)reverse_hoff_ptr_dst;
@@ -56,7 +57,8 @@ int socfpga_get_handoff(handoff *reverse_hoff_ptr)
 	}
 
 #if PLATFORM_MODEL == PLAT_SOCFPGA_AGILEX5
-	if (reverse_hoff_ptr->peripheral_pwr_gate_magic != HANDOFF_MAGIC_PERIPHERAL) {
+	if (reverse_hoff_ptr->peripheral_pwr_gate_magic !=
+	    HANDOFF_MAGIC_PERIPHERAL) {
 		return -1;
 	}
 

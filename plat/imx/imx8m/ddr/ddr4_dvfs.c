@@ -4,13 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <dram.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 
-#include <dram.h>
-
-void ddr4_mr_write(uint32_t mr, uint32_t data, uint32_t mr_type,
-	uint32_t rank, uint32_t dram_type)
+void ddr4_mr_write(uint32_t mr, uint32_t data, uint32_t mr_type, uint32_t rank,
+		   uint32_t dram_type)
 {
 	uint32_t val, mr_mirror, data_mirror;
 
@@ -42,22 +41,29 @@ void ddr4_mr_write(uint32_t mr, uint32_t data, uint32_t mr_type,
 	 */
 	val = mmio_read_32(DDRC_DIMMCTL(0));
 	if ((val & 0x2) && (rank == 0x2)) {
-		mr_mirror = (mr & 0x4) | ((mr & 0x1) << 1) | ((mr & 0x2) >> 1); /* BA0, BA1 swap */
+		mr_mirror = (mr & 0x4) | ((mr & 0x1) << 1) |
+			    ((mr & 0x2) >> 1); /* BA0, BA1 swap */
 		if (dram_type == DDRC_DDR4) {
-			data_mirror = (data & 0x1607) | ((data & 0x8) << 1) | ((data & 0x10) >> 1) |
-				((data & 0x20) << 1) | ((data & 0x40) >> 1) | ((data & 0x80) << 1) |
-				((data & 0x100) >> 1) | ((data & 0x800) << 2) | ((data & 0x2000) >> 2) ;
+			data_mirror =
+				(data & 0x1607) | ((data & 0x8) << 1) |
+				((data & 0x10) >> 1) | ((data & 0x20) << 1) |
+				((data & 0x40) >> 1) | ((data & 0x80) << 1) |
+				((data & 0x100) >> 1) | ((data & 0x800) << 2) |
+				((data & 0x2000) >> 2);
 		} else {
-			data_mirror = (data & 0xfe07) | ((data & 0x8) << 1) | ((data & 0x10) >> 1) |
-				 ((data & 0x20) << 1) | ((data & 0x40) >> 1) | ((data & 0x80) << 1) |
-				 ((data & 0x100) >> 1);
+			data_mirror =
+				(data & 0xfe07) | ((data & 0x8) << 1) |
+				((data & 0x10) >> 1) | ((data & 0x20) << 1) |
+				((data & 0x40) >> 1) | ((data & 0x80) << 1) |
+				((data & 0x100) >> 1);
 		}
 	} else {
 		mr_mirror = mr;
 		data_mirror = data;
 	}
 
-	mmio_write_32(DDRC_MRCTRL0(0), mr_type | (mr_mirror << 12) | (rank << 4));
+	mmio_write_32(DDRC_MRCTRL0(0),
+		      mr_type | (mr_mirror << 12) | (rank << 4));
 	mmio_write_32(DDRC_MRCTRL1(0), data_mirror);
 
 	/*
@@ -86,7 +92,8 @@ void dram_cfg_all_mr(struct dram_info *info, uint32_t pstate)
 
 	for (int i = 1; i <= num_rank; i++) {
 		for (int j = 0; j < 6; j++) {
-			ddr4_mr_write(j, info->mr_table[pstate][j], 0, i, dram_type);
+			ddr4_mr_write(j, info->mr_table[pstate][j], 0, i,
+				      dram_type);
 		}
 		ddr4_mr_write(6, info->mr_table[pstate][7], 0, i, dram_type);
 	}

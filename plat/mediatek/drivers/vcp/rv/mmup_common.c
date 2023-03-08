@@ -42,7 +42,8 @@ bool mmup_smc_rstn_set(bool boot_ok)
 
 	/* reset sec setting */
 	mmio_clrbits_32(VCP_R_DYN_SECURE,
-			RESET_NS_SECURE_B_REGION << VCP_NS_SECURE_B_REGION_ENABLE);
+			RESET_NS_SECURE_B_REGION
+				<< VCP_NS_SECURE_B_REGION_ENABLE);
 
 	if (boot_ok)
 		mmio_write_32(VCP_GPR_CORE1_REBOOT, VCP_CORE_REBOOT_OK);
@@ -59,7 +60,8 @@ bool mmup_smc_rstn_clr(void)
 	}
 
 	if ((get_mmup_fw_size() == 0) || get_mmup_l2tcm_offset() == 0) {
-		ERROR("%s: [%s] mmup no enough l2tcm to run !\n", MODULE_TAG, __func__);
+		ERROR("%s: [%s] mmup no enough l2tcm to run !\n", MODULE_TAG,
+		      __func__);
 		return false;
 	}
 
@@ -72,9 +74,11 @@ bool mmup_smc_rstn_clr(void)
 	mmio_setbits_32(VCP_R_SEC_CTRL_2, CORE1_SEC_BIT_SEL);
 
 	/* l2tcm offset*/
-	mmio_setbits_32(VCP_R_SEC_CTRL, VCP_OFFSET_ENABLE_P | VCP_OFFSET_ENABLE_B);
+	mmio_setbits_32(VCP_R_SEC_CTRL,
+			VCP_OFFSET_ENABLE_P | VCP_OFFSET_ENABLE_B);
 	mmio_write_32(R_L2TCM_OFFSET_RANGE_0_LOW, 0x0);
-	mmio_write_32(R_L2TCM_OFFSET_RANGE_0_HIGH, round_up(get_mmup_fw_size(), PAGE_SIZE));
+	mmio_write_32(R_L2TCM_OFFSET_RANGE_0_HIGH,
+		      round_up(get_mmup_fw_size(), PAGE_SIZE));
 	mmio_write_32(R_L2TCM_OFFSET, get_mmup_l2tcm_offset());
 
 	/* start vcp-mmup */

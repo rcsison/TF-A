@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include "scmi_clock.h"
+
 #include <drivers/scmi-msg.h>
 #include <drivers/scmi.h>
-
-#include "scmi_clock.h"
 
 #pragma weak rockchip_scmi_clock_count
 #pragma weak rockchip_scmi_get_clock
@@ -40,10 +40,8 @@ const char *plat_scmi_clock_get_name(unsigned int agent_id,
 	return clock->name;
 }
 
-int32_t plat_scmi_clock_rates_array(unsigned int agent_id,
-				    unsigned int scmi_id,
-				    unsigned long *rates,
-				    size_t *nb_elts,
+int32_t plat_scmi_clock_rates_array(unsigned int agent_id, unsigned int scmi_id,
+				    unsigned long *rates, size_t *nb_elts,
 				    uint32_t start_idx)
 {
 	uint32_t i;
@@ -100,8 +98,7 @@ unsigned long plat_scmi_clock_get_rate(unsigned int agent_id,
 	return rate;
 }
 
-int32_t plat_scmi_clock_set_rate(unsigned int agent_id,
-				 unsigned int scmi_id,
+int32_t plat_scmi_clock_set_rate(unsigned int agent_id, unsigned int scmi_id,
 				 unsigned long rate)
 {
 	rk_scmi_clock_t *clock;
@@ -122,8 +119,7 @@ int32_t plat_scmi_clock_set_rate(unsigned int agent_id,
 	return status;
 }
 
-int32_t plat_scmi_clock_get_state(unsigned int agent_id,
-				  unsigned int scmi_id)
+int32_t plat_scmi_clock_get_state(unsigned int agent_id, unsigned int scmi_id)
 {
 	rk_scmi_clock_t *clock;
 
@@ -134,8 +130,7 @@ int32_t plat_scmi_clock_get_state(unsigned int agent_id,
 	return clock->enable;
 }
 
-int32_t plat_scmi_clock_set_state(unsigned int agent_id,
-				  unsigned int scmi_id,
+int32_t plat_scmi_clock_set_state(unsigned int agent_id, unsigned int scmi_id,
 				  bool enable_not_disable)
 {
 	rk_scmi_clock_t *clock;

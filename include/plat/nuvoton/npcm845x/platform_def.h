@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * Copyright (c) 2017-2023 Nuvoton Technology Corp.
  *
@@ -9,6 +9,9 @@
 #ifndef PLATFORM_DEF_H
 #define PLATFORM_DEF_H
 
+#include <plat/arm/common/smccc_def.h>
+#include <plat/common/common_def.h>
+
 #include <arch.h>
 #include <common/interrupt_props.h>
 #include <common/tbbr/tbbr_img_def.h>
@@ -16,8 +19,6 @@
 #include <lib/utils_def.h>
 #include <lib/xlat_tables/xlat_tables_defs.h>
 #include <npcm845x_arm_def.h>
-#include <plat/arm/common/smccc_def.h>
-#include <plat/common/common_def.h>
 
 #define VALUE_TO_STRING(x) #x
 #define VALUE(x) VALUE_TO_STRING(x)
@@ -116,7 +117,7 @@
 
 #if RESET_TO_BL31
 /* Size of Trusted SRAM - the first 4KB of shared memory */
-#define PLAT_ARM_MAX_BL31_SIZE                                                 \
+#define PLAT_ARM_MAX_BL31_SIZE \
 	(PLAT_ARM_TRUSTED_SRAM_SIZE - ARM_SHARED_RAM_SIZE)
 #else
 /*
@@ -124,7 +125,7 @@
  * is calculated using the current BL31 PROGBITS debug size plus the sizes
  * of BL2 and BL1-RW
  */
-#define PLAT_ARM_MAX_BL31_SIZE                                                 \
+#define PLAT_ARM_MAX_BL31_SIZE \
 	(PLAT_ARM_TRUSTED_SRAM_SIZE - ARM_SHARED_RAM_SIZE)
 #endif /* RESET_TO_BL31 */
 /*
@@ -156,12 +157,12 @@
 #define PLAT_REG_SIZE NPCM845x_REG_SIZE
 
 /* MMU entry for internal (register) space access */
-#define MAP_DEVICE0                                                            \
-	MAP_REGION_FLAT(PLAT_REG_BASE, PLAT_REG_SIZE,                         \
+#define MAP_DEVICE0                                   \
+	MAP_REGION_FLAT(PLAT_REG_BASE, PLAT_REG_SIZE, \
 			MT_DEVICE | MT_RW | MT_SECURE)
 
-#define MAP_DEVICE1                                                            \
-	MAP_REGION_FLAT(DEVICE1_BASE, DEVICE1_SIZE,                            \
+#define MAP_DEVICE1                                 \
+	MAP_REGION_FLAT(DEVICE1_BASE, DEVICE1_SIZE, \
 			MT_DEVICE | MT_RW | MT_SECURE)
 
 /*
@@ -172,24 +173,24 @@
 #define PLAT_ARM_GICD_BASE BASE_GICD_BASE
 #define PLAT_ARM_GICC_BASE BASE_GICC_BASE
 
-#define PLAT_ARM_G1S_IRQ_PROPS(grp)                                            \
-	INTR_PROP_DESC(ARM_IRQ_SEC_PHY_TIMER, GIC_HIGHEST_SEC_PRIORITY, grp,   \
-		       GIC_INTR_CFG_LEVEL),                                    \
-		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_0, GIC_HIGHEST_SEC_PRIORITY,    \
-			       grp, GIC_INTR_CFG_EDGE),                        \
-		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_1, GIC_HIGHEST_SEC_PRIORITY,    \
-			       grp, GIC_INTR_CFG_EDGE),                        \
-		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_2, GIC_HIGHEST_SEC_PRIORITY,    \
-			       grp, GIC_INTR_CFG_EDGE),                        \
-		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_3, GIC_HIGHEST_SEC_PRIORITY,    \
-			       grp, GIC_INTR_CFG_EDGE),                        \
-		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_4, GIC_HIGHEST_SEC_PRIORITY,    \
-			       grp, GIC_INTR_CFG_EDGE),                        \
-		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_5, GIC_HIGHEST_SEC_PRIORITY,    \
-			       grp, GIC_INTR_CFG_EDGE),                        \
-		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_6, GIC_HIGHEST_SEC_PRIORITY,    \
-			       grp, GIC_INTR_CFG_EDGE),                        \
-		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_7, GIC_HIGHEST_SEC_PRIORITY,    \
+#define PLAT_ARM_G1S_IRQ_PROPS(grp)                                          \
+	INTR_PROP_DESC(ARM_IRQ_SEC_PHY_TIMER, GIC_HIGHEST_SEC_PRIORITY, grp, \
+		       GIC_INTR_CFG_LEVEL),                                  \
+		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_0, GIC_HIGHEST_SEC_PRIORITY,  \
+			       grp, GIC_INTR_CFG_EDGE),                      \
+		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_1, GIC_HIGHEST_SEC_PRIORITY,  \
+			       grp, GIC_INTR_CFG_EDGE),                      \
+		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_2, GIC_HIGHEST_SEC_PRIORITY,  \
+			       grp, GIC_INTR_CFG_EDGE),                      \
+		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_3, GIC_HIGHEST_SEC_PRIORITY,  \
+			       grp, GIC_INTR_CFG_EDGE),                      \
+		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_4, GIC_HIGHEST_SEC_PRIORITY,  \
+			       grp, GIC_INTR_CFG_EDGE),                      \
+		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_5, GIC_HIGHEST_SEC_PRIORITY,  \
+			       grp, GIC_INTR_CFG_EDGE),                      \
+		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_6, GIC_HIGHEST_SEC_PRIORITY,  \
+			       grp, GIC_INTR_CFG_EDGE),                      \
+		INTR_PROP_DESC(ARM_IRQ_SEC_SGI_7, GIC_HIGHEST_SEC_PRIORITY,  \
 			       grp, GIC_INTR_CFG_EDGE)
 
 #define PLAT_ARM_G0_IRQ_PROPS(grp)
@@ -268,21 +269,21 @@
 #define PLAT_NPCM_TM_ENTRYPOINT_SIZE ULL(8)
 
 /* Hold entries for each CPU. */
-#define PLAT_NPCM_TM_HOLD_BASE                                                 \
+#define PLAT_NPCM_TM_HOLD_BASE \
 	(PLAT_NPCM_TM_ENTRYPOINT + PLAT_NPCM_TM_ENTRYPOINT_SIZE)
 #define PLAT_NPCM_TM_HOLD_ENTRY_SIZE ULL(8)
-#define PLAT_NPCM_TM_HOLD_SIZE                                                 \
+#define PLAT_NPCM_TM_HOLD_SIZE \
 	(PLAT_NPCM_TM_HOLD_ENTRY_SIZE * PLATFORM_CORE_COUNT)
-#define PLAT_NPCM_TRUSTED_NOTIFICATION_BASE                                    \
+#define PLAT_NPCM_TRUSTED_NOTIFICATION_BASE \
 	(PLAT_NPCM_TM_ENTRYPOINT_SIZE + PLAT_NPCM_TM_HOLD_SIZE)
 
 #define PLAT_NPCM_TRUSTED_NOTIFICATION_ENTRY_SIZE ULL(8)
 
-#define PLAT_NPCM_TRUSTED_NOTIFICATION_SIZE                                    \
+#define PLAT_NPCM_TRUSTED_NOTIFICATION_SIZE \
 	(PLAT_NPCM_TRUSTED_NOTIFICATION_ENTRY_SIZE * PLATFORM_CORE_COUNT)
 
-#define PLAT_NPCM_TRUSTED_MAILBOX_SIZE                                         \
-	(PLAT_NPCM_TM_ENTRYPOINT_SIZE + PLAT_NPCM_TM_HOLD_SIZE +               \
+#define PLAT_NPCM_TRUSTED_MAILBOX_SIZE                           \
+	(PLAT_NPCM_TM_ENTRYPOINT_SIZE + PLAT_NPCM_TM_HOLD_SIZE + \
 	 PLAT_NPCM_TRUSTED_NOTIFICATION_ENTRY_SIZE)
 
 #define PLAT_NPCM_TM_HOLD_STATE_WAIT ULL(0)

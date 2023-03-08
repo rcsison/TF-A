@@ -9,131 +9,131 @@
 
 #include <lib/mmio.h>
 
-#define PMU0_PWR_CON			0x0000
-#define PMU0_WAKEUP_INT_CON		0x0008
-#define PMU0_WAKEUP_INT_ST		0x000c
-#define PMU0_PMIC_STABLE_CNT_THRES	0x0010
-#define PMU0_WAKEUP_RST_CLR_CNT_THRES	0x0014
-#define PMU0_OSC_STABLE_CNT_THRES	0x0018
-#define PMU0_PWR_CHAIN_STABLE_CON	0x001c
-#define PMU0_DDR_RET_CON(i)		(0x0020 + (i) * 4)
-#define PMU0_INFO_TX_CON		0x0030
+#define PMU0_PWR_CON 0x0000
+#define PMU0_WAKEUP_INT_CON 0x0008
+#define PMU0_WAKEUP_INT_ST 0x000c
+#define PMU0_PMIC_STABLE_CNT_THRES 0x0010
+#define PMU0_WAKEUP_RST_CLR_CNT_THRES 0x0014
+#define PMU0_OSC_STABLE_CNT_THRES 0x0018
+#define PMU0_PWR_CHAIN_STABLE_CON 0x001c
+#define PMU0_DDR_RET_CON(i) (0x0020 + (i) * 4)
+#define PMU0_INFO_TX_CON 0x0030
 
-#define PMU1_VERSION_ID			0x4000
-#define PMU1_PWR_CON			0x4004
-#define PMU1_PWR_FSM			0x4008
-#define PMU1_INT_MASK_CON		0x400c
-#define PMU1_WAKEUP_INT_CON		0x4010
-#define PMU1_WAKEUP_INT_ST		0x4014
-#define PMU1_WAKEUP_EDGE_CON		0x4018
-#define PMU1_WAKEUP_EDGE_ST		0x401c
-#define PMU1_DDR_PWR_CON(i)		(0x4020 + (i) * 4)
-#define PMU1_DDR_PWR_SFTCON(i)		(0x4030 + (i) * 4)
-#define PMU1_DDR_PWR_FSM		0x4040
-#define PMU1_DDR_PWR_ST			0x4044
-#define PMU1_CRU_PWR_CON		0x4050
-#define PMU1_CRU_PWR_SFTCON		0x4054
-#define PMU1_CRU_PWR_FSM		0x4058
-#define PMU1_PLLPD_CON(i)		(0x4060 + (i) * 4)
-#define PMU1_PLLPD_SFTCON(i)		(0x4068 + (i) * 4)
-#define PMU1_STABLE_CNT_THRESH		0x4080
-#define PMU1_OSC_STABLE_CNT_THRESH	0x4084
-#define PMU1_WAKEUP_RST_CLR_CNT_THRESH	0x4088
-#define PMU1_PLL_LOCK_CNT_THRESH	0x408c
-#define PMU1_WAKEUP_TIMEOUT_THRESH	0x4094
-#define PMU1_PWM_SWITCH_CNT_THRESH	0x4098
-#define PMU1_SYS_REG(i)			(0x4100 + (i) * 4)
+#define PMU1_VERSION_ID 0x4000
+#define PMU1_PWR_CON 0x4004
+#define PMU1_PWR_FSM 0x4008
+#define PMU1_INT_MASK_CON 0x400c
+#define PMU1_WAKEUP_INT_CON 0x4010
+#define PMU1_WAKEUP_INT_ST 0x4014
+#define PMU1_WAKEUP_EDGE_CON 0x4018
+#define PMU1_WAKEUP_EDGE_ST 0x401c
+#define PMU1_DDR_PWR_CON(i) (0x4020 + (i) * 4)
+#define PMU1_DDR_PWR_SFTCON(i) (0x4030 + (i) * 4)
+#define PMU1_DDR_PWR_FSM 0x4040
+#define PMU1_DDR_PWR_ST 0x4044
+#define PMU1_CRU_PWR_CON 0x4050
+#define PMU1_CRU_PWR_SFTCON 0x4054
+#define PMU1_CRU_PWR_FSM 0x4058
+#define PMU1_PLLPD_CON(i) (0x4060 + (i) * 4)
+#define PMU1_PLLPD_SFTCON(i) (0x4068 + (i) * 4)
+#define PMU1_STABLE_CNT_THRESH 0x4080
+#define PMU1_OSC_STABLE_CNT_THRESH 0x4084
+#define PMU1_WAKEUP_RST_CLR_CNT_THRESH 0x4088
+#define PMU1_PLL_LOCK_CNT_THRESH 0x408c
+#define PMU1_WAKEUP_TIMEOUT_THRESH 0x4094
+#define PMU1_PWM_SWITCH_CNT_THRESH 0x4098
+#define PMU1_SYS_REG(i) (0x4100 + (i) * 4)
 
-#define PMU2_PWR_CON1			0x8000
-#define PMU2_DSU_PWR_CON		0x8004
-#define PMU2_DSU_PWR_SFTCON		0x8008
-#define PMU2_DSU_AUTO_PWR_CON		0x800c
-#define PMU2_CPU_AUTO_PWR_CON(i)	(0x8010 + (i) * 4)
-#define PMU2_CPU_PWR_SFTCON(i)		(0x8030 + (i) * 4)
-#define PMU2_CORE_PWR_CON(i)		(0x8050 + (i) * 4)
-#define PMU2_CORE_PWR_SFTCON(i)		(0x8058 + (i) * 4)
-#define PMU2_CORE_AUTO_PWR_CON(i)	(0x8060 + (i) * 4)
-#define PMU2_CLUSTER_NOC_AUTO_CON	0x8068
-#define PMU2_CLUSTER_DBG_PWR_CON	0x806c
-#define PMU2_CLUSTER_IDLE_CON		0x8070
-#define PMU2_CLUSTER_IDLE_SFTCON	0x8074
-#define PMU2_CLUSTER_IDLE_ACK		0x8078
-#define PMU2_CLUSTER_IDLE_ST		0x807c
-#define PMU2_CLUSTER_ST			0x8080
-#define PMU2_SCU_PWR_FSM_STATUS(i)	(0x8084 + (i) * 4)
-#define PMU2_CORE_PCHANNEL_STATUS(i)	(0x808c + (i) * 4)
-#define PMU2_CPU_PWR_CHAIN_STABLE_CON	0x8098
-#define PMU2_CLUSTER_MEMPWR_GATE_SFTCON	0x809c
-#define PMU2_DSU_STABLE_CNT_THRESH	0x80b0
-#define PMU2_DSU_PWRUP_CNT_THRESH	0x80b4
-#define PMU2_DSU_PWRDN_CNT_THRESH	0x80b8
-#define PMU2_CORE0_STABLE_CNT_THRESH	0x80bc
-#define PMU2_CORE0_PWRUP_CNT_THRESH	0x80c0
-#define PMU2_CORE0_PWRDN_CNT_THRESH	0x80c4
-#define PMU2_CORE1_STABLE_CNT_THRESH	0x80c8
-#define PMU2_CORE1_PWRUP_CNT_THRESH	0x80cc
-#define PMU2_CORE1_PWRDN_CNT_THRESH	0x80d0
-#define PMU2_DBG_RST_CNT_THRESH(i)	(0x80d4 + (i) * 4)
-#define PMU2_BUS_IDLE_CON(i)		(0x8100 + (i) * 4)
-#define PMU2_BUS_IDLE_SFTCON(i)		(0x810c + (i) * 4)
-#define PMU2_BUS_IDLE_ACK(i)		(0x8118 + (i) * 4)
-#define PMU2_BUS_IDLE_ST(i)		(0x8120 + (i) * 4)
-#define PMU2_BIU_AUTO_CON(i)		(0x8128 + (i) * 4)
-#define PMU2_PWR_GATE_CON(i)		(0x8140 + (i) * 4)
-#define PMU2_PWR_GATE_SFTCON(i)		(0x814c + (i) * 4)
-#define PMU2_VOL_GATE_CON(i)		(0x8158 + (i) * 4)
-#define PMU2_PWR_UP_CHAIN_STABLE_CON(i)	(0x8164 + (i) * 4)
-#define PMU2_PWR_DWN_CHAIN_STABLE_CON(i)(0x8170 + (i) * 4)
-#define PMU2_PWR_STABLE_CHAIN_CNT_THRES	0x817c
-#define PMU2_PWR_GATE_ST(i)		(0x8180 + (i) * 4)
-#define PMU2_PWR_GATE_FSM		0x8188
-#define PMU2_VOL_GATE_FAST_CON		0x818c
-#define PMU2_GPU_PWRUP_CNT		0x8190
-#define PMU2_GPU_PWRDN_CNT		0x8194
-#define PMU2_NPU_PWRUP_CNT		0x8198
-#define PMU2_NPU_PWRDN_CNT		0x819c
-#define PMU2_MEMPWR_GATE_SFTCON(i)	(0x81a0 + (i) * 4)
-#define PMU2_MEMPWR_MD_GATE_SFTCON(i)	(0x81b0 + (i) * 4)
-#define PMU2_MEMPWR_MD_GATE_STATUS	0x81bc
-#define PMU2_SUBMEM_PWR_ACK_BYPASS(i)	(0x81c0 + (i) * 4)
-#define PMU2_QCHANNEL_PWR_CON		0x81d0
-#define PMU2_QCHANNEL_PWR_SFTCON	0x81d4
-#define PMU2_QCHANNEL_STATUS		0x81d8
-#define PMU2_DEBUG_INFO_SEL		0x81e0
-#define PMU2_VOP_SUBPD_STATE		0x81e4
-#define PMU2_PWR_CHAIN0_ST(i)		(0x81e8 + (i) * 4)
-#define PMU2_PWR_CHAIN1_ST(i)		(0x81f0 + (i) * 4)
-#define PMU2_PWR_MEM_ST(i)		(0x81f8 + (i) * 4)
-#define PMU2_BISR_CON(i)		(0x8200 + (i) * 4)
-#define PMU2_BISR_STATUS(i)		(0x8280 + (i) * 4)
+#define PMU2_PWR_CON1 0x8000
+#define PMU2_DSU_PWR_CON 0x8004
+#define PMU2_DSU_PWR_SFTCON 0x8008
+#define PMU2_DSU_AUTO_PWR_CON 0x800c
+#define PMU2_CPU_AUTO_PWR_CON(i) (0x8010 + (i) * 4)
+#define PMU2_CPU_PWR_SFTCON(i) (0x8030 + (i) * 4)
+#define PMU2_CORE_PWR_CON(i) (0x8050 + (i) * 4)
+#define PMU2_CORE_PWR_SFTCON(i) (0x8058 + (i) * 4)
+#define PMU2_CORE_AUTO_PWR_CON(i) (0x8060 + (i) * 4)
+#define PMU2_CLUSTER_NOC_AUTO_CON 0x8068
+#define PMU2_CLUSTER_DBG_PWR_CON 0x806c
+#define PMU2_CLUSTER_IDLE_CON 0x8070
+#define PMU2_CLUSTER_IDLE_SFTCON 0x8074
+#define PMU2_CLUSTER_IDLE_ACK 0x8078
+#define PMU2_CLUSTER_IDLE_ST 0x807c
+#define PMU2_CLUSTER_ST 0x8080
+#define PMU2_SCU_PWR_FSM_STATUS(i) (0x8084 + (i) * 4)
+#define PMU2_CORE_PCHANNEL_STATUS(i) (0x808c + (i) * 4)
+#define PMU2_CPU_PWR_CHAIN_STABLE_CON 0x8098
+#define PMU2_CLUSTER_MEMPWR_GATE_SFTCON 0x809c
+#define PMU2_DSU_STABLE_CNT_THRESH 0x80b0
+#define PMU2_DSU_PWRUP_CNT_THRESH 0x80b4
+#define PMU2_DSU_PWRDN_CNT_THRESH 0x80b8
+#define PMU2_CORE0_STABLE_CNT_THRESH 0x80bc
+#define PMU2_CORE0_PWRUP_CNT_THRESH 0x80c0
+#define PMU2_CORE0_PWRDN_CNT_THRESH 0x80c4
+#define PMU2_CORE1_STABLE_CNT_THRESH 0x80c8
+#define PMU2_CORE1_PWRUP_CNT_THRESH 0x80cc
+#define PMU2_CORE1_PWRDN_CNT_THRESH 0x80d0
+#define PMU2_DBG_RST_CNT_THRESH(i) (0x80d4 + (i) * 4)
+#define PMU2_BUS_IDLE_CON(i) (0x8100 + (i) * 4)
+#define PMU2_BUS_IDLE_SFTCON(i) (0x810c + (i) * 4)
+#define PMU2_BUS_IDLE_ACK(i) (0x8118 + (i) * 4)
+#define PMU2_BUS_IDLE_ST(i) (0x8120 + (i) * 4)
+#define PMU2_BIU_AUTO_CON(i) (0x8128 + (i) * 4)
+#define PMU2_PWR_GATE_CON(i) (0x8140 + (i) * 4)
+#define PMU2_PWR_GATE_SFTCON(i) (0x814c + (i) * 4)
+#define PMU2_VOL_GATE_CON(i) (0x8158 + (i) * 4)
+#define PMU2_PWR_UP_CHAIN_STABLE_CON(i) (0x8164 + (i) * 4)
+#define PMU2_PWR_DWN_CHAIN_STABLE_CON(i) (0x8170 + (i) * 4)
+#define PMU2_PWR_STABLE_CHAIN_CNT_THRES 0x817c
+#define PMU2_PWR_GATE_ST(i) (0x8180 + (i) * 4)
+#define PMU2_PWR_GATE_FSM 0x8188
+#define PMU2_VOL_GATE_FAST_CON 0x818c
+#define PMU2_GPU_PWRUP_CNT 0x8190
+#define PMU2_GPU_PWRDN_CNT 0x8194
+#define PMU2_NPU_PWRUP_CNT 0x8198
+#define PMU2_NPU_PWRDN_CNT 0x819c
+#define PMU2_MEMPWR_GATE_SFTCON(i) (0x81a0 + (i) * 4)
+#define PMU2_MEMPWR_MD_GATE_SFTCON(i) (0x81b0 + (i) * 4)
+#define PMU2_MEMPWR_MD_GATE_STATUS 0x81bc
+#define PMU2_SUBMEM_PWR_ACK_BYPASS(i) (0x81c0 + (i) * 4)
+#define PMU2_QCHANNEL_PWR_CON 0x81d0
+#define PMU2_QCHANNEL_PWR_SFTCON 0x81d4
+#define PMU2_QCHANNEL_STATUS 0x81d8
+#define PMU2_DEBUG_INFO_SEL 0x81e0
+#define PMU2_VOP_SUBPD_STATE 0x81e4
+#define PMU2_PWR_CHAIN0_ST(i) (0x81e8 + (i) * 4)
+#define PMU2_PWR_CHAIN1_ST(i) (0x81f0 + (i) * 4)
+#define PMU2_PWR_MEM_ST(i) (0x81f8 + (i) * 4)
+#define PMU2_BISR_CON(i) (0x8200 + (i) * 4)
+#define PMU2_BISR_STATUS(i) (0x8280 + (i) * 4)
 
-#define PMU2_QCH_PWR_MSK		0x7f
+#define PMU2_QCH_PWR_MSK 0x7f
 
-#define PD_CTR_LOOP			500
-#define PD_CHECK_LOOP			500
-#define WFEI_CHECK_LOOP			500
-#define BUS_IDLE_LOOP			1000
-#define QCH_PWR_LOOP			5000
+#define PD_CTR_LOOP 500
+#define PD_CHECK_LOOP 500
+#define WFEI_CHECK_LOOP 500
+#define BUS_IDLE_LOOP 1000
+#define QCH_PWR_LOOP 5000
 
 /* PMU1SCRU */
-#define PMU1SCRU_GATE_CON(i)		(0x800 + (i) * 4)
+#define PMU1SCRU_GATE_CON(i) (0x800 + (i) * 4)
 
 /* PMU_GRF */
-#define PMU0_GRF_SOC_CON(i)		((i) * 4)
-#define PMU0_GRF_OS_REGS(i)		(0x80 + ((i) - 8) * 4)
-#define PMU1_GRF_SOC_CON(i)		((i) * 4)
-#define PMU0_GRF_IO_RET_CON(i)		(0x20 + (i) * 4)
+#define PMU0_GRF_SOC_CON(i) ((i) * 4)
+#define PMU0_GRF_OS_REGS(i) (0x80 + ((i) - 8) * 4)
+#define PMU1_GRF_SOC_CON(i) ((i) * 4)
+#define PMU0_GRF_IO_RET_CON(i) (0x20 + (i) * 4)
 
 /* PMU_SGRF */
-#define PMU0_SGRF_SOC_CON(i)		((i) * 4)
-#define PMU1_SGRF_SOC_CON(i)		((i) * 4)
+#define PMU0_SGRF_SOC_CON(i) ((i) * 4)
+#define PMU1_SGRF_SOC_CON(i) ((i) * 4)
 
 /* sys grf */
-#define GRF_CPU_STATUS0			0x0420
+#define GRF_CPU_STATUS0 0x0420
 
-#define CORES_PM_DISABLE		0x0
-#define PD_CHECK_LOOP			500
-#define WFEI_CHECK_LOOP			500
+#define CORES_PM_DISABLE 0x0
+#define PD_CHECK_LOOP 500
+#define WFEI_CHECK_LOOP 500
 
 /* The ways of cores power domain contorlling */
 enum cores_pm_ctr_mode {
@@ -549,7 +549,7 @@ enum pmu2_cluster_sts_bits {
 	pd_core1_dwn
 };
 
-#define CLUSTER_STS_NONBOOT_CPUS_DWN	0xfe
+#define CLUSTER_STS_NONBOOT_CPUS_DWN 0xfe
 
 enum cpu_off_trigger {
 	CPU_OFF_TRIGGER_WFE = 0,
@@ -562,28 +562,27 @@ enum cpu_off_trigger {
 /*****************************************************************************
  * power domain on or off
  *****************************************************************************/
-enum pmu_pd_state {
-	pmu_pd_on = 0,
-	pmu_pd_off = 1
-};
+enum pmu_pd_state { pmu_pd_on = 0, pmu_pd_off = 1 };
 
 enum bus_state {
 	bus_active,
 	bus_idle,
 };
 
-#define RK_CPU_STATUS_OFF		0
-#define RK_CPU_STATUS_ON		1
-#define RK_CPU_STATUS_BUSY		-1
+#define RK_CPU_STATUS_OFF 0
+#define RK_CPU_STATUS_ON 1
+#define RK_CPU_STATUS_BUSY -1
 
-#define PD_CTR_LOOP			500
-#define MAX_WAIT_COUNT			500
+#define PD_CTR_LOOP 500
+#define MAX_WAIT_COUNT 500
 
-#define pmu_bus_idle_st(id)	\
-	(!!(mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ST((id) / 32)) & BIT((id) % 32)))
+#define pmu_bus_idle_st(id)                                        \
+	(!!(mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ST((id) / 32)) & \
+	    BIT((id) % 32)))
 
-#define pmu_bus_idle_ack(id)	\
-	(!!(mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ACK((id) / 32)) & BIT((id) % 32)))
+#define pmu_bus_idle_ack(id)                                        \
+	(!!(mmio_read_32(PMU_BASE + PMU2_BUS_IDLE_ACK((id) / 32)) & \
+	    BIT((id) % 32)))
 
 void pm_pll_wait_lock(uint32_t pll_base);
 #endif /* __PMU_H__ */

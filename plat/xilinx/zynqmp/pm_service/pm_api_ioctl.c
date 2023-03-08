@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022-2023, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -9,17 +9,19 @@
  * ZynqMP system level PM-API functions for ioctl.
  */
 
+#include "pm_api_ioctl.h"
+
+#include <plat/common/platform.h>
+
 #include <arch_helpers.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
-#include <plat/common/platform.h>
+#include <zynqmp_def.h>
 
 #include "pm_api_clock.h"
-#include "pm_api_ioctl.h"
 #include "pm_client.h"
 #include "pm_common.h"
 #include "pm_ipi.h"
-#include <zynqmp_def.h>
 #include "zynqmp_pm_api_sys.h"
 
 /**
@@ -63,7 +65,8 @@ static enum pm_ret_status pm_ioctl_set_rpu_oper_mode(uint32_t mode)
 	uint32_t val;
 	enum pm_ret_status status = PM_RET_SUCCESS;
 
-	if ((mmio_read_32(CRL_APB_RST_LPD_TOP) & CRL_APB_RPU_AMBA_RESET) != 0U) {
+	if ((mmio_read_32(CRL_APB_RST_LPD_TOP) & CRL_APB_RPU_AMBA_RESET) !=
+	    0U) {
 		status = PM_RET_ERROR_ACCESS;
 		goto exit_label;
 	}
@@ -175,10 +178,12 @@ static enum pm_ret_status pm_ioctl_set_tapdelay_bypass(uint32_t type,
 	enum pm_ret_status status = PM_RET_SUCCESS;
 
 	if ((((value != PM_TAPDELAY_BYPASS_ENABLE) &&
-	     (value != PM_TAPDELAY_BYPASS_DISABLE)) || (type >= PM_TAPDELAY_MAX))) {
+	      (value != PM_TAPDELAY_BYPASS_DISABLE)) ||
+	     (type >= PM_TAPDELAY_MAX))) {
 		status = PM_RET_ERROR_ARGS;
 	} else {
-		status = pm_mmio_write(IOU_TAPDLY_BYPASS, TAP_DELAY_MASK, value << type);
+		status = pm_mmio_write(IOU_TAPDLY_BYPASS, TAP_DELAY_MASK,
+				       value << type);
 	}
 
 	return status;
@@ -277,7 +282,8 @@ static enum pm_ret_status pm_ioctl_sd_set_tapdelay(enum pm_node_id nid,
 
 	if (type == PM_TAPDELAY_INPUT) {
 		ret = pm_mmio_write(ZYNQMP_SD_ITAP_DLY,
-				    (uint64_t)(ZYNQMP_SD_ITAPCHGWIN_MASK << shift),
+				    (uint64_t)(ZYNQMP_SD_ITAPCHGWIN_MASK
+					       << shift),
 				    (ZYNQMP_SD_ITAPCHGWIN << shift));
 
 		if (ret != PM_RET_SUCCESS) {
@@ -286,13 +292,14 @@ static enum pm_ret_status pm_ioctl_sd_set_tapdelay(enum pm_node_id nid,
 
 		if (value == 0U) {
 			ret = pm_mmio_write(ZYNQMP_SD_ITAP_DLY,
-					    (uint64_t)(ZYNQMP_SD_ITAPDLYENA_MASK <<
-					     shift), 0);
+					    (uint64_t)(ZYNQMP_SD_ITAPDLYENA_MASK
+						       << shift),
+					    0);
 		} else {
-			ret = pm_mmio_write(ZYNQMP_SD_ITAP_DLY,
-					    (uint64_t)(ZYNQMP_SD_ITAPDLYENA_MASK <<
-					    shift), (uint64_t)(ZYNQMP_SD_ITAPDLYENA <<
-					    shift));
+			ret = pm_mmio_write(
+				ZYNQMP_SD_ITAP_DLY,
+				(uint64_t)(ZYNQMP_SD_ITAPDLYENA_MASK << shift),
+				(uint64_t)(ZYNQMP_SD_ITAPDLYENA << shift));
 		}
 
 		if (ret != PM_RET_SUCCESS) {
@@ -300,25 +307,29 @@ static enum pm_ret_status pm_ioctl_sd_set_tapdelay(enum pm_node_id nid,
 		}
 
 		ret = pm_mmio_write(ZYNQMP_SD_ITAP_DLY,
-				    (uint64_t)(ZYNQMP_SD_ITAPDLYSEL_MASK << shift),
+				    (uint64_t)(ZYNQMP_SD_ITAPDLYSEL_MASK
+					       << shift),
 				    (value << shift));
 
 		if (ret != PM_RET_SUCCESS) {
 			goto reset_release;
 		}
 
-		ret = pm_mmio_write(ZYNQMP_SD_ITAP_DLY,
-				    (uint64_t)(ZYNQMP_SD_ITAPCHGWIN_MASK << shift), 0);
+		ret = pm_mmio_write(
+			ZYNQMP_SD_ITAP_DLY,
+			(uint64_t)(ZYNQMP_SD_ITAPCHGWIN_MASK << shift), 0);
 	} else if (type == PM_TAPDELAY_OUTPUT) {
-		ret = pm_mmio_write(ZYNQMP_SD_OTAP_DLY,
-				    (uint64_t)(ZYNQMP_SD_OTAPDLYENA_MASK << shift), 0);
+		ret = pm_mmio_write(
+			ZYNQMP_SD_OTAP_DLY,
+			(uint64_t)(ZYNQMP_SD_OTAPDLYENA_MASK << shift), 0);
 
 		if (ret != PM_RET_SUCCESS) {
 			goto reset_release;
 		}
 
 		ret = pm_mmio_write(ZYNQMP_SD_OTAP_DLY,
-				    (uint64_t)(ZYNQMP_SD_OTAPDLYSEL_MASK << shift),
+				    (uint64_t)(ZYNQMP_SD_OTAPDLYSEL_MASK
+					       << shift),
 				    (value << shift));
 	} else {
 		ret = PM_RET_ERROR_ARGS;
@@ -342,8 +353,8 @@ reset_release:
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_set_pll_frac_mode
-			(uint32_t pll, uint32_t mode)
+static enum pm_ret_status pm_ioctl_set_pll_frac_mode(uint32_t pll,
+						     uint32_t mode)
 {
 	return pm_clock_set_pll_mode(pll, mode);
 }
@@ -358,8 +369,8 @@ static enum pm_ret_status pm_ioctl_set_pll_frac_mode
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_get_pll_frac_mode
-			(uint32_t pll, uint32_t *mode)
+static enum pm_ret_status pm_ioctl_get_pll_frac_mode(uint32_t pll,
+						     uint32_t *mode)
 {
 	return pm_clock_get_pll_mode(pll, mode);
 }
@@ -375,8 +386,8 @@ static enum pm_ret_status pm_ioctl_get_pll_frac_mode
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_set_pll_frac_data
-			(uint32_t pll, uint32_t data)
+static enum pm_ret_status pm_ioctl_set_pll_frac_data(uint32_t pll,
+						     uint32_t data)
 {
 	enum pm_node_id pll_nid;
 	enum pm_ret_status status;
@@ -400,8 +411,8 @@ static enum pm_ret_status pm_ioctl_set_pll_frac_data
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_get_pll_frac_data
-			(uint32_t pll, uint32_t *data)
+static enum pm_ret_status pm_ioctl_get_pll_frac_data(uint32_t pll,
+						     uint32_t *data)
 {
 	enum pm_node_id pll_nid;
 	enum pm_ret_status status;
@@ -426,16 +437,16 @@ static enum pm_ret_status pm_ioctl_get_pll_frac_data
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_write_ggs(uint32_t index,
-					     uint32_t value)
+static enum pm_ret_status pm_ioctl_write_ggs(uint32_t index, uint32_t value)
 {
 	enum pm_ret_status ret_status = PM_RET_SUCCESS;
 
 	if (index >= GGS_NUM_REGS) {
 		ret_status = PM_RET_ERROR_ARGS;
 	} else {
-		ret_status = pm_mmio_write((uint64_t)GGS_BASEADDR + (index << 2),
-			     0xFFFFFFFFU, value);
+		ret_status =
+			pm_mmio_write((uint64_t)GGS_BASEADDR + (index << 2),
+				      0xFFFFFFFFU, value);
 	}
 
 	return ret_status;
@@ -452,15 +463,15 @@ static enum pm_ret_status pm_ioctl_write_ggs(uint32_t index,
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_read_ggs(uint32_t index,
-					    uint32_t *value)
+static enum pm_ret_status pm_ioctl_read_ggs(uint32_t index, uint32_t *value)
 {
 	enum pm_ret_status ret_status = PM_RET_SUCCESS;
 
 	if (index >= GGS_NUM_REGS) {
 		ret_status = PM_RET_ERROR_ARGS;
 	} else {
-		ret_status = pm_mmio_read((uint64_t)GGS_BASEADDR + (index << 2), value);
+		ret_status = pm_mmio_read((uint64_t)GGS_BASEADDR + (index << 2),
+					  value);
 	}
 
 	return ret_status;
@@ -477,16 +488,16 @@ static enum pm_ret_status pm_ioctl_read_ggs(uint32_t index,
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_write_pggs(uint32_t index,
-					      uint32_t value)
+static enum pm_ret_status pm_ioctl_write_pggs(uint32_t index, uint32_t value)
 {
 	enum pm_ret_status ret_status = PM_RET_SUCCESS;
 
 	if (index >= PGGS_NUM_REGS) {
 		ret_status = PM_RET_ERROR_ARGS;
 	} else {
-		ret_status = pm_mmio_write((uint64_t)PGGS_BASEADDR + (index << 2),
-			     0xFFFFFFFFU, value);
+		ret_status =
+			pm_mmio_write((uint64_t)PGGS_BASEADDR + (index << 2),
+				      0xFFFFFFFFU, value);
 	}
 
 	return ret_status;
@@ -500,28 +511,16 @@ static enum pm_ret_status pm_ioctl_write_pggs(uint32_t index,
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_afi(uint32_t index,
-					      uint32_t value)
+static enum pm_ret_status pm_ioctl_afi(uint32_t index, uint32_t value)
 {
 	uint32_t mask;
 	enum pm_ret_status status = PM_RET_ERROR_ARGS;
-	const uint32_t regarr[] = {0xFD360000U,
-				0xFD360014U,
-				0xFD370000U,
-				0xFD370014U,
-				0xFD380000U,
-				0xFD380014U,
-				0xFD390000U,
-				0xFD390014U,
-				0xFD3a0000U,
-				0xFD3a0014U,
-				0xFD3b0000U,
-				0xFD3b0014U,
-				0xFF9b0000U,
-				0xFF9b0014U,
-				0xFD615000U,
-				0xFF419000U,
-				};
+	const uint32_t regarr[] = {
+		0xFD360000U, 0xFD360014U, 0xFD370000U, 0xFD370014U,
+		0xFD380000U, 0xFD380014U, 0xFD390000U, 0xFD390014U,
+		0xFD3a0000U, 0xFD3a0014U, 0xFD3b0000U, 0xFD3b0014U,
+		0xFF9b0000U, 0xFF9b0014U, 0xFD615000U, 0xFF419000U,
+	};
 
 	if (index < ARRAY_SIZE(regarr)) {
 		if (index <= AFIFM6_WRCTRL) {
@@ -546,15 +545,15 @@ static enum pm_ret_status pm_ioctl_afi(uint32_t index,
  * Return: Returns status, either success or error+reason.
  *
  */
-static enum pm_ret_status pm_ioctl_read_pggs(uint32_t index,
-					     uint32_t *value)
+static enum pm_ret_status pm_ioctl_read_pggs(uint32_t index, uint32_t *value)
 {
 	enum pm_ret_status status = 0;
 
 	if (index >= PGGS_NUM_REGS) {
 		status = PM_RET_ERROR_ARGS;
 	} else {
-		status = pm_mmio_read((uint64_t)PGGS_BASEADDR + (index << 2), value);
+		status = pm_mmio_read((uint64_t)PGGS_BASEADDR + (index << 2),
+				      value);
 	}
 
 	return status;
@@ -626,11 +625,8 @@ static enum pm_ret_status pm_ioctl_set_boot_health_status(uint32_t value)
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_api_ioctl(enum pm_node_id nid,
-				uint32_t ioctl_id,
-				uint32_t arg1,
-				uint32_t arg2,
-				uint32_t *value)
+enum pm_ret_status pm_api_ioctl(enum pm_node_id nid, uint32_t ioctl_id,
+				uint32_t arg1, uint32_t arg2, uint32_t *value)
 {
 	enum pm_ret_status ret;
 	uint32_t payload[PAYLOAD_ARG_CNT];

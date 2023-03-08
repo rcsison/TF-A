@@ -6,10 +6,9 @@
 
 #include <inttypes.h>
 
-#include <include/drivers/spmi_api.h>
-
 #include <common/debug.h>
 #include <drivers/delay_timer.h>
+#include <include/drivers/spmi_api.h>
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
 #include <lib/utils_def.h>
@@ -21,7 +20,8 @@ static void apu_w_are(int entry, uint32_t reg, uint32_t data)
 {
 	uint32_t are_entry_addr;
 
-	are_entry_addr = APUSYS_BASE + APU_ARE + ARE_REG_SIZE * ARE_ENTRY(entry);
+	are_entry_addr =
+		APUSYS_BASE + APU_ARE + ARE_REG_SIZE * ARE_ENTRY(entry);
 	mmio_write_32(are_entry_addr, reg);
 	mmio_write_32((are_entry_addr + ARE_REG_SIZE), data);
 }
@@ -60,10 +60,12 @@ static void buck_off_by_pcu(uint32_t ofs, uint32_t shift, uint32_t slv_id)
 	mmio_write_32(APUSYS_PCU + APU_PCU_PMIC_TAR_BUF1,
 		      (ofs << PMIC_OFF_ADDR_OFF) | BIT(shift));
 	mmio_write_32(APUSYS_PCU + APU_PCU_PMIC_TAR_BUF2,
-		      (slv_id << PMIC_SLVID_OFF) | (pmif_id << PMIC_PMIFID_OFF) | PCU_BUCK_OFF_CMD);
+		      (slv_id << PMIC_SLVID_OFF) |
+			      (pmif_id << PMIC_PMIFID_OFF) | PCU_BUCK_OFF_CMD);
 	mmio_write_32(APUSYS_PCU + APU_PCU_PMIC_CMD, PMIC_CMD_EN);
 
-	while ((mmio_read_32(APUSYS_PCU + APU_PCU_PMIC_IRQ) & PMIC_CMD_IRQ) == 0) {
+	while ((mmio_read_32(APUSYS_PCU + APU_PCU_PMIC_IRQ) & PMIC_CMD_IRQ) ==
+	       0) {
 		udelay(10);
 		if (--retry < 0)
 			ERROR("%s wait APU_PCU_PMIC_IRQ timeout !\n", __func__);
@@ -103,8 +105,8 @@ static void apu_buck_off_cfg(void)
 	mmio_write_32(APUSYS_RPC + APU_RPC_HW_CON, BUCK_AO_RST_B_CLR);
 	udelay(1);
 
-	buck_off_by_pcu(BUCK_VAPU_PMIC_REG_EN_CLR_ADDR, BUCK_VAPU_PMIC_REG_EN_SHIFT,
-			BUCK_VAPU_PMIC_ID);
+	buck_off_by_pcu(BUCK_VAPU_PMIC_REG_EN_CLR_ADDR,
+			BUCK_VAPU_PMIC_REG_EN_SHIFT, BUCK_VAPU_PMIC_ID);
 
 	mmio_setbits_32(APUSYS_AO_CTL + APUSYS_AO_SRAM_SET, BIT(6));
 	udelay(1);
@@ -118,47 +120,53 @@ static void apu_buck_off_cfg(void)
 
 static void apu_acc_init(void)
 {
-	uint32_t top_acc_base_arr[] = {MNOC_ACC_BASE, UP_ACC_BASE};
-	uint32_t eng_acc_base_arr[] = {MVPU_ACC_BASE, MDLA_ACC_BASE};
+	uint32_t top_acc_base_arr[] = { MNOC_ACC_BASE, UP_ACC_BASE };
+	uint32_t eng_acc_base_arr[] = { MVPU_ACC_BASE, MDLA_ACC_BASE };
 	int acc_idx;
 	int are_idx = ACC_ENTRY_BEGIN;
 	uint32_t base_reg;
 
-	for (acc_idx = 0 ; acc_idx < ARRAY_SIZE(top_acc_base_arr) ; acc_idx++) {
+	for (acc_idx = 0; acc_idx < ARRAY_SIZE(top_acc_base_arr); acc_idx++) {
 		base_reg = APUSYS_ACC + top_acc_base_arr[acc_idx];
 #if CFG_APU_ARDCM_ENABLE
-		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL1, APU_ARDCM_CTRL1_VAL_0);
-		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL0, APU_ARDCM_CTRL0_VAL_0);
-		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL1, APU_ARDCM_CTRL1_VAL_1);
-		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL0, APU_ARDCM_CTRL0_VAL_1);
+		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL1,
+			  APU_ARDCM_CTRL1_VAL_0);
+		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL0,
+			  APU_ARDCM_CTRL0_VAL_0);
+		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL1,
+			  APU_ARDCM_CTRL1_VAL_1);
+		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL0,
+			  APU_ARDCM_CTRL0_VAL_1);
 #endif
 		apu_w_are(are_idx++, base_reg + APU_ACC_CONFG_CLR0, CGEN_SOC);
 		apu_w_are(are_idx++, base_reg + APU_ACC_CONFG_SET0, HW_CTRL_EN);
 	}
 
-	for (acc_idx = 0 ; acc_idx < ARRAY_SIZE(eng_acc_base_arr) ; acc_idx++) {
+	for (acc_idx = 0; acc_idx < ARRAY_SIZE(eng_acc_base_arr); acc_idx++) {
 		base_reg = APUSYS_ACC + eng_acc_base_arr[acc_idx];
 #if CFG_APU_ARDCM_ENABLE
-		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL1, APU_ARDCM_CTRL1_VAL_0);
-		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL0, APU_ARDCM_CTRL0_VAL_0);
-		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL1, APU_ARDCM_CTRL1_VAL_1);
-		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL0, APU_ARDCM_CTRL0_VAL_1);
+		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL1,
+			  APU_ARDCM_CTRL1_VAL_0);
+		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL0,
+			  APU_ARDCM_CTRL0_VAL_0);
+		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL1,
+			  APU_ARDCM_CTRL1_VAL_1);
+		apu_w_are(are_idx++, base_reg + APU_ARDCM_CTRL0,
+			  APU_ARDCM_CTRL0_VAL_1);
 #endif
 		apu_w_are(are_idx++, base_reg + APU_ACC_CONFG_CLR0, CGEN_SOC);
 		apu_w_are(are_idx++, base_reg + APU_ACC_CONFG_SET0, HW_CTRL_EN);
-		apu_w_are(are_idx++, base_reg + APU_ACC_AUTO_CTRL_SET0, CLK_REQ_SW_EN);
+		apu_w_are(are_idx++, base_reg + APU_ACC_AUTO_CTRL_SET0,
+			  CLK_REQ_SW_EN);
 	}
 }
 
 static void apu_pll_init(void)
 {
-	uint32_t pll_base_arr[] = {MNOC_PLL_BASE, UP_PLL_BASE, MVPU_PLL_BASE, MDLA_PLL_BASE};
-	int32_t pll_freq_out[] = {
-		APUPLL0_DEFAULT_FREQ,
-		APUPLL1_DEFAULT_FREQ,
-		APUPLL2_DEFAULT_FREQ,
-		APUPLL3_DEFAULT_FREQ
-	};
+	uint32_t pll_base_arr[] = { MNOC_PLL_BASE, UP_PLL_BASE, MVPU_PLL_BASE,
+				    MDLA_PLL_BASE };
+	int32_t pll_freq_out[] = { APUPLL0_DEFAULT_FREQ, APUPLL1_DEFAULT_FREQ,
+				   APUPLL2_DEFAULT_FREQ, APUPLL3_DEFAULT_FREQ };
 	uint32_t pcw_val, posdiv_val;
 	int pll_idx, are_idx;
 	uint32_t base_reg;
@@ -166,17 +174,23 @@ static void apu_pll_init(void)
 	mmio_setbits_32(APUSYS_BASE + APU_ARE, ARE_RCX_AO_EN);
 	mmio_setbits_32(APUSYS_BASE + APU_ARE_REG, ARE_RCX_AO_EN);
 
-	mmio_write_32(APUSYS_BASE + APU_ARE + ARE_RCX_AO_CONFIG, ARE_ENTRY(RCX_AO_BEGIN) |
-		      (ARE_ENTRIES(RCX_AO_BEGIN, RCX_AO_END) << ARE_RCX_AO_CONFIG_HIGH_OFF));
+	mmio_write_32(APUSYS_BASE + APU_ARE + ARE_RCX_AO_CONFIG,
+		      ARE_ENTRY(RCX_AO_BEGIN) |
+			      (ARE_ENTRIES(RCX_AO_BEGIN, RCX_AO_END)
+			       << ARE_RCX_AO_CONFIG_HIGH_OFF));
 
 	are_idx = PLL_ENTRY_BEGIN;
-	for (pll_idx = 0 ; pll_idx < ARRAY_SIZE(pll_base_arr) ; pll_idx++) {
+	for (pll_idx = 0; pll_idx < ARRAY_SIZE(pll_base_arr); pll_idx++) {
 		base_reg = APUSYS_PLL + pll_base_arr[pll_idx];
 
-		apu_w_are(are_idx++, base_reg + RG_PLLGP_LVR_REFSEL, RG_PLLGP_LVR_REFSEL_VAL);
-		apu_w_are(are_idx++, base_reg + PLL1CPLL_FHCTL_HP_EN, FHCTL_CTRL);
-		apu_w_are(are_idx++, base_reg + PLL1CPLL_FHCTL_RST_CON, FHCTL_NO_RESET);
-		apu_w_are(are_idx++, base_reg + PLL1CPLL_FHCTL_CLK_CON, FHCTL_CLKEN);
+		apu_w_are(are_idx++, base_reg + RG_PLLGP_LVR_REFSEL,
+			  RG_PLLGP_LVR_REFSEL_VAL);
+		apu_w_are(are_idx++, base_reg + PLL1CPLL_FHCTL_HP_EN,
+			  FHCTL_CTRL);
+		apu_w_are(are_idx++, base_reg + PLL1CPLL_FHCTL_RST_CON,
+			  FHCTL_NO_RESET);
+		apu_w_are(are_idx++, base_reg + PLL1CPLL_FHCTL_CLK_CON,
+			  FHCTL_CLKEN);
 		apu_w_are(are_idx++, base_reg + PLL1CPLL_FHCTL0_CFG,
 			  FHCTL_HOPPING_EN | FHCTL_SFSTR0_EN);
 
@@ -208,12 +222,10 @@ static void apu_are_init(void)
 
 static void apu_rpclite_init(void)
 {
-	uint32_t sleep_type_offset[] = {
-		APU_RPC_SW_TYPE1_OFF,
-		APU_RPC_SW_TYPE2_OFF,
-		APU_RPC_SW_TYPE3_OFF,
-		APU_RPC_SW_TYPE4_OFF
-	};
+	uint32_t sleep_type_offset[] = { APU_RPC_SW_TYPE1_OFF,
+					 APU_RPC_SW_TYPE2_OFF,
+					 APU_RPC_SW_TYPE3_OFF,
+					 APU_RPC_SW_TYPE4_OFF };
 	uint32_t rpc_lite_base[] = {
 		APU_ACX0_RPC_LITE,
 		APU_ACX1_RPC_LITE,
@@ -222,9 +234,11 @@ static void apu_rpclite_init(void)
 	int ofs_idx, rpc_lite_idx;
 	uint32_t base;
 
-	for (rpc_lite_idx = 0; rpc_lite_idx < ARRAY_SIZE(rpc_lite_base); rpc_lite_idx++) {
+	for (rpc_lite_idx = 0; rpc_lite_idx < ARRAY_SIZE(rpc_lite_base);
+	     rpc_lite_idx++) {
 		base = APUSYS_BASE + rpc_lite_base[rpc_lite_idx];
-		for (ofs_idx = 0; ofs_idx < ARRAY_SIZE(sleep_type_offset); ofs_idx++)
+		for (ofs_idx = 0; ofs_idx < ARRAY_SIZE(sleep_type_offset);
+		     ofs_idx++)
 			mmio_clrbits_32(base + sleep_type_offset[ofs_idx],
 					SW_TYPE_MVPU_MDLA_RV);
 		mmio_setbits_32(base + APU_RPC_TOP_SEL, TOP_SEL_VAL);
@@ -233,7 +247,8 @@ static void apu_rpclite_init(void)
 
 static void apu_rpc_mdla_init(void)
 {
-	mmio_clrbits_32(APUSYS_BASE + APU_RPCTOP_MDLA + APU_RPC_SW_TYPE0_OFF, SW_TYPE_MVPU_MDLA_RV);
+	mmio_clrbits_32(APUSYS_BASE + APU_RPCTOP_MDLA + APU_RPC_SW_TYPE0_OFF,
+			SW_TYPE_MVPU_MDLA_RV);
 }
 
 static void apu_rpc_init(void)
@@ -268,29 +283,37 @@ static int apu_pcu_init(void)
 		return -1;
 	}
 
-	if (spmi_ext_register_readl(vsram_sdev, MT6363_RG_BUCK_VBUCK4_VOSEL_ADDR, &vsram, 1)) {
+	if (spmi_ext_register_readl(
+		    vsram_sdev, MT6363_RG_BUCK_VBUCK4_VOSEL_ADDR, &vsram, 1)) {
 		ERROR("[APUPW] VSRAM BUCK4 read fail\n");
 		return -1;
 	}
 
 	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_ON_DAT0_L,
-		      (BUCK_VAPU_PMIC_REG_VOSEL_ADDR << PMIC_OFF_ADDR_OFF) | vsram);
+		      (BUCK_VAPU_PMIC_REG_VOSEL_ADDR << PMIC_OFF_ADDR_OFF) |
+			      vsram);
 
 	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_ON_DAT0_H,
-		      (slave_id << PMIC_SLVID_OFF) | (pmif_id << PMIC_PMIFID_OFF) | PCU_CMD_OP_W);
+		      (slave_id << PMIC_SLVID_OFF) |
+			      (pmif_id << PMIC_PMIFID_OFF) | PCU_CMD_OP_W);
 
 	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_ON_DAT1_L,
-		      (en_set_offset << PMIC_OFF_ADDR_OFF) | (0x1U << en_shift));
+		      (en_set_offset << PMIC_OFF_ADDR_OFF) |
+			      (0x1U << en_shift));
 	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_ON_DAT1_H,
-		      (slave_id << PMIC_SLVID_OFF) | (pmif_id << PMIC_PMIFID_OFF) | PCU_CMD_OP_W);
+		      (slave_id << PMIC_SLVID_OFF) |
+			      (pmif_id << PMIC_PMIFID_OFF) | PCU_CMD_OP_W);
 
 	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_OFF_DAT0_L,
-		      (en_clr_offset << PMIC_OFF_ADDR_OFF) | (0x1U << en_shift));
+		      (en_clr_offset << PMIC_OFF_ADDR_OFF) |
+			      (0x1U << en_shift));
 	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_OFF_DAT0_H,
-		      (slave_id << PMIC_SLVID_OFF) | (pmif_id << PMIC_PMIFID_OFF) | PCU_CMD_OP_W);
+		      (slave_id << PMIC_SLVID_OFF) |
+			      (pmif_id << PMIC_PMIFID_OFF) | PCU_CMD_OP_W);
 
 	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_ON_SLE0, 0);
-	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_ON_SLE1, VAPU_BUCK_ON_SETTLE_TIME);
+	mmio_write_32(APUSYS_PCU + APU_PCU_BUCK_ON_SLE1,
+		      VAPU_BUCK_ON_SETTLE_TIME);
 
 	return 0;
 }

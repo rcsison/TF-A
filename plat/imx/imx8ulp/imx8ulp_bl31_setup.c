@@ -7,42 +7,43 @@
 #include <assert.h>
 #include <stdbool.h>
 
+#include <imx_plat_common.h>
+#include <plat/common/platform.h>
+#include <plat_imx8.h>
+#include <platform_def.h>
+
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <context.h>
+#include <dram.h>
 #include <drivers/console.h>
 #include <drivers/generic_delay_timer.h>
+#include <imx8_lpuart.h>
+#include <imx8ulp_caam.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/mmio.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
-#include <plat/common/platform.h>
-#include <platform_def.h>
-
-#include <dram.h>
-#include <imx8_lpuart.h>
-#include <imx8ulp_caam.h>
-#include <imx_plat_common.h>
-#include <plat_imx8.h>
 #include <upower_api.h>
 #include <xrdc.h>
 
-#define MAP_BL31_TOTAL										   \
-	MAP_REGION_FLAT(BL31_BASE, BL31_LIMIT - BL31_BASE, MT_MEMORY | MT_RW | MT_SECURE)
-#define MAP_BL31_RO										   \
-	MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE, MT_MEMORY | MT_RO | MT_SECURE)
+#define MAP_BL31_TOTAL                                     \
+	MAP_REGION_FLAT(BL31_BASE, BL31_LIMIT - BL31_BASE, \
+			MT_MEMORY | MT_RW | MT_SECURE)
+#define MAP_BL31_RO                                               \
+	MAP_REGION_FLAT(BL_CODE_BASE, BL_CODE_END - BL_CODE_BASE, \
+			MT_MEMORY | MT_RO | MT_SECURE)
 #define MAP_BL32_TOTAL MAP_REGION_FLAT(BL32_BASE, BL32_SIZE, MT_MEMORY | MT_RW)
-#define MAP_COHERENT_MEM									\
-	MAP_REGION_FLAT(BL_COHERENT_RAM_BASE, (BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE),	\
-			 MT_DEVICE | MT_RW | MT_SECURE)
+#define MAP_COHERENT_MEM                                              \
+	MAP_REGION_FLAT(BL_COHERENT_RAM_BASE,                         \
+			(BL_COHERENT_RAM_END - BL_COHERENT_RAM_BASE), \
+			MT_DEVICE | MT_RW | MT_SECURE)
 
-#define TRUSTY_PARAMS_LEN_BYTES      (4096*2)
+#define TRUSTY_PARAMS_LEN_BYTES (4096 * 2)
 
-static const mmap_region_t imx_mmap[] = {
-	DEVICE0_MAP, DEVICE1_MAP, DEVICE2_MAP,
-	ELE_MAP, SEC_SIM_MAP, SRAM0_MAP,
-	{0}
-};
+static const mmap_region_t imx_mmap[] = { DEVICE0_MAP, DEVICE1_MAP, DEVICE2_MAP,
+					  ELE_MAP,     SEC_SIM_MAP, SRAM0_MAP,
+					  { 0 } };
 
 extern uint32_t upower_init(void);
 extern void imx8ulp_init_scmi_server(void);
@@ -80,7 +81,7 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	mmio_write_32(IMX_GPIOD_BASE + 0x1c, 0x3);
 
 	console_lpuart_register(IMX_LPUART_BASE, IMX_BOOT_UART_CLK_IN_HZ,
-		     IMX_CONSOLE_BAUDRATE, &console);
+				IMX_CONSOLE_BAUDRATE, &console);
 
 	/* This console is only used for boot stage */
 	console_set_scope(&console, CONSOLE_FLAG_BOOT | CONSOLE_FLAG_RUNTIME);
@@ -123,7 +124,7 @@ void bl31_plat_arch_setup(void)
 #if defined(SPD_opteed) || defined(SPD_trusty)
 		MAP_BL32_TOTAL,
 #endif
-		{0},
+		{ 0 },
 	};
 
 	setup_page_tables(bl_regions, imx_mmap);

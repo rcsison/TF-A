@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -102,9 +102,10 @@ enum mhu_v3_x_error_t mhu_v3_x_driver_init(struct mhu_v3_x_dev_t *dev);
  *
  * Returns mhu_v3_x_error_t error code
  */
-enum mhu_v3_x_error_t mhu_v3_x_get_num_channel_implemented(
-	 const struct mhu_v3_x_dev_t *dev, enum mhu_v3_x_channel_type_t ch_type,
-	 uint8_t *num_ch);
+enum mhu_v3_x_error_t
+mhu_v3_x_get_num_channel_implemented(const struct mhu_v3_x_dev_t *dev,
+				     enum mhu_v3_x_channel_type_t ch_type,
+				     uint8_t *num_ch);
 
 /**
  * Clear flags from a doorbell channel
@@ -116,7 +117,8 @@ enum mhu_v3_x_error_t mhu_v3_x_get_num_channel_implemented(
  * Returns mhu_v3_x_error_t error code
  */
 enum mhu_v3_x_error_t mhu_v3_x_doorbell_clear(const struct mhu_v3_x_dev_t *dev,
-	 const uint32_t channel, uint32_t flags);
+					      const uint32_t channel,
+					      uint32_t flags);
 
 /**
  * Write flags to a doorbell channel
@@ -128,7 +130,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_clear(const struct mhu_v3_x_dev_t *dev,
  * Returns mhu_v3_x_error_t error code
  */
 enum mhu_v3_x_error_t mhu_v3_x_doorbell_write(const struct mhu_v3_x_dev_t *dev,
-	 const uint32_t channel, uint32_t flags);
+					      const uint32_t channel,
+					      uint32_t flags);
 
 /**
  * Read value from a doorbell channel
@@ -141,7 +144,8 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_write(const struct mhu_v3_x_dev_t *dev,
  * Returns mhu_v3_x_error_t error code
  */
 enum mhu_v3_x_error_t mhu_v3_x_doorbell_read(const struct mhu_v3_x_dev_t *dev,
-	 const uint32_t channel, uint32_t *flags);
+					     const uint32_t channel,
+					     uint32_t *flags);
 
 /**
  * Set bits in a doorbell channel mask which is used to disable interrupts for
@@ -153,9 +157,9 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_read(const struct mhu_v3_x_dev_t *dev,
  *
  * Returns mhu_v3_x_error_t error code
  */
-enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_set(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 uint32_t flags);
+enum mhu_v3_x_error_t
+mhu_v3_x_doorbell_mask_set(const struct mhu_v3_x_dev_t *dev,
+			   const uint32_t channel, uint32_t flags);
 
 /**
  * Clear bits in a doorbell channel mask which is used to disable interrupts
@@ -167,8 +171,9 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_set(
  *
  * Returns mhu_v3_x_error_t error code
  */
-enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_clear(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel, uint32_t flags);
+enum mhu_v3_x_error_t
+mhu_v3_x_doorbell_mask_clear(const struct mhu_v3_x_dev_t *dev,
+			     const uint32_t channel, uint32_t flags);
 
 /**
  * Get the mask of a doorbell channel which is used to disable interrupts for
@@ -181,8 +186,9 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_clear(
  *
  * Returns mhu_v3_x_error_t error code
  */
-enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_get(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel, uint32_t *flags);
+enum mhu_v3_x_error_t
+mhu_v3_x_doorbell_mask_get(const struct mhu_v3_x_dev_t *dev,
+			   const uint32_t channel, uint32_t *flags);
 
 /**
  * Enable the channel interrupt
@@ -193,9 +199,10 @@ enum mhu_v3_x_error_t mhu_v3_x_doorbell_mask_get(
  *
  * Returns mhu_v3_x_error_t error code
  */
-enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_enable(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 enum mhu_v3_x_channel_type_t ch_type);
+enum mhu_v3_x_error_t
+mhu_v3_x_channel_interrupt_enable(const struct mhu_v3_x_dev_t *dev,
+				  const uint32_t channel,
+				  enum mhu_v3_x_channel_type_t ch_type);
 
 /**
  * Disable the channel interrupt
@@ -206,9 +213,10 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_enable(
  *
  * Returns mhu_v3_x_error_t error code
  */
-enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_disable(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 enum mhu_v3_x_channel_type_t ch_type);
+enum mhu_v3_x_error_t
+mhu_v3_x_channel_interrupt_disable(const struct mhu_v3_x_dev_t *dev,
+				   const uint32_t channel,
+				   enum mhu_v3_x_channel_type_t ch_type);
 
 /**
  * Clear the channel interrupt
@@ -219,8 +227,9 @@ enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_disable(
  *
  * Returns mhu_v3_x_error_t error code
  */
-enum mhu_v3_x_error_t mhu_v3_x_channel_interrupt_clear(
-	 const struct mhu_v3_x_dev_t *dev, const uint32_t channel,
-	 enum mhu_v3_x_channel_type_t ch_type);
+enum mhu_v3_x_error_t
+mhu_v3_x_channel_interrupt_clear(const struct mhu_v3_x_dev_t *dev,
+				 const uint32_t channel,
+				 enum mhu_v3_x_channel_type_t ch_type);
 
 #endif /* MHU_V3_X_H */

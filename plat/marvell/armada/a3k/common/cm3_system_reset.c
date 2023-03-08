@@ -7,32 +7,30 @@
 
 #include <stdbool.h>
 
+#include <platform_def.h>
+
+#include <a3700_pm.h>
 #include <common/debug.h>
 #include <drivers/arm/gic_common.h>
 #include <drivers/arm/gicv3.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/utils_def.h>
-
-#include <a3700_pm.h>
-#include <platform_def.h>
 #include <mvebu_def.h>
 
 /* IO Decoder Error Interrupt Status Registers */
-#define MVEBU_DEC_WIN_REGS_BASE(p)		(MVEBU_REGS_BASE + 0xC000 + \
-						 (p) * 0x100)
-#define MVEBU_DEC_WIN_ERR_INT_STS_REG(p)	(MVEBU_DEC_WIN_REGS_BASE(p) + \
-						 0xF8)
+#define MVEBU_DEC_WIN_REGS_BASE(p) (MVEBU_REGS_BASE + 0xC000 + (p) * 0x100)
+#define MVEBU_DEC_WIN_ERR_INT_STS_REG(p) (MVEBU_DEC_WIN_REGS_BASE(p) + 0xF8)
 
 /* Cortex-M3 Secure Processor Mailbox Registers */
-#define MVEBU_RWTM_PARAM0_REG			(MVEBU_RWTM_REG_BASE)
-#define MVEBU_RWTM_CMD_REG			(MVEBU_RWTM_REG_BASE + 0x40)
-#define MVEBU_RWTM_HOST_INT_RESET_REG		(MVEBU_RWTM_REG_BASE + 0xC8)
-#define MVEBU_RWTM_HOST_INT_MASK_REG		(MVEBU_RWTM_REG_BASE + 0xCC)
-#define MVEBU_RWTM_HOST_INT_SP_COMPLETE		BIT(0)
+#define MVEBU_RWTM_PARAM0_REG (MVEBU_RWTM_REG_BASE)
+#define MVEBU_RWTM_CMD_REG (MVEBU_RWTM_REG_BASE + 0x40)
+#define MVEBU_RWTM_HOST_INT_RESET_REG (MVEBU_RWTM_REG_BASE + 0xC8)
+#define MVEBU_RWTM_HOST_INT_MASK_REG (MVEBU_RWTM_REG_BASE + 0xCC)
+#define MVEBU_RWTM_HOST_INT_SP_COMPLETE BIT(0)
 
-#define MVEBU_RWTM_REBOOT_CMD		0x0009
-#define MVEBU_RWTM_REBOOT_MAGIC		0xDEADBEEF
+#define MVEBU_RWTM_REBOOT_CMD 0x0009
+#define MVEBU_RWTM_REBOOT_MAGIC 0xDEADBEEF
 
 static inline uint32_t a3700_gicd_read(uint32_t reg)
 {

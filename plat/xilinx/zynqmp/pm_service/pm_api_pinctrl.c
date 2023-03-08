@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022-2025, Advanced Micro Devices, Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -11,8 +11,9 @@
 
 #include <string.h>
 
-#include <arch_helpers.h>
 #include <plat/common/platform.h>
+
+#include <arch_helpers.h>
 
 #include "pm_api_pinctrl.h"
 #include "pm_client.h"
@@ -28,7 +29,7 @@ struct pinctrl_function {
 };
 
 /* Max groups for one pin */
-#define MAX_PIN_GROUPS	(13U)
+#define MAX_PIN_GROUPS (13U)
 
 struct zynqmp_pin_group {
 	uint16_t (*groups)[];
@@ -2002,7 +2003,6 @@ enum pm_ret_status pm_api_pinctrl_get_num_func_groups(uint32_t fid,
 	if (fid >= (uint32_t)MAX_FUNCTION) {
 		status = PM_RET_ERROR_ARGS;
 	} else {
-
 		*ngroups = pinctrl_functions[fid].group_size;
 	}
 
@@ -2023,7 +2023,8 @@ void pm_api_pinctrl_get_function_name(uint32_t fid, char *name)
 	if (fid >= (uint32_t)MAX_FUNCTION) {
 		(void)memcpy(name, END_OF_FUNCTION, FUNCTION_NAME_LEN);
 	} else {
-		(void)memcpy(name, pinctrl_functions[fid].name, FUNCTION_NAME_LEN);
+		(void)memcpy(name, pinctrl_functions[fid].name,
+			     FUNCTION_NAME_LEN);
 	}
 }
 
@@ -2095,8 +2096,7 @@ exit_label:
  * Return: Returns status, either success or error+reason.
  *
  */
-enum pm_ret_status pm_api_pinctrl_get_pin_groups(uint32_t pin,
-						 uint32_t index,
+enum pm_ret_status pm_api_pinctrl_get_pin_groups(uint32_t pin, uint32_t index,
 						 uint16_t *groups)
 {
 	uint32_t i;

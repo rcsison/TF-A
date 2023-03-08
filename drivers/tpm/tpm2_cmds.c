@@ -3,22 +3,22 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <lib/libc/endian.h>
-
 #include <drivers/delay_timer.h>
 #include <drivers/tpm/tpm2.h>
 #include <drivers/tpm/tpm2_chip.h>
 #include <drivers/tpm/tpm2_interface.h>
+#include <lib/libc/endian.h>
 
-#define CMD_SIZE_OFFSET	6
+#define CMD_SIZE_OFFSET 6
 
-#define SINGLE_BYTE	1
-#define TWO_BYTES	2
-#define FOUR_BYTES	4
+#define SINGLE_BYTE 1
+#define TWO_BYTES 2
+#define FOUR_BYTES 4
 
 static struct interface_ops *interface;
 
-static int tpm_xfer(struct tpm_chip_data *chip_data, const tpm_cmd *send, tpm_cmd *receive)
+static int tpm_xfer(struct tpm_chip_data *chip_data, const tpm_cmd *send,
+		    tpm_cmd *receive)
 {
 	int ret;
 
@@ -70,7 +70,7 @@ static int tpm_update_buffer(tpm_cmd *buf, uint32_t new_data, size_t new_len)
 
 	if (command_size + new_len > MAX_SIZE_CMDBUF) {
 		ERROR("%s: buf size exceeded, increase MAX_SIZE_CMDBUF\n",
-			__func__);
+		      __func__);
 		return TPM_INVALID_PARAM;
 	}
 	/*
@@ -106,7 +106,6 @@ static int tpm_update_buffer(tpm_cmd *buf, uint32_t new_data, size_t new_len)
 	return TPM_SUCCESS;
 }
 
-
 int tpm_startup(struct tpm_chip_data *chip_data, uint16_t mode)
 {
 	tpm_cmd startup_cmd, startup_response;
@@ -132,7 +131,8 @@ int tpm_startup(struct tpm_chip_data *chip_data, uint16_t mode)
 
 	tpm_rc = be32toh(startup_response.header.cmd_code);
 	if (tpm_rc != TPM_RESPONSE_SUCCESS) {
-		ERROR("%s: response code contains error = %X\n", __func__, tpm_rc);
+		ERROR("%s: response code contains error = %X\n", __func__,
+		      tpm_rc);
 		return TPM_ERR_RESPONSE;
 	}
 
@@ -140,8 +140,8 @@ int tpm_startup(struct tpm_chip_data *chip_data, uint16_t mode)
 }
 
 int tpm_pcr_extend(struct tpm_chip_data *chip_data, uint32_t index,
-		uint16_t algorithm, const uint8_t *digest,
-		uint32_t digest_len)
+		   uint16_t algorithm, const uint8_t *digest,
+		   uint32_t digest_len)
 {
 	tpm_cmd pcr_extend_cmd, pcr_extend_response;
 	uint32_t tpm_rc;
@@ -164,7 +164,8 @@ int tpm_pcr_extend(struct tpm_chip_data *chip_data, uint32_t index,
 	}
 
 	/* authorization size , session handle, nonce size, attributes*/
-	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_MIN_AUTH_SIZE, sizeof(uint32_t));
+	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_MIN_AUTH_SIZE,
+				sizeof(uint32_t));
 	if (ret < 0) {
 		return ret;
 	}
@@ -172,23 +173,27 @@ int tpm_pcr_extend(struct tpm_chip_data *chip_data, uint32_t index,
 	if (ret < 0) {
 		return ret;
 	}
-	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_ZERO_NONCE_SIZE, sizeof(uint16_t));
+	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_ZERO_NONCE_SIZE,
+				sizeof(uint16_t));
 	if (ret < 0) {
 		return ret;
 	}
-	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_ATTRIBUTES_DISABLE, sizeof(uint8_t));
+	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_ATTRIBUTES_DISABLE,
+				sizeof(uint8_t));
 	if (ret < 0) {
 		return ret;
 	}
 
 	/* hmac/password size */
-	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_ZERO_HMAC_SIZE, sizeof(uint16_t));
+	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_ZERO_HMAC_SIZE,
+				sizeof(uint16_t));
 	if (ret < 0) {
 		return ret;
 	}
 
 	/* hashes count */
-	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_SINGLE_HASH_COUNT, sizeof(uint32_t));
+	ret = tpm_update_buffer(&pcr_extend_cmd, TPM_SINGLE_HASH_COUNT,
+				sizeof(uint32_t));
 	if (ret < 0) {
 		return ret;
 	}
@@ -201,7 +206,8 @@ int tpm_pcr_extend(struct tpm_chip_data *chip_data, uint32_t index,
 
 	/* digest */
 	for (int i = 0; i < digest_len; i++) {
-		ret = tpm_update_buffer(&pcr_extend_cmd, digest[i], sizeof(uint8_t));
+		ret = tpm_update_buffer(&pcr_extend_cmd, digest[i],
+					sizeof(uint8_t));
 		if (ret < 0) {
 			return ret;
 		}
@@ -214,7 +220,8 @@ int tpm_pcr_extend(struct tpm_chip_data *chip_data, uint32_t index,
 
 	tpm_rc = be32toh(pcr_extend_response.header.cmd_code);
 	if (tpm_rc != TPM_RESPONSE_SUCCESS) {
-		ERROR("%s: response code contains error = %X\n", __func__, tpm_rc);
+		ERROR("%s: response code contains error = %X\n", __func__,
+		      tpm_rc);
 		return TPM_ERR_RESPONSE;
 	}
 

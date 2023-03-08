@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,6 +9,11 @@
 #include <string.h>
 
 /* mbed TLS headers */
+#include <plat/common/platform.h>
+
+#include <common/debug.h>
+#include <drivers/auth/crypto_mod.h>
+#include <drivers/auth/mbedtls/mbedtls_common.h>
 #include <mbedtls/md.h>
 #include <mbedtls/memory_buffer_alloc.h>
 #include <mbedtls/oid.h>
@@ -20,24 +25,19 @@
 #include <psa/crypto_types.h>
 #include <psa/crypto_values.h>
 
-#include <common/debug.h>
-#include <drivers/auth/crypto_mod.h>
-#include <drivers/auth/mbedtls/mbedtls_common.h>
-#include <plat/common/platform.h>
-
-#define LIB_NAME		"mbed TLS PSA"
+#define LIB_NAME "mbed TLS PSA"
 
 /* Minimum required size for a buffer containing a raw EC signature when using
  * a maximum curve size of 384 bits.
  * This is calculated as 2 * (384 / 8). */
-#define ECDSA_SIG_BUFFER_SIZE	96U
+#define ECDSA_SIG_BUFFER_SIZE 96U
 
 /* Size of ASN.1 length and tag in bytes*/
-#define SIZE_OF_ASN1_LEN	1U
-#define SIZE_OF_ASN1_TAG	1U
+#define SIZE_OF_ASN1_LEN 1U
+#define SIZE_OF_ASN1_TAG 1U
 
 #if CRYPTO_SUPPORT == CRYPTO_HASH_CALC_ONLY || \
-CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
+	CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
 /*
  * CRYPTO_MD_MAX_SIZE value is as per current stronger algorithm available
  * so make sure that mbed TLS MD maximum size must be lesser than this.
@@ -74,10 +74,10 @@ CASSERT(CRYPTO_MD_MAX_SIZE >= MBEDTLS_MD_MAX_SIZE,
  * actually have any external RNG and TF-A itself doesn't engage in
  * cryptographic operations that demands randomness.
  */
-psa_status_t mbedtls_psa_external_get_random(
-			mbedtls_psa_external_random_context_t *context,
-			uint8_t *output, size_t output_size,
-			size_t *output_length)
+psa_status_t
+mbedtls_psa_external_get_random(mbedtls_psa_external_random_context_t *context,
+				uint8_t *output, size_t output_size,
+				size_t *output_length)
 {
 	return PSA_ERROR_INSUFFICIENT_ENTROPY;
 }
@@ -94,7 +94,8 @@ static void init(void)
 	psa_status_t status = psa_crypto_init();
 
 	if (status != PSA_SUCCESS) {
-		ERROR("Failed to initialize %s crypto (%d).\n", LIB_NAME, status);
+		ERROR("Failed to initialize %s crypto (%d).\n", LIB_NAME,
+		      status);
 		panic();
 	}
 
@@ -102,7 +103,7 @@ static void init(void)
 }
 
 #if CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_ONLY || \
-CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
+	CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
 
 /*
  * NOTE: This has been made internal in mbedtls 3.6.0 and the mbedtls team has
@@ -112,8 +113,7 @@ CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
 int mbedtls_x509_get_sig_alg(const mbedtls_x509_buf *sig_oid,
 			     const mbedtls_x509_buf *sig_params,
 			     mbedtls_md_type_t *md_alg,
-			     mbedtls_pk_type_t *pk_alg,
-			     void **sig_opts);
+			     mbedtls_pk_type_t *pk_alg, void **sig_opts);
 
 /*
  * This is a helper function which parses a SignatureAlgorithm OID.
@@ -121,14 +121,15 @@ int mbedtls_x509_get_sig_alg(const mbedtls_x509_buf *sig_oid,
  * to be used by PSA calls.
  */
 static int construct_psa_alg(void *sig_alg, unsigned int sig_alg_len,
-			     mbedtls_pk_type_t *pk_alg, psa_algorithm_t *psa_alg)
+			     mbedtls_pk_type_t *pk_alg,
+			     psa_algorithm_t *psa_alg)
 {
 	int rc;
 	mbedtls_md_type_t md_alg;
 	void *sig_opts = NULL;
 	mbedtls_asn1_buf sig_alg_oid, params;
-	unsigned char *p = (unsigned char *) sig_alg;
-	unsigned char *end = (unsigned char *) sig_alg + sig_alg_len;
+	unsigned char *p = (unsigned char *)sig_alg;
+	unsigned char *end = (unsigned char *)sig_alg + sig_alg_len;
 
 	rc = mbedtls_asn1_get_alg(&p, end, &sig_alg_oid, &params);
 	if (rc != 0) {
@@ -136,7 +137,8 @@ static int construct_psa_alg(void *sig_alg, unsigned int sig_alg_len,
 		goto end;
 	}
 
-	rc = mbedtls_x509_get_sig_alg(&sig_alg_oid, &params, &md_alg, pk_alg, &sig_opts);
+	rc = mbedtls_x509_get_sig_alg(&sig_alg_oid, &params, &md_alg, pk_alg,
+				      &sig_opts);
 	if (rc != 0) {
 		rc = CRYPTO_ERR_SIGNATURE;
 		goto end;
@@ -188,9 +190,9 @@ static void cleanup_pk_context(mbedtls_pk_context *pk, bool *pk_initialized)
  * structures detailed above.
  */
 static int verify_signature(void *data_ptr, unsigned int data_len,
-			    void *sig_ptr, unsigned int sig_len,
-			    void *sig_alg, unsigned int sig_alg_len,
-			    void *pk_ptr, unsigned int pk_len)
+			    void *sig_ptr, unsigned int sig_len, void *sig_alg,
+			    unsigned int sig_alg_len, void *pk_ptr,
+			    unsigned int pk_len)
 {
 	unsigned char *p, *end;
 	mbedtls_pk_context pk;
@@ -201,14 +203,14 @@ static int verify_signature(void *data_ptr, unsigned int data_len,
 	psa_key_id_t psa_key_id;
 	mbedtls_pk_type_t pk_alg;
 	psa_algorithm_t psa_alg;
-	__unused unsigned char reformatted_sig[ECDSA_SIG_BUFFER_SIZE] = {0};
+	__unused unsigned char reformatted_sig[ECDSA_SIG_BUFFER_SIZE] = { 0 };
 	unsigned char *local_sig_ptr;
 	size_t local_sig_len;
 
 	/* Load the key into the PSA key store. */
 	initialize_pk_context(&pk, &pk_initialized);
 
-	p = (unsigned char *) pk_ptr;
+	p = (unsigned char *)pk_ptr;
 	end = p + pk_len;
 	rc = mbedtls_pk_parse_subpubkey(&p, end, &pk);
 	if (rc != 0) {
@@ -216,7 +218,8 @@ static int verify_signature(void *data_ptr, unsigned int data_len,
 		goto end2;
 	}
 
-	rc = mbedtls_pk_get_psa_attributes(&pk, PSA_KEY_USAGE_VERIFY_MESSAGE, &psa_key_attr);
+	rc = mbedtls_pk_get_psa_attributes(&pk, PSA_KEY_USAGE_VERIFY_MESSAGE,
+					   &psa_key_attr);
 	if (rc != 0) {
 		rc = CRYPTO_ERR_SIGNATURE;
 		goto end2;
@@ -238,7 +241,7 @@ static int verify_signature(void *data_ptr, unsigned int data_len,
 	cleanup_pk_context(&pk, &pk_initialized);
 
 	/* Extract the signature from sig_ptr. */
-	p = (unsigned char *) sig_ptr;
+	p = (unsigned char *)sig_ptr;
 	end = p + sig_len;
 	rc = mbedtls_asn1_get_bitstring_null(&p, end, &local_sig_len);
 	if (rc != 0) {
@@ -248,13 +251,14 @@ static int verify_signature(void *data_ptr, unsigned int data_len,
 	local_sig_ptr = p;
 
 #if TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_ECDSA || \
-TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA_AND_ECDSA
+	TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA_AND_ECDSA
 	if (pk_alg == MBEDTLS_PK_ECDSA) {
 		/* Convert the DER ASN.1 signature to raw format. */
 		size_t key_bits = psa_get_key_bits(&psa_key_attr);
 
 		rc = mbedtls_ecdsa_der_to_raw(key_bits, p, local_sig_len,
-					      reformatted_sig, ECDSA_SIG_BUFFER_SIZE,
+					      reformatted_sig,
+					      ECDSA_SIG_BUFFER_SIZE,
 					      &local_sig_len);
 		if (rc != 0) {
 			rc = CRYPTO_ERR_SIGNATURE;
@@ -268,9 +272,8 @@ TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA_AND_ECDSA
 	**/
 
 	/* Verify the signature. */
-	psa_status = psa_verify_message(psa_key_id, psa_alg,
-				    data_ptr, data_len,
-				    local_sig_ptr, local_sig_len);
+	psa_status = psa_verify_message(psa_key_id, psa_alg, data_ptr, data_len,
+					local_sig_ptr, local_sig_len);
 	if (psa_status == PSA_SUCCESS) {
 		/* The signature has been successfully verified. */
 		rc = CRYPTO_SUCCESS;
@@ -312,8 +315,9 @@ static int verify_hash(void *data_ptr, unsigned int data_len,
 	 */
 	p = (unsigned char *)digest_info_ptr;
 	end = p + digest_info_len;
-	rc = mbedtls_asn1_get_tag(&p, end, &len, MBEDTLS_ASN1_CONSTRUCTED |
-				  MBEDTLS_ASN1_SEQUENCE);
+	rc = mbedtls_asn1_get_tag(&p, end, &len,
+				  MBEDTLS_ASN1_CONSTRUCTED |
+					  MBEDTLS_ASN1_SEQUENCE);
 	if (rc != 0) {
 		return CRYPTO_ERR_HASH;
 	}
@@ -350,8 +354,7 @@ static int verify_hash(void *data_ptr, unsigned int data_len,
 	 * Calculate Hash and compare it against the retrieved hash from
 	 * the certificate (one shot API).
 	 */
-	status = psa_hash_compare(psa_md_alg,
-				  data_ptr, (size_t)data_len,
+	status = psa_hash_compare(psa_md_alg, data_ptr, (size_t)data_len,
 				  (const uint8_t *)hash, len);
 
 	if (status != PSA_SUCCESS) {
@@ -366,7 +369,7 @@ static int verify_hash(void *data_ptr, unsigned int data_len,
 	*/
 
 #if CRYPTO_SUPPORT == CRYPTO_HASH_CALC_ONLY || \
-CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
+	CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
 /*
  * Map a generic crypto message digest algorithm to the corresponding macro used
  * by Mbed TLS.
@@ -426,7 +429,7 @@ static int calc_hash(enum crypto_md_algo md_algo, void *data_ptr,
  * Stack based buffer allocation for decryption operation. It could
  * be configured to balance stack usage vs execution speed.
  */
-#define DEC_OP_BUF_SIZE		128
+#define DEC_OP_BUF_SIZE 128
 
 static int aes_gcm_decrypt(void *data_ptr, size_t len, const void *key,
 			   unsigned int key_len, const void *iv,
@@ -478,7 +481,8 @@ static int aes_gcm_decrypt(void *data_ptr, size_t len, const void *key,
 	}
 
 	/* Verify the tag. */
-	psa_status = psa_aead_verify(&operation, NULL, 0, &output_length, tag, tag_len);
+	psa_status = psa_aead_verify(&operation, NULL, 0, &output_length, tag,
+				     tag_len);
 	if (psa_status == PSA_SUCCESS) {
 		psa_destroy_key(key_id);
 		return CRYPTO_SUCCESS;
@@ -534,8 +538,8 @@ REGISTER_CRYPTO_LIB(LIB_NAME, init, verify_signature, verify_hash, calc_hash,
 REGISTER_CRYPTO_LIB(LIB_NAME, init, verify_signature, verify_hash, NULL,
 		    auth_decrypt, NULL);
 #else
-REGISTER_CRYPTO_LIB(LIB_NAME, init, verify_signature, verify_hash, NULL,
-		    NULL, NULL);
+REGISTER_CRYPTO_LIB(LIB_NAME, init, verify_signature, verify_hash, NULL, NULL,
+		    NULL);
 #endif
 #elif CRYPTO_SUPPORT == CRYPTO_HASH_CALC_ONLY
 REGISTER_CRYPTO_LIB(LIB_NAME, init, NULL, NULL, calc_hash, NULL, NULL);

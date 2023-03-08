@@ -13,9 +13,10 @@
 #if CONFIG_MTK_PMIC_SHUTDOWN_CFG
 #include <drivers/pmic/pmic_psc.h>
 #endif
+#include <plat_params.h>
+
 #include <lib/mtk_init/mtk_init.h>
 #include <lib/pm/mtk_pm.h>
-#include <plat_params.h>
 #if !CONFIG_MTK_PMIC_SHUTDOWN_CFG
 #include <pmic.h>
 #include <rtc.h>

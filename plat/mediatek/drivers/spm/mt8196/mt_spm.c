@@ -9,25 +9,25 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <mt_plat_spm_setting.h>
+#include <platform_def.h>
+
 #include <arch.h>
 #include <common/debug.h>
+#include <constraints/mt_spm_rc_api.h>
+#include <constraints/mt_spm_rc_internal.h>
 #include <drivers/console.h>
 #include <drivers/delay_timer.h>
 #include <drivers/gpio.h>
+#include <drivers/spm/mt_spm_resource_req.h>
 #include <lib/bakery_lock.h>
 #include <lib/mmio.h>
-#include <lib/utils_def.h>
-#include <platform_def.h>
-
-#include <constraints/mt_spm_rc_api.h>
-#include <constraints/mt_spm_rc_internal.h>
-#include <drivers/spm/mt_spm_resource_req.h>
 #include <lib/mtk_init/mtk_init.h>
 #include <lib/pm/mtk_pm.h>
+#include <lib/utils_def.h>
 #include <lpm_v2/mt_lp_rm.h>
 #include <lpm_v2/mt_lp_rqm.h>
 #include <lpm_v2/mt_lpm_smc.h>
-#include <mt_plat_spm_setting.h>
 #include <mt_spm.h>
 #include <mt_spm_common.h>
 #include <mt_spm_conservation.h>
@@ -43,8 +43,7 @@
 
 #ifdef MT_SPM_USING_BAKERY_LOCK
 DEFINE_BAKERY_LOCK(spm_lock);
-#define plat_spm_lock_init() \
-	bakery_lock_init(&spm_lock)
+#define plat_spm_lock_init() bakery_lock_init(&spm_lock)
 #else
 spinlock_t spm_lock;
 #define plat_spm_lock_init()
@@ -85,8 +84,7 @@ static int spm_ap_mdsrc_ack(void)
 
 	if (!ack) {
 		/* Check md_apsrc_req = 1'b0, for md state 0:sleep, 1:wakeup */
-		md_state = !!(mmio_read_32(SPM_REQ_STA_10)
-			      & MD_APSRC_REQ_LSB);
+		md_state = !!(mmio_read_32(SPM_REQ_STA_10) & MD_APSRC_REQ_LSB);
 
 		ERROR("[SPM] error: md_sleep = %d\n", md_state);
 		ERROR("%s can not get AP_MDSRC_ACK\n", __func__);
@@ -116,8 +114,7 @@ static int spm_is_md_sleep(void *priv)
 		return -1;
 
 	/* Check md_apsrc_req = 1'b0, for md state 0:sleep, 1:wakeup */
-	md_state = !!(mmio_read_32(SPM_REQ_STA_10)
-		      & MD_APSRC_REQ_LSB);
+	md_state = !!(mmio_read_32(SPM_REQ_STA_10) & MD_APSRC_REQ_LSB);
 
 	if (md_state == 0)
 		*sleep = 1;
@@ -213,16 +210,8 @@ struct mt_lp_res_req rq_pmic = {
 };
 
 struct mt_lp_res_req *spm_resources[] = {
-	&rq_xo_fpm,
-	&rq_26m,
-	&rq_infra,
-	&rq_syspll,
-	&rq_dram_s0,
-	&rq_dram_s1,
-	&rq_vcore,
-	&rq_emi,
-	&rq_pmic,
-	NULL,
+	&rq_xo_fpm,  &rq_26m,	&rq_infra, &rq_syspll, &rq_dram_s0,
+	&rq_dram_s1, &rq_vcore, &rq_emi,   &rq_pmic,   NULL,
 };
 
 struct mt_resource_req_manager plat_mt8196_rq = {
@@ -306,7 +295,8 @@ int mt_spm_hwctrl(uint32_t type, int set, void *priv)
 	} else if (type == PLAT_AP_SPM_WDT_TRIGGER) {
 		mmio_write_32(PCM_WDT_VAL, 0x1);
 		mmio_setbits_32(PCM_CON1, SPM_REGWR_CFG_KEY |
-				REG_PCM_WDT_EN_LSB | REG_PCM_WDT_WAKE_LSB);
+						  REG_PCM_WDT_EN_LSB |
+						  REG_PCM_WDT_WAKE_LSB);
 	} else {
 		/* Not supported type */
 		return -1;
@@ -336,7 +326,7 @@ struct mt_lp_resource_user *get_spm_res_user(void)
 }
 
 #ifdef MT_SPM_COMMON_SODI_SUPPORT
-int mt_spm_common_sodi_get_spm_pcm_flag(uint32_t  *lp, uint32_t idx)
+int mt_spm_common_sodi_get_spm_pcm_flag(uint32_t *lp, uint32_t idx)
 {
 	struct spm_lp_scen *spmlp;
 	struct pwr_ctrl *pwrctrl;
@@ -400,12 +390,11 @@ void mt_spm_set_common_sodi_pwrctr(void)
 	};
 	struct spm_lp_scen *spmlp;
 
-	mt_lp_rq_get_status(PLAT_RQ_REQ_USAGE,
-			&common_sodi_spm_resource_req);
+	mt_lp_rq_get_status(PLAT_RQ_REQ_USAGE, &common_sodi_spm_resource_req);
 	mt_spm_common_sodi_get_spm_lp(&spmlp);
 
 	__spm_set_power_control(spmlp->pwrctrl,
-		common_sodi_spm_resource_req.val);
+				common_sodi_spm_resource_req.val);
 }
 
 void mt_spm_set_common_sodi_pcm_flags(void)
@@ -423,7 +412,6 @@ void mt_spm_set_common_sodi_pcm_flags(void)
 	__spm_set_pcm_flags(pwrctrl);
 
 	__spm_send_cpu_wakeup_event();
-
 }
 #endif
 

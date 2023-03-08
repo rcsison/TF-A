@@ -6,6 +6,8 @@
 
 #include <assert.h>
 
+#include <plat/common/platform.h>
+
 #include <arch.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
@@ -14,9 +16,8 @@
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/psci/psci.h>
-#include <plat/common/platform.h>
-
 #include <msm8916_mmap.h>
+
 #include "msm8916_pm.h"
 
 /*
@@ -27,9 +28,9 @@
  * On platforms with a single cluster there is only one APCS memory region.
  */
 #if PLATFORM_CLUSTER_COUNT == 2
-#define MPIDR_APCS_CLUSTER(mpidr)	!MPIDR_AFFLVL1_VAL(mpidr)
+#define MPIDR_APCS_CLUSTER(mpidr) !MPIDR_AFFLVL1_VAL(mpidr)
 #else
-#define MPIDR_APCS_CLUSTER(mpidr)	0
+#define MPIDR_APCS_CLUSTER(mpidr) 0
 #endif
 
 #define CLUSTER_PWR_STATE(state) ((state)->pwr_domain_state[MPIDR_AFFLVL1])
@@ -78,10 +79,10 @@ static void __dead2 msm8916_system_reset(void)
 }
 
 static const plat_psci_ops_t msm8916_psci_ops = {
-	.pwr_domain_on			= msm8916_pwr_domain_on,
-	.pwr_domain_on_finish		= msm8916_pwr_domain_on_finish,
-	.system_off			= msm8916_system_reset,
-	.system_reset			= msm8916_system_reset,
+	.pwr_domain_on = msm8916_pwr_domain_on,
+	.pwr_domain_on_finish = msm8916_pwr_domain_on_finish,
+	.system_off = msm8916_system_reset,
+	.system_reset = msm8916_system_reset,
 };
 
 /* Defined and used in msm8916_helpers.S */
