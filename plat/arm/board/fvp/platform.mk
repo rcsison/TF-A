@@ -229,6 +229,12 @@ ifeq (${BUILD_CPUS_WITH_NO_FVP_MODEL},1)
 				lib/cpus/aarch64/cortex_alto.S
 endif
 
+#Include all CPUs which have erratas to support all errata build.
+ifeq (${ENABLE_ERRATA_ALL},1)
+	FVP_CPU_LIBS    +=	lib/cpus/aarch64/cortex_a510.S		\
+				lib/cpus/aarch64/cortex_a520.S
+endif
+
 else
 FVP_CPU_LIBS		+=	lib/cpus/aarch32/cortex_a32.S			\
 				lib/cpus/aarch32/cortex_a57.S			\
