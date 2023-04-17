@@ -136,6 +136,11 @@ else
 	BUILD_TYPE	:=	release
 	# Use LOG_LEVEL_NOTICE by default for release builds
 	LOG_LEVEL	:=	20
+	# enable LTO for massive gains. Works on AArch64 only, and requires CC
+	# and LD to match
+	ifeq (${ARCH},aarch64)
+               $(if $($($(ARCH)-ld-id),$($(ARCH)-cc-id)),$(eval ENABLE_LTO := 1),)
+	endif
 endif #(Debug)
 
 # Default build string (git branch and commit)
