@@ -5,5 +5,4 @@
 #
 
 # LTO has to be enabled on this platform due to memory constraints
-ENABLE_LTO			:= 1
 
