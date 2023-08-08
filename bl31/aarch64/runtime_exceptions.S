@@ -40,6 +40,8 @@
 	.globl	fiq_aarch32
 	.globl	serror_aarch32
 
+	.globl	configure_root_context
+
 	/*
 	 * Save LR and make x30 available as most of the routines in vector entry
 	 * need a free register
@@ -51,6 +53,35 @@
 	.macro restore_x30
 	ldr	x30, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_LR]
 	.endm
+
+	/* ---------------------------------------------------------------------
+	 * Function that configures root_context at runtime.
+	 *
+	 * Save x0 and make it available as a free register while setting up
+	 * el3/root_context.
+	 *
+	 * root_context setup at runtime happens at the earliest phase, prior to
+	 * the preparation on entering into EL3, which includes saving of incoming
+	 * world's general purpose registers. Hence x0 needs to be saved onto
+	 * the context and later restored after el3_context setup.
+	 * ---------------------------------------------------------------------
+	 */
+
+func configure_root_context
+	str	x0, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X0]
+
+	/* ------------------------------------------------------
+	 * Save the PMCR_EL0 into incoming world's context before
+	 * disabling it for the EL3/root context.
+	 * ------------------------------------------------------
+	 */
+	mrs	x0, pmcr_el0
+	str	x0, [sp, #CTX_EL3STATE_OFFSET + CTX_PMCR_EL0]
+
+	bl	setup_root_context
+	ldr	x0, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X0]
+	ret
+endfunc configure_root_context
 
 	/*
 	 * Macro that synchronizes errors (EA) and checks for pending SError.
@@ -229,7 +260,7 @@ vector_entry sync_exception_aarch64
 	save_x30
 	apply_at_speculative_wa
 	sync_and_handle_pending_serror
-	unmask_async_ea
+	bl	configure_root_context
 	handle_sync_exception
 end_vector_entry sync_exception_aarch64
 
@@ -237,7 +268,7 @@ vector_entry irq_aarch64
 	save_x30
 	apply_at_speculative_wa
 	sync_and_handle_pending_serror
-	unmask_async_ea
+	bl	configure_root_context
 	b	handle_interrupt_exception
 end_vector_entry irq_aarch64
 
@@ -245,8 +276,8 @@ vector_entry fiq_aarch64
 	save_x30
 	apply_at_speculative_wa
 	sync_and_handle_pending_serror
-	unmask_async_ea
-	b 	handle_interrupt_exception
+	bl	configure_root_context
+	b	handle_interrupt_exception
 end_vector_entry fiq_aarch64
 
 	/*
@@ -258,11 +289,12 @@ vector_entry serror_aarch64
 	save_x30
 	apply_at_speculative_wa
 	sync_and_handle_pending_serror
-	unmask_async_ea
+	bl	configure_root_context
 	b	handle_lower_el_async_ea
 #else
+	bl	configure_root_context
 	b	report_unhandled_exception
-#endif
+#endif /* FFH_SUPPORT */
 end_vector_entry serror_aarch64
 
 	/* ---------------------------------------------------------------------
@@ -279,7 +311,7 @@ vector_entry sync_exception_aarch32
 	save_x30
 	apply_at_speculative_wa
 	sync_and_handle_pending_serror
-	unmask_async_ea
+	bl	configure_root_context
 	handle_sync_exception
 end_vector_entry sync_exception_aarch32
 
@@ -287,7 +319,7 @@ vector_entry irq_aarch32
 	save_x30
 	apply_at_speculative_wa
 	sync_and_handle_pending_serror
-	unmask_async_ea
+	bl	configure_root_context
 	b	handle_interrupt_exception
 end_vector_entry irq_aarch32
 
@@ -295,7 +327,7 @@ vector_entry fiq_aarch32
 	save_x30
 	apply_at_speculative_wa
 	sync_and_handle_pending_serror
-	unmask_async_ea
+	bl	configure_root_context
 	b	handle_interrupt_exception
 end_vector_entry fiq_aarch32
 
@@ -308,11 +340,12 @@ vector_entry serror_aarch32
 	save_x30
 	apply_at_speculative_wa
 	sync_and_handle_pending_serror
-	unmask_async_ea
+	bl	configure_root_context
 	b	handle_lower_el_async_ea
 #else
+	bl	configure_root_context
 	b	report_unhandled_exception
-#endif
+#endif /* FFH_SUPPORT */
 end_vector_entry serror_aarch32
 
 #ifdef MONITOR_TRAPS
@@ -344,7 +377,7 @@ sync_handler64:
 
 	/*
 	 * Save general purpose and ARMv8.3-PAuth registers (if enabled).
-	 * Also save PMCR_EL0 and  set the PSTATE to a known state.
+	 * Set the PSTATE to a known state.
 	 */
 	bl	prepare_el3_entry
 
@@ -540,7 +573,7 @@ endfunc sync_exception_handler
 func handle_interrupt_exception
 	/*
 	 * Save general purpose and ARMv8.3-PAuth registers (if enabled).
-	 * Also save PMCR_EL0 and  set the PSTATE to a known state.
+	 * Set the PSTATE to a known state.
 	 */
 	bl	prepare_el3_entry
 
