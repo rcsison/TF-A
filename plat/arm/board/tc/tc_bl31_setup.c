@@ -10,6 +10,7 @@
 #include <tc_plat.h>
 
 #include <arch_helpers.h>
+#include <arch_features.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <drivers/arm/css/css_mhu_doorbell.h>
@@ -156,9 +157,30 @@ static __dead2 void tc_run_platform_tests(void)
 }
 #endif
 
+static void print_num_cmes(void)
+{
+	uint8_t num_cmes;
+
+	/* Cannot access CME registers if SME2 is not supported */
+	if (!is_feat_sme2_supported())
+		return;
+
+	/*
+	 * CME programming sequence requires to select a CME prior to reading
+	 * any registers.
+	 */
+	write_cmeselr_el1(0);
+	isb();
+
+	num_cmes =  ((read_cmecfr_el1() >> IMP_CMECFR_EL1_NUM_CME_SHIFT) &
+				IMP_CMECFR_EL1_NUM_CME_MASK) + 1;
+	NOTICE("CME has been detected: number=%d\n", num_cmes);
+}
+
 void tc_bl31_common_platform_setup(void)
 {
 	arm_bl31_platform_setup();
+	print_num_cmes();
 
 #ifdef PLATFORM_TESTS
 	tc_run_platform_tests();
