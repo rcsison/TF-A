@@ -1542,4 +1542,17 @@
 #define CLUSTERPMCR_N_SHIFT		U(11)
 #define CLUSTERPMCR_N_MASK		U(0x1f)
 
+/*******************************************************************************
+ * Definitions for CME registers
+ ******************************************************************************/
+#define IMP_CMESELR_EL1			S3_0_c15_c11_1
+
+#define IMP_CMECFR_EL1			S3_0_c15_c11_0
+#define IMP_CMECFR_EL1_NUM_CME_SHIFT	UINT64_C(32)
+#define IMP_CMECFR_EL1_NUM_CME_MASK	UINT64_C(0xf)
+
+#define IMP_CMEACTLR_EL1		S3_0_c15_c11_2
+#define IMP_CMEACTLR2_EL1		S3_0_c15_c11_3
+#define IMP_CMEPWR_EL1			S3_0_c15_c11_5
+
 #endif /* ARCH_H */
