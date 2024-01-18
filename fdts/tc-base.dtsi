@@ -679,5 +679,8 @@
 	arm_ffa {
 		compatible = "arm,ffa";
 		method = "smc";
+#if SPD_none
+		status = "disabled";
+#endif
 	};
 };
