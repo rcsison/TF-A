@@ -29,7 +29,7 @@ ifeq (${TRANSFER_LIST}, 1)
 include lib/transfer_list/transfer_list.mk
 endif
 
-ifeq (${PHIT_HOB}, 1)
+ifeq (${HOB_LIST}, 1)
 include lib/hob/hob.mk
 endif
 
