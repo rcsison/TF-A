@@ -33,6 +33,10 @@ endif
 # the FVP platform.
 ifeq (${ENABLE_RME},1)
 FVP_TRUSTED_SRAM_SIZE		:= 384
+
+# Enable FEAT_MEC by default if present.
+ENABLE_FEAT_MEC			:= 2
+
 else
 FVP_TRUSTED_SRAM_SIZE		:= 256
 endif
