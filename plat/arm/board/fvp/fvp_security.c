@@ -7,10 +7,25 @@
 #include <plat/arm/common/arm_config.h>
 #include <plat/arm/common/plat_arm.h>
 #include <platform_def.h>
+#include <arch_features.h>
 
 /*
  * We assume that all security programming is done by the primary core.
  */
+void enable_mecid_config(void)
+{
+	if (is_feat_mec_supported()) {
+		u_register_t scr_el3;
+		scr_el3 = read_scr_el3();
+		scr_el3 |= SCR_MECEn_BIT;
+		scr_el3 |= SCR_SCTLR2En_BIT;
+		write_scr_el3(scr_el3);
+
+		write_sctlr2_el3(SCTLR2_EMEC_BIT);
+		isb();
+	}
+}
+
 void plat_arm_security_setup(void)
 {
 	/*
@@ -39,4 +54,6 @@ void plat_arm_security_setup(void)
 
 	if ((get_arm_config()->flags & ARM_CONFIG_HAS_TZC) != 0U)
 		arm_tzc400_setup(PLAT_ARM_TZC_BASE, fvp_tzc_regions);
+
+	enable_mecid_config();
 }

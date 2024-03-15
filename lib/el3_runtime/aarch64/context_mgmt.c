@@ -138,6 +138,12 @@ static void setup_secure_context(cpu_context_t *ctx, const struct entry_point_in
 		scr_el3 |= SCR_ATA_BIT;
 	}
 
+#if ENABLE_RME
+	if (is_feat_mec_supported()) {
+		scr_el3 |= SCR_MECEn_BIT;
+		scr_el3 |= SCR_SCTLR2En_BIT;
+	}
+#endif
 	write_ctx_reg(state, CTX_SCR_EL3, scr_el3);
 
 	/*
@@ -190,6 +196,15 @@ static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_inf
 		scr_el3 |= SCR_SCTLR2En_BIT;
 	}
 
+	if (is_feat_mec_supported()) {
+		scr_el3 |= SCR_MECEn_BIT;
+		scr_el3 |= SCR_SCTLR2En_BIT;
+
+		write_sctlr2_el2(SCTLR2_EMEC_BIT);
+		write_sctlr2_el3(SCTLR2_EMEC_BIT);
+
+		isb();
+	}
 	write_ctx_reg(state, CTX_SCR_EL3, scr_el3);
 }
 #endif /* ENABLE_RME */
