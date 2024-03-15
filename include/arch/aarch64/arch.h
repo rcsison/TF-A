@@ -410,6 +410,9 @@
 #define ID_AA64MMFR3_EL1_D128_MASK		ULL(0xf)
 #define D128_IMPLEMENTED			ULL(0x1)
 
+#define ID_AA64MMFR3_EL1_MEC_SHIFT		U(28)
+#define ID_AA64MMFR3_EL1_MEC_MASK		ULL(0xf)
+
 #define ID_AA64MMFR3_EL1_S2POE_SHIFT		U(20)
 #define ID_AA64MMFR3_EL1_S2POE_MASK		ULL(0xf)
 
@@ -617,6 +620,7 @@
 #define SCR_FGTEN2_BIT		(UL(1) << 59)
 #define SCR_NSE_BIT		(ULL(1) << SCR_NSE_SHIFT)
 #define SCR_EnFPM_BIT		(ULL(1) << 50)
+#define SCR_MECEn_BIT		(UL(1) << 49)
 #define SCR_GPF_BIT		(UL(1) << 48)
 #define SCR_D128En_BIT		(UL(1) << 47)
 #define SCR_TWEDEL_SHIFT	U(30)
@@ -1525,8 +1529,11 @@
 /*******************************************************************************
  * FEAT_SCTLR2 - Extension to SCTLR_ELx Registers
  ******************************************************************************/
+#define SCTLR2_EL3	   	S3_6_C1_C0_3
 #define SCTLR2_EL2		S3_4_C1_C0_3
 #define SCTLR2_EL1		S3_0_C1_C0_3
+
+#define SCTLR2_EMEC_BIT		(ULL(1) << 1)
 
 /*******************************************************************************
  * FEAT_LS64_ACCDATA - LoadStore64B with status data
@@ -1576,5 +1583,16 @@
 #define CLUSTERPMCR_E_BIT		BIT(0)
 #define CLUSTERPMCR_N_SHIFT		U(11)
 #define CLUSTERPMCR_N_MASK		U(0x1f)
+
+/* RME MECID Registers*/
+#define MECID_P0_EL2			S3_4_C10_C8_0
+#define MECID_A0_EL2			S3_4_C10_C8_1
+#define MECID_P1_EL2			S3_4_C10_C8_2
+#define MECID_A1_EL2			S3_4_C10_C8_3
+#define MECID_RL_A_EL3			S3_6_C10_C10_1
+
+#define MECID_P1_EL2_INIT_VAL		ULL(0x0)
+#define MECID_A1_EL2_INIT_VAL		ULL(0x0)
+#define MECID_RL_A_EL3_INIT_VAL		ULL(0x0)
 
 #endif /* ARCH_H */

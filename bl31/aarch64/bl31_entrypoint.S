@@ -195,6 +195,12 @@ func bl31_warm_entrypoint
 	cbz	x0, 1f
 	no_ret plat_panic_handler
 1:
+	/*
+	 * At warm boot, the MECID registers that are used by RMM need to be
+	 * initialized as they are not part of the EL2 context. In addition,
+	 * MECID_RL_A_EL3 is also initialized.
+	 */
+	bl	mec_init
 #endif
 
 #if ENABLE_PAUTH
