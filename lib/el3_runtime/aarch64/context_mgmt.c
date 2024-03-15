@@ -29,6 +29,7 @@
 #include <lib/extensions/debug_v8p9.h>
 #include <lib/extensions/fgt2.h>
 #include <lib/extensions/fpmr.h>
+#include <lib/extensions/mec.h>
 #include <lib/extensions/mpam.h>
 #include <lib/extensions/pmuv3.h>
 #include <lib/extensions/sme.h>
@@ -528,6 +529,10 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 		scr_el3 |= SCR_SCTLR2En_BIT;
 	}
 
+	if (is_feat_mec_supported()) {
+		scr_el3 |= SCR_MECEn_BIT;
+	}
+
 	/*
 	 * Populate EL3 state so that we've the right context
 	 * before doing ERET
@@ -655,6 +660,8 @@ void cm_manage_extensions_el3(void)
 	}
 
 	pmuv3_init_el3();
+
+	mec_init();
 }
 #endif /* IMAGE_BL31 */
 
