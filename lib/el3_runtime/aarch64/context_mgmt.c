@@ -138,6 +138,10 @@ static void setup_secure_context(cpu_context_t *ctx, const struct entry_point_in
 		scr_el3 |= SCR_ATA_BIT;
 	}
 
+	if (is_feat_sctlr2_supported()) {
+		scr_el3 |= SCR_SCTLR2En_BIT;
+	}
+
 	write_ctx_reg(state, CTX_SCR_EL3, scr_el3);
 
 	/*
@@ -535,6 +539,10 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 	}
 #endif /* (IMAGE_BL31 && defined(SPD_spmd) && SPMD_SPM_AT_SEL2) */
 
+	if (is_feat_mec_supported()) {
+		scr_el3 |= SCR_MECEn_BIT;
+	}
+
 	/*
 	 * Populate EL3 state so that we've the right context
 	 * before doing ERET
@@ -662,6 +670,12 @@ void cm_manage_extensions_el3(void)
 	}
 
 	pmuv3_init_el3();
+
+	if (is_feat_mec_supported()) {
+		if (is_feat_sctlr2_supported()) {
+			write_sctlr2_el3(SCTLR2_EMEC_BIT);
+		}
+	}
 }
 #endif /* IMAGE_BL31 */
 
