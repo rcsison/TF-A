@@ -28,7 +28,7 @@ int psci_cpu_on(u_register_t target_cpu,
 
 {
 	int rc;
-	entry_point_info_t ep;
+	entry_point_info_t ep = {};
 
 	/* Validate the target CPU */
 	if (!is_valid_mpidr(target_cpu)) {
@@ -305,7 +305,7 @@ int psci_affinity_info(u_register_t target_affinity,
 int psci_migrate(u_register_t target_cpu)
 {
 	int rc;
-	u_register_t resident_cpu_mpidr;
+	u_register_t resident_cpu_mpidr = 0;
 
 	/* Validate the target cpu */
 	if (!is_valid_mpidr(target_cpu))
