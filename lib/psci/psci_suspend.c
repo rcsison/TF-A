@@ -320,6 +320,7 @@ exit:
  ******************************************************************************/
 void psci_cpu_suspend_finish(unsigned int cpu_idx, const psci_power_state_t *state_info)
 {
+	(void)cpu_idx;
 	unsigned int counter_freq;
 	unsigned int max_off_lvl;
 
