@@ -49,12 +49,12 @@ console_t *console_unregister(console_t *to_be_deleted)
 
 int console_is_registered(console_t *to_find)
 {
-	console_t *console;
+	const console_t *console_find;
 
 	assert(to_find != NULL);
 
-	for (console = console_list; console != NULL; console = console->next)
-		if (console == to_find)
+	for (console_find = console_list; console_find != NULL; console_find = console_find->next)
+		if (console_find == to_find)
 			return 1;
 
 	return 0;
@@ -89,11 +89,12 @@ static int do_putc(int c, console_t *console)
 int console_putc(int c)
 {
 	int err = ERROR_NO_VALID_CONSOLE;
-	console_t *console;
+	console_t *console_char;
 
-	for (console = console_list; console != NULL; console = console->next)
-		if ((console->flags & console_state) && (console->putc != NULL)) {
-			int ret = do_putc(c, console);
+	for (console_char = console_list; console_char != NULL; console_char = console_char->next)
+		if ((console_char->flags & console_state) && (console_char->putc != NULL)) {
+			int ret = do_putc(c, console_char);
+
 			if ((err == ERROR_NO_VALID_CONSOLE) || (ret < err))
 				err = ret;
 		}
@@ -132,10 +133,10 @@ int console_getc(void)
 
 void console_flush(void)
 {
-	console_t *console;
+	console_t *console_char;
 
-	for (console = console_list; console != NULL; console = console->next)
-		if ((console->flags & console_state) && (console->flush != NULL)) {
-			console->flush(console);
+	for (console_char = console_list; console_char != NULL; console_char = console_char->next)
+		if ((console_char->flags & console_state) && (console_char->flush != NULL)) {
+			console_char->flush(console_char);
 		}
 }
