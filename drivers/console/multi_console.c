@@ -50,7 +50,7 @@ console_t *console_unregister(console_t *to_be_deleted)
 
 int console_is_registered(console_t *to_find)
 {
-	console_t *console;
+	const console_t *console;
 
 	assert(to_find != NULL);
 
