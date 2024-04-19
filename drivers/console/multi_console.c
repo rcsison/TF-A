@@ -50,7 +50,7 @@ console_t *console_unregister(console_t *to_be_deleted)
 
 int console_is_registered(console_t *to_find)
 {
-	console_t *console;
+	const console_t *console;
 
 	assert(to_find != NULL);
 
@@ -118,7 +118,7 @@ int putchar(int c)
 int console_getc(void)
 {
 	int err = ERROR_NO_VALID_CONSOLE;
-	console_t *console;
+	const console_t *console;
 
 	do {	/* Keep polling while at least one console works correctly. */
 		for (console = console_list; console != NULL;
