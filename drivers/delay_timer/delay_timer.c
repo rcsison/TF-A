@@ -14,7 +14,7 @@
 /***********************************************************
  * The delay timer implementation
  ***********************************************************/
-static const timer_ops_t *timer_ops;
+static const timer_ops_t *timer_ops_ptr;
 
 /***********************************************************
  * Delay for the given number of microseconds. The driver must
@@ -22,22 +22,22 @@ static const timer_ops_t *timer_ops;
  ***********************************************************/
 void udelay(uint32_t usec)
 {
-	assert((timer_ops != NULL) &&
-		(timer_ops->clk_mult != 0U) &&
-		(timer_ops->clk_div != 0U) &&
-		(timer_ops->get_timer_value != NULL));
+	assert((timer_ops_ptr != NULL) &&
+		(timer_ops_ptr->clk_mult != 0U) &&
+		(timer_ops_ptr->clk_div != 0U) &&
+		(timer_ops_ptr->get_timer_value != NULL));
 
 	uint32_t start, delta;
 	uint64_t total_delta;
 
-	assert(usec < (UINT64_MAX / timer_ops->clk_div));
+	assert(usec < (UINT64_MAX / timer_ops_ptr->clk_div));
 
-	start = timer_ops->get_timer_value();
+	start = timer_ops_ptr->get_timer_value();
 
 	/* Add an extra tick to avoid delaying less than requested. */
 	total_delta =
-		div_round_up((uint64_t)usec * timer_ops->clk_div,
-						timer_ops->clk_mult) + 1U;
+		div_round_up((uint64_t)usec * timer_ops_ptr->clk_div,
+						timer_ops_ptr->clk_mult) + 1U;
 	/*
 	 * Precaution for the total_delta ~ UINT32_MAX and the fact that we
 	 * cannot catch every tick of the timer.
@@ -52,7 +52,7 @@ void udelay(uint32_t usec)
 		 * overflow and it will still give the correct result.
 		 * delta is decreasing counter
 		 */
-		delta = start - timer_ops->get_timer_value();
+		delta = start - timer_ops_ptr->get_timer_value();
 
 	} while (delta < total_delta);
 }
@@ -78,7 +78,7 @@ void timer_init(const timer_ops_t *ops_ptr)
 		(ops_ptr->clk_div != 0U) &&
 		(ops_ptr->get_timer_value != NULL));
 
-	timer_ops = ops_ptr;
+	timer_ops_ptr = ops_ptr;
 }
 
 /***********************************************************
@@ -86,10 +86,10 @@ void timer_init(const timer_ops_t *ops_ptr)
  ***********************************************************/
 uint64_t timeout_init_us(uint32_t usec)
 {
-	assert(timer_ops != NULL);
-	assert(timer_ops->timeout_init_us != NULL);
+	assert(timer_ops_ptr != NULL);
+	assert(timer_ops_ptr->timeout_init_us != NULL);
 
-	return timer_ops->timeout_init_us(usec);
+	return timer_ops_ptr->timeout_init_us(usec);
 }
 
 /***********************************************************
@@ -97,8 +97,8 @@ uint64_t timeout_init_us(uint32_t usec)
  ***********************************************************/
 bool timeout_elapsed(uint64_t cnt)
 {
-	assert(timer_ops != NULL);
-	assert(timer_ops->timeout_elapsed != NULL);
+	assert(timer_ops_ptr != NULL);
+	assert(timer_ops_ptr->timeout_elapsed != NULL);
 
-	return timer_ops->timeout_elapsed(cnt);
+	return timer_ops_ptr->timeout_elapsed(cnt);
 }
