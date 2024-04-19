@@ -92,7 +92,7 @@ static int32_t dcc_status_timeout(uint32_t mask)
 	return 0;
 }
 
-static int32_t dcc_console_putc(int32_t ch, struct console *console)
+static int32_t dcc_console_putc(int32_t ch, struct core_console *console)
 {
 	unsigned int status;
 
@@ -106,7 +106,7 @@ static int32_t dcc_console_putc(int32_t ch, struct console *console)
 }
 
 #if ENABLE_CONSOLE_GETC
-static int32_t dcc_console_getc(struct console *console)
+static int32_t dcc_console_getc(struct core_console *console)
 {
 	unsigned int status;
 
@@ -125,7 +125,7 @@ static int32_t dcc_console_getc(struct console *console)
  * @console		Console struct
  *
  */
-static void dcc_console_flush(struct console *console)
+static void dcc_console_flush(struct core_console *console)
 {
 	unsigned int status;
 

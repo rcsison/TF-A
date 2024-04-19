@@ -18,9 +18,9 @@
 #define UNIPHIER_UART_NR_PORTS	4
 
 /* These callbacks are implemented in assembly to use crash_console_helpers.S */
-int uniphier_console_putc(int character, struct console *console);
-int uniphier_console_getc(struct console *console);
-void uniphier_console_flush(struct console *console);
+int uniphier_console_putc(int character, struct core_console *console);
+int uniphier_console_getc(struct core_console *console);
+void uniphier_console_flush(struct core_console *console);
 
 static console_t uniphier_console = {
 	.flags = CONSOLE_FLAG_BOOT |
