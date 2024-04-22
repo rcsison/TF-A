@@ -102,13 +102,18 @@ static uintptr_t std_svc_smc_handler(uint32_t smc_fid,
 			     void *handle,
 			     u_register_t flags)
 {
+	u_register_t x1_temp = x1;
+	u_register_t x2_temp = x2;
+	u_register_t x3_temp = x3;
+	u_register_t x4_temp = x4;
+
 	if (((smc_fid >> FUNCID_CC_SHIFT) & FUNCID_CC_MASK) == SMC_32) {
 		/* 32-bit SMC function, clear top parameter bits */
 
-		x1 &= UINT32_MAX;
-		x2 &= UINT32_MAX;
-		x3 &= UINT32_MAX;
-		x4 &= UINT32_MAX;
+		x1_temp &= UINT32_MAX;
+		x2_temp &= UINT32_MAX;
+		x3_temp &= UINT32_MAX;
+		x4_temp &= UINT32_MAX;
 	}
 
 	/*
