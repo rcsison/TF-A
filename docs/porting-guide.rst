@@ -3631,6 +3631,24 @@ The return value indicates how to proceed:
 This function needs to be implemented by a platform if it enables
 IMPDEF_SYSREG_TRAP.
 
+Function : plat_rmm_mecid_key_update
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    Argument : uint16_t
+    Return   : int
+
+This function is invoked by BL31's RMMD when there is a request from the RMM
+monitor to update the tweak for the encryption key associated to a MECID.
+
+The first parameter (``uint16_t mecid``) contains the MECID for which the
+encrtyption key is to be updated.
+
+Return value is 0 upon success.
+
+This function needs to be implemented by a platform if it enables RME.
+
 Build flags
 -----------
 
