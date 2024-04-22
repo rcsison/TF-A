@@ -60,7 +60,7 @@ void tf_log_newline(const char log_fmt[2])
 	if (log_level > max_log_level)
 		return;
 
-	putchar('\n');
+	(void)putchar((int32_t)'\n');
 }
 
 /*
