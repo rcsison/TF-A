@@ -11,8 +11,9 @@ void *memcpy(void *dst, const void *src, size_t len)
 {
 	const char *s = src;
 	char *d = dst;
+	size_t remaining_len = len;
 
-	while (len--)
+	while (remaining_len-- != 0U)
 		*d++ = *s++;
 
 	return dst;
