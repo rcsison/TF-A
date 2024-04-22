@@ -7,6 +7,8 @@
 #include <assert.h>
 #include <string.h>
 
+#include <arch.h>
+#include <arch_helpers.h>
 #include <common/debug.h>
 #include <drivers/arm/cci.h>
 #include <drivers/arm/ccn.h>
@@ -772,6 +774,27 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 
 	/* Checksum must be 0 */
 	manifest->plat_ncoh_region.checksum = ~checksum + 1UL;
+
+	return 0;
+}
+
+/*
+ * Update encryption key associated with @mecid.
+ */
+int plat_rmmd_mecid_update(uint16_t mecid)
+{
+	uint16_t mecid_width, mecid_width_mask;
+
+	/*
+	 * Check whether the mecid parameter is at most MECIDR_EL2.MECIDWidthm1 + 1
+	 * in length.
+	 */
+	mecid_width = ((read_mecidr_el2() >> MECIDR_EL2_MECIDWidthm1_SHIFT) &
+		MECIDR_EL2_MECIDWidthm1_MASK) + 1;
+	mecid_width_mask = ((1 << mecid_width) - 1);
+	if ((mecid & ~mecid_width_mask) != 0U) {
+		return SMC_ARCH_CALL_INVAL_PARAM;
+	}
 
 	return 0;
 }
