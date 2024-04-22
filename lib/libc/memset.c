@@ -13,9 +13,10 @@ void *memset(void *dst, int val, size_t count)
 	uint8_t *ptr = dst;
 	uint64_t *ptr64;
 	uint64_t fill = (unsigned char)val;
+	size_t cnt = count;
 
 	/* Simplify code below by making sure we write at least one byte. */
-	if (count == 0U) {
+	if (cnt == 0U) {
 		return dst;
 	}
 
@@ -23,7 +24,7 @@ void *memset(void *dst, int val, size_t count)
 	while (((uintptr_t)ptr & 7U) != 0U) {
 		*ptr = (uint8_t)val;
 		ptr++;
-		if (--count == 0U) {
+		if (--cnt == 0U) {
 			return dst;
 		}
 	}
@@ -35,14 +36,14 @@ void *memset(void *dst, int val, size_t count)
 
 	/* Use 64-bit writes for as long as possible. */
 	ptr64 = (uint64_t *)ptr;
-	for (; count >= 8U; count -= 8) {
+	for (; cnt >= 8U; cnt -= 8U) {
 		*ptr64 = fill;
 		ptr64++;
 	}
 
 	/* Handle the remaining part byte-per-byte. */
 	ptr = (uint8_t *)ptr64;
-	while (count-- > 0U)  {
+	while (cnt-- > 0U)  {
 		*ptr = (uint8_t)val;
 		ptr++;
 	}

@@ -21,11 +21,12 @@
 	(((_lcount) == 1) ? va_arg(_args, unsigned long int) :		\
 			    va_arg(_args, unsigned int)))
 
-static int string_print(const char *str)
+static int string_print(const char *string)
 {
 	int count = 0;
 
-	assert(str != NULL);
+	assert(string != NULL);
+	const char *str = string;
 
 	for ( ; *str != '\0'; str++) {
 		(void)putchar(*str);
@@ -35,13 +36,15 @@ static int string_print(const char *str)
 	return count;
 }
 
-static int unsigned_num_print(unsigned long long int unum, unsigned int radix,
-			      char padc, int padn, bool uppercase)
+static int unsigned_num_print(unsigned long long int usnum, unsigned int radix,
+			      char padc, int padng, bool uppercase)
 {
 	/* Just need enough space to store 64 bit decimal integer */
 	char num_buf[20];
 	int i = 0, count = 0;
 	unsigned int rem;
+	int32_t padn = padng;
+	uintmax_t unum = usnum;
 
 	/* num_buf is only large enough for radix >= 10 */
 	if (radix < 10) {
@@ -100,7 +103,7 @@ static int unsigned_num_print(unsigned long long int unum, unsigned int radix,
  * The print exits on all other formats specifiers other than valid
  * combinations of the above specifiers.
  *******************************************************************/
-int vprintf(const char *fmt, va_list args)
+int vprintf(const char *format, va_list args)
 {
 	int l_count;
 	long long int num;
@@ -110,6 +113,7 @@ int vprintf(const char *fmt, va_list args)
 	int padn; /* Number of characters to pad */
 	int count = 0; /* Number of printed characters */
 	bool uppercase; /* Print characters in uppercase */
+	const char *fmt = format;
 
 	while (*fmt != '\0') {
 		uppercase = false;
