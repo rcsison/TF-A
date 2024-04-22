@@ -102,13 +102,18 @@ static uintptr_t std_svc_smc_handler(uint32_t smc_fid,
 			     void *handle,
 			     u_register_t flags)
 {
+	u_register_t x1_temp = x1;
+	u_register_t x2_temp = x2;
+	u_register_t x3_temp = x3;
+	u_register_t x4_temp = x4;
+
 	if (((smc_fid >> FUNCID_CC_SHIFT) & FUNCID_CC_MASK) == SMC_32) {
 		/* 32-bit SMC function, clear top parameter bits */
 
-		x1 &= UINT32_MAX;
-		x2 &= UINT32_MAX;
-		x3 &= UINT32_MAX;
-		x4 &= UINT32_MAX;
+		x1_temp &= UINT32_MAX;
+		x2_temp &= UINT32_MAX;
+		x3_temp &= UINT32_MAX;
+		x4_temp &= UINT32_MAX;
 	}
 
 	/*
@@ -148,8 +153,8 @@ static uintptr_t std_svc_smc_handler(uint32_t smc_fid,
 	 * value
 	 */
 	if (is_spm_mm_fid(smc_fid)) {
-		return spm_mm_smc_handler(smc_fid, x1, x2, x3, x4, cookie,
-					  handle, flags);
+		return spm_mm_smc_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 #endif
 
@@ -159,56 +164,56 @@ static uintptr_t std_svc_smc_handler(uint32_t smc_fid,
 	 * dispatcher and return its return value
 	 */
 	if (is_ffa_fid(smc_fid)) {
-		return spmd_ffa_smc_handler(smc_fid, x1, x2, x3, x4, cookie,
-					    handle, flags);
+		return spmd_ffa_smc_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 #endif
 
 #if SDEI_SUPPORT
 	if (is_sdei_fid(smc_fid)) {
-		return sdei_smc_handler(smc_fid, x1, x2, x3, x4, cookie, handle,
-				flags);
+		return sdei_smc_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 #endif
 
 #if TRNG_SUPPORT
 	if (is_trng_fid(smc_fid)) {
-		return trng_smc_handler(smc_fid, x1, x2, x3, x4, cookie, handle,
-				flags);
+		return trng_smc_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 #endif /* TRNG_SUPPORT */
 
 #if ERRATA_ABI_SUPPORT
 	if (is_errata_fid(smc_fid)) {
-		return errata_abi_smc_handler(smc_fid, x1, x2, x3, x4, cookie,
-					      handle, flags);
+		return errata_abi_smc_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 #endif /* ERRATA_ABI_SUPPORT */
 
 #if ENABLE_RME
 
 	if (is_rmmd_el3_fid(smc_fid)) {
-		return rmmd_rmm_el3_handler(smc_fid, x1, x2, x3, x4, cookie,
-					    handle, flags);
+		return rmmd_rmm_el3_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 
 	if (is_rmi_fid(smc_fid)) {
-		return rmmd_rmi_handler(smc_fid, x1, x2, x3, x4, cookie,
-					handle, flags);
+		return rmmd_rmi_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 #endif
 
 #if SMC_PCI_SUPPORT
 	if (is_pci_fid(smc_fid)) {
-		return pci_smc_handler(smc_fid, x1, x2, x3, x4, cookie, handle,
-				       flags);
+		return pci_smc_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 #endif
 
 #if DRTM_SUPPORT
 	if (is_drtm_fid(smc_fid)) {
-		return drtm_smc_handler(smc_fid, x1, x2, x3, x4, cookie, handle,
-					flags);
+		return drtm_smc_handler(smc_fid, x1_temp, x2_temp, x3_temp,
+					x4_temp, cookie, handle, flags);
 	}
 #endif /* DRTM_SUPPORT */
 
