@@ -202,7 +202,7 @@ void gicv2_secure_ppi_sgi_setup_props(uintptr_t gicd_base,
 		}
 
 		/* We have an SGI or a PPI. They are Group0 at reset */
-		sec_ppi_sgi_mask |= (1u << prop_desc->intr_num);
+		sec_ppi_sgi_mask |= (uint32_t)(1u << (uint32_t)prop_desc->intr_num);
 
 		/* Set the priority of this interrupt */
 		gicd_set_ipriorityr(gicd_base, prop_desc->intr_num,
