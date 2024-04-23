@@ -1279,6 +1279,8 @@ void psci_pwrdown_cpu_end_wakeup(unsigned int power_level)
 int psci_stop_other_cores(unsigned int this_cpu_idx, unsigned int wait_ms,
 				   void (*stop_func)(u_register_t mpidr))
 {
+	uint32_t delay_ms = wait_ms;
+
 	/* Invoke stop_func for each core */
 	for (unsigned int idx = 0U; idx < psci_plat_core_count; idx++) {
 		/* skip current CPU */
@@ -1293,8 +1295,8 @@ int psci_stop_other_cores(unsigned int this_cpu_idx, unsigned int wait_ms,
 	}
 
 	/* Need to wait for other cores to shutdown */
-	if (wait_ms != 0U) {
-		while ((wait_ms-- != 0U) && (!psci_is_last_on_cpu(this_cpu_idx))) {
+	if (delay_ms != 0U) {
+		while ((delay_ms-- != 0U) && (!psci_is_last_on_cpu(this_cpu_idx))) {
 			mdelay(1U);
 		}
 
