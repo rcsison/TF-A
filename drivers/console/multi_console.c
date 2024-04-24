@@ -65,7 +65,7 @@ int console_is_registered(console_t *to_find)
 
 void console_switch_state(unsigned int new_state)
 {
-	console_state = new_state;
+	console_state = (uint8_t)new_state;
 }
 
 void console_set_scope(console_t *console, unsigned int scope)
