@@ -130,7 +130,7 @@ static void setup_secure_context(cpu_context_t *ctx, const struct entry_point_in
 	 * SCR_EL3.IRQ, SCR_EL3.FIQ: Enable the physical FIQ and IRQ routing as
 	 * indicated by the interrupt routing model for BL31.
 	 */
-	scr_el3 |= get_scr_el3_from_routing_model(SECURE);
+	scr_el3 |= get_scr_el3_from_routing_model((uint32_t)SECURE);
 #endif
 
 	/* Allow access to Allocation Tags when FEAT_MTE2 is implemented and enabled. */
@@ -279,7 +279,7 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 	 * SCR_EL3.IRQ, SCR_EL3.FIQ: Enable the physical FIQ and IRQ routing as
 	 *  indicated by the interrupt routing model for BL31.
 	 */
-	scr_el3 |= get_scr_el3_from_routing_model(NON_SECURE);
+	scr_el3 |= get_scr_el3_from_routing_model((uint32_t)NON_SECURE);
 #endif
 
 	if (is_feat_the_supported()) {
@@ -626,7 +626,7 @@ void __init cm_init(void)
  ******************************************************************************/
 void cm_setup_context(cpu_context_t *ctx, const entry_point_info_t *ep)
 {
-	unsigned int security_state;
+	uint64_t security_state;
 
 	assert(ctx != NULL);
 
@@ -961,7 +961,7 @@ void cm_init_context_by_index(unsigned int cpu_idx,
 			      const entry_point_info_t *ep)
 {
 	cpu_context_t *ctx;
-	ctx = cm_get_context_by_index(cpu_idx, GET_SECURITY_STATE(ep->h.attr));
+	ctx = cm_get_context_by_index(cpu_idx, (uint32_t)GET_SECURITY_STATE(ep->h.attr));
 	cm_setup_context(ctx, ep);
 }
 #endif /* !IMAGE_BL1 */
@@ -974,7 +974,7 @@ void cm_init_context_by_index(unsigned int cpu_idx,
 void cm_init_my_context(const entry_point_info_t *ep)
 {
 	cpu_context_t *ctx;
-	ctx = cm_get_context(GET_SECURITY_STATE(ep->h.attr));
+	ctx = cm_get_context((uint32_t)GET_SECURITY_STATE(ep->h.attr));
 	cm_setup_context(ctx, ep);
 }
 
@@ -1726,7 +1726,7 @@ void cm_prepare_el3_exit_ns(void)
 	cm_el2_sysregs_context_restore(NON_SECURE);
 	cm_set_next_eret_context(NON_SECURE);
 #else
-	cm_prepare_el3_exit(NON_SECURE);
+	cm_prepare_el3_exit((uint32_t)NON_SECURE);
 #endif /* (CTX_INCLUDE_EL2_REGS && IMAGE_BL31) */
 }
 
