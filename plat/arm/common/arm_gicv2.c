@@ -35,9 +35,9 @@ static const gicv2_driver_data_t arm_gic_data = {
 	.gicd_base = PLAT_ARM_GICD_BASE,
 	.gicc_base = PLAT_ARM_GICC_BASE,
 	.interrupt_props = arm_interrupt_props,
-	.interrupt_props_num = ARRAY_SIZE(arm_interrupt_props),
+	.interrupt_props_num = (uint32_t)ARRAY_SIZE(arm_interrupt_props),
 	.target_masks = target_mask_array,
-	.target_masks_num = ARRAY_SIZE(target_mask_array),
+	.target_masks_num = (uint32_t)ARRAY_SIZE(target_mask_array),
 };
 
 /******************************************************************************
