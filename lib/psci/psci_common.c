@@ -224,11 +224,11 @@ bool psci_is_last_on_cpu(unsigned int my_idx)
 		if (psci_get_aff_info_state_by_idx(cpu_idx) != AFF_STATE_OFF) {
 			VERBOSE("core=%u other than current core=%u %s\n",
 				cpu_idx, my_idx, "running in the system");
-			return false;
+			return (0U == 1U);
 		}
 	}
 
-	return true;
+	return (0U == 0U);
 }
 
 /*******************************************************************************
