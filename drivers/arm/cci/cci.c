@@ -31,7 +31,7 @@ static uintptr_t cci_base;
 static const int *cci_slave_if_map;
 
 #if ENABLE_ASSERTIONS
-static unsigned int max_master_id;
+static u_register_t max_master_id;
 static int cci_num_slave_ports;
 
 static bool validate_cci_map(const int *map)
@@ -109,7 +109,7 @@ static int get_slave_ports(unsigned int part_num)
 #endif /* ENABLE_ASSERTIONS */
 
 void __init cci_init(uintptr_t base, const int *map,
-				unsigned int num_cci_masters)
+				u_register_t num_cci_masters)
 {
 	assert(map != NULL);
 	assert(base != 0U);
@@ -130,7 +130,7 @@ void __init cci_init(uintptr_t base, const int *map,
 	assert(validate_cci_map(map));
 }
 
-void cci_enable_snoop_dvm_reqs(unsigned int master_id)
+void cci_enable_snoop_dvm_reqs(u_register_t master_id)
 {
 	int slave_if_id = cci_slave_if_map[master_id];
 
@@ -158,7 +158,7 @@ void cci_enable_snoop_dvm_reqs(unsigned int master_id)
 	}
 }
 
-void cci_disable_snoop_dvm_reqs(unsigned int master_id)
+void cci_disable_snoop_dvm_reqs(u_register_t master_id)
 {
 	int slave_if_id = cci_slave_if_map[master_id];
 
