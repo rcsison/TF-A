@@ -196,8 +196,9 @@ int psci_cpu_suspend_start(unsigned int idx,
 	psci_stats_update_pwr_down(idx, end_pwrlvl, state_info);
 #endif
 
-	if (is_power_down_state != 0U)
+	if (is_power_down_state != 0U) {
 		psci_suspend_to_pwrdown_start(end_pwrlvl, ep, state_info);
+	}
 
 	/*
 	 * Plat. management: Allow the platform to perform the
@@ -238,10 +239,11 @@ exit:
 #endif
 
 		/* The function calls below must not return */
-		if (psci_plat_pm_ops->pwr_domain_pwr_down_wfi != NULL)
+		if (psci_plat_pm_ops->pwr_domain_pwr_down_wfi != NULL) {
 			psci_plat_pm_ops->pwr_domain_pwr_down_wfi(state_info);
-		else
+		} else {
 			psci_power_down_wfi();
+		}
 	}
 
 #if ENABLE_RUNTIME_INSTRUMENTATION
