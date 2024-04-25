@@ -49,7 +49,7 @@ uint32_t plat_ic_get_pending_interrupt_id(void)
 
 	id = gicv2_get_pending_interrupt_id();
 	if (id == GIC_SPURIOUS_INTERRUPT)
-		return INTR_ID_UNAVAILABLE;
+		id = INTR_ID_UNAVAILABLE;
 
 	return id;
 }
@@ -68,22 +68,26 @@ uint32_t plat_ic_get_pending_interrupt_id(void)
 uint32_t plat_ic_get_pending_interrupt_type(void)
 {
 	unsigned int id;
+	uint32_t interrupt_type = 0;
 
 	id = gicv2_get_pending_interrupt_type();
 
 	/* Assume that all secure interrupts are S-EL1 interrupts */
 	if (id < PENDING_G1_INTID) {
 #if GICV2_G0_FOR_EL3
-		return INTR_TYPE_EL3;
+		interrupt_type = INTR_TYPE_EL3;
 #else
-		return INTR_TYPE_S_EL1;
+		interrupt_type = INTR_TYPE_S_EL1;
 #endif
-	}
+	} else {
 
-	if (id == GIC_SPURIOUS_INTERRUPT) {
-		return INTR_TYPE_INVAL;
+		if (id == GIC_SPURIOUS_INTERRUPT) {
+			interrupt_type = INTR_TYPE_INVAL;
+		} else {
+			interrupt_type = INTR_TYPE_NS;
+		}
 	}
-	return INTR_TYPE_NS;
+	return interrupt_type;
 }
 
 /*
