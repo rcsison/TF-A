@@ -78,19 +78,26 @@ int plat_sdei_validate_entry_point(uintptr_t ep, unsigned int client_mode)
 
 const char *get_el_str(unsigned int el)
 {
+	const char *ret = NULL;
 	switch (el) {
 	case MODE_EL3:
-		return "EL3";
+		ret = "EL3";
+		break;
 	case MODE_EL2:
-		return "EL2";
+		ret = "EL2";
+		break;
 	case MODE_EL1:
-		return "EL1";
+		ret = "EL1";
+		break;
 	case MODE_EL0:
-		return "EL0";
+		ret = "EL0";
+		break;
 	default:
 		assert(false);
-		return NULL;
+		break;
 	}
+
+	return ret;
 }
 
 #if FFH_SUPPORT
