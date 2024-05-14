@@ -36,7 +36,12 @@ ENABLE_AMU_FCONF		:=	1
 ENABLE_AMU_AUXILIARY_COUNTERS	:=	1
 ENABLE_MPMM			:=	1
 ENABLE_MPMM_FCONF		:=	1
-ENABLE_FEAT_MTE2		:=	2
+ifeq (${TARGET_PLATFORM}, 3)
+FEAT_RNG_TRAP := 0
+endif
+ifeq (${TARGET_PLATFORM}, 4)
+FEAT_RNG_TRAP := 1
+endif
 ENABLE_SPE_FOR_NS		:=	3
 ENABLE_FEAT_TCR2		:=	3
 
@@ -285,6 +290,10 @@ endif
 
 ifeq (${TRNG_SUPPORT},1)
 	BL31_SOURCES	+=	plat/arm/board/tc/tc_trng.c
+endif
+
+ifneq (${ENABLE_FEAT_RNG_TRAP},0)
+	BL31_SOURCES	+=	plat/arm/board/tc/tc_rng_trap.c
 endif
 
 ifneq (${PLATFORM_TEST},)
