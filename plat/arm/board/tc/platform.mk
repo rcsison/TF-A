@@ -36,7 +36,8 @@ ENABLE_AMU_FCONF		:=	1
 ENABLE_AMU_AUXILIARY_COUNTERS	:=	1
 ENABLE_MPMM			:=	1
 ENABLE_MPMM_FCONF		:=	1
-ENABLE_FEAT_MTE2		:=	2
+ENABLE_FEAT_MTE2	        :=	2
+ENABLE_FEAT_RNG_TRAP		:=	2
 ENABLE_SPE_FOR_NS		:=	3
 ENABLE_FEAT_TCR2		:=	3
 
@@ -284,6 +285,10 @@ ifeq (${MEASURED_BOOT},1)
 endif
 
 BL31_SOURCES	+=	plat/arm/board/tc/tc_trng.c
+
+ifneq (${ENABLE_FEAT_RNG_TRAP},0)
+	BL31_SOURCES	+=	plat/arm/board/tc/tc_rng_trap.c
+endif
 
 ifneq (${PLATFORM_TEST},)
     # Add this include as first, before arm_common.mk. This is necessary
