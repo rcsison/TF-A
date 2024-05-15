@@ -9,8 +9,8 @@
 #include <libfdt.h>
 #include <tc_plat.h>
 
-#include <arch_helpers.h>
 #include <arch_features.h>
+#include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <drivers/arm/css/css_mhu_doorbell.h>
