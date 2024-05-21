@@ -86,6 +86,14 @@ TC_FPGA_FIP_IMG_IN_RAM := 0
 # Use simple panel instead of vencoder with DPU
 TC_DPU_USE_SIMPLE_PANEL := 0
 
+# RSE communication support
+TC_WITH_RSE_COMMS := 0
+ifeq (${TARGET_FLAVOUR}, fvp)
+	ifeq (${TRUSTED_BOARD_BOOT}, 1)
+		TC_WITH_RSE_COMMS := 1
+	endif
+endif
+
 $(eval $(call add_defines, \
 	TARGET_PLATFORM \
 	TARGET_FLAVOUR_$(call uppercase,${TARGET_FLAVOUR}) \
@@ -95,6 +103,7 @@ $(eval $(call add_defines, \
 	TC_FPGA_ANDROID_IMG_IN_RAM \
 	TC_FPGA_FIP_IMG_IN_RAM \
 	TC_DPU_USE_SIMPLE_PANEL \
+	TC_WITH_RSE_COMMS \
 ))
 
 CSS_LOAD_SCP_IMAGES	:=	1
@@ -230,18 +239,20 @@ $(eval TC_HW_CONFIG	:=	${BUILD_PLAT}/$(patsubst %.dts,%.dtb,$(TC_HW_CONFIG_DTS))
 # Add the HW_CONFIG to FIP and specify the same to certtool
 $(eval $(call TOOL_ADD_PAYLOAD,${TC_HW_CONFIG},--hw-config,${TC_HW_CONFIG}))
 
+ifeq ($(TC_WITH_RSE_COMMS), 1)
+$(info Including rse_comms.mk)
+include drivers/arm/rse/rse_comms.mk
+
+BL1_SOURCES	+=	${RSE_COMMS_SOURCES}
+BL2_SOURCES	+=	${RSE_COMMS_SOURCES}
+BL31_SOURCES	+=	lib/psa/rse_platform.c ${RSE_COMMS_SOURCES}
+PLAT_INCLUDES	+=	-Iinclude/lib/psa
+endif
+
 # Include Measured Boot makefile before any Crypto library makefile.
 # Crypto library makefile may need default definitions of Measured Boot build
 # flags present in Measured Boot makefile.
-$(info Including rse_comms.mk)
 ifeq (${MEASURED_BOOT},1)
-        $(info Including rse_comms.mk)
-        include drivers/arm/rse/rse_comms.mk
-
-	BL1_SOURCES	+=	${RSE_COMMS_SOURCES}
-	BL2_SOURCES	+=	${RSE_COMMS_SOURCES}
-	PLAT_INCLUDES	+=	-Iinclude/lib/psa
-
     ifeq (${DICE_PROTECTION_ENVIRONMENT},1)
         $(info Including qcbor.mk)
         include drivers/measured_boot/rse/qcbor.mk
