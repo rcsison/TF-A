@@ -228,11 +228,8 @@ void bl2_plat_arch_setup(void)
 	struct transfer_list_entry *te __unused;
 	arm_bl2_plat_arch_setup();
 
-#if TRANSFER_LIST
-	te = transfer_list_find(secure_tl, TL_TAG_TB_FW_CONFIG);
-	assert(te != NULL);
-
-	fconf_populate("TB_FW", (uintptr_t)transfer_list_entry_data(te));
+#if TRANSFER_LIST && CRYPTO_SUPPORT
+	te = arm_transfer_list_set_heap_info(secure_tl);
 	transfer_list_rem(secure_tl, te);
 #else
 	/* Fill the properties struct with the info from the config dtb */
@@ -243,7 +240,7 @@ void bl2_plat_arch_setup(void)
 	assert(tb_fw_config_info != NULL);
 
 	fconf_populate("TB_FW", tb_fw_config_info->config_addr);
-#endif
+#endif /* TRANSFER_LIST && CRYPTO_SUPPORT */
 }
 
 int arm_bl2_handle_post_image_load(unsigned int image_id)
