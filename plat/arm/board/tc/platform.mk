@@ -288,7 +288,14 @@ ifeq (${MEASURED_BOOT},1)
     endif
 endif
 
-BL31_SOURCES	+=	plat/arm/board/tc/tc_trng.c
+ifeq (${TRNG_SUPPORT},1)
+	BL31_SOURCES    +=      plat/arm/board/tc/tc_trng.c
+# PSA lib is dependent on measured boot or trusted boot
+ifneq ($(filter 1,${MEASURED_BOOT} ${TRUSTED_BOARD_BOOT}),)
+	BL31_SOURCES    +=      lib/psa/rse_platform.c
+endif
+endif
+
 
 ifneq (${ENABLE_FEAT_RNG_TRAP},0)
 	BL31_SOURCES	+=	plat/arm/board/tc/tc_rng_trap.c
