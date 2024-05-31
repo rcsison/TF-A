@@ -17,6 +17,9 @@
 #include <platform_def.h>
 #include <services/trng_svc.h>
 #include <smccc_helpers.h>
+#include <drivers/arm/rse_comms.h>
+#include <lib/psa/rse_platform_api.h>
+
 
 DEFINE_SVC_UUID2(_plat_trng_uuid,
 	0x23523c58, 0x7448, 0x4083, 0x9d, 0x16,
@@ -24,11 +27,14 @@ DEFINE_SVC_UUID2(_plat_trng_uuid,
 );
 uuid_t plat_trng_uuid;
 
-/* Dummy implementation */
 bool plat_get_entropy(uint64_t *out)
 {
-	*out = 0xABBAEDDAACDCDEAD;
-
+	psa_status_t status;
+	status = rse_platform_get_entropy((uint8_t *)out, sizeof(*out));
+	if (status != PSA_SUCCESS) {
+		printf("Failed for entropy read, psa_status=%d\n", status);
+		return false;
+	}
 	return true;
 }
 
