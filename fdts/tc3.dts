@@ -49,6 +49,10 @@
 #include "tc3-4-base.dtsi"
 
 / {
+	chosen {
+		kaslr-seed = <0x0 0x0>;
+	};
+
 	cs-pmu@0 {
 		compatible = "arm,coresight-pmu";
 		reg = <0x0 MCN_PMU_ADDR(0) 0x0 0xffc>;
