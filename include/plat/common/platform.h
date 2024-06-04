@@ -376,6 +376,11 @@ int plat_rmmd_get_cca_attest_token(uintptr_t buf, size_t *len,
 				   uint64_t *remaining_len);
 int plat_rmmd_get_cca_realm_attest_key(uintptr_t buf, size_t *len,
 				       unsigned int type);
+int plat_rmmd_el3_token_sign_get_rak_pub(uintptr_t buf, size_t *len,
+					   unsigned int type);
+/* The following three functions are expected to return E_RMM_* error codes */
+int plat_rmmd_el3_token_sign_push_req(uint64_t buf_pa, uint64_t buf_size);
+int plat_rmmd_el3_token_sign_pull_resp(uint64_t buf_pa, uint64_t *buf_size);
 size_t plat_rmmd_get_el3_rmm_shared_mem(uintptr_t *shared);
 int plat_rmmd_load_manifest(struct rmm_manifest *manifest);
 #endif
