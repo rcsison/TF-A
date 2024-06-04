@@ -12,8 +12,13 @@
 #include <plat/common/platform.h>
 #include "rmmd_private.h"
 #include <services/rmmd_svc.h>
+#include <smccc_helpers.h>
 
 static spinlock_t lock;
+
+#define RMM_HES_PUSH_ATTEST_REQ_OP		U(1)
+#define RMM_HES_PULL_ATTEST_RESP_OP		U(2)
+#define RMM_GET_REALM_ATTEST_PUB_KEY_HES_OP		U(3)
 
 /* For printing Realm attestation token hash */
 #define DIGITS_PER_BYTE				2UL
@@ -144,10 +149,98 @@ int rmmd_attest_get_signing_key(uint64_t buf_pa, uint64_t *buf_size,
 						 (unsigned int)ecc_curve);
 	if (err != 0) {
 		ERROR("Failed to get attestation key: %d.\n", err);
-		err =  E_RMM_UNK;
+		err = E_RMM_UNK;
 	}
 
 	spin_unlock(&lock);
 
 	return err;
+}
+
+static int rmmd_attest_push_request_hes(uint64_t buf_pa, uint64_t buf_size)
+{
+	int err;
+
+	err = validate_buffer_params(buf_pa, buf_size);
+	if (err != 0) {
+		return err;
+	}
+
+	spin_lock(&lock);
+
+	/* Push attestation signing request to HES. */
+	err = plat_rmmd_attest_push_request_hes((uintptr_t)buf_pa, buf_size);
+
+	spin_unlock(&lock);
+
+	return err;
+}
+
+static int rmmd_attest_pull_response_hes(uint64_t buf_pa, uint64_t *buf_size)
+{
+	int err;
+
+	err = validate_buffer_params(buf_pa, *buf_size);
+	if (err != 0) {
+		return err;
+	}
+
+	spin_lock(&lock);
+
+	/* Pull attestation signing response from HES. */
+	err = plat_rmmd_attest_pull_response_hes((uintptr_t)buf_pa, buf_size);
+
+	spin_unlock(&lock);
+
+	return err;
+}
+
+static int rmmd_attest_get_attest_pub_key(uint64_t buf_pa, uint64_t *buf_size,
+				   uint64_t ecc_curve)
+{
+	int err;
+
+	err = validate_buffer_params(buf_pa, *buf_size);
+	if (err != 0) {
+		return err;
+	}
+
+	if (ecc_curve != ATTEST_KEY_CURVE_ECC_SECP384R1) {
+		ERROR("Invalid ECC curve specified\n");
+		return E_RMM_INVAL;
+	}
+
+	spin_lock(&lock);
+
+	/* Get the Realm attestation public key from HES. */
+	err = plat_rmmd_get_cca_realm_attest_pub_key(
+		(uintptr_t)buf_pa, buf_size, (unsigned int)ecc_curve);
+	if (err != 0) {
+		ERROR("Failed to get attestation public key from HES: %d.\n",
+		      err);
+		err = E_RMM_UNK;
+	}
+
+	spin_unlock(&lock);
+
+	return err;
+}
+
+uint64_t rmmd_attest_el3_token_sign(void *handle, uint64_t opcode, uint64_t x2,
+				    uint64_t x3, uint64_t x4)
+{
+	int ret;
+	switch (opcode) {
+	case RMM_HES_PUSH_ATTEST_REQ_OP:
+		ret = rmmd_attest_push_request_hes(x2, x3);
+		SMC_RET1(handle, ret);
+	case RMM_HES_PULL_ATTEST_RESP_OP:
+		ret = rmmd_attest_pull_response_hes(x2, &x3);
+		SMC_RET2(handle, ret, x3);
+	case RMM_GET_REALM_ATTEST_PUB_KEY_HES_OP:
+		ret = rmmd_attest_get_attest_pub_key(x2, &x3, x4);
+		SMC_RET2(handle, ret, x3);
+	default:
+		SMC_RET1(handle, SMC_UNK);
+	}
 }
