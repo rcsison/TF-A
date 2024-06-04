@@ -78,7 +78,7 @@ ${PROJECT}: ${OBJECTS} Makefile
 	$(s)echo "Built $@ successfully"
 	$(s)echo
 
-%.o: %.c Makefile
+$(filter-out $(PLAT_OBJECTS),$(OBJECTS)): %.o: %.c Makefile
 	$(s)echo "  HOSTCC  $<"
 	$(q)$(host-cc) -c ${CPPFLAGS} ${HOSTCCFLAGS} ${INCLUDE_PATHS} -MD -MP $< -o $@
 
