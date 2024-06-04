@@ -64,7 +64,7 @@ ${BINARY}: ${OBJECTS} Makefile
 	$(s)echo "  HOSTLD  $@"
 	$(q)$(host-cc) ${OBJECTS} ${LIB_DIR} ${LIB} -o $@
 
-%.o: %.c
+$(OBJECTS): %.o: %.c
 	$(s)echo "  HOSTCC  $<"
 	$(q)$(host-cc) -c ${HOSTCCFLAGS} ${INC_DIR} $< -o $@
 
