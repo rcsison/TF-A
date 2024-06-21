@@ -970,7 +970,6 @@ void psci_warmboot_entrypoint(void)
 	unsigned int cpu_idx = plat_my_core_pos();
 	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = {0};
 	psci_power_state_t state_info = { {PSCI_LOCAL_STATE_RUN} };
-
 	/* Init registers that never change for the lifetime of TF-A */
 	cm_manage_extensions_el3(cpu_idx);
 
@@ -1025,6 +1024,12 @@ void psci_warmboot_entrypoint(void)
 		assert(max_off_lvl != PSCI_INVALID_PWR_LVL);
 		psci_cpu_suspend_to_powerdown_finish(cpu_idx, max_off_lvl, &state_info);
 	}
+
+
+	/* caches and (importantly) coherency are on so we can rely on seeing
+	 * whatever the primary gave us */
+	entry_point_info_t *ep = get_cpu_data(warmboot_ep_info);
+	cm_init_my_context(ep);
 
 	/*
 	 * Generic management: Now we just need to retrieve the
