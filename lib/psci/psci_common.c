@@ -878,6 +878,9 @@ static int psci_get_ns_ep_info(entry_point_info_t *ep,
 				       daif);
 	}
 
+	psci_dsbish();
+	psci_flush_dcache_range((uintptr_t)ep, sizeof(entry_point_info_t));
+
 	return PSCI_E_SUCCESS;
 }
 #else /* !__aarch64__ */
@@ -922,6 +925,8 @@ static int psci_get_ns_ep_info(entry_point_info_t *ep,
 	aif = SPSR_ABT_BIT | SPSR_IRQ_BIT | SPSR_FIQ_BIT;
 
 	ep->spsr = SPSR_MODE32(mode, entrypoint & 0x1, ee, aif);
+	dsbish();
+	flush_dcache_range((uintptr_t)ep, sizeof(entry_point_info_t));
 
 	return PSCI_E_SUCCESS;
 }
@@ -970,6 +975,10 @@ void psci_warmboot_entrypoint(void)
 	unsigned int cpu_idx = plat_my_core_pos();
 	unsigned int parent_nodes[PLAT_MAX_PWR_LVL] = {0};
 	psci_power_state_t state_info = { {PSCI_LOCAL_STATE_RUN} };
+	psci_inv_cpu_data(warmboot_ep_info);
+	entry_point_info_t *ep = get_cpu_data_by_index(cpu_idx, warmboot_ep_info);
+
+	cm_init_my_context(ep);
 
 	/* Init registers that never change for the lifetime of TF-A */
 	cm_manage_extensions_el3();
