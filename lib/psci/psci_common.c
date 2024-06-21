@@ -1026,6 +1026,13 @@ void psci_warmboot_entrypoint(void)
 		psci_cpu_suspend_to_powerdown_finish(cpu_idx, max_off_lvl, &state_info);
 	}
 
+	/* 
+	 * Caches and (importantly) coherency are on so we can rely on seeing
+	 * whatever the primary gave us without explicit cache maintenance
+	 */
+	entry_point_info_t *ep = get_cpu_data(warmboot_ep_info);
+	cm_init_my_context(ep);
+
 	/*
 	 * Generic management: Now we just need to retrieve the
 	 * information that we had stashed away during the cpu_on
