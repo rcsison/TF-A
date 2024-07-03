@@ -1694,6 +1694,8 @@ __unused static void shatter_block(uint64_t base, gpi_info_t *gpi_info,
  * Parameters
  *   base		Base address of the region to transition, must be
  *			aligned to granule size.
+ *   shared		Flag to determine if the GPT should be sharable between
+ *			all users.
  *   size		Size of region to transition, must be aligned to granule
  *			size.
  *   src_sec_state	Security state of the caller.
@@ -1701,7 +1703,7 @@ __unused static void shatter_block(uint64_t base, gpi_info_t *gpi_info,
  * Return
  *   Negative Linux error code in the event of a failure, 0 for success.
  */
-int gpt_delegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
+int gpt_delegate_pas(uint64_t base, bool shared, size_t size, unsigned int src_sec_state)
 {
 	gpi_info_t gpi_info;
 	uint64_t nse, __unused l1_desc;
@@ -1739,15 +1741,17 @@ int gpt_delegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 	}
 
 	/* Delegate request can only come from REALM or SECURE */
-	if ((src_sec_state != SMC_FROM_REALM) &&
-	    (src_sec_state != SMC_FROM_SECURE)) {
+	if (((src_sec_state != SMC_FROM_REALM) &&
+	     (src_sec_state != SMC_FROM_SECURE)) ||
+	    ((src_sec_state == SMC_FROM_SECURE) &&
+	     shared)) {
 		VERBOSE("GPT: Invalid caller security state 0x%x\n",
 							src_sec_state);
 		return -EINVAL;
 	}
 
 	if (src_sec_state == SMC_FROM_REALM) {
-		target_pas = GPT_GPI_REALM;
+		target_pas = shared ? GPT_GPI_ANY : GPT_GPI_REALM;
 		nse = (uint64_t)GPT_NSE_REALM << GPT_NSE_SHIFT;
 		l1_desc = GPT_L1_REALM_DESC;
 	} else {
@@ -1890,7 +1894,8 @@ int gpt_undelegate_pas(uint64_t base, size_t size, unsigned int src_sec_state)
 
 	/* Check that the current address is in the delegated state */
 	if ((src_sec_state == SMC_FROM_REALM) &&
-		(gpi_info.gpi == GPT_GPI_REALM)) {
+		((gpi_info.gpi == GPT_GPI_REALM) ||
+		 (gpi_info.gpi == GPT_GPI_ANY))) {
 		l1_desc = GPT_L1_REALM_DESC;
 		nse = (uint64_t)GPT_NSE_REALM << GPT_NSE_SHIFT;
 	} else if ((src_sec_state == SMC_FROM_SECURE) &&
