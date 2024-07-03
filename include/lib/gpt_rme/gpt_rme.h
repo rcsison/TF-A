@@ -274,7 +274,7 @@ void gpt_disable(void);
  * Return
  *    Negative Linux error code in the event of a failure, 0 for success.
  */
-int gpt_delegate_pas(uint64_t base, size_t size, unsigned int src_sec_state);
+int gpt_delegate_pas(uint64_t base, bool shared, size_t size, unsigned int src_sec_state);
 int gpt_undelegate_pas(uint64_t base, size_t size, unsigned int src_sec_state);
 
 #endif /* GPT_RME_H */

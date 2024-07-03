@@ -80,6 +80,9 @@
 	(GET_SMC_OEN(_fid) == OEN_STD_START)        &&	\
 	((_fid & 0x00FE0000) == 0U)); })
 
+#define RMM_GTSI_DELEGATE_PRIVATE	0
+#define RMM_GTSI_DELEGATE_SHARED	1
+
 					/* 0x1B0 - 0x1B1 */
 #define RMM_GTSI_DELEGATE		SMC64_RMMD_EL3_FID(U(0))
 #define RMM_GTSI_UNDELEGATE		SMC64_RMMD_EL3_FID(U(1))
