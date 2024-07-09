@@ -261,6 +261,12 @@ implemented by EL3 Firmware.
    0xC40001B3,``RMM_ATTEST_GET_PLAT_TOKEN``
    0xC40001B4,``RMM_EL3_FEATURES``
    0xC40001B5,``RMM_EL3_TOKEN_SIGN``
+   0xC40001B6,``RMM_MECID_KEY_UPDATE``
+   0xC40001B7,``RMM_IDE_KEY_PROG``
+   0xC40001B8,``RMM_IDE_KEY_SET_GO``
+   0xC40001B9,``RMM_IDE_KEY_SET_STOP``
+   0xC40001BA,``RMM_IDE_KM_PULL_RESPONSE``
+   0xC40001BB,``RMM_RESERVE_MEMORY``
 
 RMM_RMI_REQ_COMPLETE command
 ============================
@@ -975,6 +981,59 @@ a failure. The errors are ordered by condition check.
    ``E_RMM_FAULT``,The previous request was not successful.
    ``E_RMM_INVAL``,Arguments to previous request were incorrect.
    ``E_RMM_UNK``,Previous request returned unknown error.
+
+RMM_RESERVE_MEMORY command
+==========================
+
+This command is used to reserve memory for the RMM, during RMM boot time.
+This is not a fully featured dynamic memory allocator, since reservations cannot
+be freed again, and they must happen during the boot state of RMM.
+However it allows to size data structures in RMM based on runtime decisions,
+for instance depending on the number of cores or the amount of memory installed.
+
+FID
+---
+
+``0xC40001BB``
+
+Input values
+------------
+
+.. csv-table:: Input values for RMM_RESERVE_MEMORY
+   :header: "Name", "Register", "Field", "Type", "Description"
+   :widths: 1 1 1 1 5
+
+   fid,x0,[63:0],UInt64,Command FID
+   size,x1,[63:0],Size,"required size of the memory region, in bytes"
+   args,x2,[63:56],UInt64,"alignment requirement, in bits. A value of 16 would return a 64 KB aligned base address."
+   args,x2,[31:1],UInt64,"flags (reserverd)"
+   args,x2,[0],UInt64,"flags: local CPU: Determines whether the reservation should be taken from a pool close to the calling CPU."
+
+Output values
+-------------
+
+.. csv-table:: Output values for RMM_RESERVE_MEMORY
+   :header: "Name", "Register", "Field", "Type", "Description"
+   :widths: 1 1 1 1 5
+
+   Result,x0,[63:0],Error Code,Command return status.
+   address,x1,[63:0],Address, "Physical address of the reserved memory area."
+
+
+Failure conditions
+------------------
+
+The table below shows all the possible error codes returned in ``Result`` upon
+a failure. The errors are ordered by condition check.
+
+.. csv-table:: Failure conditions for RMM_RESERVE_MEMORY
+   :header: "ID", "Condition"
+   :widths: 1 5
+
+   ``E_RMM_INVAL``,"unrecognised flag bit"
+   ``E_RMM_UNK``,"if the SMC is not present, if interface version is <0.5"
+   ``E_RMM_NOMEM``,"size of region is larger than than available memory"
+   ``E_RMM_OK``,No errors detected
 
 RMM-EL3 world switch register save restore convention
 _____________________________________________________
