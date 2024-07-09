@@ -227,6 +227,11 @@ size_t plat_rmmd_get_el3_rmm_shared_mem(uintptr_t *shared)
 	return (size_t)RMM_SHARED_SIZE;
 }
 
+uintptr_t plat_rmmd_reserve_memory(size_t size, unsigned long alignment)
+{
+	return plat_rmmd_reserve_memory_carveout(size, alignment);
+}
+
 #ifdef PLAT_qemu
 static uint32_t plat_get_num_memnodes(void)
 {
