@@ -259,6 +259,19 @@ typedef struct rp_ide_key_info {
 #define RMM_IDE_KM_PULL_RESPONSE		SMC64_RMMD_EL3_FID(U(10))
 
 /*
+ * Reserve memory for the RMM.
+ * The arguments to this SMC are :
+ *    arg0 - Function ID.
+ *    arg1 - Size of memory to be reserved (in bytes).
+ *    arg2 - flags and alignment requirement.
+ * The return arguments are :
+ *    ret0 - Status / error.
+ *    ret1 - Physical address of the reserved memory area.
+ */
+					/* 0x1BB */
+#define RMM_RESERVE_MEMORY			SMC64_RMMD_EL3_FID(U(11))
+
+/*
  * RMM_BOOT_COMPLETE originates on RMM when the boot finishes (either cold
  * or warm boot). This is handled by the RMM-EL3 interface SMC handler.
  *
