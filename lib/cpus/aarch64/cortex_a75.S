@@ -10,16 +10,26 @@
 #include <cpuamu.h>
 #include <cpu_macros.S>
 
+.global check_erratum_cortex_a75_764081
+
 /* Hardware handled coherency */
 #if HW_ASSISTED_COHERENCY == 0
 #error "Cortex-A75 must be compiled with HW_ASSISTED_COHERENCY enabled"
 #endif
 
-workaround_reset_start cortex_a75, ERRATUM(764081), ERRATA_A75_764081
-	sysreg_bit_set sctlr_el3, SCTLR_IESB_BIT
-workaround_reset_end cortex_a75, ERRATUM(764081)
+workaround_runtime_start cortex_a75, ERRATUM(764081), ERRATA_A75_764081, CORTEX_A75_MIDR
+workaround_runtime_end cortex_a75, ERRATUM(764081)
 
-check_erratum_ls cortex_a75, ERRATUM(764081), CPU_REV(0, 0)
+check_erratum_custom_start cortex_a75, ERRATUM(764081)
+	/* This erratum needs to be enabled for r0p0 only */
+#if ERRATA_A75_764081
+	mov	x1, #0x00
+	b	cpu_rev_var_ls
+#else
+	mov x0, #ERRATA_MISSING
+#endif
+	ret
+check_erratum_custom_end cortex_a75, ERRATUM(764081)
 
 workaround_reset_start cortex_a75, ERRATUM(790748), ERRATA_A75_790748
 	sysreg_bit_set CORTEX_A75_CPUACTLR_EL1, (1 << 13)

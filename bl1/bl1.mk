@@ -10,6 +10,7 @@ BL1_SOURCES		+=	bl1/${ARCH}/bl1_arch_setup.c		\
 				bl1/${ARCH}/bl1_exceptions.S		\
 				bl1/bl1_main.c				\
 				lib/cpus/${ARCH}/cpu_helpers.S		\
+				lib/cpus/errata_common.c		\
 				lib/cpus/errata_report.c		\
 				lib/el3_runtime/${ARCH}/context_mgmt.c	\
 				lib/locks/exclusive/${ARCH}/spinlock.S	\
