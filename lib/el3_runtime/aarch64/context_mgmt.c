@@ -94,7 +94,9 @@ static void setup_el1_context(cpu_context_t *ctx, const struct entry_point_info 
 	 * If workaround of errata 764081 for Cortex-A75 is used then set
 	 * SCTLR_EL1.IESB to enable Implicit Error Synchronization Barrier.
 	 */
-	sctlr_elx |= SCTLR_IESB_BIT;
+	if (errata_a75_764081_applies() == ERRATA_APPLIES) {
+		sctlr_elx |= SCTLR_IESB_BIT;
+	}
 #endif
 
 	/* Store the initialised SCTLR_EL1 value in the cpu_context */
@@ -1076,7 +1078,9 @@ void cm_prepare_el3_exit(uint32_t security_state)
 				 * is used then set SCTLR_EL2.IESB to enable
 				 * Implicit Error Synchronization Barrier.
 				 */
-				sctlr_el2 |= SCTLR_IESB_BIT;
+				if (errata_a75_764081_applies() == ERRATA_APPLIES) {
+					sctlr_el2 |= SCTLR_IESB_BIT;
+				}
 #endif
 				write_sctlr_el2(sctlr_el2);
 			} else {
