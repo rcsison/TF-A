@@ -731,6 +731,24 @@ Common build options
 
    This option defaults to 0.
 
+-  ``DISCRETE_TPM``: Boolean flag to include support for a Discrete TPM.
+
+   This option defaults to 0.
+
+-  ``TPM_INTERFACE``: When ``DISCRETE_TPM=1``, this is a required flag to
+   select the TPM interface. This should be one of the following:
+
+   ::
+
+      FIFO_I2C
+      FIFO_SPI
+      FIFO_MMIO
+      CRB
+
+-  ``TPM_HASH_ALG``: Build flag to select the TPM hash algorithm. It accepts 3
+   values: ``sha256``, ``sha384`` and ``sha512``. The default value of this
+   flag is ``sha256``.
+
 -  ``MARCH_DIRECTIVE``: used to pass a -march option from the platform build
    options to the compiler. An example usage:
 
