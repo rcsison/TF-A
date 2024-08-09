@@ -122,6 +122,10 @@ typedef struct el1_ls64_regs {
 	uint64_t accdata_el1;
 } el1_ls64_regs_t;
 
+typedef struct el1_pmuv3p9_regs {
+	uint64_t pmuacr_el1;
+} el1_pmuv3p9_regs_t;
+
 typedef struct el1_sysregs {
 
 	el1_common_regs_t common;
@@ -180,6 +184,10 @@ typedef struct el1_sysregs {
 
 #if ENABLE_FEAT_LS64_ACCDATA
 	el1_ls64_regs_t ls64;
+#endif
+
+#if ENABLE_FEAT_PMUV3P9
+	el1_pmuv3p9_regs_t pmuv3p9;
 #endif
 } el1_sysregs_t;
 
@@ -322,6 +330,15 @@ typedef struct el1_sysregs {
 #define read_el1_ctx_ls64(ctx, reg)		ULL(0)
 #define write_el1_ctx_ls64(ctx, reg, val)
 #endif /* ENABLE_FEAT_LS64_ACCDATA */
+
+#if ENABLE_FEAT_PMUV3P9
+#define read_el1_ctx_pmuacr(ctx, reg)		(((ctx)->pmuv3p9).reg)
+#define write_el1_ctx_pmuacr(ctx, reg, val)	((((ctx)->pmuv3p9).reg)	\
+							= (uint64_t) (val))
+#else
+#define read_el1_ctx_pmuacr(ctx, reg)		ULL(0)
+#define write_el1_ctx_pmuacr(ctx, reg, val)
+#endif /* ENABLE_FEAT_PMUV3P9_ACCDATA */
 /******************************************************************************/
 #endif /* __ASSEMBLER__ */
 
