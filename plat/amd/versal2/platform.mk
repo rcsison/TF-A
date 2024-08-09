@@ -28,6 +28,9 @@ GICV3_SUPPORT_GIC600 := 1
 
 override CTX_INCLUDE_AARCH32_REGS    := 0
 
+override NEED_BL1 := no
+override NEED_BL2 := no
+
 ifdef MEM_BASE
     $(eval $(call add_define,MEM_BASE))
 
@@ -144,3 +147,9 @@ ifeq (${ERRATA_ABI_SUPPORT}, 1)
 CORTEX_A78_AE_H_INC     := 1
 $(eval $(call add_define, CORTEX_A78_AE_H_INC))
 endif
+
+# Enable Handoff protocol using transfer lists
+TRANSFER_LIST                   := 1
+
+include lib/transfer_list/transfer_list.mk
+BL31_SOURCES           +=      plat/xilinx/common/plat_xfer_list.c
