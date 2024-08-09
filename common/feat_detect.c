@@ -330,7 +330,7 @@ void detect_arch_features(void)
 	 * revisions so that we catch them as they come along
 	 */
 	check_feature(FEAT_STATE_ALWAYS, read_feat_pmuv3_id_field(),
-		      "PMUv3", 1, ID_AA64DFR0_PMUVER_PMUV3P8);
+		      "PMUv3", 1, ID_AA64DFR0_PMUVER_PMUV3P9);
 
 	/* v8.1 features */
 	check_feature(ENABLE_FEAT_PAN, read_feat_pan_id_field(), "PAN", 1, 3);
@@ -407,6 +407,8 @@ void detect_arch_features(void)
 			"THE", 1, 1);
 	check_feature(ENABLE_FEAT_SCTLR2, read_feat_sctlr2_id_field(),
 			"SCTLR2", 1, 1);
+	check_feature(ENABLE_FEAT_PMUV3P9, read_feat_pmuv3_id_field(),
+			"PMUV3P9", 9, 9);
 
 	/* v9.0 features */
 	check_feature(ENABLE_BRBE_FOR_NS, read_feat_brbe_id_field(),

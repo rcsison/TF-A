@@ -347,6 +347,9 @@ ENABLE_FEAT_FGT2			?=	0
 # LoadStore64Bytes extension using the ACCDATA_EL1 system register
 ENABLE_FEAT_LS64_ACCDATA		?=	0
 
+# PMUv3p9 extension, using the PMUACR_EL1 system register
+ENABLE_FEAT_PMUV3P9			?=	0
+
 #----
 # 8.8
 #----
