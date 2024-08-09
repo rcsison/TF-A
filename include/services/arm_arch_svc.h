@@ -281,6 +281,12 @@ CASSERT((CPTR_EL3_FLIPPED & CPTR_EL3_FEATS) == CPTR_EL3_FLIPPED, cptr_flipped_no
 #define MDCR_FEAT_SPE (0)
 #endif
 
+#if ENABLE_FEAT_PMUV3P9
+#define MDCR_FEAT_PMUV3P9 MDCR_EnPM2_BIT
+#else
+#define MDCR_FEAT_PMUV3P9 (0)
+#endif
+
 #define MDCR_EL3_FEATS (							\
 	MDCR_FEAT_BRBE		|						\
 	MDCR_FEAT_FGT		|						\
@@ -289,6 +295,7 @@ CASSERT((CPTR_EL3_FLIPPED & CPTR_EL3_FEATS) == CPTR_EL3_FLIPPED, cptr_flipped_no
 	MDCR_FEAT_SPE		|						\
 	MDCR_TDOSA_BIT		|						\
 	MDCR_TDA_BIT		|						\
+	MDCR_FEAT_PMUV3P9	|						\
 	MDCR_TPM_BIT		| /* FEAT_PMUv3 */				\
 	MDCR_PLAT_FEATS)
 #define MDCR_EL3_FLIPPED (							\

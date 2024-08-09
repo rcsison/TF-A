@@ -476,6 +476,11 @@ static inline bool is_feat_tgran64K_present(void)
 CREATE_FEATURE_PRESENT(feat_pmuv3, id_aa64dfr0_el1, ID_AA64DFR0_PMUVER_SHIFT,
 		      ID_AA64DFR0_PMUVER_MASK, 1U)
 
+
+CREATE_FEATURE_FUNCS(feat_pmuv3p9, id_aa64dfr0_el1, ID_AA64DFR0_PMUVER_SHIFT,
+		     ID_AA64DFR0_PMUVER_MASK, ID_AA64DFR0_PMUVER_PMUV3P9,
+		     ENABLE_FEAT_PMUV3P9)
+
 /* FEAT_MTPMU */
 __attribute__((always_inline))
 static inline bool is_feat_mtpmu_present(void)
