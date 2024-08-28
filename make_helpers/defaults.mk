@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2016-2024, Arm Limited. All rights reserved.
+# Copyright (c) 2016-2025, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -187,6 +187,9 @@ endif
 
 # Option to build TF with Measured Boot support
 MEASURED_BOOT			:= 0
+
+# Option to build TF with Discrete TPM support
+DISCRETE_TPM			:= 0
 
 # Option to enable the DICE Protection Environmnet as a Measured Boot backend
 DICE_PROTECTION_ENVIRONMENT	:=0
