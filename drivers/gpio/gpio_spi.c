@@ -90,15 +90,21 @@ struct spi_ops gpio_spidev_ops = {
 
 struct spi_plat *gpio_spi_init(struct gpio_spi_data *spi_data)
 {
-	gpio_spidev.mode	= spi_data->mode;
-	gpio_spidev.cs		= spi_data->cs_gpio;
-	gpio_spidev.sclk	= spi_data->sclk_gpio;
-	gpio_spidev.mosi	= spi_data->mosi_gpio;
-	gpio_spidev.miso	= spi_data->miso_gpio;
-	gpio_spidev.reset_gpio	= spi_data->reset_gpio;
+	gpio_set_value(spi_data->cs_gpio, 1);
+	gpio_set_direction(spi_data->cs_gpio, GPIO_DIR_OUT);
+
+	gpio_set_value(spi_data->sclk_gpio, 0);
+	gpio_set_direction(spi_data->sclk_gpio, GPIO_DIR_OUT);
+
+	gpio_set_value(spi_data->mosi_gpio, 1);
+	gpio_set_direction(spi_data->mosi_gpio, GPIO_DIR_OUT);
+
+	gpio_set_direction(spi_data->miso_gpio, GPIO_DIR_IN);
+
+	gpio_set_value(spi_data->reset_gpio, 1);
+	gpio_set_direction(spi_data->reset_gpio, GPIO_DIR_OUT);
 
 	gpio_spidev.ops = &gpio_spidev_ops;
 
 	return &gpio_spidev;
 }
-
