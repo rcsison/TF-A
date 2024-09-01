@@ -33,6 +33,23 @@
       "message": "Hi Yann, Antonio,\n\nPlease test this patch at your end and provide your vote. Thanks!",
       "revId": "ccbfd01d95b9b35acb3e2ca5f25379ce8fa0ed1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c0471b_9bda5ca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000943
+      },
+      "writtenOn": "2024-09-01T12:29:35Z",
+      "side": 1,
+      "message": "For fiptool, it works for me. Thanks!",
+      "revId": "ccbfd01d95b9b35acb3e2ca5f25379ce8fa0ed1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
