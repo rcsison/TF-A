@@ -177,6 +177,24 @@
       "parentUuid": "f98a910c_e252a6de",
       "revId": "8d1a04bd3717dcb3ad9a7a7ed56543ec278d5856",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f5f441_59add771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000793
+      },
+      "writtenOn": "2024-09-02T08:25:39Z",
+      "side": 1,
+      "message": "Hi Srinivas, \nGood morning. It is good to hear that the issue is resolved now. \nI will check with my team and confirm if this is a known issue.\n\nThanks",
+      "parentUuid": "e719e225_b183d566",
+      "revId": "8d1a04bd3717dcb3ad9a7a7ed56543ec278d5856",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
