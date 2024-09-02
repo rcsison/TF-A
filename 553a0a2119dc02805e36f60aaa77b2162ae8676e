@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5772063_bb039f68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2024-09-02T08:26:27Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/29449/8 adds support to save SVE registers.\n\nI believe this should help with retaining SPM_MM as FP/SVE are saved/restored. We might need to remove the below check if CTX_INCLUDE_SVE_REGS is enabled @Madhukar?\n\nhttps://github.com/ARM-software/arm-trusted-firmware/blob/97d48be01658adb7859c02a36cf34706483666a2/services/std_svc/spm/spm_mm/spm_mm.mk#L13",
+      "parentUuid": "5e643d3d_109f83d3",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "553a0a2119dc02805e36f60aaa77b2162ae8676e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "093c1c61_03f0d9be",
         "filename": "plat/arm/board/neoverse_rd/platform/rdn2/platform.mk",
         "patchSetId": 2
