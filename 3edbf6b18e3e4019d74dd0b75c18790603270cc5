@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "436b4e3b_12338f25",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-09-02T14:31:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0a2f35b0_56d3bbc1",
+      "revId": "3edbf6b18e3e4019d74dd0b75c18790603270cc5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c79b5f_523bff86",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-08-29T15:16:08Z",
       "side": 1,
       "message": "Maybe worth mentioning the finish_console_register() macro, which does the generic book keeping part of the registration. I see it being deprecated in change-log.md, but still heavily used. Would be good to clarify this.",
+      "revId": "3edbf6b18e3e4019d74dd0b75c18790603270cc5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3145bcd1_5cc13636",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-09-02T14:31:04Z",
+      "side": 1,
+      "message": "finish_console_register had an old implementation which was deprecated in the past but then subsequently re_introduced with a different implementation. This new implementation is no longer deprecated.\n\nThis macro\u0027s new implementation has been documentated in this patch (line 138-159).",
+      "parentUuid": "66c79b5f_523bff86",
       "revId": "3edbf6b18e3e4019d74dd0b75c18790603270cc5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ea8b95_4b5c9d36",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-09-02T14:31:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4f7b387a_66b4ae35",
+      "revId": "3edbf6b18e3e4019d74dd0b75c18790603270cc5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb0eccd_25568b54",
@@ -69,6 +123,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9da8a66_04557482",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-09-02T14:31:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4eb0eccd_25568b54",
+      "revId": "3edbf6b18e3e4019d74dd0b75c18790603270cc5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0adceb13_82415572",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-08-29T15:16:08Z",
       "side": 1,
       "message": "Same comment about \"print buffer\" as above: this flushes the FIFO.",
+      "revId": "3edbf6b18e3e4019d74dd0b75c18790603270cc5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4316d918_61085ff8",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-09-02T14:31:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0adceb13_82415572",
       "revId": "3edbf6b18e3e4019d74dd0b75c18790603270cc5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
