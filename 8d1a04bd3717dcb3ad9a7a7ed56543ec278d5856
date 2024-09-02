@@ -159,6 +159,24 @@
       "parentUuid": "c7f26e12_b5506317",
       "revId": "8d1a04bd3717dcb3ad9a7a7ed56543ec278d5856",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e719e225_b183d566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001415
+      },
+      "writtenOn": "2024-09-02T06:32:59Z",
+      "side": 1,
+      "message": "Hi Nishant,\nGood Morning. I hope you are well.\n\nThe issue is resolved now.The root cause of the issue is when we did not open scp/mcp uart port on terminals, the logic failed to read the SDS signature.\n\nSo after we opened uart ports for scp, its validating SDS signature properly.\n\nIs there any reason failed to read SDS_MEM Signature, if we are not opening UART ports ? Please let me know.\n\nThanks,\nSrinivas.",
+      "parentUuid": "f98a910c_e252a6de",
+      "revId": "8d1a04bd3717dcb3ad9a7a7ed56543ec278d5856",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
