@@ -70,6 +70,30 @@
       },
       "revId": "b3ccfa3e477bf6484c78027322db9e33103a1c70",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63bcb86_375acaf1",
+        "filename": "make_helpers/plat_helpers.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001087
+      },
+      "writtenOn": "2024-09-02T16:31:13Z",
+      "side": 1,
+      "message": "Thank you for the review.\n\nThis variable is used in the main Makefile. See changes \nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/26597/6/Makefile#39",
+      "parentUuid": "a03d251a_6ba35949",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "b3ccfa3e477bf6484c78027322db9e33103a1c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
