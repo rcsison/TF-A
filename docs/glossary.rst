@@ -106,6 +106,9 @@ You can find additional definitions in the `Arm Glossary`_.
    GIC
       Generic Interrupt Controller
 
+   HES
+      Arm CCA Hardware Enforced Security
+
    I2C
       Inter-Integrated Circuit Protocol
 
@@ -173,6 +176,9 @@ You can find additional definitions in the `Arm Glossary`_.
 
    ROT
       Root of Trust
+
+   RSE
+      Runtime Security Engine
 
    SCMI
       System Control and Management Interface
