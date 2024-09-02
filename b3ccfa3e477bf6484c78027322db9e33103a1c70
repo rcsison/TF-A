@@ -46,6 +46,30 @@
       },
       "revId": "b3ccfa3e477bf6484c78027322db9e33103a1c70",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03d251a_6ba35949",
+        "filename": "make_helpers/plat_helpers.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-02T12:27:20Z",
+      "side": 1,
+      "message": "Heh, yes, this has been a rather long-standing problem. I\u0027m happy with the overall patch, I\u0027m just wondering where this `PLAT_DEFAULTS_MAKEFILE_FULL` variable is used is all.",
+      "parentUuid": "5283b358_061a4bea",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "b3ccfa3e477bf6484c78027322db9e33103a1c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
