@@ -94,6 +94,30 @@
       },
       "revId": "b3ccfa3e477bf6484c78027322db9e33103a1c70",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c97cd9_4a2b5395",
+        "filename": "make_helpers/plat_helpers.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-02T18:31:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "e63bcb86_375acaf1",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "b3ccfa3e477bf6484c78027322db9e33103a1c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
