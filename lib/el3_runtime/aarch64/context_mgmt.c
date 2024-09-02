@@ -34,6 +34,7 @@
 #include <lib/extensions/spe.h>
 #include <lib/extensions/sve.h>
 #include <lib/extensions/sys_reg_trace.h>
+#include <lib/extensions/tcr2.h>
 #include <lib/extensions/trbe.h>
 #include <lib/extensions/trf.h>
 #include <lib/utils.h>
@@ -1549,6 +1550,7 @@ void cm_handle_asymmetric_features(void)
 		spe_disable(spe_ctx);
 	}
 #endif
+
 #if ERRATA_A520_2938996 || ERRATA_X4_2726228
 	cpu_context_t *trbe_ctx = cm_get_context(NON_SECURE);
 
@@ -1560,6 +1562,19 @@ void cm_handle_asymmetric_features(void)
 		}
 	}
 #endif
+
+#if ENABLE_FEAT_TCR2 == FEAT_STATE_CHECK_ASYMMETRIC
+	cpu_context_t *tcr2_ctx = cm_get_context(NON_SECURE);
+
+	assert(tcr2_ctx != NULL);
+
+	if (is_feat_tcr2_supported()) {
+		tcr2_enable(tcr2_ctx);
+	} else {
+		tcr2_disable(tcr2_ctx);
+	}
+#endif
+
 }
 #endif
 
