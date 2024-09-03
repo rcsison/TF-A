@@ -19,6 +19,7 @@
 #include <lib/transfer_list.h>
 #include <lib/utils_def.h>
 #include <lib/xlat_tables/xlat_tables_compat.h>
+#include <drivers/arm/msf.h>
 
 /*******************************************************************************
  * Forward declarations
@@ -217,6 +218,19 @@ void arm_tzc400_setup(uintptr_t tzc_base,
 struct tzc_dmc500_driver_data;
 void arm_tzc_dmc500_setup(struct tzc_dmc500_driver_data *plat_driver_data,
 			const arm_tzc_regions_info_t *tzc_regions);
+
+/* MSF related function */
+/* TODO: To remove later and move to config file */
+#define BYPASS_COMP_EN          1
+void mcn_init(uintptr_t mcn_base_addr);
+void mcn_complete(uintptr_t mcn_base_addr);
+void msf_component_init(uintptr_t comp_base_addr, enum comp_type comp);
+void msf_component_complete(uintptr_t comp_base_addr, enum comp_type comp);
+# ifdef BYPASS_COMP_EN
+void msf_put_comp_bypass_mode(uintptr_t mcn_base_addr, uintptr_t comp_base_addr, enum comp_type comp);
+#endif
+void msf_comp_rgn_init(struct msf_rgns_config *comp_rgn);
+void msf_bypass_mode_enable(void);
 
 /* Console utility functions */
 void arm_console_boot_init(void);
