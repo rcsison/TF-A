@@ -22,6 +22,53 @@
       },
       "revId": "2dcc729e31a011002b234e95e58e301703f73e1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657151b5_bac2f098",
+        "filename": "docs/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-03T09:51:51Z",
+      "side": 1,
+      "message": "I expect if Poetry is unavailable you\u0027ll get a warning like \"bash: poetry: command not found\". Try to locate programs in rules is a bit painful, because it doesn\u0027t necessarily need to be available if the user isn\u0027t running a rule that uses it.",
+      "parentUuid": "5ddf3d2f_c3f6934a",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "2dcc729e31a011002b234e95e58e301703f73e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca624201_61d0acae",
+        "filename": "docs/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-03T09:51:51Z",
+      "side": 1,
+      "message": "$(q)poetry",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 7
+      },
+      "revId": "2dcc729e31a011002b234e95e58e301703f73e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
