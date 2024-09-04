@@ -23,7 +23,7 @@ struct spi_plat {
 };
 
 struct spi_ops {
-	int (*get_access)	(void);
+	void (*get_access)	(void);
 	void (*start)		(void);
 	void (*stop)		(void);
 	int (*xfer)			(unsigned int bitlen, const void *dout, void *din);
