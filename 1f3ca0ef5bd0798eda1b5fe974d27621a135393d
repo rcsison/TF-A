@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb041ecb_35db66f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-04T10:17:38Z",
+      "side": 1,
+      "message": "It appears that the failure in TC4 is unrelated, as this change has not been rebased on TC4 updates (recently merged). Hence overriding the Verified vote to +1.",
+      "revId": "1f3ca0ef5bd0798eda1b5fe974d27621a135393d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
