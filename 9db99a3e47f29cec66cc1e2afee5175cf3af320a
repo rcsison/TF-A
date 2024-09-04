@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c8a6ed_c88825d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-04T14:12:21Z",
+      "side": 1,
+      "message": "Previous CI+2 failures are due to known FVP license issues.",
+      "revId": "9db99a3e47f29cec66cc1e2afee5175cf3af320a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
