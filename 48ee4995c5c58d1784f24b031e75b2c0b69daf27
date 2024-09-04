@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42093e8f_b9272ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-04T10:18:26Z",
+      "side": 1,
+      "message": "Propagating Verified+1 from the top patch and upgrading Ryan\u0027s vote to CoR+1",
+      "revId": "48ee4995c5c58d1784f24b031e75b2c0b69daf27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
