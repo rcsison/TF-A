@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5e0b0b_ff55203a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-04T16:03:12Z",
+      "side": 1,
+      "message": "Based on  http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2462\n\nNot sure why the +1 from ci didn\u0027t go through.",
+      "revId": "6c378c2feffd8826542322e8d2cc53fd7f0d8252",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
