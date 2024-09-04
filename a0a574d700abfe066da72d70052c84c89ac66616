@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4d4dbd_d74a68e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-04T14:14:07Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/job/tf-a-lts2.8-gerrit-tforg-l2/143/\n\nFailures are due to known FVP licensing issue and not related to the patch.",
+      "revId": "a0a574d700abfe066da72d70052c84c89ac66616",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
