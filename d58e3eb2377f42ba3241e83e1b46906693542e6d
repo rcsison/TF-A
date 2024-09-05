@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20c0ba5_4af7ce05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2024-09-05T11:29:33Z",
+      "side": 1,
+      "message": "This is for AMD Versal Gen 2, so it should be \"versal2\" and not \"xilinx\".\nThis is a new feature addition should be feat()",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "d58e3eb2377f42ba3241e83e1b46906693542e6d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
