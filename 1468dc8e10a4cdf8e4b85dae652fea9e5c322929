@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f200ff_2a976782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-05T07:38:40Z",
+      "side": 1,
+      "message": "CI failure - Static checks, due to new file addition(tcr2.c)\nIts already covered under coverity job here:\n**CI coverity patch - https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/31004**\n\n**CI+2 results: https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2467/**\n\n**https://ci.trustedfirmware.org/job/tf-a-builder/4196787/**\n**https://ci.trustedfirmware.org/job/tf-a-builder/4196787/artifact/lava-uart2.log/*view*/**\n\nIn summary CI+2 passed and the relevant Asymmetric test_config on TC2 platform is verified here.The logs have been attached above.\n\nManually providing Verified+1",
+      "revId": "1468dc8e10a4cdf8e4b85dae652fea9e5c322929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
