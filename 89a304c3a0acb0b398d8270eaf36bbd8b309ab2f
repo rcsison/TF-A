@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2db0ed3_5f1bc76d",
+        "filename": "lib/extensions/tcr/tcr2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001337
+      },
+      "writtenOn": "2024-09-05T13:59:54Z",
+      "side": 1,
+      "message": "setup_context_common function checks 2 things, 1st if tcr2 feature is available and 2nd if CPU is going to be in AARCH64 mode, then only it enables TCR2.\n\nif (is_feat_tcr2_supported() \u0026\u0026 (GET_RW(ep-\u003espsr) \u003d\u003d MODE_RW_64))\n\nshouldn\u0027t the similar check GET_RW(\u003cspsr\u003e) \u003d\u003d MODE_RW_64 be required here?",
+      "revId": "89a304c3a0acb0b398d8270eaf36bbd8b309ab2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
