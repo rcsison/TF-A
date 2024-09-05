@@ -277,7 +277,7 @@ GZIP_SUFFIX := .gz
 # Auxiliary macros to build TF images from sources
 ################################################################################
 
-MAKE_DEP = -Wp,-MD,$(DEP) -MT $$@ -MP
+MAKE_DEP = -Wp,-MD,$(DEP) -MT $1 -MP
 
 
 # MAKE_C_LIB builds a C source file and generates the dependency file
@@ -289,9 +289,14 @@ $(eval OBJ := $(1)/$(patsubst %.c,%.o,$(notdir $(2))))
 $(eval DEP := $(patsubst %.o,%.d,$(OBJ)))
 $(eval LIB := $(call uppercase, $(notdir $(1))))
 
+$(OBJ)-cmd := $$($$(ARCH)-cc) $$($(LIB)_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS)
+$(OBJ)-cmd += $(call MAKE_DEP,$(OBJ)) -c $2 -o $(OBJ) $$(berd)
+
 $(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
 	$$(s)echo "  CC      $$<"
-	$$(q)$($(ARCH)-cc) $$($(LIB)_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS) $(MAKE_DEP) -c $$< -o $$@
+	$$(q)$$($(OBJ)-cmd)
+
+$$(eval $$(call build-rule-hash,$(OBJ),$$($(OBJ)-cmd)))
 
 -include $(DEP)
 
@@ -305,9 +310,14 @@ define MAKE_S_LIB
 $(eval OBJ := $(1)/$(patsubst %.S,%.o,$(notdir $(2))))
 $(eval DEP := $(patsubst %.o,%.d,$(OBJ)))
 
+$(OBJ)-cmd := $$($$(ARCH)-as) -x assembler-with-cpp $$(TF_CFLAGS_$$(ARCH))
+$(OBJ)-cmd += $$(ASFLAGS) $(call MAKE_DEP,$(OBJ)) -c $2 -o $(OBJ)
+
 $(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
 	$$(s)echo "  AS      $$<"
-	$$(q)$($(ARCH)-as) -x assembler-with-cpp $$(TF_CFLAGS_$(ARCH)) $$(ASFLAGS) $(MAKE_DEP) -c $$< -o $$@
+	$$(q)$$($(OBJ)-cmd)
+
+$$(eval $$(call build-rule-hash,$(OBJ),$$($(OBJ)-cmd)))
 
 -include $(DEP)
 
@@ -328,9 +338,14 @@ $(eval BL_INCLUDE_DIRS := $($(call uppercase,$(3))_INCLUDE_DIRS) $(PLAT_BL_COMMO
 $(eval BL_CPPFLAGS := $($(call uppercase,$(3))_CPPFLAGS) $(addprefix -D,$(BL_DEFINES)) $(addprefix -I,$(BL_INCLUDE_DIRS)) $(PLAT_BL_COMMON_CPPFLAGS))
 $(eval BL_CFLAGS := $($(call uppercase,$(3))_CFLAGS) $(PLAT_BL_COMMON_CFLAGS))
 
+$(OBJ)-cmd := $$(q)$$($$(ARCH)-cc) $$(LTO_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS)
+$(OBJ)-cmd += $(BL_CPPFLAGS) $(BL_CFLAGS) $(call MAKE_DEP,$(OBJ)) -c $2 -o $(OBJ)
+
 $(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
 	$$(s)echo "  CC      $$<"
-	$$(q)$($(ARCH)-cc) $$(LTO_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS) $(BL_CPPFLAGS) $(BL_CFLAGS) $(MAKE_DEP) -c $$< -o $$@
+	$$(q)$$($(OBJ)-cmd)
+
+$$(eval $$(call build-rule-hash,$(OBJ),$$($(OBJ)-cmd)))
 
 -include $(DEP)
 
@@ -351,9 +366,14 @@ $(eval BL_INCLUDE_DIRS := $($(call uppercase,$(3))_INCLUDE_DIRS) $(PLAT_BL_COMMO
 $(eval BL_CPPFLAGS := $($(call uppercase,$(3))_CPPFLAGS) $(addprefix -D,$(BL_DEFINES)) $(addprefix -I,$(BL_INCLUDE_DIRS)) $(PLAT_BL_COMMON_CPPFLAGS))
 $(eval BL_ASFLAGS := $($(call uppercase,$(3))_ASFLAGS) $(PLAT_BL_COMMON_ASFLAGS))
 
+$(OBJ)-cmd := $$(q)$$($$(ARCH)-as) -x assembler-with-cpp $$(TF_CFLAGS_$$(ARCH))
+$(OBJ)-cmd += $$(ASFLAGS) $(BL_CPPFLAGS) $(BL_ASFLAGS) $(call MAKE_DEP,$(OBJ)) -c $2 -o $(OBJ)
+
 $(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
 	$$(s)echo "  AS      $$<"
-	$$(q)$($(ARCH)-as) -x assembler-with-cpp $$(TF_CFLAGS_$(ARCH)) $$(ASFLAGS) $(BL_CPPFLAGS) $(BL_ASFLAGS) $(MAKE_DEP) -c $$< -o $$@
+	$$(q)$$($(OBJ)-cmd)
+
+$$(eval $$(call build-rule-hash,$(OBJ),$$($(OBJ)-cmd)))
 
 -include $(DEP)
 
@@ -372,9 +392,14 @@ $(eval BL_DEFINES := IMAGE_$(call uppercase,$(3)) $($(call uppercase,$(3))_DEFIN
 $(eval BL_INCLUDE_DIRS := $($(call uppercase,$(3))_INCLUDE_DIRS) $(PLAT_BL_COMMON_INCLUDE_DIRS))
 $(eval BL_CPPFLAGS := $($(call uppercase,$(3))_CPPFLAGS) $(addprefix -D,$(BL_DEFINES)) $(addprefix -I,$(BL_INCLUDE_DIRS)) $(PLAT_BL_COMMON_CPPFLAGS))
 
+$1-cmd := $$($$(ARCH)-cpp) -E $$(CPPFLAGS) $(BL_CPPFLAGS) $$(TF_CFLAGS_$$(ARCH))
+$1-cmd += -P -x assembler-with-cpp -D__LINKER__ $(call MAKE_DEP,$1) -o $1 $2
+
 $(1): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
 	$$(s)echo "  PP      $$<"
-	$$(q)$($(ARCH)-cpp) -E $$(CPPFLAGS) $(BL_CPPFLAGS) $(TF_CFLAGS_$(ARCH)) -P -x assembler-with-cpp -D__LINKER__ $(MAKE_DEP) -o $$@ $$<
+	$$(q)$$($1-cmd)
+
+$$(eval $$(call build-rule-hash,$1,$$($1-cmd)))
 
 -include $(DEP)
 
@@ -451,9 +476,13 @@ endif
 
 all: ${LIB_DIR}/lib$(1).a
 
+$(LIB_DIR)/lib$1.a-cmd := $$($$(ARCH)-ar) cr $(LIB_DIR)/lib$1.a $(OBJS)
+
 ${LIB_DIR}/lib$(1).a: $(OBJS) | $$$$(@D)/
 	$$(s)echo "  AR      $$@"
-	$$(q)$($(ARCH)-ar) cr $$@ $$?
+	$$(q)$$($(LIB_DIR)/lib$1.a-cmd)
+
+$$(eval $$(call build-rule-hash,$(LIB_DIR)/lib$1.a,$$($(LIB_DIR)/lib$1.a-cmd)))
 endef
 
 # Generate the path to one or more preprocessed linker scripts given the paths
@@ -461,9 +490,7 @@ endef
 #
 # Arguments:
 #   $(1) = path to one or more linker script sources
-define linker_script_path
-        $(patsubst %.S,$(BUILD_DIR)/%,$(1))
-endef
+linker_script_path = $(patsubst %.S,$(BUILD_DIR)/%,$(1))
 
 ifeq ($(USE_ROMLIB),1)
 WRAPPER_FLAGS := @${BUILD_PLAT}/romlib/romlib.ldflags
@@ -509,39 +536,56 @@ endif
 # object file path, and prebuilt object file path.
 $(eval OBJS += $(MODULE_OBJS))
 
+ifeq ($($(ARCH)-ld-id),arm-link)
+        $(ELF)-cmd := $$($$(ARCH)-ld) -o $(ELF) $$(TF_LDFLAGS) $$(LDFLAGS)
+        $(ELF)-cmd += $(BL_LDFLAGS) --entry=$1_entrypoint
+        $(ELF)-cmd += --predefine=$(call escape-shell,-D__LINKER__=$$(__LINKER__))
+        $(ELF)-cmd += --predefine=$(call escape-shell,-DTF_CFLAGS=$$(TF_CFLAGS))
+        $(ELF)-cmd += --map --list="$(MAPFILE)" --scatter=$(PLAT_DIR)/scat/$1.scat
+        $(ELF)-cmd += $(LDPATHS) $(LIBWRAPPER) $(LDLIBS) $(BL_LIBS) $(OBJS)
+else ifeq ($($(ARCH)-ld-id),gnu-gcc)
+        $(ELF)-cmd := $$($$(ARCH)-ld) -o $(ELF) $$(TF_LDFLAGS) $$(LDFLAGS)
+        $(ELF)-cmd += $$(WRAPPER_FLAGS) $(BL_LDFLAGS) -Wl,-Map=$(MAPFILE)
+        $(ELF)-cmd += $(addprefix -Wl$(comma)--script$(comma),$(LINKER_SCRIPTS))
+        $(ELF)-cmd += -Wl,--script,$(DEFAULT_LINKER_SCRIPT) $(OBJS) $(LDPATHS)
+        $(ELF)-cmd += $(LIBWRAPPER) $(LDLIBS) $(BL_LIBS)
+else
+        $(ELF)-cmd := $$($$(ARCH)-ld) -o $(ELF) $$(TF_LDFLAGS) $$(LDFLAGS)
+        $(ELF)-cmd += $$(WRAPPER_FLAGS) $(BL_LDFLAGS) -Map=$(MAPFILE)
+        $(ELF)-cmd += $(addprefix -T ,$(LINKER_SCRIPTS))
+        $(ELF)-cmd += --script $(DEFAULT_LINKER_SCRIPT)
+        $(ELF)-cmd += $(OBJS) $(LDPATHS) $(LIBWRAPPER) $(LDLIBS) $(BL_LIBS)
+endif
+
 $(ELF): $(OBJS) $(DEFAULT_LINKER_SCRIPT) $(LINKER_SCRIPTS) | $$$$(@D)/ libraries $(BL_LIBS)
 	$$(s)echo "  LD      $$@"
-ifeq ($($(ARCH)-ld-id),arm-link)
-	$$(q)$($(ARCH)-ld) -o $$@ $$(TF_LDFLAGS) $$(LDFLAGS) $(BL_LDFLAGS) --entry=${1}_entrypoint \
-		--predefine=$(call escape-shell,-D__LINKER__=$(__LINKER__)) \
-		--predefine=$(call escape-shell,-DTF_CFLAGS=$(TF_CFLAGS)) \
-		--map --list="$(MAPFILE)" --scatter=${PLAT_DIR}/scat/${1}.scat \
-		$(LDPATHS) $(LIBWRAPPER) $(LDLIBS) $(BL_LIBS) $(OBJS)
-else ifeq ($($(ARCH)-ld-id),gnu-gcc)
-	$$(q)$($(ARCH)-ld) -o $$@ $$(TF_LDFLAGS) $$(LDFLAGS) $$(WRAPPER_FLAGS) $(BL_LDFLAGS) -Wl,-Map=$(MAPFILE) \
-		$(addprefix -Wl$(comma)--script$(comma),$(LINKER_SCRIPTS)) -Wl,--script,$(DEFAULT_LINKER_SCRIPT) \
-		$(OBJS) $(LDPATHS) $(LIBWRAPPER) $(LDLIBS) $(BL_LIBS)
-else
-	$$(q)$($(ARCH)-ld) -o $$@ $$(TF_LDFLAGS) $$(LDFLAGS) $$(WRAPPER_FLAGS) $(BL_LDFLAGS) -Map=$(MAPFILE) \
-		$(addprefix -T ,$(LINKER_SCRIPTS)) --script $(DEFAULT_LINKER_SCRIPT) \
-		$(OBJS) $(LDPATHS) $(LIBWRAPPER) $(LDLIBS) $(BL_LIBS)
-endif
+	$$(q)$$($(ELF)-cmd)
 ifeq ($(DISABLE_BIN_GENERATION),1)
 	$(s)echo
 	$(s)echo "Built $$@ successfully"
 	$(s)echo
 endif
 
+$$(eval $$(call build-rule-hash,$(ELF),$$($(ELF)-cmd)))
+
+$(DUMP)-cmd := $$($$(ARCH)-od) -dx $(ELF) > $(DUMP)
+
 $(DUMP): $(ELF) | $$$$(@D)/
 	$$(s)echo "  OD      $$@"
-	$$(q)$($(ARCH)-od) -dx $$< > $$@
+	$$(q)$$($(DUMP)-cmd)
+
+$$(eval $$(call build-rule-hash,$(DUMP),$$($(DUMP)-cmd)))
+
+$(BIN)-cmd := $$($$(ARCH)-oc) -O binary $(ELF) $(BIN)
 
 $(BIN): $(ELF) | $$$$(@D)/
 	$$(s)echo "  BIN     $$@"
-	$$(q)$($(ARCH)-oc) -O binary $$< $$@
+	$$(q)$$($(BIN)-cmd)
 	$(s)echo
 	$(s)echo "Built $$@ successfully"
 	$(s)echo
+
+$$(eval $$(call build-rule-hash,$(BIN),$$($(BIN)-cmd)))
 
 .PHONY: $(1)
 ifeq ($(DISABLE_BIN_GENERATION),1)
@@ -581,15 +625,24 @@ $(eval DPRE := $(addprefix $(1)/,$(patsubst %.dts,%.pre.dts,$(notdir $(2)))))
 $(eval DTSDEP := $(patsubst %.dtb,%.o.d,$(DOBJ)))
 # Dependencies of the DT compilation on its pre-compiled DTS
 $(eval DTBDEP := $(patsubst %.dtb,%.d,$(DOBJ)))
+$(eval DTBS := $(addprefix $1/,$(call SOURCES_TO_DTBS,$2)))
+
+$(DPRE)-cmd := $$($$(ARCH)-cpp) -E $$(TF_CFLAGS_$$(ARCH)) $$(DTC_CPPFLAGS)
+$(DPRE)-cmd += -MT $(DTBS) -MMD -MF $(DTSDEP) -o $(DPRE) $2
 
 $(DPRE): $(2) | $$$$(@D)/
 	$$(s)echo "  CPP     $$<"
-	$(eval DTBS       := $(addprefix $(1)/,$(call SOURCES_TO_DTBS,$(2))))
-	$$(q)$($(ARCH)-cpp) -E $$(TF_CFLAGS_$(ARCH)) $$(DTC_CPPFLAGS) -MT $(DTBS) -MMD -MF $(DTSDEP) -o $(DPRE) $$<
+	$$(q)$$($(DPRE)-cmd)
+
+$$(eval $$(call build-rule-hash,$(DPRE),$$($(DPRE)-cmd)))
+
+$(DOBJ)-cmd := $$($$(ARCH)-dtc) $$(DTC_FLAGS) -d $(DTBDEP) -o $(DOBJ) $(DPRE)
 
 $(DOBJ): $(DPRE) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
 	$$(s)echo "  DTC     $$<"
-	$$(q)$($(ARCH)-dtc) $$(DTC_FLAGS) -d $(DTBDEP) -o $$@ $$<
+	$$(q)$$($(DOBJ)-cmd)
+
+$$(eval $$(call build-rule-hash,$(DOBJ),$$($(DOBJ)-cmd)))
 
 -include $(DTBDEP)
 -include $(DTSDEP)

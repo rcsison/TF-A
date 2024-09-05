@@ -57,6 +57,20 @@ uppercase = $(shell echo $(call escape-shell,$(1)) | tr '[:lower:]' '[:upper:]')
 lowercase = $(shell echo $(call escape-shell,$(1)) | tr '[:upper:]' '[:lower:]')
 
 #
+# Generate the SHA256 digest of a value.
+#
+# Parameters:
+#
+#   - $(1): Value to generate the SHA256 expression of.
+#
+# Example usage:
+#
+#     $(call sha256,hello) # "5891b5b522d5d..."
+#
+
+sha256 = $(firstword $(shell echo $(call escape-shell,$(1)) | shasum -a 256))
+
+#
 # Determine the "truthiness" of a value.
 #
 # Parameters:
