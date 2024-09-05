@@ -107,6 +107,9 @@ subsections:
       - title: Fine-grained Traps 2 (FEAT_FGT2).
         scope: fgt2
 
+      - title: Translation Hardening Extension (FEAT_THE).
+        scope: the
+
       - title: CPU feature / ID register handling in general
         scope: cpufeat
 
