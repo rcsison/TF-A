@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a7d21f3_35a33af5",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-05T19:59:32Z",
+      "side": 1,
+      "message": "Please talk to Soby and come back with the names that you like. We\u0027ve gone back and forth on this, and i\u0027d prefer not to push a different name for each new reviewer.",
+      "parentUuid": "09b7c944_6c722a5b",
+      "range": {
+        "startLine": 379,
+        "startChar": 21,
+        "endLine": 379,
+        "endChar": 25
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "188b3ad1_e81e07e0",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 3
@@ -202,6 +226,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60dc8eb5_6a7381ea",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-05T19:59:32Z",
+      "side": 1,
+      "message": "You get to control the offset of each of the members of the structure and avoid compiler adding arbitrary padding.",
+      "parentUuid": "77b71e02_43a022b4",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e7d79ff_8d474187",
@@ -296,6 +344,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1c4661_ce916495",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-05T19:59:32Z",
+      "side": 1,
+      "message": "curve is hardcoded today in the RMM, so not passed through. this is the hash alg id. The interface is versioned, so a future version of the structure can include the signing ID as well.",
+      "parentUuid": "db31b838_80c52fc6",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c084fd6_c7c570ff",
@@ -319,6 +391,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab97a36_c56ea196",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-05T19:59:32Z",
+      "side": 1,
+      "message": "ACtually all of those should be reserved from the POV of HES. It is state tracking that the RMM uses to match requests and responses. We can mark them reserved here if that helps, but HES should not be clearing it out either.\n\nI will document it separately in the design docs on TF-A. Will wait for code reviews to converge to ensure lal names etc are finalized.",
+      "parentUuid": "6c084fd6_c7c570ff",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37ef0473_e3fa38e0",
@@ -332,6 +428,30 @@
       "writtenOn": "2024-09-05T13:27:58Z",
       "side": 1,
       "message": "Does it hold the to-be-signed hash?\n\nTo clarify:\n- Does RMM create the realm token and computes the to-be-signed hash and only that is sent to HES for signing?",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99063961_593ba36b",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-05T19:59:32Z",
+      "side": 1,
+      "message": "correct.",
+      "parentUuid": "37ef0473_e3fa38e0",
       "range": {
         "startLine": 28,
         "startChar": 20,
@@ -395,6 +515,30 @@
       "writtenOn": "2024-09-05T13:27:58Z",
       "side": 1,
       "message": "seems like a double copy of\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/master/plat/arm/board/fvp/fvp_realm_attest_key.c#12\n\nwhich apperantly is an EC384 private key. \n\nCould you replace it with the corresponding public key?",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfdc8c6_03abfbe5",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-05T19:59:32Z",
+      "side": 1,
+      "message": "we are not really signing, so it is really a bunch of bytes. I dont think it really matters what bytes are in there.",
+      "parentUuid": "d5c90e69_0e7e1fa5",
       "range": {
         "startLine": 41,
         "startChar": 21,
@@ -487,6 +631,30 @@
       "writtenOn": "2024-09-05T13:27:58Z",
       "side": 1,
       "message": "migth just memset to a fixed value, then it would be more obvious that it is fake.",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd0a5e5_a13263c4",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-05T19:59:32Z",
+      "side": 1,
+      "message": "i think the name sample_hes_public_key should also give a hint. I can change it, but im not sure it really does anything.",
+      "parentUuid": "4136bf36_b7b9faef",
       "range": {
         "startLine": 111,
         "startChar": 1,
