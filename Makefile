@@ -1837,6 +1837,3 @@ help:
 	$(s)echo ""
 	$(s)echo "example: build all targets for the FVP platform:"
 	$(s)echo "  CROSS_COMPILE=aarch64-none-elf- make PLAT=fvp all"
-
-.PHONY: FORCE
-FORCE:;
