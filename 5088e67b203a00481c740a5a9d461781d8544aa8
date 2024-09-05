@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ee326b_fed9d5cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-05T07:39:31Z",
+      "side": 1,
+      "message": "CI tested on the top patch.\n**CI+2 : https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2467/**",
+      "revId": "5088e67b203a00481c740a5a9d461781d8544aa8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
