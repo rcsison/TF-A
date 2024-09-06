@@ -119,6 +119,10 @@ ifneq (${ENABLE_FEAT_THE},0)
 BL31_SOURCES		+=	lib/extensions/the/the.c
 endif
 
+ifneq (${ENABLE_FEAT_SCTLR2},0)
+BL31_SOURCES		+=	lib/extensions/sctlr2/sctlr2.c
+endif
+
 ifeq (${ENABLE_MPMM},1)
 BL31_SOURCES		+=	${MPMM_SOURCES}
 endif
