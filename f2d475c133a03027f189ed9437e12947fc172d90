@@ -46,6 +46,30 @@
       },
       "revId": "f2d475c133a03027f189ed9437e12947fc172d90",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61710130_9fbbdf5f",
+        "filename": "bl2/bl2_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001075
+      },
+      "writtenOn": "2024-09-06T11:34:18Z",
+      "side": 1,
+      "message": "++ Manish \n\n@Manish,  I would like to request your suggestion, as we previously discussed during the beginning of the implementation.",
+      "parentUuid": "1092de1a_b6ce4649",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "f2d475c133a03027f189ed9437e12947fc172d90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
