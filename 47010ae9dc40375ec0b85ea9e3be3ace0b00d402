@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14832b09_edb0d695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-06T20:57:15Z",
+      "side": 1,
+      "message": "Previous CI+2 mtk failure looks a tmp infra glitch and works on re-submission.\nhttps://ci.trustedfirmware.org/job/tf-a-lts2.10-ci-gateway/3588/",
+      "revId": "47010ae9dc40375ec0b85ea9e3be3ace0b00d402",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
