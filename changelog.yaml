@@ -113,6 +113,9 @@ subsections:
       - title: Extension to SCTLR_ELx (FEAT_SCTLR2).
         scope: sctlr2
 
+      - title: Translation Table Descriptor Extension (FEAT_D128).
+        scope: d128
+
       - title: CPU feature / ID register handling in general
         scope: cpufeat
 
