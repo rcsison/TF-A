@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53843fef_6aecdefe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-06T20:57:56Z",
+      "side": 1,
+      "message": "Based on:\nhttp://ci.trustedfirmware.org/job/tf-a-lts2.10-gerrit-tforg-l2/54/ \nhttps://ci.trustedfirmware.org/job/tf-a-lts2.10-ci-gateway/3588/",
+      "revId": "e941b0e0f4647e621d79b3bb81a3b3a2088aefa9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
