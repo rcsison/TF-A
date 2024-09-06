@@ -394,6 +394,9 @@
 /* ID_AA64MMFR3_EL1 definitions */
 #define ID_AA64MMFR3_EL1			S3_0_C0_C7_3
 
+#define ID_AA64MMFR3_EL1_D128_SHIFT		U(32)
+#define ID_AA64MMFR3_EL1_D128_MASK		ULL(0xf)
+
 #define ID_AA64MMFR3_EL1_S2POE_SHIFT		U(20)
 #define ID_AA64MMFR3_EL1_S2POE_MASK		ULL(0xf)
 
@@ -592,6 +595,7 @@
 #define SCR_FGTEN2_BIT		(UL(1) << 59)
 #define SCR_NSE_BIT		(ULL(1) << SCR_NSE_SHIFT)
 #define SCR_GPF_BIT		(UL(1) << 48)
+#define SCR_D128En_BIT		(UL(1) << 47)
 #define SCR_TWEDEL_SHIFT	U(30)
 #define SCR_TWEDEL_MASK		ULL(0xf)
 #define SCR_PIEN_BIT		(UL(1) << 45)
@@ -1492,6 +1496,16 @@
 #define SCTLR2_EL3		S3_6_C1_C0_3
 #define SCTLR2_EL2		S3_4_C1_C0_3
 #define SCTLR2_EL1		S3_0_C1_C0_3
+
+/*******************************************************************************
+ * FEAT_D128 - Translation Table Descriptor Extension Registers
+ ******************************************************************************/
+#define PAR_EL1			S3_0_C7_C4_0
+#define TTBR0_EL1		S3_0_C2_C0_0
+#define TTBR1_EL1		S3_0_C2_C0_1
+#define TTBR0_EL2		S3_4_C2_C0_0
+#define TTBR1_EL2		S3_4_C2_C0_1
+#define VTTBR_EL2		S3_4_C2_C1_0
 
 /*******************************************************************************
  * Definitions for DynamicIQ Shared Unit registers
