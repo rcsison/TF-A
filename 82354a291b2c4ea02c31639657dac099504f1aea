@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9898cd_11408abe",
+        "filename": "make_helpers/toolchains/aarch32.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-06T13:48:29Z",
+      "side": 1,
+      "message": "Out of order",
+      "revId": "82354a291b2c4ea02c31639657dac099504f1aea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
