@@ -123,6 +123,10 @@ ifneq (${ENABLE_FEAT_SCTLR2},0)
 BL31_SOURCES		+=	lib/extensions/sctlr2/sctlr2.c
 endif
 
+ifneq (${ENABLE_FEAT_D128},0)
+BL31_SOURCES		+=	lib/extensions/d128/d128.c
+endif
+
 ifeq (${ENABLE_MPMM},1)
 BL31_SOURCES		+=	${MPMM_SOURCES}
 endif
