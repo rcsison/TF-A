@@ -40,12 +40,16 @@ typedef struct el2_common_regs {
 	uint64_t sp_el2;
 	uint64_t tcr_el2;
 	uint64_t tpidr_el2;
-	uint64_t ttbr0_el2;
 	uint64_t vbar_el2;
 	uint64_t vmpidr_el2;
 	uint64_t vpidr_el2;
 	uint64_t vtcr_el2;
 	uint64_t vttbr_el2;
+#if ENABLE_FEAT_D128
+	uint128_t ttbr0_el2;
+#else
+	uint64_t ttbr0_el2;
+#endif
 } el2_common_regs_t;
 
 typedef struct el2_mte2_regs {
@@ -75,7 +79,11 @@ typedef struct el2_ecv_regs {
 
 typedef struct el2_vhe_regs {
 	uint64_t contextidr_el2;
+#if ENABLE_FEAT_D128
+	uint128_t ttbr1_el2;
+#else
 	uint64_t ttbr1_el2;
+#endif
 } el2_vhe_regs_t;
 
 typedef struct el2_ras_regs {

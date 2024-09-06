@@ -26,6 +26,7 @@
 #include <lib/el3_runtime/pubsub_events.h>
 #include <lib/extensions/amu.h>
 #include <lib/extensions/brbe.h>
+#include <lib/extensions/d128.h>
 #include <lib/extensions/debug_v8p9.h>
 #include <lib/extensions/fgt2.h>
 #include <lib/extensions/mpam.h>
@@ -275,6 +276,14 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 		 * SCTLR2_ELx registers.
 		 */
 		scr_el3 |= SCR_SCTLR2En_BIT;
+	}
+
+	if (is_feat_d128_supported()) {
+		/* Set the D128En bit in SCR_EL3 to enable access to:
+		 * TTBR0_EL1, TTBR1_EL1, RCWMASK_EL1, RCWSMASK_EL1, PAR_EL1 and
+		 * TTBR1_EL2, TTBR0_EL2 and VTTBR_EL2 registers.
+		 */
+		scr_el3 |= SCR_D128En_BIT;
 	}
 
 	write_ctx_reg(state, CTX_SCR_EL3, scr_el3);
