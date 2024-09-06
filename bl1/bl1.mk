@@ -21,6 +21,10 @@ ifeq (${ARCH},aarch64)
 BL1_SOURCES		+=	lib/cpus/aarch64/dsu_helpers.S		\
 				lib/el3_runtime/aarch64/context.S	\
 				lib/cpus/errata_common.c
+ifneq (${ENABLE_FEAT_D128},0)
+BL1_SOURCES		+=      lib/extensions/sysreg128/sysreg128.S
+endif
+
 endif
 
 ifeq (${TRUSTED_BOARD_BOOT},1)
