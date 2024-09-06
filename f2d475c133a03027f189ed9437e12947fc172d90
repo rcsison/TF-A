@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1273660e_9e1fd719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-06T12:10:19Z",
+      "side": 1,
+      "message": "I still need to go through all changes. These are just initial comments.",
+      "revId": "f2d475c133a03027f189ed9437e12947fc172d90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cca80bd_71f8fca9",
         "filename": "bl2/bl2_main.c",
         "patchSetId": 4
@@ -66,6 +83,53 @@
         "startLine": 93,
         "startChar": 0,
         "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "f2d475c133a03027f189ed9437e12947fc172d90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a44ce7_0766080e",
+        "filename": "bl2/bl2_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-06T12:10:19Z",
+      "side": 1,
+      "message": "Hi Divin, \n\nI agree with Harrison’s suggestion. This should be handled in a platform-specific way. Rename the API to ``plat_bl2_el3_config_load`` and move its definition to the platform code. Additionally, update the documentation to clarify the platform’s responsibilities for this function when the ``BL2_ENABLE_CONFIG_LOAD`` option is enabled.",
+      "parentUuid": "61710130_9fbbdf5f",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "f2d475c133a03027f189ed9437e12947fc172d90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bdcc9e3_f938a7f2",
+        "filename": "bl2/bl2_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-06T12:10:19Z",
+      "side": 1,
+      "message": "I\u0027m unsure how the authentication is succeeding without Crypto initialization at line 165. Could you defer this call until just before BL2 starts loading the other images?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
         "endChar": 35
       },
       "revId": "f2d475c133a03027f189ed9437e12947fc172d90",
