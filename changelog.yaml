@@ -110,6 +110,9 @@ subsections:
       - title: Translation Hardening Extension (FEAT_THE).
         scope: the
 
+      - title: Extension to SCTLR_ELx (FEAT_SCTLR2).
+        scope: sctlr2
+
       - title: CPU feature / ID register handling in general
         scope: cpufeat
 
