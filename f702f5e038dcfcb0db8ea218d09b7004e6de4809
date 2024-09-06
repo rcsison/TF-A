@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9578d6fe_9b37e3cf",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-06T12:21:55Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll talk to Soby, sorry I have not read the review history.",
+      "parentUuid": "2a7d21f3_35a33af5",
+      "range": {
+        "startLine": 379,
+        "startChar": 21,
+        "endLine": 379,
+        "endChar": 25
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "188b3ad1_e81e07e0",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 3
@@ -370,6 +394,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89e96736_02b43f93",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-06T12:21:55Z",
+      "side": 1,
+      "message": "For what purpose used the hash_alg_id?",
+      "parentUuid": "6e1c4661_ce916495",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c084fd6_c7c570ff",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -504,6 +552,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95602e46_7573ffdc",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-06T12:21:55Z",
+      "side": 1,
+      "message": "If ec384 is hard coded, this buffer can be sized to match the need. SRAM limitation is always an issue for BL31.",
+      "parentUuid": "a63ff754_e0709fcb",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5c90e69_0e7e1fa5",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -539,6 +611,30 @@
       "side": 1,
       "message": "we are not really signing, so it is really a bunch of bytes. I dont think it really matters what bytes are in there.",
       "parentUuid": "d5c90e69_0e7e1fa5",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7daa4e_e2c45ab4",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-06T12:21:55Z",
+      "side": 1,
+      "message": "True. Actually, this could be removed, it is irrelevant from the signing point of view.  Or at least renamed to hard_coded_signature.",
+      "parentUuid": "4bfdc8c6_03abfbe5",
       "range": {
         "startLine": 41,
         "startChar": 21,
@@ -655,6 +751,30 @@
       "side": 1,
       "message": "i think the name sample_hes_public_key should also give a hint. I can change it, but im not sure it really does anything.",
       "parentUuid": "4136bf36_b7b9faef",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd57e93f_e977569c",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-06T12:21:55Z",
+      "side": 1,
+      "message": "I would memset to a fixed pattern, matching the size of an EC384 signature. Again, some SRAM could be saved to remove the sample_hes_public_key buffer.",
+      "parentUuid": "1dd0a5e5_a13263c4",
       "range": {
         "startLine": 111,
         "startChar": 1,
