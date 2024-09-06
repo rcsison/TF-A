@@ -16,6 +16,7 @@ ifeq (${ENABLE_BACKTRACE},1)
         TF_CFLAGS		+=	-fno-omit-frame-pointer
 
         BL_COMMON_SOURCES	+=	common/backtrace/backtrace.c
+
 endif
 
 ifeq (${ARCH},aarch32)
