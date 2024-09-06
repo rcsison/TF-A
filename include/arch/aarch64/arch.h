@@ -143,7 +143,6 @@
 #define PMSCR_EL2		S3_4_C9_C9_0
 #define TFSR_EL2		S3_4_C5_C6_0
 #define CONTEXTIDR_EL2		S3_4_C13_C0_1
-#define TTBR1_EL2		S3_4_C2_C0_1
 
 /*******************************************************************************
  * Generic timer memory mapped registers & offsets
@@ -394,6 +393,10 @@
 /* ID_AA64MMFR3_EL1 definitions */
 #define ID_AA64MMFR3_EL1			S3_0_C0_C7_3
 
+#define ID_AA64MMFR3_EL1_D128_SHIFT		U(32)
+#define ID_AA64MMFR3_EL1_D128_MASK		ULL(0xf)
+#define D128_IMPLEMENTED			ULL(0x1)
+
 #define ID_AA64MMFR3_EL1_S2POE_SHIFT		U(20)
 #define ID_AA64MMFR3_EL1_S2POE_MASK		ULL(0xf)
 
@@ -594,6 +597,7 @@
 #define SCR_FGTEN2_BIT		(UL(1) << 59)
 #define SCR_NSE_BIT		(ULL(1) << SCR_NSE_SHIFT)
 #define SCR_GPF_BIT		(UL(1) << 48)
+#define SCR_D128En_BIT		(UL(1) << 47)
 #define SCR_TWEDEL_SHIFT	U(30)
 #define SCR_TWEDEL_MASK		ULL(0xf)
 #define SCR_PIEN_BIT		(UL(1) << 45)
@@ -1177,8 +1181,14 @@
 /* PAR_EL1 fields */
 #define PAR_F_SHIFT	U(0)
 #define PAR_F_MASK	ULL(0x1)
+
+#if ENABLE_FEAT_D128
+#define PAR_ADDR_SHIFT	U(76)
+#define PAR_ADDR_MASK	(BIT(44) - ULL(1)) /* 44-bits-wide page address */
+#else
 #define PAR_ADDR_SHIFT	U(12)
 #define PAR_ADDR_MASK	(BIT(40) - ULL(1)) /* 40-bits-wide page address */
+#endif
 
 /*******************************************************************************
  * Definitions for system register interface to SPE
@@ -1493,6 +1503,18 @@
  ******************************************************************************/
 #define SCTLR2_EL2		S3_4_C1_C0_3
 #define SCTLR2_EL1		S3_0_C1_C0_3
+
+/*******************************************************************************
+ * FEAT_D128 - Translation Table Descriptor Extension Registers
+ * These registers are used with MRRS/MSRR instruction which reads or writes
+ * to Arch64 128-bit System register.
+ ******************************************************************************/
+#define PAR_EL1			S3_0_C7_C4_0
+#define TTBR0_EL1		S3_0_C2_C0_0
+#define TTBR1_EL1		S3_0_C2_C0_1
+#define TTBR0_EL2		S3_4_C2_C0_0
+#define TTBR1_EL2		S3_4_C2_C0_1
+#define VTTBR_EL2		S3_4_C2_C1_0
 
 /*******************************************************************************
  * Definitions for DynamicIQ Shared Unit registers
