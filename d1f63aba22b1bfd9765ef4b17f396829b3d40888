@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d11274a_695fa197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000709
+      },
+      "writtenOn": "2024-09-08T18:04:53Z",
+      "side": 1,
+      "message": "https://linaro.atlassian.net/browse/TFC-646",
+      "revId": "d1f63aba22b1bfd9765ef4b17f396829b3d40888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
