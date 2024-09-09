@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4351028_e4cabb06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-09T14:49:11Z",
+      "side": 1,
+      "message": "Based on https://ci.trustedfirmware.org/job/tf-a-lts2.10-gerrit-tforg-l2/58/\ncommit-lint failure can be ignored looks like a infra issue with http curl failure.",
+      "revId": "c1b97672700f0f65b95958a102cceef8f8fab912",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
