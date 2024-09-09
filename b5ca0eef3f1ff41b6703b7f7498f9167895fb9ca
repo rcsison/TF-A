@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb56a07_56aa4f06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-09T06:49:38Z",
+      "side": 1,
+      "message": "nitpick: limit to 50c per conventional commits rules",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 73
+      },
+      "revId": "b5ca0eef3f1ff41b6703b7f7498f9167895fb9ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df10565_2f96816c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-09T06:49:38Z",
+      "side": 1,
+      "message": "I miss to understand the exact problem and remediation to the failing test tf-l3-boot-tests-misc/fvp-tbb-mbedtls-ecdsa-sha512...\n\nIs the fix about forcing use of SHA256 always, despite the test config querying use of SHA512?\n\nIs use of SHA512 applied to BL31, but not BL1/BL2 and hence failing to authenticate the latter?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "b5ca0eef3f1ff41b6703b7f7498f9167895fb9ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a7b396_118fb21d",
+        "filename": "plat/arm/common/plat_arm_mbedtls_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-09T06:49:38Z",
+      "side": 1,
+      "message": "Remove? This change doesn\u0027t seem tied to TC specifically?",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "b5ca0eef3f1ff41b6703b7f7498f9167895fb9ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
