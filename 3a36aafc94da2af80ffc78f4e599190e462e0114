@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d2f6fe_b1013198",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2024-09-09T07:54:04Z",
+      "side": 1,
+      "message": "The CI failed is triggered by the presence of new files in the series (plat/st/stm32mp2/bl31_plat_setup.c, plat/st/stm32mp2/stm32mp2_pm.c and plat/st/stm32mp2/stm32mp2_topology.c) and they are compiled when building STM32MP2 platform software.",
+      "revId": "3a36aafc94da2af80ffc78f4e599190e462e0114",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
