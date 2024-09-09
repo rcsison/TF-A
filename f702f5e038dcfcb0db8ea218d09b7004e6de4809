@@ -418,6 +418,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1747743_5e5b7879",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-09T02:41:01Z",
+      "side": 1,
+      "message": "you are correct, technically not required, since curve is hardcoded and a reasonable implementation would choose SHA384. I sized the buffers and algorithms for future expansion. I would actually rather add signature algorithm and size for future than rev up for each new algorithm that is added.",
+      "parentUuid": "89e96736_02b43f93",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c084fd6_c7c570ff",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -564,6 +588,30 @@
       "side": 1,
       "message": "If ec384 is hard coded, this buffer can be sized to match the need. SRAM limitation is always an issue for BL31.",
       "parentUuid": "a63ff754_e0709fcb",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fce7cda_ad1a4aa9",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-09T02:41:01Z",
+      "side": 1,
+      "message": "right, i\u0027d rather add sig alg and keep it extensible for the future.",
+      "parentUuid": "95602e46_7573ffdc",
       "range": {
         "startLine": 35,
         "startChar": 34,
@@ -787,6 +835,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ab87355_4ebb5ca8",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-09T02:41:01Z",
+      "side": 1,
+      "message": "this is for the FVP, but if you insist :)",
+      "parentUuid": "cd57e93f_e977569c",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27e31042_755e3084",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -947,6 +1019,30 @@
       "writtenOn": "2024-09-05T13:27:58Z",
       "side": 1,
       "message": "Out of curiosity:\n\nIs there any benefit to allocating a single SMC and using 3 OP codes instead of allocating 3 SMC IDs?",
+      "range": {
+        "startLine": 500,
+        "startChar": 6,
+        "endLine": 500,
+        "endChar": 28
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50297494_7f1fa656",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-09T02:41:01Z",
+      "side": 1,
+      "message": "Soby wanted to save FID space, it was originally written as 3 different FIDs.",
+      "parentUuid": "898b3ec2_b4eeec74",
       "range": {
         "startLine": 500,
         "startChar": 6,
