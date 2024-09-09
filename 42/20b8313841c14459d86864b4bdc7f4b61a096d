@@ -1,0 +1,10 @@
+Code-Owner-Review+1: Paul Sokolovsky <paul.sokolovsky@linaro.org>
+Maintainer-Review+1: Paul Sokolovsky <paul.sokolovsky@linaro.org>
+Allow-CI+2: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Verified+1: Paul Sokolovsky <paul.sokolovsky@linaro.org>
+Submitted-by: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-at: Mon, 09 Sep 2024 11:07:44 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/30971
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.8
