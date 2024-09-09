@@ -442,6 +442,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0db1a1af_6c22c973",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-09T14:56:04Z",
+      "side": 1,
+      "message": "could be replaced to sig_alg",
+      "parentUuid": "f1747743_5e5b7879",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c084fd6_c7c570ff",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -624,6 +648,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "735f84da_5896c4a3",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-09T14:56:04Z",
+      "side": 1,
+      "message": "adding sig_alg is a good idea. OR might replace the (hash)_alg_id to sig_alg.",
+      "parentUuid": "8fce7cda_ad1a4aa9",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5c90e69_0e7e1fa5",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -712,6 +760,23 @@
         "endLine": 59,
         "endChar": 19
       },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00eaab95_452d86bb",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-09T14:56:04Z",
+      "side": 1,
+      "message": "nit: extra blank line",
       "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -852,6 +917,53 @@
         "startChar": 1,
         "endLine": 111,
         "endChar": 7
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d71615e_7a0917e5",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-09T14:56:04Z",
+      "side": 1,
+      "message": "Platform ports usually take the FVP implementation as a reference. It\u0027s better to avoid confusion. Pls change.",
+      "parentUuid": "1ab87355_4ebb5ca8",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28b880a_5eacfffd",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-09T14:56:04Z",
+      "side": 1,
+      "message": "nit: insert blank line",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 10
       },
       "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
