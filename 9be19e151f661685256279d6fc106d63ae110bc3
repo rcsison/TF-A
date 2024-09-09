@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159cefdc_362f6c8e",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-09T15:03:57Z",
+      "side": 1,
+      "message": "can you align all these defines?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "9be19e151f661685256279d6fc106d63ae110bc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857b4f20_19d02434",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-09T15:03:57Z",
+      "side": 1,
+      "message": "This can go as a macro?",
+      "revId": "9be19e151f661685256279d6fc106d63ae110bc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
