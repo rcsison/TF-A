@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42afbfbd_acfbd569",
+        "filename": "make_helpers/toolchain.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-09-09T10:08:21Z",
+      "side": 1,
+      "message": "Also, I\u0027m not sure about the compile time effects of this second call to `toolchain-determine-tool`. I\u0027m guessing the result should be the same. Would it not make sense to stash the result of the function call rather than call it again?",
+      "range": {
+        "startLine": 351,
+        "startChar": 31,
+        "endLine": 351,
+        "endChar": 83
+      },
+      "revId": "0adb4af13995279a147d4846f10ff8fbf79d1968",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e19c6a35_0eab00b8",
         "filename": "make_helpers/toolchain.mk",
         "patchSetId": 6
