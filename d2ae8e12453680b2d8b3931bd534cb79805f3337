@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b7acb0_da658c94",
+        "filename": "docs/design_documents/rse.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-09T14:29:06Z",
+      "side": 1,
+      "message": "Can DICE service be added as a part of this runtime services?",
+      "revId": "d2ae8e12453680b2d8b3931bd534cb79805f3337",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a2987f_c0a73c93",
+        "filename": "docs/design_documents/rse.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-09T14:29:06Z",
+      "side": 1,
+      "message": "IIUC this document concerned with RSE as a backend only right?",
+      "range": {
+        "startLine": 359,
+        "startChar": 29,
+        "endLine": 359,
+        "endChar": 43
+      },
+      "revId": "d2ae8e12453680b2d8b3931bd534cb79805f3337",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
