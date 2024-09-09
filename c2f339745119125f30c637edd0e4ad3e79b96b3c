@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc09d638_ab5ca18c",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-09T20:14:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b143120_1b825db7",
+      "revId": "c2f339745119125f30c637edd0e4ad3e79b96b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99776c06_f1ba27aa",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-09T15:03:57Z",
       "side": 1,
       "message": "can we put all constant values as a define? It will ease the readability.",
+      "revId": "c2f339745119125f30c637edd0e4ad3e79b96b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f67c8e_feb2faa7",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-09T20:14:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "99776c06_f1ba27aa",
       "revId": "c2f339745119125f30c637edd0e4ad3e79b96b3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -58,6 +94,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57f2f47_8fe8bf5a",
+        "filename": "include/drivers/spi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-09T20:14:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d05ed3e7_29fdae1b",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "c2f339745119125f30c637edd0e4ad3e79b96b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1528a5f6_79ba2da4",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-09-09T15:03:57Z",
       "side": 1,
       "message": "tabs are not needed? similarly for all below.",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "c2f339745119125f30c637edd0e4ad3e79b96b3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bd1a4c_f3805456",
+        "filename": "include/drivers/spi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-09T20:14:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1528a5f6_79ba2da4",
       "range": {
         "startLine": 26,
         "startChar": 18,
