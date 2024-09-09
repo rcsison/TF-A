@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90718fd_2535a7b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000709
+      },
+      "writtenOn": "2024-09-09T09:07:24Z",
+      "side": 1,
+      "message": "Continuing to backport FVP upgrade patches to 2.8 branch (https://linaro.atlassian.net/browse/TFC-646).\n\nManually resolved conflict in platform.mk, which was just a whitespace (blank line) issue.",
+      "revId": "4220b8313841c14459d86864b4bdc7f4b61a096d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
