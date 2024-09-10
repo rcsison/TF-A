@@ -33,6 +33,24 @@
       "message": "LGTM, please ensure that all ea and RAS related tests are passing (not skipping) and register bits modified in setup function is similar to what was done before",
       "revId": "87b7567856b5822b3b9c0bb6a6e82011a52cdc64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e2fcbc_fddcba19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-10T16:09:27Z",
+      "side": 1,
+      "message": "RAS related tests are passing (not skipped):\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/83507/\nTested and verified as part of L3 tests.",
+      "parentUuid": "780d9c6a_40c414b0",
+      "revId": "87b7567856b5822b3b9c0bb6a6e82011a52cdc64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
