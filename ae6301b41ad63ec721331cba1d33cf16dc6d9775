@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e2fd35_389562bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-10T16:16:51Z",
+      "side": 1,
+      "message": "Latest CI results:\n**CI+2:** https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2472/ (Pass) (commitlint failure unrelated)\n**CI+3:** https://ci.trustedfirmware.org/job/tf-a-ci-gateway/83507/ (Pass)\nAll tests passed.",
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
