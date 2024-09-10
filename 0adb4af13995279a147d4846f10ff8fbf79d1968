@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39314f73_5748560b",
+        "filename": "make_helpers/toolchain.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-10T13:56:38Z",
+      "side": 1,
+      "message": "There\u0027s no guarantee which of these calls happen first, as their values are lazily-evaluated (due to the `\u003d` variable binding). That\u0027s the key to the dynamic part of this patch: \"the first time any of these variables are used, set up the toolchain\". Once one of these variables has been evaluated, both of their values are overridden with immediate bindings (by `:\u003d`, lines 338 and 342) and neither of these function calls happens again.",
+      "parentUuid": "42afbfbd_acfbd569",
+      "range": {
+        "startLine": 351,
+        "startChar": 31,
+        "endLine": 351,
+        "endChar": 83
+      },
+      "revId": "0adb4af13995279a147d4846f10ff8fbf79d1968",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e19c6a35_0eab00b8",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-09T09:36:00Z",
       "side": 1,
       "message": "Can we do the same for these as well? Just a simple explanation on what the functions do and its arguments similar to `toolchain-warn-unrecognized`.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 5
+      },
+      "revId": "0adb4af13995279a147d4846f10ff8fbf79d1968",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8deb5944_fe9a33c9",
+        "filename": "make_helpers/toolchain.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-10T13:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e19c6a35_0eab00b8",
       "range": {
         "startLine": 332,
         "startChar": 0,
