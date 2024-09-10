@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "920fced5_a9759ed1",
+        "filename": "make_helpers/toolchain.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-10T13:57:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a67ab89_82cf8aec",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 81
+      },
+      "revId": "82354a291b2c4ea02c31639657dac099504f1aea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e9898cd_11408abe",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-09-06T13:48:29Z",
       "side": 1,
       "message": "Out of order",
+      "revId": "82354a291b2c4ea02c31639657dac099504f1aea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c225a4_5c98e31c",
+        "filename": "make_helpers/toolchains/aarch32.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-10T13:57:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e9898cd_11408abe",
       "revId": "82354a291b2c4ea02c31639657dac099504f1aea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
