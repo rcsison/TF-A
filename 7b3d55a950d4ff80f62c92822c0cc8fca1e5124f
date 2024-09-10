@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b20d71_765e3781",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2024-09-10T22:15:57Z",
+      "side": 1,
+      "message": "This should be the DENIED error code. \nNOT_SUPPORTED is used to indicate to a caller that a specific ABI is not supported at an FF-A instance rather than the destination endpoint does not have support for a specific messaging type.",
+      "range": {
+        "startLine": 418,
+        "startChar": 40,
+        "endLine": 418,
+        "endChar": 63
+      },
+      "revId": "7b3d55a950d4ff80f62c92822c0cc8fca1e5124f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
