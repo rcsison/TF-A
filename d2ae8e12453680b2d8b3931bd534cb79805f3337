@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f0f6ff_b142ef4b",
+        "filename": "docs/design_documents/rse.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-10T09:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b7acb0_da658c94",
+      "revId": "d2ae8e12453680b2d8b3931bd534cb79805f3337",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8a2987f_c0a73c93",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-09T14:29:06Z",
       "side": 1,
       "message": "IIUC this document concerned with RSE as a backend only right?",
+      "range": {
+        "startLine": 359,
+        "startChar": 29,
+        "endLine": 359,
+        "endChar": 43
+      },
+      "revId": "d2ae8e12453680b2d8b3931bd534cb79805f3337",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb35e2c_65028883",
+        "filename": "docs/design_documents/rse.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-10T09:51:34Z",
+      "side": 1,
+      "message": "True. I removed the TPM part.",
+      "parentUuid": "e8a2987f_c0a73c93",
       "range": {
         "startLine": 359,
         "startChar": 29,
