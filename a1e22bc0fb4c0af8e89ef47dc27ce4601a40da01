@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6b9ff8_38da9aeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-10T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ab7dac_03c135c3",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "a1e22bc0fb4c0af8e89ef47dc27ce4601a40da01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46bfb0da_784abd00",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-09T10:29:31Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "a1e22bc0fb4c0af8e89ef47dc27ce4601a40da01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "201217a6_ffb314f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-10T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bfb0da_784abd00",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -107,6 +155,30 @@
       "writtenOn": "2024-09-09T10:30:06Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 12,
+        "startChar": 55,
+        "endLine": 12,
+        "endChar": 64
+      },
+      "revId": "a1e22bc0fb4c0af8e89ef47dc27ce4601a40da01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba5f2e9_59fc97bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-10T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1dcace_bf0d84b6",
       "range": {
         "startLine": 12,
         "startChar": 55,
