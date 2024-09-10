@@ -301,6 +301,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "560523ab_b0116db9",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-10T15:47:56Z",
+      "side": 1,
+      "message": "Conceptually the chosen node is meant for transferring information from the firmware to the OS, and for the initrd properties specifically it\u0027s the job of the bootloader to fill in the addresses.\nWith ARM_LINUX_KERNEL_AS_BL33\u003d1, TF-A (in conjunction with the fastmodel) becomes the bootloader, so it\u0027s TF-A\u0027s responsibility to put that it. One could do this at build time, but only by *amending* the built DTB, during the build process.\nSo putting this in the stored .dts file would be wrong, as it\u0027s not a hardware property, and we want to keep the stored .dts files as close as possible to the official kernel tree version.\nAlso doing this at runtime opens up the possibility to inspect the initrd and take advantage of U-Boot header wrapped files, which would give us the exact size, at runtime.",
+      "parentUuid": "24d69e8b_1e0e5161",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "1d9caa86c16dc0265dc45a81e90c952667ced035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06dd554_1c1e6d96",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 2
