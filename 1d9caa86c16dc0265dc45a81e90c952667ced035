@@ -277,6 +277,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24d69e8b_1e0e5161",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-09-10T15:27:12Z",
+      "side": 1,
+      "message": "On further reflection, have we considered just inserting these nodes statically into the dts file? Sorry if I\u0027m missing something obvious, but its not clear why this needs to be done dynamically.",
+      "parentUuid": "6ebde84e_c1052a57",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "1d9caa86c16dc0265dc45a81e90c952667ced035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06dd554_1c1e6d96",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 2
