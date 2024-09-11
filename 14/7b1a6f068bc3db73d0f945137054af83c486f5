@@ -1,0 +1,11 @@
+Code-Owner-Review+1: Jens Wiklander <jens.wiklander@linaro.org>
+Maintainer-Review+1: Soby Mathew <soby.mathew@arm.com>
+Allow-CI+1: Jens Wiklander <jens.wiklander@linaro.org>
+Code-Review+1: Jens Wiklander <jens.wiklander@linaro.org>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: Soby Mathew <soby.mathew@arm.com>
+Submitted-at: Wed, 11 Sep 2024 12:27:20 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/30179
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
