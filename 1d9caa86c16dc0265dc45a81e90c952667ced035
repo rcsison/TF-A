@@ -373,6 +373,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc5106ba_62b347b9",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T09:58:53Z",
+      "side": 1,
+      "message": "+1. I believe it\u0027s beneficial to avoid accessing NS memory at runtime. Instead, could we handle this in BL2? Here’s a proposed approach:\n\n1. Load Secure Copy in BL2:\nLoad and authenticate HW_CONFIG a secure memory via BL2. If Measured Boot is enabled, its measurement will be recorded. Update this secure copy with the necessary changes. Re-measuring it is preferable, especially for critical data, though it may not be mandatory.\n\n2. Copy to Non-Secure Area in BL2:\nCopy the updated secure HW_CONFIG to the non-secure area (as is currently done).\nSecure copy for BL31 and non-secure for BL33\n\n3. BL31 will then be ready to use the updated HW_CONFIG.\n\nIdeally, we should avoid accessing the non-secure area at runtime. The current implementation, which reads NS HW_CONFIG during runtime, may expose vulnerabilities such as unintended data leakage, security information exposure, or privilege escalation.\nLet me know what do you think?",
+      "parentUuid": "97d48f86_3081eef9",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "1d9caa86c16dc0265dc45a81e90c952667ced035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06dd554_1c1e6d96",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 2
