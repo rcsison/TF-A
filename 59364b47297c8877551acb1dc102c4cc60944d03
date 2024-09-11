@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfd9cb5_700fe968",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-11T07:09:20Z",
+      "side": 1,
+      "message": "because build_sp_boot_hob_list() use this parmeter as inout.\nas input parameter, it sets maximum hob table size and when build_sp_boot_hob_list() successed, it returns generated hob table size in this value.\n\nIn stead of defining new variable, it seems better to reuse one.",
+      "parentUuid": "40a0ea9e_406a9033",
+      "revId": "59364b47297c8877551acb1dc102c4cc60944d03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fcbc10b_180cd92d",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-10T22:05:17Z",
       "side": 1,
       "message": "nit: Indentation",
+      "range": {
+        "startLine": 407,
+        "startChar": 2,
+        "endLine": 413,
+        "endChar": 0
+      },
+      "revId": "59364b47297c8877551acb1dc102c4cc60944d03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba385f0_05ca3d49",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-11T07:09:20Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll fix it.",
+      "parentUuid": "3fcbc10b_180cd92d",
       "range": {
         "startLine": 407,
         "startChar": 2,
