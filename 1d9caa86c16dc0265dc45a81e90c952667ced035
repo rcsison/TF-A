@@ -397,6 +397,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5d807ee_d5e133dc",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-11T13:00:19Z",
+      "side": 1,
+      "message": "So this sound quite complicated and a bit over the top for this rather simple problem, so I think this warrants some further discussion:\n- For a start I don\u0027t understand the threat scenario here: This is happening in BL31, during the boot phase, so there is no non-secure code running at this point.\n- Also please note that this is about the KERNEL_AS_BL33 feature, so TF-A takes over some responsibilities of a boot loader (like amending the DTB to communicate infos like the initrd location). It would probably be good to clarify what we expect from this feature, this seems like glued on the side, without being fully thought through - what this initrd problem and the security considerations show.\n\nI am more open to amend the DTB at build time, but I am quite against smearing this into the .dts file in the fdt/ directory directly. So we could either build in the existing shell based instructions, or use DT overlays, or use the preprocessor to apply this change (my least favourite).\n\nAnd also the role of the DTB might need some clarification: it is quite a common flow to start with some original DTB, then let firmware stages amend that at runtime. So I think it\u0027s worth to make this work properly.",
+      "parentUuid": "cc5106ba_62b347b9",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "1d9caa86c16dc0265dc45a81e90c952667ced035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06dd554_1c1e6d96",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 2
