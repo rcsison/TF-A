@@ -70,6 +70,24 @@
       "parentUuid": "0a48c331_1679a65a",
       "revId": "15bc1977e3abebd61ddf3f20a27881c02f4757e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247a1f51_b1ba23b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-11T20:19:42Z",
+      "side": 1,
+      "message": "Right, so that means Linux always saw CNTFRQ_EL0 correctly populated, but we couldn\u0027t use TF-A\u0027s own timer code, because that relies on that register as well, but it wasn\u0027t populated in time? And this now done early now, during the boot phase, for the primary core, so the arch timer code is happy?",
+      "parentUuid": "c68005e0_cb9fc1cc",
+      "revId": "15bc1977e3abebd61ddf3f20a27881c02f4757e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
