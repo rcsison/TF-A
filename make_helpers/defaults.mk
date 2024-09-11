@@ -127,6 +127,9 @@ FAULT_INJECTION_SUPPORT		:= 0
 # Flag to enable architectural features detection mechanism
 FEATURE_DETECTION		:= 0
 
+# Flag to include the TSP operations to validate EL1 ctx registers.
+VALIDATE_EL1_CTX		:= 0
+
 # Byte alignment that each component in FIP is aligned to
 FIP_ALIGN			:= 0
 
