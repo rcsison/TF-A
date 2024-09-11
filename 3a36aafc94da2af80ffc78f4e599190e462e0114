@@ -16,6 +16,23 @@
       "message": "The CI failed is triggered by the presence of new files in the series (plat/st/stm32mp2/bl31_plat_setup.c, plat/st/stm32mp2/stm32mp2_pm.c and plat/st/stm32mp2/stm32mp2_topology.c) and they are compiled when building STM32MP2 platform software.",
       "revId": "3a36aafc94da2af80ffc78f4e599190e462e0114",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd6a465_1d542baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-11T08:08:31Z",
+      "side": 1,
+      "message": "Overriding Verified+1 vote. The new files added in patch 2 of this series are unconditionally compiled in this patch as part of BL31",
+      "revId": "3a36aafc94da2af80ffc78f4e599190e462e0114",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
