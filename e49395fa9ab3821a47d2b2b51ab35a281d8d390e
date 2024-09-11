@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0474aa1d_985078f4",
+        "filename": "plat/qemu/common/qemu_plat_attest_token.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001039
+      },
+      "writtenOn": "2024-09-11T10:31:41Z",
+      "side": 1,
+      "message": "Ah I see thank you, I\u0027ll rework this patch to use the fixed size",
+      "parentUuid": "ffe6b3e9_29ed7828",
+      "range": {
+        "startLine": 218,
+        "startChar": 7,
+        "endLine": 218,
+        "endChar": 11
+      },
+      "revId": "e49395fa9ab3821a47d2b2b51ab35a281d8d390e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10d8ad32_2627d8a5",
         "filename": "plat/qemu/common/qemu_plat_attest_token.c",
         "patchSetId": 1
