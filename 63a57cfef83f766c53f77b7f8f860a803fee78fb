@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021a624a_efcd875f",
+        "filename": "drivers/tpm/tpm2.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "nit: remove extra tab",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff3d66d_407857f3",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "nit: put a tab here, and similarly for all other defines below",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412c63ef_e05f86fc",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "braces around ``for``?",
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e1364d_2ab265ce",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "There is no control over the value of ``i``, which can lead to a buffer overflow. This is because line 61 considers data_length, which can vary, potentially causing issues if ``i`` exceeds the buffer\u0027s capacity i.e. 255.\nFor example, consider i\u003dstart where start\u003d255 with new_len\u003d1/2/4.",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c7cbe9_8dde8595",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "If tpm_update_buffer fails due to a size issue or any other reason, it would be better to return a success or failure status to indicate whether the TPM buffer was successfully updated.",
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0686dd_36e65d5a",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "Why return is necessary here when it always returns 0?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645a313b_4d5b4c97",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "It is better to return this error right? why ``tpm2_fifo_release_locality`` function\u0027s return is void?",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f30651_8cab56be",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "Function\u0027s return is uint16 but actually it is returning -ve value at line no. 131.",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb8a19c_08dd510a",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "remove empty lines 6-9?",
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40010d72_f4e326c2",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "ditto, function returns -ve value but return type is uint32_t.",
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daeebeac_b8362d03",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "headers are not in alphabetical order?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb5433e_53f8b6a8",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "nit: can you align these defines. it looks like tabs are not properly inserted while assigning the define value.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d975037_dcbd5a73",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-11T19:45:01Z",
+      "side": 1,
+      "message": "nit: provide one more tab here.",
+      "range": {
+        "startLine": 189,
+        "startChar": 22,
+        "endLine": 189,
+        "endChar": 25
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
