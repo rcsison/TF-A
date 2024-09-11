@@ -13,6 +13,10 @@ else
    BL32_SOURCES            +=      bl32/tsp/tsp_main.c
 endif
 
+ifeq (${VALIDATE_EL1_CTX},1)
+   BL32_SOURCES		+=	bl32/tsp/tsp_context.c
+endif
+
 BL32_SOURCES		+=	bl32/tsp/aarch64/tsp_entrypoint.S	\
 				bl32/tsp/aarch64/tsp_exceptions.S	\
 				bl32/tsp/aarch64/tsp_request.S		\
