@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0380d5_a51523d8",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-11T10:08:48Z",
+      "side": 1,
+      "message": "Initially, I gave it a try with x30 as the scratch register (patchset 39), but it crashed, as x30 is the LR and using it here will end up corrupting it.\nHence using x0.",
+      "parentUuid": "86fab3fc_7c5e1ff6",
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380b6ca7_7749ba49",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-09-11T09:43:29Z",
       "side": 1,
       "message": "ni: add register clobber info for this Asm routine.",
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba21ba6_01b15bb4",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-11T10:08:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "380b6ca7_7749ba49",
       "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
