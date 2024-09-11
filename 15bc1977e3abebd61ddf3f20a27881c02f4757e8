@@ -34,6 +34,24 @@
       "parentUuid": "7974c69c_bd5362b9",
       "revId": "15bc1977e3abebd61ddf3f20a27881c02f4757e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a48c331_1679a65a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-11T19:49:45Z",
+      "side": 1,
+      "message": "I was referring to our very own lib/psci/psci_setup.c:psci_arch_setup().\nBut maybe that\u0027s too late or it\u0027s only run by secondaries?",
+      "parentUuid": "97f88e4f_1858c9f5",
+      "revId": "15bc1977e3abebd61ddf3f20a27881c02f4757e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
