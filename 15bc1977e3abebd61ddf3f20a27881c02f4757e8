@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7974c69c_bd5362b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-11T10:36:54Z",
+      "side": 1,
+      "message": "so the change itself looks fine, but who set up CNTFRQ_EL0 before? Isn\u0027t that already done by the PSCI code?",
+      "revId": "15bc1977e3abebd61ddf3f20a27881c02f4757e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
