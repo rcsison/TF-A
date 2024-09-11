@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffe6b3e9_29ed7828",
+        "filename": "plat/qemu/common/qemu_plat_attest_token.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-11T10:26:52Z",
+      "side": 1,
+      "message": "One comment.\n\nQEMU can choose to do the easy implementation. The buf_len is going to be the size of shared buf (4KB), and EL3 could return the entire token in one go. The FVP does the full fledged implementation to facilitate the testing of ABI which may not be needed for QEMU.\n\nSee rdv3 implementation : https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/29959/11/plat/arm/board/neoverse_rd/platform/rdv3/rdv3_plat_attest_token.c#16",
+      "parentUuid": "1bed609c_2026c912",
+      "range": {
+        "startLine": 218,
+        "startChar": 7,
+        "endLine": 218,
+        "endChar": 11
+      },
+      "revId": "e49395fa9ab3821a47d2b2b51ab35a281d8d390e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10d8ad32_2627d8a5",
         "filename": "plat/qemu/common/qemu_plat_attest_token.c",
         "patchSetId": 1
