@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86fab3fc_7c5e1ff6",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-11T09:44:00Z",
+      "side": 1,
+      "message": "*` x30`",
+      "parentUuid": "b8fe63bb_a1fda52b",
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "380b6ca7_7749ba49",
         "filename": "lib/el3_runtime/aarch64/context.S",
         "patchSetId": 60
