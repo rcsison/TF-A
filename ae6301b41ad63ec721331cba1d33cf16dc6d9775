@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1ed416_e95e45a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-12T09:15:15Z",
+      "side": 1,
+      "message": "PSTATE.DIT?",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9bee45b_b6f30824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-12T09:15:15Z",
+      "side": 1,
+      "message": "nitpick: Secure or SWd",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "44e2fd35_389562bf",
@@ -73,6 +119,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7fe4f16_b8a17922",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-12T09:15:15Z",
+      "side": 1,
+      "message": "I too agree it would be preferable using x30 as it would save storing x0 and inserting setup_root_context as a macro rather than branch-and-link?\n\nThis is unless the 128 bytes space limit inbetween vectors is reached?",
+      "parentUuid": "3f0380d5_a51523d8",
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec45b5ac_c48cadca",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-12T09:15:15Z",
+      "side": 1,
+      "message": "Should this rather be done as early as possible?\nAfter line 248 or even 247?",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 23
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "380b6ca7_7749ba49",
         "filename": "lib/el3_runtime/aarch64/context.S",
         "patchSetId": 60
@@ -102,6 +189,52 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "380b6ca7_7749ba49",
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f212ac_6113362d",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-12T09:15:15Z",
+      "side": 1,
+      "message": "PSTATE.DIT?",
+      "range": {
+        "startLine": 700,
+        "startChar": 4,
+        "endLine": 700,
+        "endChar": 11
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99ded48_f26ca7df",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-12T09:15:15Z",
+      "side": 1,
+      "message": "Can this be combined into a single instruction?",
+      "range": {
+        "startLine": 712,
+        "startChar": 1,
+        "endLine": 713,
+        "endChar": 25
+      },
       "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
