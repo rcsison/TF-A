@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5767066d_d58bde4b",
+        "filename": "plat/st/stm32mp2/bl2_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-12T09:18:50Z",
+      "side": 1,
+      "message": "I\u0027m curious why the value of ``config_max_size \u003d BL2_BASE - STM32MP_SYSRAM_BASE`` is handled at runtime. Wouldn\u0027t it be better to define this directly in the FW config device tree? It seems like this value is being overwritten, which makes line 273 less meaningful right?",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "5e86a27a7658fb042187990c80defe677f8cb05b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
