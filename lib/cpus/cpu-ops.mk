@@ -1,6 +1,7 @@
 #
 # Copyright (c) 2014-2024, Arm Limited and Contributors. All rights reserved.
 # Copyright (c) 2020-2022, NVIDIA Corporation. All rights reserved.
+# Copyright 2024 NXP
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -993,6 +994,10 @@ CPU_FLAG_LIST += ERRATA_DSU_936184
 # r0p0, r1p0, r2p0, r2p1, r3p0, r3p1 and is still open. Applying the workaround
 # results in higher DSU power consumption on idle.
 CPU_FLAG_LIST += ERRATA_DSU_2313941
+
+# Flag to apply S32 erratum ERR051700. This erratum applies to all S32
+# revisions.
+CPU_FLAG_LIST += ERRATA_S32_051700
 
 ifneq (${DYNAMIC_WORKAROUND_CVE_2018_3639},0)
 	ifeq (${WORKAROUND_CVE_2018_3639},0)
