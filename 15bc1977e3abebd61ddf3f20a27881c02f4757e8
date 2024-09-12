@@ -124,6 +124,24 @@
       "parentUuid": "064f27d9_a91a0363",
       "revId": "15bc1977e3abebd61ddf3f20a27881c02f4757e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06020f0_e57a4e78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-12T10:16:25Z",
+      "side": 1,
+      "message": "Thanks, that clears it up. Let me summarise this in a better commit message and push it.",
+      "parentUuid": "430793dc_a0e40394",
+      "revId": "15bc1977e3abebd61ddf3f20a27881c02f4757e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
