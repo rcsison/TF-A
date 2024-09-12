@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "148a99a8_62e716c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-12T16:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1ed416_e95e45a8",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9bee45b_b6f30824",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-12T09:15:15Z",
       "side": 1,
       "message": "nitpick: Secure or SWd",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e3792b_cb09d034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-12T16:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9bee45b_b6f30824",
       "range": {
         "startLine": 17,
         "startChar": 30,
@@ -135,6 +183,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e805a46_3cec6f5a",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-12T16:07:03Z",
+      "side": 1,
+      "message": "You are right Olivier. Macro couldn\u0027t fit in here.\nMy initial patches reflect the same, which ended up in assembly build failures.\nSo on discussing and on gathering suggestions switched to function here.",
+      "parentUuid": "c7fe4f16_b8a17922",
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec45b5ac_c48cadca",
@@ -148,6 +214,30 @@
       "writtenOn": "2024-09-12T09:15:15Z",
       "side": 1,
       "message": "Should this rather be done as early as possible?\nAfter line 248 or even 247?",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 23
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23616352_5f6d5c08",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-12T16:07:03Z",
+      "side": 1,
+      "message": "Excuse If my analysis is incorrect.\nI believe calling it here is ok, as we require root_context bits to be set in all scenarios before any handling takes place in EL3.\nWith this we are setting el3/root_context ahead, even before we make preparations on entry to EL3 ``\"prepare_el3_entry\"``. So I believe setting it up before the exception handler is ok. I tested across the test_configs, where ras related test_cases are present (As they will be impacted with any changes in this file, especially arcoss serror) and they seem to be good.\nLet me know your thoughts.",
+      "parentUuid": "ec45b5ac_c48cadca",
       "range": {
         "startLine": 250,
         "startChar": 1,
@@ -216,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be8cc5a_bd74d955",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-12T16:07:03Z",
+      "side": 1,
+      "message": "Actually I am setting the DIT bit in DIT register which is part of PSTATE.\nSo I conveyed it as setting DIT bit of DIT register. But I agree with your comments.\nModified it. Thanks!",
+      "parentUuid": "63f212ac_6113362d",
+      "range": {
+        "startLine": 700,
+        "startChar": 4,
+        "endLine": 700,
+        "endChar": 11
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99ded48_f26ca7df",
@@ -229,6 +343,30 @@
       "writtenOn": "2024-09-12T09:15:15Z",
       "side": 1,
       "message": "Can this be combined into a single instruction?",
+      "range": {
+        "startLine": 712,
+        "startChar": 1,
+        "endLine": 713,
+        "endChar": 25
+      },
+      "revId": "ae6301b41ad63ec721331cba1d33cf16dc6d9775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c126a3_c8bb1897",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 60
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-12T16:07:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b99ded48_f26ca7df",
       "range": {
         "startLine": 712,
         "startChar": 1,
