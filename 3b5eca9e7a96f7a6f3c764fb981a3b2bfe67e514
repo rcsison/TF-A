@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5b4062_11ab1b06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-09-12T10:03:12Z",
+      "side": 1,
+      "message": "Thanks all for the review comments. I have updated the commit description to resolve the confusion (thanks Manish Badarkhe for providing the amended description).",
+      "revId": "3b5eca9e7a96f7a6f3c764fb981a3b2bfe67e514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
