@@ -45,6 +45,30 @@
       },
       "revId": "40589814aa7c4328b8f6c8a0603e60cdf2c45ebd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5345304_b97a09fb",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-09-13T16:55:01Z",
+      "side": 1,
+      "message": "I did consider this when writing the patch, at the time I chose to have a single end path to this function because the simpler logic is perhaps slightly more friendly to maintain.\nAs you point out, this does produce an effectively NOP function call in every execution; I am happy to change this if this inefficiency is undesirable.",
+      "parentUuid": "15ef374d_9861e2b2",
+      "range": {
+        "startLine": 484,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 2
+      },
+      "revId": "40589814aa7c4328b8f6c8a0603e60cdf2c45ebd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
