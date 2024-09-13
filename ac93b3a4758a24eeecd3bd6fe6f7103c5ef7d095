@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9b8036_5d360527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-13T14:06:05Z",
+      "side": 1,
+      "message": "Can merge once Code owner Review + 1 is received.",
+      "revId": "ac93b3a4758a24eeecd3bd6fe6f7103c5ef7d095",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
