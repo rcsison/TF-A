@@ -108,7 +108,83 @@ void arm_transfer_list_populate_ep_info(bl_mem_params_node_t *next_param_node,
 		next_exe_img_id = next_param_node->next_handoff_image_id;
 	}
 
-	flush_dcache_range((uintptr_t)secure_tl, secure_tl->size);
+	flush_dcache_range((uintptr_t)tl, tl->size);
+}
+
+int arm_transfer_list_mboot_init(uint8_t **event_log, size_t *max_size)
+{
+	struct transfer_list_entry *te;
+
+#if defined(IMAGE_BL1)
+	te = transfer_list_add(secure_tl, TL_TAG_XFERLIST_EVLOG, 0x200, NULL);
+
+	if (te == NULL) {
+		INFO("Failed to find add event log entry into TL!\n");
+		return -1;
+	}
+
+	/*
+	 * The event log starts 4 bytes from the beginning of the entry data, these
+	 * bytes are reserved as a flags field.
+	 */
+	*event_log = (uint8_t *)transfer_list_entry_data(te) + 4;
+	*max_size = te->data_size - 4;
+#else
+	/*
+	 * BL1 and BL2 utilize a shared event log. Prior to transferring control,
+	 * BL1 adjusts the size of this entry to precisely match the event log's
+	 * contents.
+	 */
+	te = transfer_list_find(secure_tl, TL_TAG_XFERLIST_EVLOG);
+
+	if (te == NULL) {
+		WARN("Unable to find event log in secure TL.\n");
+		return -1;
+	}
+
+	size_t prev_size = te->data_size;
+
+	if (transfer_list_set_data_size(secure_tl, te,
+					PLAT_ARM_EVENT_LOG_MAX_SIZE)) {
+		*event_log =
+			(uint8_t *)transfer_list_entry_data(te) + prev_size;
+		*max_size = te->data_size;
+	} else {
+		struct transfer_list_entry *new_te =
+			transfer_list_add(secure_tl, TL_TAG_XFERLIST_EVLOG,
+					  PLAT_ARM_EVENT_LOG_MAX_SIZE,
+					  transfer_list_entry_data(te));
+
+		if (new_te == NULL) {
+			INFO("Failed to find add event log entry into TL!\n");
+			return -1;
+		}
+
+		transfer_list_rem(secure_tl, te);
+
+		*event_log =
+			(uint8_t *)transfer_list_entry_data(new_te) + prev_size;
+		*max_size = new_te->data_size;
+	};
+#endif
+	return 0;
+}
+
+int arm_transfer_list_mboot_finish(size_t cursor)
+{
+	/*
+	 * Resize the TE to exactly the size of the event log to allow BL2 to know
+	 * where to continue extending it from.
+	 */
+	struct transfer_list_entry *te =
+		transfer_list_find(secure_tl, TL_TAG_XFERLIST_EVLOG);
+
+	if (transfer_list_set_data_size(secure_tl, te, cursor)) {
+		WARN("Unable to resize event log TE.\n");
+		return -1;
+	}
+
+	return 0;
 }
 
 struct transfer_list_header *arm_transfer_list_init(void *addr, size_t size)

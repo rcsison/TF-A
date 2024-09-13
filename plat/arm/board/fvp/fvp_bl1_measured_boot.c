@@ -12,7 +12,11 @@
 #include <tools_share/zero_oid.h>
 
 /* Event Log data */
+#if TRANSFER_LIST
+static uint8_t *event_log;
+#else
 static uint8_t event_log[PLAT_ARM_EVENT_LOG_MAX_SIZE];
+#endif
 
 /* FVP table with platform specific image IDs, names and PCRs */
 const event_log_metadata_t fvp_event_log_metadata[] = {
@@ -20,23 +24,36 @@ const event_log_metadata_t fvp_event_log_metadata[] = {
 	{ TB_FW_CONFIG_ID, MBOOT_TB_FW_CONFIG_STRING, PCR_0 },
 	{ BL2_IMAGE_ID, MBOOT_BL2_IMAGE_STRING, PCR_0 },
 
-	{ EVLOG_INVALID_ID, NULL, (unsigned int)(-1) }	/* Terminator */
+	{ EVLOG_INVALID_ID, NULL, (unsigned int)(-1) } /* Terminator */
 };
 
 void bl1_plat_mboot_init(void)
 {
-	event_log_init(event_log, event_log + sizeof(event_log));
+	size_t event_log_max_size = PLAT_ARM_EVENT_LOG_MAX_SIZE;
+
+#if TRANSFER_LIST
+	arm_transfer_list_mboot_init(&event_log, &event_log_max_size);
+	assert(event_log != NULL);
+#endif
+
+	event_log_init(event_log, event_log + event_log_max_size);
 	event_log_write_header();
 }
 
 void bl1_plat_mboot_finish(void)
 {
+	int rc;
 	size_t event_log_cur_size;
 
+#if TRANSFER_LIST
 	event_log_cur_size = event_log_get_cur_size(event_log);
-	int rc = arm_set_tb_fw_info((uintptr_t)event_log,
-				    event_log_cur_size,
-				    PLAT_ARM_EVENT_LOG_MAX_SIZE);
+	rc = arm_transfer_list_mboot_finish(event_log_cur_size);
+#else
+	event_log_cur_size = event_log_get_cur_size(event_log);
+	rc = arm_set_tb_fw_info((uintptr_t)event_log, event_log_cur_size,
+				PLAT_ARM_EVENT_LOG_MAX_SIZE);
+#endif
+
 	if (rc != 0) {
 		/*
 		 * It is a fatal error because on FVP platform, BL2 software
