@@ -284,9 +284,9 @@ void arm_bl31_plat_arch_setup(void);
 /* Firmware Handoff utility functions */
 struct transfer_list_entry *
 arm_transfer_list_set_heap_info(struct transfer_list_header *tl);
-struct transfer_list_header *arm_transfer_list_init(void *addr, size_t size);
 struct transfer_list_header *arm_secure_transfer_list_init(void *addr,
 							   size_t size);
+struct transfer_list_header *arm_transfer_list_init(void *addr, size_t size);
 void arm_transfer_list_copy_hw_config(struct transfer_list_header *secure_tl,
 				      struct transfer_list_header *ns_tl);
 void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *secure_tl);
