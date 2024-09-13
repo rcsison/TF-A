@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26890b74_06679638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001039
+      },
+      "writtenOn": "2024-09-13T10:55:41Z",
+      "side": 1,
+      "message": "(apologies for the last minute comments!)",
+      "revId": "d5bef65495efa31798013cd73781728cfc9766f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90a2f08_b75caab6",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdv3/rdv3_plat_attest_token.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001039
+      },
+      "writtenOn": "2024-09-13T10:55:41Z",
+      "side": 1,
+      "message": "Should it be documented in the API that RMM must use the whole shared buffer, or at least a page? Otherwise this assert seems implementation specific because we only require that the buffer fits somewhere within the shared buffer.",
+      "revId": "d5bef65495efa31798013cd73781728cfc9766f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
