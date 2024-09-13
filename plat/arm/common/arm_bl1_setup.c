@@ -300,7 +300,7 @@ bool plat_arm_bl1_fwu_needed(void)
  ******************************************************************************/
 unsigned int bl1_plat_get_next_image_id(void)
 {
-	return  is_fwu_needed ? NS_BL1U_IMAGE_ID : BL2_IMAGE_ID;
+	return is_fwu_needed ? NS_BL1U_IMAGE_ID : BL2_IMAGE_ID;
 }
 
 // Use the default implementation of this function when Firmware Handoff is
@@ -330,4 +330,5 @@ int bl1_plat_handle_post_image_load(unsigned int image_id)
 	flush_dcache_range((uintptr_t)secure_tl, secure_tl->size);
 	return 0;
 }
+
 #endif /* TRANSFER_LIST*/

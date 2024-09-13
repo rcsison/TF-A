@@ -290,6 +290,8 @@ void arm_transfer_list_copy_hw_config(struct transfer_list_header *secure_tl,
 struct transfer_list_entry *
 arm_transfer_list_set_heap_info(struct transfer_list_header *tl);
 void arm_transfer_list_get_heap_info(void **heap_addr, size_t *heap_size);
+int arm_transfer_list_mboot_init(uint8_t **event_log, size_t *max_size);
+int arm_transfer_list_mboot_finish(size_t cursor);
 struct transfer_list_header *arm_secure_transfer_list_init();
 
 /* TSP utility functions */

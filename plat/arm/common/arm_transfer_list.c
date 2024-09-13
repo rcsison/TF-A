@@ -44,7 +44,7 @@ int __init arm_get_mbedtls_heap(void **heap_addr, size_t *heap_size)
 }
 #endif /* CRYPTO_SUPPORT */
 
-void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *secure_tl)
+void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *tl)
 {
 	struct transfer_list_entry *te;
 	bl_mem_params_node_t *next_param_node =
@@ -56,8 +56,7 @@ void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *secure_tl)
 	 * mechanism. Pre-allocate a TE for the configuration and update the
 	 * load information so the configuration is loaded directly into the TE.
 	 */
-	te = transfer_list_add(secure_tl, TL_TAG_FDT, PLAT_ARM_HW_CONFIG_SIZE,
-			       NULL);
+	te = transfer_list_add(tl, TL_TAG_FDT, PLAT_ARM_HW_CONFIG_SIZE, NULL);
 	assert(te != NULL);
 
 	next_param_node->image_info.h.attr &= ~IMAGE_ATTRIB_SKIP_LOADING;
@@ -67,7 +66,7 @@ void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *secure_tl)
 }
 
 void arm_transfer_list_populate_ep_info(bl_mem_params_node_t *next_param_node,
-					struct transfer_list_header *secure_tl)
+					struct transfer_list_header *tl)
 {
 	uint32_t next_exe_img_id;
 	entry_point_info_t *ep;
@@ -82,7 +81,7 @@ void arm_transfer_list_populate_ep_info(bl_mem_params_node_t *next_param_node,
 				next_exe_img_id)];
 		assert(next_param_node != NULL);
 
-		te = transfer_list_add(secure_tl, TL_TAG_EXEC_EP_INFO64,
+		te = transfer_list_add(tl, TL_TAG_EXEC_EP_INFO64,
 				       sizeof(entry_point_info_t),
 				       &next_param_node->ep_info);
 		assert(te != NULL);
@@ -109,7 +108,80 @@ void arm_transfer_list_populate_ep_info(bl_mem_params_node_t *next_param_node,
 		next_exe_img_id = next_param_node->next_handoff_image_id;
 	}
 
-	flush_dcache_range((uintptr_t)secure_tl, secure_tl->size);
+	flush_dcache_range((uintptr_t)tl, tl->size);
+}
+
+int arm_transfer_list_mboot_init(uint8_t **event_log, size_t *max_size)
+{
+	struct transfer_list_entry *te;
+
+#if defined(IMAGE_BL1)
+	/* Event log TE added in early platform setup, retrieve that TE now. */
+	te = transfer_list_add(secure_tl, TL_TAG_XFERLIST_EVLOG,
+			       PLAT_ARM_EVENT_LOG_MAX_SIZE, NULL);
+	if (te == NULL) {
+		INFO("Failed to find add event log entry into TL!\n");
+		return -1;
+	}
+
+	*event_log = (uint8_t *)transfer_list_entry_data(te);
+	*max_size = te->data_size;
+#else
+	/*
+	 * BL1 and BL2 utilize a shared event log. Prior to transferring control,
+	 * BL1 adjusts the size of this entry to precisely match the event log's
+	 * contents.
+	 */
+	te = transfer_list_find(secure_tl, TL_TAG_XFERLIST_EVLOG);
+
+	if (te == NULL) {
+		WARN("Unable to find event log in secure TL.\n");
+		return -1;
+	}
+
+	size_t prev_size = te->data_size;
+
+	if (transfer_list_set_data_size(secure_tl, te,
+					PLAT_ARM_EVENT_LOG_MAX_SIZE)) {
+		*event_log =
+			(uint8_t *)transfer_list_entry_data(te) + prev_size;
+		*max_size = te->data_size;
+	} else {
+		struct transfer_list_entry *new_te =
+			transfer_list_add(secure_tl, TL_TAG_XFERLIST_EVLOG,
+					  PLAT_ARM_EVENT_LOG_MAX_SIZE,
+					  transfer_list_entry_data(te));
+
+		if (new_te == NULL) {
+			INFO("Failed to find add event log entry into TL!\n");
+			return -1;
+		}
+
+		transfer_list_rem(secure_tl, te);
+
+		*event_log =
+			(uint8_t *)transfer_list_entry_data(new_te) + prev_size;
+		*max_size = new_te->data_size;
+	};
+#endif
+	return 0;
+}
+
+int arm_transfer_list_mboot_finish(size_t cursor)
+{
+	/*
+	 * Resize the TE to exactly the size of the event log to allow BL2 to know
+	 * where to continue extending it from.
+	 */
+	struct transfer_list_entry *te =
+		transfer_list_find(secure_tl, TL_TAG_XFERLIST_EVLOG);
+
+	if (transfer_list_set_data_size(secure_tl, te, cursor)) {
+		WARN("Unable to resize event log TE.\n");
+		return -1;
+	}
+
+	return 0;
 }
 
 struct transfer_list_header *arm_secure_transfer_list_init()
