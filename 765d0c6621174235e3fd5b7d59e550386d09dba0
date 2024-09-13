@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7e44b1_dc0c223a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-13T07:02:19Z",
+      "side": 1,
+      "message": "nit: could you align this and bring it to the same line?",
+      "range": {
+        "startLine": 11,
+        "startChar": 70,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "765d0c6621174235e3fd5b7d59e550386d09dba0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
