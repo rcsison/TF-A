@@ -61,10 +61,14 @@ void bl2_plat_mboot_init(void)
 {
 	uint8_t *event_log_start;
 	uint8_t *event_log_finish;
-	size_t bl1_event_log_size;
-	size_t event_log_max_size;
-	int rc;
+	size_t bl1_event_log_size __unused;
+	size_t event_log_max_size __unused;
+	int rc __unused;
 
+#if TRANSFER_LIST
+	arm_transfer_list_mboot_init(&event_log_start, &event_log_max_size);
+#else
+	// We get the address of the event log from TB_FW_CONFIG
 	rc = arm_get_tb_fw_info(&event_log_base, &bl1_event_log_size,
 				&event_log_max_size);
 	if (rc != 0) {
@@ -77,16 +81,18 @@ void bl2_plat_mboot_init(void)
 		 */
 		panic();
 	}
-
+#endif
 	/*
 	 * BL1 and BL2 share the same Event Log buffer and that BL2 will
 	 * append its measurements after BL1's
 	 */
-	event_log_start = (uint8_t *)((uintptr_t)event_log_base +
-				      bl1_event_log_size);
-	event_log_finish = (uint8_t *)((uintptr_t)event_log_base +
-				       event_log_max_size);
+	// Event log already used in BL1, how can we communicate where we continue...
+	event_log_start =
+		(uint8_t *)((uintptr_t)event_log_base + bl1_event_log_size);
+	event_log_finish =
+		(uint8_t *)((uintptr_t)event_log_base + event_log_max_size);
 
+	// Init event log with this information
 	event_log_init((uint8_t *)event_log_start, event_log_finish);
 }
 
