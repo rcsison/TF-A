@@ -33,6 +33,24 @@
       "message": "Should it be documented in the API that RMM must use the whole shared buffer, or at least a page? Otherwise this assert seems implementation specific because we only require that the buffer fits somewhere within the shared buffer.",
       "revId": "d5bef65495efa31798013cd73781728cfc9766f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30174b21_1511e602",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdv3/rdv3_plat_attest_token.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-13T11:11:30Z",
+      "side": 1,
+      "message": "Indeed, it would be implementation specific. I was a bit hesitant to make it part of specification as I thought would make the API a bit inflexible. \n\nI think the platform layer in TF-A can rely on implementation specific of RMM to optimize the flow. The expectation is that if the implementation detail in TF-RMM change (unlikely), then the assert here will flag to the platform owner to make appropriate changes.\n\nIf the platform expects to run with different RMM implementations, then it would need to handle all the cases for multi-hunk retrieval.",
+      "parentUuid": "e90a2f08_b75caab6",
+      "revId": "d5bef65495efa31798013cd73781728cfc9766f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
