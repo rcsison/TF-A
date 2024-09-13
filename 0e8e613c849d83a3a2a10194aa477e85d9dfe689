@@ -22,6 +22,30 @@
       },
       "revId": "0e8e613c849d83a3a2a10194aa477e85d9dfe689",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84aa5a9_4c974321",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-13T19:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f44832a9_f72ae092",
+      "range": {
+        "startLine": 1541,
+        "startChar": 19,
+        "endLine": 1541,
+        "endChar": 35
+      },
+      "revId": "0e8e613c849d83a3a2a10194aa477e85d9dfe689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
