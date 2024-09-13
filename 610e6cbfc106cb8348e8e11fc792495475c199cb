@@ -16,6 +16,23 @@
       "message": "The CNTFRQ register not being populated is not the reason for the missing delay timer support, we just simply don\u0027t enable it atm.\nCNTFRQ is then more a prerequisite for that.\nSo can you reword it like:\nThe rpi3 platform does not provide a working delay_timer at the moment. This must change in ...\nThen mention the *requirement* of populating CNTFRQ.",
       "revId": "610e6cbfc106cb8348e8e11fc792495475c199cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43cdc071_d27155d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-13T15:37:06Z",
+      "side": 1,
+      "message": "oh also, can you make the lines in the commit message longer? Looks a bit odd to not use the 72 characters.",
+      "revId": "610e6cbfc106cb8348e8e11fc792495475c199cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
