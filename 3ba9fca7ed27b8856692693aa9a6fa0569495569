@@ -16,6 +16,23 @@
       "message": "LGTM, and apologies for the churn!",
       "revId": "3ba9fca7ed27b8856692693aa9a6fa0569495569",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52be7f1f_bb02d8d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-13T14:04:28Z",
+      "side": 1,
+      "message": "Propagating Verified+1 from the top patch.",
+      "revId": "3ba9fca7ed27b8856692693aa9a6fa0569495569",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
