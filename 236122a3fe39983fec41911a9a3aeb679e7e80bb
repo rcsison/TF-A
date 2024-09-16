@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb98b78_a0f0d20e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-16T09:47:49Z",
+      "side": 1,
+      "message": "LGTM.\nOnce CI results are positive, will add my vote here.",
+      "revId": "236122a3fe39983fec41911a9a3aeb679e7e80bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
