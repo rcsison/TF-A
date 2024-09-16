@@ -16,6 +16,23 @@
       "message": "Apply Verified+1 vote from top patch",
       "revId": "03020b6688b459da84bdb2a3fb58c99916bfd7f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5fff61_a30a4e4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-16T08:33:52Z",
+      "side": 1,
+      "message": "Upgrading Maxime\u0027s CR+1 to CoR+1\nLGTM!",
+      "revId": "03020b6688b459da84bdb2a3fb58c99916bfd7f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
