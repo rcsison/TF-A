@@ -1,4 +1,22 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307cfe5f_eafcbc5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-16T07:29:36Z",
+      "side": 1,
+      "message": "Hi can you please check the qemu+rme build?\nIt\u0027s failing in the TF-A CI today. Thanks.\nhttps://ci.trustedfirmware.org/job/tf-a-builder/4223291/console\nhttps://ci.trustedfirmware.org/job/tf-a-builder/4231032/console",
+      "revId": "42cf602662d70ae4bd0c21a2d831e5d97c19a7b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
