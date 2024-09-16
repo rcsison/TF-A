@@ -11,6 +11,7 @@ packages = [
 
 [tool.poetry.scripts]
 memory = "memory.memmap:main"
+mapsummary = "memory.mapsummary:main"
 
 [tool.poetry.dependencies]
 python = "^3.8"
