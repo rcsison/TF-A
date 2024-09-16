@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "635e416c_ffe307f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T11:29:57Z",
+      "side": 1,
+      "message": "still reviewing.",
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de0dea3_0b5d6d40",
@@ -135,6 +152,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab7d8a8_8987a49a",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T11:29:57Z",
+      "side": 1,
+      "message": "gave some some suggestions for name in comment above.",
+      "parentUuid": "d8bfe6d9_6db0bb3b",
+      "range": {
+        "startLine": 379,
+        "startChar": 33,
+        "endLine": 379,
+        "endChar": 37
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4e1ded_c97169e3",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T11:29:57Z",
+      "side": 1,
+      "message": "Since these platform APIs are going to be optional for platform which will implement EL3_SIGN feature, it would be useful to have the `el3_sign` prefix in the name I think.\n\nSuggest these names -\n\n`plat_rmmd_el3_sign_get_rak_pub()`\n`plat_rmmd_el3_sign_push_req()`\n`plat_rmmd_el3_sign_pull_resp()`",
+      "parentUuid": "9578d6fe_9b37e3cf",
+      "range": {
+        "startLine": 379,
+        "startChar": 21,
+        "endLine": 379,
+        "endChar": 25
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "188b3ad1_e81e07e0",
@@ -183,6 +248,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0c96f3c_47534f3f",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T11:29:57Z",
+      "side": 1,
+      "message": "Not related to this patch but there is a naming mismatch in SMC names between RMM and TF-A. It seems TF-A drops the SMC_ prefix. So suggest the following names :\n\n```\nRMM_EL3_FEATURES\nRMM_EL3_FEAT_REG_0_IDX\n```\n\nThere are several ways to write macros for bit fields. Given there is no MASK() macro in TFA, one could construct the mask directly (this is not a strong opinion, I am more focusing on the name).\n\n```\n/* Bit 0 of FEAT_REG_0 */\n/* 1 - the feature is present in EL3 , 0 - the feature is absent */\nRMM_EL3_FEAT_REG_0_EL3_SIGN_MASK      0x1\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 50
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd9071e7_24f8f44f",
         "filename": "include/services/rmmd_svc.h",
         "patchSetId": 3
@@ -206,6 +294,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b45dd59_d6fc245f",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T11:29:57Z",
+      "side": 1,
+      "message": "Suggest: `RMM_EL3_SIGN_TOKEN`.\n\nGave an equivalent comment on RMM patch here : https://review.trustedfirmware.org/c/TF-RMM/tf-rmm/+/30983",
+      "parentUuid": "fd9071e7_24f8f44f",
+      "range": {
+        "startLine": 146,
+        "startChar": 8,
+        "endLine": 146,
+        "endChar": 33
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511e81e9_0e8d9f61",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T11:29:57Z",
+      "side": 1,
+      "message": "this will need to be 4 now since another update has been done to EL3-RMM interface.",
+      "range": {
+        "startLine": 172,
+        "startChar": 37,
+        "endLine": 172,
+        "endChar": 38
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe55d8e3_6539bb26",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T11:29:57Z",
+      "side": 1,
+      "message": "`RMMD_ENABLE_EL3_SIGN` could be the name of flag.",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 25
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94f443c5_f57683ad",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -217,6 +375,30 @@
       "writtenOn": "2024-09-05T13:27:58Z",
       "side": 1,
       "message": "might replace with NVIDIA coypright.",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 78
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b3207b_6d840f2d",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T11:29:57Z",
+      "side": 1,
+      "message": "The convention in TF-A is to use standard copyright text, so this is fine.",
+      "parentUuid": "94f443c5_f57683ad",
       "range": {
         "startLine": 2,
         "startChar": 2,
