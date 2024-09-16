@@ -1,0 +1,11 @@
+Verified+1: Soby Mathew <soby.mathew@arm.com>
+Maintainer-Review+1: Soby Mathew <soby.mathew@arm.com>
+Code-Owner-Review+1: Jens Wiklander <jens.wiklander@linaro.org>
+Code-Review+1: Soby Mathew <soby.mathew@arm.com>
+Allow-CI+2: Olivier Deprez <olivier.deprez@arm.com>
+Submitted-by: Soby Mathew <soby.mathew@arm.com>
+Submitted-at: Mon, 16 Sep 2024 11:11:11 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/30289
+Comments-Total: 16
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
