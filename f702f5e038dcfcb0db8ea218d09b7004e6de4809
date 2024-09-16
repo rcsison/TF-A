@@ -364,6 +364,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "481351ae_a8259718",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "The file name can be fvp_attest_el3_sign.c",
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94f443c5_f57683ad",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -493,6 +510,30 @@
       "side": 1,
       "message": "_s suffix is not used in tf-a",
       "parentUuid": "0e7d79ff_8d474187",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fcb6570_ed62a71b",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "The name can be `el3_sign_token_request`",
+      "parentUuid": "57dc20fa_9e8e9ec4",
       "range": {
         "startLine": 23,
         "startChar": 7,
@@ -648,6 +689,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c8a04da_98267e87",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "ACK to having `sig_alg` as the name. `sig_alg` needs to be an macro independent of PSA crypto. Suggest to use this macro https://trustedfirmware-a.readthedocs.io/en/latest/components/rmm-el3-comms-spec.html#supported-ecc-curves\n\nsee below comments on adding `hash_alg`",
+      "parentUuid": "0db1a1af_6c22c973",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c084fd6_c7c570ff",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -688,6 +753,53 @@
         "startChar": 21,
         "endLine": 26,
         "endChar": 31
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9315be7_cac37130",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "ack, this field should not be modified by HES/EL3. This is for RMM purpose.",
+      "parentUuid": "4ab97a36_c56ea196",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82435d7b_7519afb4",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "This field can be `hash_alg`, which mandate the hash length.\n\nFor ECC signing like EC384, then hash algo must correspond to SHA324. In future, if EL3 were to support RSA sign, then hash algo can be any valid SHA.",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 27
       },
       "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -742,6 +854,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e208651c_afec1aec",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "nit: A macro can be used here with the comment saying the max length expected is length corresponding to SHA512",
+      "range": {
+        "startLine": 28,
+        "startChar": 29,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7242ec16_820821ae",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -753,6 +888,24 @@
       "writtenOn": "2024-09-04T21:37:09Z",
       "side": 1,
       "message": "hes_sign_response_s",
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca02b6f9_be32dc46",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "To keep inline with other names suggest `el3_sign_token_response`",
+      "parentUuid": "7242ec16_820821ae",
       "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -854,6 +1007,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "664debc9_00163823",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "as we discussed, since the RMM spec allows RSA3K or RSA4K as algorithms, might keep the size as 512.\n\nNeed a macro for this number with a comment saying that max size of signature expected in 512 bytes.",
+      "parentUuid": "735f84da_5896c4a3",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5c90e69_0e7e1fa5",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -925,6 +1102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f3b1092_37629da2",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "Would be good have the  proper public counter part of the EC8384 private key as in future we could have tests which may do validations. \n\nThe name of array can be `sample_pub_rak_ec384`. Also add a comment that this is the public counter part of the private key hardcoded in FVP.",
+      "parentUuid": "2f7daa4e_e2c45ab4",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af44cf15_27c2772f",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -959,6 +1160,138 @@
       "writtenOn": "2024-09-09T14:56:04Z",
       "side": 1,
       "message": "nit: extra blank line",
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe8733c_69da4fc7",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "EAGAIN",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89d6533_c78b697d",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "need a macro for this length. \n\nNeed to check that `sign_alg` is EC384. In which case the `hash_alg` should also SHA384.\n\nIn fact we need a query to find the Supported signing algo in EL3. See the associated EL3-RMM interface suggestion.",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27da4255_3a8c43b5",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "\u003e hes_req.rec_granule \u003d\u003d 0x0\n\nIs this something that need to be checked by EL3? I assumed this is a passthrough field for EL3/HES and can only be interpreted by RMM.",
+      "range": {
+        "startLine": 86,
+        "startChar": 31,
+        "endLine": 86,
+        "endChar": 57
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4fee4f_750088ae",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "being pedantic here, this variable update has to be atomic to make it thread safe. \n\nCould use a atomic count.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1535fb_9c856f54",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "this check has to be atomic to make it thread safe.",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d91b5e8_761ea72f",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "Add a note here:\n```\n/* Reuse the same sample_pub_rak_ec384 as the sign. TODO: add proper signing operation here if required for tests */\n```",
       "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -1130,6 +1463,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f68cfea_66094471",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "Since the pub_key is needed for GET_REALM_KEY_PUBLIC interface, reusing the key as sign is probably OK. Just need bold headlines that this is not the real operation expected. I have given a TODO comment as suggestion above. Could add a TODO again here as well.",
+      "parentUuid": "6d71615e_7a0917e5",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 7
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b28b880a_5eacfffd",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -1210,6 +1567,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b736ebe_ac6982e5",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "Yes, Tamas could be right. it seems copyright header is of different stds in different files. If the word \"Contributors\" is there , it kind of encompasses partners. Need to take advise of other TF-A folks.",
+      "parentUuid": "cf59511f_f787f63b",
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5abf664b_4f750441",
         "filename": "services/std_svc/rmmd/rmmd_attest.c",
         "patchSetId": 3
@@ -1221,6 +1596,30 @@
       "writtenOn": "2024-09-05T13:27:58Z",
       "side": 1,
       "message": "RMM_ATTEST_SIGN_REQ_OP\nRMM_ATTEST_SIGN_RESP_OP\nRMM_ATTEST_GET_REALM_PUB_KEY_OP",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd82969_a0aa5eac",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "RMM_EL3_SIGN_PUSH_REQUEST_OP\nRMM_EL3_SIGN_PULL_RESPONSE_OP\nRMM_EL3_SIGN_GET_REAL_PUB_KEY_OP\n\n\nAnd we need one more OP (This can be added in future as well - not strictly needed for this version)\n\nRMM_EL3_SIGN_GET_SUPPORT_SIGN_ALG\n\nThis returns a bit field of supported signature algorithms. \n\nCurrently only EC384 need to be support with bit at bit [0]. This corresponds to sig_id of 0 of EC384.",
+      "parentUuid": "5abf664b_4f750441",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -1250,6 +1649,86 @@
         "endLine": 160,
         "endChar": 39
       },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4ab5ee_b83eb87e",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "this can be the defined struct type here.",
+      "range": {
+        "startLine": 172,
+        "startChar": 52,
+        "endLine": 172,
+        "endChar": 58
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d87612_ff34d011",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "need to convert err to RMM_EL3 std error.",
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7dcb1a5_cd44a796",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "can be defined struct type here.",
+      "range": {
+        "startLine": 191,
+        "startChar": 53,
+        "endLine": 191,
+        "endChar": 59
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023f652d_ec851026",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "need to convert err to RMM_EL3 std error.",
       "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -1342,6 +1821,53 @@
         "startChar": 6,
         "endLine": 500,
         "endChar": 28
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffd42a8_95d5a296",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "indeed, the RMM-EL3 ifc is a limited FID space. In fact I have suggested adding a query for supported signing alg from EL3 as well, so we could add  more OPs to EL3_SIGN feature without affect adjacent FIDs.",
+      "parentUuid": "50297494_7f1fa656",
+      "range": {
+        "startLine": 500,
+        "startChar": 6,
+        "endLine": 500,
+        "endChar": 28
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c1379b_89514c0c",
+        "filename": "services/std_svc/rmmd/rmmd_private.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:10:56Z",
+      "side": 1,
+      "message": "rmmd_attest_el3_sign()",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 35
       },
       "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
