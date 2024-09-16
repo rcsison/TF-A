@@ -52,6 +52,24 @@
       "parentUuid": "0b901867_4caef457",
       "revId": "42cf602662d70ae4bd0c21a2d831e5d97c19a7b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d085a8_33dc8922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001039
+      },
+      "writtenOn": "2024-09-16T08:39:24Z",
+      "side": 1,
+      "message": "Yes, this fix is ready to be merged",
+      "parentUuid": "84986012_a5e8c9cc",
+      "revId": "42cf602662d70ae4bd0c21a2d831e5d97c19a7b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
