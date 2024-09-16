@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "27af5b34_9ce3338e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-16T16:30:53Z",
+      "side": 1,
+      "message": "Yes, but the call to generic_delay_timer_init(0) is the main feature of your patch. Just setting CNTFRQ_EL0 on its own wouldn\u0027t change anything, it\u0027s just a prerequisite for the delay timer.\nYou wording suggests otherwise, but it\u0027s actually the missing call to the init function that prevented the usage of the delay timer so far.",
+      "parentUuid": "8dd9ba7f_6e236081",
+      "revId": "610e6cbfc106cb8348e8e11fc792495475c199cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "43cdc071_d27155d9",
