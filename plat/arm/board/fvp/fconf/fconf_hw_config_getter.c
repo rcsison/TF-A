@@ -19,12 +19,22 @@ struct hw_topology_t soc_topology;
 struct uart_serial_config_t uart_serial_config;
 struct cpu_timer_t cpu_timer;
 struct ns_dram_layout dram_layout;
+struct pci_props_t pci_props;
 
 /*
  * Each NS DRAM bank entry is 'reg' node property which is
  * a sequence of (address, length) pairs of 32-bit values.
  */
 #define DRAM_ENTRY_SIZE		(4UL * sizeof(uint32_t))
+
+/*
+ * Each PCIe IO range entry is a 'range' node property which is
+ * a sequence of (bus address, CPU physical, size) values.
+ */
+#define PCIE_RANGE_BUS_CELLS	(3UL)
+#define PCIE_RANGE_CPU_CELLS	(2UL)
+#define PCIE_RANGE_SIZE_CELLS	(2UL)
+#define PCIE_RANGE_ENTRY_SIZE	(7UL * sizeof(uint32_t))
 
 CASSERT(ARM_DRAM_NUM_BANKS == 2UL, ARM_DRAM_NUM_BANKS_mismatch);
 
@@ -352,8 +362,65 @@ int fconf_populate_dram_layout(uintptr_t config)
 	return 0;
 }
 
+int fconf_populate_pci_props(uintptr_t config)
+{
+	const uint32_t *reg, *ranges;
+	int node, len;
+
+	/* Necessary to work with libfdt APIs */
+	const void *hw_config_dtb = (const void *)config;
+
+	int err;
+
+	/* Find 'memory' node */
+	node = fdt_node_offset_by_prop_value(hw_config_dtb, -1, "device_type",
+					     "pci", sizeof("pci"));
+	if (node < 0) {
+		WARN("FCONF: Unable to locate 'pci' node\n");
+		return node;
+	}
+
+	reg = fdt_getprop(hw_config_dtb, node, "reg", &len);
+	if (reg == NULL) {
+		ERROR("FCONF failed to read 'reg' property\n");
+		return len;
+	}
+
+	err = fdt_get_reg_props_by_index(hw_config_dtb, node, 0,
+					 &pci_props.ecam_base,
+					 (size_t *)&pci_props.size);
+	if (err < 0) {
+		ERROR("FCONF: Failed to read 'reg' property of 'pci' node\n");
+		return err;
+	}
+
+	ranges = fdt_getprop(hw_config_dtb, node, "ranges", &len);
+	if (reg == NULL) {
+		ERROR("FCONF failed to read 'ranges' property\n");
+		return len;
+	}
+
+	pci_props.num_iocoh_ranges = len / PCIE_RANGE_ENTRY_SIZE;
+
+	for (unsigned long i = 0; i < pci_props.num_iocoh_ranges; i++) {
+		const unsigned int addr_offset = PCIE_RANGE_BUS_CELLS;
+		const unsigned int size_offset = PCIE_RANGE_BUS_CELLS +
+						 PCIE_RANGE_CPU_CELLS;
+
+		pci_props.iocoh_ranges[i].base =
+			(((uint64_t)fdt32_to_cpu(ranges[addr_offset])) << 32) |
+			(((uint64_t)fdt32_to_cpu(ranges[addr_offset + 1])));
+		pci_props.iocoh_ranges[i].size =
+			(((uint64_t)fdt32_to_cpu(ranges[size_offset])) << 32) |
+			((uint64_t)fdt32_to_cpu(ranges[size_offset + 1]));
+	}
+
+	return 0;
+}
+
 FCONF_REGISTER_POPULATOR(HW_CONFIG, gicv3_config, fconf_populate_gicv3_config);
 FCONF_REGISTER_POPULATOR(HW_CONFIG, topology, fconf_populate_topology);
 FCONF_REGISTER_POPULATOR(HW_CONFIG, uart_config, fconf_populate_uart_config);
 FCONF_REGISTER_POPULATOR(HW_CONFIG, cpu_timer, fconf_populate_cpu_timer);
 FCONF_REGISTER_POPULATOR(HW_CONFIG, dram_layout, fconf_populate_dram_layout);
+FCONF_REGISTER_POPULATOR(HW_CONFIG, pci_props, fconf_populate_pci_props);
