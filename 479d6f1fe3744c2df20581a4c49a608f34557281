@@ -51,6 +51,24 @@
       "parentUuid": "29522a60_7ee7f390",
       "revId": "479d6f1fe3744c2df20581a4c49a608f34557281",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba0f1a1_a0e621f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-16T13:00:34Z",
+      "side": 1,
+      "message": "But CNTFRQ_EL0 is only writable from the highest implemented EL, so no one except BL31 could have changed that value, not the non-secure OS, and not the DLME. And since every platform needs to have that register populated before entering non-secure, I think it\u0027s a unneeded NO-OP and should not be in the code.",
+      "parentUuid": "bd245b49_47484d74",
+      "revId": "479d6f1fe3744c2df20581a4c49a608f34557281",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
