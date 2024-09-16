@@ -16,6 +16,121 @@
       "message": "I have implemented Harrison\u0027s suggestions in patch set 4.",
       "revId": "f0ea687b09713c6f8e20e05dfbddfadc4dbaa5cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd567a20_6008d792",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-16T20:47:16Z",
+      "side": 1,
+      "message": "I think it is used always now right?",
+      "range": {
+        "startLine": 441,
+        "startChar": 22,
+        "endLine": 441,
+        "endChar": 31
+      },
+      "revId": "f0ea687b09713c6f8e20e05dfbddfadc4dbaa5cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3db31f_8502b430",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-16T20:47:16Z",
+      "side": 1,
+      "message": "Does ``rc`` need to be set to ``CRYPTO_ERR_DECRYPTION`` in every error case? Can\u0027t we rely on the default value set at line 442? Similarly, this applies to all instances where it is set to ``CRYPTO_ERR_DECRYPTION`` below.",
+      "range": {
+        "startLine": 457,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 29
+      },
+      "revId": "f0ea687b09713c6f8e20e05dfbddfadc4dbaa5cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9cc912_8ea90df4",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-16T20:47:16Z",
+      "side": 1,
+      "message": "``output_length`` indicates how many bytes were actually decrypted, regardless of the input size provided by ``dec_len``. Therefore, I believe it’s better to use ``output_length`` here instead of ``dec_len`` to ensure feeding proper decrypted length value to the memcpy. Though mostly both are same.",
+      "range": {
+        "startLine": 477,
+        "startChar": 18,
+        "endLine": 477,
+        "endChar": 25
+      },
+      "revId": "f0ea687b09713c6f8e20e05dfbddfadc4dbaa5cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968ef325_03448a75",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-16T20:47:16Z",
+      "side": 1,
+      "message": "and reflect here also ``pt +\u003d output_length``",
+      "range": {
+        "startLine": 478,
+        "startChar": 2,
+        "endLine": 478,
+        "endChar": 16
+      },
+      "revId": "f0ea687b09713c6f8e20e05dfbddfadc4dbaa5cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f16a2f7_7a066e77",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-16T20:47:16Z",
+      "side": 1,
+      "message": "This else is not needed.",
+      "range": {
+        "startLine": 487,
+        "startChar": 3,
+        "endLine": 491,
+        "endChar": 0
+      },
+      "revId": "f0ea687b09713c6f8e20e05dfbddfadc4dbaa5cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
