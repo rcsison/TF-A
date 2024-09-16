@@ -1258,6 +1258,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be350dc7_091a7fa5",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-16T14:52:12Z",
+      "side": 1,
+      "message": "I just realized that the platform APIs are called with a global spin lock. So the non atomic update is fine.\n\nWould this global spin_lock be a bottleneck for EL3_SIGN request and response to HES ?",
+      "parentUuid": "5a4fee4f_750088ae",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf1535fb_9c856f54",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
