@@ -15,6 +15,7 @@ import click
 from memory.elfparser import TfaElfParser
 from memory.image import Image
 from memory.mapparser import TfaMapParser
+from memory.mapsummary import MemapParser
 from memory.printer import TfaPrettyPrinter
 
 
@@ -182,6 +183,29 @@ def symbols(obj, no_elf_images: bool):
     }
 
     obj.printer.print_symbol_table(symbols, images.keys())
+
+
+@cli.command()
+@click.option("-o", "--old", type=click.Path(exists=True))
+@click.option("-d", "--depth", type=int, default=2)
+@click.option("-e", "--exclude-fill")
+@click.option(
+    "-t",
+    "--type",
+    type=click.Choice(MemapParser.export_formats, case_sensitive=False),
+    default="table",
+)
+@click.argument("file", type=click.Path(exists=True))
+def summary(file, old, depth, exclude_fill, type):
+    """Summarize the sizes of translation units within the resulting binary"""
+    memap = MemapParser()
+    if old is None:
+        old = "%s.old" % file
+    else:
+        old = old
+    if memap.parse(file, old, exclude_fill) is False:
+        exit(1)
+    memap.generate_output(type, depth)
 
 
 def main():
