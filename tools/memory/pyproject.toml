@@ -15,6 +15,7 @@ python = "^3.8.0"
 
 [tool.poetry.scripts]
 memory = "memory.memmap:main"
+mapsummary = "memory.mapsummary:main"
 
 [build-system]
 requires = ["poetry-core"]
