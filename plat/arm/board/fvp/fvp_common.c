@@ -42,6 +42,17 @@
 
 #define FVP_RMM_CONSOLE_COUNT		UL(1)
 
+/* Defines for RMM ECAM */
+#define FVP_RMM_ECAM_BASE		UL(0x40000000)
+#define FVP_RMM_ECAM_SEGMENT		UL(0x0)
+#define FVP_RMM_ECAM_BDF		UL(0x0)
+
+/*  */
+#define FVP_RMM_PCIE_REGION_BASE	UL(0x50000000)
+#define FVP_RMM_PCIE_REGION_SIZE	UL(0x800000)
+
+#define FVP_RMM_ECAM_COUNT		UL(1)
+
 /*******************************************************************************
  * arm_config holds the characteristics of the differences between the three FVP
  * platforms (Base, A53_A57 & Foundation). It will be populated during cold boot
@@ -577,9 +588,13 @@ size_t plat_rmmd_get_el3_rmm_shared_mem(uintptr_t *shared)
 
 int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 {
-	uint64_t checksum, num_banks, num_consoles;
+	uint64_t checksum, num_banks, num_consoles, num_pci_root_buses;
+	uint64_t num_iocoh_ranges, num_fcoh_ranges;
 	struct ns_dram_bank *bank_ptr;
 	struct console_info *console_ptr;
+	struct pci_root_bus_info *pci_root_bus_ptr;
+	struct io_range_info *range_iocoh_ptr;
+	struct io_range_info *range_fcoh_ptr;
 
 	assert(manifest != NULL);
 
@@ -590,71 +605,126 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	/* Set number of consoles */
 	num_consoles = FVP_RMM_CONSOLE_COUNT;
 
+	/* Set number of ECAMs */
+	num_pci_root_buses = FVP_RMM_ECAM_COUNT;
+
+	/* Set number of IO ranges */
+	num_iocoh_ranges = 1;
+	num_fcoh_ranges = 0;
+
 	manifest->version = RMMD_MANIFEST_VERSION;
 	manifest->padding = 0U; /* RES0 */
 	manifest->plat_data = (uintptr_t)NULL;
 	manifest->plat_dram.num_banks = num_banks;
 	manifest->plat_console.num_consoles = num_consoles;
+	manifest->plat_pci_root_bus.num_pci_root_buses = num_pci_root_buses;
+	manifest->plat_io_range_list[RMM_IO_RANGE_IO_COHERENT].num_ranges = num_iocoh_ranges;
+	manifest->plat_io_range_list[RMM_IO_RANGE_FULLY_COHERENT].num_ranges = num_fcoh_ranges;
 
 	/*
 	 * Boot Manifest structure illustration, with two dram banks and
 	 * a single console.
 	 *
-	 * +----------------------------------------+
-	 * | offset |     field      |    comment   |
-	 * +--------+----------------+--------------+
-	 * |   0    |    version     |  0x00000003  |
-	 * +--------+----------------+--------------+
-	 * |   4    |    padding     |  0x00000000  |
-	 * +--------+----------------+--------------+
-	 * |   8    |   plat_data    |     NULL     |
-	 * +--------+----------------+--------------+
-	 * |   16   |   num_banks    |              |
-	 * +--------+----------------+              |
-	 * |   24   |     banks      |   plat_dram  |
-	 * +--------+----------------+              |
-	 * |   32   |    checksum    |              |
-	 * +--------+----------------+--------------+
-	 * |   40   |  num_consoles  |              |
-	 * +--------+----------------+              |
-	 * |   48   |    consoles    | plat_console |
-	 * +--------+----------------+              |
-	 * |   56   |    checksum    |              |
-	 * +--------+----------------+--------------+
-	 * |   64   |     base 0     |              |
-	 * +--------+----------------+    bank[0]   |
-	 * |   72   |     size 0     |              |
-	 * +--------+----------------+--------------+
-	 * |   80   |     base 1     |              |
-	 * +--------+----------------+    bank[1]   |
-	 * |   88   |     size 1     |              |
-	 * +--------+----------------+--------------+
-	 * |   96   |     base       |              |
-	 * +--------+----------------+              |
-	 * |   104  |   map_pages    |              |
-	 * +--------+----------------+              |
-	 * |   112  |     name       |              |
-	 * +--------+----------------+  consoles[0] |
-	 * |   120  |   clk_in_hz    |              |
-	 * +--------+----------------+              |
-	 * |   128  |   baud_rate    |              |
-	 * +--------+----------------+              |
-	 * |   136  |     flags      |              |
-	 * +--------+----------------+--------------+
+	 * +-------------------------------------------------------+
+	 * | offset |        field         |    comment            |
+	 * +--------+----------------------+-----------------------+
+	 * |   0    |       version        |      0x00000003       |
+	 * +--------+----------------------+-----------------------+
+	 * |   4    |       padding        |      0x00000000       |
+	 * +--------+----------------------+-----------------------+
+	 * |   8    |      plat_data       |          NULL         |
+	 * +--------+----------------------+-----------------------+
+	 * |   16   |      num_banks       |                       |
+	 * +--------+----------------------+                       |
+	 * |   24   |        banks         |       plat_dram       |
+	 * +--------+----------------------+                       |
+	 * |   32   |       checksum       |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   40   |     num_consoles     |                       |
+	 * +--------+----------------------+                       |
+	 * |   48   |       consoles       |     plat_console      |
+	 * +--------+----------------------+                       |
+	 * |   56   |       checksum       |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   64   |  num_pci_root_buses  |                       |
+	 * +--------+----------------------+                       |
+	 * |   72   |    pci_root_buses    |   plat_pci_root_bus   |
+	 * +--------+----------------------+                       |
+	 * |   80   |       checksum       |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   88   |      num_ranges      |                       |
+	 * +--------+----------------------+                       |
+	 * |   96   |        ranges        | plat_io_range_list[0] |
+	 * +--------+----------------------+                       |
+	 * |   104  |       checksum       |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   112  |      num_ranges      |                       |
+	 * +--------+----------------------+                       |
+	 * |   120  |        ranges        | plat_io_range_list[1] |
+	 * +--------+----------------------+                       |
+	 * |   128  |       checksum       |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   136  |        base 0        |                       |
+	 * +--------+----------------------+        bank[0]        |
+	 * |   144  |        size 0        |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   152  |        base 1        |                       |
+	 * +--------+----------------------+        bank[1]        |
+	 * |   160  |        size 1        |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   168  |        base          |                       |
+	 * +--------+----------------------+                       |
+	 * |   176  |      map_pages       |                       |
+	 * +--------+----------------------+                       |
+	 * |   184  |        name          |                       |
+	 * +--------+----------------------+      consoles[0]      |
+	 * |   192  |      clk_in_hz       |                       |
+	 * +--------+----------------------+                       |
+	 * |   200  |      baud_rate       |                       |
+	 * +--------+----------------------+                       |
+	 * |   208  |        flags         |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   216  |      ecam_base       |                       |
+	 * +--------+----------------------+                       |
+	 * |   224  |        smmu          |                       |
+	 * +--------+----------------------+    pci_root_bus[0]    |
+	 * |   232  |       segment        |                       |
+	 * +--------+----------------------+                       |
+	 * |   240  |        bus           |                       |
+	 * +--------+----------------------+-----------------------+
+	 * |   248  |        base          |                       |
+	 * +--------+----------------------+       range[0]        |
+	 * |   256  |        size          |                       |
+	 * +--------+----------------------+-----------------------+
 	 */
 
 	bank_ptr = (struct ns_dram_bank *)
 			(((uintptr_t)manifest) + sizeof(*manifest));
 	console_ptr = (struct console_info *)
 			((uintptr_t)bank_ptr + (num_banks * sizeof(*bank_ptr)));
+	pci_root_bus_ptr = (struct pci_root_bus_info *)
+			((uintptr_t)console_ptr + (num_consoles * sizeof(*console_ptr)));
+	range_iocoh_ptr = (struct io_range_info *)
+			((uintptr_t)pci_root_bus_ptr + (num_pci_root_buses * sizeof(*pci_root_bus_ptr)));
+	range_fcoh_ptr = (struct io_range_info *)
+			((uintptr_t)range_iocoh_ptr + (num_pci_root_buses * sizeof(*range_iocoh_ptr)));
 
 	manifest->plat_dram.banks = bank_ptr;
 	manifest->plat_console.consoles = console_ptr;
+	manifest->plat_pci_root_bus.pci_root_buses = pci_root_bus_ptr;
+	manifest->plat_io_range_list[RMM_IO_RANGE_IO_COHERENT].ranges = range_iocoh_ptr;
+	manifest->plat_io_range_list[RMM_IO_RANGE_FULLY_COHERENT].ranges = range_fcoh_ptr;
 
 	/* Ensure the manifest is not larger than the shared buffer */
-	assert((sizeof(struct rmm_manifest) +
+	assert(((sizeof(struct rmm_manifest)) +
 		(sizeof(struct console_info) * manifest->plat_console.num_consoles) +
-		(sizeof(struct ns_dram_bank) * manifest->plat_dram.num_banks)) <= ARM_EL3_RMM_SHARED_SIZE);
+		(sizeof(struct ns_dram_bank) * manifest->plat_dram.num_banks) +
+		(sizeof(struct pci_root_bus_info) * manifest->plat_pci_root_bus.num_pci_root_buses) +
+		(sizeof(struct io_range_info) *
+		 manifest->plat_io_range_list[RMM_IO_RANGE_IO_COHERENT].num_ranges) +
+		(sizeof(struct io_range_info) *
+		 manifest->plat_io_range_list[RMM_IO_RANGE_FULLY_COHERENT].num_ranges)) <=
+	       ARM_EL3_RMM_SHARED_SIZE);
 
 	/* Calculate checksum of plat_dram structure */
 	checksum = num_banks + (uint64_t)bank_ptr;
@@ -693,6 +763,39 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 
 	/* Checksum must be 0 */
 	manifest->plat_console.checksum = ~checksum + 1UL;
+
+	/* Calculate the checksum of the plat_pci_root_buses structure */
+	checksum = num_pci_root_buses + (uint64_t)pci_root_bus_ptr;
+
+	/* Zero out the pcie segment info struct */
+	memset((void *)pci_root_bus_ptr, '\0', sizeof(struct pci_root_bus_info) * num_pci_root_buses);
+
+	pci_root_bus_ptr[0].ecam_base = FVP_RMM_ECAM_BASE;
+	pci_root_bus_ptr[0].bus = FVP_RMM_ECAM_BDF;
+	pci_root_bus_ptr[0].segment = FVP_RMM_ECAM_SEGMENT;
+
+	/* Update checksum */
+	checksum += pci_root_bus_ptr[0].ecam_base +
+		pci_root_bus_ptr[0].bus +
+		pci_root_bus_ptr[0].segment;
+
+	/* Checksum must be 0 */
+	manifest->plat_pci_root_bus.checksum = ~checksum + 1UL;
+
+	/* Calculate the checksum of the plat_pci_root_buses structure */
+	checksum = num_iocoh_ranges + (uint64_t)range_iocoh_ptr;
+
+	/* Zero out the pcie segment info struct */
+	memset((void *)range_iocoh_ptr, '\0', sizeof(struct io_range_info) * num_iocoh_ranges);
+
+	range_iocoh_ptr[0].base = FVP_RMM_PCIE_REGION_BASE;
+	range_iocoh_ptr[0].size = FVP_RMM_PCIE_REGION_SIZE;
+
+	/* Update checksum */
+	checksum += range_iocoh_ptr[0].base + range_iocoh_ptr[0].size;
+
+	/* Checksum must be 0 */
+	manifest->plat_io_range_list[RMM_IO_RANGE_IO_COHERENT].checksum = ~checksum + 1UL;
 
 	return 0;
 }
