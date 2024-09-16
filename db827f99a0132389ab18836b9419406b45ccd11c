@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e768aa47_f2bcf5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2024-09-16T05:40:12Z",
+      "side": 1,
+      "message": "Only QEMU RME test case failed. Failure does not relate to the change",
+      "revId": "db827f99a0132389ab18836b9419406b45ccd11c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
