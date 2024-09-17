@@ -16,6 +16,23 @@
       "message": "Thanks all for the review comments. I have updated the commit description to resolve the confusion (thanks Manish Badarkhe for providing the amended description).",
       "revId": "3b5eca9e7a96f7a6f3c764fb981a3b2bfe67e514",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc64b6d_40e86382",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T09:19:39Z",
+      "side": 1,
+      "message": "Upgrading Harrison\u0027s vote to CoR+1.",
+      "revId": "3b5eca9e7a96f7a6f3c764fb981a3b2bfe67e514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
