@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52b2a0e_89ee9bd7",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T17:46:03Z",
+      "side": 1,
+      "message": "typo: public?",
+      "range": {
+        "startLine": 908,
+        "startChar": 59,
+        "endLine": 908,
+        "endChar": 65
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339ffee2_99eb5a49",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T17:46:03Z",
+      "side": 1,
+      "message": "typo: appended",
+      "range": {
+        "startLine": 926,
+        "startChar": 57,
+        "endLine": 926,
+        "endChar": 66
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cff1bc_29a8a0df",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T17:46:03Z",
+      "side": 1,
+      "message": "against",
+      "range": {
+        "startLine": 931,
+        "startChar": 62,
+        "endLine": 931,
+        "endChar": 68
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fce1e9d_c65eecc2",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T17:46:03Z",
+      "side": 1,
+      "message": "typo: tampering?",
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09606da_c83a59fc",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T17:46:03Z",
+      "side": 1,
+      "message": "Can we put this in glossary?",
+      "range": {
+        "startLine": 933,
+        "startChar": 6,
+        "endLine": 933,
+        "endChar": 33
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a661365_f9c4a909",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T17:46:03Z",
+      "side": 1,
+      "message": "tampering",
+      "range": {
+        "startLine": 935,
+        "startChar": 12,
+        "endLine": 935,
+        "endChar": 21
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f18bc15d_c229ce91",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T17:46:03Z",
+      "side": 1,
+      "message": "typo: against",
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdf1697_20394d52",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-17T17:46:03Z",
+      "side": 1,
+      "message": "nit: may be rephrase this as below-\n```\nDPE provides additional protection against unauthorized access by \nmalicious actors through the use of one-time context handles and the\nidentification of the client\u0027s target locality (location of the client).\n```",
+      "range": {
+        "startLine": 935,
+        "startChar": 42,
+        "endLine": 938,
+        "endChar": 13
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
