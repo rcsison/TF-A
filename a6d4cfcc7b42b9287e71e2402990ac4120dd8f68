@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc25b5a7_f17b7769",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T12:51:27Z",
+      "side": 1,
+      "message": "You could add a link to MbedTLS 3.6.1 release note:\nhttps://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.1\n\nAnd maybe a few words about this update, I guess it is not only to correct a compilation warning :-)",
+      "revId": "a6d4cfcc7b42b9287e71e2402990ac4120dd8f68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
