@@ -96,6 +96,46 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d52891f_4a053c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2024-09-17T11:18:48Z",
+      "side": 1,
+      "message": "Hi Andre, we have sorted the RAS issue/SPMM conflict for now. However there seems to be other CI issues(could be unrelated). Could you please take a look?",
+      "revId": "553a0a2119dc02805e36f60aaa77b2162ae8676e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b7fadc_4a9f542b",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdn2/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2024-09-17T11:18:48Z",
+      "side": 1,
+      "message": "We have disabled RAS as of now on Rd-N2. Could you please remove this and any other flags introduced for RAS from this patch?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "553a0a2119dc02805e36f60aaa77b2162ae8676e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093c1c61_03f0d9be",
