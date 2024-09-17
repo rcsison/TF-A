@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58471d63_49a8942e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "add\nthe first letter after the colon should not be an upper case letter",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f75665_2f1bf231",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "This scope does not exist (see changelog.yaml file). You may either add one there, replacing underscores with dashes, or use an already existing one like `debug` or `smccc`.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a620b17_c30986f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "Hi Tomas, thanks for your patch.\nI\u0027ve made several minor comments.\nCould you also rebase your patch on top of integration branch? Otherwise the CI may fail because TF-A is not aligned with tf-a-ci-scripts updates.",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0918e8c4_9d66e06e",
+        "filename": "include/lib/debug_reg_smc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "nit: you could remove one tab to align with previous defines. Same for next line",
+      "range": {
+        "startLine": 15,
+        "startChar": 36,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ef60a2_1fafa63c",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "In your commit message, you said that this enum should be shared with other SW parts that could call those SMCs. Wouldn\u0027t it be better to put that in a .h file?",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6cbbeef_3dc6bffd",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "enum debug_reg_id?\nsame for next function",
+      "range": {
+        "startLine": 105,
+        "startChar": 37,
+        "endLine": 105,
+        "endChar": 50
+      },
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e604b63d_e139e0e6",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "Prefer multi-line comment format:\n```\n\t/*\n\t * Cases where registers are not readable commented out but\n\t * kept in to keep track\n\t */\n```\nsame for next function",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6a80f5_defde351",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "Are all those registers available for Armv8.0? That\u0027s what I understand from you commit message, but just wanted to be sure, I haven\u0027t checked the Arm ARM.\n\nAnd do you plan to extend this list under FEAT_* flags?",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98e19fe_bed806a1",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T13:54:57Z",
+      "side": 1,
+      "message": "lots of tabs here :-)\nCould you align on opening parenthesis?",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
