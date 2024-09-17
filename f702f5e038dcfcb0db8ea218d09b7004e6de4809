@@ -1792,6 +1792,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f24723b1_824b91f1",
+        "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T10:14:37Z",
+      "side": 1,
+      "message": "Ack. The platform APIs need to aware that the global locks will be removed in future and the implementation would protection against multi threaded calls.\n\nCould add a TODO: \n```\nMake the global variable update thread safe. Currently the caller has a global\nspin_lock and hence it is not an issue but this spin_lock may be removed in \nfuture.\n```",
+      "parentUuid": "bdfec60c_de313a02",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 15
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf1535fb_9c856f54",
         "filename": "plat/arm/board/fvp/fvp_attest_hes.c",
         "patchSetId": 3
@@ -2452,6 +2476,30 @@
       "side": 1,
       "message": "not sure what benefit that provides. rmmd_attest.c can remain generic and not have deal with any types at this point ?",
       "parentUuid": "6b4ab5ee_b83eb87e",
+      "range": {
+        "startLine": 172,
+        "startChar": 52,
+        "endLine": 172,
+        "endChar": 58
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d403088_613614b1",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T10:14:37Z",
+      "side": 1,
+      "message": "Since RMMD is part of RMM-EL3 interface, it would need to deal with the types as part of the interface.\n\nWe are fixing the struct type for platform API, so if the type changes in future, we can enforce compatibility or incompatibility for the platform API from RMMD (generic layer).",
+      "parentUuid": "f1f511f2_f21d6686",
       "range": {
         "startLine": 172,
         "startChar": 52,
