@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d529c270_fbd6f8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-17T10:48:34Z",
+      "side": 1,
+      "message": "Looked over the ARM ARM bits (SCR_EL3 bit location, MMFR3 field location, sysreg encoding) and they match.",
+      "revId": "13e50342f4772b4f06d10e0ac183baf763350a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
