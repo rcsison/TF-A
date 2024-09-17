@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad03ee6_ba90652b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-17T12:54:49Z",
+      "side": 1,
+      "message": "Patch as a whole, LGTM.\n\nJust trying to understand this part:\n\"does this feature to be enabled for all the worlds? Usually new features will be enabled for non-secure world alone. This feature has been enabled for all.\nSo curious to know the details.",
+      "revId": "d49e25d33b99c6be6c9a6adace9827b709ae48be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a08e8c8_ff0f1c11",
+        "filename": "include/arch/aarch64/arch_features.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-17T12:54:49Z",
+      "side": 1,
+      "message": "nit: kindly update the feature to this list too.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "revId": "d49e25d33b99c6be6c9a6adace9827b709ae48be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
