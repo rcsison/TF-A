@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd23ac7_a23d5325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001087
+      },
+      "writtenOn": "2024-09-17T19:58:14Z",
+      "side": 1,
+      "message": "I\u0027ve rebased the change and checked, that CI runs successful locally.",
+      "revId": "1b2fb6adb53de652d3fe69984731a62da122e0da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
