@@ -2530,6 +2530,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80f6aabf_7d45b18b",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "where would you recommend putting the structure definitions? Rmmd_svc.h?\nI still dont get why you cannot do the RMMD checks regardless. You can typecast in the RMMD, do your checks and still pass the buffer pointer to the platform port anyway.",
+      "parentUuid": "0d403088_613614b1",
+      "range": {
+        "startLine": 172,
+        "startChar": 52,
+        "endLine": 172,
+        "endChar": 58
+      },
+      "revId": "f702f5e038dcfcb0db8ea218d09b7004e6de4809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5d87612_ff34d011",
         "filename": "services/std_svc/rmmd/rmmd_attest.c",
         "patchSetId": 3

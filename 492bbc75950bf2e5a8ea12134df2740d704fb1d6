@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9874d63d_718d1cba",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "features is 0.3, token sign is 0.4 right?",
+      "parentUuid": "0344a024_75ea6dcc",
+      "range": {
+        "startLine": 136,
+        "startChar": 38,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb21ac92_6d2a5844",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-17T16:06:55Z",
       "side": 1,
       "message": "nit: replace HES with EL3 service",
+      "range": {
+        "startLine": 144,
+        "startChar": 51,
+        "endLine": 144,
+        "endChar": 54
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3210d28c_ffa008eb",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb21ac92_6d2a5844",
       "range": {
         "startLine": 144,
         "startChar": 51,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3899a8_24023f3d",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "607d1e97_61d4316c",
+      "range": {
+        "startLine": 145,
+        "startChar": 29,
+        "endLine": 146,
+        "endChar": 30
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c5052d0_71c8c51a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-09-17T16:06:55Z",
       "side": 1,
       "message": "\"...to enable EL3 Token sign feature.\"",
+      "range": {
+        "startLine": 413,
+        "startChar": 14,
+        "endLine": 413,
+        "endChar": 65
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdec4809_6fc6078e",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c5052d0_71c8c51a",
       "range": {
         "startLine": 413,
         "startChar": 14,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5165a7_6ba8ae23",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab52051_7be32d59",
+      "range": {
+        "startLine": 2,
+        "startChar": 28,
+        "endLine": 2,
+        "endChar": 56
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28fe90a1_d0ff61a9",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-09-17T16:06:55Z",
       "side": 1,
       "message": "Remove `hes` from name.",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b91fe5_56ca9543",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "28fe90a1_d0ff61a9",
       "range": {
         "startLine": 41,
         "startChar": 37,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25729fc6_a3c680e1",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28a5a43d_ca298f4a",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec0e31e_9b2decde",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-09-17T16:06:55Z",
       "side": 1,
       "message": "this needs to check the buffer size as well\n\nif (*len \u003c 97) {\n\treturn -EINVAL;\n}",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2fb50c_5e1b0b19",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec0e31e_9b2decde",
       "range": {
         "startLine": 51,
         "startChar": 1,
@@ -221,6 +413,24 @@
       "writtenOn": "2024-09-17T16:06:55Z",
       "side": 1,
       "message": "add a TODO not about this function potentially having to handle multi-threaded calls in future when the spin_lock in RMMD is removed.",
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985f9646_73a48068",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T22:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6beb6a3c_47324cb8",
       "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
