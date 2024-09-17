@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab52051_7be32d59",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T10:27:56Z",
+      "side": 1,
+      "message": "sorry, I was mistaken , for new files this needs to be be Nvidia copyright.",
+      "range": {
+        "startLine": 2,
+        "startChar": 28,
+        "endLine": 2,
+        "endChar": 56
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
