@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe745ff6_381a256c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-09-17T13:49:07Z",
+      "side": 1,
+      "message": "Patchset 5 implements Manish\u0027s suggestions.",
+      "revId": "95cbd6c131fb867a3448697be7e2cce760b616b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
