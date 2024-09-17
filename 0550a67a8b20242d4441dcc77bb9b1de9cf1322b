@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8a2572_a454714d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-17T14:43:26Z",
+      "side": 1,
+      "message": "Hi Moritz, thanks for your patch. Note that self-reviewing a patch is prohibited (see https://trustedfirmware-a.readthedocs.io/en/latest/process/contributing.html#submitting-changes). I\u0027ll then remove your vote.\n@Soby could you add your vote?",
+      "revId": "0550a67a8b20242d4441dcc77bb9b1de9cf1322b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
