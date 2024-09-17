@@ -81,6 +81,30 @@
       },
       "revId": "d49e25d33b99c6be6c9a6adace9827b709ae48be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46d1dca_4d853253",
+        "filename": "include/arch/aarch64/arch_features.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-17T14:22:30Z",
+      "side": 1,
+      "message": "Sure. Thats a good idea, rebase on top of those patches to avoid clashes, unless this patch has to be merged quickly.",
+      "parentUuid": "f9d74074_7084717b",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 3
+      },
+      "revId": "d49e25d33b99c6be6c9a6adace9827b709ae48be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
