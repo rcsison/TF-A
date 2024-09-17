@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0344a024_75ea6dcc",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "this version now needs to be 0.4",
+      "range": {
+        "startLine": 136,
+        "startChar": 38,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb21ac92_6d2a5844",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "nit: replace HES with EL3 service",
+      "range": {
+        "startLine": 144,
+        "startChar": 51,
+        "endLine": 144,
+        "endChar": 54
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607d1e97_61d4316c",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "This can be reworded as :\n\"..In this model, the private key is not exposed to RMM.\"",
+      "range": {
+        "startLine": 145,
+        "startChar": 29,
+        "endLine": 146,
+        "endChar": 30
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5052d0_71c8c51a",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "\"...to enable EL3 Token sign feature.\"",
+      "range": {
+        "startLine": 413,
+        "startChar": 14,
+        "endLine": 413,
+        "endChar": 65
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ab52051_7be32d59",
         "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
         "patchSetId": 4
@@ -19,6 +111,172 @@
         "startChar": 28,
         "endLine": 2,
         "endChar": 56
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28fe90a1_d0ff61a9",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "Remove `hes` from name.",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a5a43d_ca298f4a",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "remove hes from name.",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec0e31e_9b2decde",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "this needs to check the buffer size as well\n\nif (*len \u003c 97) {\n\treturn -EINVAL;\n}",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7868f0_3419cda0",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "gave a comment about using the struct type as argument.",
+      "range": {
+        "startLine": 72,
+        "startChar": 47,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6beb6a3c_47324cb8",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "add a TODO not about this function potentially having to handle multi-threaded calls in future when the spin_lock in RMMD is removed.",
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc843d03_d1bb5e59",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "gave comment about using struct as argument. In which case, only 1 arg is needed to the platform API",
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cdc096d_7569d623",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "same comment as above.",
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb6753a_f0c51551",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-17T16:06:55Z",
+      "side": 1,
+      "message": "the size will not altered as the struct size will remain the same. So could pass by value.",
+      "range": {
+        "startLine": 250,
+        "startChar": 42,
+        "endLine": 250,
+        "endChar": 43
       },
       "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
