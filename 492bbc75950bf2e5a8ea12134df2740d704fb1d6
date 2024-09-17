@@ -400,6 +400,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35ec6f0_bffcd8f8",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T23:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f7868f0_3419cda0",
+      "range": {
+        "startLine": 72,
+        "startChar": 47,
+        "endLine": 72,
+        "endChar": 53
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6beb6a3c_47324cb8",
@@ -452,6 +476,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4038b69c_a262eada",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T23:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc843d03_d1bb5e59",
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cdc096d_7569d623",
@@ -469,6 +511,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed825e5_dc9c8b58",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T23:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cdc096d_7569d623",
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bb6753a_f0c51551",
@@ -482,6 +542,30 @@
       "writtenOn": "2024-09-17T16:06:55Z",
       "side": 1,
       "message": "the size will not altered as the struct size will remain the same. So could pass by value.",
+      "range": {
+        "startLine": 250,
+        "startChar": 42,
+        "endLine": 250,
+        "endChar": 43
+      },
+      "revId": "492bbc75950bf2e5a8ea12134df2740d704fb1d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbdc65b1_98a27b31",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-17T23:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb6753a_f0c51551",
       "range": {
         "startLine": 250,
         "startChar": 42,
