@@ -33,6 +33,74 @@
       "message": "Kindly update the docs section ``build_options.rst`` on this build flag.",
       "revId": "dbf461b3ecc6139f77656ca1283b653314d626f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf53eb3_3616a696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-18T12:23:25Z",
+      "side": 1,
+      "message": "I checked the bits against the ARM ARM: CPUID field, system register encoding and SCR_EL3 bit number match.",
+      "revId": "dbf461b3ecc6139f77656ca1283b653314d626f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d8e203_1303eaef",
+        "filename": "changelog.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-18T12:23:25Z",
+      "side": 1,
+      "message": "Same question as before, do we really need a separate scope for that?",
+      "revId": "dbf461b3ecc6139f77656ca1283b653314d626f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9739621_eb9b299e",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-18T12:23:25Z",
+      "side": 1,
+      "message": "Where are they used? Should we save/restore them between the worlds, using MRRS/MSRR?",
+      "revId": "dbf461b3ecc6139f77656ca1283b653314d626f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbecb6e_94f9d413",
+        "filename": "lib/extensions/d128/d128.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-18T12:23:25Z",
+      "side": 1,
+      "message": "So this whole file, and the respective header file above, are quite some boilerplate for just setting a single bit. I don\u0027t see d128_disable() to be called anywhere, and d128_enable() is only called in one place.\nSo do we really need all this? Can\u0027t we just provide a slim wrapper function around setting a bit in SCR_EL3, directly in context_mgmt.c?\nI mean if I compare this file to sctlr2.c and the.c, they are basically identical, apart from the names and the bit numbers. I see the point for special things like SME and SVE, but for those single feature bits I believe it\u0027s over the top.\nWhat do you think?",
+      "revId": "dbf461b3ecc6139f77656ca1283b653314d626f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
