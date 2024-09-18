@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51265108_14149903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-18T19:13:46Z",
+      "side": 1,
+      "message": "had a few questions...",
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52b2a0e_89ee9bd7",
@@ -141,6 +158,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "746afba1_af794754",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-18T19:13:46Z",
+      "side": 1,
+      "message": "why is this mentioned if it is implemented by TF-M? Shouldn\u0027t this go in TF-M\u0027s threat model documentation instead?",
+      "range": {
+        "startLine": 930,
+        "startChar": 6,
+        "endLine": 930,
+        "endChar": 23
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3cff1bc_29a8a0df",
         "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
         "patchSetId": 2
@@ -197,6 +237,29 @@
         "startChar": 6,
         "endLine": 933,
         "endChar": 33
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afa421b_fe8a87d0",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-18T19:13:46Z",
+      "side": 1,
+      "message": "same here, shouldn\u0027t this be in TF-M threat model instead?",
+      "range": {
+        "startLine": 933,
+        "startChar": 4,
+        "endLine": 933,
+        "endChar": 34
       },
       "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
