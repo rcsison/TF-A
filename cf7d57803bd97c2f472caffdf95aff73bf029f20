@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a250430_c6250cf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-18T07:58:38Z",
+      "side": 1,
+      "message": "This looks good, but if I understand Andre\u0027s comment correctly, we should emphasize the initialization of the generic timer as the main feature of this patch. I suggest updating the commit message accordingly:\n\n```\nfix(rpi3): initialize generic timer in BL1\n\nOn the rpi3, the generic timer is not initialized in BL1, which \nis now required to utilize the timer functionalities in the dTPM\ndriver. This change sets the counter frequency register (CNTFRQ) \nwith the desired frequency value, as a prerequisite for timer\ninitialization, and then initializes the timer during the BL1\nsetup.\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "cf7d57803bd97c2f472caffdf95aff73bf029f20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
