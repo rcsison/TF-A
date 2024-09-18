@@ -16,6 +16,24 @@
       "message": "Could you rebase your change on top of integration branch? There are merge conflicts when trying to rebase with gerrit web interface.",
       "revId": "f22e8c54187e9f9caff945676e9b8eac757b555e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f049656_7b83d0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2024-09-18T06:49:46Z",
+      "side": 1,
+      "message": "rebase done, thx.",
+      "parentUuid": "1db4dfd2_1a7a4154",
+      "revId": "f22e8c54187e9f9caff945676e9b8eac757b555e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
