@@ -110,6 +110,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f21ba7_7fefcc2e",
+        "filename": "Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Thanks for sharing. But in this patch, only modify PHIT_HOB.\nBut other, via other patch. Thanks :)",
+      "parentUuid": "8af04fa5_a6f4f08f",
+      "range": {
+        "startLine": 1031,
+        "startChar": 10,
+        "endLine": 1031,
+        "endChar": 14
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e2828b_26b5c7f4",
@@ -123,6 +147,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "nit: EFI_TYPES and below",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9a9495_bf130ad0",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23e2828b_26b5c7f4",
       "range": {
         "startLine": 7,
         "startChar": 8,
@@ -150,6 +198,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c946c1e2_de155a76",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c269b70_05eaa6c7",
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85376a89_a01351af",
@@ -163,6 +229,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "Use U() macro for unsigned int definitions",
+      "range": {
+        "startLine": 24,
+        "startChar": 55,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b45771_11de24f4",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85376a89_a01351af",
       "range": {
         "startLine": 24,
         "startChar": 55,
@@ -196,6 +286,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d78c1e_f0b5088c",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d857c97c_c2fc11c4",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "974b6115_fccaa945",
@@ -209,6 +323,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "nit: add `/* EFI_TYPES */`",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba4ef3a_15d094f0",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "974b6115_fccaa945",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -242,6 +380,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cbae22_682bee24",
+        "filename": "include/lib/hob/hob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "709ea302_e6fa5731",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98817dd4_5d92df13",
@@ -255,6 +417,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "use U() macro for unsigned int definitions",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394e8e1d_ce9908b1",
+        "filename": "include/lib/hob/hob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98817dd4_5d92df13",
       "range": {
         "startLine": 28,
         "startChar": 42,
@@ -282,6 +468,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a667ed5_72fc2e17",
+        "filename": "include/lib/hob/hob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "440a8569_5e189615",
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6637179d_18dd1dd1",
@@ -295,6 +499,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "are those extern directives necessary?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 6
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60a1029_7289ebd1",
+        "filename": "include/lib/hob/hob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Okay remove it. Thanks.",
+      "parentUuid": "6637179d_18dd1dd1",
       "range": {
         "startLine": 106,
         "startChar": 0,
@@ -328,6 +556,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f44023e_b1ecf00f",
+        "filename": "include/lib/hob/hob_guid.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46ca2402_0371e81a",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e47ec5ec_6a7d1156",
@@ -341,6 +593,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "MMRAM_H and below",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05be384_1c100091",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e47ec5ec_6a7d1156",
       "range": {
         "startLine": 11,
         "startChar": 8,
@@ -374,6 +650,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6893f4f4_30c7dd76",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf2538d_e8ff3125",
+      "range": {
+        "startLine": 20,
+        "startChar": 38,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d164da_69568f00",
@@ -387,6 +687,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "Add `/* MMRAM_H */`",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1febc1c5_5e5ce862",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d164da_69568f00",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -420,6 +744,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d67e11_6fe7e60e",
+        "filename": "include/lib/hob/mpinfo.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92f9c12_bc579124",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e5836b_9a593e18",
@@ -443,6 +791,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83b232a_04f6edc1",
+        "filename": "include/lib/hob/mpinfo.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "Frankly speaking, It\u0027s not need in here too.\nI\u0027ll remove this pragma. Thanks.",
+      "parentUuid": "52e5836b_9a593e18",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e49eeb0_8b6867fd",
@@ -456,6 +828,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "Would it be worth prefixing with EFI_xxx?\n\nPHIT_HOB alone is cryptic if you don\u0027t refer to UEFI standard in some way..",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 8
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d866276_91ff2c01",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:39:54Z",
+      "side": 1,
+      "message": "I don\u0027t think so. because most specifications use terminology as \u0027PHIT HOB\u0027\ni.e) firmware handoff or FF-A boot protocol.",
+      "parentUuid": "7e49eeb0_8b6867fd",
       "range": {
         "startLine": 163,
         "startChar": 0,
