@@ -364,6 +364,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3590351b_3d8bd023",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-19T16:40:38Z",
+      "side": 1,
+      "message": "That makes sense, especially for future uses",
+      "parentUuid": "803b16b0_2961c4eb",
+      "range": {
+        "startLine": 930,
+        "startChar": 6,
+        "endLine": 930,
+        "endChar": 23
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3cff1bc_29a8a0df",
@@ -535,6 +559,30 @@
         "startChar": 6,
         "endLine": 933,
         "endChar": 33
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4798f50_f451bde6",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-19T16:40:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8fab8f86_87aa457e",
+      "range": {
+        "startLine": 933,
+        "startChar": 4,
+        "endLine": 933,
+        "endChar": 34
       },
       "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
