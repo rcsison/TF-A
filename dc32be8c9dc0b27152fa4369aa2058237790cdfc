@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c23f046_d14ab3e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 64
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-19T07:25:20Z",
+      "side": 1,
+      "message": "Manually adding verified +1\n\n*CI results:*\nL2 tests: https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2494/\nL3 tests: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/84228/\n\nAll failed tests passed on rebuild.\n* https://ci.trustedfirmware.org/job/tf-a-ci-gateway/84292/\n* https://ci.trustedfirmware.org/job/tf-a-ci-gateway/84293/",
+      "revId": "dc32be8c9dc0b27152fa4369aa2058237790cdfc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
