@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77f08c8_0892873e",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-09-19T11:01:24Z",
+      "side": 1,
+      "message": "transfer_list.mk already included at line#402 do you need to include again?",
+      "revId": "f6ef2ef4793b4ef9c9dff1ee959953f19d92959b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
