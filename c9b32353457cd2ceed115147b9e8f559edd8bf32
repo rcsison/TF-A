@@ -22,6 +22,30 @@
       },
       "revId": "c9b32353457cd2ceed115147b9e8f559edd8bf32",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e31b869_d8e77990",
+        "filename": "tools/tlc/pyproject.toml",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-09-19T16:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48dc3fc0_6af17bc0",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "c9b32353457cd2ceed115147b9e8f559edd8bf32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
