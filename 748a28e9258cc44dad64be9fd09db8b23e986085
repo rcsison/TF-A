@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354e39fe_a20acb46",
+        "filename": "tools/tlc/tlc/cli.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-19T10:58:23Z",
+      "side": 1,
+      "message": "definitions",
+      "range": {
+        "startLine": 178,
+        "startChar": 37,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "748a28e9258cc44dad64be9fd09db8b23e986085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7736b8c5_d206a176",
+        "filename": "tools/tlc/tlc/templates/header.h.j2",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-19T10:58:23Z",
+      "side": 1,
+      "message": "You can give the definition its own line while removing added whitespace with:\n\n```\n{% if dtb_offset -%}\n#define TRANSFER_LIST_DTB_OFFSET\t{{ \"0x%x\" % dtb_offset }}\n{%- endif %}\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "748a28e9258cc44dad64be9fd09db8b23e986085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e29612_a35bea7c",
+        "filename": "tools/tlc/tlc/tl.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-19T10:58:23Z",
+      "side": 1,
+      "message": "No need for quotes here; TransferEntry gets imported at the top",
+      "range": {
+        "startLine": 200,
+        "startChar": 49,
+        "endLine": 200,
+        "endChar": 64
+      },
+      "revId": "748a28e9258cc44dad64be9fd09db8b23e986085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03038f7c_87c49562",
+        "filename": "tools/tlc/tlc/tl.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-09-19T10:58:23Z",
+      "side": 1,
+      "message": "Might I suggest swapping these two conditions? \"If te invalid then return error\"",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 2
+      },
+      "revId": "748a28e9258cc44dad64be9fd09db8b23e986085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
