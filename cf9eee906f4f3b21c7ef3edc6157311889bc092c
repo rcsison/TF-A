@@ -83,6 +83,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9f7f8e_21bf9809",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:51:56Z",
+      "side": 1,
+      "message": "I think we couldn\u0027t when I try to use __align_up by.including the header in sys/cdefs.h\n\nit makes collision with libc/cdefs.h thinks.\n\n```\nIn file included from lib/hob/hob.c:18:\ninclude/lib/libc/sys/cdefs.h:535: error: \"__weak_reference\" redefined [-Werror]\n  535 | #define __weak_reference(sym,alias)     \\\n      |\nIn file included from include/lib/libc/assert.h:10,\n                 from lib/hob/hob.c:11:\ninclude/lib/libc/cdefs.h:32: note: this is the location of the previous definition\n   32 | #define __weak_reference(sym, alias)    \\\n```\n\nThat\u0027s why other driver source file also defines its own ALIGN_UP.\n\n```\ndrivers/ufs/ufs.c:23:#define ALIGN_8(x)\t\t\t(((x) + 7) \u0026 ~7)\ndrivers/ufs/ufs.c:405:\tutrd-\u003eresp_upiu \u003d ALIGN_8(utrd-\u003eupiu + sizeof(cmd_upiu_t));\ndrivers/ufs/ufs.c:407:\tutrd-\u003esize_resp_upiu \u003d ALIGN_8(sizeof(resp_upiu_t));\ndrivers/arm/mhu/mhu_wrapper_v3_x.c:18:#ifndef ALIGN_UP\ndrivers/arm/mhu/mhu_wrapper_v3_x.c:19:#define ALIGN_UP(num, align)\t(((num) + ((align) - 1)) \u0026 ~((align) - 1))\ndrivers/arm/mhu/mhu_wrapper_v3_x.c:25:#define IS_ALIGNED(val, align)\t(val \u003d\u003d ALIGN_UP(val, align))\n```",
+      "parentUuid": "d0604df5_821268ab",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ab4b10_7b95c8d4",
