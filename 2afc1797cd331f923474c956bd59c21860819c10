@@ -1,0 +1,469 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c6df61_9dd1c893",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a1210d_e23eab3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "delivered",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762e9b2a_ddafbd14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "This standard has its own boot protocol, different from FF-A v1.1 and different from the transfer list mechanism. Is it intended to support FF-A v1.0 configurations passing boot data using FW hand-off?",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7342af_6214b146",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "nitpick:\na TF-A HOB creation library",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af04fa5_a6f4f08f",
+        "filename": "Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "IMO this should be a warning, though I see there is precedence with other options.\nCan you please update https://trustedfirmware-a.readthedocs.io/en/latest/about/features.html#experimental-features and perhaps https://trustedfirmware-a.readthedocs.io/en/latest/getting_started/build-options.html#build-options-experimental ?",
+      "range": {
+        "startLine": 1031,
+        "startChar": 10,
+        "endLine": 1031,
+        "endChar": 14
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e2828b_26b5c7f4",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "nit: EFI_TYPES and below",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c269b70_05eaa6c7",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "nit: remove one blank",
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85376a89_a01351af",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "Use U() macro for unsigned int definitions",
+      "range": {
+        "startLine": 24,
+        "startChar": 55,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d857c97c_c2fc11c4",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "Would it make sense to prefix with EFI_xxx ?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "974b6115_fccaa945",
+        "filename": "include/lib/hob/efi_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "nit: add `/* EFI_TYPES */`",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709ea302_e6fa5731",
+        "filename": "include/lib/hob/hob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "nitpick: HOB_H and lines 12, 124",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98817dd4_5d92df13",
+        "filename": "include/lib/hob/hob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "use U() macro for unsigned int definitions",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440a8569_5e189615",
+        "filename": "include/lib/hob/hob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "nit: remove one blank",
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6637179d_18dd1dd1",
+        "filename": "include/lib/hob/hob.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "are those extern directives necessary?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 6
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ca2402_0371e81a",
+        "filename": "include/lib/hob/hob_guid.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "HOB_GUID and lines 8, 31",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47ec5ec_6a7d1156",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "MMRAM_H and below",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf2538d_e8ff3125",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "use U() macro for unsigned integer definitions",
+      "range": {
+        "startLine": 20,
+        "startChar": 38,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d164da_69568f00",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "Add `/* MMRAM_H */`",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92f9c12_bc579124",
+        "filename": "include/lib/hob/mpinfo.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "MPINFO_H",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e5836b_9a593e18",
+        "filename": "include/lib/hob/mpinfo.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "I\u0027m curious why is this pragma necessary here, and not for other structures defined in other headers?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e49eeb0_8b6867fd",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-19T15:23:58Z",
+      "side": 1,
+      "message": "Would it be worth prefixing with EFI_xxx?\n\nPHIT_HOB alone is cryptic if you don\u0027t refer to UEFI standard in some way..",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 8
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
