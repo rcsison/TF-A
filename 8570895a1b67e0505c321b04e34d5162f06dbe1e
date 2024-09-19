@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a951d297_2f098a5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-09-19T09:05:11Z",
+      "side": 1,
+      "message": "tf-a-main passes when combining the patches on this topic: see https://ci.trustedfirmware.org/job/tf-a-main/1350/\ntf-a-coverity also passes when combining the patches, see: https://ci.trustedfirmware.org/job/tf-a-coverity/1134/",
+      "revId": "8570895a1b67e0505c321b04e34d5162f06dbe1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
