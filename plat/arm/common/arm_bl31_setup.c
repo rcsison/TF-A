@@ -325,6 +325,10 @@ void __init arm_bl31_early_platform_setup(u_register_t arg0, u_register_t arg1,
 #if ENABLE_RME
 		else if (bl_params->image_id == RMM_IMAGE_ID) {
 			rmm_image_ep_info = *bl_params->ep_info;
+		} else if (bl_params->image_id == RMM_SECONDARY_IMAGE_ID) {
+			INFO(" === found secondary RMM: PC=0x%lx, SPSR=0x%x\n",
+				bl_params->ep_info->pc, bl_params->ep_info->spsr);
+			rmm_secondary_image_ep_info = *bl_params->ep_info;
 		}
 #endif
 		else if (bl_params->image_id == BL33_IMAGE_ID) {

@@ -79,6 +79,7 @@ const io_uuid_spec_t arm_uuid_spec[MAX_NUMBER_IDS] = {
 	[TOS_FW_CONFIG_ID] = {UUID_TOS_FW_CONFIG},
 	[NT_FW_CONFIG_ID] = {UUID_NT_FW_CONFIG},
 	[RMM_IMAGE_ID] = {UUID_REALM_MONITOR_MGMT_FIRMWARE},
+	[RMM_SECONDARY_IMAGE_ID] = {{{0x8f,  0xb8, 0x29, 0x84}, {0x04, 0x4b}, {0x4b, 0x6e}, 0x9c, 0x9c, {0xcf, 0xd0, 0x8d, 0xad, 0x8e, 0x3f}}},
 #if ETHOSN_NPU_TZMP1
 	[ETHOSN_NPU_FW_IMAGE_ID] = {UUID_ETHOSN_FW},
 #endif /* ETHOSN_NPU_TZMP1 */
@@ -192,6 +193,11 @@ struct plat_io_policy policies[MAX_NUMBER_IDS] = {
 	[RMM_IMAGE_ID] = {
 		&fip_dev_handle,
 		(uintptr_t)&arm_uuid_spec[RMM_IMAGE_ID],
+		open_fip
+	},
+	[RMM_SECONDARY_IMAGE_ID] = {
+		&fip_dev_handle,
+		(uintptr_t)&arm_uuid_spec[RMM_SECONDARY_IMAGE_ID],
 		open_fip
 	},
 	[HW_CONFIG_ID] = {
