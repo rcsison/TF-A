@@ -16,6 +16,23 @@
       "message": "tf-a-main passes when combining the patches on this topic: see https://ci.trustedfirmware.org/job/tf-a-main/1350/\ntf-a-coverity also passes when combining the patches, see: https://ci.trustedfirmware.org/job/tf-a-coverity/1134/",
       "revId": "8570895a1b67e0505c321b04e34d5162f06dbe1e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa47ae9d_7d480a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-19T11:31:22Z",
+      "side": 1,
+      "message": "Failure was expected as it runs with v3.6.0 mbedTLS. Failure build working fine with v3.6.1 mbedTLS. Hence manually giving Verified+1.",
+      "revId": "8570895a1b67e0505c321b04e34d5162f06dbe1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
