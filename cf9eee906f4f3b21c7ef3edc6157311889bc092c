@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d08ac03_d0918c8d",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Okay. I\u0027ll chage :) Thanks!",
+      "parentUuid": "36bbf7cd_5e0885d6",
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d6609a3_df0c6ab9",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0604df5_821268ab",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll use with `__align_up`",
+      "parentUuid": "2d6609a3_df0c6ab9",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ab4b10_7b95c8d4",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-09-19T12:34:44Z",
       "side": 1,
       "message": "ideally this should be done at line 40, after the validation check",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9bef22_f86ac2dc",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Right. Thanks!",
+      "parentUuid": "c0ab4b10_7b95c8d4",
       "range": {
         "startLine": 33,
         "startChar": 1,
@@ -110,6 +176,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a1b1d1_eb5783e2",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4c708a_8ca1c5fe",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da7fe87_ecf0209c",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff824147_28c2cdb3",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e14a944_ed725e10",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-09-19T12:34:44Z",
       "side": 1,
       "message": "fix indent",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "689e3344_f43aedd4",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e14a944_ed725e10",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2605e7c_30ba7c8c",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Yes. Thanks :)",
+      "parentUuid": "000edacb_f4bda196",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6852792_d048c487",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-09-19T12:34:44Z",
       "side": 1,
       "message": "suggest hob_table-\u003eefi_end_of_hob_list to avoid casting again",
+      "range": {
+        "startLine": 54,
+        "startChar": 46,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebce6155_87446852",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Yes. Thanks.",
+      "parentUuid": "b6852792_d048c487",
       "range": {
         "startLine": 54,
         "startChar": 46,
@@ -196,6 +382,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae88a7c_95c8dd9d",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72495119_23d6e45f",
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ad0727f_43ea8fe5",
@@ -209,6 +413,30 @@
       "writtenOn": "2024-09-19T12:34:44Z",
       "side": 1,
       "message": "efi_physical_address_t ?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8191de55_86387c71",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad0727f_43ea8fe5",
       "range": {
         "startLine": 66,
         "startChar": 2,
@@ -242,6 +470,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cbc09c0_834720bb",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2ecd4b_15feaec3",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9f4ef92_4aa39f3c",
@@ -255,6 +507,30 @@
       "writtenOn": "2024-09-19T12:34:44Z",
       "side": 1,
       "message": "efi_memory_begin !\u003d 0 .. and others",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec3131d_f4aa936e",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9f4ef92_4aa39f3c",
       "range": {
         "startLine": 72,
         "startChar": 5,
@@ -311,6 +587,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46636d32_8f48f109",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57ddd68c_963882c0",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 4
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775419d7_5bdc5882",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a3b0659_e19c2a2e",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba27780e_0313f3b7",
@@ -324,6 +648,30 @@
       "writtenOn": "2024-09-19T12:34:44Z",
       "side": 1,
       "message": "rd_hop \u003d\u003d NULL",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 12
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198bd571_bc1c05d3",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba27780e_0313f3b7",
       "range": {
         "startLine": 115,
         "startChar": 5,
@@ -357,6 +705,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8391ac65_b1a5c467",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195c2b18_8e422639",
+      "range": {
+        "startLine": 124,
+        "startChar": 24,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55f566ac_50e89a50",
@@ -380,6 +752,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e800fb67_55c580f8",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "I\u0027ll remove errror log. Thanks.",
+      "parentUuid": "55f566ac_50e89a50",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4144d026_f3b54c7e",
@@ -393,6 +789,30 @@
       "writtenOn": "2024-09-19T12:34:44Z",
       "side": 1,
       "message": "Is this required if the function returns an error?",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 15
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0222fc_3be1b864",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T18:21:11Z",
+      "side": 1,
+      "message": "Not really. I\u0027ll remove it.",
+      "parentUuid": "4144d026_f3b54c7e",
       "range": {
         "startLine": 145,
         "startChar": 2,
