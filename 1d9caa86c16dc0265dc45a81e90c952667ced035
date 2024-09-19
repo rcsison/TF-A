@@ -469,6 +469,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5d84944_beed592d",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-19T08:59:32Z",
+      "side": 1,
+      "message": "\u003e Honestly I find the reasoning for this threat somewhat far fetched: if something runs this early in the boot process (before or during the BL31 boot phase), it has much bigger and easier control over the system already. And AFAIK the SCP is running on the secure side anyway, so if that code is compromised, the whole system would be open to the attacker.\n\nYes, that\u0027s correct. I believe our goal is to avoid accessing NS memory in BL31 or using any NS data at runtime since it can\u0027t be fully trusted. I agree that controlled access to modify this data might be acceptable, but it would be even better if we could avoid it entirely to minimize potential vulnerabilities.\n\n\u003eBut thinking about it it\u0027s actually easier to indeed do the change at build time, since the only input parameters are already known then (ignoring the U-Boot image use case).\nI would just try to not add more #ifdef\u0027s to the DT files. But we can maybe provide a new kernel_boot.dts file, which #includes the desired model .dts, and then just overrides or creates the chosen node?\nThat would look cleaner, I think, and allows to move us closer to the original kernel DT files.\n\nThis looks fine to me!",
+      "parentUuid": "a0ed5d36_4162fb7a",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "1d9caa86c16dc0265dc45a81e90c952667ced035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c06dd554_1c1e6d96",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 2
