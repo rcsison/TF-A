@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb78380_e7b90d12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-19T09:47:53Z",
+      "side": 1,
+      "message": "Latest patch tested here: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/84299/",
+      "revId": "23378ae0bdcdaee5764af9ebf5faed7cdb8b2737",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
