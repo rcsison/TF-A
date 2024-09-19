@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc27ca2d_18517ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Thanks for the review! It seems like I forgot to spell check 😊",
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b52b2a0e_89ee9bd7",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-09-17T17:46:03Z",
       "side": 1,
       "message": "typo: public?",
+      "range": {
+        "startLine": 908,
+        "startChar": 59,
+        "endLine": 908,
+        "endChar": 65
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4fc3a96_44abb730",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52b2a0e_89ee9bd7",
       "range": {
         "startLine": 908,
         "startChar": 59,
@@ -64,6 +105,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3372b1_e1951953",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85005cce_4bee425b",
+      "range": {
+        "startLine": 918,
+        "startChar": 34,
+        "endLine": 918,
+        "endChar": 42
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e511c82a_be6965c6",
@@ -87,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce8503f_5c3850cf",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e511c82a_be6965c6",
+      "range": {
+        "startLine": 919,
+        "startChar": 31,
+        "endLine": 919,
+        "endChar": 42
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1daf854c_994f65dd",
@@ -100,6 +189,30 @@
       "writtenOn": "2024-09-17T23:16:20Z",
       "side": 1,
       "message": "suggest reword to \"stored in the secure\"",
+      "range": {
+        "startLine": 924,
+        "startChar": 60,
+        "endLine": 925,
+        "endChar": 47
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1fd523_070cc57d",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1daf854c_994f65dd",
       "range": {
         "startLine": 924,
         "startChar": 60,
@@ -156,6 +269,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6539bfe6_65095a9a",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "339ffee2_99eb5a49",
+      "range": {
+        "startLine": 926,
+        "startChar": 57,
+        "endLine": 926,
+        "endChar": 66
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d4ae92_f29db468",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcba51d4_44403672",
+      "range": {
+        "startLine": 926,
+        "startChar": 57,
+        "endLine": 926,
+        "endChar": 67
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746afba1_af794754",
@@ -169,6 +330,30 @@
       "writtenOn": "2024-09-18T19:13:46Z",
       "side": 1,
       "message": "why is this mentioned if it is implemented by TF-M? Shouldn\u0027t this go in TF-M\u0027s threat model documentation instead?",
+      "range": {
+        "startLine": 930,
+        "startChar": 6,
+        "endLine": 930,
+        "endChar": 23
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803b16b0_2961c4eb",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "I think because TF-A can rely on these services, it is at least worth mentioning them in the threat model and adding some pointers for further documentation. Many ARM\u0027s reference design contains the RSE core. In some use cases, the measured boot is a mandatory feature (CCA). It is quite a common configuration to use the TF-A measured boot frontend with a backend provided by RSE.",
+      "parentUuid": "746afba1_af794754",
       "range": {
         "startLine": 930,
         "startChar": 6,
@@ -215,6 +400,48 @@
       "writtenOn": "2024-09-17T17:46:03Z",
       "side": 1,
       "message": "typo: tampering?",
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c501c2a_4dadaaf5",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fce1e9d_c65eecc2",
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd6ee54_1565bc33",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3cff1bc_29a8a0df",
+      "range": {
+        "startLine": 931,
+        "startChar": 62,
+        "endLine": 931,
+        "endChar": 68
+      },
       "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -267,6 +494,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fab8f86_87aa457e",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "9afa421b_fe8a87d0",
+      "range": {
+        "startLine": 933,
+        "startChar": 4,
+        "endLine": 933,
+        "endChar": 34
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5443e486_02ca02de",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Already there:\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/master/docs/glossary.rst#58",
+      "parentUuid": "f09606da_c83a59fc",
+      "range": {
+        "startLine": 933,
+        "startChar": 6,
+        "endLine": 933,
+        "endChar": 33
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a661365_f9c4a909",
         "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
         "patchSetId": 2
@@ -305,6 +580,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77150a9c_148ba5c0",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a661365_f9c4a909",
+      "range": {
+        "startLine": 935,
+        "startChar": 12,
+        "endLine": 935,
+        "endChar": 21
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e722ed74_5434837f",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18bc15d_c229ce91",
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bdf1697_20394d52",
@@ -318,6 +635,30 @@
       "writtenOn": "2024-09-17T17:46:03Z",
       "side": 1,
       "message": "nit: may be rephrase this as below-\n```\nDPE provides additional protection against unauthorized access by \nmalicious actors through the use of one-time context handles and the\nidentification of the client\u0027s target locality (location of the client).\n```",
+      "range": {
+        "startLine": 935,
+        "startChar": 42,
+        "endLine": 938,
+        "endChar": 13
+      },
+      "revId": "ef03f491e28950eff32f6f5255dc06d1cdbeb593",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ccd873_3c292aa4",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-09-19T06:55:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9bdf1697_20394d52",
       "range": {
         "startLine": 935,
         "startChar": 42,
