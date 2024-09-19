@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a3443b_efac771b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T19:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c6df61_9dd1c893",
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9a1210d_e23eab3e",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "delivered",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06c2859_34786182",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T19:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a1210d_e23eab3e",
       "range": {
         "startLine": 15,
         "startChar": 33,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "639ea4bb_01ecf84a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T19:01:06Z",
+      "side": 1,
+      "message": "I think FF-A v1.0 should be removed. StandaloneMm doesn\u0027t support.\nThanks!",
+      "parentUuid": "762e9b2a_ddafbd14",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7342af_6214b146",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-09-19T15:23:58Z",
       "side": 1,
       "message": "nitpick:\na TF-A HOB creation library",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2e0930_921eebcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T19:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7342af_6214b146",
       "range": {
         "startLine": 21,
         "startChar": 22,
