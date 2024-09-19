@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "795c8ee5_06a845ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T17:44:19Z",
+      "side": 1,
+      "message": "Okay :)",
+      "parentUuid": "24631a52_fe8e9248",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "f6ef2ef4793b4ef9c9dff1ee959953f19d92959b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c01ed3d2_580b8f6e",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3171c2_11c51d27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T17:44:19Z",
+      "side": 1,
+      "message": "Thanks I\u0027ll fix.",
+      "parentUuid": "c01ed3d2_580b8f6e",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "f6ef2ef4793b4ef9c9dff1ee959953f19d92959b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f77f08c8_0892873e",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-09-19T11:01:24Z",
       "side": 1,
       "message": "transfer_list.mk already included at line#402 do you need to include again?",
+      "revId": "f6ef2ef4793b4ef9c9dff1ee959953f19d92959b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e3b04f_ca51de4c",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-19T17:44:19Z",
+      "side": 1,
+      "message": "Ah. I\u0027ve rebase from old base one. I\u0027ll remove duplicate. Thanks!",
+      "parentUuid": "f77f08c8_0892873e",
       "revId": "f6ef2ef4793b4ef9c9dff1ee959953f19d92959b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
