@@ -107,6 +107,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af449727_2be936e7",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-20T12:29:44Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "2f9f7f8e_21bf9809",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "cf9eee906f4f3b21c7ef3edc6157311889bc092c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ab4b10_7b95c8d4",
