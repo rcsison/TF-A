@@ -52,6 +52,24 @@
       "parentUuid": "2796bb82_bacab4d5",
       "revId": "ba796bf44b32a39cc0f4198dcbe83faedae9efbb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "069387de_80243bcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T13:02:42Z",
+      "side": 1,
+      "message": "As a example, StandaloneMm plan to support VTPM service.\nBut it requires realtime clock for it :( ..\nAnd The many Delay function is implemetned based on the timer used in StandaloneMm :(",
+      "parentUuid": "6438f8df_5246278f",
+      "revId": "ba796bf44b32a39cc0f4198dcbe83faedae9efbb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
