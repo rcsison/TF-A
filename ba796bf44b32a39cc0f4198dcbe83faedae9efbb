@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1418c049_b4fd044b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-20T12:28:36Z",
+      "side": 1,
+      "message": "Hi the change is probably syntactically correct, however, can you recall the rationale for using the NS_TIMER_SWITCH option?\nAFAIK this option should ideally not be used. Do you need it specifically for the EDKII/StMM?",
+      "revId": "ba796bf44b32a39cc0f4198dcbe83faedae9efbb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
