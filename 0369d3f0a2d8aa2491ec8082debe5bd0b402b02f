@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb05d15b_62b0f7ce",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T13:33:40Z",
+      "side": 1,
+      "message": "Right :) I\u0027ll remove it",
+      "parentUuid": "64a68271_b4887e79",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 5
+      },
+      "revId": "0369d3f0a2d8aa2491ec8082debe5bd0b402b02f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf385757_a0f1d019",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-20T12:54:39Z",
       "side": 1,
       "message": "prefer removing this, please override ARM_SPMC_MANIFEST_DTS on the TF-A command line as suggested by line 373",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 6
+      },
+      "revId": "0369d3f0a2d8aa2491ec8082debe5bd0b402b02f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5862ae73_7c7f5f4a",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T13:33:40Z",
+      "side": 1,
+      "message": "Right :) I\u0027ll remove it",
+      "parentUuid": "cf385757_a0f1d019",
       "range": {
         "startLine": 374,
         "startChar": 0,
