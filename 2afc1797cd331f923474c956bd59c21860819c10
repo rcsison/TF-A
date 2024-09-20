@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a010a5bf_dc2f4abc",
+        "filename": "Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-20T12:54:47Z",
+      "side": 1,
+      "message": "The comment on updating the documentation with a description to the newly introduced PHIT_HOB option is still worth.",
+      "parentUuid": "36f21ba7_7fefcc2e",
+      "range": {
+        "startLine": 1031,
+        "startChar": 10,
+        "endLine": 1031,
+        "endChar": 14
+      },
+      "revId": "2afc1797cd331f923474c956bd59c21860819c10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23e2828b_26b5c7f4",
         "filename": "include/lib/hob/efi_types.h",
         "patchSetId": 4
