@@ -45,6 +45,23 @@
       },
       "revId": "da6fd470594bb34b2e5b2ebf643ece359399f39e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f63f14_6d7fa9be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-20T14:03:39Z",
+      "side": 1,
+      "message": "See the EL3 SPMC CI failure:\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/84403/\nhttps://tuxapi-prod-storage-public-tfc.s3.amazonaws.com/ci/tests/2mKxzgibYTPmWte0TGDWodPsoLr/lava-logs.html?AWSAccessKeyId\u003dASIA4PEBGJPLDUIA7CHG\u0026Signature\u003dFKoHW%2F75vzJBdnNut5zjLHoJ0IY%3D\u0026x-amz-security-token\u003dIQoJb3JpZ2luX2VjED4aCXVzLWVhc3QtMSJGMEQCIHiX2o8iztnw1JMABoNGfS%2FPu8qpQtzys1TqHirV5NdvAiAgvHxW7LcS4z%2FJE6UyZ6%2BrxryRwuQ3NeqNw7XzY7T0PSqEAwh3EAIaDDg1NzExNjkyMDc5MCIMgOQOJbM19LBVBkw3KuECgbmP3BM4GIvGqUlrbIDtBuQtRsjalAXJoIP9XlReic6ch4ggbot%2BFnKutKVWCaWVDPDIfgJ8nUmuV61AsbFYalHUx8U7swulBY4VbDL2Cm7rhK2lX3AeOvbiDHBOpj1%2Boyr9GJeUGYOo3daOyHmdlKEn1xpdj50lSwLBfAFL5wsRSSYuzSEGcTe4ozvx9VDVMZDnoLH0IGqcPcm8UdRxpJO7U8Fe8PrZuW46CpI5KIxXWaiMb6%2FS6KiJzRmyphgVJczCNQ%2FkWzlony43yLdAReJ85suapL4rmE1MQbPeRuudl7o8%2B2%2FXU7E5H%2B%2Fe94j9prPB9b%2BXOIf9NmRsEmeeoe7SPgg%2FVtBH8BQNspz1DJahpWKpzI5T8WrWUxOXw7k%2BJPUZHlxq2knECdIBgZ1X8Lm8yZkb%2Bp4OxnzKk%2B5ZYBiL4UjCrVaQ4OtKU1zG7ULSW9xP3dOeD4ZbiBtEovdl4PEw0vS1twY6nwFSMd6tBQHA013bR2C8a7cFCRYgQF39Rw%2FX7QxE7ljNEB%2BLwDYsLTNdCpvcWjTwv0dedu1KUCvofQ%2BlrcTsHEnLIGBjdEAx1txXQfDisRlUm3J4C7c8yRV%2Fj6rAYt%2FysHjjBs8QSqB85YAfRDyffRPlwa0T5ILRncItuyHyJ0zSITDPAj%2FChe4A265Og%2F7SbsVughI4iALRK%2FrPwjHmSI8%3D\u0026Expires\u003d1726844418\n\n\n2024-09-20T13:38:58.156761\n[FEEDBACK]   WARNING: Unmatched direct req/resp version. req:0, resp:70 on core5.\n2024-09-20T13:38:58.156995\n[FEEDBACK]   PANIC at PC : 0x00000000ff200b58\n2024-09-20T13:38:58.157323\n[DEBUG]   Listened to connection for namespace \u00275001\u0027 done\n2024-09-20T13:38:58.157490\n[FEEDBACK]   ERROR:   tsp_event_loop: Unsupported FF-A FID (0x84000060)",
+      "revId": "da6fd470594bb34b2e5b2ebf643ece359399f39e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
