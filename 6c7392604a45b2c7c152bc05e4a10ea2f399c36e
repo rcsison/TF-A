@@ -119,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f31f64e_346f94eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T13:23:07Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll change it with lib",
+      "parentUuid": "19270cda_71e89965",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "6c7392604a45b2c7c152bc05e4a10ea2f399c36e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85d79e9f_d8c918c3",
@@ -142,6 +166,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a4ce64_26f2a4b5",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T13:23:07Z",
+      "side": 1,
+      "message": "Yes. But It should be left as BSD-2-Clause",
+      "parentUuid": "85d79e9f_d8c918c3",
+      "range": {
+        "startLine": 4,
+        "startChar": 28,
+        "endLine": 4,
+        "endChar": 40
+      },
+      "revId": "6c7392604a45b2c7c152bc05e4a10ea2f399c36e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd681b2d_8c65ff70",
@@ -155,6 +203,30 @@
       "writtenOn": "2024-09-20T12:47:03Z",
       "side": 1,
       "message": "This is flagged as a static check failure.",
+      "range": {
+        "startLine": 4,
+        "startChar": 28,
+        "endLine": 4,
+        "endChar": 40
+      },
+      "revId": "6c7392604a45b2c7c152bc05e4a10ea2f399c36e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394e7779_f0e83d0e",
+        "filename": "include/lib/hob/mpinfo.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T13:23:07Z",
+      "side": 1,
+      "message": "Yes. But It should be left as BSD-2-Clause",
+      "parentUuid": "fd681b2d_8c65ff70",
       "range": {
         "startLine": 4,
         "startChar": 28,
