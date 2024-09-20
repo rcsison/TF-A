@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104c6edd_18686542",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-20T12:15:06Z",
+      "side": 1,
+      "message": "I think that would be better with: `stm32mp2-fdts`\nAnd as it is for all MP25 family, you can then remove ` for STM32MP251`",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "5b6c39c23997b6e4e533b7a0dec264dbffcf6ce1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
