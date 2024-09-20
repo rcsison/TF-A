@@ -1,0 +1,11 @@
+Allow-CI+1: Kever Yang <kever.yang@rock-chips.com>
+Code-Owner-Review+1: Kever Yang <kever.yang@rock-chips.com>
+Code-Review+1: Kever Yang <kever.yang@rock-chips.com>
+Maintainer-Review+1: Mark Dykes <mark.dykes@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: Mark Dykes <mark.dykes@arm.com>
+Submitted-at: Fri, 20 Sep 2024 21:35:58 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/29363
+Comments-Total: 10
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
