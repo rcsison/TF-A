@@ -93,6 +93,76 @@
       },
       "revId": "6c7392604a45b2c7c152bc05e4a10ea2f399c36e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19270cda_71e89965",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-20T12:47:03Z",
+      "side": 1,
+      "message": "this probably needs to be added to changelog.yaml, see commit lint output https://ci.trustedfirmware.org/job/tf-a-commitlint/8986/console",
+      "parentUuid": "a4556210_ec271904",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "6c7392604a45b2c7c152bc05e4a10ea2f399c36e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d79e9f_d8c918c3",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-20T12:47:03Z",
+      "side": 1,
+      "message": "This is flagged as a static check failure.",
+      "range": {
+        "startLine": 4,
+        "startChar": 28,
+        "endLine": 4,
+        "endChar": 40
+      },
+      "revId": "6c7392604a45b2c7c152bc05e4a10ea2f399c36e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd681b2d_8c65ff70",
+        "filename": "include/lib/hob/mpinfo.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-20T12:47:03Z",
+      "side": 1,
+      "message": "This is flagged as a static check failure.",
+      "range": {
+        "startLine": 4,
+        "startChar": 28,
+        "endLine": 4,
+        "endChar": 40
+      },
+      "revId": "6c7392604a45b2c7c152bc05e4a10ea2f399c36e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
