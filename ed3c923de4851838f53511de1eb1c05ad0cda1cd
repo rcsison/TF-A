@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94e361a_bfcdec35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-20T12:03:06Z",
+      "side": 1,
+      "message": "The static check failures need fixing.",
+      "revId": "ed3c923de4851838f53511de1eb1c05ad0cda1cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9801df8_63fc9dc3",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-20T12:03:06Z",
+      "side": 1,
+      "message": "nit: the comment can be moved one line up.",
+      "revId": "ed3c923de4851838f53511de1eb1c05ad0cda1cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
