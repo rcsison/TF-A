@@ -24,6 +24,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8cfab10_ae1e471f",
+        "filename": "docs/license.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T12:56:11Z",
+      "side": 1,
+      "message": "Ah understand. Thanks!",
+      "parentUuid": "17af4244_23835cc9",
+      "range": {
+        "startLine": 115,
+        "startChar": 44,
+        "endLine": 115,
+        "endChar": 60
+      },
+      "revId": "d49f939eb3678912cace313ec7e2950bfa00c6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f31e76_bb054206",
+        "filename": "docs/license.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T12:56:11Z",
+      "side": 1,
+      "message": "Hmm",
+      "parentUuid": "17af4244_23835cc9",
+      "range": {
+        "startLine": 115,
+        "startChar": 44,
+        "endLine": 115,
+        "endChar": 60
+      },
+      "revId": "d49f939eb3678912cace313ec7e2950bfa00c6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fd7ee46_3d5215ca",
@@ -47,6 +95,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "079df5b7_4220555e",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T12:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd7ee46_3d5215ca",
+      "range": {
+        "startLine": 5,
+        "startChar": 27,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "d49f939eb3678912cace313ec7e2950bfa00c6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe0b27d_2f832043",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T12:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd7ee46_3d5215ca",
+      "range": {
+        "startLine": 5,
+        "startChar": 27,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "d49f939eb3678912cace313ec7e2950bfa00c6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c21ae272_353443f4",
@@ -60,6 +156,54 @@
       "writtenOn": "2024-09-20T12:42:26Z",
       "side": 1,
       "message": "This is flagged as a static check failure.",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "d49f939eb3678912cace313ec7e2950bfa00c6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef0b5af_7da015a9",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T12:56:11Z",
+      "side": 1,
+      "message": "I see I\u0027ll remove -Patent.",
+      "parentUuid": "c21ae272_353443f4",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "d49f939eb3678912cace313ec7e2950bfa00c6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76244678_936c6805",
+        "filename": "lib/hob/hob.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-20T12:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c21ae272_353443f4",
       "range": {
         "startLine": 7,
         "startChar": 25,
