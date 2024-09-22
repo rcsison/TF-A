@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "080132ce_b2618387",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 65
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-22T11:58:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a068a816_45c9c113",
+      "range": {
+        "startLine": 404,
+        "startChar": 1,
+        "endLine": 407,
+        "endChar": 4
+      },
+      "revId": "8ae1ecb9b119892d4f91f3d796f2126b8734f439",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5bbca48_347c6894",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7536295c_d46bf358",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 65
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-22T11:58:18Z",
+      "side": 1,
+      "message": "You are right. Thanks for highlighting this part.\nHave made changes to save value into incoming world\u0027s context, before we make changes for EL3.",
+      "parentUuid": "d5bbca48_347c6894",
+      "revId": "8ae1ecb9b119892d4f91f3d796f2126b8734f439",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b21b976b_80a0852b",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-09-19T14:50:29Z",
       "side": 1,
       "message": "this will use x0 through x8. Do we have those saved?",
+      "range": {
+        "startLine": 728,
+        "startChar": 1,
+        "endLine": 728,
+        "endChar": 11
+      },
+      "revId": "8ae1ecb9b119892d4f91f3d796f2126b8734f439",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d38a45_68d564be",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 65
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-22T11:58:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b21b976b_80a0852b",
       "range": {
         "startLine": 728,
         "startChar": 1,
