@@ -1,0 +1,9 @@
+Maintainer-Review+1: Mark Dykes <mark.dykes@arm.com>
+Code-Owner-Review+1: Tang Sieu Mun <sieu.mun.tang@intel.com>
+Allow-CI+1: Mark Dykes <mark.dykes@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: Mark Dykes <mark.dykes@arm.com>
+Submitted-at: Mon, 23 Sep 2024 22:11:20 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/30759
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
