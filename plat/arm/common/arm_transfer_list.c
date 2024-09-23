@@ -7,6 +7,8 @@
 #include <plat/arm/common/plat_arm.h>
 #include <platform_def.h>
 
+static struct transfer_list_header *secure_tl = NULL;
+
 #if CRYPTO_SUPPORT
 #if defined(IMAGE_BL1) || RESET_TO_BL2 || defined(IMAGE_BL31)
 static unsigned char heap[TF_MBEDTLS_HEAP_SIZE];
@@ -108,4 +110,17 @@ void arm_transfer_list_populate_ep_info(bl_mem_params_node_t *next_param_node,
 	}
 
 	flush_dcache_range((uintptr_t)secure_tl, secure_tl->size);
+}
+
+struct transfer_list_header *arm_secure_transfer_list_init()
+{
+	secure_tl = transfer_list_init((void *)PLAT_ARM_EL3_FW_HANDOFF_BASE,
+				       PLAT_ARM_FW_HANDOFF_SIZE);
+
+	if (secure_tl == NULL) {
+		ERROR("Secure transfer list initialisation failed!\n");
+		panic();
+	}
+
+	return secure_tl;
 }
