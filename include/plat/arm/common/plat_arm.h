@@ -290,6 +290,7 @@ void arm_transfer_list_copy_hw_config(struct transfer_list_header *secure_tl,
 struct transfer_list_entry *
 arm_transfer_list_set_heap_info(struct transfer_list_header *tl);
 void arm_transfer_list_get_heap_info(void **heap_addr, size_t *heap_size);
+struct transfer_list_header *arm_secure_transfer_list_init();
 
 /* TSP utility functions */
 void arm_tsp_early_platform_setup(void);
