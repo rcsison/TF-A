@@ -52,6 +52,24 @@
       "parentUuid": "1bc0d777_ef729d75",
       "revId": "8e8aa340c831a44cc81ea4ba803d3c0281330896",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884089c6_e2efb14c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-23T15:23:43Z",
+      "side": 1,
+      "message": "A separate header would work. Although the name/location/organization of the header is something that the TF-A team comment on.",
+      "parentUuid": "7f8bf04b_4873d5ee",
+      "revId": "8e8aa340c831a44cc81ea4ba803d3c0281330896",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
