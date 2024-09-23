@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91e618d_08d99443",
+        "filename": "docs/plat/arm/automotive_rd/index.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001075
+      },
+      "writtenOn": "2024-09-23T11:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc94c80_aed928a2",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "cbb326539cca4f5c4b1df395ac3b336a95cf9ad6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "869cc137_236d15ff",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d565b993_fed4e1e9",
+        "filename": "docs/plat/arm/automotive_rd/index.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001075
+      },
+      "writtenOn": "2024-09-23T11:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869cc137_236d15ff",
+      "range": {
+        "startLine": 18,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "cbb326539cca4f5c4b1df395ac3b336a95cf9ad6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2551a3a_e25a4074",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-23T10:34:00Z",
       "side": 1,
       "message": "nit: TF-A or Trusted Firmware-A. Might also be helfpul to link the design document here: docs/design/trusted-board-boot.rst.",
+      "range": {
+        "startLine": 22,
+        "startChar": 42,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "cbb326539cca4f5c4b1df395ac3b336a95cf9ad6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7960868_1bc4dff5",
+        "filename": "docs/plat/arm/automotive_rd/index.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001075
+      },
+      "writtenOn": "2024-09-23T11:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2551a3a_e25a4074",
       "range": {
         "startLine": 22,
         "startChar": 42,
