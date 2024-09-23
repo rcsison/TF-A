@@ -34,6 +34,24 @@
       "parentUuid": "8feba4f7_af941544",
       "revId": "8e8aa340c831a44cc81ea4ba803d3c0281330896",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8bf04b_4873d5ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-23T14:19:51Z",
+      "side": 1,
+      "message": "looks like we have tcg.h and rmmd_svc.h redefining SHAxxx_DIGEST_SIZE. This is being exposed since we wanted to have platform APIs use concrete types (el3_token_sign_request/response) in platform.h, which required including rmm_el3_token_sign.h, which needs the digest size. That caused inclusion of rmmd_svc.h, and this particular config, enables RME, and also includes tcg.h, causing redefinition.\nWhat do you guys propose to be the fix? I think this should be a single tf-a definition, so i can move the redefinition to a single new header file, and include it in tcg.h and rmmd_svc.h and create a separate patch ordered before this patch.\ndoes that work?",
+      "parentUuid": "1bc0d777_ef729d75",
+      "revId": "8e8aa340c831a44cc81ea4ba803d3c0281330896",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
