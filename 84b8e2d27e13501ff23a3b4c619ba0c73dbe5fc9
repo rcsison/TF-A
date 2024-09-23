@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f5366e_4792de0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-23T18:27:48Z",
+      "side": 1,
+      "message": "- BSD-2-Clause would be solbed by other.\n- Flexible pulish on postbuild I think it would be resolved if we retry again (Maybe connection problem).",
+      "revId": "84b8e2d27e13501ff23a3b4c619ba0c73dbe5fc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
