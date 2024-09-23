@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a94b8f1_487e4f15",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/include/platform_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-09-23T10:01:56Z",
+      "side": 1,
+      "message": "nit: for consistency use spaces before the line break (or choose one).",
+      "range": {
+        "startLine": 108,
+        "startChar": 36,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "aa763284e26826d6b1dcab6ed6dd8ccfa78e95f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b9add9_280d716f",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/include/platform_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-09-23T10:01:56Z",
+      "side": 1,
+      "message": "nit: same here wrt to line break",
+      "range": {
+        "startLine": 133,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "aa763284e26826d6b1dcab6ed6dd8ccfa78e95f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
