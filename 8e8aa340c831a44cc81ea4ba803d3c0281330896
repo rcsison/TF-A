@@ -70,6 +70,24 @@
       "parentUuid": "7f8bf04b_4873d5ee",
       "revId": "8e8aa340c831a44cc81ea4ba803d3c0281330896",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d122bec_96c66443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-23T15:44:21Z",
+      "side": 1,
+      "message": "I noticed this macro is defined in multiple instances (apart from two you mentioned above), so it would be better to remove it from all those files. I’m fine with creating a new header that specifies all digest sizes and then including that header wherever needed.\n\n```\ndrivers/st/crypto/stm32_hash.c:#define SHA256_DIGEST_SIZE               32U\ninclude/drivers/measured_boot/event_log/tcg.h:#define SHA256_DIGEST_SIZE        32\ninclude/drivers/nxp/crypto/caam/hash.h:#define SHA256_DIGEST_SIZE 32\ninclude/services/rmmd_svc.h:#define SHA256_DIGEST_SIZE  32U\n```",
+      "parentUuid": "884089c6_e2efb14c",
+      "revId": "8e8aa340c831a44cc81ea4ba803d3c0281330896",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
