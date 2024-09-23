@@ -25,6 +25,14 @@ enum mhu_error_t {
 };
 
 /**
+ * Structure used by RSE comms
+ */
+struct mhu_addr {
+	uintptr_t mbx_sender_base;
+	uintptr_t mbx_receiver_base;
+};
+
+/**
  * Initializes sender MHU.
  *
  * mhu_sender_base	Base address of sender MHU.
