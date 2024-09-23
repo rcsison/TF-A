@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b0478c5_18e06659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-23T15:01:46Z",
+      "side": 1,
+      "message": "From there, you can click on \"index.html\". It will show four other links. the newly introduced violations can be seen in a graphical form from the link \"New issues, groupped per file changed (HTML).\"\n\nI believe it would be impossible to fix all the violations but please check if you could fix any major MISRA issues.\n\nhttps://ci-builds.trustedfirmware.org/static-files/HBdhM_bFa9c24L75L5OqQbxBtW7sLE_fDctyVPehGDQxNzI3MTAzNjE4Nzg1Ojk6YW5vbnltb3VzOmpvYi90Zi1hLWVjbGFpci1kZWx0YS8yNDc3L2FydGlmYWN0/new_issues_html/by_service.html#first_file/service\u0026kind{%22select%22:true,%22selection%22:{%22hiddenAreaKinds%22:[],%22hiddenSubareaKinds%22:[],%22show%22:false,%22selector%22:{%22enabled%22:true,%22negated%22:false,%22kind%22:2,%22children%22:[{%22enabled%22:true,%22negated%22:false,%22kind%22:0,%22domain%22:%22kind%22,%22inputs%22:[{%22enabled%22:true,%22text%22:%22information%22}]},{%22enabled%22:true,%22negated%22:false,%22kind%22:0,%22domain%22:%22service%22,%22inputs%22:[{%22enabled%22:true,%22text%22:%22MC3R1.R5.9%22}]},{%22enabled%22:true,%22negated%22:false,%22kind%22:0,%22domain%22:%22service%22,%22inputs%22:[{%22enabled%22:true,%22text%22:%22MC3R1.R8.3%22}]}]}}}",
+      "parentUuid": "c8dc70bb_728b0b12",
+      "revId": "ed3c923de4851838f53511de1eb1c05ad0cda1cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9801df8_63fc9dc3",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 7
