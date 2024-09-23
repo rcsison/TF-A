@@ -16,6 +16,24 @@
       "message": "I have pinged TF-A maintainers to give MR+1 score",
       "revId": "8e8aa340c831a44cc81ea4ba803d3c0281330896",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc0d777_ef729d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-23T13:32:59Z",
+      "side": 1,
+      "message": "Hi can you pls check this build failure:\nhttps://ci.trustedfirmware.org/job/tf-a-builder/4259514/consoleFull\n\nreproduced by \n`make  ARM_ROTPK_LOCATION\u003ddevel_rsa BRANCH_PROTECTION\u003d1 CROSS_COMPILE\u003daarch64-none-elf- ENABLE_FEAT_MTE2\u003d1 CTX_INCLUDE_PAUTH_REGS\u003d1 ENABLE_RME\u003d1 FVP_TRUSTED_SRAM_SIZE\u003d384 GENERATE_COT\u003d1 MEASURED_BOOT\u003d1 PLAT\u003dfvp ROT_KEY\u003dplat/arm/board/common/rotpk/arm_rotprivk_rsa.pem SPD\u003dspmd TRUSTED_BOARD_BOOT\u003d1 GIC_EXT_INTID\u003d1 PLAT_TEST_SPM\u003d1 SP_LAYOUT_FILE\u003ddummy MBEDTLS_DIR\u003d../mbedtls-3.6.0\n`",
+      "parentUuid": "8feba4f7_af941544",
+      "revId": "8e8aa340c831a44cc81ea4ba803d3c0281330896",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
