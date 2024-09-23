@@ -16,6 +16,23 @@
       "message": "Propagating Verified+1 from the top patch.",
       "revId": "5acc316466bdde9257e8076133d7fc8913f73bf8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafb79d3_2e143602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-23T08:24:43Z",
+      "side": 1,
+      "message": "Upgrading Yann\u0027s vote to CoR+1",
+      "revId": "5acc316466bdde9257e8076133d7fc8913f73bf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
