@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "631ae2f0_ba705546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-24T20:35:16Z",
+      "side": 1,
+      "message": "In MISRA terminology, the violations are categorized as either mandatory/required/advisory:\n1) Mandatory guidelines shall always be complied with\n2) Required guidelines shall be complied with, unless subject to a Deviation\n3) Advisory guidelines are considered good practice, but compliance is less formal.\n\nBy major, I meant \"Mandatory\". It looks like after patchset 11, there is one mandatory violation left:\n\n---------------------------------------------\u003e\nAdded for MC3R1.R21.18: (mandatory) The `size_t\u0027 argument passed to any function in `\u003cstring.h\u003e\u0027 shall have an appropriate value\n  caution: 1\n\n  service MC3R1.R21.18 --\u003e first file plat/arm/board/fvp/fvp_el3_token_sign.c\n    caution: 1\n\ncaution for rule MC3R1.R21.18: (mandatory) The `size_t\u0027 argument passed to any function in `\u003cstring.h\u003e\u0027 shall have an appropriate value. (untagged)\nplat/arm/board/fvp/fvp_el3_token_sign.c:79.40-79.52: Loc #1 [culprit: argument #3 (designation (`.\u0027) of field `el3_token_sign_response::\u003canonymous union\u003e::sig_len\u0027) has unknown value; the smallest size of the pointer arguments is 512]\nplat/arm/board/fvp/fvp_el3_token_sign.c:79.16-79.34: Loc #2 [evidence: argument #1 (designation (`.\u0027) of field `el3_token_sign_response::\u003canonymous union\u003e::signature_buf\u0027) allows up to size 512]\nplat/arm/board/fvp/fvp_el3_token_sign.c:79.9-79.53: Loc #3 [context: call to function `memset(void*, int, size_t)\u0027]\n\n------------------------------------------------------\u003e\n\nhttps://ci-builds.trustedfirmware.org/static-files/HKGIMvm9yoCtGSPJ2IFy6uEi2MfQXbRTzYBdiEC22qcxNzI3MjA4ODYwMDUwOjk6YW5vbnltb3VzOmpvYi90Zi1hLWVjbGFpci1kZWx0YS8yNDkyL2FydGlmYWN0/misra_delta.txt",
+      "parentUuid": "055a1893_d8815806",
+      "revId": "ed3c923de4851838f53511de1eb1c05ad0cda1cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9801df8_63fc9dc3",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 7
