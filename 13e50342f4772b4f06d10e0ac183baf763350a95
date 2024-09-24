@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fa2617_eea5dcf7",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-24T01:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b7ff56_9ac7559e",
+      "range": {
+        "startLine": 1492,
+        "startChar": 0,
+        "endLine": 1492,
+        "endChar": 32
+      },
+      "revId": "13e50342f4772b4f06d10e0ac183baf763350a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba031350_464cfa64",
@@ -101,6 +125,30 @@
       "writtenOn": "2024-09-19T21:33:42Z",
       "side": 1,
       "message": "Do we need SCTLR2_EL3 to be defined? Since it\u0027s not used in EL3 right now.",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 680,
+        "endChar": 53
+      },
+      "revId": "13e50342f4772b4f06d10e0ac183baf763350a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e3097c_e99fc120",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-24T01:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea139f39_7b519333",
       "range": {
         "startLine": 680,
         "startChar": 0,
