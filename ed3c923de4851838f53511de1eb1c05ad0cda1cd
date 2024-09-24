@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "055a1893_d8815806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-09-24T16:35:14Z",
+      "side": 1,
+      "message": "im not clear what \"major\" misra issues are. i went through most of them and fixed some, but most of them seem like general TF-A code base problems.",
+      "parentUuid": "1b0478c5_18e06659",
+      "revId": "ed3c923de4851838f53511de1eb1c05ad0cda1cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9801df8_63fc9dc3",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 7
