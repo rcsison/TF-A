@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43d3f90c_ce7dbd66",
+        "filename": "include/lib/cpus/aarch64/cortex_a75.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-24T22:27:11Z",
+      "side": 1,
+      "message": "maybe we could just have an inline function to check from a75.S?\nreturn boolean to context management?",
+      "parentUuid": "411ef4b2_c44d0f8a",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62be8dab_6942fca1",
         "filename": "lib/cpus/errata_common.c",
         "patchSetId": 3
