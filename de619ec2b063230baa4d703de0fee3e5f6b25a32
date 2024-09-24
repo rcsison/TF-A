@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f49fd2_cac34289",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-24T13:14:13Z",
+      "side": 1,
+      "message": "Please push a separate patch for changes to common arm source files.",
+      "revId": "de619ec2b063230baa4d703de0fee3e5f6b25a32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
