@@ -105,6 +105,30 @@
       },
       "revId": "88c3094297f1f348b36aa3aef0812ac6771bc847",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83601aba_3c25ff39",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-24T11:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b477701_e73838c1",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "88c3094297f1f348b36aa3aef0812ac6771bc847",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
