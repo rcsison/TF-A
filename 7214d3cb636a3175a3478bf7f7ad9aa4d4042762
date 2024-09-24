@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62be8dab_6942fca1",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-24T22:12:29Z",
+      "side": 1,
+      "message": "minor nit:\n\nwe could rename this function to `errata_a75_764081_applies` returning bool either true or false, and could just have:\n\nif (errata_a75_764081_applies())\n    ......\n\nIn context management",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
