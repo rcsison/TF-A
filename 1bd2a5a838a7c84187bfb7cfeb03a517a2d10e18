@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9e5afb_290459a5",
+        "filename": "plat/arm/board/neoverse_rd/common/include/nrd3/nrd_plat_arm_def3.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2024-09-24T11:26:55Z",
+      "side": 1,
+      "message": "nit: Missing *",
+      "revId": "1bd2a5a838a7c84187bfb7cfeb03a517a2d10e18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
