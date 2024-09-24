@@ -16,6 +16,24 @@
       "message": "Issue with static check;\n\nheader must not be longer than 50 characters, current length is 59",
       "revId": "735b84efcee6cdf66b86b2c9a89e993b22007cf7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55024530_ccbaff85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-24T12:16:35Z",
+      "side": 1,
+      "message": "Just a precision here, the header line length is just a warning, it is very hard to fit in 50 characters. The error is the other one, and usually it is because the first letter after the colon is upper-case, which shouldn\u0027t be the case. So the correction here would just be changing `Update` to `update`",
+      "parentUuid": "cad4dedf_4f128635",
+      "revId": "735b84efcee6cdf66b86b2c9a89e993b22007cf7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
