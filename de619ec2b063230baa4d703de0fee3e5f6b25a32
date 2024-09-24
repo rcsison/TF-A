@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cdcc99_3894a02d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2024-09-24T13:21:45Z",
+      "side": 1,
+      "message": "Nits. LGTM otherwise",
+      "revId": "de619ec2b063230baa4d703de0fee3e5f6b25a32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5233f601_045f30c2",
+        "filename": "plat/arm/board/neoverse_rd/common/include/nrd3/nrd_plat_arm_def3.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2024-09-24T13:21:45Z",
+      "side": 1,
+      "message": "Sorry this is a nit pick again: We generally tend to leave a space before text in block comments. Could you please add for if/else and endif",
+      "range": {
+        "startLine": 445,
+        "startChar": 2,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "de619ec2b063230baa4d703de0fee3e5f6b25a32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84f49fd2_cac34289",
