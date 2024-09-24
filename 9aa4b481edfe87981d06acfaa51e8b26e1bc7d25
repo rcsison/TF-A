@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "979008ab_c0f2857c",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 69
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-24T08:10:44Z",
+      "side": 1,
+      "message": "ah, I was just digging in my notes from before, I think that\u0027s how it was intended to be in the first place. I wanted the basic context saving to be the very first thing that was done such that root context can happen immediately after but before any actual processing. From a quick look that\u0027s what `prepare_el3_entry` does, could we not repurpose this? In fact, I think it almost 100% overlaps this function now.",
+      "parentUuid": "751b7b28_f21410ba",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "9aa4b481edfe87981d06acfaa51e8b26e1bc7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e301fcad_d43385b4",
         "filename": "bl31/aarch64/runtime_exceptions.S",
         "patchSetId": 69
