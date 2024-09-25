@@ -93,7 +93,7 @@ uint32_t pll_source_sync_read(uint32_t pll_mem_offset)
 	return rdata;
 }
 
-void config_clkmgr_handoff(handoff *hoff_ptr)
+int config_clkmgr_handoff(handoff *hoff_ptr)
 {
 	/* Take both PLL out of reset and power up */
 
@@ -129,6 +129,8 @@ void config_clkmgr_handoff(handoff *hoff_ptr)
 			CLKMGR_MAINPLL_EN_RESET);
 	mmio_write_32(CLKMGR_PERPLL + CLKMGR_PERPLL_EN,
 			CLKMGR_PERPLL_EN_RESET);
+
+	return 0;
 }
 
 /* Extract reference clock from platform clock source */
