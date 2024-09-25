@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7c35d95_6ec1d535",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-25T10:22:59Z",
+      "side": 1,
+      "message": "what was wrong with it before?",
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "411ef4b2_c44d0f8a",
         "filename": "include/lib/cpus/aarch64/cortex_a75.h",
         "patchSetId": 3
@@ -43,6 +60,46 @@
         "startChar": 37,
         "endLine": 55,
         "endChar": 41
+      },
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec916cc3_d672432c",
+        "filename": "include/lib/cpus/aarch64/cortex_a75.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-25T10:22:59Z",
+      "side": 1,
+      "message": "this function will always be compiled in if referenced, an unconditional declaration should be enough",
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a804d3_56eebd9d",
+        "filename": "lib/cpus/aarch64/cortex_a75.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-25T10:22:59Z",
+      "side": 1,
+      "message": "I believe this whole thing can be replaced by \n`check_erratum_ls cortex_a75, ERRATUM(764081), CPU_REV(0, 0)`\nThe ERRATA_MISSING function should be handled by the framework",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 52
       },
       "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
