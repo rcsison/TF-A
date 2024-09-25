@@ -39,6 +39,30 @@
       },
       "revId": "4f3f62c771351caad3da67e2d0f51f35248c7fde",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba799e3_30063c50",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2024-09-25T11:01:56Z",
+      "side": 1,
+      "message": "Hi @Boyan,\n\nThank you for your prompt feedback. I also thought about this. Initially, I wanted to use a platform-specific place and a platform-specific framework to manage the S32-specific errata. Unfortunately, I could not find such a framework. Therefore, the only option I could think of would be to add the following to `plat/nxp/s32/s32g274ardb2/platform.mk`:\n```make\nS32_ERRATA_LIST \u003d ERRATA_S32_051700 ERRATA_S32_051701 ERRATA_S32_051702 ...\n\n$(eval $(call default_zeros, $(S32_ERRATA_LIST)))\n$(eval $(call add_defines, $(S32_ERRATA_LIST)))\n$(eval $(call assert_booleans, $(S32_ERRATA_LIST)))\n```\n\nRegards,\nGhennadi",
+      "parentUuid": "d09b38e3_f8a67794",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 1000,
+        "endChar": 34
+      },
+      "revId": "4f3f62c771351caad3da67e2d0f51f35248c7fde",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
