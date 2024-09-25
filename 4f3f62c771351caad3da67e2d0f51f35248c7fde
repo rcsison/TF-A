@@ -87,6 +87,30 @@
       },
       "revId": "4f3f62c771351caad3da67e2d0f51f35248c7fde",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df89cdde_cd7075ed",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2024-09-25T12:14:37Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "49ea0de6_cad2dd06",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 1000,
+        "endChar": 34
+      },
+      "revId": "4f3f62c771351caad3da67e2d0f51f35248c7fde",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
