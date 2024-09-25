@@ -16,6 +16,29 @@
       "message": "Hi @Madhukar,\n\nThe CI jobs failed due to this error:\n```\n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\n\nNew source files have been identified in your patch..\ndrivers/nxp/clk/s32cc/mc_rgm.c\n```\n\nCould you please help here?\n\nRegards,\nGhennadi",
       "revId": "4f3f62c771351caad3da67e2d0f51f35248c7fde",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09b38e3_f8a67794",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-25T10:45:20Z",
+      "side": 1,
+      "message": "this file is largely for cpu errata and/or things that apply more generally. This erratum seems very well contained to the S32 platform. Wouldn\u0027t `plat/nxp/s32/s32g274ardb2/platform.mk` not be a better place for this?\n\nSimilarly for the docs entry and `docs/plat/nxp/`",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 1000,
+        "endChar": 34
+      },
+      "revId": "4f3f62c771351caad3da67e2d0f51f35248c7fde",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
