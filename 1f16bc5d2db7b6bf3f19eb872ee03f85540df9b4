@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb15b35_8c03d3cd",
+        "filename": "include/lib/el3_runtime/context_el2.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-25T10:31:46Z",
+      "side": 1,
+      "message": "the answer is probably no, but I want to ask anyway: wouldn\u0027t there be a benefit in doing something like this in a common place\n```\n#if ENABLE_FEAT_D128\n\ttypedef uint128_t vhe_width;\n#else\n\ttypedef uint64_t vhe_width;\n#endif\n```\nand then using `vhe_width` in the places below? It would certainly be shorter and possibly a little more obvious that it\u0027s the same registers?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "1f16bc5d2db7b6bf3f19eb872ee03f85540df9b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d524566a_c89d7ad3",
+        "filename": "include/lib/el3_runtime/context_el2.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-25T10:31:46Z",
+      "side": 1,
+      "message": "I think this cast needs upgrading?",
+      "range": {
+        "startLine": 272,
+        "startChar": 10,
+        "endLine": 272,
+        "endChar": 18
+      },
+      "revId": "1f16bc5d2db7b6bf3f19eb872ee03f85540df9b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
