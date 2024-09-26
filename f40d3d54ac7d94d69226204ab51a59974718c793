@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b8b57b_a52313b9",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-09-26T08:44:18Z",
+      "side": 1,
+      "message": "For my understanding, do we make a distinction between features that are mandatory from a specific version of the architecture? The Arm ARM states this is only mandataory from v8.9.\n\n\u003e This feature is OPTIONAL from Armv8.0 implementations and mandatory in Armv8.9\n\u003e implementations.",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 2
+      },
+      "revId": "f40d3d54ac7d94d69226204ab51a59974718c793",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
