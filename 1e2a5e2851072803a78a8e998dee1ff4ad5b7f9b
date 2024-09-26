@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7720966c_a95daf0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-26T15:04:27Z",
+      "side": 1,
+      "message": "@Amit, could you upgrade your vote to Code-Owner-Review+1?",
+      "revId": "1e2a5e2851072803a78a8e998dee1ff4ad5b7f9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
