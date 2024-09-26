@@ -51,6 +51,24 @@
       "message": "LGTM.\nJFYI:\nWe need a build config in our CI setup to exercise this code block, which is why this got overlooked.",
       "revId": "19082c20d98456d147816d8ebf01f4e6721c7b12",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da01eac_09b1ace6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-09-26T13:29:10Z",
+      "side": 1,
+      "message": "Hi please find the details here:\nhttps://trustedfirmware-a.readthedocs.io/en/latest/process/contributing.html#test-build-configurations\nReference patch: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/10922",
+      "parentUuid": "254f49b4_5950b897",
+      "revId": "19082c20d98456d147816d8ebf01f4e6721c7b12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
