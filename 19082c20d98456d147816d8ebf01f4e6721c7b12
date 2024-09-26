@@ -16,6 +16,24 @@
       "message": "I was curious why it was not caught in our CI and figured out that this combination of build is not part of our CI .\n@Levi, would you be adding a CI config with following combination in future \nSPMC_AT_EL3\u003d1 \nNS_TIMER_SWITCH\u003d1",
       "revId": "19082c20d98456d147816d8ebf01f4e6721c7b12",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "254f49b4_5950b897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-09-26T13:20:52Z",
+      "side": 1,
+      "message": "\u003e @Levi, would you be adding a CI config with following combination in future\nSPMC_AT_EL3\u003d1\n\nNo worries. But Would you let me know how to add CI config for TF-A? \n\nThanks.",
+      "parentUuid": "1e8950ce_48c0d021",
+      "revId": "19082c20d98456d147816d8ebf01f4e6721c7b12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
