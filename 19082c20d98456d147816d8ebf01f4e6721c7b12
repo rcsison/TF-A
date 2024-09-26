@@ -69,6 +69,24 @@
       "parentUuid": "254f49b4_5950b897",
       "revId": "19082c20d98456d147816d8ebf01f4e6721c7b12",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795b08eb_0e536720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-09-26T13:43:19Z",
+      "side": 1,
+      "message": "Hi as I shared earlier in this change, it will be preferable completely avoiding this option. It had been introduced back in Armv7 to solve another problem with registers banking. But it shall no longer be used from Armv8 onwards.\nI\u0027d investigate if we can use another resource than an arch timer from within the StMM partition e.g. delays can be implemented by active polling of the system counter.",
+      "parentUuid": "1da01eac_09b1ace6",
+      "revId": "19082c20d98456d147816d8ebf01f4e6721c7b12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
