@@ -75,6 +75,9 @@ uint64_t ipi_smc_handler(uint32_t smc_fid, uint64_t x1, uint64_t x2,
 	uint32_t ipi_remote_id;
 	uint32_t is_secure;
 
+	(void) x4;
+	(void) flags;
+	(void) cookie;
 	ipi_local_id = x1 & UNSIGNED32_MASK;
 	ipi_remote_id = x2 & UNSIGNED32_MASK;
 
