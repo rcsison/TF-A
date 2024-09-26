@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa7cded_6ea266f4",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-09-26T08:24:52Z",
+      "side": 1,
+      "message": "nit: does this need one more indent?",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 2
+      },
+      "revId": "a575ef28b8b7c237365fdeca0f011cdb0d682efb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
