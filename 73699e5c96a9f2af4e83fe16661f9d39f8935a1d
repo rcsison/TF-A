@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60d2f67_063332f0",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-26T16:26:35Z",
+      "side": 1,
+      "message": "looks good just minor nit.\n\nthe check could be done here.\n\nlike:\n\n[...]\n\n{\nlong rev_var \u003d cpu_get_rev_var();\nif (check_erratum_cortex_a75_764081(rev_var) \u003d\u003d ERRATA_APPLIES)\n    return true;\n\nreturn false;\n}\n\n[...]",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "73699e5c96a9f2af4e83fe16661f9d39f8935a1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
