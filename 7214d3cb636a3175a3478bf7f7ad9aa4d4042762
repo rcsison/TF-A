@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c29be6_70455024",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-09-26T15:40:04Z",
+      "side": 1,
+      "message": "The mitigation was being applied to all the variants.",
+      "parentUuid": "c7c35d95_6ec1d535",
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "411ef4b2_c44d0f8a",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "maybe we could just have an inline function to check from a75.S?\nreturn boolean to context management?",
       "parentUuid": "411ef4b2_c44d0f8a",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "870287a9_965dbac0",
+        "filename": "include/lib/cpus/aarch64/cortex_a75.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-09-26T15:40:04Z",
+      "side": 1,
+      "message": "Since the cpu_get_rev_var function returns long. So added the same here",
+      "parentUuid": "43d3f90c_ce7dbd66",
       "range": {
         "startLine": 55,
         "startChar": 37,
@@ -105,6 +147,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95d9fe0_c0280375",
+        "filename": "lib/cpus/aarch64/cortex_a75.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-09-26T15:40:04Z",
+      "side": 1,
+      "message": "Acknowledged, yes have changed to this and have also changed from runtime to reset.",
+      "parentUuid": "b4a804d3_56eebd9d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000d8d3b_df813786",
+        "filename": "lib/cpus/aarch64/cortex_a75.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-09-26T15:40:04Z",
+      "side": 1,
+      "message": "Yes, this should work. I think this erratum can still be retained as a reset erratum and Errata Missing should be taken care of during the",
+      "parentUuid": "b4a804d3_56eebd9d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62be8dab_6942fca1",
@@ -128,6 +218,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7669f65c_178496ac",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-09-26T15:40:04Z",
+      "side": 1,
+      "message": "I have renamed the function. But since there are three return values I had not added bool\nERRATA_NOT_APPLIES      0                                                                  \nERRATA_APPLIES          1                                                                  \nERRATA_MISSING          2\nSince I\u0027ve added the macro now instead of the function, I have changed this to bool. \nTo be able to call this function directly in context_mgmt.c I need to declare the fn as extern in the context_mgmt.c file else there is a failure with linkage.",
+      "parentUuid": "62be8dab_6942fca1",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe98853_a17c161e",
@@ -141,6 +255,30 @@
       "writtenOn": "2024-09-24T22:25:30Z",
       "side": 1,
       "message": "I believe we could accomplish in assembly itself?\n\n[...]\nbl\tcpu_get_rev_var\nmov\tx1, #0x00\nb\tcpu_rev_var_ls\n[...]",
+      "range": {
+        "startLine": 36,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40a9078_af161f86",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-09-26T15:40:04Z",
+      "side": 1,
+      "message": "I tested with the macro Boyan suggested and it works ok, initially I thought that we had to write the function without using the macro. So, need to retain this here to extract the revision and variant info.",
+      "parentUuid": "ffe98853_a17c161e",
       "range": {
         "startLine": 36,
         "startChar": 16,
