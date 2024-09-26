@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8231786b_aa08b440",
+        "filename": "drivers/tpm/tpm2.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "021a624a_efcd875f",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ff3d66d_407857f3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-11T19:45:01Z",
       "side": 1,
       "message": "nit: put a tab here, and similarly for all other defines below",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868111da_79cbe1fa",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9ff3d66d_407857f3",
       "range": {
         "startLine": 12,
         "startChar": 23,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a40955_c5ffdae3",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "412c63ef_e05f86fc",
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00e1364d_2ab265ce",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-09-11T19:45:01Z",
       "side": 1,
       "message": "There is no control over the value of ``i``, which can lead to a buffer overflow. This is because line 61 considers data_length, which can vary, potentially causing issues if ``i`` exceeds the buffer\u0027s capacity i.e. 255.\nFor example, consider i\u003dstart where start\u003d255 with new_len\u003d1/2/4.",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d224d150_cc7d279d",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "I added a check to make sure that the start + new_len does not exceed the size of the buffer, if it does then we print an error message and return.\n\nA side note: I removed the use of data_length and now I use the cmd_size parameter to keep track of the size when writing to the buffer, this makes the tpm_cmd structure avoid the use of an extra byte, and make more sense when writing additional TPM Command APIs.",
+      "parentUuid": "00e1364d_2ab265ce",
       "range": {
         "startLine": 77,
         "startChar": 12,
@@ -104,6 +194,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d7d94c_313b993c",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d9c7cbe9_8dde8595",
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e0686dd_36e65d5a",
@@ -117,6 +225,30 @@
       "writtenOn": "2024-09-11T19:45:01Z",
       "side": 1,
       "message": "Why return is necessary here when it always returns 0?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4da6ee_07daf539",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "changed to void return type",
+      "parentUuid": "3e0686dd_36e65d5a",
       "range": {
         "startLine": 29,
         "startChar": 1,
@@ -150,6 +282,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "977a7dca_73da5749",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "I have changed this function so that it now returns -1 if the locality was not successfully relinquished.",
+      "parentUuid": "645a313b_4d5b4c97",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9f30651_8cab56be",
@@ -163,6 +319,30 @@
       "writtenOn": "2024-09-11T19:45:01Z",
       "side": 1,
       "message": "Function\u0027s return is uint16 but actually it is returning -ve value at line no. 131.",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10f7f76_a462060a",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Changed to int return to accommodate negative integer values",
+      "parentUuid": "a9f30651_8cab56be",
       "range": {
         "startLine": 109,
         "startChar": 7,
@@ -190,6 +370,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90661764_57680067",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ecb8a19c_08dd510a",
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40010d72_f4e326c2",
@@ -207,6 +405,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555df708_fc94a84f",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40010d72_f4e326c2",
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daeebeac_b8362d03",
@@ -220,6 +436,30 @@
       "writtenOn": "2024-09-11T19:45:01Z",
       "side": 1,
       "message": "headers are not in alphabetical order?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6fd367_ab50328d",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "daeebeac_b8362d03",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -253,6 +493,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67240ec3_41990c55",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "deb5433e_53f8b6a8",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d975037_dcbd5a73",
@@ -266,6 +530,30 @@
       "writtenOn": "2024-09-11T19:45:01Z",
       "side": 1,
       "message": "nit: provide one more tab here.",
+      "range": {
+        "startLine": 189,
+        "startChar": 22,
+        "endLine": 189,
+        "endChar": 25
+      },
+      "revId": "63a57cfef83f766c53f77b7f8f860a803fee78fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480a44e6_28a5dbe5",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T17:08:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2d975037_dcbd5a73",
       "range": {
         "startLine": 189,
         "startChar": 22,
