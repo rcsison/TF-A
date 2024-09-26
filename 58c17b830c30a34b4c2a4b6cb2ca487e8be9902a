@@ -39,6 +39,30 @@
       },
       "revId": "58c17b830c30a34b4c2a4b6cb2ca487e8be9902a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aaa986e_faac64c1",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-26T20:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92500c3c_39fb6eaa",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "58c17b830c30a34b4c2a4b6cb2ca487e8be9902a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
