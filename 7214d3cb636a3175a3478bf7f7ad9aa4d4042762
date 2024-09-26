@@ -124,6 +124,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af1c751_27b302b5",
+        "filename": "include/lib/cpus/aarch64/cortex_a75.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-09-26T16:19:31Z",
+      "side": 1,
+      "message": "Acknowledged, I made the change, do you mind checking if the change I made was what you were referring to as well?",
+      "parentUuid": "ec916cc3_d672432c",
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4a804d3_56eebd9d",
