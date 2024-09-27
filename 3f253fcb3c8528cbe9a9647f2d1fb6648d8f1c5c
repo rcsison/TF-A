@@ -34,6 +34,24 @@
       "parentUuid": "1626988f_fdc756f4",
       "revId": "3f253fcb3c8528cbe9a9647f2d1fb6648d8f1c5c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7f4f78_3ff6456b",
+        "filename": "include/lib/el3_runtime/context_el2.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-27T09:08:42Z",
+      "side": 1,
+      "message": "sorry, I hadn\u0027t realised it was its own extension (wouldn\u0027t it make sense to have a FEAT_SYSREG128 flag then?). In any case, if this extension isn\u0027t implemented it will be 64-bit so the `sysreg128_t` name isn\u0027t ideal. I think `feat_sysreg128_t` would convey what you want a bit better.\n\nCuriously, we have `u_register_t`, maybe a more global define of `u_register128_t` might also work? That would also solve the double definition at the moment",
+      "parentUuid": "58f6d9f1_e76213a9",
+      "revId": "3f253fcb3c8528cbe9a9647f2d1fb6648d8f1c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

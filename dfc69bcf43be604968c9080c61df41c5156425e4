@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce657f5_f061ec2a",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-27T09:08:42Z",
+      "side": 0,
+      "message": "any reason to drop this? This is useful when using older compilers with less featured builds.",
+      "revId": "dfc69bcf43be604968c9080c61df41c5156425e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
