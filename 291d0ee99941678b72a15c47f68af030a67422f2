@@ -140,6 +140,30 @@
       },
       "revId": "291d0ee99941678b72a15c47f68af030a67422f2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba43215_aa2c4d89",
+        "filename": "drivers/arm/gic/v3/gicv3_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-27T16:24:42Z",
+      "side": 1,
+      "message": "you\u0027re right about the assert, I didn\u0027t really think about it, s/assert/panic would work just fine to me. I don\u0027t have strong feelings against the loop, but it feels like treating a symptom, so it should at least report a loud error.\n\nAnd I hadn\u0027t thought about the I/F bits, you\u0027re right it won\u0027t matter, thanks for pointing it out.",
+      "parentUuid": "f37efcb5_894bbee3",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "291d0ee99941678b72a15c47f68af030a67422f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
