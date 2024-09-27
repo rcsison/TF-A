@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69d8eb9_924573dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-27T07:37:00Z",
+      "side": 1,
+      "message": "There are still some unresolved comments, could you you click the Done button if they are corrected, or resolve them otherwise?",
+      "revId": "fed2afe2cd59d7ec8fd6f47fa9538e5ddd468112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
