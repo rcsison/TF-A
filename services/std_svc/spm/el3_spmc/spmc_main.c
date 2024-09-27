@@ -1911,7 +1911,10 @@ static uint64_t ffa_mem_perm_get_handler(uint32_t smc_fid,
 	struct secure_partition_desc *sp;
 	unsigned int idx;
 	uintptr_t base_va = (uintptr_t)x1;
+	uintptr_t page_count = x2 + 1;
 	uint32_t tf_attr = 0;
+	uint32_t ret_tf_attr = 0;
+	unsigned int table_level;
 	int ret;
 
 	/* This request cannot originate from the Normal world. */
@@ -1943,17 +1946,49 @@ static uint64_t ffa_mem_perm_get_handler(uint32_t smc_fid,
 		return spmc_ffa_error_return(handle, FFA_ERROR_DENIED);
 	}
 
+	base_va &= ~(PAGE_SIZE_MASK);
+
 	/* Request the permissions */
-	ret = xlat_get_mem_attributes_ctx(sp->xlat_ctx_handle, base_va, &tf_attr);
+	ret = xlat_get_mem_attributes_ctx(sp->xlat_ctx_handle, base_va,
+			&ret_tf_attr, &table_level);
 	if (ret != 0) {
 		return spmc_ffa_error_return(handle,
 					     FFA_ERROR_INVALID_PARAMETER);
 	}
 
-	/* Convert TF-A permission to FF-A permissions attributes. */
-	x2 = mmap_perm_to_ffa_perm(tf_attr);
+	/*
+	 * Caculate how many pages in this block entry from base_va including
+	 * its page.
+	 */
+	x3 = ((XLAT_BLOCK_SIZE(table_level) -
+			(base_va & XLAT_BLOCK_MASK(table_level))) >> PAGE_SIZE_SHIFT);
+	base_va += XLAT_BLOCK_SIZE(table_level);
 
-	SMC_RET3(handle, FFA_SUCCESS_SMC32, 0, x2);
+	while ((x3 < page_count) && (base_va != 0x00)) {
+		ret = xlat_get_mem_attributes_ctx(sp->xlat_ctx_handle, base_va,
+				&tf_attr, &table_level);
+		if (ret != 0) {
+			return spmc_ffa_error_return(handle,
+						     FFA_ERROR_INVALID_PARAMETER);
+		}
+
+		if (ret_tf_attr != tf_attr) {
+			break;
+		}
+
+		base_va += XLAT_BLOCK_SIZE(table_level);
+		x3 += (XLAT_BLOCK_SIZE(table_level) >> PAGE_SIZE_SHIFT);
+	}
+
+	if (x3 > page_count) {
+		x3 = page_count;
+	}
+
+	/* Convert TF-A permission to FF-A permissions attributes. */
+	x2 = mmap_perm_to_ffa_perm(ret_tf_attr);
+
+	/* x3 should be page count - 1 */
+	SMC_RET4(handle, FFA_SUCCESS_SMC32, 0, x2, --x3);
 }
 
 /*******************************************************************************
