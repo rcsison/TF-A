@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f15196_2e3bd587",
+        "filename": "docs/plat/arm/automotive_rd/index.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-27T13:50:59Z",
+      "side": 1,
+      "message": "nit: remove extra \u003d",
+      "range": {
+        "startLine": 2,
+        "startChar": 26,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "1109729d2579542d7398a07eb3b8e2ca795b882b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
