@@ -20,6 +20,120 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95bcc934_d68263a4",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-27T16:25:19Z",
+      "side": 1,
+      "message": "could you separate the structure definition and declaration for readability? Perhaps, definition could be moved to header file?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb21ce3_9e5a2443",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-27T16:25:19Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5ef5c6_8a211a9d",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-27T16:25:19Z",
+      "side": 1,
+      "message": "https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#conditional-statement-bodies",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e1d553_30d487c6",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-27T16:25:19Z",
+      "side": 1,
+      "message": "https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#conditional-statement-bodies",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebd5d23_cdc95bbd",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-27T16:25:19Z",
+      "side": 1,
+      "message": "https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#conditional-statement-bodies",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3b710f_69b7d221",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-09-27T16:25:19Z",
+      "side": 1,
+      "message": "https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#conditional-statement-bodies",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf5e80f9_78dccbd1",
         "filename": "plat/imx/imx8m/include/imx_rdc.h",
         "patchSetId": 2
