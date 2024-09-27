@@ -68,6 +68,24 @@
       "parentUuid": "9ca9a1ee_ca8617ec",
       "revId": "4f3e0cdc4517f3323aaa6bd63523539f1c157a45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06295799_19c6f70a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-27T09:46:24Z",
+      "side": 1,
+      "message": "No problem. we are planning to merge REL changes in RMM next week. There is a Tf-X failing at the moment, but that is fine for the next couple of days.",
+      "parentUuid": "67a03c48_0f1566b7",
+      "revId": "4f3e0cdc4517f3323aaa6bd63523539f1c157a45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
