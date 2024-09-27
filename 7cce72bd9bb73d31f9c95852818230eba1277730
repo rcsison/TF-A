@@ -69,6 +69,24 @@
       "message": "@Manish, @Olivier, can you please give some votes for the prerequisite patch that introduces this file? I don\u0027t feel confident enough to approve this rather generic patch.",
       "revId": "7cce72bd9bb73d31f9c95852818230eba1277730",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3565b73d_c5018383",
+        "filename": "plat/allwinner/sun50i_a64/platform_defaults.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-09-27T08:12:55Z",
+      "side": 1,
+      "message": "ENABLE_LTO is supported in zynqmp platform and considering this change is restricted to plat makefile and assume that platform owners are happy with it, It should be alright.",
+      "parentUuid": "d8868142_497de6df",
+      "revId": "7cce72bd9bb73d31f9c95852818230eba1277730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
