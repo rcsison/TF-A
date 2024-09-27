@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "435a888c_c1b091cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-09-27T07:42:32Z",
+      "side": 1,
+      "message": "update (see my comment on previous patch)",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "a6f6f7b9f8e18143f9d8499e2f69dc70f69a32a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "472156aa_7e5a0381",
         "filename": "plat/intel/soc/agilex/include/socfpga_plat_def.h",
         "patchSetId": 1
