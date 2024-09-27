@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e987d9cc_62d6858a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a631d5be_8860ac30",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e37f5d89_dfc9fad1",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4fcc79_ae6f5bd2",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "changed to static",
+      "parentUuid": "e37f5d89_dfc9fad1",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94c24359_a904d285",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "static int instead?",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f31c0d8_fcf1c89d",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "changed to static",
+      "parentUuid": "94c24359_a904d285",
       "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -81,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a083c14_8ad13d4f",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "changed, I assume this is the preferred syntax when traversing an array",
+      "parentUuid": "30145a2f_f54333ad",
+      "range": {
+        "startLine": 82,
+        "startChar": 17,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "300f6315_87fcc721",
@@ -94,6 +178,24 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "can\u0027t we use existing ``err`` variable?",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e0cc8a_b84016b2",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "300f6315_87fcc721",
       "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -121,6 +223,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa58d38b_1b9a980b",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5cdac4a0_69b1953d",
+      "range": {
+        "startLine": 146,
+        "startChar": 42,
+        "endLine": 146,
+        "endChar": 43
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e84a038_42aaf59a",
@@ -134,6 +260,24 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "Is it nonce size? better to put this as a macro.",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5a259a_6b51792d",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e84a038_42aaf59a",
       "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -155,6 +299,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1656c7a_3ca32536",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d2de37da_0bed5667",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecdf6e05_1aef72df",
@@ -168,6 +330,24 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "can you use ``err`` instead?",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e73629_9ec35f73",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ecdf6e05_1aef72df",
       "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -195,6 +375,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0d10e5_12e0b85a",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "forgot to remove, this was used for the delay within the polling loop",
+      "parentUuid": "690dbbc7_2dd0e882",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e8ef189_60f82222",
@@ -208,6 +412,24 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "can you handle the return of this?",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e05d74_7f667664",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4e8ef189_60f82222",
       "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -235,6 +457,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c2910f_10826f7c",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "in the case where this statement is not true, then ret will still not have a defined value. I can add an else statement to be more specific.\n if (buf \u0026 (TPM_ACCESS_REQUEST_PENDING | TPM_ACCESS_VALID)) {",
+      "parentUuid": "d12eede6_03a2c199",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9bedf7b_cb3de4f5",
@@ -252,6 +498,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c2422b_7cf45f30",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f9bedf7b_cb3de4f5",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08414b12_4a5115e9",
@@ -265,6 +529,30 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "handle the return of this?",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 18
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2155f751_2b23cd24",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "08414b12_4a5115e9",
       "range": {
         "startLine": 142,
         "startChar": 1,
@@ -298,6 +586,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a218ecdc_2f3092ac",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "the second clause ensures that NOT both TPM_STAT_VALID and TPM_STAT_EXPECT are set high in the TPM status register. This is done because \"The TPM keeps TPM_STS_x.Expect \u003d 1 until it receives all the expected data for the command.\"",
+      "parentUuid": "2d05db87_cb45fc78",
+      "range": {
+        "startLine": 174,
+        "startChar": 18,
+        "endLine": 174,
+        "endChar": 44
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4672b969_cf8d0385",
@@ -315,6 +627,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b285f66c_d5688530",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4672b969_cf8d0385",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "996cf671_130eb7e7",
@@ -328,6 +658,30 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "what if the burstcount is ``0`` can we return error?",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 18
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa991d6_65693053",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "in tpm2_fifo_read_burstcount, the burstcount value is only returned if it is NOT zero, else -1.",
+      "parentUuid": "996cf671_130eb7e7",
       "range": {
         "startLine": 212,
         "startChar": 6,
@@ -361,6 +715,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8873581d_1de65fb9",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6f113648_1767de1b",
+      "range": {
+        "startLine": 242,
+        "startChar": 6,
+        "endLine": 242,
+        "endChar": 18
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3feebb_f72e13d6",
@@ -374,6 +752,24 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "Can you put an inline comment mentioning what this header contains?",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c56ae67_16f22084",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ff3feebb_f72e13d6",
       "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -395,6 +791,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef088c7_c098e81e",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f5329deb_95853792",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8c98b6_697235f1",
@@ -412,6 +826,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7fba24_0d81d0ff",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be8c98b6_697235f1",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "111d656b_8e4ee12b",
@@ -425,6 +857,30 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "should be boolean check ``if ((byte \u0026 1) !\u003d 0U)``",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf6a359_34b83492",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "111d656b_8e4ee12b",
       "range": {
         "startLine": 50,
         "startChar": 5,
@@ -458,6 +914,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b1013c_196223d6",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a2572c5d_3058b719",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "818aedeb_2248c8a5",
@@ -471,6 +951,30 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "It will more readable if you put braces around each condition",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 47
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c935df9_7fe3e269",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "818aedeb_2248c8a5",
       "range": {
         "startLine": 133,
         "startChar": 5,
@@ -504,6 +1008,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa99da2_733da810",
+        "filename": "include/drivers/spi.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8465b92_b2b3b397",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f7ca8d2_50295c8a",
@@ -517,6 +1045,24 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "nit: remove extra line",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee98579_4bfa71c1",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2f7ca8d2_50295c8a",
       "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -538,6 +1084,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7805449f_333368ab",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b770b472_fa9990ec",
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f75b8ed2_919e10a8",
@@ -551,6 +1115,30 @@
       "writtenOn": "2024-09-27T08:53:30Z",
       "side": 1,
       "message": "Align those comments for better readability.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "2fc7bb516569f694c903cd859d7fe915d1cdc566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e7573a_c211d04c",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-09-27T23:32:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f75b8ed2_919e10a8",
       "range": {
         "startLine": 21,
         "startChar": 1,
