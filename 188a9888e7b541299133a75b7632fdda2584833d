@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc046b4_c35172cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-09-27T09:39:18Z",
+      "side": 1,
+      "message": "in case you still need more space: REPORT_ERRATA\u003d0 should save ~1K of memory and it only needs a tiny generic code change to allow.",
+      "revId": "188a9888e7b541299133a75b7632fdda2584833d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
