@@ -46,6 +46,30 @@
       },
       "revId": "1109729d2579542d7398a07eb3b8e2ca795b882b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21158abd_41263ed2",
+        "filename": "docs/plat/arm/automotive_rd/index.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-27T14:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3417593_1acb2f2d",
+      "range": {
+        "startLine": 2,
+        "startChar": 26,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "1109729d2579542d7398a07eb3b8e2ca795b882b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
