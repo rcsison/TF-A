@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ce60c1e_6809af51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-09-27T09:38:37Z",
+      "side": 1,
+      "message": "I am trying to find a consistent bit definition of these registers, arm ARM talks about these registers but not the bit def. Individual CPU TRMs has bit definition. I am confirming my understanding, if it is CPU specific then we need to move it in CPU headers and not in arch common headers",
+      "parentUuid": "07966951_6234a461",
+      "revId": "c5388de1debed59fcd900106bde0a2fd514207ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f44766f9_b9404ed3",
         "filename": "include/lib/extensions/ras_arch.h",
         "patchSetId": 2
