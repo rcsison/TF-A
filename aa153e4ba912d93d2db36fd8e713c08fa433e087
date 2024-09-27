@@ -33,6 +33,24 @@
       "message": "why need to remove the const?",
       "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aec376a_4518ad79",
+        "filename": "plat/imx/imx8m/include/imx_rdc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001389
+      },
+      "writtenOn": "2024-09-27T08:36:31Z",
+      "side": 1,
+      "message": "Because if the UART used for the console is not the one established by the NXP design, the configuration must be changed:\n\nPlease see the following code I added in the patch:\n\nstatic void imx_rdc_console_access_enable(struct imx_rdc_cfg *rdc_cfg,\n\t\t\t\t   unsigned int console_base)\n{\n\tstruct imx_rdc_cfg *rdc;\n\tint console_pdap_index;\n\n\tconsole_pdap_index \u003d imx_rdc_uart_get_pdap_index(console_base);\n\tif (console_pdap_index \u003c 0)\n\t\treturn;\n\n\tfor (rdc \u003d rdc_cfg; rdc-\u003etype !\u003d RDC_INVALID; rdc++) {\n\t\tif (rdc-\u003etype !\u003d RDC_PDAP || rdc-\u003eindex !\u003d console_pdap_index)\n\t\t\tcontinue;\n\n\t\tif (rdc-\u003eindex \u003d\u003d console_pdap_index \u0026\u0026\n\t\t    rdc-\u003esetting.rdc_pdap \u003d\u003d (D0R | D0W))\n\t\t\treturn;\n\n\t\tif (rdc-\u003eindex \u003d\u003d console_pdap_index)\n\t\t\trdc-\u003esetting.rdc_pdap \u003d D0R | D0W;\n\t}\n}\n\nensuring that the console always has read/write access enabled for domain 0:\n\nif (rdc-\u003eindex \u003d\u003d console_pdap_index)\n\trdc-\u003esetting.rdc_pdap \u003d D0R | D0W;",
+      "parentUuid": "bf5e80f9_78dccbd1",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
