@@ -116,6 +116,30 @@
       },
       "revId": "291d0ee99941678b72a15c47f68af030a67422f2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37efcb5_894bbee3",
+        "filename": "drivers/arm/gic/v3/gicv3_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-09-27T15:44:28Z",
+      "side": 1,
+      "message": "So first I think an *assert* on a hardware state is wrong: assert\u0027s are for checking internal program logic (say: this function must be only called in the boot phase, or: some counter must be zero). Asserting on something the program cannot control is not a good idea.\n\nFor the first loop: I put this in to make sure the condition for clearing the PS_BIT is met. It could indeed be argued that CA *must* be 1 at this point, and report an error otherwise. Not sure an \"assert\" is the right answer, though, see above. We could keep the loop, but report a warning or an error. That would be the most user friendly, I think. But dropping the loop and just report an error is good as well.\nI just don\u0027t want to give up too quickly, as it seems easy enough to wait, and the worst outcome (system hangs) is not worse than the forced panic.\n\nFor the last point: I think it\u0027s not about an active CPU interface, it\u0027s really about the power management state of the redistributor? IRQ delivery should be disabled at this point, courtesy of PSTATE.I and .F being set, so we don\u0027t expect any harm here for the running code. I don\u0027t think we can assume that TF-A is the first code that runs on the core, or the first code to use interrupts?\nAlso I think it sounds a bit over the top to require to power down the redistributor before handing off from a prior firmware stage. And particularly in this case there is nothing we can do about it anyway, since it\u0027s the mask-programmed BootROM of the SoC that runs before.",
+      "parentUuid": "c456d31e_f9e33bb7",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "291d0ee99941678b72a15c47f68af030a67422f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
