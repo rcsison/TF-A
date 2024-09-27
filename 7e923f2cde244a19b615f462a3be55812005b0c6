@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48578602_fecb9afb",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/include/plat_macros.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-27T13:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70169ce6_130e8693",
+      "range": {
+        "startLine": 2,
+        "startChar": 35,
+        "endLine": 2,
+        "endChar": 51
+      },
+      "revId": "7e923f2cde244a19b615f462a3be55812005b0c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0531208c_6d148d0a",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/include/plat_macros.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-27T13:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b44cadfe_4afdece3",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "7e923f2cde244a19b615f462a3be55812005b0c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a95c523_123a193a",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-05T12:39:57Z",
       "side": 1,
       "message": "align these macro assignment values.",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "7e923f2cde244a19b615f462a3be55812005b0c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708a2052_66505c34",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/include/platform_def.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-27T13:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a95c523_123a193a",
       "range": {
         "startLine": 10,
         "startChar": 30,
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d7b898_b8edae9e",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/platform.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-27T13:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66cde71_8c905f5f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "7e923f2cde244a19b615f462a3be55812005b0c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f1bd7dc_2a4d9bd9",
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "901ab3b0_c53a7cad",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/platform.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-27T13:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1bd7dc_2a4d9bd9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "7e923f2cde244a19b615f462a3be55812005b0c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a74959c_4e5f9c11",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-06-05T12:39:57Z",
       "side": 1,
       "message": "ditto, fix the alignment",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "7e923f2cde244a19b615f462a3be55812005b0c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44eda9b_f4964d0a",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/platform.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-09-27T13:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a74959c_4e5f9c11",
       "range": {
         "startLine": 39,
         "startChar": 0,
