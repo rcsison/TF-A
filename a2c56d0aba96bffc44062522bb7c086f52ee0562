@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fe5af7_8d386f63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-09-27T11:48:46Z",
+      "side": 1,
+      "message": "Link can be changed https://developer.arm.com/documentation/ddi0601/2024-06/AArch64-Registers/ESR-EL3--Exception-Syndrome-Register--EL3-?lang\u003den \n\nor without link you can just mention ESR_El3 and EC \u003d 0b101111\t\nSError exception.",
+      "revId": "a2c56d0aba96bffc44062522bb7c086f52ee0562",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
