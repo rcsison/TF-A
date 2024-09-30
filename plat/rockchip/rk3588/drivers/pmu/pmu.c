@@ -753,7 +753,8 @@ static int cpus_power_domain_off(uint32_t cpu_id, uint32_t pd_cfg)
 	return 0;
 }
 
-static inline void cpus_pd_req_enter_wfi(void)
+__attribute__((noinline))
+static void cpus_pd_req_enter_wfi(void)
 {
 	/* CORTEX_A55_CPUACTLR_EL1 */
 	__asm__ volatile ("msr	DBGPRCR_EL1, xzr\n"
