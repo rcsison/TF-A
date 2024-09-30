@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41427df2_90b1fd5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-30T21:32:42Z",
+      "side": 1,
+      "message": "from: https://ci.trustedfirmware.org/job/tf-a-lts2.10-gerrit-tforg-l2/61/\nhttps://ci.trustedfirmware.org/job/tf-a-lts2.10-ci-gateway/3991/\n\nmt8192-depthcharge.bl31 partner board is failing tobe detected, looks like a infra failure and not related to the change",
+      "revId": "23b59a38b24d81e2e639a9161fdbb331f5f6bc5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
