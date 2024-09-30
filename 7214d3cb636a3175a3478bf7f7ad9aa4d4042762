@@ -160,6 +160,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "932b2c27_61f1dc22",
+        "filename": "include/lib/cpus/aarch64/cortex_a75.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-09-30T18:13:42Z",
+      "side": 1,
+      "message": "Adding the #ifs will include the function only if the errata is enabled right?\nElse if I revert to the previous version and remove the #if in the generic code, the function will be called irrespective of erratum being enabled or disabled. We can avoid the function call if erratum is disabled currently. \n\nIs the idea to avoid any erratum related flags in the generic code?",
+      "parentUuid": "74ec5772_99b2b2a6",
+      "revId": "7214d3cb636a3175a3478bf7f7ad9aa4d4042762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4a804d3_56eebd9d",
