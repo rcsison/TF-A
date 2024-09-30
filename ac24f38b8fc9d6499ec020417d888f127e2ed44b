@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df1a8a1_a878d940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-09-30T21:30:38Z",
+      "side": 1,
+      "message": "Re-running failure from https://ci.trustedfirmware.org/job/tf-a-lts2.8-gerrit-tforg-l2/152/\nhttps://ci.trustedfirmware.org/job/tf-a-lts2.8-ci-gateway/6258/\nlooks like a tmp infra glitch.",
+      "revId": "ac24f38b8fc9d6499ec020417d888f127e2ed44b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
