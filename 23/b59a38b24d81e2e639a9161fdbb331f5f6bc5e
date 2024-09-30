@@ -1,0 +1,10 @@
+Allow-CI+2: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Owner-Review+1: Chris Palmer <palmer@google.com>
+Verified+1: Govindraj Raja <govindraj.raja@arm.com>
+Maintainer-Review+1: Varun Wadekar <vwadekar@nvidia.com>
+Submitted-by: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-at: Mon, 30 Sep 2024 23:32:53 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31302
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.10
