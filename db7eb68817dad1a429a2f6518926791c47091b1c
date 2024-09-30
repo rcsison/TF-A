@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb3ce6b_9bbb333c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-09-30T14:24:12Z",
+      "side": 1,
+      "message": "After rebase, the previous failure now passes on CI (https://ci.trustedfirmware.org/job/tf-a-ci-gateway/85044/). Re-running CI+2",
+      "revId": "db7eb68817dad1a429a2f6518926791c47091b1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
