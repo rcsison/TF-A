@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b619c0_ba2fa638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-09-30T15:46:32Z",
+      "side": 1,
+      "message": "we need this patch to be merged and available on TF-A master to progress RMM patches.",
+      "revId": "43c8ad1a8a3f79ecad9f6c659ee573b15f1b3005",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
