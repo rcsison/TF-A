@@ -218,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "305be7c0_eb7b5bb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-01T11:18:18Z",
+      "side": 1,
+      "message": "thx Olivier, let me know how i can help.",
+      "parentUuid": "00300c82_bdbd53e3",
+      "revId": "ed3c923de4851838f53511de1eb1c05ad0cda1cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9801df8_63fc9dc3",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 7
