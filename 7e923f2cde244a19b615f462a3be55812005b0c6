@@ -304,6 +304,30 @@
       },
       "revId": "7e923f2cde244a19b615f462a3be55812005b0c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a83ac1_4d7835b7",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-01T08:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f98c3cac_348bf66a",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 22
+      },
+      "revId": "7e923f2cde244a19b615f462a3be55812005b0c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
