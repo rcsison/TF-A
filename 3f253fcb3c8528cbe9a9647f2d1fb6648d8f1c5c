@@ -70,6 +70,24 @@
       "parentUuid": "7d7f4f78_3ff6456b",
       "revId": "3f253fcb3c8528cbe9a9647f2d1fb6648d8f1c5c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6410a4a_555a1a77",
+        "filename": "include/lib/el3_runtime/context_el2.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-01T18:49:38Z",
+      "side": 1,
+      "message": "\u003e I think feat_sysreg128_t would convey what you want a bit better.\n\njust using Harrison views I feel just using `sysreg128_t` should be ok and sysreg128 is identifiable from ARM-Arm\n\n\u003e Curiously, we have u_register_t, maybe a more global define of u_register128_t might also work? \n\nUnfortunately I don\u0027t forsee reg additions since I need types for context save restore which are mostly uint types. but moved u128 sysreg128 wrapper to a common file to be used across el1/el2 contexts\n\n\n\u003e wouldn\u0027t it make sense to have a FEAT_SYSREG128 flag then?\n\nUnfortunately no, this would lead to too many fragmnetations and difficulties right now, so will avoid untill we decide to implement all D128 dependencies and right now I don\u0027t see that.",
+      "parentUuid": "a9d12ae3_d695759b",
+      "revId": "3f253fcb3c8528cbe9a9647f2d1fb6648d8f1c5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
