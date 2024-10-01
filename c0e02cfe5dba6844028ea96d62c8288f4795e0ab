@@ -16,6 +16,23 @@
       "message": "Verified+1 has been copied from top most patch in series",
       "revId": "c0e02cfe5dba6844028ea96d62c8288f4795e0ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc485c4a_38120ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2024-10-01T07:46:48Z",
+      "side": 1,
+      "message": "Fine but up to maintainers to see if we can fix these MISRA-C violations.",
+      "revId": "c0e02cfe5dba6844028ea96d62c8288f4795e0ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
