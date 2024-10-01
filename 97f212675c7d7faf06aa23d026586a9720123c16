@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e619850_2822a96f",
+        "filename": "include/services/rmm_el3_token_sign.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-01T16:36:13Z",
+      "side": 1,
+      "message": "Not blocking anything but I\u0027m curious about this pattern. Is this attempting to be smarter than the compiler to optimise the structure padding? Or is this to fulfil some spec? Is there a benefit over packing structures at both EL3 and RMM ends?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
