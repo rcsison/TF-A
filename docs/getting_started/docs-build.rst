@@ -41,7 +41,7 @@ To install Python dependencies using Poetry:
 
 .. code:: shell
 
-    poetry install
+    poetry install --with docs
 
 Poetry will create a new virtual environment and install all dependencies listed
 in ``pyproject.toml``. You can get information about this environment, such as
@@ -138,7 +138,7 @@ build process will be placed in: ``docs/build/html``.
 
 --------------
 
-*Copyright (c) 2019-2023, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2024, Arm Limited. All rights reserved.*
 
 .. _Sphinx: http://www.sphinx-doc.org/en/master/
 .. _Poetry: https://python-poetry.org/docs/
