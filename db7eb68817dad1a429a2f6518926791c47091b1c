@@ -16,6 +16,23 @@
       "message": "After rebase, the previous failure now passes on CI (https://ci.trustedfirmware.org/job/tf-a-ci-gateway/85044/). Re-running CI+2",
       "revId": "db7eb68817dad1a429a2f6518926791c47091b1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33a6eb5_6f81ea8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-10-01T09:38:13Z",
+      "side": 1,
+      "message": "Both CI failures look unrelated to the patch, marking as Verified + 1.\nFurther explanation: \n    - The failed partner board is also failing on tf-a-daily: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/85091/.\n    - The failed tf-l2-boot-test is caused by a known error where the Lava UART logs are occasionally being corrupted (in this case https://ci-builds.trustedfirmware.org/static-files/HNhwXVkt4U4emO8Jad_m1pi4HoT-lx6WcX7Op19B7AoxNzI3Nzc1MzkxNDE5OjE2OlJ5YW4tRXZlcmV0dC1hcm06am9iL3RmLWEtYnVpbGRlci80Mjg5NDU5L2FydGlmYWN0/lava-uart1-expect.log). We have succesfully ran this config on the CI with the current patch (https://ci.trustedfirmware.org/job/tf-a-ci-gateway/85044/).",
+      "revId": "db7eb68817dad1a429a2f6518926791c47091b1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
