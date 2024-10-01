@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e42cc96_a6b9e2eb",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-01T13:34:39Z",
+      "side": 1,
+      "message": "can you return here directly? \n``return tpm2_fifo_io(...```",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 7
+      },
+      "revId": "0a4f5645197fdef40db376af40412319692a607b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40de36d2_cca96a9c",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-01T13:34:39Z",
+      "side": 1,
+      "message": "no need to check this then? print and return -1 here.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "0a4f5645197fdef40db376af40412319692a607b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e155d497_4fe8be3a",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-01T13:34:39Z",
+      "side": 1,
+      "message": "nit: extra tab?",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "0a4f5645197fdef40db376af40412319692a607b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
