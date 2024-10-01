@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4e924c_9daa3739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2024-10-01T07:45:21Z",
+      "side": 1,
+      "message": "No problem with this change but up to maintainers if this is acceptable.",
+      "revId": "f0f4090c70a826edbaa7f6351c5e167aca970643",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
