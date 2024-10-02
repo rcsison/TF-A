@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00006abd_310d22bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001395
+      },
+      "writtenOn": "2024-10-02T20:36:07Z",
+      "side": 1,
+      "message": "Updated reference link based on Manish Pandey\u0027s suggestion",
+      "revId": "ce794c218d983e64022be3bd3e6ad478b44dc48c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
