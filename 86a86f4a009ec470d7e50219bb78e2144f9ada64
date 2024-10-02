@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2801327_a553ee57",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-02T15:20:40Z",
+      "side": 1,
+      "message": "Ah yes, thanks for the clarification, this is what I figured as well.\nAnd just to make sure: The ARM ARM says that FEAT_SYSREG128 is required for FEAT_D128, so we won\u0027t need to check for that separately, but can indeed look at FEAT_D128 only. And I strongly believe we should address this now, in this patch already.",
+      "parentUuid": "adc3bffb_9b8953c0",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "677b58fe_9baa3e95",
         "filename": "include/arch/aarch64/arch.h",
         "patchSetId": 15
