@@ -22,6 +22,30 @@
       },
       "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4329d2ce_9f706b95",
+        "filename": "include/services/rmm_el3_token_sign.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-02T11:28:12Z",
+      "side": 1,
+      "message": "hi Olivier, this pattern is used in the RMM code quite a bit. This appears to be to force alignment of fields in the structure, and works nicely, except for all the MISRA violations.\nHappy to remove from TF-A and instead replace with explicit reserved fields for alignment.",
+      "parentUuid": "5e619850_2822a96f",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
