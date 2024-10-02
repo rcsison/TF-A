@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f196d92d_5a3db562",
+        "filename": "include/drivers/arm/rse_comms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-10-02T10:29:58Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as `rse_mbx_ini()t`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "33e44806ff97309dde8d52723ebbc8dd510c92e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
