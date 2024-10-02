@@ -106,6 +106,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5427d950_57290566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001395
+      },
+      "writtenOn": "2024-10-02T18:13:47Z",
+      "side": 1,
+      "message": "Updated commit message with link\n\nFields are defined in \nhttps://developer.arm.com/documentation/ddi0587/latest/\n\nReliability, Availability, and Serviceability (RAS), for A-profile\nArm Architecture Reference Manual Supplement\n\nQuestion: Is the above RAS spec not for all ARM A profile processors\n\nhttps://developer.arm.com/documentation/ddi0487/latest/ - Arm Architecture Reference Manual for A-profile architecture D23.9.6 ERXFR_EL1, Selected Error Record Feature Register mentions to refer to\n\nAccesses ERR\u003cn\u003eFR for the error record \u003cn\u003e selected by ERRSELR_EL1.SEL.\nFor details of this, see the Arm® Reliability, Availability, and Serviceability (RAS) Specification,\nArmv8, for the Armv8-A architecture profile.",
+      "parentUuid": "184d24f0_dabc9db3",
+      "revId": "c5388de1debed59fcd900106bde0a2fd514207ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f44766f9_b9404ed3",
