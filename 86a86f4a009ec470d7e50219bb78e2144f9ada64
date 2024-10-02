@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2443a20_c31abb4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-02T13:39:57Z",
+      "side": 1,
+      "message": "So in general I think this patch misses one bit: Apart from the SCR_EL3 bit setting, there is nothing that selects at runtime between the feature available or not. I guess this is what Boyan refers to about \"blowing up\"? I think wrapping the 128-bit accessor function(s) would do the trick: have something like read_mmu_sysreg(), that checks whether we actually have FEAT_D128 (which always includes FEAT_SYSREG128), and then call either mrrs or mrs. Not sure how well the compiler handles the implicit conversion between uint128_t and uint64_t, but that sounds like it should be doable?",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dca9599_8c6b5eb8",
@@ -14,6 +31,92 @@
       "writtenOn": "2024-10-02T08:46:15Z",
       "side": 1,
       "message": "sorry, I didn\u0027t notice this earlier, but what happens if ENABLE_FEAT_D128\u003d2 but the hardware doesn\u0027t have FEAT_D128? I have a suspicion it will blow up.\n\nI wouldn\u0027t mind disallowing a value of 2 for now as a solution",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9da32d1_bd74870b",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-02T13:39:57Z",
+      "side": 1,
+      "message": "Can you elaborate on what exactly would blow up?\nI think we should not chicken out on supporting the \u003d2 case, since that\u0027s is quite useful for the model and helps to cover all features.",
+      "parentUuid": "8dca9599_8c6b5eb8",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677b58fe_9baa3e95",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-02T13:39:57Z",
+      "side": 1,
+      "message": "It might be a bit confusing the see those encodings here, since they actually match the ARMv8.0 definitions. We don\u0027t need them for 8.0 because assemblers know about the name, being part of the core architecture. We *might* need them for D128 because of them being used with the new MRRS/MSRR instruction. So either this should be reflected in the name somehow, or at least be mentioned in a comment?",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24dbe3bc_3ecf1e2f",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-02T13:39:57Z",
+      "side": 1,
+      "message": "The \"mrrs\" (and \"msrr\") instruction is a new one, not known to many contemporary assemblers. Since we already encode the system registers in a robust and compatible way (using the S3_... annotation), I think we should also help out older toolchains and use an .inst notation here, maybe?\nAlso the inline assembly looks fishy: Where does the x4/x5 come from? Shouldn\u0027t those either be marked as clobber registers, or named in the declaration, using this (GCC?) register notation:\n\n        register unsigned long reg1 asm(\"x4\");\n    \nBut maybe it\u0027s a better idea to put this code in an assembly file, to avoid any doubt and reliance on toolchain behaviour? This would be very simple, since we can just hardcode x0 and x1 there, matching the ABI for returning 128-bit values. And this would help the .inst case, since it\u0027s tricky to allow arbitrary registers with this.",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a616195b_c6a33d3b",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-02T13:39:57Z",
+      "side": 1,
+      "message": "read_par_el1() is used in common/backtrace/backtrace.c, do we need to take care of that?",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f966d0ac_6c4ac8e2",
+        "filename": "include/lib/el3_runtime/context_common.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-02T13:39:57Z",
+      "side": 1,
+      "message": "That looks weird? If the name is using an explicit \"128\" notation, it shouldn\u0027t be silently defined to a 64-bit type.",
       "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
