@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6794b34b_3bd6c58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-02T22:57:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b3c2b66_6af5a342",
+      "revId": "12f8394650c53860d5de6e8b9856d4332ad6302a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1cb5c0_97269d00",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-27T13:14:49Z",
       "side": 1,
       "message": "enable instead?",
+      "range": {
+        "startLine": 79,
+        "startChar": 36,
+        "endLine": 79,
+        "endChar": 42
+      },
+      "revId": "12f8394650c53860d5de6e8b9856d4332ad6302a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f535363a_c35c9d24",
+        "filename": "docs/design_documents/dtpm_drivers.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-02T22:57:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef1cb5c0_97269d00",
       "range": {
         "startLine": 79,
         "startChar": 36,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14270a3_d6c45c07",
+        "filename": "docs/design_documents/measured_boot_dtpm_poc.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-02T22:57:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "104e5d06_ac05521f",
+      "range": {
+        "startLine": 2,
+        "startChar": 40,
+        "endLine": 2,
+        "endChar": 51
+      },
+      "revId": "12f8394650c53860d5de6e8b9856d4332ad6302a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0d8b20_cbcfe853",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-09-27T13:14:49Z",
       "side": 1,
       "message": "recommended?",
+      "range": {
+        "startLine": 154,
+        "startChar": 65,
+        "endLine": 154,
+        "endChar": 76
+      },
+      "revId": "12f8394650c53860d5de6e8b9856d4332ad6302a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5914722a_f7502f48",
+        "filename": "docs/design_documents/measured_boot_dtpm_poc.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-02T22:57:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c0d8b20_cbcfe853",
       "range": {
         "startLine": 154,
         "startChar": 65,
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80381ea9_95135e31",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-02T22:57:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "114dae96_9a9bbe01",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 14
+      },
+      "revId": "12f8394650c53860d5de6e8b9856d4332ad6302a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73475bf5_6b79b9ad",
@@ -133,6 +247,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e409759e_6166f127",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-02T22:57:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "73475bf5_6b79b9ad",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 15
+      },
+      "revId": "12f8394650c53860d5de6e8b9856d4332ad6302a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2071a00e_f3943b43",
@@ -146,6 +284,24 @@
       "writtenOn": "2024-09-27T13:14:49Z",
       "side": 1,
       "message": "ditto",
+      "revId": "12f8394650c53860d5de6e8b9856d4332ad6302a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d790bbef_5124a091",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-02T22:57:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2071a00e_f3943b43",
       "revId": "12f8394650c53860d5de6e8b9856d4332ad6302a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
