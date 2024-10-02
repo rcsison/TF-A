@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabf681c_574e289e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-02T11:37:51Z",
+      "side": 1,
+      "message": "This is intentional, to highlight a breaking change. See https://www.conventionalcommits.org/en/v1.0.0/#summary",
+      "parentUuid": "ec418a99_f155397f",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "25b2a146a850ea9cb56d56a8226acf881a9b05ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1490d34_33310d37",
