@@ -33,6 +33,24 @@
       "message": "Just confirming, you\u0027ll be adding subsequent patches to utilize the ``NO_MHU`` option, right? As it stands, ``rse_comms.c`` depends on ``rse_comms_mhu.c`` to resolve definitions, so enabling ``NO_MHU`` with ``rse_comms.c`` won\u0027t work.",
       "revId": "d19b76ba4a34b8d072f49bce571fc119de3e00b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd46650_3a28578b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-02T07:11:58Z",
+      "side": 1,
+      "message": "Hi Manish,\nYes, this is what I plan, using the STM32 IPCC peripheral. But nothing is done yet. I first wanted to be sure that this change was accepted before starting all the devs.",
+      "parentUuid": "3714840f_c6146d46",
+      "revId": "d19b76ba4a34b8d072f49bce571fc119de3e00b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
