@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6c09c9_fd1e2a6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001395
+      },
+      "writtenOn": "2024-10-02T19:06:57Z",
+      "side": 1,
+      "message": "Done and fixed the link",
+      "parentUuid": "3337fb47_19cbc764",
+      "revId": "e489da1be747db11c864772710eda3efa45333bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9187fc_277b1830",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-27T11:36:28Z",
       "side": 1,
       "message": "The way to read ESR_EL3 is first read EC bits and then go to ISS encoding corresponding to that EC. For your case the EC \u003d\u003d 0b100000 (page D23-7597) of arm ARM k.a and corresponding encoding at page D23-7625 for sync external abort when RAS is present",
+      "revId": "e489da1be747db11c864772710eda3efa45333bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59899941_081dba95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001395
+      },
+      "writtenOn": "2024-10-02T19:06:57Z",
+      "side": 1,
+      "message": "The way to read ESR_EL3 is first read EC bits and then go to ISS encoding corresponding to that EC - Acknowledged\n\nFor your case the EC \u003d\u003d 0b100000 (page D23-7597) of arm ARM k.a and corresponding encoding at page D23-7625 for sync external abort when RAS is present\n\nAdditionally, I think EC \u003d\u003d 0b100001 can also represent synchronous external abort.\n\nOur cross referral was \n\nReliability, Availability, and Serviceability (RAS), for A-profile\nArm Architecture Reference Manual Supplement\nSection 2.3.1 PE error state recording in the exception syndrome and Table 2.1: Summary of error exception types and supported PE error state syndrome values",
+      "parentUuid": "ad9187fc_277b1830",
       "revId": "e489da1be747db11c864772710eda3efa45333bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
