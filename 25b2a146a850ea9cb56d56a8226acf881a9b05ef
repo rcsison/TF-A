@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dcde7d29_4cff5ce3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-10-02T12:15:19Z",
+      "side": 1,
+      "message": "Oh, thanks I was not aware!",
+      "parentUuid": "fabf681c_574e289e",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "25b2a146a850ea9cb56d56a8226acf881a9b05ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1490d34_33310d37",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
