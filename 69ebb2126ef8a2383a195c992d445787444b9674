@@ -16,6 +16,24 @@
       "message": "Hi Vinoj,\n\nCould you please move all the patches to same topic name that way we could test them all together with CI+2 ?\n\nLooks like current CI+2 didn\u0027t consider all patches since its missing topic name.",
       "revId": "69ebb2126ef8a2383a195c992d445787444b9674",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f9b5ac_92115fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001395
+      },
+      "writtenOn": "2024-10-02T20:45:44Z",
+      "side": 1,
+      "message": "Hi Govindraj\n\nSet everything under master (deafult) tag",
+      "parentUuid": "d2f61058_7d8a8f6d",
+      "revId": "69ebb2126ef8a2383a195c992d445787444b9674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
