@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0e14153_359ccd3c",
+        "filename": "docs/tools/memory-layout-tool.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-02T10:49:44Z",
+      "side": 1,
+      "message": "Could you please provide a snapshot of the help command here? I see that you\u0027ve already documented a few options like ``--old``, ``-e``, and ``--depth``, but it seems like the tool offers more options. It would be great to include those as well!",
+      "revId": "c1ed2ab239a09ff278c930631edf8bb94ff1a192",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea4f3474_9b338a12",
         "filename": "tools/memory/memory/mapsummary.py",
         "patchSetId": 1
