@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba6f879e_fc314689",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001389
+      },
+      "writtenOn": "2024-10-02T14:46:33Z",
+      "side": 1,
+      "message": "I took inspiration from plat/imx/imx8m/imx8m_ccm.c:\n\nstatic struct imx_uart {\n\tunsigned int ccm_reg;\n\tunsigned int uart_base;\n} imx8m_uart_info[] \u003d {\n\t{\t/* UART 1 */\n\t\t.ccm_reg \u003d 0x4490,\n\t\t.uart_base \u003d IMX_UART1_BASE,\n\t}, {\t/* UART 2 */\n\t\t.ccm_reg \u003d 0x44a0,\n\t\t.uart_base \u003d IMX_UART2_BASE,\n\t}, {\t/* UART 3 */\n\t\t.ccm_reg \u003d 0x44b0,\n\t\t.uart_base \u003d IMX_UART3_BASE,\n\t}, {\t/* UART 4 */\n\t\t.ccm_reg \u003d 0x44c0,\n\t\t.uart_base \u003d IMX_UART4_BASE,\n\t}\n};\n\nHowever, if you want to separate the definition from the structure declaration, \nI have no problem. \nI would not export it to a header as it is only needed within this module.",
+      "parentUuid": "95bcc934_d68263a4",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9eb21ce3_9e5a2443",
         "filename": "plat/imx/imx8m/imx_rdc.c",
         "patchSetId": 2
