@@ -39,6 +39,11 @@ void bl1_early_platform_setup(void)
 	/* Initialize the console to provide early debug support */
 	rpi3_console_init();
 
+#if DISCRETE_TPM
+	/* Initialize Discrete TPM GPIO to prepare for use */
+	rpi3_tpm_init();
+#endif
+
 	/*
 	 * Write the System Timer Frequency to CNTFRQ manually, this
 	 * is required to use the delay_timer functionality.

@@ -261,4 +261,13 @@
  */
 #define SYS_COUNTER_FREQ_IN_TICKS	ULL(19200000)
 
+/*
+ * TCG Event Log
+ *
+ * Includes location of DT in DRAM to be consumed by BL33
+ */
+#define PLAT_RPI3_DTO_BASE          ULL(0x11530000)
+#define PLAT_RPI3_DTO_MAX_SIZE      ULL(0x001000)
+#define PLAT_ARM_EVENT_LOG_MAX_SIZE UL(0x400)
+
 #endif /* PLATFORM_DEF_H */
