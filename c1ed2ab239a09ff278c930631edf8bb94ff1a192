@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69992db6_6929abdd",
+        "filename": "docs/tools/memory-layout-tool.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2024-10-03T16:42:00Z",
+      "side": 1,
+      "message": "ack. I\u0027ll get to this next.",
+      "parentUuid": "c0e14153_359ccd3c",
+      "revId": "c1ed2ab239a09ff278c930631edf8bb94ff1a192",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea4f3474_9b338a12",
         "filename": "tools/memory/memory/mapsummary.py",
         "patchSetId": 1
