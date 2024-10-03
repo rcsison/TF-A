@@ -51,6 +51,42 @@
       "parentUuid": "1bd55dd9_162f56ba",
       "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da00153_c5f9ed3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2024-10-03T06:25:41Z",
+      "side": 1,
+      "message": "Yes, my Quartz64-A had no problems shutting down.  \nI noticed that almost all devices have that ``system-power-controller`` property and it also makes perfect sense that that property *is* added if it didn\u0027t have it yet.  \nI\u0027m working on a patch(-set) to fix the ones with a deprecated \"rockchip,\" prefix.  \nI expect/hope that more DT (!) issues will come to light when this patch is merged, like f.e. the complete and accurate declaration of power domains.\n\nI had never used/tried \u0027suspend\u0027 before on my Q64-A and when I tried it, it seemed to work, but I don\u0027t know how to tell it to resume. Pressing the power or reset button (at some point) seemed to start it, but not resume it, so that was effectively a \u0027normal\u0027 boot. I had the same problem when using the BL31 from the rkbin repo though.  \nI\u0027ve updated MR1222 and will build a new kernel with that (soon) and I\u0027ll also build a set of \u0027u-boot-rockchip.bin\u0027 files for my PineTab2 where I do know how to suspend and resume.",
+      "parentUuid": "3682b0d1_f09f6e00",
+      "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47200530_2a4b3901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2024-10-03T06:25:41Z",
+      "side": 1,
+      "message": "In my case I did NOT have a problem to boot with upstream TF-A. But without this patch (that is scenario 2) I got various errors in dmesg, which were resolved with this patch applied (scenario 3).  \nThat it didn\u0027t even boot with you, suggest there\u0027s an issue with your kernel (config) and/or DT configuration. Thus unrelated to this patch.\n\nIn my other reply I mentioned that a proper resume test will follow later, but the ``failed to get ack on domain \u0027gpu\u0027, val\u003d0x18e`` message sounds familiar: https://lore.kernel.org/linux-rockchip/2528743.FZeJfPzi8P@bagend/  \nAnd that was with scenario 1, thus no upstream TF-A involvement there. So my guess is that that\u0027s a kernel issue.  \nI don\u0027t recall having seen the ``failed to set domain \u0027gpu\u0027, val\u003d0`` though.",
+      "parentUuid": "bff3da07_7534debe",
+      "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
