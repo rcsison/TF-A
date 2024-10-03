@@ -86,6 +86,42 @@
       "parentUuid": "ced5a9ce_5ff99ef0",
       "revId": "1b2fb6adb53de652d3fe69984731a62da122e0da",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2429b1b3_0399d7e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-03T16:01:23Z",
+      "side": 1,
+      "message": "That\u0027s ok you\u0027ve done your due diligence ;)",
+      "parentUuid": "ef27c22b_2b5b7a00",
+      "revId": "1b2fb6adb53de652d3fe69984731a62da122e0da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1012824_42a6bf53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-03T16:01:23Z",
+      "side": 1,
+      "message": "It\u0027s making the daily CI run fail so I believe this is genuine.\nThe problem was not caught because TC platform is run with Allow-CI+2 more extensive test suite. CI+1 was run on this change which passed and TC platform failure escaped.\nNo worries, we\u0027ll find a way, that\u0027s the reason we have a CI after all.",
+      "parentUuid": "b516b5c6_46c74d37",
+      "revId": "1b2fb6adb53de652d3fe69984731a62da122e0da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
