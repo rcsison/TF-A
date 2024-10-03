@@ -51,6 +51,23 @@
       "parentUuid": "52e59a9a_cc6ee5d8",
       "revId": "1b2fb6adb53de652d3fe69984731a62da122e0da",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b516b5c6_46c74d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-03T15:33:23Z",
+      "side": 1,
+      "message": "Thanks for the heads up and sorry for the churn! Is this a genuine problem with this patch or some artefact because the tree it was based on was old?",
+      "revId": "1b2fb6adb53de652d3fe69984731a62da122e0da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
