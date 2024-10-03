@@ -16,6 +16,29 @@
       "message": "Hi @Madhukar,\n\nThe CI jobs fail due to the following error triggered by a new file added to the repo:\n\n```\nNew source files have been identified in your patch..\ndrivers/nxp/clk/s32cc/mc_me.c\n```\n\nRegards,\nGhennadi",
       "revId": "8ee0fc31992538823177e764e4522293ea829957",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0bf6e7_1f0e0706",
+        "filename": "drivers/nxp/clk/s32cc/s32cc_clk_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-03T02:04:12Z",
+      "side": 1,
+      "message": "I am not sure there is any use in calling update_stack_depth by passing pointer to a local variable. can this be simplified to:\n\u003c------------------------------------------\u003e\nint ret \u003d 0;\n\nif (depth \u003d\u003d 0U) {\n     return -ENOMEM;\n}",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "8ee0fc31992538823177e764e4522293ea829957",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
