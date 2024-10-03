@@ -124,6 +124,24 @@
       "parentUuid": "e0b33f15_50dce283",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adb5267_596edfa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-10-03T16:42:30Z",
+      "side": 1,
+      "message": "Soby, breaking the request into smaller parts and increasing the number of round trips is not a solution we want to pursue. NVIDIA platforms are capable of using larger buffers thus saving on the round trips. The current limitation of 4KB buffer negatively impacts NVIDIA\u0027a use cases. I propose that we add flexibility in the API to allow a platform to override the 4KB buffer size with a larger one.",
+      "parentUuid": "b5319d78_3d0c9181",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
