@@ -16,6 +16,24 @@
       "message": "The EL3-RMM interface specifies the buffer size to be 4KB and there are no plans to increase it.",
       "revId": "87142cec68d99d6fe7a7962ed09a4264ea4184fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad163354_69da1c92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-10-03T10:01:48Z",
+      "side": 1,
+      "message": "Back to square one. The current interface with the 4K limitation does not cater to NVIDIA\u0027s needs. Suggest updating the interface to allow platforms to override that value.",
+      "parentUuid": "f65d294e_4516c596",
+      "revId": "87142cec68d99d6fe7a7962ed09a4264ea4184fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
