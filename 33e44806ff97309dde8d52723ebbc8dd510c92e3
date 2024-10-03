@@ -118,6 +118,30 @@
       },
       "revId": "33e44806ff97309dde8d52723ebbc8dd510c92e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f83ed0af_91d5ced8",
+        "filename": "include/drivers/arm/rse_comms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-03T15:46:37Z",
+      "side": 1,
+      "message": "OK for the structure in include/drivers/arm/mhu.h.\nBut for the new mailbox file, I\u0027m not sure, as this mailbox is only used for RSE.\nAdding such a file may indicate that we have a generic mailbox framework, which it is not.",
+      "parentUuid": "54b6858a_11a86980",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "33e44806ff97309dde8d52723ebbc8dd510c92e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
