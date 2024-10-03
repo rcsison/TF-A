@@ -34,6 +34,7 @@ include ${MAKE_HELPERS_DIRECTORY}common.mk
 include ${MAKE_HELPERS_DIRECTORY}defaults.mk
 include ${MAKE_HELPERS_DIRECTORY}plat_helpers.mk
 
+$(info Including plat_helpers.mk)
 # To be able to set platform specific defaults
 ifneq ($(PLAT_DEFAULTS_MAKEFILE_FULL),)
 include ${PLAT_DEFAULTS_MAKEFILE_FULL}
