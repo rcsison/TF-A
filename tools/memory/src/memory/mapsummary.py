@@ -24,61 +24,19 @@ from os.path import (basename, dirname, exists, join, relpath, abspath, commonpr
 import re
 import csv
 import json
-from argparse import ArgumentParser
-import argparse
+import click
 from copy import deepcopy
 from collections import defaultdict
 from prettytable import PrettyTable, HEADER
 from jinja2 import FileSystemLoader, StrictUndefined
 from jinja2.environment import Environment
 
+from memory.cli import cli
+
 try:
     unicode
 except NameError:
     unicode = str
-
-# Wowza, double closure
-def argparse_type(casedness, prefer_hyphen=False):
-    def middle(lst, type_name):
-        def parse_type(string):
-            """ validate that an argument passed in (as string) is a member of
-            the list of possible arguments. Offer a suggestion if the case of
-            the string, or the hyphens/underscores do not match the expected
-            style of the argument.
-            """
-            if not isinstance(string, unicode):
-                string = string.decode()
-            if prefer_hyphen:
-                newstring = casedness(string).replace("_", "-")
-            else:
-                newstring = casedness(string).replace("-", "_")
-            if string in lst:
-                return string
-            elif string not in lst and newstring in lst:
-                raise argparse.ArgumentTypeError(
-                    "{0} is not a supported {1}. Did you mean {2}?".format(
-                        string, type_name, newstring))
-            else:
-                raise argparse.ArgumentTypeError(
-                    "{0} is not a supported {1}. Supported {1}s are:\n{2}".
-                    format(string, type_name, columnate(lst)))
-        return parse_type
-    return middle
-
-# short cuts for the argparse_type versions
-argparse_uppercase_type = argparse_type(unicode.upper, False)
-argparse_lowercase_type = argparse_type(unicode.lower, False)
-argparse_uppercase_hyphen_type = argparse_type(unicode.upper, True)
-argparse_lowercase_hyphen_type = argparse_type(unicode.lower, True)
-
-def argparse_filestring_type(string):
-    """ An argument parser that verifies that a string passed in corresponds
-    to a file"""
-    if exists(string):
-        return string
-    else:
-        raise argparse.ArgumentTypeError(
-            "{0}"" does not exist in the filesystem.".format(string))
 
 SECTIONS = ('.text', '.data', '.bss', '.heap', '.stack')
 MISC_FLASH_SECTIONS = ('.interrupts', '.flash_config')
@@ -606,56 +564,23 @@ class MemapParser(object):
             return False
 
 
-def main():
-    """Entry Point"""
-    parser = ArgumentParser(description="Memory Map File Summarizer")
-
-    parser.add_argument(
-        'file', type=argparse_filestring_type, help='memory map file')
-
-    parser.add_argument(
-        '-o', '--old', type=argparse_filestring_type, help='memory map file', default=None)
-
-    parser.add_argument(
-        '-d', '--depth', dest='depth', type=int,
-        help='specify directory depth level to display report', required=False)
-
-    parser.add_argument(
-        '-t', '--type', dest='export', required=False, default='table',
-        type=argparse_lowercase_hyphen_type(MemapParser.export_formats,
-                                            'export format'),
-        help="export format (examples: %s: default)" %
-        ", ".join(MemapParser.export_formats))
-    parser.add_argument('-e', '--exclude-fill', dest='no_fill', action="store_true")
-
-    if len(argv) <= 1:
-        parser.print_help()
-        exit(1)
-
-    args = parser.parse_args()
-
+@cli.command()
+@click.option('-o', '--old', type=click.Path(exists=True))
+@click.option('-d', '--depth', type=int, default=2)
+@click.option('-e', '--exclude-fill')
+@click.option('-t', '--type',
+    type=click.Choice(MemapParser.export_formats, case_sensitive=False),
+    default='table')
+@click.argument('file', type=click.Path(exists=True))
+def summary(file, old, depth, exclude_fill, type):
+    """Summarize the sizes of translation units within the resulting binary"""
     memap = MemapParser()
 
-    if args.file:
-        if args.old is None:
-            old = "%s.old" % args.file
-        else:
-            old = args.old
-        if memap.parse(args.file, old, args.no_fill) is False:
-            exit(0)
-
-    if args.depth is None:
-        depth = 2
+    if old is None:
+        old = "%s.old" % file
     else:
-        depth = args.depth
+        old = old
+    if memap.parse(file, old, exclude_fill) is False:
+        exit(1)
 
-    returned_string = memap.generate_output(args.export, depth)
-
-    if args.export == 'table' and returned_string:
-        print(returned_string)
-
-    exit(0)
-
-
-if __name__ == "__main__":
-    main()
+    memap.generate_output(type, depth)
