@@ -94,6 +94,30 @@
       },
       "revId": "33e44806ff97309dde8d52723ebbc8dd510c92e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b6858a_11a86980",
+        "filename": "include/drivers/arm/rse_comms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-10-03T10:33:46Z",
+      "side": 1,
+      "message": "Since the struct is MHU specifics I think it can go to include/drivers/arm/mhu.h.\n\nThinking a bit more:\n- This API could be a generic mailbox API, it is not strictly related to RSE. \n- We can rename and move this header to include/driver/mailbox.h \n- And remove the `rse_` prefix from the function names:\n\n```\nsize_t mbx_get_max_message_size(void);\nint mbx_send_data(const uint8_t *send_buffer, size_t size);\nint mbx_receive_data(uint8_t *receive_buffer, size_t *size);\nint mbx_init(void *init_data);\n```\n\nWhat do you think?",
+      "parentUuid": "2655d31c_d1d828b9",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "33e44806ff97309dde8d52723ebbc8dd510c92e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
