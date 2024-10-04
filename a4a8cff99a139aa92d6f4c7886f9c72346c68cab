@@ -196,6 +196,24 @@
       "parentUuid": "0252d8c4_6ba41d90",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab20073f_5bb2da5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-10-04T14:14:03Z",
+      "side": 1,
+      "message": "Well, the cost is in terms of implementation and verification. Adding a constraint where we do multiple round trips adds to the implementation cost and makes the design unnecessarily complex. RMM does contain platform specific code, so I dont see why we cannot add a way for the platform to define this usecase. ATM, a compile time flag is enough too. Even Hafnium, which has lesser platform specific code than RMM allows for platform specific tuning.\n\nMaking the buffer size platform specific will allow us to reduce some complexity in the downstream implementation and make it straight forward.",
+      "parentUuid": "05c7eb64_f5edb8ce",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
