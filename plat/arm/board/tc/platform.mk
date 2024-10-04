@@ -246,6 +246,7 @@ $(eval $(call TOOL_ADD_PAYLOAD,${TC_HW_CONFIG},--hw-config,${TC_HW_CONFIG}))
 
 $(info Including rse_comms.mk)
 include drivers/arm/rse/rse_comms.mk
+RSE_COMMS_SOURCES	+=	plat/arm/board/tc/tc_rse_comms.c
 
 BL1_SOURCES	+=	${RSE_COMMS_SOURCES}
 BL2_SOURCES	+=	${RSE_COMMS_SOURCES}
