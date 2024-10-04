@@ -160,6 +160,24 @@
       "parentUuid": "6adb5267_596edfa2",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0252d8c4_6ba41d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-10-04T10:33:52Z",
+      "side": 1,
+      "message": "The current interface is sub-optimal. Adding this artificial limitation puts a burden on the downstream implementation to break it down into multiple parts and ensure that we add housekeeping around it. Dont understand why we want to force the platforms down a less than ideal path, when clearly we can improve the interface. Even though this was discussed earlier, I propose that we \"fix\" the interface and improve the implementation for NVIDIA\u0027s use cases.",
+      "parentUuid": "952b76a5_9422ede8",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
