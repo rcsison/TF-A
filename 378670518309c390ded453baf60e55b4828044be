@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeff8570_6841ada3",
+        "filename": "plat/intel/soc/agilex/bl2_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-04T06:22:33Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "97ad574c_e17167ca",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "378670518309c390ded453baf60e55b4828044be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4718d99_e98276ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-30T18:45:48Z",
       "side": 1,
       "message": "2024?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "378670518309c390ded453baf60e55b4828044be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6304ca44_a9e042ae",
+        "filename": "plat/intel/soc/agilex/include/agilex_memory_controller.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-04T06:22:33Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "a4718d99_e98276ca",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709d65d9_64944118",
+        "filename": "plat/intel/soc/common/soc/socfpga_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-04T06:22:33Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "6f26ba83_5129488f",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "378670518309c390ded453baf60e55b4828044be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faff6325_2202de6d",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc02177_f2fffee7",
+        "filename": "plat/intel/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-04T06:22:33Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "faff6325_2202de6d",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "378670518309c390ded453baf60e55b4828044be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92638304_4b8219c5",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-08-30T18:45:48Z",
       "side": 1,
       "message": "2024?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "378670518309c390ded453baf60e55b4828044be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400f7867_9dbcc73a",
+        "filename": "plat/intel/soc/stratix10/include/s10_memory_controller.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-04T06:22:33Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "92638304_4b8219c5",
       "range": {
         "startLine": 2,
         "startChar": 17,
