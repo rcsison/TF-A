@@ -268,6 +268,24 @@
       "parentUuid": "4c12a8e1_a0078bd7",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f01109_1cb7ac11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-04T16:34:01Z",
+      "side": 1,
+      "message": "i\u0027m fully aligned with Varun\u0027s ask. Having round trips when we can avoid it in a platform specific manner should be allowed. We may want \u003e 4K shared buffer for other platform specific use cases and flows of RMM\u003c-\u003eEL3 and avoid round trips.\nOur platform token can get fairly large because the system is complex, and we have key refresh mechanisms and hitless update of TCB software, that causes us to need to get the new platform token even at run time, and in that case the latency of round trips would be unacceptable.\n \nAlso from a code perspective, it is weird to have a platform call to get the size and then immediate assert that it is 4K. \u003e\u003d makes sense in that common code wants to enforce a minimum size, but why does common code care about maximum size?",
+      "parentUuid": "1b484650_2af87ac2",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
