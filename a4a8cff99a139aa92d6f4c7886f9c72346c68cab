@@ -142,6 +142,24 @@
       "parentUuid": "b5319d78_3d0c9181",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "952b76a5_9422ede8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-04T03:24:13Z",
+      "side": 1,
+      "message": "Retrieving the platform token is a one time operation during boot. Doing 2 SMC call instead of one during boot is not considered a problem. This has been discussed before but RMM-EL3 interface is meant to be standard for all platforms. We dont to introduce platform specific buffer sizes in RMM-EL3 interface.",
+      "parentUuid": "6adb5267_596edfa2",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
