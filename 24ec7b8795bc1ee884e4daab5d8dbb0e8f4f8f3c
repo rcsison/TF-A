@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78938dd1_954fe6dd",
+        "filename": "plat/intel/soc/common/drivers/ccu/ncore_ccu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T07:41:22Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "52111a86_aef24996",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 200,
+        "endChar": 9
+      },
+      "revId": "24ec7b8795bc1ee884e4daab5d8dbb0e8f4f8f3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381770c6_b99aeb85",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-30T18:17:18Z",
       "side": 1,
       "message": "ret !\u003d 0",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 9
+      },
+      "revId": "24ec7b8795bc1ee884e4daab5d8dbb0e8f4f8f3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47773cd3_68baa93a",
+        "filename": "plat/intel/soc/common/drivers/ccu/ncore_ccu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T07:41:22Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "381770c6_b99aeb85",
       "range": {
         "startLine": 215,
         "startChar": 6,
