@@ -729,6 +729,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e799b8b8_89616dd1",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_setup.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-04T02:41:13Z",
+      "side": 1,
+      "message": "using a define for a temporary fix, added TODO for permanent solution once we figure this out.",
+      "parentUuid": "686f66b5_35df3335",
+      "revId": "53cbd14a5ad17fadd6f0f04d5ee986054f617c07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2dec695_37530e13",
