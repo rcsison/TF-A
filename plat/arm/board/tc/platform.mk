@@ -222,8 +222,10 @@ ifeq (${MEASURED_BOOT},1)
         $(info Including rse_comms.mk)
         include drivers/arm/rse/rse_comms.mk
 
-	BL1_SOURCES	+=	${RSE_COMMS_SOURCES}
-	BL2_SOURCES	+=	${RSE_COMMS_SOURCES}
+	BL1_SOURCES	+=	${RSE_COMMS_SOURCES} \
+				plat/arm/board/tc/tc_rse_comms.c
+	BL2_SOURCES	+=	${RSE_COMMS_SOURCES} \
+				plat/arm/board/tc/tc_rse_comms.c
 	PLAT_INCLUDES	+=	-Iinclude/lib/psa
 
     ifeq (${DICE_PROTECTION_ENVIRONMENT},1)
