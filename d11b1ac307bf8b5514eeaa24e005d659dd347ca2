@@ -33,6 +33,24 @@
       "message": "This may no more compile for PLATFORM_MODEL !\u003d PLAT_SOCFPGA_AGILEX5, as you\u0027ve removed the generic function.",
       "revId": "d11b1ac307bf8b5514eeaa24e005d659dd347ca2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3d43bf_4d753032",
+        "filename": "plat/intel/soc/common/socfpga_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T07:46:16Z",
+      "side": 1,
+      "message": "yes for now.",
+      "parentUuid": "0ea8d86e_97a1b063",
+      "revId": "d11b1ac307bf8b5514eeaa24e005d659dd347ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
