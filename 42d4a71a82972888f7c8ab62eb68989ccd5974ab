@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f2bcc6_932ae9ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T08:27:37Z",
+      "side": 1,
+      "message": "resolved conflict.",
+      "parentUuid": "5d7dd413_3988ad36",
+      "revId": "42d4a71a82972888f7c8ab62eb68989ccd5974ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5879ec7c_c9301bd7",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I understand that you make it common with agilex5 file. But it would be good mentioning it in the commit message, or else someone digging history (or doing a git blame) will wonder why those lines were added in this patch that does not mention it. Just something like:\n`While at it align platform.mk files for ARM_LINUX_KERNEL_AS_BL33 flag.`\nBy the way you haven\u0027t added that in plat/intel/soc/agilex/platform.mk file. Is it intentional?",
       "parentUuid": "bc411bbd_bc3e831a",
+      "revId": "42d4a71a82972888f7c8ab62eb68989ccd5974ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756d9dbf_8a98fe85",
+        "filename": "plat/intel/soc/n5x/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T08:27:37Z",
+      "side": 1,
+      "message": "resolved conflict.",
+      "parentUuid": "7ea62b17_6a3b44c4",
       "revId": "42d4a71a82972888f7c8ab62eb68989ccd5974ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
