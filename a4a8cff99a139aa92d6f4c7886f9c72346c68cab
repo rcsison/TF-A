@@ -178,6 +178,24 @@
       "parentUuid": "952b76a5_9422ede8",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c7eb64_f5edb8ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-04T13:59:12Z",
+      "side": 1,
+      "message": "Could you substantiate suboptimal by providing some numbers which show difference in time during boot ?\n\nThe buffer size is part of SMC interface between EL3 - RMM. Also, I am not aware of any any SMC interface which has different interface based on platform  ?\n\nThere would be other overheads if RMM - EL3 interface buffer is made different. One example is now RMM would need to get the buffer size from EL3 every time. This means that current buffer operations which are optimizated at compile time for 4K cannot be done which will affect the overall performance at runtime. \n\nThere are various tradeoffs to be considered. By making the buffer size variable for platform, we introduce a platform dependancy for RMM binary which is not the direction for the project.",
+      "parentUuid": "0252d8c4_6ba41d90",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
