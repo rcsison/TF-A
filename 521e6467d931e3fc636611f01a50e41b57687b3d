@@ -16,6 +16,24 @@
       "message": "Govindraj Raja\n\nHow different is error from below usage than usage of concatenation operators in\n\nMISRA delta report: http://ci.trustedfirmware.org/job/tf-a-eclair-delta/2560/artifact/\n\n\u003d MISRA delta report for the patch (issues resolved and/or newly added) \u003d\n\nAdded for MC3R1.R20.10: (advisory) The #\u0027 and##\u0027 preprocessor operators should not be used\nviolation: 1\n\nservice MC3R1.R20.10 --\u003e first file include/lib/extensions/ras_arch.h\nviolation: 1\n\nviolation for rule MC3R1.R20.10: (advisory) The #\u0027 and##\u0027 preprocessor operators should not be used. (untagged)\ninclude/lib/extensions/ras_arch.h:268.33-268.34: Loc #1 [culprit: non-compliant use of `##\u0027 operators]\n\n```\n#define ERR_CTLR_CLR_FIELD(_ctlr, _field) \\\n\t(_ctlr) \u0026\u003d ~(ERR_CTLR_ ##_field _MASK \u003c\u003c ERR_CTLR_ ##_field ##_SHIFT)\n\n#define ERR_CTLR_SET_FIELD(_ctlr, _field, _value) \\\n\t(_ctlr) |\u003d (((_value) \u0026 ERR_CTLR_ ##_field ##_MASK) \u003c\u003c ERR_CTLR_ ##_field ##_SHIFT)\n\n#define ERR_CTLR_ENABLE_FIELD(_ctlr, _field) \\\n\tERR_CTLR_SET_FIELD(_ctlr, _field, ERR_CTLR_ ##_field ##_MASK)\n```\n\nIs the whole idea behind these macros is to use a single macro to set/get/clear register fields in a register",
       "revId": "521e6467d931e3fc636611f01a50e41b57687b3d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b545a309_61e64413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001395
+      },
+      "writtenOn": "2024-10-04T18:04:29Z",
+      "side": 1,
+      "message": "If its compliance issue shouldn\u0027t all the previous instances should also be flagged",
+      "parentUuid": "fcbd65f0_293ee032",
+      "revId": "521e6467d931e3fc636611f01a50e41b57687b3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
