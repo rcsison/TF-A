@@ -232,6 +232,24 @@
       "parentUuid": "ab20073f_5bb2da5b",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c12a8e1_a0078bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-10-04T15:41:06Z",
+      "side": 1,
+      "message": "The argument is really simple. The HW is capable of generating complete tokens. TF-A is capable of handling the entire size of the token. So, the only limitation is the one artificially introduced by RMM. I dont see a point of the restriction.\n\nI realized now that we already added platform support to RMM with https://review.trustedfirmware.org/c/TF-RMM/tf-rmm/+/29934. So, the assert in TF-A needs to change to allow for the entire use case to function with higher sizes. I hope this makes the decision easy and we can go ahead with this patch.",
+      "parentUuid": "aa8019be_98ffe115",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
