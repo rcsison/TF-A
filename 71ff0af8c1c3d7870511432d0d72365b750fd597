@@ -135,6 +135,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7229f6_e8f1a083",
+        "filename": "drivers/mmc/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T06:13:16Z",
+      "side": 1,
+      "message": "this is refactored. please refer to the next https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31262. Thanks.",
+      "parentUuid": "1bab9f44_ec996225",
+      "revId": "71ff0af8c1c3d7870511432d0d72365b750fd597",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc0d45a_7c0d2e57",
