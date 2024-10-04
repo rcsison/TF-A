@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb95af4_e6faec37",
+        "filename": "plat/arm/board/tc/include/tc_rse_comms.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-04T17:32:29Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this declaration be placed in a common location? I don\u0027t see anything specific to TC here. Some other plat",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "1a9c7f4ca3d449876c428911917ae738f92102eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
