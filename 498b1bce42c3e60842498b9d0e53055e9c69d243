@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f860f48_0562b576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-04T16:16:21Z",
+      "side": 1,
+      "message": "Beyond this patch I wonder why this arm_ffa node is required at all.\nThis similar pattern had been rejected from linux dt with the argument that FF-A is designed to be discoverable.\nWhy is u-boot relying on DT when it can call FFA_VERSION first thing and determine if an SPMC is present or not?",
+      "revId": "498b1bce42c3e60842498b9d0e53055e9c69d243",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
