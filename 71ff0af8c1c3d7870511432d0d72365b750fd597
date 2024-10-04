@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3426ec6f_2edae255",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T06:14:15Z",
+      "side": 1,
+      "message": "refer the latest patch.",
+      "parentUuid": "83ea2a7a_6cfa8021",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "71ff0af8c1c3d7870511432d0d72365b750fd597",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3390fe_6dc2e024",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-23T08:29:13Z",
       "side": 1,
       "message": "TF-A: this is the recommended acronym for Trusted Firmware-A",
+      "range": {
+        "startLine": 9,
+        "startChar": 27,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "71ff0af8c1c3d7870511432d0d72365b750fd597",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73191d75_0fb56259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T06:14:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3390fe_6dc2e024",
       "range": {
         "startLine": 9,
         "startChar": 27,
@@ -170,6 +218,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adabce4d_62aaf15d",
+        "filename": "plat/intel/soc/agilex/bl31_plat_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T06:14:15Z",
+      "side": 1,
+      "message": "refer the latest patch.",
+      "parentUuid": "bdc0d45a_7c0d2e57",
+      "revId": "71ff0af8c1c3d7870511432d0d72365b750fd597",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e42fbad1_5a2b4deb",
@@ -187,6 +253,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e14beb_5a889733",
+        "filename": "plat/intel/soc/common/bl2_plat_mem_params_desc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T06:14:15Z",
+      "side": 1,
+      "message": "refer the latest patch.",
+      "parentUuid": "e42fbad1_5a2b4deb",
+      "revId": "71ff0af8c1c3d7870511432d0d72365b750fd597",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386cd63e_28dcbc73",
@@ -200,6 +284,24 @@
       "writtenOn": "2024-04-23T08:29:13Z",
       "side": 1,
       "message": "remove extra line",
+      "revId": "71ff0af8c1c3d7870511432d0d72365b750fd597",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c5ee64_81e247b5",
+        "filename": "plat/intel/soc/common/include/platform_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-04T06:14:15Z",
+      "side": 1,
+      "message": "refer the latest patch.",
+      "parentUuid": "386cd63e_28dcbc73",
       "revId": "71ff0af8c1c3d7870511432d0d72365b750fd597",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
