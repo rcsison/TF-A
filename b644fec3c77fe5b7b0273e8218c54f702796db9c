@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8100ec36_29293a47",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-10-04T11:54:18Z",
+      "side": 1,
+      "message": "Can we augment the existing map file parser from [here](https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/master/tools/memory/memory/mapparser.py) to do the work of this class and the `MemapParser`? Just saves us having two different interfaces",
+      "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176d5e35_044bbd66",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-10-04T11:54:18Z",
+      "side": 1,
+      "message": "The memmap tool provides a `main` function already - we ought to integrate this functionality into that.",
+      "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
