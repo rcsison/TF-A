@@ -358,6 +358,24 @@
       "parentUuid": "c60f174e_0552072a",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65191891_c8e585ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-07T15:58:27Z",
+      "side": 1,
+      "message": "On Key refresh is a function of the specific hardware capabilities and how much resistance it has to side channel and other attacks. The fact that Intel TDX does it at every 30 days for IDE has absolutely nothing to do what NVIDIA platforms and SoCs require refresh. The bandwidth of our links are orders of magnitude larger, and key refresh can be in the order of a few seconds at full bandwidth, when you are talking about IDE. If you are talking about platform token i dont even think intel platforms have the same platform token, nor do they have key hierarchies like we do and hence number of certs in the cert chain, nor the same threat model that necessitates key rotation. Since our RAK can rotate, the path between RMM\u003c-\u003eEL3\u003c-\u003eHES needs to be fast since the platform token can change frequently, and the request to get the platform token wont be asynchronous.\nFeel free to talk to ATG (who I talk to weekly, who are aware of our use case), and why this is a bottle neck. ARM shouldnt be dictating how to build implementations for performance and instead provide necessary knobs.\n\nI will respond to your comments about \"without quantifying\" when we talk tomorrow and explain the constraints. Ive invited Varun as well.",
+      "parentUuid": "08de64f5_3338c507",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
