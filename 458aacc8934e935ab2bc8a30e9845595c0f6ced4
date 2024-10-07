@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45be921_fdb770d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T12:37:41Z",
+      "side": 1,
+      "message": "CI-build failure is not related to Altera/Intel platform. Kindly review.\nThanks.",
+      "revId": "458aacc8934e935ab2bc8a30e9845595c0f6ced4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
