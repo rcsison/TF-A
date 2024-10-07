@@ -383,6 +383,10 @@ void arm_bl31_platform_setup(void)
 	assert(te != NULL);
 
 	fconf_populate("HW_CONFIG", (uintptr_t)transfer_list_entry_data(te));
+
+	te = transfer_list_add(ns_tl, TL_TAG_FDT, te->data_size,
+			       transfer_list_entry_data(te));
+	assert(te != NULL);
 #endif /* !(RESET_TO_BL2 && RESET_TO_BL31) */
 #endif /* TRANSFER_LIST */
 
@@ -433,13 +437,6 @@ void arm_bl31_plat_runtime_setup(void)
 	arm_console_runtime_init();
 
 #if TRANSFER_LIST && !RESET_TO_BL31
-	te = transfer_list_find(secure_tl, TL_TAG_FDT);
-	assert(te != NULL);
-
-	te = transfer_list_add(ns_tl, TL_TAG_FDT, te->data_size,
-			       transfer_list_entry_data(te));
-	assert(te != NULL);
-
 	/*
 	 * We assume BL31 has added all TE's required by BL33 at this stage, ensure
 	 * that data is visible to all observers by performing a flush operation, so
