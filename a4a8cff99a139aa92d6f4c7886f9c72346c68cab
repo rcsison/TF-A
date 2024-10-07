@@ -340,6 +340,24 @@
       "parentUuid": "08de64f5_3338c507",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dacf92b0_08f9debb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-07T15:17:28Z",
+      "side": 1,
+      "message": "As I mentioned, platform defined deviations will complicate the S1 table mgmt code in RMM for points mentioned above.  If you see today, there is no platform code in RMM even though we support FVP,QEMU and RD-Fremont. All the platform use the same `plat/arm` code. This approach allows us to ensure that if the code works on FVP, it will work on all other platforms using the same common code.  This is because we try to discover platform properties dynamically (vs static build time options). And we have plans to remove other static defines in RMM which means a single RMM binary can potentially run on all the platforms.\n\nThe per-cpu buffer needs to be on a per-cpu basis as it will also allow lock free comms with EL3 (it is not just for NUMA support). We see more usecases for runtime comms with EL3 especially with introduction of DA feature. \n\nI have also mentioned the tradeoff against deviating the transfer buffer size just for the get_platform_token() usecase and I am not convinced that this usecase justifies the additional complexity for S1 management for future RMM (like NUMA support, EL0 app comms support). Just saying \"platform usecases\" without quantifying what those use-cases are and why they are performance critical does not work.\n\nIf there are other usecases, please let us know and we can analyze them.",
+      "parentUuid": "c60f174e_0552072a",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
