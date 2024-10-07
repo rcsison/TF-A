@@ -46,6 +46,30 @@
       },
       "revId": "1a9c7f4ca3d449876c428911917ae738f92102eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99db5194_dcadc1e2",
+        "filename": "plat/arm/board/tc/include/tc_rse_comms.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-07T13:51:37Z",
+      "side": 1,
+      "message": "Understood. This should ideally be placed in the Arm common area. We can address it in a separate patch.",
+      "parentUuid": "605b4e42_dd791964",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "1a9c7f4ca3d449876c428911917ae738f92102eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
