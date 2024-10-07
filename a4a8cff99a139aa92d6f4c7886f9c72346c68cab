@@ -376,6 +376,24 @@
       "parentUuid": "08de64f5_3338c507",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766172eb_48ffb1de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-07T16:13:22Z",
+      "side": 1,
+      "message": "Hmm , now that is good information which I would like to probe further.\n\nTalking with ATG is not enough as we are decoupled wrt to specification and implementtion as we need to know the reasons for a particular knob. From an implementation PoV, we are to provide the knobs , and those knobs entail additional complexity in RMM which we need to maintain, we need to be convinced that the knobs are justified as it is an extra burden we have to maintain.\n\nSo asking those information before we introduce more technical debt for the project is not unjustified. I think this is to be expected if we are to add any future knobs for platform to change. Would be good to hear what frequencies we are talking about and what sizes are involved we are talking about.",
+      "parentUuid": "65191891_c8e585ed",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
