@@ -16,6 +16,24 @@
       "message": "Forgive me for not being familiar with the platform, but I don\u0027t understand what the patch does. The title suggest this adds ncore support, but your `plat_reset_handler` already does stuff with it. How is the support different? Also, the patch has a large amount of acronyms and register/bit definitions and largely no description of what they are. Is there any chance for a link to some document describing it, even if briefly?\n\nCode looks fine otherwise.",
       "revId": "f16a9e3ce6b8801302a496775ee1fdcf2e2f656f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ddec5a_26a2ba78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2024-10-07T13:57:08Z",
+      "side": 1,
+      "message": "Hi Boyan,\n\nThank you for your prompt feedback!\n\n\u003e The title suggest this adds ncore support, but your plat_reset_handler already does stuff with it.\n\nAs mentioned in the `plat_reset_handler` comment, Ncore is touched during the reset handler to avoid propagation of coherent transactions to the A53 cluster that is not yet online. This transitions the associated CAIU (Coherent Agent Interface) into an isolated power state. In this state, the CAIU does not require any additional coherent subsystem resources to process native agent transactions, thus it enables to transition all other components in the coherent subsystem into offline state. \n\n\u003e How is the support different?\n\nThis support exposes the utilities expected to be used during secondary cores\u0027 turn-on and turn-off procedures. Additionally, it includes a way to revert the isolation performed as part of the `plat_reset_handler`. A CAIU associated with a cluster is expected to be transitioned online each time at least a core part of it gets kicked off, and an off transition is required when all the cores in a cluster are turned off.\n\n\u003e Also, the patch has a large amount of acronyms and register/bit definitions and largely no description of what they are.\n\nACK, I will add more comments.\n\n\u003e Is there any chance for a link to some document describing it, even if briefly?\n\nThe only document that I\u0027m aware of that describes all of these is the actual S32G274A Reference Manual [0], which is not publicly available but can be downloaded from nxp.com after creating an account.\n\nRegards,\nGhennadi\n\n[0] https://www.nxp.com/webapp/Download?colCode\u003dS32G2RM",
+      "parentUuid": "0d95c111_b5e44b12",
+      "revId": "f16a9e3ce6b8801302a496775ee1fdcf2e2f656f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
