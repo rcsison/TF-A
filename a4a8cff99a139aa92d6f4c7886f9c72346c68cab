@@ -304,6 +304,24 @@
       "parentUuid": "1b484650_2af87ac2",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08de64f5_3338c507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-07T10:07:33Z",
+      "side": 1,
+      "message": "OK, Let me explain the the issues involved. \n\n1. The RMM-EL3 interface buffer is a REALM PAS buffer. It is not ROOT PAS and is not meant to be accessed by HES directly. The contention that this buffer should match hardware capability is incorrect because HES is not meant to access this buffer directly and will violate CCA security guidelines. So we need to be clear that this is not a hardware \"capability\" aspect as this buffer is meant to be only accessed the application CPU.\n\n2. The intention of the buffer is that it is a transfer buffer. It is not meant to match the size of data unless the data transfer is a hot path for performance. So if TF-A wants to transfer 16K to RMM , we will not generally bump up the size of the the buffer to transfer (unless it is performance critical).\n\n3. If this buffer were to be platform specific, we would need suitable interfaces in RMM to discover the size of the buffer. The RMM-EL3 interface would need to provide this size as part of boot manifest. Note that we dynamically discover aspects of the system where it is feasible (we have compile time configs for aspects where RMM needs to allocate memory but we have plans to remove even this in future).\n\n4. RMM needs to map this buffer in dynamically for the RMM-EL3 communication. This means, if the buffer size is dynamic, then RMM cannot do a generic mapping of this buffer anymore. The S1 tables in RMM would need a platform interface and tables also will differ for this aspect (Note that currently the RMM Code, RO, RW, BSS and Shared tables are mapped commonly in plat/common layer . If Nvidia want to use a different size, they will need to maintain a separate implementation for this thus increasing the validation and maintenance overhead for Nvdia (see https://github.com/TF-RMM/tf-rmm/blob/main/plat/common/src/plat_common_init.c#L66).\n\n5. For supporting NUMA architecture, we have plans to make this buffer per-cpu to localize the communication buffer to the local memory nodes. This means that there will be a per-cpu buffer for RMM-EL3 commns. This means that if Nvidia were to allocate a 8K shared buffer, then for a 128 core CPU, you would need 1MB of \nmemory for shared buffer (compared to 512KB for other platforms). \n\n6. The per-cpu buffer will further complicate the S1 mappings in RMM if the buffer size were to be platform specific. We would map the per-CPU shared buffer is high VA private mapping of CPU which means having a platform specific size will complicate the implementation of the slot buffer (essentially introducing a platform interface and calculation for EL3 comms every time during runtime). This we will have runtime overhead for all RMM operation which involves mapping shared buffer.\n\n7. With the introduction of EL0 app support for attestation component (See patch stack here : https://review.trustedfirmware.org/c/TF-RMM/tf-rmm/+/31387/2), we would have another mapping between EL0 and RMM and having a platform specific sizes will complicate that implementation.\n\nThese are some of the complications that come to mind (there may be others).\n\nNow the arguments for increasing the buffer are that the platform token can get fairly large. Even if the token is 8KB, it is a matter of calling 1 additional SMC during cold boot. The key refresh time frames are typically once every 30 days (Intel TDX) , so we are talking about 1 additional SMC once every 30 days. Also , when we have per CPU buffers , is it worth carving out additional 512 KB of memory  (assuming 128 CPUs) to retrieve the 8KB token ?\n\nMy view is unless this is proven to be a performance bottleneck , it is better to keep a standard EL3-RMM buffer size and tradeoffs are stacked against making this change. If in future, if it indeed turns out that we need a larger buffer size for other reasons, then suitable changes can be made.",
+      "parentUuid": "b3b16809_cc2c23fd",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
