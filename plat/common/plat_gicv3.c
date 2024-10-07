@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  * Portions copyright (c) 2021-2022, ProvenRun S.A.S. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -327,15 +327,11 @@ void plat_ic_set_spi_routing(unsigned int id, unsigned int routing_mode,
 
 void plat_ic_set_interrupt_pending(unsigned int id)
 {
-	/* Disallow setting SGIs pending */
-	assert(id >= MIN_PPI_ID);
 	gicv3_set_interrupt_pending(id, plat_my_core_pos());
 }
 
 void plat_ic_clear_interrupt_pending(unsigned int id)
 {
-	/* Disallow setting SGIs pending */
-	assert(id >= MIN_PPI_ID);
 	gicv3_clear_interrupt_pending(id, plat_my_core_pos());
 }
 
