@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6948be6e_c084467d",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-07T14:08:46Z",
+      "side": 1,
+      "message": "okay, can you separate the definition from the declaration?",
+      "parentUuid": "ba6f879e_fc314689",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9eb21ce3_9e5a2443",
         "filename": "plat/imx/imx8m/imx_rdc.c",
         "patchSetId": 2
