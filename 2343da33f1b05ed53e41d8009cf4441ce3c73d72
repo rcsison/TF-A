@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc781e0_a0dcd9f8",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 71
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-07T10:15:05Z",
+      "side": 1,
+      "message": "I don\u0027t think the name change is correct. Each world has an el3 context, we already handle that in ctx_mgmt.c. What was wrong with the old name?",
+      "revId": "2343da33f1b05ed53e41d8009cf4441ce3c73d72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
