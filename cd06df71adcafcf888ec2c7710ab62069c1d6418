@@ -261,6 +261,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7cd931_5d312df9",
+        "filename": "plat/intel/soc/n5x/include/socfpga_plat_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T09:41:01Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "412bbbaf_eea1b2f5",
+      "range": {
+        "startLine": 3,
+        "startChar": 22,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "cd06df71adcafcf888ec2c7710ab62069c1d6418",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52978384_a37dde4f",
@@ -297,6 +321,30 @@
       "writtenOn": "2024-10-06T07:27:37Z",
       "side": 1,
       "message": "updated.",
+      "parentUuid": "52978384_a37dde4f",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "cd06df71adcafcf888ec2c7710ab62069c1d6418",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daace50c_97b9f74d",
+        "filename": "plat/intel/soc/stratix10/include/socfpga_plat_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T09:41:01Z",
+      "side": 1,
+      "message": "Agreed",
       "parentUuid": "52978384_a37dde4f",
       "range": {
         "startLine": 2,
