@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcce7084_5e22acef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2024-10-07T08:57:45Z",
+      "side": 1,
+      "message": "Adressed the warnings by removing ftrace like print. The other CI failed are due to the addition of new files",
+      "revId": "bc75188b0331e67f986c1b1114aebc1d0c2e6ac0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
