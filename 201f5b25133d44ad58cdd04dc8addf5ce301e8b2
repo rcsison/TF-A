@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb1348e_ea95b670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T09:03:02Z",
+      "side": 1,
+      "message": "Need to get merge these below 2 patches before this patch. So it can help to resolve build issue. Kindly help to review.\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/30695\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/30756\n\nThanks.",
+      "revId": "201f5b25133d44ad58cdd04dc8addf5ce301e8b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
