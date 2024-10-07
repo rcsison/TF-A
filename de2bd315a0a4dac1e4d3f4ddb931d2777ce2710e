@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89d67b0_580dd1ce",
+        "filename": "plat/intel/soc/agilex/bl31_plat_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T12:31:04Z",
+      "side": 1,
+      "message": "Indeed. In coming release, there will be a refactor to consolidate and remove. \nHowever, we have been with the current code for a while thus this release we would like to maintain as it is to avoid surprise from the refactoring.",
+      "parentUuid": "d7368fa1_fb9184ae",
+      "revId": "de2bd315a0a4dac1e4d3f4ddb931d2777ce2710e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4615f0d_117c4b60",
@@ -52,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47bd1183_5997ae61",
+        "filename": "plat/intel/soc/agilex/bl31_plat_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T12:31:04Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "b4615f0d_117c4b60",
+      "revId": "de2bd315a0a4dac1e4d3f4ddb931d2777ce2710e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e59f2f3d_55c19786",
@@ -65,6 +101,30 @@
       "writtenOn": "2024-10-07T09:34:24Z",
       "side": 1,
       "message": "this same sequence happens in both branches. Why not put a single entry after?",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 35
+      },
+      "revId": "de2bd315a0a4dac1e4d3f4ddb931d2777ce2710e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7d34bb_6a13e0a9",
+        "filename": "plat/intel/soc/agilex/bl31_plat_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T12:31:04Z",
+      "side": 1,
+      "message": "Indeed. In coming release, there will be a refactor to consolidate and remove.\nHowever, we have been with the current code for a while thus this release we would like to maintain as it is to avoid surprise from the refactoring.",
+      "parentUuid": "e59f2f3d_55c19786",
       "range": {
         "startLine": 126,
         "startChar": 1,
