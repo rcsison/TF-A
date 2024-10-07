@@ -322,6 +322,24 @@
       "parentUuid": "b3b16809_cc2c23fd",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60f174e_0552072a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-10-07T14:44:07Z",
+      "side": 1,
+      "message": "For points 1, 4, 6 and 7: We dont intend to violate CCA security guidelines. The plan is to size the buffer to cover all our use cases and ensure that we do not have any round trips between RMM-EL3. There seems to be some confusion around the runtime aspect of the use case. We dont anticipate the size of the RMM-EL3 shared buffer to dynamically change at runtime. We will use the same buffer, without changing its size, at boot and runtime.\n\nFor point 2: IMO this is a platform decision. Common code should not mandate anything here but should provide the flexibility for the platform.\n\nFor point 3: Whenever we move away from a static define to a boot manifest parameter, the size can be easily retrieved by RMM at boot. This will be a one time setting and the size of the buffer would never change at runtime. I dont see any concerns with that approach.\n\nFor point 5: This needs more discussion in a wider forum. Even if we keep aside the platform defined size, carving out 512K for a 4K usage is not efficient. This buffer should not be per-cpu, but should be per-node IMO. It is hard to envision RMM-EL3 interface being different across nodes, so per-node buffers should have exactly the same characteristics.\n\nAt the risk of re-iterating, platforms should be able to decide the memory sizes that suit their needs and use cases.",
+      "parentUuid": "08de64f5_3338c507",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
