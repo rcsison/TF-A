@@ -412,6 +412,24 @@
       "parentUuid": "766172eb_48ffb1de",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feff6dea_db354aca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-07T16:38:19Z",
+      "side": 1,
+      "message": "Although we dont need exact details of hardware, we need the info about the expected or range of sizes involved and some idea about the need for performance in this usecase. From the sounds of it (and sizes involved) , using RMM-EL3 buffer for platform token is not the right solution for this data transfer. But let\u0027s talk further.",
+      "parentUuid": "109661ba_58721f85",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
