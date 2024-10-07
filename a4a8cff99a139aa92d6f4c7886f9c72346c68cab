@@ -394,6 +394,24 @@
       "parentUuid": "65191891_c8e585ed",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109661ba_58721f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-07T16:28:13Z",
+      "side": 1,
+      "message": "Asking for information is fine but we cannot give you future product information such as speeds and feeds, sizes etc, since it is highly sensitive. Assume it can happen every few seconds in the worst case and many 10s of kilobytes of data. Our HES can do things FVP, QEMU, RDFremont cannot do too, so some of the statements you made above may be true for you, but not for us.\nIf giving you product information is what it takes to convince you, then i dont think we can have fruitful upstream engagements.\nTalking to ATG is essential, because you are making decisions and comments based on your limited view and understanding of platforms that we are building that we cannot share publicly (ex IDE statement above).\nThere is also no technical debt, you are building something we will use, so it is a feature we require, and some of the points you made can/need to be solved, and really it is not that hard.\nWe\u0027ve had fruitful engagements with the ATG FFA team and with hafnium team in the past for products that had similar constraints, so this is not new to us. Lets talk about it more tomorrow.",
+      "parentUuid": "766172eb_48ffb1de",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
