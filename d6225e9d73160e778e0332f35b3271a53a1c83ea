@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2de5c6_7b76fcb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-10-07T12:05:01Z",
+      "side": 1,
+      "message": "Dependent change in tf-m-extras:\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-extras/+/31659",
+      "revId": "d6225e9d73160e778e0332f35b3271a53a1c83ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
