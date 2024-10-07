@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ec3f67b_d4cc1eed",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 69
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-07T09:40:52Z",
+      "side": 1,
+      "message": "EL3/Root context is now invoked after saving all the general purpose registers.",
+      "parentUuid": "303d7869_b6b7c21e",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "9aa4b481edfe87981d06acfaa51e8b26e1bc7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e301fcad_d43385b4",
         "filename": "bl31/aarch64/runtime_exceptions.S",
         "patchSetId": 69
@@ -109,6 +133,30 @@
       "writtenOn": "2024-09-23T15:21:45Z",
       "side": 1,
       "message": "Perhaps this can be made a macro and use x30 as the temp register, But if this is being done later, then the free regs may not be a problem.",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "9aa4b481edfe87981d06acfaa51e8b26e1bc7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0991b2cb_430abd1f",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 69
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-07T09:40:52Z",
+      "side": 1,
+      "message": "Have made the necessary changes.\nKindly review.",
+      "parentUuid": "e301fcad_d43385b4",
       "range": {
         "startLine": 81,
         "startChar": 1,

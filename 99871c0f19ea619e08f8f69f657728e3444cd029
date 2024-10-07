@@ -16,6 +16,24 @@
       "message": "keeping the CR -1 score to discuss the location of the root context setup",
       "revId": "99871c0f19ea619e08f8f69f657728e3444cd029",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb85808_bfc16757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-07T09:40:52Z",
+      "side": 1,
+      "message": "Have modified.\nRoot_context is introduced after saving gp registers.Its taken out of the\nvector routines.",
+      "parentUuid": "0aa9545b_78b7189c",
+      "revId": "99871c0f19ea619e08f8f69f657728e3444cd029",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
