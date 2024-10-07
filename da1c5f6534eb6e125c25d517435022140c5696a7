@@ -140,6 +140,24 @@
       "message": "Hello there!",
       "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00484dc0_f3356a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2024-10-07T12:19:18Z",
+      "side": 1,
+      "message": "How can I test that?  \nI\u0027m about to do a new \u0027test round\u0027 where I\u0027ll also use mpv to play a video with HW accel so that\u0027ll test the GPU as well, but I\u0027m not sure if that\u0027s what you meant.",
+      "parentUuid": "166bb1db_ef9ff7b7",
+      "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
