@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "953d03e1_369eae9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T12:44:43Z",
+      "side": 1,
+      "message": "Hope I got you correctly. Let\u0027s me try to explain. \n\n1. The Yocto Jenkins build was initially configured to build products where the starting of the DDR is from 0x0000 0000. And if there is no NS_image_offset set, the Jenkins is not able to acquire the correct address offset to boot up the system. However, in the direct OS boot, there is no issue as the user shall always include the address offset during the compilation phase. Otherwise, the code shall execute the default address offset. Besides that, this also provides the flexibility to user to customize their SoC design by not restricted to the default address. \n\n2. SDMMC block size. It was changed due to the need when boot to Linux. Kernel.itb size is big thus we have to increase the available reading block size. Otherwise for normal U-boot and Zephyr it shall not be reading a big block size to avoid \"garbage\" data.",
+      "parentUuid": "8a5a099e_ed3eab40",
+      "revId": "b370a48957fa09e1bdf7e7dc46e288654b44f109",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "93c6848c_a567859a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
