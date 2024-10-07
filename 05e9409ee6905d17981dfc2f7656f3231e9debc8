@@ -129,6 +129,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f1c587_3166dfa6",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "4f501fb4_949b17ba",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "768df507_c1b4072e",
@@ -246,6 +270,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b18ee2_4a038246",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "ef8c8a4e_78e2ec71",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 45
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "483123ef_c8405fa1",
@@ -259,6 +307,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "(sys_reg \u0026 SYSMGR_BS_COLD3_DDR_DBE_MASK) !\u003d 0",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 44
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c46d6b_fe5b54ef",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "483123ef_c8405fa1",
       "range": {
         "startLine": 169,
         "startChar": 5,
@@ -292,6 +364,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f470c8eb_c537067d",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "91b10735_dac25b12",
+      "range": {
+        "startLine": 182,
+        "startChar": 7,
+        "endLine": 182,
+        "endChar": 27
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ddfbf03_fd425303",
@@ -305,6 +401,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "ddr_info_set[i].size \u003d\u003d 0",
+      "range": {
+        "startLine": 245,
+        "startChar": 7,
+        "endLine": 245,
+        "endChar": 27
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6842d056_deb7d7fc",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "3ddfbf03_fd425303",
       "range": {
         "startLine": 245,
         "startChar": 7,
@@ -479,6 +599,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15024565_c2bfb383",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "65d1baac_9517eefd",
+      "range": {
+        "startLine": 356,
+        "startChar": 5,
+        "endLine": 356,
+        "endChar": 8
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f1952e_0ee0a304",
@@ -492,6 +636,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "ret !\u003d 0",
+      "range": {
+        "startLine": 362,
+        "startChar": 5,
+        "endLine": 362,
+        "endChar": 8
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ece236d_2fc82721",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "18f1952e_0ee0a304",
       "range": {
         "startLine": 362,
         "startChar": 5,
@@ -525,6 +693,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "421ef6f5_82133981",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "fa4c468f_a5b3826c",
+      "range": {
+        "startLine": 387,
+        "startChar": 5,
+        "endLine": 387,
+        "endChar": 8
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5825bc3f_d256a69f",
@@ -538,6 +730,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "io96b_ctrl.ecc_status !\u003d 0",
+      "range": {
+        "startLine": 396,
+        "startChar": 5,
+        "endLine": 396,
+        "endChar": 26
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4242da61_1078f78a",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "5825bc3f_d256a69f",
       "range": {
         "startLine": 396,
         "startChar": 5,
@@ -571,6 +787,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dc253d_ef4d740d",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "bf0f3e1a_383bdc29",
+      "range": {
+        "startLine": 399,
+        "startChar": 6,
+        "endLine": 399,
+        "endChar": 70
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d817fc5_1db93522",
@@ -584,6 +824,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "ret !\u003d 0",
+      "range": {
+        "startLine": 401,
+        "startChar": 7,
+        "endLine": 401,
+        "endChar": 10
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2e8457_eeaadc40",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "2d817fc5_1db93522",
       "range": {
         "startLine": 401,
         "startChar": 7,
@@ -759,6 +1023,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2747cdbd_f79747cc",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "bfa31b07_985fc084",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 8
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9904b27c_2f2b6ac7",
@@ -772,6 +1060,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "cmd_param_0 !\u003d 0",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d713157_a7a8162b",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "9904b27c_2f2b6ac7",
       "range": {
         "startLine": 83,
         "startChar": 7,
@@ -805,6 +1117,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e14bc2f_0d82e8cc",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "3307870b_f7a14c4f",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0550f7ef_57b0c6b4",
@@ -818,6 +1154,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "cmd_param_2 !\u003d 0",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 18
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c578963c_68a81c2b",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "0550f7ef_57b0c6b4",
       "range": {
         "startLine": 93,
         "startChar": 7,
@@ -851,6 +1211,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d55a53_8e28a59f",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "7bdeae9f_e8152665",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 18
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "485c3678_b3d4b7bd",
@@ -864,6 +1248,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "cmd_param_4 !\u003d 0",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 18
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02a2f29_62d76e1b",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "485c3678_b3d4b7bd",
       "range": {
         "startLine": 103,
         "startChar": 7,
@@ -897,6 +1305,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce79fd9_023827c3",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "bb5a73fd_46417bff",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dd2ec0e_bea6b7bd",
@@ -910,6 +1342,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "cmd_param_6 !\u003d 0",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 18
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee015d18_73edf9ba",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "4dd2ec0e_bea6b7bd",
       "range": {
         "startLine": 113,
         "startChar": 7,
@@ -943,6 +1399,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbed8270_e28f1a31",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "aad0c0c3_f10e8bb0",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 8
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d0ab6f_6f5c8fbe",
@@ -956,6 +1436,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "ip_type_ret !\u003d 0",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 19
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c973705a_c8244d25",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "70d0ab6f_6f5c8fbe",
       "range": {
         "startLine": 217,
         "startChar": 8,
@@ -989,6 +1493,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c80323_878cf470",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "90784698_f296924b",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 19
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "691fc9da_70f1d301",
@@ -1002,6 +1530,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "cal_busy_status !\u003d 0",
+      "range": {
+        "startLine": 276,
+        "startChar": 5,
+        "endLine": 276,
+        "endChar": 20
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3313543b_a48dd466",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "691fc9da_70f1d301",
       "range": {
         "startLine": 276,
         "startChar": 5,
@@ -1035,6 +1587,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa17081_246d4da7",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "e0a6aad8_4252851c",
+      "range": {
+        "startLine": 285,
+        "startChar": 5,
+        "endLine": 285,
+        "endChar": 23
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3807c96_5e9aa234",
@@ -1058,6 +1634,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b836ca_7359e611",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "b3807c96_5e9aa234",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 10
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f11b946d_fc982adb",
@@ -1071,6 +1671,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "ret !\u003d 0",
+      "range": {
+        "startLine": 319,
+        "startChar": 7,
+        "endLine": 319,
+        "endChar": 10
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a64c6c3_3c13c59f",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "f11b946d_fc982adb",
       "range": {
         "startLine": 319,
         "startChar": 7,
@@ -1386,6 +2010,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adc5631_58b24cb6",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "fe35167e_11335733",
+      "range": {
+        "startLine": 513,
+        "startChar": 9,
+        "endLine": 513,
+        "endChar": 48
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70f62b2e_a7ca3fdb",
@@ -1399,6 +2047,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "strcmp(io96b_ctrl-\u003eddr_type, \"UNKNOWN\") \u003d\u003d 0",
+      "range": {
+        "startLine": 534,
+        "startChar": 9,
+        "endLine": 534,
+        "endChar": 48
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd29d082_9a6ba9a2",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "70f62b2e_a7ca3fdb",
       "range": {
         "startLine": 534,
         "startChar": 9,
@@ -1432,6 +2104,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2cb057_08d6a3ca",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "24943217_e661502d",
+      "range": {
+        "startLine": 572,
+        "startChar": 8,
+        "endLine": 572,
+        "endChar": 19
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8296284_328381dc",
@@ -1455,6 +2151,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee699cd7_426bd478",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "b8296284_328381dc",
+      "range": {
+        "startLine": 593,
+        "startChar": 8,
+        "endLine": 593,
+        "endChar": 19
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7db963f4_f93413c6",
@@ -1468,6 +2188,30 @@
       "writtenOn": "2024-08-28T19:27:47Z",
       "side": 1,
       "message": "total_memory_size \u003d\u003d 0U",
+      "range": {
+        "startLine": 606,
+        "startChar": 6,
+        "endLine": 606,
+        "endChar": 23
+      },
+      "revId": "05e9409ee6905d17981dfc2f7656f3231e9debc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1826cbf7_702be727",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-07T08:57:00Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "7db963f4_f93413c6",
       "range": {
         "startLine": 606,
         "startChar": 6,
