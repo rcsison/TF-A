@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -57,6 +57,13 @@ typedef struct sdei_cpu_state {
 
 /* SDEI states for all cores in the system */
 static sdei_cpu_state_t cpu_state[PLATFORM_CORE_COUNT];
+
+bool sdei_pe_is_masked(void)
+{
+	sdei_cpu_state_t *state = sdei_get_this_pe_state();
+
+	return state->pe_masked;
+}
 
 int64_t sdei_pe_mask(void)
 {
