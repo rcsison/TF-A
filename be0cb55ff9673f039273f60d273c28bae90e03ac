@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f2986e_5dec3ced",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f75665_2f1bf231",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fff4e90_ffa67b32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58471d63_49a8942e",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a620b17_c30986f4",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-09-17T13:54:57Z",
       "side": 1,
       "message": "Hi Tomas, thanks for your patch.\nI\u0027ve made several minor comments.\nCould you also rebase your patch on top of integration branch? Otherwise the CI may fail because TF-A is not aligned with tf-a-ci-scripts updates.",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5692f1_5d3ce3d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a620b17_c30986f4",
       "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e683747_6216e15d",
+        "filename": "include/lib/debug_reg_smc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0918e8c4_9d66e06e",
+      "range": {
+        "startLine": 15,
+        "startChar": 36,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ef60a2_1fafa63c",
@@ -100,6 +190,24 @@
       "writtenOn": "2024-09-17T13:54:57Z",
       "side": 1,
       "message": "In your commit message, you said that this enum should be shared with other SW parts that could call those SMCs. Wouldn\u0027t it be better to put that in a .h file?",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a69ed33_709f5f90",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Other software parts are unlikely to be built using TF-A codebase. More likely it\u0027s going to be EDK2, uboot, or linux kernel. So adding an extra header just for the enum doesn\u0027t really get us much. Also, I don\u0027t want those register names in the global symbol namespace, that sounds like a landmine.",
+      "parentUuid": "d0ef60a2_1fafa63c",
       "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -127,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa02e09_4ce2f156",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6cbbeef_3dc6bffd",
+      "range": {
+        "startLine": 105,
+        "startChar": 37,
+        "endLine": 105,
+        "endChar": 50
+      },
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e604b63d_e139e0e6",
@@ -140,6 +272,24 @@
       "writtenOn": "2024-09-17T13:54:57Z",
       "side": 1,
       "message": "Prefer multi-line comment format:\n```\n\t/*\n\t * Cases where registers are not readable commented out but\n\t * kept in to keep track\n\t */\n```\nsame for next function",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2c0fca_46254474",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e604b63d_e139e0e6",
       "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -161,6 +311,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0248c408_07913007",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Yes, mostly. They are all architecturally defined but might not be implemented (registers might be reserved) on certain hardware. \n\nAdding guards for whether a given feature is implemented sounds like good improvement.",
+      "parentUuid": "9b6a80f5_defde351",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98e19fe_bed806a1",
@@ -174,6 +342,24 @@
       "writtenOn": "2024-09-17T13:54:57Z",
       "side": 1,
       "message": "lots of tabs here :-)\nCould you align on opening parenthesis?",
+      "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d7a55a_535d6470",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-07T16:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98e19fe_bed806a1",
       "revId": "be0cb55ff9673f039273f60d273c28bae90e03ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
