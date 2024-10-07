@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d95c111_b5e44b12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-07T09:18:04Z",
+      "side": 1,
+      "message": "Forgive me for not being familiar with the platform, but I don\u0027t understand what the patch does. The title suggest this adds ncore support, but your `plat_reset_handler` already does stuff with it. How is the support different? Also, the patch has a large amount of acronyms and register/bit definitions and largely no description of what they are. Is there any chance for a link to some document describing it, even if briefly?\n\nCode looks fine otherwise.",
+      "revId": "f16a9e3ce6b8801302a496775ee1fdcf2e2f656f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
