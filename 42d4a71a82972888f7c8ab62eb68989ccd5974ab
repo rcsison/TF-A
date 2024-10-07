@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e033f87_53ce6a82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T09:41:38Z",
+      "side": 1,
+      "message": "Yes. Already rebase.",
+      "parentUuid": "5d7dd413_3988ad36",
+      "revId": "42d4a71a82972888f7c8ab62eb68989ccd5974ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5879ec7c_c9301bd7",
@@ -137,6 +155,24 @@
       "writtenOn": "2024-10-04T08:27:37Z",
       "side": 1,
       "message": "resolved conflict.",
+      "parentUuid": "7ea62b17_6a3b44c4",
+      "revId": "42d4a71a82972888f7c8ab62eb68989ccd5974ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e038831_295d4aee",
+        "filename": "plat/intel/soc/n5x/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T09:41:38Z",
+      "side": 1,
+      "message": "Agreed to add comment in commit message. \nYes, for Agilex it is intentionally left it out due to product limitation",
       "parentUuid": "7ea62b17_6a3b44c4",
       "revId": "42d4a71a82972888f7c8ab62eb68989ccd5974ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
