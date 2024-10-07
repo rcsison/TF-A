@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, ARM Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -911,6 +911,7 @@ static int sdei_shared_reset(void)
 static int sdei_signal(int ev_num, uint64_t target_pe)
 {
 	sdei_ev_map_t *map;
+	sdei_entry_t *se;
 
 	/* Only event 0 can be signalled */
 	if (ev_num != SDEI_EVENT_0)
@@ -927,6 +928,15 @@ static int sdei_signal(int ev_num, uint64_t target_pe)
 
 	/* Validate target */
 	if (!is_valid_mpidr(target_pe))
+		return SDEI_EINVAL;
+
+	/* The event must be unmasked */
+	if (sdei_is_pe_masked_target_pe(target_pe))
+		return SDEI_EINVAL;
+
+	/* The event must be registered and enabled */
+	se = get_event_entry_target_pe(map, target_pe);
+	if (!GET_EV_STATE(se, REGISTERED) || !GET_EV_STATE(se, ENABLED))
 		return SDEI_EINVAL;
 
 	/* Raise SGI. Platform will validate target_pe */
