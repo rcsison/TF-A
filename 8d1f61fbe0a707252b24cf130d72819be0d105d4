@@ -158,6 +158,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a03c5501_d2473358",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_setup.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2024-10-07T15:16:54Z",
+      "side": 1,
+      "message": "Abstract in a dedicated function\nVariables at the top of the scope don\u0027t need to be tagged with __maybe_unused...",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 0
+      },
+      "revId": "8d1f61fbe0a707252b24cf130d72819be0d105d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4dbf6e65_00b2f641",
         "filename": "services/std_svc/spm/spm_mm/spm_mm_setup.c",
         "patchSetId": 9
