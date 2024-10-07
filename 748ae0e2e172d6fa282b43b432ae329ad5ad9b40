@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a6c8e7_a61dbad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-07T13:51:12Z",
+      "side": 1,
+      "message": "This is a FVP platform specific way to retrieve all cores\u0027 MPIDRs. It won\u0027t scale to other platforms.\nI would investigate if PSCI or GIC redistributor probe helpers may do the same thing in a more Arm standard way.",
+      "revId": "748ae0e2e172d6fa282b43b432ae329ad5ad9b40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc9e4cf_29393b09",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-07T13:51:12Z",
+      "side": 1,
+      "message": "unsigned int",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 4
+      },
+      "revId": "748ae0e2e172d6fa282b43b432ae329ad5ad9b40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbe7293_9d72a5b4",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-07T13:51:12Z",
+      "side": 1,
+      "message": "0U",
+      "range": {
+        "startLine": 357,
+        "startChar": 10,
+        "endLine": 357,
+        "endChar": 11
+      },
+      "revId": "748ae0e2e172d6fa282b43b432ae329ad5ad9b40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
