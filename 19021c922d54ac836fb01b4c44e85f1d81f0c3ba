@@ -34,6 +34,24 @@
       "parentUuid": "e6c1fd62_3315c1f6",
       "revId": "19021c922d54ac836fb01b4c44e85f1d81f0c3ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966da0f9_fc75e184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2024-10-07T12:32:47Z",
+      "side": 1,
+      "message": "Agreed. Shall removed this patch and keep it downstream.",
+      "parentUuid": "8a7fc4be_2b34fcc4",
+      "revId": "19021c922d54ac836fb01b4c44e85f1d81f0c3ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
