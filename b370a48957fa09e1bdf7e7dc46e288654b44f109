@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5a099e_ed3eab40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-07T09:48:24Z",
+      "side": 1,
+      "message": "maybe I\u0027m misunderstanding this, but the commit message reads as something you\u0027re doing in your downstream. If not, is there a related CI patch that would show what\u0027s happening with the jeninks build? I can\u0027t see how this affects the preloaded_bl33_base, perhaps you\u0027re specifying it on your command line?\n\nAlso, the block size change seems odd, a line in the message would be nice.",
+      "revId": "b370a48957fa09e1bdf7e7dc46e288654b44f109",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "93c6848c_a567859a",
