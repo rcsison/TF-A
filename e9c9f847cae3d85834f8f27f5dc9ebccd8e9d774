@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce49a6c1_2c4ec7fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-07T15:22:05Z",
+      "side": 1,
+      "message": "Hi Levi,\nWould it make sense to add a line in the copied file with a link to the original? Just to help with future updates and traceability.",
+      "revId": "e9c9f847cae3d85834f8f27f5dc9ebccd8e9d774",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
