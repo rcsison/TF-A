@@ -105,6 +105,12 @@
 #define PLAT_SPMC_SHMEM_DATASTORE_SIZE 512 * 1024
 
 /* Define memory configuration for device tree files. */
+#if ARM_PRELOADED_DTB_BASE
+#define PLAT_ARM_HW_CONFIG_BASE			ARM_PRELOADED_DTB_BASE
+#else
+#define PLAT_ARM_HW_CONFIG_BASE			U(0x82000000)
+#endif
+
 #define PLAT_ARM_HW_CONFIG_SIZE			U(0x4000)
 
 #if SPMC_AT_EL3
