@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b773b4_79b9b0ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2024-10-08T11:40:28Z",
+      "side": 1,
+      "message": "Adding also verified +1 because the last patch in series has been verified.",
+      "revId": "d989229b54bb8d0f0b5b9589a7d6f7e6d9ee7a05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
