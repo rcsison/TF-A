@@ -87,6 +87,24 @@
       "parentUuid": "f741f2ff_cc73ef39",
       "revId": "ffc97752f7418c28309e044e9e6068df2222c86d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "696a9476_677de70d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-08T12:56:05Z",
+      "side": 1,
+      "message": "I expect the most common scenario would be linux running in EL1 with no hypervisor, but I guess in that case the EL2 registers are not in use anyway. Hmm, I suppose it would be cleaner to remove the access to them. That said, being able to snoop on hypervisors HCR_EL2 might be pretty useful.\n\nReading specific fields out of structs would complicate the API quite a bit, unless I kept the API and just masked those bits. This seems like a lot of work for not that much utility gain - the feature is already exposing internals in a dangerous/experts-only way, so sanitising this feels like fence post security. Do you feel strongly about this?",
+      "parentUuid": "f496388e_71cec78a",
+      "revId": "ffc97752f7418c28309e044e9e6068df2222c86d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
