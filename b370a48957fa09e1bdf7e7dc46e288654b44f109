@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7495c93_0adcf696",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-08T09:24:37Z",
+      "side": 1,
+      "message": "that\u0027s all fine, but I think it should be in the commit message, as Yocto is a little out of scope for this repository",
+      "parentUuid": "953d03e1_369eae9f",
+      "revId": "b370a48957fa09e1bdf7e7dc46e288654b44f109",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "93c6848c_a567859a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
