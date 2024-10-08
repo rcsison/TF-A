@@ -322,6 +322,18 @@ void __init arm_bl31_early_platform_setup(u_register_t arg0, u_register_t arg1,
 #endif
 #endif /* RESET_TO_BL31 */
 
+	/*
+	 * If arg2 (possibly set by a platform to a fixed address where the Device
+	 * Tree is likely loaded) is non-zero, and arg0 (x0) is unset, set x0 to
+	 * this address.
+	 *
+	 * This allows bootloaders like U-Boot to proceed, as they expect a DT
+	 * address in x0 or x1.
+	 */
+	if (arg2 && bl33_image_ep_info.args.arg0 == 0) {
+		bl33_image_ep_info.args.arg0 = arg2;
+	}
+
 #if ARM_LINUX_KERNEL_AS_BL33
 	/*
 	 * According to the file ``Documentation/arm64/booting.txt`` of the
@@ -335,8 +347,6 @@ void __init arm_bl31_early_platform_setup(u_register_t arg0, u_register_t arg1,
 	 */
 #if RESET_TO_BL31
 	bl33_image_ep_info.args.arg0 = (u_register_t)ARM_PRELOADED_DTB_BASE;
-#else
-	bl33_image_ep_info.args.arg0 = arg2;
 #endif /* RESET_TO_BL31 */
 	bl33_image_ep_info.args.arg1 = 0U;
 	bl33_image_ep_info.args.arg2 = 0U;

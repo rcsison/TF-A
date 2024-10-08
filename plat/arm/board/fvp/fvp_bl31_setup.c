@@ -50,6 +50,14 @@ void __init bl31_early_platform_setup2(u_register_t arg0,
 	assert(hw_config_info != NULL);
 	assert(hw_config_info->secondary_config_addr != 0UL);
 	arg2 = hw_config_info->secondary_config_addr;
+#else
+	/*
+	 * Set the DT address to something sensible to allow later stages to boot.
+	 * For instance, U-Boot expects a DT in either x0 or x1.
+	 */
+	if (arg2 == 0U) {
+		arg2 = ARM_PRELOADED_DTB_BASE;
+	}
 #endif /* !(TRANSFER_LIST || RESET_TO_BL31 || RESET_TO_BL2)*/
 
 	arm_bl31_early_platform_setup(arg0, arg1, arg2, arg3);
