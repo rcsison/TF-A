@@ -325,7 +325,7 @@ void __init arm_bl31_early_platform_setup(void *from_bl2, uintptr_t soc_fw_confi
 #endif
 #endif /* RESET_TO_BL31 */
 
-# if ARM_LINUX_KERNEL_AS_BL33
+#if ARM_LINUX_KERNEL_AS_BL33 || ARM_PRELOADED_DTB_BASE
 	/*
 	 * According to the file ``Documentation/arm64/booting.txt`` of the
 	 * Linux kernel tree, Linux expects the physical address of the device
@@ -336,7 +336,7 @@ void __init arm_bl31_early_platform_setup(void *from_bl2, uintptr_t soc_fw_confi
 	 * dts (passed to the primary VM) by adding 'hypervisor' and chosen
 	 * nodes specifying the Hypervisor configuration.
 	 */
-#if RESET_TO_BL31
+#if RESET_TO_BL2 || RESET_TO_BL31
 	bl33_image_ep_info.args.arg0 = (u_register_t)ARM_PRELOADED_DTB_BASE;
 #else
 	bl33_image_ep_info.args.arg0 = (u_register_t)hw_config;
