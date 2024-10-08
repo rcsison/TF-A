@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdcd9e6_cef8d884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-08T10:34:22Z",
+      "side": 1,
+      "message": "\u003e do you intend to provide build configurations with HOB_LIST\u003d1 TRANSFER_LIST\u003d1\n\nYes. Both of them should provide for SPM_MM.\n\nUsually, I build with below flags:\n\n```\n/usr/bin/make -C /home/yeoyun01/work/tf-a all PLAT\u003dfvp CROSS_COMPILE\u003d/home/yeoyun01/work/tools/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-elf/bin/aarch64-none-elf- DEBUG\u003d1 V\u003d1 CSS_NON_SECURE_UART\u003d1 EXTRA_EL2_INIT\u003d1 FVP_FAKE_TRNG_SUPPORT\u003d1 EL3_EXCEPTION_HANDLING\u003d1 ENABLE_SME2_FOR_NS\u003d0 ENABLE_SME_FOR_NS\u003d0 ENABLE_SVE_FOR_NS\u003d0 ARM_BL31_IN_DRAM\u003d1 BL32\u003d1 SPM_MM\u003d1 CTX_INCLUDE_FPREGS\u003d1 TRANSFER_LIST\u003d1 HOB_LIST\u003d1\n```",
+      "parentUuid": "3212a27c_32015250",
+      "revId": "8d1f61fbe0a707252b24cf130d72819be0d105d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec47386_4b7c2168",
