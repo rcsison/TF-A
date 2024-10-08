@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b590c6_d39d2d4c",
+        "filename": "plat/socionext/synquacer/platform.mk",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-08T09:43:10Z",
+      "side": 1,
+      "message": "Yes. I\u0027ve moved this change. Thx.",
+      "parentUuid": "b2ef8d2b_95a9458c",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "a0bbdfa0554b0f23135bb7140dcb4a307fe25db1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44b59821_ceb00328",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b898f7_4e7b1df3",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-08T09:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b59821_ceb00328",
+      "range": {
+        "startLine": 2094,
+        "startChar": 32,
+        "endLine": 2094,
+        "endChar": 34
+      },
+      "revId": "a0bbdfa0554b0f23135bb7140dcb4a307fe25db1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5e014f2_c5509587",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-10-07T14:01:27Z",
       "side": 1,
       "message": "IMO lines 2080-2109 shall be refactored to provide a single spmc_sp_setup which does the right things depending on sp-\u003eruntime_el. This code has become hard to follow and certainly error prone.",
+      "revId": "a0bbdfa0554b0f23135bb7140dcb4a307fe25db1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaae04d6_8d22d20a",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2109,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-08T09:43:10Z",
+      "side": 1,
+      "message": "I think refactor to provide a single spmc_sp_setup is another story.\nBut inn this patch, Let me do it more readable for setting line 2080-2109 codes.\nThanks.",
+      "parentUuid": "d5e014f2_c5509587",
       "revId": "a0bbdfa0554b0f23135bb7140dcb4a307fe25db1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
