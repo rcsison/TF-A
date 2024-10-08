@@ -40,6 +40,11 @@ endif
 # Macro to enable helpers for running SPM tests. Disabled by default.
 PLAT_TEST_SPM	:= 0
 
+ifneq ($(strip $(RESET_TO_BL2)$(RESET_TO_BL31)),)
+ARM_PRELOADED_DTB_BASE		?=	0x82000000
+$(eval $(call add_define,ARM_PRELOADED_DTB_BASE))
+endif
+
 # By default dont build CPUs with no FVP model.
 BUILD_CPUS_WITH_NO_FVP_MODEL	?= 0
 
