@@ -325,26 +325,31 @@ void __init arm_bl31_early_platform_setup(void *from_bl2, uintptr_t soc_fw_confi
 #endif
 #endif /* RESET_TO_BL31 */
 
-# if ARM_LINUX_KERNEL_AS_BL33
-	/*
-	 * According to the file ``Documentation/arm64/booting.txt`` of the
-	 * Linux kernel tree, Linux expects the physical address of the device
-	 * tree blob (DTB) in x0, while x1-x3 are reserved for future use and
-	 * must be 0.
-	 * Repurpose the option to load Hafnium hypervisor in the normal world.
-	 * It expects its manifest address in x0. This is essentially the linux
-	 * dts (passed to the primary VM) by adding 'hypervisor' and chosen
-	 * nodes specifying the Hypervisor configuration.
-	 */
-#if RESET_TO_BL31
+/*
+ * As per Documentation/arm64/booting.txt in the Linux kernel tree,
+ * Linux expects the DTB address in x0, with x1-x3 reserved and set to 0.
+ *
+ * If ARM_PRELOADED_DTB_BASE is defined, set arg0 accordingly.
+ * Otherwise, if ARM_LINUX_KERNEL_AS_BL33 is defined and not resetting
+ * to BL31, use hw_config as the DTB address, keeping arg1-arg3 zero.
+ *
+ * This also repurposes the DTB address to load the Hafnium hypervisor, which
+ * expects its manifest in x0. The DTB includes a 'hypervisor' node and chosen
+ * nodes for configuration.
+ *
+ */
+#ifdef ARM_PRELOADED_DTB_BASE
 	bl33_image_ep_info.args.arg0 = (u_register_t)ARM_PRELOADED_DTB_BASE;
-#else
+#endif
+
+#if ARM_LINUX_KERNEL_AS_BL33
+#if !RESET_TO_BL31
 	bl33_image_ep_info.args.arg0 = (u_register_t)hw_config;
 #endif
 	bl33_image_ep_info.args.arg1 = 0U;
 	bl33_image_ep_info.args.arg2 = 0U;
 	bl33_image_ep_info.args.arg3 = 0U;
-# endif
+#endif
 }
 #endif
 
