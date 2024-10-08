@@ -33,6 +33,24 @@
       "message": "The EL3 register dump will not work the way it is written. EL3 sysregs get routinely modified upon EL3 entry (and this will only get worse, see https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/23461, I believe it\u0027s an exhaustive list for now) so just reading them from the middle of generic code will produce misleading results.\n\nSome more notes: this is more general problem that has existed for a while. For the most part, EL \u003c\u003d 2 context should remain unchanged and EL2 software will be able to read it itself (also see https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/31419) so dumping them here shouldn\u0027t really be necessary. The EL3 part of context is a problem though, but for a well configured tfa this shouldn\u0027t be visible. Could you share a more concrete use case?",
       "revId": "ffc97752f7418c28309e044e9e6068df2222c86d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8177317b_b862b87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-08T11:57:25Z",
+      "side": 1,
+      "message": "Thanks for the pointer, I\u0027ve not considered the context switch and in retrospect it\u0027s obvious. I\u0027ll drop the registers that I\u0027d expect would be modified. I\u0027ll drop the EL1/0 context, I think you are right about that one, but I\u0027d like to keep the EL2 context so that a kernel module could access those if needed. I am a little worried about accessing registers that are trapped, but I don\u0027t have a good use case for that right now.\n\nI am really interested in exposing registers that are configured at boot-time and change the feature and performance characteristics of the system. For example, lots of auxiliary control registers are used by silicon vendors to control things like the instruction pre-fetcher aggressiveness. Those registers should be be subject to this problem.\n\nTuning the CPU prefetcher by examining the performance variation of specific server workload is absolutely wretched when company A built the silicon and company B wrote the firmware. Having to rebuild the TF-A code, then rebuild the image, then reflash the hardware every time you want to change the tunings is not great.\n\nThere are definitely bits in SCR_EL3 that are good to know, like Secure-EL2 enabled, which then changes the semantics and access to a number of other architectural registers. So even though parts of SCR_EL3 are modified by the context switch, I think there is value in exposing it.\n\nPlease let me know if you have any suggestions on how to do improve this.",
+      "parentUuid": "30a87eb8_c1dc3dc9",
+      "revId": "ffc97752f7418c28309e044e9e6068df2222c86d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9bfe6a_0be32ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001331
+      },
+      "writtenOn": "2024-10-08T11:57:25Z",
+      "side": 1,
+      "message": "Removed EL1/0 registers.",
+      "revId": "92710b93270d94054b20d53375275181801c4ddb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
