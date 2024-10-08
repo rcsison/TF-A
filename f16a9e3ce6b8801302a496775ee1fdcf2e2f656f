@@ -34,6 +34,24 @@
       "parentUuid": "0d95c111_b5e44b12",
       "revId": "f16a9e3ce6b8801302a496775ee1fdcf2e2f656f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6899b7da_6c90cf3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2024-10-08T10:40:02Z",
+      "side": 1,
+      "message": "Added a new patch that includes more details.",
+      "parentUuid": "c5ddec5a_26a2ba78",
+      "revId": "f16a9e3ce6b8801302a496775ee1fdcf2e2f656f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
