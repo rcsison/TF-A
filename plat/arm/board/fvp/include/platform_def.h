@@ -102,6 +102,11 @@
 					FVP_DTB_DRAM_MAP_SIZE,		\
 					MT_MEMORY | MT_RO | MT_NS)
 
+
+#if RESET_TO_BL2 || RESET_TO_BL31
+#define ARM_PRELOADED_DTB_BASE		FVP_DTB_DRAM_MAP_START
+#endif
+
 /*
  * On the FVP platform when using the EL3 SPMC implementation allocate the
  * datastore for tracking shared memory descriptors in the TZC DRAM section
