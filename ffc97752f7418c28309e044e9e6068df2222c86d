@@ -105,6 +105,24 @@
       "parentUuid": "f496388e_71cec78a",
       "revId": "ffc97752f7418c28309e044e9e6068df2222c86d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f0a545_45e82ad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-08T13:04:29Z",
+      "side": 1,
+      "message": "\u003e That said, being able to snoop on hypervisors HCR_EL2 might be pretty useful\n\nYeah I can see the utility and I guess this is the simplest implementation that involves the fewest components so I\u0027m okay with it. They just need the feature checks.\n\n\u003e Do you feel strongly about this?\n\nUnfortunately, yes, but only for the contexted EL3 registers. I\u0027d be willing to fold if it was just for reading, but for writing, the new values will be overwritten in el3_exit so it just doesn\u0027t work.",
+      "parentUuid": "696a9476_677de70d",
+      "revId": "ffc97752f7418c28309e044e9e6068df2222c86d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
