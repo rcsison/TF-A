@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d163d79_e39fce08",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2024-10-08T15:17:18Z",
+      "side": 1,
+      "message": "Perhaps, I\u0027ll look into it, but it may be best to leave this for another patch.",
+      "parentUuid": "8100ec36_29293a47",
+      "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "176d5e35_044bbd66",
         "filename": "tools/memory/memory/mapsummary.py",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-04T11:54:18Z",
       "side": 1,
       "message": "The memmap tool provides a `main` function already - we ought to integrate this functionality into that.",
+      "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a63f39_e212d7fc",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2024-10-08T15:17:18Z",
+      "side": 1,
+      "message": "See the follow on commit, it does exactly that.",
+      "parentUuid": "176d5e35_044bbd66",
       "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
