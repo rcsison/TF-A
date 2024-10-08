@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f48ffe_be854e85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-08T09:27:36Z",
+      "side": 1,
+      "message": "Right. But I think `plat_get_all_processor_id()` could be implemented\naccoding to each platform with help of PSCI or GIC.\n\nAnd would you let me know how it can get all MPIDR?\n\nThanks.",
+      "parentUuid": "94a6c8e7_a61dbad9",
+      "revId": "748ae0e2e172d6fa282b43b432ae329ad5ad9b40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc9e4cf_29393b09",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a68f82_7750e4ac",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-08T09:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fc9e4cf_29393b09",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 4
+      },
+      "revId": "748ae0e2e172d6fa282b43b432ae329ad5ad9b40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bbe7293_9d72a5b4",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-10-07T13:51:12Z",
       "side": 1,
       "message": "0U",
+      "range": {
+        "startLine": 357,
+        "startChar": 10,
+        "endLine": 357,
+        "endChar": 11
+      },
+      "revId": "748ae0e2e172d6fa282b43b432ae329ad5ad9b40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcf06a2_27ac0fd8",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-08T09:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbe7293_9d72a5b4",
       "range": {
         "startLine": 357,
         "startChar": 10,
