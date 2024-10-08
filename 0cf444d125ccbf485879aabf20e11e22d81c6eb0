@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec30843_7d82fa00",
+        "filename": "drivers/arm/rse/rse_comms_mhu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-08T07:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2ee04cd_24ceaf54",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "0cf444d125ccbf485879aabf20e11e22d81c6eb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "665fd358_4c369e35",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "665fd358_4c369e35",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "0cf444d125ccbf485879aabf20e11e22d81c6eb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d1fbd6_f4ded64f",
+        "filename": "include/drivers/arm/mhu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-08T07:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e9888c_b260df91",
       "range": {
         "startLine": 31,
         "startChar": 11,
@@ -159,6 +207,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb62161_515c4e22",
+        "filename": "include/drivers/arm/mhu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-08T07:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8918e9_b34b20c4",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "0cf444d125ccbf485879aabf20e11e22d81c6eb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5b9eed8_b75d6ac9",
@@ -206,6 +278,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e740781_21ed063e",
+        "filename": "include/drivers/arm/rse_comms.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-08T07:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e866de3c_e916ee7e",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "0cf444d125ccbf485879aabf20e11e22d81c6eb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c840642_a5edc2d0",
@@ -243,6 +339,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "2c840642_a5edc2d0",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "0cf444d125ccbf485879aabf20e11e22d81c6eb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc76e115_4552be97",
+        "filename": "plat/arm/board/tc/tc_rse_comms.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-08T07:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b8f7a4_50571142",
       "range": {
         "startLine": 13,
         "startChar": 7,
