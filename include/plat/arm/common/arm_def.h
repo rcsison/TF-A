@@ -538,6 +538,12 @@ MEASURED_BOOT
 #define ARM_FW_CONFIG_LIMIT		((ARM_BL_RAM_BASE + PAGE_SIZE) \
 					+ (PAGE_SIZE / 2U))
 
+#ifndef PLAT_ARM_HW_CONFIG_BASE
+#define ARM_HW_CONFIG_ADDR		PLAT_ARM_HW_CONFIG_BASE
+#else
+#define ARM_HW_CONFIG_ADDR		U(0)
+#endif
+
 /*
  * Boot parameters passed from BL2 to BL31/BL32 are stored here
  */
