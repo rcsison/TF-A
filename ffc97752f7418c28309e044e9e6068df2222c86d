@@ -69,6 +69,24 @@
       "parentUuid": "8177317b_b862b87b",
       "revId": "ffc97752f7418c28309e044e9e6068df2222c86d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f496388e_71cec78a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-08T12:31:26Z",
+      "side": 1,
+      "message": "\u003e but I\u0027d like to keep the EL2 context so that a kernel module could access those if needed\n\njust exploring options, but what about having the hypervisor do it? That would compartmentalise responsibilities a bit better. Or are you running in an EL2 is empty scenario?\n\n\u003e I am a little worried about accessing registers that are trapped, but I don\u0027t have a good use case for that right now.\n\nYou can always (or when I think of it, pretty much have to) hide the accesses behind the `is_feat_xyz_supported()` functions (see context_mgmt.c).\n\n\u003e There are definitely bits in SCR_EL3 that are good to know\n\nThat is true, however, the interface doesn\u0027t describe which ones are and are not correct. I wouldn\u0027t be very surprised if they change over time and the intention of root context is to allow us to do exactly that. Reading/writing those from the EL3 context struct would fix that issue though.",
+      "parentUuid": "f741f2ff_cc73ef39",
+      "revId": "ffc97752f7418c28309e044e9e6068df2222c86d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
