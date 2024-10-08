@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "393393eb_cf015716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-08T13:45:28Z",
+      "side": 1,
+      "message": "Hi Ghennadi\nI will override the Verified vote.",
+      "parentUuid": "1888bf89_1b313172",
+      "revId": "8ee0fc31992538823177e764e4522293ea829957",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a0bf6e7_1f0e0706",
