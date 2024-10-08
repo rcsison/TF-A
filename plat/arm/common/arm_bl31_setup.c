@@ -381,7 +381,7 @@ void arm_bl31_platform_setup(void)
 	/*
 	 * A pre-existing assumption is that FCONF is unsupported w/ RESET_TO_BL2 and
 	 * RESET_TO_BL31. In the case of RESET_TO_BL31 this makes sense because there
-	 * is prior stage to load the device tree, but the reasoning for RESET_TO_BL2 is
+	 * isn't a prior stage to load the device tree, but the reasoning for RESET_TO_BL2 is
 	 * less clear. For the moment hardware properties that would normally be
 	 * derived from the DT are statically defined.
 	 */
