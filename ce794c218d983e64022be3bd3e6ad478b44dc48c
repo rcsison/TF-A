@@ -16,6 +16,23 @@
       "message": "Updated reference link based on Manish Pandey\u0027s suggestion",
       "revId": "ce794c218d983e64022be3bd3e6ad478b44dc48c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40db6a9c_c547115c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-08T21:44:44Z",
+      "side": 1,
+      "message": "Based on - http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2535/\nCI failures are not related to this patch.",
+      "revId": "ce794c218d983e64022be3bd3e6ad478b44dc48c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
