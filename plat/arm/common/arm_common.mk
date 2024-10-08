@@ -79,6 +79,9 @@ ARM_BL31_IN_DRAM		:=	0
 $(eval $(call assert_boolean,ARM_BL31_IN_DRAM))
 $(eval $(call add_define,ARM_BL31_IN_DRAM))
 
+ARM_PRELOADED_DTB_BASE		?=	0
+$(eval $(call add_define,ARM_PRELOADED_DTB_BASE))
+
 # Macro to enable ACS SMC handler
 PLAT_ARM_ACS_SMC_HANDLER	:=	0
 ifeq (${ENABLE_ACS_SMC}, 1)
@@ -116,12 +119,6 @@ ifeq (${ARM_LINUX_KERNEL_AS_BL33},1)
     ifneq (${RESET_TO_SP_MIN},1)
       $(error ARM_LINUX_KERNEL_AS_BL33 is only available if RESET_TO_SP_MIN=1.)
     endif
-  endif
-  ifeq (${RESET_TO_BL31},1)
-    ifndef ARM_PRELOADED_DTB_BASE
-      $(error ARM_PRELOADED_DTB_BASE must be set if ARM_LINUX_KERNEL_AS_BL33 is used with RESET_TO_BL31.)
-    endif
-    $(eval $(call add_define,ARM_PRELOADED_DTB_BASE))
   endif
 endif
 
