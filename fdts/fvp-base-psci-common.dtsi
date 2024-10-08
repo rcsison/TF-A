@@ -7,7 +7,7 @@
  *
  * RTSM_VE_AEMv8A.lisa
  *
- * Copyright (c) 2017-2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, ARM Limited and Contributors. All rights reserved.
  */
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
@@ -31,6 +31,8 @@
 		stdout-path = "serial0:115200n8";
 #if (ENABLE_RME == 1)
 		bootargs = "console=ttyAMA0 earlycon=pl011,0x1c090000 root=/dev/vda ip=on";
+#else
+		bootargs = "console=ttyAMA0 earlycon=pl011,0x1c090000 root=/dev/vda2 ip=on";
 #endif
 	};
 
