@@ -551,6 +551,8 @@ MEASURED_BOOT
  */
 #define ARM_FW_CONFIGS_SIZE		(PAGE_SIZE * 2)
 #define ARM_FW_CONFIGS_LIMIT		(ARM_BL_RAM_BASE + ARM_FW_CONFIGS_SIZE)
+
+#define PLAT_ARM_HW_CONFIG_BASE		HW_CONFIG_BASE
 #endif
 
 /*******************************************************************************
