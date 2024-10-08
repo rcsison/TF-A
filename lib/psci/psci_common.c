@@ -17,6 +17,7 @@
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/extensions/spe.h>
 #include <lib/utils.h>
+#include <lib/utils_def.h>
 #include <plat/common/platform.h>
 
 #include "psci_private.h"
@@ -1106,6 +1107,7 @@ void psci_print_power_domain_map(void)
 {
 #if LOG_LEVEL >= LOG_LEVEL_INFO
 	unsigned int idx;
+	unsigned int limit;
 	plat_local_state_t state;
 	plat_local_state_type_t state_type;
 
@@ -1117,8 +1119,9 @@ void psci_print_power_domain_map(void)
 	};
 
 	INFO("PSCI Power Domain Map:\n");
-	for (idx = 0; idx < (PSCI_NUM_PWR_DOMAINS - psci_plat_core_count);
-							idx++) {
+	limit = MIN((size_t)(PSCI_NUM_PWR_DOMAINS - psci_plat_core_count),
+		    ARRAY_SIZE(psci_non_cpu_pd_nodes));
+	for (idx = 0; idx < limit; idx++) {
 		state_type = find_local_state_type(
 				psci_non_cpu_pd_nodes[idx].local_state);
 		INFO("  Domain Node : Level %u, parent_node %u,"
@@ -1129,7 +1132,9 @@ void psci_print_power_domain_map(void)
 				psci_non_cpu_pd_nodes[idx].local_state);
 	}
 
-	for (idx = 0; idx < psci_plat_core_count; idx++) {
+	limit = MIN((size_t)psci_plat_core_count,
+		    ARRAY_SIZE(psci_cpu_pd_nodes));
+	for (idx = 0; idx < limit; idx++) {
 		state = psci_get_cpu_local_state_by_idx(idx);
 		state_type = find_local_state_type(state);
 		INFO("  CPU Node : MPID 0x%llx, parent_node %u,"
