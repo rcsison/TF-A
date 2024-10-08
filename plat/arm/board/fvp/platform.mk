@@ -22,6 +22,10 @@ FVP_MAX_PE_PER_CPU		:= 1
 # only; enable redistributor frames of all CPU cores by default.
 FVP_GICR_REGION_PROTECTION	:= 0
 
+# Set a sane value for the base addres of the hardware DT if it isn't loaded by
+# TF-A.
+ARM_PRELOADED_DTB_BASE		?= 0x82000000
+
 # Size (in kilobytes) of the Trusted SRAM region to utilize when building for
 # the FVP platform.
 ifeq (${ENABLE_RME},1)
