@@ -33,6 +33,42 @@
       "message": "This patch itself is fine for me. Just check, should we also remove the TC2 related code in TC platform folder?",
       "revId": "e0ac845e258bf84f3efdaa71823396f11527a31b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6b8c2f_f3c209ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-09T15:57:44Z",
+      "side": 1,
+      "message": "I need to check with all stakeholders before getting some agreement on removal hence mentioned this as a TBD.",
+      "parentUuid": "f4aa3a3d_b26b0266",
+      "revId": "e0ac845e258bf84f3efdaa71823396f11527a31b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec73cb4_356f775a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-09T15:57:44Z",
+      "side": 1,
+      "message": "Yes, first step is to mention it as a deprecated platform and later on will work on removal, generally we give 2 release cycles time https://trustedfirmware-a.readthedocs.io/en/latest/process/platform-ports-policy.html",
+      "parentUuid": "0767e45f_f6cfd248",
+      "revId": "e0ac845e258bf84f3efdaa71823396f11527a31b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
