@@ -430,6 +430,24 @@
       "parentUuid": "109661ba_58721f85",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f57bf9_2f661adb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-09T09:17:03Z",
+      "side": 1,
+      "message": "After thinking about this, it seems to me that EL3-RMM shared buf the way it is envisaged for use may not fit platform token retrieval usecase.\n\nHere is a strawman proposal. If EL3 allocated some memory in Realm PAS for platform token and passes the info to RMM during boot (via boot manifest), RMM would map this memory into Stage1. When RMM requests for platform token, EL3 can populate this buffer and return back to RMM. Some advantage of this approach :\n\n1. This would avoid a memcpy from EL3-RMM shared buf to internal RMM buf. EL3 would copy directly to destination buffer and RMM would access it in place. Would also save RMM allocating a buffer for this purpose. \n\n2. Depending on how HES data transfer queue is implemented between EL3 and HES, this approach may also save EL3 from allocating a holding buffer at EL3 for platform token. EL3 would be able to copy directly from HES queue to the destination buffer in Realm PAS. This means potentially we save memory in EL3 and a memcpy between HES queue and holding buffer.\n\n3. The platform token can be directly mapped to EL0 attestation app and allow the attestation flow to continue.\n\n4. The approach saves from having a knock on effect of variable size EL3 - RMM transfer buffer in slot-buffer framework and other frameworks.\n\n5. Also saves from having to allocate a large per-CPU transfer buffer which can accommodate the full platform token when we have lock-free EL3 comms and NUMA support. \n\nI would also like to understand the key refresh mechanism being proposed, how RMM will be notified and whether it will trigger a re-attestation of Active Realms.\n\nBecause the platform token is potentially updated at a high rate, there is less value in retrieving the platform token during boot time as by the time Realm starts running, the platform token may need to be refreshed anyway. SO the high frequency key refresh affects how we model this flow.\n\nI would like to suggest to setup a separate call to discuss these details.",
+      "parentUuid": "feff6dea_db354aca",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
