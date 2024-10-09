@@ -33,6 +33,24 @@
       "message": "Is the ci error related to the patch?\nI see this type of error:\n16:40:44 make_helpers/plat_helpers.mk:32: *** \"Error: Invalid platform. The following platforms are available: a3700|a5ds|a70x0|a70x0_amc|a70x0_mochabin|a80x0|a80x0_mcbin|a80x0_puzzle|agilex|agilex5|arm_fpga|ast2700|axg|corstone1000|corstone700|fvp|fvp_r|fvp_ve|g12a|gxbb|gxl|hikey|hikey960|imx8mm|imx8mn|imx8mp|imx8mq|imx8qm|imx8qx|imx8ulp|imx93|juno|k3|ls1028ardb|ls1043ardb|ls1046afrwy|ls1046aqds|ls1046ardb|ls1088aqds|ls1088ardb|lx2160aqds|lx2160ardb|lx2162aqds|mdm9607|morello|msm8909|msm8916|msm8939|mt8173|mt8183|mt8186|mt8188|mt8192|mt8195|n1sdp|n5x|npcm845x|picopi|poplar|px30|qemu|qemu_sbsa|rcar|rdn1edge|rdn2|rdv1|rdv1mc|rdv3|rk3288|rk3328|rk3368|rk3399|rk3568|rk3588|rpi3|rpi4|rpi5|rzg|s32g274ardb2|sc7180|sc7280|sgi575|stingray|stm32mp1|stm32mp2|stratix10|sun50i_a64|sun50i_h6|sun50i_h616|sun50i_r329|synquacer|t9130|t9130_cex7_eval|tc|tegra|uniphier|versal|versal2|versal_net|warp7|zynqmp\".  Stop.\n\nIs it possible is something else?",
       "revId": "0a40d556aede64cdc5cc383755bfeb51229cbc01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36379854_fdd620c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T17:54:25Z",
+      "side": 1,
+      "message": "Can you rebase your patches on top of latest integration branch?",
+      "parentUuid": "78c849d0_fb81cac8",
+      "revId": "0a40d556aede64cdc5cc383755bfeb51229cbc01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
