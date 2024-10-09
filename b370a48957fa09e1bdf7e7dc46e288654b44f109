@@ -103,6 +103,23 @@
       "message": "CI-build failure is not related to Altera/Intel platform. Kindly review.\nThanks.",
       "revId": "b370a48957fa09e1bdf7e7dc46e288654b44f109",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8c8366_b6040c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2024-10-09T15:53:07Z",
+      "side": 1,
+      "message": "there are many failures in the CI dashboard that I think a rebase would fix.  A reminder that to attempt soon...",
+      "revId": "b370a48957fa09e1bdf7e7dc46e288654b44f109",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
