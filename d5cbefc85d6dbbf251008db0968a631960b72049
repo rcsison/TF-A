@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ee1d86_499c064f",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-09T09:14:56Z",
+      "side": 1,
+      "message": "nit: feat is repeated twice, one would still convey the same information",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 32
+      },
+      "revId": "d5cbefc85d6dbbf251008db0968a631960b72049",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2523ca6_dedad291",
+        "filename": "lib/debug_reg_smc/debug_reg_smc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-09T09:14:56Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 2
+      },
+      "revId": "d5cbefc85d6dbbf251008db0968a631960b72049",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
