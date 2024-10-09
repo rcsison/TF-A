@@ -113,6 +113,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1790989_9bba5b19",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T14:12:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e90503e0_ce846bbb",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eb21ce3_9e5a2443",
@@ -126,6 +150,30 @@
       "writtenOn": "2024-09-27T16:25:19Z",
       "side": 1,
       "message": "size_t",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9790335d_e45297a0",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T14:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb21ce3_9e5a2443",
       "range": {
         "startLine": 34,
         "startChar": 1,
@@ -153,6 +201,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abef53d_d6bc35c6",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T14:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5ef5c6_8a211a9d",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e1d553_30d487c6",
@@ -166,6 +232,24 @@
       "writtenOn": "2024-09-27T16:25:19Z",
       "side": 1,
       "message": "https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#conditional-statement-bodies",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296238b7_45a1708f",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T14:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e1d553_30d487c6",
       "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -187,6 +271,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0150ae86_4392571c",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T14:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebd5d23_cdc95bbd",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c3b710f_69b7d221",
@@ -200,6 +302,24 @@
       "writtenOn": "2024-09-27T16:25:19Z",
       "side": 1,
       "message": "https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#conditional-statement-bodies",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c50e79_80909865",
+        "filename": "plat/imx/imx8m/imx_rdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T14:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3b710f_69b7d221",
       "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -253,6 +373,24 @@
       "side": 1,
       "message": "Thx, got it.",
       "parentUuid": "2aec376a_4518ad79",
+      "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "524c841b_00bdcfd6",
+        "filename": "plat/imx/imx8m/include/imx_rdc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T14:12:48Z",
+      "side": 1,
+      "message": "can this comment be resolved?",
+      "parentUuid": "702d831d_5859c3d4",
       "revId": "aa153e4ba912d93d2db36fd8e713c08fa433e087",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
