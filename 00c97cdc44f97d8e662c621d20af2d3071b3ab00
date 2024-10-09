@@ -16,6 +16,24 @@
       "message": "Gentle reminder to make progress on the patch.",
       "revId": "00c97cdc44f97d8e662c621d20af2d3071b3ab00",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89475e54_8476221e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-09T14:29:31Z",
+      "side": 1,
+      "message": "FYI. I would like to abandon the patches in this patch stack by the end of the week since there is not much progress.",
+      "parentUuid": "8d7b1d7c_1e4288d9",
+      "revId": "00c97cdc44f97d8e662c621d20af2d3071b3ab00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
