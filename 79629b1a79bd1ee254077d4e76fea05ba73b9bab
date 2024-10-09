@@ -16,6 +16,23 @@
       "message": "Forgot one of the ftrace like VERBOSE.",
       "revId": "79629b1a79bd1ee254077d4e76fea05ba73b9bab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be16a90b_40e40feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-09T15:11:18Z",
+      "side": 1,
+      "message": "The only remaining issue is because of new files that are awlays compiled either on STM32MP1 or STM32MP2 platforms.",
+      "revId": "79629b1a79bd1ee254077d4e76fea05ba73b9bab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
