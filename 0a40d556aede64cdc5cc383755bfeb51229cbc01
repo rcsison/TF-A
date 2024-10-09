@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830c510b_3b5754d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001389
+      },
+      "writtenOn": "2024-10-09T15:41:29Z",
+      "side": 1,
+      "message": "Sorry but I don\u0027t understand why the rd1ae-default test fails.\nCould you kindly help me?",
+      "revId": "0a40d556aede64cdc5cc383755bfeb51229cbc01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
