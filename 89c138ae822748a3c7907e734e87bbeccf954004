@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7ffbfa_0842bcf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-10-09T10:01:08Z",
+      "side": 1,
+      "message": "\"juno-tzmp-mbedtls-ecdsa-opteed\" build is failing. I restarted the failing builds and tests.",
+      "revId": "89c138ae822748a3c7907e734e87bbeccf954004",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
