@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4aa3a3d_b26b0266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T15:13:58Z",
+      "side": 1,
+      "message": "Looks good, is there a reason for the TBD in the deleted section?",
+      "revId": "e0ac845e258bf84f3efdaa71823396f11527a31b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
