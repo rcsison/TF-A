@@ -337,7 +337,7 @@ ifndef toolchain-mk
 
         toolchain-derive-gnu-gcc-cpp = $(1)
         toolchain-derive-gnu-gcc-as = $(1)
-        toolchain-derive-gnu-gcc-ld = $(1)
+        toolchain-derive-gnu-gcc-ld = $(shell $(1) --print-prog-name ld 2>$(nul))
         toolchain-derive-gnu-gcc-oc = $(shell $(1) --print-prog-name objcopy 2>$(nul))
         toolchain-derive-gnu-gcc-od = $(shell $(1) --print-prog-name objdump 2>$(nul))
         toolchain-derive-gnu-gcc-ar = $(shell $(1) --print-prog-name ar 2>$(nul))
