@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9675cb9c_a50f04ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T22:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad31b9f7_d4c533be",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "57c8f219513c7beac292171d194f9be11069a254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f12d8cdf_d828a012",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776e06b6_eb92e0b4",
+        "filename": "drivers/delay_timer/delay_timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T22:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4d3c20d0_11dbc4eb",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "57c8f219513c7beac292171d194f9be11069a254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c376e1e6_020e92f1",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-09-11T08:04:29Z",
       "side": 1,
       "message": "this should be ``timeout_init_us`` \nThis is reflected in the CI failure also: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/83146/",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "57c8f219513c7beac292171d194f9be11069a254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01a300e_5e89972e",
+        "filename": "drivers/delay_timer/delay_timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T22:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c376e1e6_020e92f1",
       "range": {
         "startLine": 90,
         "startChar": 19,
@@ -104,6 +176,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f634ac4_8487bddb",
+        "filename": "drivers/delay_timer/delay_timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T22:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f89cdcf4_bd28e9c1",
+      "revId": "57c8f219513c7beac292171d194f9be11069a254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1f7061a_fd6ce73f",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-09-11T08:04:29Z",
       "side": 1,
       "message": "Parenthesis are not needed around ``return``. This is reflected in the static check failure: https://ci.trustedfirmware.org/job/tf-a-static-checks/10828/",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 43
+      },
+      "revId": "57c8f219513c7beac292171d194f9be11069a254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d944efcb_35a9a4e6",
+        "filename": "drivers/delay_timer/delay_timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T22:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a1f7061a_fd6ce73f",
       "range": {
         "startLine": 103,
         "startChar": 8,
@@ -144,6 +258,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4274252a_2180a332",
+        "filename": "drivers/delay_timer/generic_delay_timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T22:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eae083d8_51e11082",
+      "revId": "57c8f219513c7beac292171d194f9be11069a254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86079382_d637b201",
@@ -167,6 +299,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fbebff_5bb211ac",
+        "filename": "drivers/delay_timer/generic_delay_timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T22:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "86079382_d637b201",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "57c8f219513c7beac292171d194f9be11069a254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c7b087_d25aea1f",
@@ -180,6 +336,30 @@
       "writtenOn": "2024-09-11T16:43:29Z",
       "side": 1,
       "message": "this extra space is not needed, or maybe all the tabs in the 3 previous lines should be removed to align with the 2 next added lines.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 13
+      },
+      "revId": "57c8f219513c7beac292171d194f9be11069a254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf3e39f_d44e23d1",
+        "filename": "drivers/delay_timer/generic_delay_timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-09T22:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95c7b087_d25aea1f",
       "range": {
         "startLine": 56,
         "startChar": 12,
