@@ -34,6 +34,24 @@
       "parentUuid": "8d7b1d7c_1e4288d9",
       "revId": "00c97cdc44f97d8e662c621d20af2d3071b3ab00",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2407130_fb64f276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001132
+      },
+      "writtenOn": "2024-10-10T07:25:38Z",
+      "side": 1,
+      "message": "I think this patch \"feat(k3): add new board j7200\" is still relevant.\nIt adds a new j7200 board, as the PLAT_CLUSTER_DEVICE_START_ID value of the generic board is not correct for the j7200 board. And we need a correct PLAT_CLUSTER_DEVICE_START_ID value for suspend-to-ram.\n\nOther patches can be abandoned. We are still working on suspend-to-ram for j7200, but the new implementation is very different.\nSo other patches are not relevant anymore.",
+      "parentUuid": "89475e54_8476221e",
+      "revId": "00c97cdc44f97d8e662c621d20af2d3071b3ab00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
