@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a13cf1_d5aed2e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-10T06:43:31Z",
+      "side": 1,
+      "message": "it\u0027s all cosmetic, LGTM otherwise",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f00b8d_a98e1b9b",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-10T06:43:31Z",
+      "side": 1,
+      "message": "nit: unused?",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc02006_c1917f51",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-10T06:43:31Z",
+      "side": 1,
+      "message": "nit: I suppose it\u0027s for consistency, but `rename` is technically lying",
+      "range": {
+        "startLine": 687,
+        "startChar": 7,
+        "endLine": 687,
+        "endChar": 13
+      },
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0189fa0_8e20d0ee",
+        "filename": "include/lib/extensions/d128.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-10T06:43:31Z",
+      "side": 1,
+      "message": "declare would describe this better, the definition is elsewhere",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56dbee50_63f90295",
+        "filename": "lib/extensions/d128/d128.S",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-10T06:43:31Z",
+      "side": 1,
+      "message": "I thought the whole point of this exercise was to not require this, wouldn\u0027t old compilers blow up?",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c43a75_47e14392",
+        "filename": "lib/extensions/d128/d128.S",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-10T06:43:31Z",
+      "side": 1,
+      "message": "nit: adding the second register explicitly would match the real thing. Wouldn\u0027t something like this work?\n\n```\n.if \\xd + 1 !\u003d \\xd1\n   .error \"Registers must be adjacent\"\n.endif\n```",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91620756_0a8e7f44",
+        "filename": "lib/extensions/d128/d128.S",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-10T06:43:31Z",
+      "side": 1,
+      "message": "the macro is written but commented out, why not use it? I thought the assembler was smart enough to deal with constant arithmetic?",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
