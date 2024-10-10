@@ -194,6 +194,24 @@
       "parentUuid": "dc702098_e253dadd",
       "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d52de9_3da8c357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000879
+      },
+      "writtenOn": "2024-10-10T08:26:16Z",
+      "side": 1,
+      "message": "I need complete message from booting up to reproducing the problem。\nYou can send it directly to my email：xsf@rock-chips.com",
+      "parentUuid": "d23dbe0a_5c9e7767",
+      "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
