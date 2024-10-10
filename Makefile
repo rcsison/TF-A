@@ -256,7 +256,11 @@ WARNINGS	+=		-Wunused-but-set-variable -Wmaybe-uninitialized	\
 				-Wlogical-op
 
 # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=105523
-TF_CFLAGS		+= 	$(call cc_option, --param=min-pagesize=0)
+# TF_FLAGS must be recursively expanded as the rules that use it are defined
+# before it has been fully defined. So eval this to remove the call to the
+# compiler every time this is expanded.
+# TODO: find a way to make this generic for all such invocations
+$(eval TF_CFLAGS		+= 	$(call cc_option, --param=min-pagesize=0))
 
 ifeq ($(HARDEN_SLS), 1)
         TF_CFLAGS_aarch64       +=      $(call cc_option, -mharden-sls=all)
