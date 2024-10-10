@@ -89,6 +89,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a579f3_8767ec18",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-10T00:17:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2801327_a553ee57",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "677b58fe_9baa3e95",
@@ -102,6 +120,24 @@
       "writtenOn": "2024-10-02T13:39:57Z",
       "side": 1,
       "message": "It might be a bit confusing the see those encodings here, since they actually match the ARMv8.0 definitions. We don\u0027t need them for 8.0 because assemblers know about the name, being part of the core architecture. We *might* need them for D128 because of them being used with the new MRRS/MSRR instruction. So either this should be reflected in the name somehow, or at least be mentioned in a comment?",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972fd9e5_f9cb2396",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-10T00:17:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "677b58fe_9baa3e95",
       "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -123,6 +159,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcc13c8_4c0607a6",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-10T00:17:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "24dbe3bc_3ecf1e2f",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a616195b_c6a33d3b",
@@ -136,6 +190,24 @@
       "writtenOn": "2024-10-02T13:39:57Z",
       "side": 1,
       "message": "read_par_el1() is used in common/backtrace/backtrace.c, do we need to take care of that?",
+      "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db1a268_bda27574",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-10T00:17:09Z",
+      "side": 1,
+      "message": "In backtrace only the bit-0 is used so should not a problem, but looks like other areas of code tries to extract PA from PAR read so have fixed that now, Also there is a vendor SPD smcc call which is using this, I have started a email conversion with the partner will address them once I receive further clarification SPD/tlkd.",
+      "parentUuid": "a616195b_c6a33d3b",
       "revId": "86a86f4a009ec470d7e50219bb78e2144f9ada64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
