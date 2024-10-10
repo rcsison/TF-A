@@ -16,6 +16,23 @@
       "message": "LGTM, Assuming this will not cause any disruptions to our CI boot tests with linux and edk2 setups...",
       "revId": "fc7775d3b0d6a10072c14948d6c1445f7e98ec3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492d4c20_9ef2fbb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-10T19:49:14Z",
+      "side": 1,
+      "message": "I can\u0027t say for sure, but I think Linux at least uses the dt we provide in `x0` so shouldn\u0027t be a problem. Easiest way to find out is to run the boot tests I think: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/86016/.",
+      "revId": "fc7775d3b0d6a10072c14948d6c1445f7e98ec3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
