@@ -248,6 +248,24 @@
       "parentUuid": "8ce6c98d_800d4cc4",
       "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6717227b_c4bfaae1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2024-10-10T11:13:22Z",
+      "side": 1,
+      "message": "I found a [commit in the BSP 5.10 kernel](https://github.com/rockchip-linux/kernel/commit/9fd1dbb405548ef6ae4c2527e16c6f49b1425881) which added that property, but it does not exist in mainline.\n\nI could (try to) backport that commit + above patch to mainline, but it seems like we\u0027re comparing apples to oranges to me.  \nI did my tests with mainline 6.11 and hope to move to 6.12 (rcX) soon.",
+      "parentUuid": "239b1a4c_3371c427",
+      "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
