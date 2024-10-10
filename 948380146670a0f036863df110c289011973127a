@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd5af87_ed526531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-10T16:19:05Z",
+      "side": 1,
+      "message": "Wow, that\u0027s a nice one, and I can confirm that the industry standard \"make clean\" benchmark improves by almost a factor of 6 on my machine ;-)\nI don\u0027t dare to say that the changes are correct, but I guess the CI would be a better judge. From glancing over the patch, it looks like it\u0027s doing the right thing (doing uppercase calls early and on the higher level, and avoiding repeated calls), but those macros look like a proper rabbit hole to me.",
+      "revId": "948380146670a0f036863df110c289011973127a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
