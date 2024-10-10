@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b14ccac_d01aa56a",
+        "filename": "plat/arm/board/fvp/include/fvp_pas_def.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-10T09:01:22Z",
+      "side": 1,
+      "message": "nit: Add a comment \"Check if the EL3 TZC DRAM is contiguous with L1 GPT region\".",
+      "revId": "8209bbef18c45a319b5b7acdde376a987b2ea6ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
