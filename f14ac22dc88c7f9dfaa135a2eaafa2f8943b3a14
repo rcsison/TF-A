@@ -18,6 +18,57 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5097d372_341d71b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-10T10:29:05Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s definitely moving into the right direction. Some things left, though...",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d05aac_5ba54bc0",
+        "filename": "bl31/bl31.mk",
+        "patchSetId": 16
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-10T10:29:05Z",
+      "side": 1,
+      "message": "can you maybe rename this to sysreg128.S? Since it\u0027s technically only about the various mrrs/mrss encodings, and there might be more in the future, unrelated to D128. But keep the ENABLE_FEAT_D128 name.",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa0e906_53bef6a7",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-10T10:29:05Z",
+      "side": 1,
+      "message": "so correct me when I am wrong, but this doesn\u0027t cover the ENABLE_FEAT_D128\u003d2 case, right? Because then the shifts might differ at runtime? So use different names for the D128 values here, and wrap this below (like having a get_par_el1_pa() helper function), using either the 128 or the 64 bit versions, depending on the CPU ID register setting.",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8f00b8d_a98e1b9b",
@@ -100,6 +151,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "033d8a02_0cc5c581",
+        "filename": "lib/extensions/d128/d128.S",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-10T10:29:05Z",
+      "side": 1,
+      "message": "Yes, I agree, you shouldn\u0027t need it, and we definitely don\u0027t want it, since it spoils the whole idea, as Boyan said.",
+      "parentUuid": "56dbee50_63f90295",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48c43a75_47e14392",
         "filename": "lib/extensions/d128/d128.S",
         "patchSetId": 16
@@ -117,6 +186,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c560bcb8_8d6d29b3",
+        "filename": "lib/extensions/d128/d128.S",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-10T10:29:05Z",
+      "side": 1,
+      "message": "So I think this is the place where you want to check for the actual availability of FEAT_SYSREG_128? Because if I see this correctly, it would still blow up in the \u003d2 case when the platform doesn\u0027t implement it?\nThe encoding between mrs and mrrs differs only by bit 22, it seems, should be an easy thing to add? Something like:\n\n    #if ENABLE_FEAT_D128 \u003d\u003d 2\n        mrs x0, ID_AA64_FOO_EL1\n        shift and mask the field\n        cbnz 1f\n        .inst 0xd5300000 | ....\n        ret\n    #endif\n    1:  .inst 0xd5700000 | ....",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91620756_0a8e7f44",
         "filename": "lib/extensions/d128/d128.S",
         "patchSetId": 16
@@ -128,6 +214,30 @@
       "writtenOn": "2024-10-10T06:43:31Z",
       "side": 1,
       "message": "the macro is written but commented out, why not use it? I thought the assembler was smart enough to deal with constant arithmetic?",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833c072f_53b2d760",
+        "filename": "lib/extensions/d128/d128.S",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-10T10:29:05Z",
+      "side": 1,
+      "message": "Yes, I agree. Either you actually use that macro, or you use a more familiar notation as a comment, like this S3_0_C2_C0_0 we already use. Or something coming from the Arm ARM, using op0 op1 CRn CRm op2.",
+      "parentUuid": "91620756_0a8e7f44",
       "range": {
         "startLine": 75,
         "startChar": 31,
