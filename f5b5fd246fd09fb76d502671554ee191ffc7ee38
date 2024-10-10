@@ -16,6 +16,41 @@
       "message": "nit: a quick mention of why do this would be nice",
       "revId": "f5b5fd246fd09fb76d502671554ee191ffc7ee38",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8001052_7b216cb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-10T15:10:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "54fc7aa3_b5681358",
+      "revId": "f5b5fd246fd09fb76d502671554ee191ffc7ee38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4738f63_a29cc97e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-10T15:10:14Z",
+      "side": 1,
+      "message": "I added brief explanation and addressed MISRA C concerns.",
+      "revId": "f5b5fd246fd09fb76d502671554ee191ffc7ee38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
