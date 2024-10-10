@@ -416,3 +416,7 @@ PRESERVE_DSU_PMU_REGS		:= 0
 
 # Enable RMMD to forward attestation requests from RMM to EL3.
 RMMD_ENABLE_EL3_TOKEN_SIGN	:= 0
+
+# Adds common architectural read and write operations through SMC calls.
+# Disabled by default.
+ENABLE_DEBUG_REG_SMC		:= 0
