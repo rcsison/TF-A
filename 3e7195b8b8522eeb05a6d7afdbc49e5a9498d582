@@ -160,6 +160,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d30970_fcc63814",
+        "filename": "drivers/arm/dcc/dcc_console.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-10T13:50:40Z",
+      "side": 1,
+      "message": "That\u0027s ok, I don\u0027t intend to create complications, so let me resolve this comment.",
+      "parentUuid": "b3e1efdf_cabb9366",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 58
+      },
+      "revId": "3e7195b8b8522eeb05a6d7afdbc49e5a9498d582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c07d7aa0_510353be",
