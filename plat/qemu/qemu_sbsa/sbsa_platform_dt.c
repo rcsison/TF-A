@@ -278,7 +278,7 @@ void sbsa_platform_dt_init(void)
 {
 	/* Read DeviceTree data before MMU is enabled */
 
-	void *dtb = (void *)(uintptr_t)ARM_PRELOADED_DTB_BASE;
+	void *dtb = dt_get_runtime_address();
 	int err;
 
 	err = fdt_open_into(dtb, dtb, PLAT_QEMU_DT_MAX_SIZE);
