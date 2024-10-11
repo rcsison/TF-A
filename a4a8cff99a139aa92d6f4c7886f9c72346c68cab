@@ -448,6 +448,24 @@
       "parentUuid": "feff6dea_db354aca",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f008727_d2fb1e28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-11T17:08:01Z",
+      "side": 1,
+      "message": "Hi Soby, at first glance this approach works for me. Will also ask Varun to review.\nHappy to tell you more about key refresh mechanism offline. The high rate of refresh was for IDE keys, not the platform token. The platform token can rotate whenever we rotate the RAK, and that depends on the number of attestation requests, that can vary based on workloads, how frequently they attest, along with our thresholds for side channel resistance (which may increase over time and cause rotation on lower number of attestations). They key is, when the rotation needs to happen, the round trip needs to be small, since this could happen coincide with a token request and many round trips at runtime to EL3 and back with interrupts disabled with EL3 could cause issues.",
+      "parentUuid": "32f57bf9_2f661adb",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
