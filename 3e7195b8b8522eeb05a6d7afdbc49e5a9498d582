@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3a5b376_2d8c0731",
+        "filename": "drivers/arm/dcc/dcc_console.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-11T12:49:20Z",
+      "side": 1,
+      "message": "sorry, I did not mean to amend the previous notice but add a new one, you should have 2 lines IMO:\n\n    * Copyright (c) 2015-2021, Xilinx Inc\n    * Copyright (c) 2024, Advanced Micro Devices, Inc. All rights reserved.",
+      "parentUuid": "86ee60bd_ce6be2a3",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "3e7195b8b8522eeb05a6d7afdbc49e5a9498d582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e67935a_350af49e",
         "filename": "drivers/arm/dcc/dcc_console.c",
         "patchSetId": 1
@@ -316,6 +340,30 @@
       "side": 1,
       "message": "This is a nitpick but just in order to fulfill the coding style https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#header-guards",
       "parentUuid": "6d47bb51_f2b053aa",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "3e7195b8b8522eeb05a6d7afdbc49e5a9498d582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7681b489_41a271b5",
+        "filename": "include/drivers/arm/dcc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-11T12:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b7acd4_3ebb1434",
       "range": {
         "startLine": 20,
         "startChar": 10,
