@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a537a1b8_0a2e2422",
+        "filename": "plat/st/stm32mp2/bl2_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-11T08:58:45Z",
+      "side": 1,
+      "message": "this can be removed",
+      "range": {
+        "startLine": 278,
+        "startChar": 40,
+        "endLine": 278,
+        "endChar": 48
+      },
+      "revId": "73551db2a8daf814b39d3172edab3fb6f1de4883",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
