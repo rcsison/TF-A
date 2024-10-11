@@ -33,6 +33,24 @@
       "message": "I can\u0027t say for sure, but I think Linux at least uses the dt we provide in `x0` so shouldn\u0027t be a problem. Easiest way to find out is to run the boot tests I think: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/86016/.",
       "revId": "fc7775d3b0d6a10072c14948d6c1445f7e98ec3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45bbfd6_290bfaa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-11T10:28:37Z",
+      "side": 1,
+      "message": "Yikes - so the version of u-boot in the downloads area relies on the old address. I need to bump that binary to a newer one, before this change can go in. The good news is that Linux, and EDK2 aren\u0027t impacted by the change.",
+      "parentUuid": "f0401cc4_7874f035",
+      "revId": "fc7775d3b0d6a10072c14948d6c1445f7e98ec3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
