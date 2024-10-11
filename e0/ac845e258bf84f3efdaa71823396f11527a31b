@@ -1,0 +1,13 @@
+Code-Review+1: Abhi Singh <Abhi.Singh@arm.com>
+Allow-CI+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Review+1: Leo Yan <leo.yan@arm.com>
+Code-Review+1: Vishnu <vishnu.banavath@arm.com>
+Code-Owner-Review+1: Olivier Deprez <olivier.deprez@arm.com>
+Maintainer-Review+1: Mark Dykes <mark.dykes@arm.com>
+Submitted-by: Olivier Deprez <olivier.deprez@arm.com>
+Submitted-at: Fri, 11 Oct 2024 14:56:59 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31702
+Comments-Total: 4
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
