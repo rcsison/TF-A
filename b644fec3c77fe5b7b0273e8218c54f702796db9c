@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f50d5dc_43fa9898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2024-10-11T14:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7918ab_80a6772c",
+      "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55ae4c61_55a5cb19",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-10-11T07:33:12Z",
       "side": 1,
       "message": "Could you clarify why we are importing from __future__ here? Is this to maintain backward compatibility with Python2?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7d8862_26e0b971",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2024-10-11T14:11:34Z",
+      "side": 1,
+      "message": "Yep. I\u0027ll remove this.",
+      "parentUuid": "55ae4c61_55a5cb19",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -72,6 +114,24 @@
       "side": 1,
       "message": "Perhaps, I\u0027ll look into it, but it may be best to leave this for another patch.",
       "parentUuid": "8100ec36_29293a47",
+      "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4654d4_0f2d62b3",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000272
+      },
+      "writtenOn": "2024-10-11T14:11:34Z",
+      "side": 1,
+      "message": "I\u0027ll put this off to another series.",
+      "parentUuid": "1d163d79_e39fce08",
       "revId": "b644fec3c77fe5b7b0273e8218c54f702796db9c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
