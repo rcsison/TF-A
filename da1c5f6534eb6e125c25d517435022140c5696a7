@@ -266,6 +266,24 @@
       "parentUuid": "239b1a4c_3371c427",
       "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d20b30_c5c177f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001454
+      },
+      "writtenOn": "2024-10-13T14:38:31Z",
+      "side": 1,
+      "message": "Looks like [this](https://lore.kernel.org/linux-rockchip/20240919091834.83572-1-sebastian.reichel@collabora.com/) series can be related to an issue you\u0027re observing. It\u0027s for rk3588, but rk356x may be affected too.",
+      "parentUuid": "6717227b_c4bfaae1",
+      "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
