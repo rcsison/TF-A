@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16f66799_269556fa",
+        "filename": "include/services/rmm_el3_token_sign.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "do we still want to fix? this was taken from RMM code...",
+      "parentUuid": "30ddf225_ded3cd85",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bd1f38c_891cc2df",
         "filename": "include/services/rmm_el3_token_sign.h",
         "patchSetId": 13
@@ -61,6 +85,30 @@
       "writtenOn": "2024-10-02T19:44:05Z",
       "side": 1,
       "message": "nitpick: U(512)",
+      "range": {
+        "startLine": 25,
+        "startChar": 39,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801d6dfe_898c1789",
+        "filename": "include/services/rmm_el3_token_sign.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd1f38c_891cc2df",
       "range": {
         "startLine": 25,
         "startChar": 39,
@@ -159,6 +207,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caeeebbc_eeabdf80",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a0d5b17_f292118c",
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f770cb2_3f6f4d10",
@@ -206,6 +272,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8139ce_adf61ee0",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed60765_4d735c79",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "221da670_d8c695d4",
@@ -223,6 +313,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1efd1c9_e1738266",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "221da670_d8c695d4",
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f65972b9_7de584eb",
@@ -236,6 +344,30 @@
       "writtenOn": "2024-10-08T09:02:45Z",
       "side": 1,
       "message": "if (!el3_req_valid)\nsee line #53",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7171647c_439216c0",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f65972b9_7de584eb",
       "range": {
         "startLine": 71,
         "startChar": 1,
@@ -265,6 +397,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2fc13de_4b2b43b4",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Hi Olivier, root and RMM are different trust boundaries, so there is TOCTOU opportunity. plat_rmmd_el3_token_sign_push_req for example, should copy the memory and then use the buffer. This is what is happening.\nAre you thinking a comment or something else to warn of this danger?",
+      "parentUuid": "0f0e24a1_4ab7f4bc",
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af49f2a5_50bbf38c",
         "filename": "services/std_svc/rmmd/rmmd_attest.c",
         "patchSetId": 13
@@ -276,6 +426,30 @@
       "writtenOn": "2024-10-02T19:44:05Z",
       "side": 1,
       "message": "Similar to earlier comments, do we want to omit HES wording (and other occurrences in this file)?",
+      "range": {
+        "startLine": 184,
+        "startChar": 40,
+        "endLine": 184,
+        "endChar": 43
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7232ac_a9105c9e",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "af49f2a5_50bbf38c",
       "range": {
         "startLine": 184,
         "startChar": 40,
@@ -309,6 +483,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ed0454_e7096b24",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc1d1c78_cedab15d",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 6
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "520869fb_615d74a0",
@@ -322,6 +520,30 @@
       "writtenOn": "2024-10-02T19:44:05Z",
       "side": 1,
       "message": "move before line 237?",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 20
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9586c5ea_01260873",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "520869fb_615d74a0",
       "range": {
         "startLine": 243,
         "startChar": 1,
@@ -355,6 +577,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de943352_ded598f7",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "44b81286_fc21fbdb",
+      "range": {
+        "startLine": 452,
+        "startChar": 1,
+        "endLine": 452,
+        "endChar": 2
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf4d893_218985b5",
@@ -368,6 +614,24 @@
       "writtenOn": "2024-10-08T09:02:45Z",
       "side": 1,
       "message": "0UL",
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d238ac3_1c28634b",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-13T04:34:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3bf4d893_218985b5",
       "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
