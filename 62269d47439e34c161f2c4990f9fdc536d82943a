@@ -46,6 +46,30 @@
       },
       "revId": "62269d47439e34c161f2c4990f9fdc536d82943a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a47d517_a5b1e1ca",
+        "filename": "plat/arm/board/tc/fdts/tc_spmc_manifest.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-14T12:38:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "570519ea_7d91ffca",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "62269d47439e34c161f2c4990f9fdc536d82943a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
