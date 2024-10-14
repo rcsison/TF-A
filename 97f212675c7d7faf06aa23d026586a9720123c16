@@ -481,6 +481,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6819bffb_b3f74d2b",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-14T12:57:47Z",
+      "side": 1,
+      "message": "Hi  Olivier,\n\nRMM is outside EL3 trust boundary. This is an argument from RMM to the EL3 svc call. There is a validate_buffer_params() which ensures that the parameters are within the expected range and EL3 can access the buffers without any fault.\n\n\nRMM cannot change the PAS properties of the buffer. So once this sanity check has passed, EL3 can copy the buffer as per the svc call. I dont see any problem for EL3.",
+      "parentUuid": "81add255_f9da46fe",
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af49f2a5_50bbf38c",
         "filename": "services/std_svc/rmmd/rmmd_attest.c",
         "patchSetId": 13
