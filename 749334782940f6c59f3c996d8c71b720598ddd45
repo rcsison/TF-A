@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de336c9_87a89539",
+        "filename": "plat/arm/board/fvp/include/fvp_pas_def.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-14T13:44:34Z",
+      "side": 1,
+      "message": "Are there still configurations requiring the support from lines 104-110? Neoverse V3 maybe?\n\nIf not, would retaining the else condition only be a simplification opportunity?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "749334782940f6c59f3c996d8c71b720598ddd45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
