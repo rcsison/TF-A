@@ -1,0 +1,12 @@
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Review+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Code-Owner-Review+1: Sandeep Chiluvuru <sandeep.chiluvuru@arm.com>
+Code-Review+1: Leo Yan <leo.yan@arm.com>
+Code-Owner-Review+1: Ben Horgan <ben.horgan@arm.com>
+Allow-CI+1: Leo Yan <leo.yan@arm.com>
+Maintainer-Review+1: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Submitted-by: Olivier Deprez <olivier.deprez@arm.com>
+Submitted-at: Mon, 14 Oct 2024 14:39:06 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31424
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
