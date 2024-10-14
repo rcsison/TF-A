@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a76d970_55897514",
+        "filename": "drivers/delay_timer/generic_delay_timer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-14T07:53:53Z",
+      "side": 1,
+      "message": "Can you change this name to ``generic_delay_get_timer_value`` much inlined with the other function names in this file?",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "59815ed2ac337bc26dc8edfac6443a00e670ac76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
