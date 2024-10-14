@@ -123,6 +123,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b12fbe3_5c61649c",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-14T02:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f082ce17_f315fbe1",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8f00b8d_a98e1b9b",
@@ -389,6 +407,24 @@
       "writtenOn": "2024-10-10T10:29:05Z",
       "side": 1,
       "message": "So I think this is the place where you want to check for the actual availability of FEAT_SYSREG_128? Because if I see this correctly, it would still blow up in the \u003d2 case when the platform doesn\u0027t implement it?\nThe encoding between mrs and mrrs differs only by bit 22, it seems, should be an easy thing to add? Something like:\n\n    #if ENABLE_FEAT_D128 \u003d\u003d 2\n        mrs x0, ID_AA64_FOO_EL1\n        shift and mask the field\n        cbnz 1f\n        .inst 0xd5300000 | ....\n        ret\n    #endif\n    1:  .inst 0xd5700000 | ....",
+      "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61aa92dd_ba390a88",
+        "filename": "lib/extensions/d128/d128.S",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-14T02:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c560bcb8_8d6d29b3",
       "revId": "f14ac22dc88c7f9dfaa135a2eaafa2f8943b3a14",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
