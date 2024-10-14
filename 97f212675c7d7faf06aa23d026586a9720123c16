@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "301c520c_174cd64c",
+        "filename": "include/services/rmm_el3_token_sign.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-14T07:38:34Z",
+      "side": 1,
+      "message": "@Alexie, I agree. It looks more appropriate to avoid overlapping names for the reserved field. IIUC you\u0027re suggesting as below correct?\n\n```\n#define SET_MEMBER(name, type, start, end)                         \\\n    struct {                                                       \\\n        type value;                                                \\\n        unsigned char reserved##end[(end) - (start) - sizeof(type)]; \\\n    } name;\n```\n\n@Raghu, I\u0027m not strongly opposed to this current version and don\u0027t want to block the patch, especially since it\u0027s implemented the same way in RMM. I think we can handle this change in a separate patch and then replicate it in RMM as well.",
+      "parentUuid": "16f66799_269556fa",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bd1f38c_891cc2df",
         "filename": "include/services/rmm_el3_token_sign.h",
         "patchSetId": 13
