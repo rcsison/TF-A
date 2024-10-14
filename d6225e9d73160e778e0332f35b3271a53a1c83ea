@@ -33,6 +33,24 @@
       "message": "CI need to be updated:\n\n```\ndrivers/measured_boot/rse/qcbor.mk:10: *** Error: QCBOR_DIR not set.  Stop.\n```",
       "revId": "d6225e9d73160e778e0332f35b3271a53a1c83ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e516d2c6_9f57513c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-14T12:12:23Z",
+      "side": 1,
+      "message": "This is resolved now by CI patch: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/31754",
+      "parentUuid": "8fb9b04f_8adc9eda",
+      "revId": "d6225e9d73160e778e0332f35b3271a53a1c83ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
