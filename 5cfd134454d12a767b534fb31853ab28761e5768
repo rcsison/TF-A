@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b142a911_af6e3267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-14T12:37:18Z",
+      "side": 1,
+      "message": "@Lionel added you in Cc as you were originator for https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/17173",
+      "revId": "5cfd134454d12a767b534fb31853ab28761e5768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5af96cf9_c82a3a97",
