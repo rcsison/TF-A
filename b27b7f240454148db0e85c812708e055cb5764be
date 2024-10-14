@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1508c4_cffb0abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-14T14:02:20Z",
+      "side": 1,
+      "message": "@Abhi, there is doc build failure, static check failure is covered by CI so we can ignore it. Can you please have a look? Thanks!",
+      "revId": "b27b7f240454148db0e85c812708e055cb5764be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
