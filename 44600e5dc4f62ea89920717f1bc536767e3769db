@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d37c760_c3110956",
+        "filename": "plat/arm/board/fvp/fvp_el3_token_sign.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-14T15:36:37Z",
+      "side": 1,
+      "message": "We need a dummy key to be send in the expected as part of this interface to validate the flow on FVP.\n\nElse the flow will fail on RMM side. This is an artefact of REL specification change.",
+      "revId": "44600e5dc4f62ea89920717f1bc536767e3769db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
