@@ -231,7 +231,7 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	uint64_t size;
 	size_t num_banks = 1;
 	size_t num_consoles = 1;
-	struct ns_dram_bank *bank_ptr;
+	struct memory_bank *bank_ptr;
 	struct console_info *console_ptr;
 
 	assert(manifest != NULL);
@@ -283,7 +283,7 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	 * |   120    |  flags       |              |
 	 * +----------+--------------+--------------+
 	 */
-	bank_ptr = (struct ns_dram_bank *)
+	bank_ptr = (struct memory_bank *)
 		(((uintptr_t)manifest) + sizeof(*manifest));
 
 	console_ptr = (struct console_info *)
@@ -295,7 +295,7 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	/* Ensure the manifest is not larger than the shared buffer */
 	assert((sizeof(struct rmm_manifest) +
 		(sizeof(struct console_info) * num_consoles) +
-		(sizeof(struct ns_dram_bank) * num_banks)) <= RMM_SHARED_SIZE);
+		(sizeof(struct memory_bank) * num_banks)) <= RMM_SHARED_SIZE);
 
 	/* Calculate checksum of plat_dram structure */
 	checksum = num_banks + (uint64_t)bank_ptr;

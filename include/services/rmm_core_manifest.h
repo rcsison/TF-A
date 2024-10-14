@@ -14,7 +14,7 @@
 #include <lib/cassert.h>
 
 #define RMMD_MANIFEST_VERSION_MAJOR		U(0)
-#define RMMD_MANIFEST_VERSION_MINOR		U(3)
+#define RMMD_MANIFEST_VERSION_MINOR		U(4)
 
 #define RMM_CONSOLE_MAX_NAME_LEN		U(8)
 
@@ -37,29 +37,35 @@
 #define RMMD_GET_MANIFEST_VERSION_MINOR(_version)		\
 	(_version & 0xFFFF)
 
-/* NS DRAM bank structure */
-struct ns_dram_bank {
-	uintptr_t base;			/* Base address */
-	uint64_t size;			/* Size of bank */
+enum range_type {
+	RMM_IO_RANGE_COHERENT,
+	RMM_IO_RANGE_FULLY_COHERENT,
+	RMM_IO_RANGE_MAX
 };
 
-CASSERT(offsetof(struct ns_dram_bank, base) == 0UL,
+/* Memory bank/IO region structure */
+struct memory_bank {
+	uintptr_t base;			/* Base address */
+	uint64_t size;			/* Size of bank/IO region */
+};
+
+CASSERT(offsetof(struct memory_bank, base) == 0UL,
 			rmm_manifest_base_unaligned);
-CASSERT(offsetof(struct ns_dram_bank, size) == 8UL,
+CASSERT(offsetof(struct memory_bank, size) == 8UL,
 			rmm_manifest_size_unaligned);
 
-/* NS DRAM layout info structure */
-struct ns_dram_info {
-	uint64_t num_banks;		/* Number of NS DRAM banks */
-	struct ns_dram_bank *banks;	/* Pointer to ns_dram_bank[] */
-	uint64_t checksum;		/* Checksum of ns_dram_info data */
+/* Memory/IO region layout info structure */
+struct memory_info {
+	uint64_t num_banks;		/* Number of memory banks/IO regions */
+	struct memory_bank *banks;	/* Pointer to memory_bank[] */
+	uint64_t checksum;		/* Checksum of memory_info data */
 };
 
-CASSERT(offsetof(struct ns_dram_info, num_banks) == 0UL,
+CASSERT(offsetof(struct memory_info, num_banks) == 0UL,
 			rmm_manifest_num_banks_unaligned);
-CASSERT(offsetof(struct ns_dram_info, banks) == 8UL,
+CASSERT(offsetof(struct memory_info, banks) == 8UL,
 			rmm_manifest_dram_data_unaligned);
-CASSERT(offsetof(struct ns_dram_info, checksum) == 16UL,
+CASSERT(offsetof(struct memory_info, checksum) == 16UL,
 			rmm_manifest_checksum_unaligned);
 
 /* Console info structure */
@@ -98,13 +104,49 @@ CASSERT(offsetof(struct console_list, consoles) == 8UL,
 CASSERT(offsetof(struct console_list, checksum) == 16UL,
 			rmm_manifest_console_list_checksum);
 
-/* Boot manifest core structure as per v0.3 */
+/* PCIe segment info structure */
+struct pci_root_bus_info {
+	uintptr_t ecam_base;	/* ECAM base address. Size is implicitly 256MB */
+	uintptr_t smmu;		/* A pointer to an SMMU info structure */
+	uint64_t segment;	/* PCIe segment identifier */
+	uint64_t bus;		/* PCIe bus containing type-1 header */
+};
+
+CASSERT(offsetof(struct pci_root_bus_info, ecam_base) == 0UL,
+			rmm_manifest_pci_root_bus_ecam_base_unaligned);
+CASSERT(offsetof(struct pci_root_bus_info, smmu) == 8UL,
+			rmm_manifest_pci_root_bus_segment_unaligned);
+CASSERT(offsetof(struct pci_root_bus_info, segment) == 16UL,
+			rmm_manifest_pci_root_bus_segment_unaligned);
+CASSERT(offsetof(struct pci_root_bus_info, bus) == 24UL,
+			rmm_manifest_pci_root_bus_bus_unaligned);
+
+struct pci_root_bus_list {
+	uint64_t num_pci_root_buses;			/* Number of pci_root_buses */
+	struct pci_root_bus_info *pci_root_buses;	/* Pointer to pci_root_bus_info[] */
+	uint64_t checksum;				/* Checksum of pci_root_bus_info data */
+};
+
+CASSERT(offsetof(struct pci_root_bus_list, num_pci_root_buses) == 0UL,
+			rmm_manifest_num_pci_root_buses);
+CASSERT(offsetof(struct pci_root_bus_list, pci_root_buses) == 8UL,
+			rmm_manifest_pci_root_buses);
+CASSERT(offsetof(struct pci_root_bus_list, checksum) == 16UL,
+			rmm_manifest_pci_root_bus_list_checksum);
+
+/* Boot manifest core structure as per v0.4 */
 struct rmm_manifest {
 	uint32_t version;			/* Manifest version */
 	uint32_t padding;			/* RES0 */
 	uintptr_t plat_data;			/* Manifest platform data */
-	struct ns_dram_info plat_dram;		/* Platform NS DRAM data (v0.2) */
-	struct console_list plat_console;	/* Platform console list (v0.3) */
+	/* Platform NS DRAM data (v0.2) */
+	struct memory_info plat_dram;
+	/* Platform console list (v0.3) */
+	struct console_list plat_console;
+	/* Platform ECAM list (v0.4) */
+	struct pci_root_bus_list plat_pci_root_bus;
+	/* Platform IO regions lists (v0.4) */
+	struct memory_info plat_io_region[RMM_IO_RANGE_MAX];
 };
 
 CASSERT(offsetof(struct rmm_manifest, version) == 0UL,
@@ -115,5 +157,9 @@ CASSERT(offsetof(struct rmm_manifest, plat_dram) == 16UL,
 			rmm_manifest_plat_dram_unaligned);
 CASSERT(offsetof(struct rmm_manifest, plat_console) == 40UL,
 			rmm_manifest_plat_console_unaligned);
+CASSERT(offsetof(struct rmm_manifest, plat_pci_root_bus) == 64UL,
+			rmm_manifest_plat_pci_root_bus_unaligned);
+CASSERT(offsetof(struct rmm_manifest, plat_io_region) == 88UL,
+			rmm_manifest_plat_io_region_unaligned);
 
 #endif /* RMM_CORE_MANIFEST_H */
