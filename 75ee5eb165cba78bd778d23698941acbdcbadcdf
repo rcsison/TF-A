@@ -16,6 +16,24 @@
       "message": "the new file builds through existing CI config file versal2-default.\nplease proceed for merge of the patch.",
       "revId": "75ee5eb165cba78bd778d23698941acbdcbadcdf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461c0f6a_5585a834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000731
+      },
+      "writtenOn": "2024-10-14T06:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670b6b1b_fde6dbe9",
+      "revId": "75ee5eb165cba78bd778d23698941acbdcbadcdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
