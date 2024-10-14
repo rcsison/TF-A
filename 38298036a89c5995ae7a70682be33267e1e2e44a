@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cf76d4_ded3f56f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-14T16:41:28Z",
+      "side": 1,
+      "message": "I did some test run on the RevC FVP: for TF-A to not assert, I had to:\n\n    #define PARANGE_0111   U(56)\n    \nand add this name to the pa_range_bits_arr[] array. Also the model seems to expect to explicitly set \"-C cluster0.PA_SIZE\u003d56\". With those things in place, a feature parity test passes, while it fails when forcing ENABLE_FEAT_D128 to 0, so this seems to work. Have not tested the context switching, though.",
+      "revId": "38298036a89c5995ae7a70682be33267e1e2e44a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6efa9170_a7ae8758",
