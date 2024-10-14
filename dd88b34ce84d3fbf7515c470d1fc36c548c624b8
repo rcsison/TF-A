@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2d8cb3_05a4757d",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-14T12:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31b96be0_dbc59bad",
+      "revId": "dd88b34ce84d3fbf7515c470d1fc36c548c624b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "882d4f4f_3fbc5e99",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-14T12:32:48Z",
       "side": 1,
       "message": "That looks odd. Isn\u0027t is_feat_d128_present a subset of is_feat_d128_supported? And in general I wouldn\u0027t expect to AND all three conditions together. Can you add some comment explaining the rationale behind it?",
+      "revId": "dd88b34ce84d3fbf7515c470d1fc36c548c624b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44439a0a_ca3a6f02",
+        "filename": "plat/arm/common/arm_common.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-14T12:41:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "882d4f4f_3fbc5e99",
       "revId": "dd88b34ce84d3fbf7515c470d1fc36c548c624b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
