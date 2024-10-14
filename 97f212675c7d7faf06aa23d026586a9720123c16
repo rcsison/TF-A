@@ -439,6 +439,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81add255_f9da46fe",
+        "filename": "services/std_svc/rmmd/rmmd_attest.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-14T12:24:47Z",
+      "side": 1,
+      "message": "Hi Raghu,\n\n\u003e plat_rmmd_el3_token_sign_push_req for example, should copy the memory and then use the buffer. This is what is happening.\n\nDo you mean there is no such risk with the current design because plat_rmmd_el3_token_sign_push_req does the copy then does validation checks?\n\nIn my mind, the copy shall happen at top of rmmd_el3_token_sign_push_req before validate_buffer_params call, would you agree?\n\nI\u0027m not asking for a change here as I see this pattern used in earlier similar interfaces above, just trying to clarify at least in this review, I\u0027ll close the comment as resolved after your answer. Thanks.",
+      "parentUuid": "c2fc13de_4b2b43b4",
+      "revId": "97f212675c7d7faf06aa23d026586a9720123c16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af49f2a5_50bbf38c",
         "filename": "services/std_svc/rmmd/rmmd_attest.c",
         "patchSetId": 13
