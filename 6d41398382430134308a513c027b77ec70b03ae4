@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e1d1a8_9f23f4ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2024-10-14T09:31:32Z",
+      "side": 1,
+      "message": "A patch has been modified for AMD Versal Gen 2 in this series. Triggering build with the rebased changes",
+      "revId": "6d41398382430134308a513c027b77ec70b03ae4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
