@@ -42,6 +42,13 @@
 
 #define FVP_RMM_CONSOLE_COUNT		UL(1)
 
+/* Defines for RMM ECAM */
+#define FVP_RMM_ECAM_BASE		PCIE_EXP_BASE
+#define FVP_RMM_ECAM_SEGMENT		UL(0x0)
+#define FVP_RMM_ECAM_BDF		UL(0x0)
+
+#define FVP_RMM_ECAM_COUNT		UL(1)
+
 /*******************************************************************************
  * arm_config holds the characteristics of the differences between the three FVP
  * platforms (Base, A53_A57 & Foundation). It will be populated during cold boot
@@ -595,8 +602,10 @@ static uint64_t checksum_calc(uint64_t *buffer, size_t size)
 int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 {
 	uint64_t checksum, num_banks, num_consoles;
-	struct ns_dram_bank *bank_ptr;
+	uint64_t num_pci_root_buses, num_iocoh_regions;
+	struct memory_bank *bank_ptr, *iocoh_region_ptr;
 	struct console_info *console_ptr;
+	struct pci_root_bus_info *pci_root_bus_ptr;
 
 	assert(manifest != NULL);
 
@@ -607,71 +616,137 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	/* Set number of consoles */
 	num_consoles = FVP_RMM_CONSOLE_COUNT;
 
+	/* Set number of ECAMs */
+	num_pci_root_buses = FVP_RMM_ECAM_COUNT;
+
+	/* Set number of IO regions based on DT */
+	num_iocoh_regions = FCONF_GET_PROPERTY(hw_config, pci_props, num_iocoh_regions);
+
 	manifest->version = RMMD_MANIFEST_VERSION;
 	manifest->padding = 0U; /* RES0 */
 	manifest->plat_data = (uintptr_t)NULL;
 	manifest->plat_dram.num_banks = num_banks;
 	manifest->plat_console.num_consoles = num_consoles;
+	manifest->plat_pci_root_bus.num_pci_root_buses = num_pci_root_buses;
+	manifest->plat_io_region[RMM_IO_RANGE_COHERENT].num_banks = num_iocoh_regions;
+
+	/* FVP does not support fully coherent device memory */
+	manifest->plat_io_region[RMM_IO_RANGE_FULLY_COHERENT].num_banks = 0UL;
+	manifest->plat_io_region[RMM_IO_RANGE_FULLY_COHERENT].banks = NULL;
+	manifest->plat_io_region[RMM_IO_RANGE_FULLY_COHERENT].checksum = 0UL;
 
 	/*
-	 * Boot Manifest structure illustration, with two dram banks and
-	 * a single console.
+	 * Boot Manifest structure illustration, with two DRAM banks,
+	 * a single console, one PCI root bus and one coherent device
+	 * memory with two PCIe memory regions.
 	 *
-	 * +----------------------------------------+
-	 * | offset |     field      |    comment   |
-	 * +--------+----------------+--------------+
-	 * |   0    |    version     |  0x00000003  |
-	 * +--------+----------------+--------------+
-	 * |   4    |    padding     |  0x00000000  |
-	 * +--------+----------------+--------------+
-	 * |   8    |   plat_data    |     NULL     |
-	 * +--------+----------------+--------------+
-	 * |   16   |   num_banks    |              |
-	 * +--------+----------------+              |
-	 * |   24   |     banks      |   plat_dram  |
-	 * +--------+----------------+              |
-	 * |   32   |    checksum    |              |
-	 * +--------+----------------+--------------+
-	 * |   40   |  num_consoles  |              |
-	 * +--------+----------------+              |
-	 * |   48   |    consoles    | plat_console |
-	 * +--------+----------------+              |
-	 * |   56   |    checksum    |              |
-	 * +--------+----------------+--------------+
-	 * |   64   |     base 0     |              |
-	 * +--------+----------------+    bank[0]   |
-	 * |   72   |     size 0     |              |
-	 * +--------+----------------+--------------+
-	 * |   80   |     base 1     |              |
-	 * +--------+----------------+    bank[1]   |
-	 * |   88   |     size 1     |              |
-	 * +--------+----------------+--------------+
-	 * |   96   |     base       |              |
-	 * +--------+----------------+              |
-	 * |   104  |   map_pages    |              |
-	 * +--------+----------------+              |
-	 * |   112  |     name       |              |
-	 * +--------+----------------+  consoles[0] |
-	 * |   120  |   clk_in_hz    |              |
-	 * +--------+----------------+              |
-	 * |   128  |   baud_rate    |              |
-	 * +--------+----------------+              |
-	 * |   136  |     flags      |              |
-	 * +--------+----------------+--------------+
+	 * +-------------------------------------------------+
+	 * | offset |        field       |      comment      |
+	 * +--------+--------------------+-------------------+
+	 * |   0    |       version      |     0x00000004    |
+	 * +--------+--------------------+-------------------+
+	 * |   4    |       padding      |     0x00000000    |
+	 * +--------+--------------------+-------------------+
+	 * |   8    |      plat_data     |     NULL          |
+	 * +--------+--------------------+-------------------+
+	 * |   16   |      num_banks     |                   |
+	 * +--------+--------------------+                   |
+	 * |   24   |       banks        |     plat_dram     +--+
+	 * +--------+--------------------+                   |  |
+	 * |   32   |      checksum      |                   |  |
+	 * +--------+--------------------+-------------------+  |
+	 * |   40   |    num_consoles    |                   |  |
+	 * +--------+--------------------+                   |  |
+	 * |   48   |      consoles      |   plat_console    +--|--+
+	 * +--------+--------------------+                   |  |  |
+	 * |   56   |      checksum      |                   |  |  |
+	 * +--------+--------------------+-------------------+  |  |
+	 * |   64   | num_pci_root_buses |                   |  |  |
+	 * +--------+--------------------+                   |  |  |
+	 * |   72   |    pci_root_buses  | plat_pci_root_bus +--|--|--+
+	 * +--------+--------------------+                   |  |  |  |
+	 * |   80   |      checksum      |                   |  |  |  |
+	 * +--------+--------------------+-------------------+  |  |  |
+	 * |   88   |      num_banks     |                   |  |  |  |
+	 * +--------+--------------------+                   |  |  |  |
+	 * |   96   |        banks       | plat_io_region[0] +--|--|--|--+
+	 * +--------+--------------------+                   |  |  |  |  |
+	 * |   104  |      checksum      |                   |  |  |  |  |
+	 * +--------+--------------------+-------------------+  |  |  |  |
+	 * |   112  |      num_banks     |                   |  |  |  |  |
+	 * +--------+--------------------+                   |  |  |  |  |
+	 * |   120  |       banks        | plat_io_region[1] |  |  |  |  |
+	 * +--------+--------------------+                   |  |  |  |  |
+	 * |   128  |      checksum      |                   |  |  |  |  |
+	 * +--------+--------------------+-------------------+<-+  |  |  |
+	 * |   136  |       base 0       |                   |     |  |  |
+	 * +--------+--------------------+     mem_bank[0]   |     |  |  |
+	 * |   144  |       size 0       |                   |     |  |  |
+	 * +--------+--------------------+-------------------+     |  |  |
+	 * |   152  |       base 1       |                   |     |  |  |
+	 * +--------+--------------------+     mem_bank[1]   |     |  |  |
+	 * |   160  |       size 1       |                   |     |  |  |
+	 * +--------+--------------------+-------------------+<----+  |  |
+	 * |   168  |       base         |                   |        |  |
+	 * +--------+--------------------+                   |        |  |
+	 * |   176  |      map_pages     |                   |        |  |
+	 * +--------+--------------------+                   |        |  |
+	 * |   184  |       name         |                   |        |  |
+	 * +--------+--------------------+    consoles[0]    |        |  |
+	 * |   192  |     clk_in_hz      |                   |        |  |
+	 * +--------+--------------------+                   |        |  |
+	 * |   200  |     baud_rate      |                   |        |  |
+	 * +--------+--------------------+                   |        |  |
+	 * |   208  |       flags        |                   |        |  |
+	 * +--------+--------------------+-------------------+<-------+  |
+	 * |   216  |     ecam_base      |                   |           |
+	 * +--------+--------------------+                   |           |
+	 * |   224  |        smmu        |                   |           |
+	 * +--------+--------------------+  pci_root_bus[0]  |           |
+	 * |   232  |       segment      |                   |           |
+	 * +--------+--------------------+                   |           |
+	 * |   240  |        bus         |                   |           |
+	 * +--------+--------------------+-------------------+<----------+
+	 * |   248  |       base 0       |                   |
+	 * +--------+--------------------+    io_region[0]   |
+	 * |   256  |       size 0       |                   |
+	 * +--------+--------------------+-------------------+
+	 * |   264  |       base 1       |                   |
+	 * +--------+--------------------+    io_region[1]   |
+	 * |   272  |       size 1       |                   |
+	 * +--------+--------------------+-------------------+
 	 */
 
-	bank_ptr = (struct ns_dram_bank *)
-			(((uintptr_t)manifest) + sizeof(*manifest));
+	bank_ptr = (struct memory_bank *)
+			(((uintptr_t)manifest) + sizeof(struct rmm_manifest));
 	console_ptr = (struct console_info *)
-			((uintptr_t)bank_ptr + (num_banks * sizeof(*bank_ptr)));
+			((uintptr_t)bank_ptr + (num_banks *
+						sizeof(struct memory_bank)));
+	pci_root_bus_ptr = (struct pci_root_bus_info *)
+			((uintptr_t)console_ptr + (num_consoles *
+						sizeof(struct console_info)));
+	iocoh_region_ptr = (struct memory_bank *)
+			((uintptr_t)pci_root_bus_ptr + (num_pci_root_buses *
+						sizeof(struct pci_root_bus_info)));
 
 	manifest->plat_dram.banks = bank_ptr;
 	manifest->plat_console.consoles = console_ptr;
+	manifest->plat_pci_root_bus.pci_root_buses = pci_root_bus_ptr;
+	manifest->plat_io_region[RMM_IO_RANGE_COHERENT].banks = iocoh_region_ptr;
 
 	/* Ensure the manifest is not larger than the shared buffer */
 	assert((sizeof(struct rmm_manifest) +
-		(sizeof(struct console_info) * manifest->plat_console.num_consoles) +
-		(sizeof(struct ns_dram_bank) * manifest->plat_dram.num_banks)) <= ARM_EL3_RMM_SHARED_SIZE);
+		(sizeof(struct memory_bank) *
+			manifest->plat_dram.num_banks) +
+		(sizeof(struct console_info) *
+			manifest->plat_console.num_consoles) +
+		(sizeof(struct pci_root_bus_info) *
+			manifest->plat_pci_root_bus.num_pci_root_buses) +
+		(sizeof(struct memory_bank) *
+			manifest->plat_io_region[RMM_IO_RANGE_COHERENT].num_banks) +
+		(sizeof(struct memory_bank) *
+			manifest->plat_io_region[RMM_IO_RANGE_FULLY_COHERENT].num_banks))
+		<= ARM_EL3_RMM_SHARED_SIZE);
 
 	/* Calculate checksum of plat_dram structure */
 	checksum = num_banks + (uint64_t)bank_ptr;
@@ -683,12 +758,12 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	}
 
 	/* Update checksum */
-	checksum += checksum_calc((uint64_t *)bank_ptr, sizeof(struct ns_dram_bank) * num_banks);
+	checksum += checksum_calc((uint64_t *)bank_ptr, sizeof(struct memory_bank) * num_banks);
 
 	/* Checksum must be 0 */
 	manifest->plat_dram.checksum = ~checksum + 1UL;
 
-	/* Calculate the checksum of the plat_consoles structure */
+	/* Calculate the checksum of plat_consoles structure */
 	checksum = num_consoles + (uint64_t)console_ptr;
 
 	/* Zero out the console info struct */
@@ -707,6 +782,45 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 
 	/* Checksum must be 0 */
 	manifest->plat_console.checksum = ~checksum + 1UL;
+
+	/* Calculate the checksum of the plat_pci_root_buses structure */
+	checksum = num_pci_root_buses + (uint64_t)pci_root_bus_ptr;
+
+	/* Zero out PCIe segment info structures */
+	(void)memset((void *)pci_root_bus_ptr, 0,
+			sizeof(struct pci_root_bus_info) * num_pci_root_buses);
+
+	pci_root_bus_ptr[0].ecam_base = FCONF_GET_PROPERTY(hw_config, pci_props, ecam_base);
+	pci_root_bus_ptr[0].segment = FVP_RMM_ECAM_SEGMENT;
+	pci_root_bus_ptr[0].bus = FVP_RMM_ECAM_BDF;
+
+	/* Update checksum */
+	checksum += checksum_calc((uint64_t *)pci_root_bus_ptr,
+					sizeof(struct pci_root_bus_info) * num_pci_root_buses);
+
+	/* Checksum must be 0 */
+	manifest->plat_pci_root_bus.checksum = ~checksum + 1UL;
+
+	/* Calculate the checksum of the IO coherent region info structure */
+	checksum = num_iocoh_regions + (uint64_t)iocoh_region_ptr;
+
+	/* Zero out the pcie segment info struct */
+	(void)memset((void *)iocoh_region_ptr, 0,
+			sizeof(struct memory_bank) * num_iocoh_regions);
+
+	for (unsigned long i = 0U; i < num_iocoh_regions; i++) {
+		iocoh_region_ptr[i].base =
+			FCONF_GET_PROPERTY(hw_config, pci_props, iocoh_regions[i].base);
+		iocoh_region_ptr[i].size =
+			FCONF_GET_PROPERTY(hw_config, pci_props, iocoh_regions[i].size);
+	}
+
+	/* Update checksum */
+	checksum += checksum_calc((uint64_t *)iocoh_region_ptr,
+			sizeof(struct memory_bank) * num_iocoh_regions);
+
+	/* Checksum must be 0 */
+	manifest->plat_io_region[RMM_IO_RANGE_COHERENT].checksum = ~checksum + 1UL;
 
 	return 0;
 }
