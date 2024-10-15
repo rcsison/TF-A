@@ -120,6 +120,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "228a6337_8677c809",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 69
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-15T11:30:03Z",
+      "side": 1,
+      "message": "Discussed offline and agreed with the current changes.",
+      "parentUuid": "4ec3f67b_d4cc1eed",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "9aa4b481edfe87981d06acfaa51e8b26e1bc7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e301fcad_d43385b4",
@@ -157,6 +181,30 @@
       "side": 1,
       "message": "Have made the necessary changes.\nKindly review.",
       "parentUuid": "e301fcad_d43385b4",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "9aa4b481edfe87981d06acfaa51e8b26e1bc7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4551d34_bf07c441",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 69
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-15T11:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0991b2cb_430abd1f",
       "range": {
         "startLine": 81,
         "startChar": 1,
