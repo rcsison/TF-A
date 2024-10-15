@@ -33,6 +33,24 @@
       "message": "`Copyright (C) 2024, STMicroelectronics - All Rights Reserved`",
       "revId": "b4592bff71148c9f89bb98e91d7b39a28de32103",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2412bc1f_f4254e82",
+        "filename": "fdts/stm32mp25-bl31.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2024-10-15T09:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b98d76_efb1a819",
+      "revId": "b4592bff71148c9f89bb98e91d7b39a28de32103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
