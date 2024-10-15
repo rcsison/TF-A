@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e6e327_d6d2f08d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-15T09:37:06Z",
+      "side": 1,
+      "message": "Hi Maintainer,\n\nThis patch needs Maintainer-Review vote. Please let me know if require any additional action.\n\nThanks.",
+      "revId": "61b3d81ec1eb24518ed442fd98b55238feb9d50c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
