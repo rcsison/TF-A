@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad20b6c_d734c328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2024-10-15T16:15:33Z",
+      "side": 1,
+      "message": "I don\u0027t understant the build failed here, it seems to be something related to lava and not directly my patch.",
+      "revId": "7a3c8eacab1590ca9d1bd5a4c9ad15d6939decc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
