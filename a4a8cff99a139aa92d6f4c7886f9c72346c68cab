@@ -484,6 +484,24 @@
       "parentUuid": "0f008727_d2fb1e28",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3cb9141_32945111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-15T14:09:22Z",
+      "side": 1,
+      "message": "OK, since we agree on the overall high level design, these are some details of how this can be done:\n\n1. Add new fields in the boot manifest passed to RMM: plat_token_addr and plat_token_max_size (both have to be page aligned)\n \n2. EL3 to populate these fields and pass to RMM at boot time. RMM will read the fields and map these regions into its S1 tables. (EL3 should have this buffer always mapped in its S1 table and is taken care of within the platform layer.)\n\n3. RMM to request platform token via SMC , passing the same as arguments. Though this is not strictly necessary, it helps validate that RMM has accepted the 2 arguments for use as platform token buffer. EL3 to populate the platform token into that buffer and return back to RMM with the exact size of token.\n\n4. RMM will use this platform token for attestation flow. RMM also to remove the pre-allocated token buffer from its binary.\n\nWe could do the EL3 RMM interface change in a backward compatible way, but it is not worth the trouble. This will be an incompatible break in API.\n\nFor platform token refresh, we would need a design on how RMM is notified about the update being needed but that can come later on.\n\nThis can be contributed by Nvidia or we can do this from our side (based on our prioritization from our side). Please let me know of your preference.",
+      "parentUuid": "82e5e7c1_605169a9",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
