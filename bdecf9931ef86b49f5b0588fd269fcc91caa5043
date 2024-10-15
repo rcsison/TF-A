@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edf200e_3423af80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-15T09:23:58Z",
+      "side": 1,
+      "message": "@Yann, @Boyan, can you please look into this patch again and provide necessary vote? Thanks!",
+      "revId": "bdecf9931ef86b49f5b0588fd269fcc91caa5043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
