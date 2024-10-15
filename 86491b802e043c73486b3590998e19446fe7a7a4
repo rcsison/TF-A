@@ -33,6 +33,24 @@
       "message": "But we would need this is a fallback for the else part above, right? So why do you have the #if anyway? Wouldn\u0027t is_feat_d128_supported() always include ENABLE_FEAT_D128? As in: if ENABLE_FEAT_D128 is not defined, is_feat_d128_supported() should always report false, and thus never meet the condition?",
       "revId": "86491b802e043c73486b3590998e19446fe7a7a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7c17b3_6d8eb974",
+        "filename": "plat/arm/common/arm_common.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-15T14:57:51Z",
+      "side": 1,
+      "message": "ok problem is when compiling for arm32 `PAR_EL1_D128` is 128bit scope having that outside the macro was causing build failure.\n\nyes correct else part of D128 check \nshould also be doing pa \u003d (par \u0026 (PAR_ADDR_MASK \u003c\u003c PAR_ADDR_SHIFT));\n\nwill fix that",
+      "parentUuid": "24436bb1_da22840f",
+      "revId": "86491b802e043c73486b3590998e19446fe7a7a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

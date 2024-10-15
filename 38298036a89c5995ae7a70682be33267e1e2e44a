@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2ec31ce_e9fc6784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-15T14:57:51Z",
+      "side": 1,
+      "message": "Sorry was early to comment on that, yes correct with PARANGE it should be all good.",
+      "parentUuid": "320e1a7b_d6bf857e",
+      "revId": "38298036a89c5995ae7a70682be33267e1e2e44a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6efa9170_a7ae8758",
         "filename": "lib/extensions/sysreg128/sysreg128.S",
         "patchSetId": 20
