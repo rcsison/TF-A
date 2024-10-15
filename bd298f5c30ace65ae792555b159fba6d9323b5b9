@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66580fe4_0163a391",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 71
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-10-15T12:10:15Z",
+      "side": 0,
+      "message": "Doing prepare_el3_entry early in vector entry does make sense and it is more efficient as it avoids few register saves. But we need to ensure that any exit path (returning to lower EL or even printing crash report we restore the original register values)\nTaking imp_def_el3_handler as an example we do print unhandled exception if there is no handler which eventually prints crash report, need to restore registers in this case. This is just one example.\nWhat need to be done is track down all the functions from vector paths and ensure that all exit/error patch terminate with el3_exit or restoring GP registers.\n\nFor now please go ahead with this and follow this up with https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31552/14/bl31/aarch64/runtime_exceptions.S#622",
+      "parentUuid": "c277b372_fd3c4138",
+      "revId": "bd298f5c30ace65ae792555b159fba6d9323b5b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d37b888d_4d83b559",
