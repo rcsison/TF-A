@@ -145,6 +145,24 @@
       "parentUuid": "e31c56da_dc2f5fc7",
       "revId": "4d411e55d795007596d739c4c54b71db04872c27",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9133d07_74b217ff",
+        "filename": "plat/intel/soc/common/aarch64/plat_helpers.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-15T12:38:20Z",
+      "side": 1,
+      "message": "I don\u0027t see any change with this (or the other comments) but it\u0027s marked resolved. Any updates?",
+      "parentUuid": "e4fd2633_d3aa05ad",
+      "revId": "4d411e55d795007596d739c4c54b71db04872c27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
