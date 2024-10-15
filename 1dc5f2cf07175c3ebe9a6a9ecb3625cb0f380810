@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5f3d6cd4_8fa3ef7e",
+        "filename": "lib/xlat_tables/aarch64/xlat_tables.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-15T18:45:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "becb7695_e1062667",
+      "revId": "1dc5f2cf07175c3ebe9a6a9ecb3625cb0f380810",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1a98e780_8b976aa1",
         "filename": "plat/arm/common/arm_common.c",
         "patchSetId": 25
