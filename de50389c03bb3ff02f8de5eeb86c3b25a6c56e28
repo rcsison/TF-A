@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74f1160_2413cf5f",
+        "filename": "tools/memory/memory/cli.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-16T08:37:55Z",
+      "side": 1,
+      "message": "nit: missing license header",
+      "revId": "de50389c03bb3ff02f8de5eeb86c3b25a6c56e28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b8401a_64d6467e",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-16T08:37:55Z",
+      "side": 1,
+      "message": "These lines have no effect since Click checks whether `old` exists (see line 568). Did you intend for this error to be silently handled?",
+      "revId": "de50389c03bb3ff02f8de5eeb86c3b25a6c56e28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
