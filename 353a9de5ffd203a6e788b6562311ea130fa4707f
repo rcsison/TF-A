@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa14050_8130a5f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-16T18:16:47Z",
+      "side": 1,
+      "message": "After Discussion with @ManishBadarkhe, it is apparent that the use of different TPM hash algorithms besides SHA-256 will have to be implemented at a later date, once a TPM with a different algorithm such as SHA-384 is used. Currently the tpm2.mk file only allows for SHA-256 since this is the only algorithm that is valid, and there remains work to be done in order to support other Algorithms, such as TPM2_GetCapability, and functionality to enable the use of SHA-384 or similar.",
+      "revId": "353a9de5ffd203a6e788b6562311ea130fa4707f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5998231_d7542222",
