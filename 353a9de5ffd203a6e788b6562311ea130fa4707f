@@ -128,6 +128,30 @@
       },
       "revId": "353a9de5ffd203a6e788b6562311ea130fa4707f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6dacac_a912ea29",
+        "filename": "drivers/tpm/tpm2.mk",
+        "patchSetId": 22
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-16T18:17:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "66f4e001_a024a705",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "353a9de5ffd203a6e788b6562311ea130fa4707f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
