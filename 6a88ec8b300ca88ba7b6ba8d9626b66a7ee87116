@@ -16,6 +16,23 @@
       "message": "verified boot flow on FVP using TFTF for this configuration.",
       "revId": "6a88ec8b300ca88ba7b6ba8d9626b66a7ee87116",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dabe549_e4369d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-16T06:56:19Z",
+      "side": 1,
+      "message": "On the CI run,\nstatic checks failure is covered by https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/31787\nTC2 and other PSCI issues are unrelated to this change. Applying V+1.",
+      "revId": "6a88ec8b300ca88ba7b6ba8d9626b66a7ee87116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
