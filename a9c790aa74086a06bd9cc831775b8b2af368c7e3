@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a37175a_203c62a0",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "specifying",
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85971b0c_21c58fd1",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "[63:1]",
+      "range": {
+        "startLine": 548,
+        "startChar": 9,
+        "endLine": 548,
+        "endChar": 10
+      },
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67a4588_235b5694",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "\"to be\"",
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0df4a3_30b0585b",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "remove \u0027on\u0027?",
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff36935f_1aee3b9d",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "why not retval?",
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a10f147_bb904b5d",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "add space:\n\u003c 0.4",
+      "range": {
+        "startLine": 667,
+        "startChar": 66,
+        "endLine": 667,
+        "endChar": 69
+      },
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e40adc_c3c6d16f",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "modelled",
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd268a1e_9f32c92b",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "modelled\nimplementation",
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3487575_0f7b93fa",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2403,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-10-16T13:25:22Z",
+      "side": 1,
+      "message": "v0.4",
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
