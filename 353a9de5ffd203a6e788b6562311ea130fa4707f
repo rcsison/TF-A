@@ -16,6 +16,29 @@
       "message": "fixed a bug where the TPM response return code was not being parsed correctly, now the tpm_cmds correctly error out when the TPM response code is not TPM_SUCCESS.",
       "revId": "353a9de5ffd203a6e788b6562311ea130fa4707f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5998231_d7542222",
+        "filename": "drivers/tpm/tpm2.mk",
+        "patchSetId": 22
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-16T06:51:09Z",
+      "side": 1,
+      "message": "I\u0027m curious to know why this has changed now. Is it a limitation of the TPM driver that only PCR extensions with one algorithm is supported? If so, this limitation would have been propagated to the Event Log as well, correct?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "353a9de5ffd203a6e788b6562311ea130fa4707f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
