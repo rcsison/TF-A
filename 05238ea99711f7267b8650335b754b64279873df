@@ -34,6 +34,24 @@
       "parentUuid": "3a2eca2b_32941417",
       "revId": "05238ea99711f7267b8650335b754b64279873df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a66cd3_3fad05c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-10-16T10:44:35Z",
+      "side": 1,
+      "message": "Allow CI+2 is done on top level patch and Verified+1 is added as build failures are related to FVP platform and not related to this change for AMD-Xilinx platform.",
+      "parentUuid": "951782d9_f1ca1416",
+      "revId": "05238ea99711f7267b8650335b754b64279873df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
