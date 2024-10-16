@@ -22,6 +22,30 @@
       },
       "revId": "be126049c83f155361f48458957b40acf16b8a79",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a439933_55d5b9c5",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_svc_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-10-16T10:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e0cb2eb_5141fd1d",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "be126049c83f155361f48458957b40acf16b8a79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
