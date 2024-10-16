@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e6e08f_63b53163",
+        "filename": "plat/xilinx/versal/include/plat_private.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-16T12:08:38Z",
+      "side": 1,
+      "message": "I can\u0027t find where these functions are called. Are they? If not, wouldn\u0027t removing them be better?",
+      "revId": "b8b5ec1218a2f96a7491cf44635f2c81b7ad692a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
