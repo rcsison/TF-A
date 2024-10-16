@@ -137,6 +137,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17838716_8efe6d6d",
+        "filename": "drivers/arm/dcc/dcc_console.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-10-16T08:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86ee60bd_ce6be2a3",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "3e7195b8b8522eeb05a6d7afdbc49e5a9498d582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e67935a_350af49e",
@@ -327,6 +351,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c92aa07_09da4824",
+        "filename": "include/drivers/arm/dcc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-10-16T08:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e5f2657_a94a6692",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "3e7195b8b8522eeb05a6d7afdbc49e5a9498d582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52bfada5_38df7b94",
@@ -409,6 +457,30 @@
         "id": 1000228
       },
       "writtenOn": "2024-10-11T12:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b7acd4_3ebb1434",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "3e7195b8b8522eeb05a6d7afdbc49e5a9498d582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f411ae4_a3870afb",
+        "filename": "include/drivers/arm/dcc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-10-16T08:44:50Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "06b7acd4_3ebb1434",
