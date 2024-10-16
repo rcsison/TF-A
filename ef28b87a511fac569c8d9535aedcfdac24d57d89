@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df22811_820250d8",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 27
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-16T23:43:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "379d89a7_83cd95a7",
+      "revId": "ef28b87a511fac569c8d9535aedcfdac24d57d89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "231a73b6_951d6db5",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-16T16:57:31Z",
       "side": 1,
       "message": "Where does the leading 1 come from, exactly? It looks like bit 1 of op0 is not encoded, but always assumed as 1. So op0\u003d3 translates into just bit 19 getting set, which would be the \"8\" in your string. Bit 20 is set(\u003d1), but that\u0027s part of the opcode, and covered by LSB in 0xd53 and 0xd57 above?\nSo to me it looks like we need to drop the leading 1 from every encoding below.",
+      "revId": "ef28b87a511fac569c8d9535aedcfdac24d57d89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528aa4e9_e5fa61e9",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 27
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-16T23:43:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "231a73b6_951d6db5",
       "revId": "ef28b87a511fac569c8d9535aedcfdac24d57d89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
