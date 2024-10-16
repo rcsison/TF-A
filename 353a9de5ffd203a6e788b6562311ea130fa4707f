@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0cfeee_5ad04d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-16T02:59:15Z",
+      "side": 1,
+      "message": "fixed a bug where the TPM response return code was not being parsed correctly, now the tpm_cmds correctly error out when the TPM response code is not TPM_SUCCESS.",
+      "revId": "353a9de5ffd203a6e788b6562311ea130fa4707f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
