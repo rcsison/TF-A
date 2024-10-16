@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f453b6_a2657a81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-16T12:19:23Z",
+      "side": 1,
+      "message": "PYSR-\u003ePSYSR",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "0d3b61a1e44908c146e81056bdf17036b4ca765c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2904b4e1_611d4115",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-16T12:19:23Z",
+      "side": 1,
+      "message": "https://developer.arm.com/documentation/100964/1125/Base-Platform/Base---components/Base---Base-PowerController-component/Base-PowerController---registers \n\nmight be a better link",
+      "revId": "0d3b61a1e44908c146e81056bdf17036b4ca765c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5f1039_a9199746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-16T12:19:23Z",
+      "side": 1,
+      "message": "code LGTM",
+      "revId": "0d3b61a1e44908c146e81056bdf17036b4ca765c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
