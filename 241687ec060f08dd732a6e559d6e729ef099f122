@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "053451a3_6e481ea1",
+        "filename": "bl32/tsp/tsp_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-16T12:24:03Z",
+      "side": 1,
+      "message": "oops, forgot about that, thanks",
+      "parentUuid": "5cd02976_6b20d99a",
+      "revId": "241687ec060f08dd732a6e559d6e729ef099f122",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6ce9bee_1661afd0",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "IMO, this entire patch is for testing EL1 ctx and that too doing kind of negative \ntesting writing random unreasonable values into registers.\nSo its more of dummy code (tsp_el1_context.c) without adding any real functionality.\nHence I guarded it as we dont want this to be compiled in all the cases.",
       "parentUuid": "b6ce9bee_1661afd0",
+      "revId": "241687ec060f08dd732a6e559d6e729ef099f122",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f5e8d3_9c7242dd",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-16T12:24:03Z",
+      "side": 1,
+      "message": "sure, but tsp is a *test* secure payload. Surely, any test functionality, dummy or not, is valid, no? And without it,some build config could be reused in CI, or at least made more generic.",
+      "parentUuid": "818cddfe_1a3ae505",
       "revId": "241687ec060f08dd732a6e559d6e729ef099f122",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
