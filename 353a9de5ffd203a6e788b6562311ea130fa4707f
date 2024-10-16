@@ -39,6 +39,30 @@
       },
       "revId": "353a9de5ffd203a6e788b6562311ea130fa4707f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679c6e60_84506057",
+        "filename": "drivers/tpm/tpm2.mk",
+        "patchSetId": 22
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-16T15:58:23Z",
+      "side": 1,
+      "message": "The current PoC uses an Infineon Optiga SLB 9670, the chip only supports SHA-1 and SHA-256 algorithms for PCR extend operations. I incorrectly assumed based on return codes that sha-384 and sha-512 hashes were being extended correctly. The event-log will inherit the TPM hash algorithm when TPM_HASH_ALG is passed in as a parameter so there should not be a problem.",
+      "parentUuid": "b5998231_d7542222",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "353a9de5ffd203a6e788b6562311ea130fa4707f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
