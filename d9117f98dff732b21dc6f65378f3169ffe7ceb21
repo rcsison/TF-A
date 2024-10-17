@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e8ece1_b9bb4e3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-17T09:34:13Z",
+      "side": 1,
+      "message": "nit: support for?",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "d9117f98dff732b21dc6f65378f3169ffe7ceb21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8cdc5e_d3a86631",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-17T09:34:13Z",
+      "side": 1,
+      "message": "nit: BL1",
+      "revId": "d9117f98dff732b21dc6f65378f3169ffe7ceb21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b809447c_ed81677c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-17T09:34:13Z",
+      "side": 1,
+      "message": "nit: SRAM and edit for clarity. Currently implies increasing SRAM size increases the existing limitations.",
+      "range": {
+        "startLine": 21,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "d9117f98dff732b21dc6f65378f3169ffe7ceb21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9a59b0_abdd45e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-17T09:34:13Z",
+      "side": 1,
+      "message": "Hi Levi,\n\nDoes this reqiure a test configuration in CI? Can\u0027t currently see any patches in flight there.",
+      "revId": "d9117f98dff732b21dc6f65378f3169ffe7ceb21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
