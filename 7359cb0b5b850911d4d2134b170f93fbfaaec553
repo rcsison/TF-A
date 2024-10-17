@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02cfc063_b773f608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-17T02:56:22Z",
+      "side": 1,
+      "message": "Looks like the FVP updates from doc is for cores using 8.2 onward:\n\nhttps://developer.arm.com/documentation/100964/1125/Base-Platform/Base---components/Base---Base-PowerController-component/Base-PowerController---control-interface\n\nWondering how to deal with cores not on 8.2 like cortexa35x4 causing now failures with CI https://ci.trustedfirmware.org/job/tf-a-ci-gateway/86529/",
+      "revId": "7359cb0b5b850911d4d2134b170f93fbfaaec553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
