@@ -117,6 +117,30 @@
       },
       "revId": "3536b57e996b1e22d788c239bbc62e4377129493",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fbc3eb_b4b0de98",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-17T15:58:15Z",
+      "side": 1,
+      "message": "aligned names and got rid of the use of alignment tabs",
+      "parentUuid": "05cd27c2_30c3c46d",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "3536b57e996b1e22d788c239bbc62e4377129493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
