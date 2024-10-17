@@ -51,6 +51,74 @@
       "parentUuid": "6772131e_564960c8",
       "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2041e4c_cc67229d",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 28
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-17T10:34:33Z",
+      "side": 1,
+      "message": "maybe change this to: ... \"to allow access to the 128 bit versions of system registers like ....\"? Because those registers exist already.",
+      "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6572814d_3b3262a8",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-17T10:34:33Z",
+      "side": 1,
+      "message": "... enable access to the 128-bit versions of:",
+      "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a266baa9_54b77e63",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 28
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-17T10:34:33Z",
+      "side": 1,
+      "message": "if FEAT_D128 is not implemented",
+      "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253eb71f_e19a84ba",
+        "filename": "plat/arm/common/arm_common.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-17T10:34:33Z",
+      "side": 1,
+      "message": "Looking closer here I think this is wrong: The PA is indeed encoded in bits[119:76], but it represents bits[55:12] of the address. This expression above would sell it as those high bits. So either we just shift this down by 64 bits, or we change the semantic of the _MASK value to match the manual (either [119:76] or [51:12], so NOT starting from 0), and then have a shift, which would be either 64 or 0.",
+      "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
