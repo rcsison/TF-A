@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de71cdf_689d4a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-17T18:43:02Z",
+      "side": 1,
+      "message": "Based on https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2586/\ntc2 and mtk failure not related to the change.",
+      "revId": "1f0531e625b7fd0df587a1c1f34582f2d04f3917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
