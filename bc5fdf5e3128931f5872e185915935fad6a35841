@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e290eff3_205f4f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-17T17:25:18Z",
+      "side": 1,
+      "message": "Hi Boyan / Andre,\n\nYes crash reporting was under my list and was planning a fallow up patch since unlikely to be used right away now. Rest all I feel is ok and shouldn\u0027t be a problem.",
+      "parentUuid": "1256beb3_23aee5a1",
+      "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2041e4c_cc67229d",
         "filename": "docs/getting_started/build-options.rst",
         "patchSetId": 28
