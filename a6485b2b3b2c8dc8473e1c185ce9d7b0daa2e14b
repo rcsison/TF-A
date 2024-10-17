@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ece6d9_f82cb7d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-17T19:14:58Z",
+      "side": 1,
+      "message": "Failures looks like not related to this patch so overriding vote Verified vote to +1.\nAlso, upgrading Yann\u0027s and Boyan\u0027s vote to CoR+1.",
+      "revId": "a6485b2b3b2c8dc8473e1c185ce9d7b0daa2e14b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
