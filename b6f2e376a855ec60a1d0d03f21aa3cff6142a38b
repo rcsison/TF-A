@@ -34,6 +34,24 @@
       "parentUuid": "7695112c_c20b7bf8",
       "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b0594c_9fe8df89",
+        "filename": "drivers/measured_boot/event_log/event_log.mk",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-17T14:07:51Z",
+      "side": 0,
+      "message": "looking back to commit: 78da42a5f1f33ca55019dddf0890c0db1c2fa05f\n\nSeems that the patch wants to remove the useage of multiple Measured Boot hash that can lead to mistmatches.\n\nI want to argue this because the TPM should have its own specified Hash algorithm; I think we cannot just inherit the Hash algorithm given by Measured Boot, unless we are strictly enforcing that the TPM and EventLog must be paired together, which in most cases is true, imo this is still not good practice in terms of readability.",
+      "parentUuid": "1e870953_fe3da2dc",
+      "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
