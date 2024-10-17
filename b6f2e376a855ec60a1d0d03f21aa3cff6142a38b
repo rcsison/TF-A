@@ -52,6 +52,24 @@
       "parentUuid": "1e870953_fe3da2dc",
       "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c5a4c9_71d2e9eb",
+        "filename": "drivers/measured_boot/event_log/event_log.mk",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-17T16:28:35Z",
+      "side": 0,
+      "message": "Manish and I had a discussion about this and I think for now just removing the warning is the best solution, since the Discrete TPM is only being built for a single platform and only under specific build flags.",
+      "parentUuid": "57b0594c_9fe8df89",
+      "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
