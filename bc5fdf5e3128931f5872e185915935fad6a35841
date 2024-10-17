@@ -16,6 +16,41 @@
       "message": "sorry, this is getting fatter by the minute, but... I found some more uses of these registers that should probably be converted:\n* generic code:\n  bl31/aarch64/crash_reporting.S\n  common/backtrace/backtrace.c\n* probably legacy, so maybe the tlkd treatment:\n  services/std_svc/spm/el3_spmc/spmc_setup.c\n* platform code:\n  plat/arm/board/neoverse_rd/common/ras/nrd_ras_cpu.c\n  \nwhich to me at least begs the question, are we opening up to these being mis-used because of their duality? Would it be better to differentiate which accessor to use at the caller and not automatically resolved by the accessor?",
       "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07bddd1_906b1948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-17T10:17:58Z",
+      "side": 1,
+      "message": "having looked at TLKD: isn\u0027t that broken anyway, because it doesn\u0027t even try to mask off the other bits outside of the PA, and doesn\u0027t bother the check the F bit to see if the translation was successful?",
+      "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bac5227_21bb660f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-17T10:17:58Z",
+      "side": 1,
+      "message": "Maybe we can introduce field specific accessors? For instance one to read the PA for PAR_EL1, and another one to read the F bit (which is always bit 0)? And maybe consequentially drop or deprecate the generic accessor, maybe outside of the save/restore code? But looking at the specific cases this might be something for a follow up patch:\n- crash_reporting.S: this is just debug, for informational purposes only, right? So nothing would really break, and we can address this in a separate patch.\n- backtrace.c: only accesses PAR_EL1.F, which is always bit 0, so would be fine\n- spmc_setup.c: sets up a translation, which does not use D128, so is fine\n- board/neoverse_rd: at the moment there is no core in there which would support D128/SYSREG128, so we can tackle this when we get there",
+      "parentUuid": "6772131e_564960c8",
+      "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
