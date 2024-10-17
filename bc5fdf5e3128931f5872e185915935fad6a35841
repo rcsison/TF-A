@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac695a95_bfc03818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-17T11:09:26Z",
+      "side": 1,
+      "message": "yeah I suppose that\u0027s fine for cases 2, 3, and 4, I was thinking if just case 4 could have their headaches reduced if it\u0027s not too hard now.\n\nBut case 1 I think is important. True, it\u0027s only debug, but it would be good to have reliable debug information at an eventual crash.",
+      "parentUuid": "1bac5227_21bb660f",
+      "revId": "bc5fdf5e3128931f5872e185915935fad6a35841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2041e4c_cc67229d",
         "filename": "docs/getting_started/build-options.rst",
         "patchSetId": 28
