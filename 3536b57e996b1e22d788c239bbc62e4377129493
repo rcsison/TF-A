@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2ae3e7_9b14202d",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-17T08:08:19Z",
+      "side": 1,
+      "message": "this gets bswap-ed again in tpm_update_buffer. Is that right?",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "3536b57e996b1e22d788c239bbc62e4377129493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1416ea25_6010d39e",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-17T08:08:19Z",
+      "side": 1,
+      "message": "nit: mix of tabs and spaces for separators (in the whole file). Maybe also vertically align the names?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "3536b57e996b1e22d788c239bbc62e4377129493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
