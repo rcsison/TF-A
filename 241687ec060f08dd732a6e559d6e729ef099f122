@@ -105,6 +105,24 @@
       "parentUuid": "818cddfe_1a3ae505",
       "revId": "241687ec060f08dd732a6e559d6e729ef099f122",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191ce5c8_90f1776f",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-17T15:12:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "57f5e8d3_9c7242dd",
+      "revId": "241687ec060f08dd732a6e559d6e729ef099f122",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
