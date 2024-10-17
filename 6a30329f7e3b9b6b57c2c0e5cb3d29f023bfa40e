@@ -45,6 +45,30 @@
       },
       "revId": "6a30329f7e3b9b6b57c2c0e5cb3d29f023bfa40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0cd5cee_fc20fc4f",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-17T11:16:45Z",
+      "side": 1,
+      "message": "\u003e This approach seems rather convoluted for adding the HOB list to the TL. If I understand correctly, the HOB list is written into the shared buffer just after the transfer list. We then essentially memcpy the same information into the TL at line 374 \n\nNo, when you see transfer_list_add(), the data is copied via memmove().\nso it\u0027s safe.\n\n\u003e Wouldn’t it be better to initialize the transfer list to cover the entire shared buffer, add the HOB list TE with NULL data, and then populate the blob list? If size is a constraint, we could resize the transfer entry and list as needed.\n\nAlthough populate blob list, it needs to modify directly not via transfer_list libarary function.\n\nI think it would be better to use \"library function\" later then direct modification of transfer list because it\u0027s much readable. \n\n\n\u003e Another thought I had is whether including a HOB list in the TL might be overkill in this situation. Firmware handoff supports standalone HOB blocks [1]. Have you considered placing the few HOB blocks directly into the transfer list?\n\nBut, StandaloneMm requires \"PHIT HOB (Hob list)\" :(",
+      "parentUuid": "56b51f31_5d5e6476",
+      "range": {
+        "startLine": 362,
+        "startChar": 29,
+        "endLine": 378,
+        "endChar": 1
+      },
+      "revId": "6a30329f7e3b9b6b57c2c0e5cb3d29f023bfa40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
