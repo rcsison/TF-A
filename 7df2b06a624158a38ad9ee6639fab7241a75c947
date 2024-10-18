@@ -51,6 +51,24 @@
       "parentUuid": "9d8ae438_9d2c5a5b",
       "revId": "7df2b06a624158a38ad9ee6639fab7241a75c947",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159e238c_ff15d6cd",
+        "filename": "lib/psci/aarch64/psci_helpers.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-18T12:37:17Z",
+      "side": 1,
+      "message": "OK, after seeing some other patches in the series I understand better. But it is a bit hard to follow. Could you reorder the series to help in the review. Maybe first with adding panic() to platforms calling, then removing the __dead attribute, and then the other patches in the series? That would also help IMHO if some patches were split, and try to avoid mixing lib/psci changes, CPU libs changes and platforms changes.",
+      "parentUuid": "9d8ae438_9d2c5a5b",
+      "revId": "7df2b06a624158a38ad9ee6639fab7241a75c947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
