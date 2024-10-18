@@ -34,6 +34,41 @@
       "parentUuid": "68b2b0f5_50034269",
       "revId": "4dad51004e210a7c3344451272d24ade531a52c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37bc9e7_ed39c595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-10-18T06:01:23Z",
+      "side": 1,
+      "message": "@Olivier please review this patch",
+      "revId": "4dad51004e210a7c3344451272d24ade531a52c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c93f9d_3afccbe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-10-18T06:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68b2b0f5_50034269",
+      "revId": "4dad51004e210a7c3344451272d24ade531a52c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
