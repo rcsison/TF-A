@@ -16,6 +16,24 @@
       "message": "nit: all of the comments in the file are redundant to me. They either replicate what the macros/errors/names already say or are well documented somewhere else.",
       "revId": "8fa54607088314aa8e3db1da5649276f2544c75a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5eb712_5d647c49",
+        "filename": "lib/cpus/aarch64/cortex_arcadia.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-18T15:57:12Z",
+      "side": 1,
+      "message": "true, its unfortunately sprinkled in lots of places, is it ok, I will take a look at this a generic cleanup outside this patch?",
+      "parentUuid": "f7f49465_db5c537b",
+      "revId": "8fa54607088314aa8e3db1da5649276f2544c75a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
