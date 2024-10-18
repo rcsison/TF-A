@@ -56,6 +56,24 @@
       "message": "LGTM. Can you please address unresolved comments? Thanks.",
       "revId": "566ac3a12ddbf6a4a25920c1de2a562f26d658fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0f3978_94b91afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000793
+      },
+      "writtenOn": "2024-10-18T09:04:03Z",
+      "side": 1,
+      "message": "Work is pending on these patches to move the config to the local build scripts. \nI will resume the work this next week.",
+      "parentUuid": "0bc68505_5f8eaadd",
+      "revId": "566ac3a12ddbf6a4a25920c1de2a562f26d658fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
