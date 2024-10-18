@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "800ba70b3839f8d7cb596204a950d6a0f917415c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022e464f_6ff32ab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-18T07:22:31Z",
+      "side": 1,
+      "message": "Unrelated failure, overriding Verified vote to +1.",
+      "revId": "800ba70b3839f8d7cb596204a950d6a0f917415c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
