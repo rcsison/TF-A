@@ -39,6 +39,23 @@
       "message": "minor nit. LGTM otherwise.",
       "revId": "566ac3a12ddbf6a4a25920c1de2a562f26d658fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc68505_5f8eaadd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T07:16:03Z",
+      "side": 1,
+      "message": "LGTM. Can you please address unresolved comments? Thanks.",
+      "revId": "566ac3a12ddbf6a4a25920c1de2a562f26d658fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
