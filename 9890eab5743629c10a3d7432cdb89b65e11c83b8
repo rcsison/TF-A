@@ -34,6 +34,24 @@
       "parentUuid": "9ebee118_b761986f",
       "revId": "9890eab5743629c10a3d7432cdb89b65e11c83b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e792c19f_46c273bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-18T12:08:42Z",
+      "side": 1,
+      "message": "sorry that was me, I wanted to cancel the old ones as I put up a new revision. Didn\u0027t want to waste CI time",
+      "parentUuid": "864ba625_9632adf2",
+      "revId": "9890eab5743629c10a3d7432cdb89b65e11c83b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
