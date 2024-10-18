@@ -16,6 +16,23 @@
       "message": "CI ran on higher patch",
       "revId": "7df2b06a624158a38ad9ee6639fab7241a75c947",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8ae438_9d2c5a5b",
+        "filename": "lib/psci/aarch64/psci_helpers.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-18T12:24:18Z",
+      "side": 1,
+      "message": "Hi Boyan,\nI cannot see how this code can be reached, after the \"b 1b\" command. And it seems that the compiler now complains about the function not being \u0027noreturn\u0027 and does return.\nThat said, couldn\u0027t this list be in file lib/psci/aarch64/runtime_errata.S with a dedicated macro like what is done for apply_cpu_pwr_dwn_errata. And I also wonder if this should belong to PSCI lib, and be in each processor file. But thta may change too much things.",
+      "revId": "7df2b06a624158a38ad9ee6639fab7241a75c947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
