@@ -106,6 +106,24 @@
       "parentUuid": "e3f17996_865461dc",
       "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b91e547_ca19e9e7",
+        "filename": "drivers/measured_boot/event_log/event_log.mk",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-18T11:59:06Z",
+      "side": 0,
+      "message": "\u003e As for fvp-tbb-mbedtls-tpm_hash256-drtm-romlib, to me it makes sense that due to the backwards compatibility it was forgotten to be replaced. It probably is meant to be the new flag.\n\n@Boyan,@Abhi I removed this deprecated flag, build is using now the default one: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/32898\n\n\u003eI think TPM_HASH_ALG makes sense here as it is very specific to choosing the dTPM algorithm. I\u0027m not sure why MBOOT_* need to be appended.\n\nRethinking on this, considering RSE is also using this option with MBOOT_* we can follow the same way for TPM.",
+      "parentUuid": "0e22ac55_0d2c867a",
+      "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
