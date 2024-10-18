@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a76f3a_ec360212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2024-10-18T15:53:29Z",
+      "side": 1,
+      "message": "CI runs over the last patch that\u0027s why +1 on Veried.",
+      "revId": "7d09198f58cefd10a9ca19305782785632ffa72a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
