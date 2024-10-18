@@ -70,6 +70,24 @@
       "parentUuid": "57b0594c_9fe8df89",
       "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f17996_865461dc",
+        "filename": "drivers/measured_boot/event_log/event_log.mk",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-18T08:49:43Z",
+      "side": 0,
+      "message": "I see your use case and don\u0027t mind keeping it. The only thing that seems quite odd to me is the upgrade of TPM_HASH_ALG to MBOOT_EL_HASH_ALG (i.e. the assignment at line 17). If I understand this right, there used to be TPM_HASH_ALG, but eventually that needed to be split into MBOOT_EL_HASH_ALG and MBOOT_RSS_HASH_ALG. It got set to MBOOT_EL_HASH_ALG for backwards compatibility and deprecated. Now you want to use it for the TMP module but the backwards compatibility assignment stays. Is that correct? Is there a use case where MBOOT_EL_HASH_ALG and TPM_HASH_ALG might want to be different (I don\u0027t understand this well enough but it is a genuine question)?\n\nAnd would a name like MBOOT_TMP_HASH_ALG not be better? It matches the pattern of the other two and avoids all of this confusion. Then TPM_HASH_ALG can be removed (it\u0027s been 2 years, that ought to be plenty).\n\nAs for fvp-tbb-mbedtls-tpm_hash256-drtm-romlib, to me it makes sense that due to the backwards compatibility it was forgotten to be replaced. It probably is meant to be the new flag.",
+      "parentUuid": "17c5a4c9_71d2e9eb",
+      "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
