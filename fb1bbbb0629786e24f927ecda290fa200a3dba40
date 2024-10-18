@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b23f4147_b66ab002",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000060
+      },
+      "writtenOn": "2024-10-18T22:30:23Z",
+      "side": 1,
+      "message": "No. Console drivers don\u0027t _have_ to write any assembly at all if they don\u0027t want to. See drivers/arm/dcc/dcc_console.c for an example of a console driver implemented purely in C.\n\nAssembly is only needed when consoles want to be able to support crash mode (oddly dcc_console.c also sets CONSOLE_FLAG_CRASH, but that\u0027s probably a mistake, it likely wouldn\u0027t work right in that context). Many older console drivers are also just still written in assembly because they used to be historically before the main console framework was moved to C. For those who choose to implement in assembly, they should take skeleton_console.S as a template. (Nobody ever bothered to write an equivalent template for pure C console drivers, but it\u0027s relatively easy to figure out on your own from existing examples.)",
+      "parentUuid": "83ff8135_eba16368",
+      "revId": "fb1bbbb0629786e24f927ecda290fa200a3dba40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b79908d3_e375ea19",
         "filename": "docs/design/console-framework.rst",
         "patchSetId": 4

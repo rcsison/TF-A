@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a1e45a_af332b6d",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000060
+      },
+      "writtenOn": "2024-10-18T22:30:23Z",
+      "side": 1,
+      "message": "I\u0027m not really sure what \"its C alternative\" is supposed to mean here. PL011 is a driver written purely in assembly and console_pl011_register() is a function implemented in assembly.",
+      "revId": "08df5ffd2db9fe7cff021500f2c4656cf55488b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73eded24_f5dd577b",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000060
+      },
+      "writtenOn": "2024-10-18T22:30:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t quite sound right. I assumed \"active consoles\" already means \"consoles registered for the current scope\". It will not call putc callbacks for any consoles not registered for the current scope.",
+      "range": {
+        "startLine": 271,
+        "startChar": 33,
+        "endLine": 272,
+        "endChar": 21
+      },
+      "revId": "08df5ffd2db9fe7cff021500f2c4656cf55488b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
