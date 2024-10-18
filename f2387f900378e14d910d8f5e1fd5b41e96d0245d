@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7b685b_d59e5124",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-18T08:13:16Z",
+      "side": 1,
+      "message": "nit: TF-A",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "f2387f900378e14d910d8f5e1fd5b41e96d0245d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732dd647_76a9a977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-10-18T08:13:16Z",
+      "side": 1,
+      "message": "One final nit otherwise looks good to me.",
+      "revId": "f2387f900378e14d910d8f5e1fd5b41e96d0245d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
