@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e2883c_3852c390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-18T12:37:18Z",
+      "side": 1,
+      "message": "Only CI failure is static checks (due to new file addition).\nIt doesn\u0027t any update in the coverity script. It will be covered by default in the existing build configs.\nManually providing verified +1",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
