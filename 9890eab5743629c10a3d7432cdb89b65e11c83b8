@@ -16,6 +16,24 @@
       "message": "LGTM.\nCI is broken due to an infra issue ? Getting aborted.",
       "revId": "9890eab5743629c10a3d7432cdb89b65e11c83b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864ba625_9632adf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T11:45:19Z",
+      "side": 1,
+      "message": "Hum I wonder who\u0027s this user happily aborting jobs. I\u0027ll investigate.",
+      "parentUuid": "9ebee118_b761986f",
+      "revId": "9890eab5743629c10a3d7432cdb89b65e11c83b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
