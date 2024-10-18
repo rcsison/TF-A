@@ -1,0 +1,9 @@
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Owner-Review+1: Michal Šimek <michal.simek@amd.com>
+Maintainer-Review+1: Joanna Farley <joanna.farley@arm.com>
+Allow-CI+1: Akshay Belsare <Akshay.Belsare@amd.com>
+Submitted-by: Joanna Farley <joanna.farley@arm.com>
+Submitted-at: Fri, 18 Oct 2024 21:35:18 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32910
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
