@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2ce3b9f_503ee56b",
+        "filename": "fdts/rdfremont-defs.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T06:55:49Z",
+      "side": 1,
+      "message": "+1\n\nThose are essentially a copy from fvp-defs.dtsi, would it be possible to make it in common?",
+      "parentUuid": "a15b7590_1b12db1b",
+      "revId": "52ee2db44664739b9eecaf3a77835257f7dc49d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "840994e2_a6d33b2a",
         "filename": "plat/arm/board/neoverse_rd/platform/rdfremont/fdts/rdfremont_spmc_sp_manifest.dts",
         "patchSetId": 6
@@ -215,6 +233,24 @@
       "side": 1,
       "message": "Hi,\nI think both approaches are ok.\nIn the TF-A-Tests SPs the initial design was the generate the SP layout file.\nIn this case, no headers are required.\n\nYou can also just keep it in your project, as yet another source file. In such a case, you should add the license headers.",
       "parentUuid": "5595fa09_662a4019",
+      "revId": "52ee2db44664739b9eecaf3a77835257f7dc49d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65de46fd_07803e4b",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdfremont/rdfremont_sp_layout.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T06:55:49Z",
+      "side": 1,
+      "message": "In general those platform specific files would be better residing in the integration rather than TF-A itself.\nSimilar comment for the SPMC and SP manifest device trees.",
+      "parentUuid": "5b39e10a_f61c081c",
       "revId": "52ee2db44664739b9eecaf3a77835257f7dc49d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
