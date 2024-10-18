@@ -52,6 +52,24 @@
       "parentUuid": "864ba625_9632adf2",
       "revId": "9890eab5743629c10a3d7432cdb89b65e11c83b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a741b89_08da60c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T12:23:18Z",
+      "side": 1,
+      "message": "Ack, no worries, just making sure we don\u0027t get annoyed by some bot.",
+      "parentUuid": "e792c19f_46c273bc",
+      "revId": "9890eab5743629c10a3d7432cdb89b65e11c83b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
