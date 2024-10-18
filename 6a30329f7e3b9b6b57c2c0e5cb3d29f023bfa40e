@@ -117,6 +117,30 @@
       },
       "revId": "6a30329f7e3b9b6b57c2c0e5cb3d29f023bfa40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e81f7d7_97bc5b52",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-18T12:57:21Z",
+      "side": 1,
+      "message": "Okay I see. I\u0027ll set max_size as shared buffer size :) \nThanks.",
+      "parentUuid": "d69748b4_ef087efb",
+      "range": {
+        "startLine": 362,
+        "startChar": 29,
+        "endLine": 378,
+        "endChar": 1
+      },
+      "revId": "6a30329f7e3b9b6b57c2c0e5cb3d29f023bfa40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
