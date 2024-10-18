@@ -142,6 +142,24 @@
       "parentUuid": "5b91e547_ca19e9e7",
       "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2dd354_a842df6f",
+        "filename": "drivers/measured_boot/event_log/event_log.mk",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-18T16:01:33Z",
+      "side": 0,
+      "message": "Yes, and when MBOOT_TPM_HASH_ALG is set then MBOOT_EL_HASH_ALG should follow that",
+      "parentUuid": "ecf913db_fa7f2971",
+      "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
