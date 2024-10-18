@@ -16,6 +16,23 @@
       "message": "Needs Code-Owner-Review+1.",
       "revId": "7587cfdd96029247145d992ac042bf3af0c2f20d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5646db7d_ba803591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T10:28:25Z",
+      "side": 1,
+      "message": "Platform build failures unrelated to this change. Setting V+1.",
+      "revId": "7587cfdd96029247145d992ac042bf3af0c2f20d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
