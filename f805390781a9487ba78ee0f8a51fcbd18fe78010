@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f042e9_0c918083",
+        "filename": "plat/arm/board/corstone1000/common/corstone1000_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000321
+      },
+      "writtenOn": "2024-10-18T14:43:03Z",
+      "side": 0,
+      "message": "After removing this, will the common reset code in TF-A leave enough time for the platform watchdog to reset the platform ?",
+      "revId": "f805390781a9487ba78ee0f8a51fcbd18fe78010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
