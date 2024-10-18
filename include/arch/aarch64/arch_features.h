@@ -134,6 +134,8 @@ CREATE_FEATURE_SUPPORTED(name, is_ ## name ## _present, guard)
  * +----------------------------+
  * |	FEAT_FGT2		|
  * +----------------------------+
+ * |	FEAT_SCTLR2		|
+ * +----------------------------+
  */
 
 __attribute__((always_inline))
@@ -400,6 +402,15 @@ CREATE_FEATURE_FUNCS(feat_sme, id_aa64pfr1_el1, ID_AA64PFR1_EL1_SME_SHIFT,
 
 CREATE_FEATURE_FUNCS(feat_sme2, id_aa64pfr1_el1, ID_AA64PFR1_EL1_SME_SHIFT,
 		     ID_AA64PFR1_EL1_SME_MASK, SME2_IMPLEMENTED, ENABLE_SME2_FOR_NS)
+
+__attribute__((always_inline))
+static inline bool is_feat_sctlr2_present(void)
+{
+	unsigned int sctlrx = ISOLATE_FIELD(read_id_aa64mmfr3_el1(),
+			ID_AA64MMFR3_EL1_SCTLRX_SHIFT, ID_AA64MMFR3_EL1_SCTLRX_MASK);
+
+	return (sctlrx == 1U);
+}
 
 /*******************************************************************************
  * Function to get hardware granularity support
