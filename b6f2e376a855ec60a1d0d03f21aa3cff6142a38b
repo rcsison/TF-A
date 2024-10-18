@@ -88,6 +88,24 @@
       "parentUuid": "17c5a4c9_71d2e9eb",
       "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e22ac55_0d2c867a",
+        "filename": "drivers/measured_boot/event_log/event_log.mk",
+        "patchSetId": 24
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-18T09:03:37Z",
+      "side": 0,
+      "message": "\u003e If I understand this right, there used to be TPM_HASH_ALG, but eventually that needed to be split into MBOOT_EL_HASH_ALG and MBOOT_RSS_HASH_ALG\n\nThe refactoring was done because we previously did not have a dTPM. Now, MBOOT_EL_HASH_ALG is used for Event Log measurements, while MBOOT_RSS_HASH_ALG is used to select the RSS (now RSE) hash algorithm.\n\n\u003e Is there a use case where MBOOT_EL_HASH_ALG and TPM_HASH_ALG might want to be different (I don\u0027t understand this well enough but it is a genuine question)?\n\nI don\u0027t think so, EL_HASH_ALG must follow the TPM so that replayed Event Log should match with the PCR value extracted from TPM.\n\n\u003e MBOOT_TMP_HASH_ALG not be better?\n\nI think TPM_HASH_ALG makes sense here as it is very specific to choosing the dTPM algorithm. I\u0027m not sure why MBOOT_* need to be appended.",
+      "parentUuid": "e3f17996_865461dc",
+      "revId": "b6f2e376a855ec60a1d0d03f21aa3cff6142a38b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
