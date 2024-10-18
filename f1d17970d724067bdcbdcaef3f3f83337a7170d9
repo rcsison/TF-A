@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af99f7e1_efcd27e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T07:10:28Z",
+      "side": 1,
+      "message": "IIUC this doesn\u0027t relate to S-EL2 SPMC but rather the SPMD built in EL3?",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "f1d17970d724067bdcbdcaef3f3f83337a7170d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b3d9ba_0afff16e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T07:10:28Z",
+      "side": 1,
+      "message": "Is this really the case? Did you figure this out from a function call graph?\n\nWould this rather be because of more cores implemented in those platforms, hence more context to manage?",
+      "range": {
+        "startLine": 10,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "f1d17970d724067bdcbdcaef3f3f83337a7170d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
