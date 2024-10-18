@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebee118_b761986f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-18T10:45:12Z",
+      "side": 1,
+      "message": "LGTM.\nCI is broken due to an infra issue ? Getting aborted.",
+      "revId": "9890eab5743629c10a3d7432cdb89b65e11c83b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
