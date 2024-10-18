@@ -39,6 +39,30 @@
       },
       "revId": "732326b18c020c5b362703a7d8f3dbbc748f8158",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee00285e_94ee1cca",
+        "filename": "plat/rockchip/common/include/plat_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-18T07:29:00Z",
+      "side": 1,
+      "message": "Ping, to patch author, please resolve, I believe we can proceed with merging then. Thanks.",
+      "parentUuid": "0af15492_57f7c230",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "732326b18c020c5b362703a7d8f3dbbc748f8158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
