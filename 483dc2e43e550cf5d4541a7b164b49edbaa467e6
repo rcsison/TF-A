@@ -50,6 +50,23 @@
       "message": "CI failures are unrelated.",
       "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d700ebd3_133f58bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-21T12:07:08Z",
+      "side": 1,
+      "message": "Hi @Omkar-Kulkarni,\ncould you share the build config which is causing the build failure here?\nWe currently dont see any issues in our CI-setup.\nSo good to know the useecase which you are using in your build setup.",
+      "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
