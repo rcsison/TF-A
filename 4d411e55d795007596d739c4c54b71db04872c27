@@ -181,6 +181,24 @@
       "parentUuid": "e9133d07_74b217ff",
       "revId": "4d411e55d795007596d739c4c54b71db04872c27",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4fe29e_3d76f70b",
+        "filename": "plat/intel/soc/common/aarch64/plat_helpers.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-21T17:14:31Z",
+      "side": 1,
+      "message": "resolved. \n\nBoyan, please help to review. Thanks.",
+      "parentUuid": "03ff6353_e6d28195",
+      "revId": "4d411e55d795007596d739c4c54b71db04872c27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
