@@ -635,7 +635,7 @@ ifneq (${ENABLE_RME},0)
 		endif
 	endif
 include services/std_svc/rmmd/rmmd.mk
-$(warning "RME is an experimental feature")
+$(info "RME is an experimental feature")
 endif
 
 ifeq (${CTX_INCLUDE_EL2_REGS}, 1)
