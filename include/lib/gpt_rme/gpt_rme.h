@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -218,6 +218,8 @@ int gpt_init_l0_tables(gpccr_pps_e pps,
  *   pgs		PGS value to use for table generation.
  *   l1_mem_base	Base address of memory used for L1 tables.
  *   l1_mem_size	Total size of memory available for L1 tables.
+ *   l1_bitlocks_base	Base address of memory for L1 tables bitlocks.
+ *   l1_bitlocks_size	Total size of memory available for L1 tables bitlocks.
  *   *pas_regions	Pointer to PAS regions structure array.
  *   pas_count		Total number of PAS regions.
  *
@@ -227,6 +229,8 @@ int gpt_init_l0_tables(gpccr_pps_e pps,
 int gpt_init_pas_l1_tables(gpccr_pgs_e pgs,
 			   uintptr_t l1_mem_base,
 			   size_t l1_mem_size,
+			   uintptr_t l1_bitlocks_base,
+			   size_t l1_bitlocks_size,
 			   pas_region_t *pas_regions,
 			   unsigned int pas_count);
 
@@ -238,10 +242,13 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs,
  * initialization from a previous stage. Granule protection checks must be
  * enabled already or this function will return an error.
  *
+ * Parameters
+ *   l1_bitlocks_base	Base address of memory for L1 tables bitlocks.
+ *
  * Return
  *   Negative Linux error code in the event of a failure, 0 for success.
  */
-int gpt_runtime_init(void);
+int gpt_runtime_init(uintptr_t l1_bitlocks_base);
 
 /*
  * Public API to enable granule protection checks once the tables have all been
