@@ -121,6 +121,24 @@
       "parentUuid": "0da04564_999550a5",
       "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e102a3e9_19b31b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-21T17:44:19Z",
+      "side": 1,
+      "message": "Yes. Now I see the failure. Thanks for sharing the build_config.",
+      "parentUuid": "30fd4cd1_43a16a5a",
+      "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
