@@ -124,15 +124,16 @@ Level 0 and Level 1 Tables
 
 The GPT initialization APIs require memory to be passed in for the tables to be
 constructed. The ``gpt_init_l0_tables`` API takes a memory address and size for
-building the level 0 tables and also memory for allocating the fine-grained bitlock
-data structure. The amount of memory needed for bitlock structure is controlled via
-``RME_GPT_BITLOCK_BLOCK`` config which defines the block size for each bit of the
-the bitlock.
+building the level 0 tables.
 
 The ``gpt_init_pas_l1_tables`` API takes an address and size for
 building the level 1 tables which are linked from level 0 descriptors. The
 tables should have PAS type ``GPT_GPI_ROOT`` and a typical system might place
-its level 0 table in SRAM and its level 1 table(s) in DRAM.
+its level 0 table in SRAM and its level 1 table(s) in DRAM. This API also takes
+the memory and size for allocating the fine-grained bitlock data structure.
+The amount of memory needed for bitlock structure is controlled via
+``RME_GPT_BITLOCK_BLOCK`` config which defines the block size in MB for each bit
+of the the bitlock.
 
 Granule Transition Service
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -156,7 +157,7 @@ Locking Scheme
 During Granule Transition access to L1 tables is controlled by a lock to ensure
 that no more than one CPU is allowed to make changes at any given time.
 The granularity of the lock is defined by ``RME_GPT_BITLOCK_BLOCK`` build option
-which defines the size of the memory block protected by one bit of ``bitlock``
+which defines the size of the memory block in MB protected by one bit of ``bitlock``
 structure. Setting this option to 0 chooses a single spinlock for all GPT L1
 table entries.
 
@@ -185,6 +186,8 @@ process.
 #. In systems that make use of the granule transition service, runtime
    firmware must call ``gpt_runtime_init`` to set up the data structures needed
    by the GTSI to find the tables and transition granules between PAS types.
+   The base address of memory for L1 tables bitlocks is provided to this function
+   as an argument.
 
 API Constraints
 ~~~~~~~~~~~~~~~
@@ -225,10 +228,12 @@ The L0 table memory has some constraints that must be taken into account.
   is greater. L0 table size is the total protected space (PPS) divided by the
   size of each L0 region (L0GPTSZ) multiplied by the size of each L0 descriptor
   (8 bytes). ((PPS / L0GPTSZ) * 8)
-* The L0 memory size must be greater than the table size and have enough space
-  to allocate array of ``bitlock`` structures at the end of L0 table if
-  required (``RME_GPT_BITLOCK_BLOCK`` is not 0).
 * The L0 memory must fall within a PAS of type GPT_GPI_ROOT.
+
+The L1 bitlocks memory constraints.
+
+* The L1 bitlocks memory size must have enough space to allocate array of
+  ``bitlock`` structures if required (``RME_GPT_BITLOCK_BLOCK`` is not 0).
 
 The L1 memory also has some constraints.
 
@@ -257,20 +262,19 @@ tables must be aligned to 4096 bytes.
 Sample calculation for bitlock array size
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Let PGS=GPCCR_PPS_256TB and RME_GPT_BITLOCK_BLOCK=1
+Let PGS=GPCCR_PPS_256TB and RME_GPT_BITLOCK_BLOCK=32
 
 The size of bit lock array in bits is the total protected space (PPS) divided
-by the size of memory block per bit. The size of memory block
-is ``RME_GPT_BITLOCK_BLOCK`` (number of 512MB blocks per bit) times
-512MB (0x20000000). This is then divided by the number of bits in ``bitlock``
-structure (8) to get the size of bit array in bytes.
+by the size of memory block per bit in MB. The size of memory block is
+``RME_GPT_BITLOCK_BLOCK`` * 32MB (0x2000000). This is then divided by the
+number of bits in ``bitlock`` structure (8) to get the size of bit array in bytes.
 
 In other words, we can find the total size of ``bitlock`` array
-in bytes with PPS / (RME_GPT_BITLOCK_BLOCK * 0x20000000 *  8).
+in bytes with PPS / (RME_GPT_BITLOCK_BLOCK * 0x2000000 * 8).
 
-Substitute values to get this: 0x1000000000000 / (1 * 0x20000000 * 8)
+Substitute values to get this: 0x1000000000000 / (1 * 0x2000000 * 8)
 
-And solve to get 0x10000 bytes.
+And solve to get 0x100000 bytes.
 
 Sample calculation for L1 table size and alignment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

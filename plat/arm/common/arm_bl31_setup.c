@@ -521,7 +521,7 @@ void __init arm_bl31_plat_arch_setup(void)
 	const mmap_region_t bl_regions[] = {
 		MAP_BL31_TOTAL,
 #if ENABLE_RME
-		ARM_MAP_L0_GPT_REGION,
+		ARM_MAP_GPT_REGION,
 #endif
 #if RECLAIM_INIT_CODE
 		MAP_BL_INIT_CODE,
@@ -558,7 +558,7 @@ void __init arm_bl31_plat_arch_setup(void)
 	 * stage, so there is no need to provide any PAS here. This function
 	 * sets up pointers to those tables.
 	 */
-	if (gpt_runtime_init() < 0) {
+	if (gpt_runtime_init(ARM_L1_GPT_BITLOCK_BASE) < 0) {
 		ERROR("gpt_runtime_init() failed!\n");
 		panic();
 	}

@@ -726,8 +726,6 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 
 		/* Update checksum */
 		checksum += base + size;
-
-		INFO("%lu: base 0x%lx size 0x%lx\n", i, base, size);
 	}
 
 	/* Checksum must be 0 */
