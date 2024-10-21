@@ -39,6 +39,30 @@
       },
       "revId": "4de09df7444447b5c3fed7e2dd0e178eae6a4f88",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89699a90_736aee3e",
+        "filename": "plat/intel/soc/common/socfpga_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-21T16:37:28Z",
+      "side": 1,
+      "message": "resolved.",
+      "parentUuid": "fc8cdfbc_7441f9f0",
+      "range": {
+        "startLine": 3,
+        "startChar": 22,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "4de09df7444447b5c3fed7e2dd0e178eae6a4f88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
