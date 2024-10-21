@@ -268,6 +268,8 @@ void arm_gpt_setup(void)
 	if (gpt_init_pas_l1_tables(arm_gpt_info->pgs,
 				   arm_gpt_info->l1_base,
 				   arm_gpt_info->l1_size,
+				   arm_gpt_info->l1_bitlocks_base,
+				   arm_gpt_info->l1_bitlocks_size,
 				   arm_gpt_info->pas_region_base,
 				   arm_gpt_info->pas_region_count) < 0) {
 		ERROR("gpt_init_pas_l1_tables() failed!\n");

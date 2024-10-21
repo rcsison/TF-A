@@ -39,8 +39,10 @@ typedef struct arm_gpt_info {
 	unsigned int pas_region_count;
 	uintptr_t l0_base;
 	uintptr_t l1_base;
+	uintptr_t l1_bitlocks_base;
 	size_t l0_size;
 	size_t l1_size;
+	size_t l1_bitlocks_size;
 	gpccr_pps_e pps;
 	gpccr_pgs_e pgs;
 } arm_gpt_info_t;
