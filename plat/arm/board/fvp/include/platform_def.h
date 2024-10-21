@@ -56,7 +56,7 @@
 #define PLAT_ARM_RMM_SIZE		(RMM_LIMIT - RMM_BASE)
 
 /* Protected Physical Address Size */
-#define PLAT_ARM_PPS			PPS_64GB
+#define PLAT_ARM_PPS			PPS_1TB
 #endif
 
 /*
@@ -407,6 +407,17 @@ FVP_TRUSTED_SRAM_SIZE == 512
 /* Mailbox base address */
 #define PLAT_ARM_TRUSTED_MAILBOX_BASE	ARM_TRUSTED_SRAM_BASE
 
+/* PCIe memory region 1 (Base Platform RevC only) */
+#define PLAT_ARM_PCI_MEM_1_BASE		(ULL(0x50000000))
+#define PLAT_ARM_PCI_MEM_1_SIZE		(SZ_256M) /* 256MB */
+
+/*
+ * PCIe memory region 2 (Base Platform RevC only)
+ * The full size of the second PCI memory region is 256GB
+ * but for now we only allocate the L1 GPTs for the first 3GB.
+ */
+#define PLAT_ARM_PCI_MEM_2_BASE		(ULL(0x4000000000))
+#define	PLAT_ARM_PCI_MEM_2_SIZE		(SZ_1G * 3U) /* 3GB */
 
 /* TrustZone controller related constants
  *
