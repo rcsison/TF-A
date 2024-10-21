@@ -34,6 +34,24 @@
       "parentUuid": "f7f49465_db5c537b",
       "revId": "8fa54607088314aa8e3db1da5649276f2544c75a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc20605d_f0b7a184",
+        "filename": "lib/cpus/aarch64/cortex_arcadia.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-21T06:33:37Z",
+      "side": 1,
+      "message": "I mean sure, although it would be trivial to do for this CPU and address the rest later (if ever).",
+      "parentUuid": "7c5eb712_5d647c49",
+      "revId": "8fa54607088314aa8e3db1da5649276f2544c75a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
