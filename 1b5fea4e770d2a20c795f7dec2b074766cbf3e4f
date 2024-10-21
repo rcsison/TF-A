@@ -33,6 +33,24 @@
       "message": "Please rebase",
       "revId": "1b5fea4e770d2a20c795f7dec2b074766cbf3e4f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1050ab_6c14b056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-21T17:14:55Z",
+      "side": 1,
+      "message": "rebase done.",
+      "parentUuid": "1c7d8e4c_af8076ba",
+      "revId": "1b5fea4e770d2a20c795f7dec2b074766cbf3e4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
