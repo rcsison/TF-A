@@ -85,6 +85,24 @@
       "parentUuid": "d700ebd3_133f58bd",
       "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da04564_999550a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-21T14:56:03Z",
+      "side": 1,
+      "message": "Hi,\nI introduced a simple test_config as you insisted and CI tested here.\n```\nBuild command line:\n\t make  CROSS_COMPILE\u003daarch64-none-elf- PLAT\u003dfvp ENABLE_RME\u003d1 EL3_EXCEPTION_HANDLING\u003d1 FVP_HW_CONFIG_DTS\u003dfdts/fvp-base-gicv3-psci-1t.dts  DEBUG\u003d1 V\u003d1 fiptool all\n\t \n```\nPatch here: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/32935/1/tf_config/fvp-rme\n\nCI tested here: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/86978/\t\n\nStill I dont see any build failure here. Please have a look and let me know, if I am missing anything here.",
+      "parentUuid": "c6aaa486_d8bb6f32",
+      "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
