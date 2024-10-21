@@ -19,7 +19,7 @@ struct hw_topology_t soc_topology;
 struct uart_serial_config_t uart_serial_config;
 struct cpu_timer_t cpu_timer;
 struct dram_layout_t dram_layout;
-struct pci_mem_layout_t pci_mem_layout;
+struct pci_props_t pci_props;
 
 /*
  * Each NS DRAM bank entry is 'reg' node property which is
@@ -28,8 +28,7 @@ struct pci_mem_layout_t pci_mem_layout;
 #define DRAM_ENTRY_SIZE		(4UL * sizeof(uint32_t))
 
 CASSERT(ARM_DRAM_NUM_BANKS == 2UL, ARM_DRAM_NUM_BANKS_mismatch);
-
-CASSERT(ARM_PCIE_NUM_REGIONS == 2UL, ARM_PCIE_NUM_REGIONS_mismatch);
+CASSERT(ARM_PCI_NUM_REGIONS == 2UL, ARM_PCI_NUM_REGIONS_mismatch);
 
 #define ILLEGAL_ADDR	ULL(~0)
 
@@ -357,18 +356,18 @@ int fconf_populate_dram_layout(uintptr_t config)
 
 /*
  * Each PCIe memory region entry is 'ranges' node property which is
- * an arbitrary number of (child-bus-address, parent-busaddress, length)
+ * an arbitrary number of (child-bus-address, parent-bus-address, length)
  * triplets. E.g. with
  * #address-cells = <3>
  * #size-cells = <2>
  * parent's #address-cells = <2>
  * each entry occupies 7 32-bit words.
  */
-int fconf_populate_pci_mem_layout(uintptr_t config)
+int fconf_populate_pci_props(uintptr_t config)
 {
-	int node, parent, len;
+	int node, parent, len, err;
 	int parent_ac, ac, sc, entry_len;
-	const uint32_t *ranges;
+	const uint32_t *reg, *ranges;
 
 	/* Necessary to work with libfdt APIs */
 	const void *hw_config_dtb = (const void *)config;
@@ -378,8 +377,25 @@ int fconf_populate_pci_mem_layout(uintptr_t config)
 					     "pci", sizeof("pci"));
 	if (node < 0) {
 		WARN("FCONF: Unable to locate 'pci' node\n");
-		pci_mem_layout.num_rgns = 0UL;
+		pci_props.ecam_base = 0UL;
+		pci_props.size = 0UL;
+		pci_props.num_iocoh_regions = 0UL;
+		/* Don't return error code if 'pci' node not found */
 		return 0;
+	}
+
+	reg = fdt_getprop(hw_config_dtb, node, "reg", &len);
+	if (reg == NULL) {
+		ERROR("FCONF failed to read 'reg' property\n");
+		return len;
+	}
+
+	err = fdt_get_reg_props_by_index(hw_config_dtb, node, 0,
+					 &pci_props.ecam_base,
+					 &pci_props.size);
+	if (err < 0) {
+		ERROR("FCONF: Failed to read 'reg' property of 'pci' node\n");
+		return err;
 	}
 
 	parent = fdt_parent_offset(hw_config_dtb, node);
@@ -405,18 +421,23 @@ int fconf_populate_pci_mem_layout(uintptr_t config)
 		return -FDT_ERR_BADVALUE;
 	}
 
-	pci_mem_layout.num_rgns = (uint64_t)(len / entry_len);
+	pci_props.num_iocoh_regions = (uint64_t)(len / entry_len);
 
-	for (unsigned int i = 0UL; i < (unsigned int)pci_mem_layout.num_rgns; i++) {
+	if (pci_props.num_iocoh_regions > ARM_PCI_NUM_REGIONS) {
+		WARN("FCONF: 'ranges' reports more memory regions than supported\n");
+		pci_props.num_iocoh_regions = ARM_PCI_NUM_REGIONS;
+	}
+
+	for (unsigned int i = 0U; i < (unsigned int)pci_props.num_iocoh_regions; i++) {
 		unsigned int cell = i * entry_len + ac;
 
-		/* Read CPU address space */
-		pci_mem_layout.mem_rgn[i].base =
-				fdt_read_prop_cells(&ranges[cell], ac);
+		/* Read CPU address (parent-bus-address) space */
+		pci_props.iocoh_regions[i].base =
+			fdt_read_prop_cells(&ranges[cell], ac);
 
-		/* Read CPU address space */
-		pci_mem_layout.mem_rgn[i].size =
-				fdt_read_prop_cells(&ranges[cell + parent_ac], sc);
+		/* Read CPU address size */
+		pci_props.iocoh_regions[i].size =
+			fdt_read_prop_cells(&ranges[cell + parent_ac], sc);
 	}
 
 	return 0;
@@ -427,4 +448,4 @@ FCONF_REGISTER_POPULATOR(HW_CONFIG, topology, fconf_populate_topology);
 FCONF_REGISTER_POPULATOR(HW_CONFIG, uart_config, fconf_populate_uart_config);
 FCONF_REGISTER_POPULATOR(HW_CONFIG, cpu_timer, fconf_populate_cpu_timer);
 FCONF_REGISTER_POPULATOR(HW_CONFIG, dram_layout, fconf_populate_dram_layout);
-FCONF_REGISTER_POPULATOR(HW_CONFIG, pci_mem_layout, fconf_populate_pci_mem_layout);
+FCONF_REGISTER_POPULATOR(HW_CONFIG, pci_props, fconf_populate_pci_props);
