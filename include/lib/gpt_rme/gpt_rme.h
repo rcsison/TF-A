@@ -8,12 +8,30 @@
 #define GPT_RME_H
 
 #include <stdint.h>
-
-#include <arch.h>
+#include <lib/spinlock.h>
 
 /******************************************************************************/
 /* GPT helper macros and definitions                                          */
 /******************************************************************************/
+
+#if (RME_GPT_BITLOCK_BLOCK != 0)
+#define LOCK_SIZE	sizeof(((bitlock_t *)NULL)->lock)
+#define LOCK_TYPE	typeof(((bitlock_t *)NULL)->lock)
+#define LOCK_BITS	(LOCK_SIZE * UL(8))
+
+CASSERT((UL(1) == LOCK_SIZE), assert_bitlock_type_not_uint8_t);
+
+/*
+ * Number of bitlock_t entries in bitlocks array for the protected address space
+ * with RME_GPT_BITLOCK_BLOCK * 512MB per bitlock.
+ */
+#if (PLAT_ARM_PPS > (RME_GPT_BITLOCK_BLOCK * SZ_512M * UL(8)))
+#define BITLOCKS_NUM	(PLAT_ARM_PPS) /	\
+			(RME_GPT_BITLOCK_BLOCK * SZ_512M * UL(8))
+#else
+#define BITLOCKS_NUM	U(1)
+#endif
+#endif /* RME_GPT_BITLOCK_BLOCK */
 
 /*
  * Structure for specifying a mapping range and it's properties. This should not
@@ -171,22 +189,14 @@ typedef enum {
 #define GPCCR_PPS_MASK		U(0x7)
 #define SET_GPCCR_PPS(x)	(((x) & GPCCR_PPS_MASK) << GPCCR_PPS_SHIFT)
 
-#define	PPS_4GB			U(0)
-#define PPS_64GB		U(1)
-#define	PPS_1TB			U(2)
-#define	PPS_4TB			U(3)
-#define	PPS_16TB		U(4)
-#define	PPS_256TB		U(5)
-#define	PPS_4PB			U(6)
-
 typedef enum {
-	GPCCR_PPS_4GB	= PPS_4GB,
-	GPCCR_PPS_64GB	= PPS_64GB,
-	GPCCR_PPS_1TB	= PPS_1TB,
-	GPCCR_PPS_4TB	= PPS_4TB,
-	GPCCR_PPS_16TB	= PPS_16TB,
-	GPCCR_PPS_256TB	= PPS_256TB,
-	GPCCR_PPS_4PB	= PPS_4PB
+	GPCCR_PPS_4GB		= U(0x0),
+	GPCCR_PPS_64GB		= U(0x1),
+	GPCCR_PPS_1TB		= U(0x2),
+	GPCCR_PPS_4TB		= U(0x3),
+	GPCCR_PPS_16TB		= U(0x4),
+	GPCCR_PPS_256TB		= U(0x5),
+	GPCCR_PPS_4PB		= U(0x6)
 } gpccr_pps_e;
 
 /* Base Address for the GPT bit definitions */
@@ -246,10 +256,14 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs,
  * initialization from a previous stage. Granule protection checks must be
  * enabled already or this function will return an error.
  *
+ * Parameters
+ *   l1_bitlocks_base	Base address of memory for L1 tables bitlocks.
+ *   l1_bitlocks_size	Total size of memory available for L1 tables bitlocks.
+ *
  * Return
  *   Negative Linux error code in the event of a failure, 0 for success.
  */
-int gpt_runtime_init(void);
+int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size);
 
 /*
  * Public API to enable granule protection checks once the tables have all been

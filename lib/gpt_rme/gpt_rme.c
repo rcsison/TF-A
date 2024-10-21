@@ -12,13 +12,12 @@
 
 #include <arch.h>
 #include <arch_features.h>
-#include <arch_helpers.h>
 #include <common/debug.h>
-#include "gpt_rme_private.h"
 #include <lib/gpt_rme/gpt_rme.h>
 #include <lib/smccc.h>
-#include <lib/spinlock.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
+
+#include "gpt_rme_private.h"
 
 #if !ENABLE_RME
 #error "ENABLE_RME must be enabled to use the GPT library"
@@ -143,10 +142,9 @@ static spinlock_t gpt_lock;
 #define GPT_LOCK	spin_lock(&gpt_lock)
 #define GPT_UNLOCK	spin_unlock(&gpt_lock)
 #else
-/*
- * Bitlocks array
- */
-static bitlock_t gpt_bitlock[BITLOCKS_NUM];
+
+/* Base address of bitlocks array */
+static bitlock_t *gpt_bitlock;
 
 /*
  * Access to a block of memory is controlled by a bitlock.
@@ -1252,10 +1250,14 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs, uintptr_t l1_mem_base,
  * initialization from a previous stage. Granule protection checks must be
  * enabled already or this function will return an error.
  *
+ * Parameters
+ *   l1_bitlocks_base	Base address of memory for L1 tables bitlocks.
+ *   l1_bitlocks_size	Total size of memory available for L1 tables bitlocks.
+ *
  * Return
  *   Negative Linux error code in the event of a failure, 0 for success.
  */
-int gpt_runtime_init(void)
+int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size)
 {
 	u_register_t reg;
 	__unused size_t locks_size;
@@ -1305,12 +1307,14 @@ int gpt_runtime_init(void)
 	if (locks_size < LOCK_SIZE) {
 		locks_size = LOCK_SIZE;
 	/* Check bitlocks array size */
-	} else if (locks_size > (BITLOCKS_NUM * LOCK_SIZE)) {
+	} else if (locks_size > l1_bitlocks_size) {
 		ERROR("GPT: Inadequate GPT bitlocks memory\n");
 		ERROR("      Expected 0x%lx bytes, got 0x%lx\n",
-			locks_size, BITLOCKS_NUM * LOCK_SIZE);
+			locks_size, l1_bitlocks_size);
 		return -ENOMEM;
 	}
+
+	gpt_bitlock = (bitlock_t *)l1_bitlocks_base;
 
 	/* Initialise GPT bitlocks */
 	(void)memset((void *)gpt_bitlock, 0, locks_size);
@@ -1325,8 +1329,8 @@ int gpt_runtime_init(void)
 	VERBOSE("  L0GPTSZ/S: 0x%x/%u\n", GPT_L0GPTSZ, GPT_S_VAL);
 	VERBOSE("  L0 base:   0x%"PRIxPTR"\n", gpt_config.plat_gpt_l0_base);
 #if (RME_GPT_BITLOCK_BLOCK != 0)
-	VERBOSE("  Bitlocks:  0x%"PRIxPTR"/0x%lx\n",
-				(uintptr_t)gpt_bitlock, BITLOCKS_NUM * LOCK_SIZE);
+	VERBOSE("  Bitlocks:  0x%"PRIxPTR"/0x%lx\n", (uintptr_t)gpt_bitlock,
+					locks_size);
 #endif
 	return 0;
 }

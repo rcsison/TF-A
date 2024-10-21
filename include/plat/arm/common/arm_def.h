@@ -10,6 +10,7 @@
 #include <common/interrupt_props.h>
 #include <common/tbbr/tbbr_img_def.h>
 #include <drivers/arm/gic_common.h>
+#include <lib/cassert.h>
 #include <lib/utils_def.h>
 #include <lib/xlat_tables/xlat_tables_defs.h>
 #include <plat/arm/board/common/rotpk/rotpk_def.h>
@@ -55,13 +56,13 @@
 
 /* Store level 0 GPT at the start of Trusted SRAM */
 #ifdef PLAT_ARM_TRUSTED_SRAM_BASE
-#define ARM_L0_GPT_BASE		PLAT_ARM_TRUSTED_SRAM_BASE
+#define ARM_L0_GPT_BASE			PLAT_ARM_TRUSTED_SRAM_BASE
 #else
-#define ARM_L0_GPT_BASE		UL(0x04000000)
+#define ARM_L0_GPT_BASE			UL(0x04000000)
 #endif /* PLAT_ARM_TRUSTED_SRAM_BASE */
 
 #if ENABLE_RME
-#define ARM_L0_GPT_SIZE			SZ_4K
+#define ARM_L0_GPT_SIZE			UL(0x00002000)	/* 8 KB */
 #ifndef __ASSEMBLER__
 /*
  * The level 0 GPT is aligned in memory to the greater of:
@@ -79,7 +80,7 @@ CASSERT((ARM_L0_GPT_BASE & (ARM_L0_GPT_SIZE - UL(1))) == UL(0),
 #define ARM_TRUSTED_SRAM_SIZE		(PLAT_ARM_TRUSTED_SRAM_SIZE - ARM_L0_GPT_SIZE)
 
 #define ARM_SHARED_RAM_BASE		ARM_TRUSTED_SRAM_BASE
-#define ARM_SHARED_RAM_SIZE		SZ_4K			/* 4KB */
+#define ARM_SHARED_RAM_SIZE		UL(0x00001000)	/* 4 KB */
 
 /* The remaining Trusted SRAM is used to load the BL images */
 #define ARM_BL_RAM_BASE			(ARM_SHARED_RAM_BASE +	\

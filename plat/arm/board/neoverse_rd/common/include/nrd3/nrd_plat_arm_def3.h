@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -508,9 +508,6 @@
 					ARM_L0_GPT_SIZE
 
 #define ARM_L0_GPT_LIMIT		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
-
-/* Protected Physical Address Size */
-#define PLAT_ARM_PPS			PPS_256TB
 
 /*******************************************************************************
  * Arm shared RAM specifics

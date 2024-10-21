@@ -182,6 +182,10 @@ process.
 #. In systems that make use of the granule transition service, runtime
    firmware must call ``gpt_runtime_init`` to set up the data structures needed
    by the GTSI to find the tables and transition granules between PAS types.
+   The base address of bitlocks array and its size are provided to this function
+   as arguments. These parameters are not used in case of a single spinlock for
+   all GPT L1 table entries(``RME_GPT_BITLOCK_BLOCK`` is 0) and are passed as zero
+   values.
 
 API Constraints
 ~~~~~~~~~~~~~~~
@@ -239,9 +243,9 @@ The GPT bitlocks array.
   The amount of memory needed for ``gpt_bitlock`` array is controlled via
   ``RME_GPT_BITLOCK_BLOCK`` which defines the block size for each bit of the
   bitlock and the platform's ``PLAT_ARM_PPS`` macro which specifies the size
-  of protected physical address space PPS.
-  ``PLAT_ARM_PPS`` takes values of PPS_4GB, PPS_64GB, PPS_1TB, PPS_4TB, PPS_16TB,
-  PPS_256TB and PPS_4PB defined in include\lib\gpt_rme\gpt_rme.h.
+  of protected physical address space PPS in bytes.
+  ``PLAT_ARM_PPS`` macro is defined in ``platform_def.h`` and takes values of
+  4GB, 64GB, 1TB, 4TB, 16TB, 256TB and 4PB supported by architecture.
 
 If an invalid combination of parameters is supplied, the APIs will print an
 error message and return a negative value. The return values of APIs should be
