@@ -33,7 +33,9 @@ static pas_region_t pas_regions[] = {
 #ifdef ARM_PAS_GPTS
 	ARM_PAS_GPTS,
 #endif
-	ARM_PAS_KERNEL_1
+	ARM_PAS_KERNEL_1,
+	ARM_PAS_PCI_MEM_1,
+	ARM_PAS_PCI_MEM_2
 };
 
 static const arm_gpt_info_t arm_gpt_info = {
@@ -43,7 +45,7 @@ static const arm_gpt_info_t arm_gpt_info = {
 	.l1_base = (uintptr_t)ARM_L1_GPT_BASE,
 	.l0_size = (size_t)ARM_L0_GPT_SIZE,
 	.l1_size = (size_t)ARM_L1_GPT_SIZE,
-	.pps = GPCCR_PPS_64GB,
+	.pps = GPCCR_PPS_1TB,
 	.pgs = GPCCR_PGS_4K
 };
 #endif

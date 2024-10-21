@@ -509,6 +509,13 @@
 
 #define ARM_L0_GPT_LIMIT		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
 
+#if (RME_GPT_BITLOCK_BLOCK == 0)
+#define ARM_GPT_BITLOCK_BASE		UL(0)
+#define ARM_GPT_BITLOCK_SIZE		UL(0)
+#else
+#error "ARM_GPT_BITLOCK_BASE and ARM_GPT_BITLOCK_SIZE not defined"
+#endif
+
 /*******************************************************************************
  * Arm shared RAM specifics
  ******************************************************************************/
@@ -737,7 +744,7 @@
 			V2M_FLASH0_SIZE,				\
 			MT_RO_DATA | EL3_PAS)
 
-#define ARM_MAP_L0_GPT_REGION						\
+#define ARM_MAP_GPT_REGION						\
 		MAP_REGION_FLAT(					\
 			ARM_L0_GPT_BASE,				\
 			ARM_L0_GPT_SIZE,				\
