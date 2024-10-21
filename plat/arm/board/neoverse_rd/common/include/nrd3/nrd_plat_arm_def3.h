@@ -737,7 +737,7 @@
 			V2M_FLASH0_SIZE,				\
 			MT_RO_DATA | EL3_PAS)
 
-#define ARM_MAP_L0_GPT_REGION						\
+#define ARM_MAP_GPT_REGION						\
 		MAP_REGION_FLAT(					\
 			ARM_L0_GPT_BASE,				\
 			ARM_L0_GPT_SIZE,				\

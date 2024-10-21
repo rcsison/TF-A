@@ -522,7 +522,7 @@ void __init arm_bl31_plat_arch_setup(void)
 	const mmap_region_t bl_regions[] = {
 		MAP_BL31_TOTAL,
 #if ENABLE_RME
-		ARM_MAP_L0_GPT_REGION,
+		ARM_MAP_GPT_REGION,
 #endif
 #if RECLAIM_INIT_CODE
 		MAP_BL_INIT_CODE,
@@ -553,13 +553,19 @@ void __init arm_bl31_plat_arch_setup(void)
 	/* Initialise and enable granule protection after MMU. */
 	arm_gpt_setup();
 #endif /* RESET_TO_BL31 */
+
 	/*
 	 * Initialise Granule Protection library and enable GPC for the primary
 	 * processor. The tables have already been initialized by a previous BL
 	 * stage, so there is no need to provide any PAS here. This function
 	 * sets up pointers to those tables.
 	 */
-	if (gpt_runtime_init() < 0) {
+#if defined(ARM_L1_GPT_BITLOCK_BASE) && defined(ARM_L1_GPT_BITLOCK_SIZE)
+	if (gpt_runtime_init(ARM_L1_GPT_BITLOCK_BASE,
+				ARM_L1_GPT_BITLOCK_SIZE) < 0) {
+#else
+	if (gpt_runtime_init(0UL, 0UL) < 0) {
+#endif
 		ERROR("gpt_runtime_init() failed!\n");
 		panic();
 	}

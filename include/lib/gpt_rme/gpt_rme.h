@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -238,10 +238,17 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs,
  * initialization from a previous stage. Granule protection checks must be
  * enabled already or this function will return an error.
  *
+ * Parameters
+ *   l1_bitlocks_base	Base address of memory for L1 tables bitlocks,
+ *			or 0 to allocate bitlocks at the end of L0 table
+ *			(PPS <= 64GB only). This parameter is not used with
+ *			RME_GPT_BITLOCK_BLOCK set to 0.
+ *   l1_bitlocks_size	Total size of memory available for L1 tables bitlocks,
+ *			when l1_bitlocks_base parameter is used and not 0.
  * Return
  *   Negative Linux error code in the event of a failure, 0 for success.
  */
-int gpt_runtime_init(void);
+int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size);
 
 /*
  * Public API to enable granule protection checks once the tables have all been
