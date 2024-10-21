@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cdb458_ccc6f2fc",
+        "filename": "plat/intel/soc/agilex/include/socfpga_plat_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-21T15:30:49Z",
+      "side": 1,
+      "message": "resolved.",
+      "parentUuid": "44bad608_46b4bbf3",
+      "range": {
+        "startLine": 3,
+        "startChar": 22,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "c25314411f22603207abd9e82028ec33aee93eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36756613_a9838fff",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-16T21:42:14Z",
       "side": 1,
       "message": "2024?",
+      "range": {
+        "startLine": 3,
+        "startChar": 22,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "c25314411f22603207abd9e82028ec33aee93eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeac498e_4233f882",
+        "filename": "plat/intel/soc/common/include/platform_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-21T15:30:49Z",
+      "side": 1,
+      "message": "resolved.",
+      "parentUuid": "36756613_a9838fff",
       "range": {
         "startLine": 3,
         "startChar": 22,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f75120d_eb8c1e09",
+        "filename": "plat/intel/soc/n5x/include/socfpga_plat_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-21T15:30:49Z",
+      "side": 1,
+      "message": "resolved.",
+      "parentUuid": "99bdc7bd_46229301",
+      "range": {
+        "startLine": 3,
+        "startChar": 22,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "c25314411f22603207abd9e82028ec33aee93eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87915b70_15905cd8",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-16T21:42:14Z",
       "side": 1,
       "message": "2024?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "c25314411f22603207abd9e82028ec33aee93eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8eed19_47d1201f",
+        "filename": "plat/intel/soc/stratix10/include/socfpga_plat_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-21T15:30:49Z",
+      "side": 1,
+      "message": "resolved.",
+      "parentUuid": "87915b70_15905cd8",
       "range": {
         "startLine": 2,
         "startChar": 22,
