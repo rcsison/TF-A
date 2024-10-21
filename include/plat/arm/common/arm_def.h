@@ -10,6 +10,7 @@
 #include <common/interrupt_props.h>
 #include <common/tbbr/tbbr_img_def.h>
 #include <drivers/arm/gic_common.h>
+#include <lib/cassert.h>
 #include <lib/utils_def.h>
 #include <lib/xlat_tables/xlat_tables_defs.h>
 #include <plat/arm/board/common/rotpk/rotpk_def.h>
@@ -246,6 +247,18 @@ MEASURED_BOOT
 /* Number of DRAM banks */
 #define ARM_DRAM_NUM_BANKS		2UL
 
+/* PCIe memory region 1 (Base Platform RevC only) */
+#define ARM_PCI_MEM_1_BASE		(ULL(0x50000000))
+#define ARM_PCI_MEM_1_SIZE		(SZ_256M) /* 256MB */
+
+/*
+ * PCIe memory region 2 (Base Platform RevC only)
+ * The full size of the second PCI memory region is 256GB
+ * but for now we only allocate the L1 GPTs for the first 3GB.
+ */
+#define ARM_PCI_MEM_2_BASE		(ULL(0x4000000000))
+#define	ARM_PCI_MEM_2_SIZE		(SZ_1G * 3) /* 3GB */
+
 /* Number of PCIe memory regions */
 #define ARM_PCIE_NUM_REGIONS		2UL
 
@@ -426,11 +439,11 @@ MEASURED_BOOT
 #endif
 
 /*
- * Map L0_GPT with read and write permissions
+ * Map L1 bitlocks and L0 GPT with read and write permissions
  */
 #if ENABLE_RME
-#define ARM_MAP_L0_GPT_REGION		MAP_REGION_FLAT(ARM_L0_GPT_BASE,	\
-						ARM_L0_GPT_SIZE,		\
+#define ARM_MAP_GPT_REGION		MAP_REGION_FLAT(ARM_GPT_BASE,	\
+						ARM_GPT_SIZE,		\
 						MT_MEMORY | MT_RW | MT_ROOT)
 #endif
 
@@ -545,15 +558,40 @@ MEASURED_BOOT
 
 #if ENABLE_RME
 /*
- * Store the L0 GPT on Trusted SRAM next to firmware
- * configuration memory, 4KB aligned.
+ * Store the L1 GPT bitlocks on Trusted SRAM next to firmware
+ * configuration memory.
  */
-#define ARM_L0_GPT_SIZE			(PAGE_SIZE)
-#define ARM_L0_GPT_BASE			(ARM_FW_CONFIGS_LIMIT)
+#define ARM_L1_GPT_BITLOCK_BASE		ARM_FW_CONFIGS_LIMIT
+#define ARM_L1_GPT_BITLOCK_SIZE		PAGE_SIZE
+#define ARM_L1_GPT_BITLOCK_LIMIT	(ARM_L1_GPT_BITLOCK_BASE + ARM_L1_GPT_BITLOCK_SIZE)
+
+/*
+ * Store the L0 GPT on Trusted SRAM next to the L1 GPT bitlocks, 8KB aligned.
+ */
+#define ARM_L0_GPT_BASE			ARM_L1_GPT_BITLOCK_LIMIT
+#define ARM_L0_GPT_SIZE			(PAGE_SIZE * 2)
 #define ARM_L0_GPT_LIMIT		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
-#else
-#define ARM_L0_GPT_SIZE			U(0)
+
+#ifndef __ASSEMBLER__
+/* L0 table greater than 4KB must be naturally aligned */
+CASSERT((ARM_L0_GPT_BASE & (ARM_L0_GPT_SIZE - UL(1))) == UL(0),
+		assert_l0_gpt_base_not_aligned);
 #endif
+
+/* Base address and total size of L1 GPT bitlocks and L0 GPT for mapping */
+#if (RME_GPT_BITLOCK_BLOCK != 0)
+#define ARM_GPT_BASE			ARM_L1_GPT_BITLOCK_BASE
+#define ARM_GPT_SIZE			(ARM_L1_GPT_BITLOCK_SIZE + ARM_L0_GPT_SIZE)
+#else
+#define ARM_GPT_BASE			ARM_L0_GPT_BASE
+#define ARM_GPT_SIZE			ARM_L0_GPT_SIZE
+#endif
+
+/* Total space reserved */
+#define ARM_GPT_SPACE			(ARM_L1_GPT_BITLOCK_SIZE + ARM_L0_GPT_SIZE)
+#else
+#define ARM_GPT_SPACE			U(0)
+#endif /* ENABLE_RME */
 
 /*******************************************************************************
  * BL1 specific defines.
