@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db699631_a1cb4a48",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-10-21T09:37:31Z",
+      "side": 1,
+      "message": "Tabs at the beginning of the line might cause errors when building the documentation. Please give it a try.",
+      "range": {
+        "startLine": 924,
+        "startChar": 1,
+        "endLine": 930,
+        "endChar": 53
+      },
+      "revId": "01ba63ce308767bb7c8efb99d70639fce9364b50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
