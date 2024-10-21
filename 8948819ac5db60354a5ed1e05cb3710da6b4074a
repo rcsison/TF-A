@@ -141,6 +141,30 @@
       },
       "revId": "8948819ac5db60354a5ed1e05cb3710da6b4074a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125b7a60_47e0d0f5",
+        "filename": "plat/st/stm32mp2/bl31_plat_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2024-10-21T14:07:42Z",
+      "side": 1,
+      "message": "function moved to a new patch",
+      "parentUuid": "a1774bc1_b59cd5d8",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "8948819ac5db60354a5ed1e05cb3710da6b4074a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
