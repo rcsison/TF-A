@@ -139,6 +139,24 @@
       "parentUuid": "30fd4cd1_43a16a5a",
       "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98913929_fb090630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-10-21T17:53:39Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/job/tf-a-builder/4391518/console",
+      "parentUuid": "e102a3e9_19b31b72",
+      "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
