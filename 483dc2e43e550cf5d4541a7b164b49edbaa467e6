@@ -67,6 +67,24 @@
       "message": "Hi @Omkar-Kulkarni,\ncould you share the build config which is causing the build failure here?\nWe currently dont see any issues in our CI-setup.\nSo good to know the useecase which you are using in your build setup.",
       "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6aaa486_d8bb6f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000510
+      },
+      "writtenOn": "2024-10-21T14:19:31Z",
+      "side": 1,
+      "message": "Hi @jayanthchidanand-arm, \nThis build issue is essentially seen on an RME enabled platform. Could you please add build option \"EL3_EXCEPTION_HANDLING\u003d1\"to any rme based build config and trigger CI?",
+      "parentUuid": "d700ebd3_133f58bd",
+      "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
