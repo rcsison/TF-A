@@ -237,6 +237,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9414be48_187ea71b",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1001416
+      },
+      "writtenOn": "2024-10-21T10:33:17Z",
+      "side": 1,
+      "message": "The word \"signing\" used twice in the sentence. Are we signing the \"token-signing-requests\"?\nif not, replace with: \nNumeric value to enable support for signing requests for realm attestation in EL3.",
+      "range": {
+        "startLine": 1321,
+        "startChar": 71,
+        "endLine": 1322,
+        "endChar": 43
+      },
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15dfa8f_2660773e",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1001416
+      },
+      "writtenOn": "2024-10-21T10:33:17Z",
+      "side": 1,
+      "message": "Hard to understand. Which wording would make it more clear?\n- signing requests\n- sign requests \n- requests to be signed(more suitable in case we are signing the \"sign requests\"*)\n\n[*] -- Is EL3 signing attestation-token upon a request, or \n....... is EL3 signing the sign-request upon a request?",
+      "range": {
+        "startLine": 1324,
+        "startChar": 48,
+        "endLine": 1324,
+        "endChar": 68
+      },
+      "revId": "a9c790aa74086a06bd9cc831775b8b2af368c7e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e40adc_c3c6d16f",
         "filename": "docs/porting-guide.rst",
         "patchSetId": 1
