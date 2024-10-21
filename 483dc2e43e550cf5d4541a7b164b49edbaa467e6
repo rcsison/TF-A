@@ -103,6 +103,24 @@
       "parentUuid": "c6aaa486_d8bb6f32",
       "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fd4cd1_43a16a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000510
+      },
+      "writtenOn": "2024-10-21T17:37:31Z",
+      "side": 1,
+      "message": "You can try with below diff it, this build error can be observed\n\ndiff --git a/tf_config/fvp-rme b/tf_config/fvp-rme\nindex da2e805f..dea29e9c 100644\n--- a/tf_config/fvp-rme\n+++ b/tf_config/fvp-rme\n@@ -1,4 +1,6 @@\n CROSS_COMPILE\u003daarch64-none-elf-\n PLAT\u003dfvp\n ENABLE_RME\u003d1\n+BRANCH_PROTECTION\u003d1\n+EL3_EXCEPTION_HANDLING\u003d1\n FVP_HW_CONFIG_DTS\u003dfdts/fvp-base-gicv3-psci-1t.dts",
+      "parentUuid": "0da04564_999550a5",
+      "revId": "483dc2e43e550cf5d4541a7b164b49edbaa467e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
