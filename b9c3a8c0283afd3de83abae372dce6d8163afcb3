@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212cb8a3_97e37f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-22T21:19:57Z",
+      "side": 1,
+      "message": "Based on CI+2 job https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2601/\n\nTC2 failures are not related to the patch as same failure exists on ci-main job for today https://ci.trustedfirmware.org/job/tf-a-main/1391/",
+      "revId": "b9c3a8c0283afd3de83abae372dce6d8163afcb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "5facf14e_0184b736",
       "revId": "7359cb0b5b850911d4d2134b170f93fbfaaec553",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c832d00_1b61538a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-22T21:19:57Z",
+      "side": 1,
+      "message": "\u003etf-a seems to do it by MPIDR_EL1.MT: if it\u0027s set -\u003e use 3 level affinities, if not, use the \"old\" 2 level. That should work here too perhaps?\n\nyes that works thanks.",
+      "parentUuid": "cdf29f91_8150cded",
+      "revId": "7359cb0b5b850911d4d2134b170f93fbfaaec553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
