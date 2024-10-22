@@ -33,6 +33,24 @@
       "message": "`MTK_TRNG_MAX_ROUND \u003d 4` is not enough here. My steelix device needs 5-7 iterations.\n\nUnlike `plat_trng_write`, where the loop is just a safety mechanism, the loop here is a busy waiting loop. Therefore, using timeout (instead of retry count) makes better sense to me. I\u0027d suggest we modify the function name to reflect the difference between `plat_trng_read` and `plat_trng_write`:\n\n```\n// rename plat_trng_read to plat_trng_wait\nstatic int plat_trng_wait(uint32_t reg, uint32_t expected_value,\n                          uint32_t timeout_us)\n{\n    ...\n}\n```",
       "revId": "c05d7029b970f499f5b3176acfc5a9629e8763fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c08a752_16662585",
+        "filename": "plat/mediatek/drivers/rng/mt8186/rng_plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2024-10-22T15:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b5c699_257625b9",
+      "revId": "c05d7029b970f499f5b3176acfc5a9629e8763fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
