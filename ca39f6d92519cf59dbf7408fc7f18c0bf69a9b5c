@@ -16,6 +16,24 @@
       "message": "Can you please check this again, this is still not right (now for both cases).",
       "revId": "ca39f6d92519cf59dbf7408fc7f18c0bf69a9b5c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa76753_f69a7038",
+        "filename": "plat/arm/common/arm_common.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-22T01:39:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "291afd30_0c29832c",
+      "revId": "ca39f6d92519cf59dbf7408fc7f18c0bf69a9b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
