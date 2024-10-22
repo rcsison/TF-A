@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efcc0b4_0f50c06e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-22T14:50:14Z",
+      "side": 1,
+      "message": "Can you use GENMASK_64 explicitly to avoid the 32-bit build error?",
+      "revId": "22469f1166151609abb05db4cd5e103d63f1c247",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
