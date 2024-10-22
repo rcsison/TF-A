@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11682b7c_ec80122c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-22T18:59:27Z",
+      "side": 1,
+      "message": "Based on earlier ci+2 https://ci.trustedfirmware.org/job/tf-a-lts2.8-gerrit-tforg-l2/166/\nStatic failure can ignored its due to the addition of new file errata_common.c\n(this file would get covered for any FVP build)\n\nThe spm-cactus failure is addressed with https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/31729\n\nNow resubmitting this failure with the patch-fix the spm-cactus test passes now.\nhttps://ci.trustedfirmware.org/job/tf-a-lts2.8-ci-gateway/6557/",
+      "revId": "99cf993d25175ed1c8af977276f0dd00236164ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
