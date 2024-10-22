@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a7650c_9fbd756e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-22T18:43:45Z",
+      "side": 1,
+      "message": "Based on:\nhttps://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2600/\n\ntc2 failure from above CI+2 is not related to the change as similar failure exist from last ci-main job and can be ignored - https://ci.trustedfirmware.org/job/tf-a-main/1391/",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
