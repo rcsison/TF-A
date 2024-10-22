@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6de15ce_aadc55cd",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_setup.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-22T12:20:10Z",
+      "side": 1,
+      "message": "Right. It\u0027s enough to set here. Thanks.",
+      "parentUuid": "6d6e2504_ce05daf4",
+      "range": {
+        "startLine": 318,
+        "startChar": 3,
+        "endLine": 318,
+        "endChar": 75
+      },
+      "revId": "cb432d950d3ee87dbfaa23cb105b097abe858d4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c2ba7a6_fa8ae20c",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c31a498_c5c3eeb2",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_setup.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-22T12:20:10Z",
+      "side": 1,
+      "message": "\u003e This is problematic if the next firmware stage is supposed to extend the Hob list in place. In this case, the stage will write past the end of the transfer entry, potentially corrupting other entries.\n\nActually, I don\u0027t understand why next firmware stage tries to extend transfer list?\nThis transfer list to boot the \"Secure EL-0\" partition.\nWhy do you think \"Secure EL-0\" extends boot information passed firmware??\nIf that\u0027s possible, StandaloneMm doesn\u0027t need to move creation Hob to TF-A.",
+      "parentUuid": "2c2ba7a6_fa8ae20c",
+      "revId": "cb432d950d3ee87dbfaa23cb105b097abe858d4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c15d209_87c32865",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-10-22T09:42:17Z",
       "side": 1,
       "message": "To streamline this function, could we initialize the transfer list at the top of the function? This way, the general-purpose registers can be set via cm_setup_context [1].\n\n[1] https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/30477/13/services/std_svc/spm/spm_mm/spm_mm_setup.c#185",
+      "revId": "cb432d950d3ee87dbfaa23cb105b097abe858d4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23e9cae_8d30a082",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_setup.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-10-22T12:20:10Z",
+      "side": 1,
+      "message": "Frankly speaking, I don\u0027t want because It makes more #ifdef block...",
+      "parentUuid": "5c15d209_87c32865",
       "revId": "cb432d950d3ee87dbfaa23cb105b097abe858d4d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
