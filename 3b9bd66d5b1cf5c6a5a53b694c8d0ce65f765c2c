@@ -16,6 +16,24 @@
       "message": "This list of github links is sorted alphabetically. This should then be at line 1060.",
       "revId": "3b9bd66d5b1cf5c6a5a53b694c8d0ce65f765c2c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470ca9cf_8cdd8921",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-22T07:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6294a516_bf85507f",
+      "revId": "3b9bd66d5b1cf5c6a5a53b694c8d0ce65f765c2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
