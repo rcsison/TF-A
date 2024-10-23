@@ -16,6 +16,24 @@
       "message": "TF-A TFTF tests passed on FVP_Base_Cortex-A720AE FVP.",
       "revId": "8118078b71583e01a486da01f1bf369b4fde3c59",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d5f7b6_343b76f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-23T08:26:30Z",
+      "side": 1,
+      "message": "Hi David, if you have draft changes for running TFTF on this model, can you please start upstreaming them? As it stands we\u0027re going to merge untested cpu lib. code, it will be good to have a CI run in the mid term. Thanks.",
+      "parentUuid": "858d5fcb_1bc12e37",
+      "revId": "8118078b71583e01a486da01f1bf369b4fde3c59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
