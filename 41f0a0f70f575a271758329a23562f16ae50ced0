@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2027611_3fde6c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-23T15:56:04Z",
+      "side": 1,
+      "message": "Minor comments.",
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7126ee16_440afbdc",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-23T15:56:04Z",
+      "side": 1,
+      "message": "nit: Could highlight that this is an optional command\nPerhaps :\n\"This is an optional command and can be discovered using EL3_FEATURES command. This command ...\"",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 595,
+        "endChar": 5
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63689dff_683c887a",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-23T15:56:04Z",
+      "side": 1,
+      "message": "\"..for retrieving the signed responses.\"",
+      "range": {
+        "startLine": 610,
+        "startChar": 12,
+        "endLine": 610,
+        "endChar": 20
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b04b3bf_51f10cc7",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-23T15:56:04Z",
+      "side": 1,
+      "message": "To align with OPCODE names \npop operations -\u003e pull operation",
+      "range": {
+        "startLine": 612,
+        "startChar": 17,
+        "endLine": 612,
+        "endChar": 21
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9918f4bd_ea8e7454",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-23T15:56:04Z",
+      "side": 1,
+      "message": "the request and response structure types need to be defined at the last section \"types\" of this document.",
+      "range": {
+        "startLine": 638,
+        "startChar": 42,
+        "endLine": 638,
+        "endChar": 59
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
