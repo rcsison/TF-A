@@ -74,6 +74,24 @@
       "parentUuid": "8abe6960_15763b31",
       "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf84bf0_b9287afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-23T14:22:34Z",
+      "side": 1,
+      "message": "The default linker in TF-A is gcc. And some makefiles (wrongly?) assume that. IMHO, files lib/romlib/Makefile and plat/rockchip/rk3399/drivers/m0/Makefile should be adapted the same way it is done in plat/st/common/common_rules.mk or in global Makefile. @Chris what\u0027s your view on this?\n\nAnyway gcc as linker should also work to compile for stm32mp157c_dk2 board. I know that we\u0027ve faced some issues with yocto some months ago when this linker and build system variables were changed, but that works now. Could you indicate which version of buildroot you use? I\u0027ll try to reproduce the same setup as yours.\nAnother thing I\u0027ve seen is that --no-dynamic-linker could solve some similar issues. Could you try this patch in plat/st/common/common_rules.mk?:\n```\n ifeq ($($(ARCH)-ld-id),gnu-gcc)\n-       $(q)$($(ARCH)-ld) -o $@ $(subst --,-Wl$(comma)--,${STM32_TF_ELF_LDFLAGS}) -nostartfiles -Wl,-Map\u003d$(@:.elf\u003d.map) -Wl,-dT ${STM32_TF_LINKERFILE} $\u003c\n+       $(q)$($(ARCH)-ld) -o $@ $(subst --,-Wl$(comma)--,${STM32_TF_ELF_LDFLAGS}) -nostartfiles -Wl,--no-dynamic-linker -Wl,-Map\u003d$(@:.elf\u003d.map) -Wl,-dT ${STM32_TF_LINKERFILE} $\u003c\n else\n-       $(q)$($(ARCH)-ld) -o $@ ${STM32_TF_ELF_LDFLAGS} -Map\u003d$(@:.elf\u003d.map) --script ${STM32_TF_LINKERFILE} $\u003c\n+       $(q)$($(ARCH)-ld) -o $@ ${STM32_TF_ELF_LDFLAGS} --no-dynamic-linker -Map\u003d$(@:.elf\u003d.map) --script ${STM32_TF_LINKERFILE} $\u003c\n endif\n```",
+      "parentUuid": "5b8b1f01_f0d7fa86",
+      "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
