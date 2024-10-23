@@ -11,6 +11,8 @@
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
 
 #include <plat/arm/common/plat_arm.h>
+#include <plat/arm/common/arm_def.h>
+#include <plat/arm/common/arm_spm_def.h>
 
 void __init bl31_early_platform_setup2(u_register_t arg0,
 		u_register_t arg1, u_register_t arg2, u_register_t arg3)
@@ -44,6 +46,12 @@ void __init bl31_early_platform_setup2(u_register_t arg0,
 	 * clusters.
 	 */
 	plat_arm_interconnect_enter_coherency();
+
+	ERROR("[LEVI:%s:%d] BL32_BASE: 0x%llx\n", __func__, __LINE__, BL32_BASE);
+	ERROR("[LEVI:%s:%d] BL32_LIMIT: 0x%llx\n", __func__, __LINE__, BL32_LIMIT);
+	ERROR("[LEVI:%s:%d] PLAT_SP_IMAGE_NS_BUF_BASE: 0x%llx\n", __func__, __LINE__, PLAT_SP_IMAGE_NS_BUF_BASE);
+	ERROR("[LEVI:%s:%d] PLAT_SPM_BUF_BASE: 0x%llx\n", __func__, __LINE__, PLAT_SPM_BUF_BASE);
+	ERROR("[LEVI:%s:%d] ARM_SP_IMAGE_HEAP_BASE: 0x%llx\n", __func__, __LINE__, ARM_SP_IMAGE_HEAP_BASE);
 }
 
 void __init bl31_plat_arch_setup(void)
