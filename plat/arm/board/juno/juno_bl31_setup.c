@@ -10,6 +10,7 @@
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
 
+#include <platform_def.h>
 #include <plat/arm/common/plat_arm.h>
 
 void __init bl31_early_platform_setup2(u_register_t arg0,
