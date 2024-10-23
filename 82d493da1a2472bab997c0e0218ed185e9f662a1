@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6105d868_eab07fb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-10-23T02:31:04Z",
+      "side": 1,
+      "message": "Manish and Olivier,\n\nCan you take at look at the failure ?\n```\n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\n\nNew source files have been identified in your patch..\nplat/mediatek/drivers/rng/mt8186/rng_plat.c\nplat/mediatek/drivers/rng/rng.c\n```\n\nWe already have\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/12520",
+      "revId": "82d493da1a2472bab997c0e0218ed185e9f662a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
