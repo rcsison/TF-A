@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10517592_47dff55d",
+        "filename": "plat/arm/board/neoverse_rd/common/nrd_image_load.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001391
+      },
+      "writtenOn": "2024-10-23T12:31:45Z",
+      "side": 1,
+      "message": "I wanted to check this thing:\n`TOS_FW_CONFIG` needs to be copied from Root to Secure PAS by SPMD main for both BL1 and BL2 based boot flows.\nHence, the conditions should be:\n`#if !RESET_TO_BL3 \u0026\u0026 !EL3_PAYLOAD_BASE`\n\nbecause IMO for RESET_TO_BL31, we can assume that platform preloads `TOS_FW_CONFIG` in secure PAS.",
+      "parentUuid": "1863f40f_26ff3bad",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 17
+      },
+      "revId": "1e974d7060d9c9c2116329e8e986b5064902081b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89dd1ac0_81858307",
         "filename": "plat/arm/board/neoverse_rd/common/nrd_image_load.c",
         "patchSetId": 9
