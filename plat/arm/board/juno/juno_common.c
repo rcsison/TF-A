@@ -58,6 +58,9 @@ const mmap_region_t plat_arm_mmap[] = {
 #ifdef JUNO_ETHOSN_TZMP1
 	JUNO_ETHOSN_PROT_FW_RW,
 #endif
+#if SPMC_AT_EL3
+	ARM_SP_IMAGE_MMAP,
+#endif
 	{0}
 };
 #endif
