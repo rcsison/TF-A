@@ -29,7 +29,7 @@
 
 	description = "Juno StandaloneMm";
 	ffa-version = <0x00010002>; /* 31:16 - Major, 15:0 - Minor */
-	uuid = <0x378daedc 0x4446f06b 0xab401483 0xa3873c93>;
+	uuid = <0xdcae8d37 0x46446bf0 0xab401483 0xa3873c93>;
 	id = <0x8001>;
 	execution-ctx-count = <PLATFORM_CORE_COUNT>;
 	exception-level = <MODE_SEL0>; /* SEL0*/
@@ -72,6 +72,12 @@
 			pages-count = <0x4000>;
 			attributes = <SECURE_RW>;
 		};
+
+		tpm_crb {
+			base-address = <0x0 0xff60b000>;
+			pages-count = <0x5>;
+			attributes = <NON_SECURE_RW>;
+		};
 	};
 
 	memory-regions {
@@ -111,7 +117,7 @@
 			 */
 			description = "ns-comm";
 			base-address = <0x0 0xff600000>;
-			pages-count = <0x10>;
+			pages-count = <0xb>;
 			attributes = <NON_SECURE_RW>;
 		};
 
