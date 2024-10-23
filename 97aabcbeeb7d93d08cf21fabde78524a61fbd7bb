@@ -16,6 +16,74 @@
       "message": "Based on:\nhttps://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2600/\n\ntc2 failure from above CI+2 is not related to the change as similar failure exist from last ci-main job and can be ignored - https://ci.trustedfirmware.org/job/tf-a-main/1391/",
       "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892ed7fc_7e679220",
+        "filename": "include/arch/aarch32/arch.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-23T15:12:52Z",
+      "side": 1,
+      "message": "The ARMv8 ARM says that \"PAR\", the AArch32 version of PAR_EL1, only has valid bits between bits [39:12]. So please adjust the mask here.",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e196cf00_1b72667c",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 33
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-23T15:12:52Z",
+      "side": 1,
+      "message": "I just realised that this breaks the generic idea of the macro, because it hardcodes x0. So if someone calls this with say x2, then it will clobber x0, and the caller loses that content.\nWhile it is quite easy to fix by using \\xd here, I don\u0027t see a similarly easy fix for the write version, see below.",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f47390f_d57d5faf",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 33
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-23T15:12:52Z",
+      "side": 1,
+      "message": "Same here, we don\u0027t actually know that x0,x1 are used for the values. So you would need to pass in a temporary register to be used for that.\nBut since this macro is only ever used in one particular way, using x0 and potentially x1, and in this file only, we can as well hardcode those registers and make the code simpler. For consistency we should do the same for the read version.\n\nIf later users emerge that would need more flexibility, we can always change this then, depending on the actual need.",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff85f65c_8cff6246",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 33
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-23T15:12:52Z",
+      "side": 1,
+      "message": "I wonder if we can actually use macros to generate those functions, similarly to what we do with DEFINE_SYSREG_RW_FUNCS in C.\nBut might be a separate patch, optimising this later.",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
