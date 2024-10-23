@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6574719d_d06f4c72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-23T08:20:07Z",
+      "side": 1,
+      "message": "this document is listed as RETIRED. Should this not be the Arm ARM?",
+      "revId": "bcc4ed027ffdbe41fda8ab75fb0f0278b535ce63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c573e211_a91c781a",
@@ -14,6 +31,63 @@
       "writtenOn": "2024-10-08T21:44:58Z",
       "side": 1,
       "message": "Based on - http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2535/\nCI failures are not related to this patch.",
+      "revId": "bcc4ed027ffdbe41fda8ab75fb0f0278b535ce63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f27d526_85e36b55",
+        "filename": "include/lib/extensions/ras_arch.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-23T08:20:07Z",
+      "side": 1,
+      "message": "this field is either called ERT or is IMPDEF. I couldn\u0027t find this name, where does it come from?",
+      "range": {
+        "startLine": 178,
+        "startChar": 15,
+        "endLine": 178,
+        "endChar": 17
+      },
+      "revId": "bcc4ed027ffdbe41fda8ab75fb0f0278b535ce63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368e41ba_eb6497c9",
+        "filename": "include/lib/extensions/ras_arch.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-23T08:20:07Z",
+      "side": 1,
+      "message": "the top half of this register has (annoyingly!) many different definitions of these fields. Which ones are being defined? They should probably have some way of disambiguating them...",
+      "revId": "bcc4ed027ffdbe41fda8ab75fb0f0278b535ce63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6481ff3_9de41664",
+        "filename": "include/lib/extensions/ras_arch.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-23T08:20:07Z",
+      "side": 1,
+      "message": "the bottom half of this register is always IMPDEF. Are these CPU specific definitions? In any case, I don\u0027t think this header is the correct place for them",
       "revId": "bcc4ed027ffdbe41fda8ab75fb0f0278b535ce63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
