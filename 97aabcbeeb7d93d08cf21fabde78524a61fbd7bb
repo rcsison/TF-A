@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02169176_8ef03a92",
+        "filename": "include/arch/aarch32/arch.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-24T15:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892ed7fc_7e679220",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e196cf00_1b72667c",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-23T15:12:52Z",
       "side": 1,
       "message": "I just realised that this breaks the generic idea of the macro, because it hardcodes x0. So if someone calls this with say x2, then it will clobber x0, and the caller loses that content.\nWhile it is quite easy to fix by using \\xd here, I don\u0027t see a similarly easy fix for the write version, see below.",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe4a3cf_50377a90",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 33
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-24T15:42:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e196cf00_1b72667c",
       "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -69,6 +105,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef0a308_1b86c510",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 33
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-24T15:42:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2f47390f_d57d5faf",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff85f65c_8cff6246",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-10-23T15:12:52Z",
       "side": 1,
       "message": "I wonder if we can actually use macros to generate those functions, similarly to what we do with DEFINE_SYSREG_RW_FUNCS in C.\nBut might be a separate patch, optimising this later.",
+      "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf055cd_c30127c8",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 33
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-24T15:42:41Z",
+      "side": 1,
+      "message": "Sure will try to take it up later.",
+      "parentUuid": "ff85f65c_8cff6246",
       "revId": "97aabcbeeb7d93d08cf21fabde78524a61fbd7bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
