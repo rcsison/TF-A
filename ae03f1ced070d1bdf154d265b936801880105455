@@ -16,6 +16,24 @@
       "message": "No after pushing the patch out I figured my script building TF-A was incorrectly using the default clang(v20) on my PC rather than the one I explicitly set for TF-A and Hafnium build(clang v18.1.6). So that explains why this is not already found in CI I believe, but it seemed like a right failure anyways.",
       "revId": "ae03f1ced070d1bdf154d265b936801880105455",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb68776_c29b808b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000374
+      },
+      "writtenOn": "2024-10-24T16:05:36Z",
+      "side": 1,
+      "message": "s/No/Note/",
+      "parentUuid": "c8929123_5c54fa85",
+      "revId": "ae03f1ced070d1bdf154d265b936801880105455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
