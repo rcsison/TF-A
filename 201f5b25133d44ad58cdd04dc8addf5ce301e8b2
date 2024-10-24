@@ -39,6 +39,30 @@
       },
       "revId": "201f5b25133d44ad58cdd04dc8addf5ce301e8b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941c59fd_d4bba77d",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_clock_manager.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-24T09:51:42Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "1ed8b648_c24536c5",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "201f5b25133d44ad58cdd04dc8addf5ce301e8b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
