@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "834ae0e3_796f57ac",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-24T20:15:13Z",
+      "side": 1,
+      "message": "this needs to be cleaned up honestly. the version should be per commands. when we go to 0.5 and 0.6 etc everyone needs to update this, instead it may be beneficial for the command description to say what is the minimum version that is required for it..\nfor now i\u0027ve fixed, but something to consider.",
+      "parentUuid": "e2a74e4d_591c7d81",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7126ee16_440afbdc",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-23T15:56:04Z",
       "side": 1,
       "message": "nit: Could highlight that this is an optional command\nPerhaps :\n\"This is an optional command and can be discovered using EL3_FEATURES command. This command ...\"",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 595,
+        "endChar": 5
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c747e559_d627c319",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-24T20:15:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7126ee16_440afbdc",
       "range": {
         "startLine": 595,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a37d39c_fcec183e",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-24T20:15:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63689dff_683c887a",
+      "range": {
+        "startLine": 610,
+        "startChar": 12,
+        "endLine": 610,
+        "endChar": 20
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b04b3bf_51f10cc7",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-23T15:56:04Z",
       "side": 1,
       "message": "To align with OPCODE names \npop operations -\u003e pull operation",
+      "range": {
+        "startLine": 612,
+        "startChar": 17,
+        "endLine": 612,
+        "endChar": 21
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48a85f8_b9f56931",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-24T20:15:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3b04b3bf_51f10cc7",
       "range": {
         "startLine": 612,
         "startChar": 17,
@@ -133,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5658b7_a0f2dca2",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-24T20:15:13Z",
+      "side": 1,
+      "message": "good catch, i missed that and wondered where we would document it.",
+      "parentUuid": "9918f4bd_ea8e7454",
+      "range": {
+        "startLine": 638,
+        "startChar": 42,
+        "endLine": 638,
+        "endChar": 59
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ded0ed_58afc2d3",
@@ -146,6 +266,24 @@
       "writtenOn": "2024-10-23T16:08:49Z",
       "side": 1,
       "message": "could reference the EL3-RMM interface specification for the structure type definition.",
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2890754e_0f4aa166",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-24T20:15:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6ded0ed_58afc2d3",
       "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -173,6 +311,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc47e8e2_ee0fb2b0",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-24T20:15:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e16ad78_df8d59db",
+      "range": {
+        "startLine": 2361,
+        "startChar": 11,
+        "endLine": 2361,
+        "endChar": 51
+      },
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d94c434_4f69d619",
@@ -186,6 +348,24 @@
       "writtenOn": "2024-10-23T16:08:49Z",
       "side": 1,
       "message": "could reference the EL3-RMM interface document for the type definition (once the type is added to the relevant section).",
+      "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545513fc_b73df674",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-24T20:15:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d94c434_4f69d619",
       "revId": "41f0a0f70f575a271758329a23562f16ae50ced0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
