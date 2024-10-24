@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfc136b_8cddb0af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-24T05:08:20Z",
+      "side": 1,
+      "message": "Rebase done for \"merge conflict\" which new patches have been merged by TF-A maintainter recently.",
+      "revId": "1838a39a44a058c6fc14e045fabe433c93e609c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
