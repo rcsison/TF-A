@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131d9110_312fddcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-24T17:08:42Z",
+      "side": 1,
+      "message": "looks OK now, and survived my quick testing: booting with {\u003d0, \u003d1, \u003d2} on an {v8.4, v9.3, 9.4} model, and running a feature test in EL2",
+      "revId": "e749b5378bb6816e4e0900bcf6ac381b61924da7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377d0097_11be6aae",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 35
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-24T17:08:42Z",
+      "side": 1,
+      "message": "For the records: I checked the names against the S3_... encoding in the ARM ARM, and also checked the encoding (e.g. 0x8d060) matching the S3_... string. They all match.",
+      "revId": "e749b5378bb6816e4e0900bcf6ac381b61924da7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
