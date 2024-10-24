@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfce9170_5e1efa25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-24T17:20:07Z",
+      "side": 1,
+      "message": "Hi Maintainers,\n\nThis patch is ready for review. Please help to review.\n\nThanks.",
+      "revId": "fa1e92c6360280447a63422b3844df5abf186577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
