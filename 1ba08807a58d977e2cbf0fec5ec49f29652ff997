@@ -16,6 +16,24 @@
       "message": "Un-related failure, overriding vote to verified+1",
       "revId": "1ba08807a58d977e2cbf0fec5ec49f29652ff997",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "610dc849_97a0198a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-10-24T11:50:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e2459db_30fa65ba",
+      "revId": "1ba08807a58d977e2cbf0fec5ec49f29652ff997",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
