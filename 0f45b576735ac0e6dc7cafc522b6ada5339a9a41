@@ -134,6 +134,24 @@
       "parentUuid": "87ab900b_66316df1",
       "revId": "0f45b576735ac0e6dc7cafc522b6ada5339a9a41",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1217e357_6abe4d98",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdfremont/platform.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001391
+      },
+      "writtenOn": "2024-10-24T04:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19dda32_32eea80d",
+      "revId": "0f45b576735ac0e6dc7cafc522b6ada5339a9a41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
