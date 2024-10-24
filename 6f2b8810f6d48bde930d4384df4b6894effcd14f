@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923e5e5f_659d6b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2024-10-24T19:58:27Z",
+      "side": 1,
+      "message": "The only failed test is related to tc2. Same as Daily CI\ntest_groups\u003dtf-l2-boot-tests-misc/fvp-tc2-sve,fvp-tc2-cpu-extensions+sve:fvp-fip.tc.tftf-tc2+sve\n\nRe-ran test. Still failing\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/87316/\n\nAdding V+1 manually since unrelated to patch.",
+      "revId": "6f2b8810f6d48bde930d4384df4b6894effcd14f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
