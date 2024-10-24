@@ -33,6 +33,24 @@
       "message": "Severe failures in CI, please rebase",
       "revId": "c85616fb98d83cc38b9aa83171196bfd88c55de0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03701db4_ab42418d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-24T17:22:40Z",
+      "side": 1,
+      "message": "rebase done. Please help to review. \n\nThanks.",
+      "parentUuid": "a89bfc6a_e7a3aee1",
+      "revId": "c85616fb98d83cc38b9aa83171196bfd88c55de0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
