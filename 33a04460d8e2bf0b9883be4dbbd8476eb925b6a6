@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a95e166_b45650b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-10-24T21:50:52Z",
+      "side": 1,
+      "message": "Based on https://ci.trustedfirmware.org/job/tf-a-lts2.10-gerrit-tforg-l2/73/\nStatic failure can ignored its due to the addition of new file errata_common.c\n(this file would get covered for any FVP build)",
+      "revId": "33a04460d8e2bf0b9883be4dbbd8476eb925b6a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
