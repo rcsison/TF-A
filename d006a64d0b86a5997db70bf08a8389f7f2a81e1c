@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5885817_f9b2a047",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000374
+      },
+      "writtenOn": "2024-10-24T16:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7288ccc3_0e68f777",
+      "range": {
+        "startLine": 7,
+        "startChar": 72,
+        "endLine": 7,
+        "endChar": 75
+      },
+      "revId": "d006a64d0b86a5997db70bf08a8389f7f2a81e1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3cebd9c_6638954e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000374
+      },
+      "writtenOn": "2024-10-24T16:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabf89f8_14a80966",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "d006a64d0b86a5997db70bf08a8389f7f2a81e1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8f6bb95_e30a384f",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-24T15:54:38Z",
       "side": 1,
       "message": "nitpick: limit to 72c in the body\n(ok to keep above err msg as is)",
+      "range": {
+        "startLine": 32,
+        "startChar": 49,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "d006a64d0b86a5997db70bf08a8389f7f2a81e1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06c6541_aa8c1a3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000374
+      },
+      "writtenOn": "2024-10-24T16:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8f6bb95_e30a384f",
       "range": {
         "startLine": 32,
         "startChar": 49,
