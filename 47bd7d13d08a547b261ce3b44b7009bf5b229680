@@ -33,6 +33,24 @@
       "message": "nit: ATF? Also, might be nice to have a little blurb saying why",
       "revId": "47bd7d13d08a547b261ce3b44b7009bf5b229680",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6362c1b7_3cd8b499",
+        "filename": "plat/intel/soc/common/socfpga_psci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-24T16:12:00Z",
+      "side": 1,
+      "message": "\"ATF Flush and Invalidate Cache due to hardware limitation\nof auto Flush and Invalidate Cache.\"\n\nThis has been added in the comment to help user more understanding.Thanks.",
+      "parentUuid": "c9d90faf_3cdae70f",
+      "revId": "47bd7d13d08a547b261ce3b44b7009bf5b229680",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
