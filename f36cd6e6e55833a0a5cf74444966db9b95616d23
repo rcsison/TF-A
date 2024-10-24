@@ -22,6 +22,30 @@
       },
       "revId": "f36cd6e6e55833a0a5cf74444966db9b95616d23",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b44bbf_dd04fce3",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_api_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-10-24T06:44:28Z",
+      "side": 0,
+      "message": "There is a global version variable declared already which is resulting in this Misra C violation. \n\nMISRA Warning:\nEvent external_linkage_symbol:\tDeclaring an external linkage object with identifier \"version\".",
+      "parentUuid": "8e0e3897_3170b36a",
+      "range": {
+        "startLine": 772,
+        "startChar": 10,
+        "endLine": 772,
+        "endChar": 17
+      },
+      "revId": "f36cd6e6e55833a0a5cf74444966db9b95616d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
