@@ -538,6 +538,24 @@
       "parentUuid": "bdc2768a_5e93691e",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e686356a_c7488a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-25T22:05:59Z",
+      "side": 1,
+      "message": "can we do something like the following to solve the two cases:\nold RMM new ATF:\nnew ATF passes via boot manifest, old RMM does not consume the values. It uses the current interface with the 4K limitation and/or via chunking. Old ATF will have the memory mapped in S1 via platform port, but RMM wont use it, and just use the buffer allocated.\n\nNew RMM old ATF:\nRMM sees that boot manifest version does not have the necessary fields. ATF does not map any pages, nor does RMM. RMM uses the old existing interface with the 4K limitation.\n\nThe platform port can return back shared_buf_size as 4k, but really have 16K worth of memory in ATF, and ATF can map it in its S1.\n\nI\u0027d actually rather use the EL3 features call to discover which method EL3 supports, and have a call to query the base and size of the shared buffer. that seems like a cleaner approach long term.\n\nWe shouldnt be causing revlocks since that is very painful to have to upgrade two independent components at the same time. The version is not useful if we are going to break backward compat...Note that it is possible that RMM may be owned/signed by a different entity than Root as well, so backward compat is super important.",
+      "parentUuid": "e3783759_bf33b071",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
