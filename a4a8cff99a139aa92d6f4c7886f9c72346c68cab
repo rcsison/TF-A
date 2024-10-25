@@ -520,6 +520,24 @@
       "parentUuid": "a3cb9141_32945111",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3783759_bf33b071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-10-25T21:53:27Z",
+      "side": 1,
+      "message": "I think we should do it in a backward compatible way. can you elaborate on why doing it in a backward compatbile way is difficult? If we bump up the version of the boot manifest, and if we can use the EL3_FEATURES query to find out if this is supported, i think we can do it in a backward compatible manner. Let me know if im missing some nuance due to which you think it would not be worth the trouble.",
+      "parentUuid": "bdc2768a_5e93691e",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
