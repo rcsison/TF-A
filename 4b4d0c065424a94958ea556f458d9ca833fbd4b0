@@ -39,6 +39,23 @@
       "message": "Static failures shows the addition of new files are not covered for the compilation.\n\n\u0027\u0027\u0027\ndrivers/tpm/tpm2_cmds.c\ndrivers/tpm/tpm2_fifo.c\ndrivers/tpm/tpm2_fifo_spi.c\nplat/rpi/common/rpi_spi.c\nplat/rpi/rpi3/rpi3_bl1_mboot.c\nplat/rpi/rpi3/rpi3_bl2_mboot.c\nplat/rpi/rpi3/rpi3_dyn_cfg_helpers.c\n```\n\nBut those are already taken care by tf-cov-make script and the build configuration.\nExplicitly tested here: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/87376/ \nso overriding Verified vote to +1.",
       "revId": "4b4d0c065424a94958ea556f458d9ca833fbd4b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50941ec8_150c4e74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-25T07:29:14Z",
+      "side": 1,
+      "message": "Putting the documentation link for references:\n1. dTPM PoC: https://ci-builds.trustedfirmware.org/static-files/qV17dftKsws0-4ghRGBpz3ADX3QBw_E-UZ5ViKxuCB8xNzI5ODQxMDg0NTQ3OjEyOk1hbmlzaFZCLUFybTpqb2IvdGYtYS1idWlsZGVyLzQ0MDg0NDYvYXJ0aWZhY3Q\u003d/artefacts/release/build/html/design_documents/measured_boot_dtpm_poc.html\n2. Measured Boot Threat Model: https://ci-builds.trustedfirmware.org/static-files/qV17dftKsws0-4ghRGBpz3ADX3QBw_E-UZ5ViKxuCB8xNzI5ODQxMDg0NTQ3OjEyOk1hbmlzaFZCLUFybTpqb2IvdGYtYS1idWlsZGVyLzQ0MDg0NDYvYXJ0aWZhY3Q\u003d/artefacts/release/build/html/threat_model/firmware_threat_model/threat_model.html\n3. DPE design: https://ci-builds.trustedfirmware.org/static-files/tq24tZTn5R9ccZvJM42tKqqJvqE2_uOuz8tNSbfR4mwxNzI5ODQxMDg3NDYxOjEyOk1hbmlzaFZCLUFybTpqb2IvdGYtYS1idWlsZGVyLzQ0MDg0NDYvYXJ0aWZhY3Q\u003d/artefacts/release/build/html/design_documents/rse.html",
+      "revId": "4b4d0c065424a94958ea556f458d9ca833fbd4b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
