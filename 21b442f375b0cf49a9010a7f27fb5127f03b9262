@@ -33,6 +33,24 @@
       "message": "Please rebase... merge conflict...",
       "revId": "21b442f375b0cf49a9010a7f27fb5127f03b9262",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d76dc8_3fb1772a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-10-25T01:31:54Z",
+      "side": 1,
+      "message": "rebase done. please help to review. thanks.",
+      "parentUuid": "71e3321e_1c5281e8",
+      "revId": "21b442f375b0cf49a9010a7f27fb5127f03b9262",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
