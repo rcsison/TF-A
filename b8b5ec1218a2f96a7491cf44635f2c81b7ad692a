@@ -88,6 +88,24 @@
       "parentUuid": "415e130a_21b010a0",
       "revId": "b8b5ec1218a2f96a7491cf44635f2c81b7ad692a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce644c0e_9af1877c",
+        "filename": "plat/xilinx/versal/include/plat_private.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2024-10-25T05:55:47Z",
+      "side": 1,
+      "message": "Just remove them completely if they are not used.",
+      "parentUuid": "0fd3cd37_9b822ec8",
+      "revId": "b8b5ec1218a2f96a7491cf44635f2c81b7ad692a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
