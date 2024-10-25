@@ -1,0 +1,11 @@
+Maintainer-Review+1: Varun Wadekar <vwadekar@nvidia.com>
+Code-Owner-Review+1: Yann Gautier <yann.gautier@st.com>
+Code-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Verified+1: Govindraj Raja <govindraj.raja@arm.com>
+Allow-CI+2: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-at: Fri, 25 Oct 2024 18:26:10 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31721
+Comments-Total: 4
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.8
