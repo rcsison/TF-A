@@ -754,21 +754,6 @@ static void manage_extensions_secure_per_world(void)
 static void manage_extensions_common(cpu_context_t *ctx)
 {
 #if IMAGE_BL31
-	if (is_feat_spe_supported()) {
-		/*
-		 * Enable FEAT_SPE for Non-Secure and prohibit for Secure state.
-		 */
-		spe_enable(ctx);
-	}
-
-	if (is_feat_trbe_supported()) {
-		/*
-		 * Enable FEAT_TRBE for Non-Secure and prohibit for Secure and
-		 * Realm state.
-		 */
-		trbe_enable(ctx);
-	}
-
 	if (is_feat_trf_supported()) {
 		/*
 		 * Enable FEAT_TRF for Non-Secure and prohibit for Secure state.
@@ -798,6 +783,20 @@ static void manage_extensions_nonsecure(cpu_context_t *ctx)
 
 	if (is_feat_debugv8p9_supported()) {
 		debugv8p9_extended_bp_wp_enable(ctx);
+	}
+
+	/*
+	 * SPE, TRBE, and BRBE have multi-field enables that affect which world
+	 * they apply to. For simplicity, SMCCC_ARCH_FEATURE_AVAILABILITY does
+	 * not take this into account but relies that these are only in the
+	 * correct world's context, desptie the abailability of these fields.
+	 */
+	if (is_feat_spe_supported()) {
+		spe_enable(ctx);
+	}
+
+	if (is_feat_trbe_supported()) {
+		trbe_enable(ctx);
 	}
 
 	if (is_feat_brbe_supported()) {
