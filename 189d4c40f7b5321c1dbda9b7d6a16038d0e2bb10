@@ -16,6 +16,23 @@
       "message": "Hi Andre,\n\nPlease help to review this patch. Thanks!",
       "revId": "189d4c40f7b5321c1dbda9b7d6a16038d0e2bb10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afd883f_3910a403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-25T12:52:12Z",
+      "side": 1,
+      "message": "So this is quite a massive patch, and I feel like it combines several distinctive parts. So I would like to see this split up:\n- there is the RPi3 SPI driver, which is actually a GPIO based bit-bang SPI implementation. Given that bulk of it is using the generic GPIO driver interface, I feel like this should live in drivers/, not in plat/.\n- There is the RPI3 specific setup of this driver, which assigns the GPIO pins. Is there some standard TPM hat or something that this refers to? Or is that just some TPM breakout board, with wires connected to the GPIO header? At the very least this should be documented, and maybe provided as some example rather than the \"official RPi3 TPM solution(TM)\".\n- I guess there is also some TPM *chip* specific part?\n- There seems to be some DT part, more related to some measured boot protocol than the RPi3 or SPI or TPM.\n\nSo can you please split this up in several patches?\nAnd please also explain in the respective commit message what is going on, exactly, for instance what this whole DT part is about.",
+      "revId": "189d4c40f7b5321c1dbda9b7d6a16038d0e2bb10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
