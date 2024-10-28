@@ -16,6 +16,23 @@
       "message": "I did another test session, but this time on PineTab2 (rk3566) to test suspend and resume.  \nI used the same 3 \u0027scenarios\u0027 as before, but labeled them as follows:\n\nTF-RK   \u003d rkbin\u0027s \"bin/rk35/rk3568_bl31_v1.44.elf\"\nTF-A    \u003d bccc22756a32 (\"Merge changes from topic \"nxp-s32g274a/err051700\" into integration\")\nTF-SCMI \u003d TF-A + this patch set (31265)\n\nrkbin repo \u003d https://github.com/rockchip-linux/rkbin/\n\nTL;DR:\nSuspend works, but resume only works on TF-RK.\nTF-A failed spectacular with multiple kernel panics\nTF-SCMI resume didn\u0027t seem to work, but when (short) pressing the power button, something did happen ... and not long after that got another kernel panic.\nBut everything before the resume, up to and including suspend seemed to work fine.\n\n\nFor the full test report including links to serial log and log of ssh sessions:\nhttps://paste.sr.ht/~diederik/a71c25c0239fadf65869fb52a10630a9ca29f70e",
       "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abb3704_f0dfd05b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2024-10-28T10:20:00Z",
+      "side": 1,
+      "message": "The tf-a-ci-gateway CI failure seems to be a problem in the CI pipeline and is NOT related to this feature:\n\nPLAT\u003drd1ae\nError: Invalid platform. The following platforms are available: \u003clong list NOT including rd1ae\u003e",
+      "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
