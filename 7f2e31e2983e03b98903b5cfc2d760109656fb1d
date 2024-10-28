@@ -33,6 +33,74 @@
       "message": "The tf-a-ci-gateway CI failure seems to be a problem in the CI pipeline and is NOT related to this feature:\n\nPLAT\u003drd1ae\nError: Invalid platform. The following platforms are available: \u003clong list NOT including rd1ae\u003e",
       "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da3efde_4aac0e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-28T15:49:31Z",
+      "side": 1,
+      "message": "So this is quite a massive patch, and there is virtually no documentation, and not even an overview. So can we please have a Linux style commit message with some background? Like: what are the components involved (spell out abbreviations used like OTP, sbpi), and what do they roughly do?\nLike mentioning the CPU PLLs are secure only, so we need an SCMI interface to non-secure world; and to learn about the frequency limits we need to read the OTP (one time programmable) memory to figure out the speed bin(?) (that\u0027s my guess how it works, at least).\n\nAnd in general: can we split the patch up, to make it easier to review? Maybe one patch for the OTP driver, one patch for the clock driver, one patch to tie them together and hook them up to the SCMI framework.",
+      "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d94be04_11b4f2c4",
+        "filename": "plat/rockchip/rk3568/drivers/otp/otp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-28T15:49:31Z",
+      "side": 1,
+      "message": "Can you say here what OTP stands? I guess One time programmable? But what does that have to do with SCMI and clocks? Is that about finding the speed bin for this particular chip, to limit the CPU frequency accordingly? Can you please spell this out here then?\nAnd do we really need all of this code to just figure out how fast we can go?",
+      "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb55fdf3_6afc5f28",
+        "filename": "plat/rockchip/rk3568/drivers/otp/otp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-28T15:49:31Z",
+      "side": 1,
+      "message": "Is it really necessary to wait *THAT* long? 10ms are quite a while for firmware, I guess Linux might be getting really impatient at this point if the core spends that much here.\nWhat is it waiting for here, exactly? How long does it typically take to pass, and what was the worst case observed? Why would it time out?",
+      "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01feba76_568b1457",
+        "filename": "plat/rockchip/rk3568/drivers/otp/otp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-28T15:49:31Z",
+      "side": 1,
+      "message": "I don\u0027t understand the comments here? What does \"valid number\" mean? And what commands is this talking about? Is the address offset the command, or the value written? What do those commands do? Do we have names for them?",
+      "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
