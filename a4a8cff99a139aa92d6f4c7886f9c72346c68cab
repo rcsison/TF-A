@@ -556,6 +556,24 @@
       "parentUuid": "e3783759_bf33b071",
       "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92042497_dd8ef73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-10-28T10:33:58Z",
+      "side": 1,
+      "message": "Yes, agree with you in principle about the backward compatibility. Once RMM / RME is stable and hits production devices, we would need to take care of this.\n\nThe RMM-EL3 interface is evolving and we expect more changes to be done in near future. If the backward compatibility involves making the RMM/EL3 implementation or the RMM-EL3 interface itself complex , we prefer to make a clean break and do an interface break now rather than carry this complexity into production/stable versions.\n\nYes, what you suggest is indeed possible, we would need to see the details once implemented and depending on complexity added due to backward compatibility , we can make a call.",
+      "parentUuid": "e686356a_c7488a55",
+      "revId": "a4a8cff99a139aa92d6f4c7886f9c72346c68cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
