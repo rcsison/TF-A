@@ -22,6 +22,52 @@
       },
       "revId": "24b75f704b33d95acbd1cf244fcee79e09213c11",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e440cfe6_3e62f391",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/fdts/rd1ae_optee_spmc_manifest.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-28T13:52:01Z",
+      "side": 1,
+      "message": "BL32 gets loaded to Secure DRAM at 0xffc00000 and it contains BL32 + TOS_FW_CONFIG. Is this single image?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "24b75f704b33d95acbd1cf244fcee79e09213c11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762077a9_17432705",
+        "filename": "plat/arm/board/automotive_rd/platform/rd1ae/include/platform_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-10-28T13:52:01Z",
+      "side": 1,
+      "message": "Just curious to know why this size is adjusted. IIUC platform is using separate Secure DRAM location all together to load the SPMC right?",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "24b75f704b33d95acbd1cf244fcee79e09213c11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
