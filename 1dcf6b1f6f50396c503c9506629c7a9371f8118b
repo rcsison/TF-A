@@ -22,6 +22,30 @@
       },
       "revId": "1dcf6b1f6f50396c503c9506629c7a9371f8118b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922e9d4f_46ff028e",
+        "filename": "plat/rockchip/common/include/plat_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000931
+      },
+      "writtenOn": "2024-10-29T10:47:46Z",
+      "side": 1,
+      "message": "IANAL but it seems it is not required legally, c.f. https://hynek.me/til/copyright-years/.\n\nAlso:\n\n```\n$ git log --oneline --since \u00272017-01-01T00:00:00\u0027 master -- plat/rockchip/common/include/plat_macros.S | wc -l\n4\n```\n\nSo not sure what you\u0027re suggesting here?",
+      "parentUuid": "4d5ee9b2_038c6331",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "1dcf6b1f6f50396c503c9506629c7a9371f8118b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
