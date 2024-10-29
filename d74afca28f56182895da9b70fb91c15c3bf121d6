@@ -16,6 +16,108 @@
       "message": "Only CI failure is static checks (due to new file addition).\nIt doesn\u0027t any update in the coverity script. It will be covered by default in the existing build configs.\nManually providing verified +1",
       "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b0f1d2_c9d04f6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-10-29T10:45:41Z",
+      "side": 1,
+      "message": "Other than these, LGTM.",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a297122_f532980e",
+        "filename": "bl32/tsp/tsp_context.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-10-29T10:45:41Z",
+      "side": 1,
+      "message": "Nit: there are tabs instead of spaces after \"#define\" on these 3 lines.",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc9a0d0_8698e562",
+        "filename": "bl32/tsp/tsp_context.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-10-29T10:45:41Z",
+      "side": 1,
+      "message": "Nit: I think this comment should look like this instead:\n\n```\n/**\n * --------------------------------------------------------\n * Private Helper functions required to access and modify\n * EL1 context registers at S-EL1.\n * --------------------------------------------------------\n */```\n \nor this:\n\n```\n/*\n * --------------------------------------------------------\n * Private Helper functions required to access and modify\n * EL1 context registers at S-EL1.\n * --------------------------------------------------------\n */```",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2fb094_2e9c9894",
+        "filename": "bl32/tsp/tsp_context.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-10-29T10:45:41Z",
+      "side": 1,
+      "message": "Nit: I think this comment should look like this instead:\n\n```\n/**\n * -----------------------------------------------------\n * Public APIs, to modify and restore EL1 ctx registers:\n * -----------------------------------------------------\n */```\n\nor this:\n\n```\n/*\n * -----------------------------------------------------\n * Public APIs, to modify and restore EL1 ctx registers:\n * -----------------------------------------------------\n */```",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6d5fa2_7e3159d2",
+        "filename": "bl32/tsp/tsp_context.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-10-29T10:45:41Z",
+      "side": 1,
+      "message": "Nit: there is a space after TSP(S-EL1)",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfda8a93_ef02a7aa",
+        "filename": "services/spd/tspd/tspd_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-10-29T10:45:41Z",
+      "side": 1,
+      "message": "Does that function perform a check? I\u0027m not sure if it can be considered a check, but maybe.",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
