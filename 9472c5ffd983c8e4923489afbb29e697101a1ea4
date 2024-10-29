@@ -22,6 +22,30 @@
       },
       "revId": "9472c5ffd983c8e4923489afbb29e697101a1ea4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d50e99_fec2d07f",
+        "filename": "plat/rockchip/rk3288/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000931
+      },
+      "writtenOn": "2024-10-29T10:45:53Z",
+      "side": 1,
+      "message": "IANAL but it seems it is not required legally, c.f. https://hynek.me/til/copyright-years/.\n\nAlso:\n\n```\n$ git log --oneline --since \u00272017-01-01T00:00:00\u0027 master -- plat/rockchip/rk3288/drivers/pmu/pmu.c | wc -l\n2\n```\n\nSo not sure what you\u0027re suggesting here?",
+      "parentUuid": "11509c12_a80309b9",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "9472c5ffd983c8e4923489afbb29e697101a1ea4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
