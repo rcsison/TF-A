@@ -163,6 +163,24 @@
       "parentUuid": "918814eb_c8352fcd",
       "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475314c5_468c4ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001389
+      },
+      "writtenOn": "2024-10-29T13:59:55Z",
+      "side": 1,
+      "message": "For me it\u0027s ok. Either the compilation and the bootup of the board (stm32mp157c-dk2):\n\n+++ b/plat/st/common/common_rules.mk\n@@ -58,9 +58,9 @@ $(eval $(call MAKE_LD,${STM32_TF_LINKERFILE},$(STM32_LD_FILE),bl2))\n tf-a-%.elf: $(PLAT)-%.o ${STM32_TF_LINKERFILE}\n        $(s)echo \"  LDS     $\u003c\"\n ifeq ($($(ARCH)-ld-id),gnu-gcc)\n-       $(q)$($(ARCH)-ld) -o $@ $(subst --,-Wl$(comma)--,${STM32_TF_ELF_LDFLAGS}) -nostartfiles -Wl,-Map\u003d$(@:.elf\u003d.map) -Wl,-dT ${STM32_TF_LINKERFILE} $\u003c\n+       $(q)$($(ARCH)-ld) -o $@ $(subst --,-Wl$(comma)--,${STM32_TF_ELF_LDFLAGS}) -nostartfiles -Wl,-no-pie -Wl,-Map\u003d$(@:.elf\u003d.map) -Wl,-dT ${STM32_TF_LINKERFILE}\u003e\n else\n-       $(q)$($(ARCH)-ld) -o $@ ${STM32_TF_ELF_LDFLAGS} -Map\u003d$(@:.elf\u003d.map) --script ${STM32_TF_LINKERFILE} $\u003c\n+       $(q)$($(ARCH)-ld) -o $@ ${STM32_TF_ELF_LDFLAGS} -no-pie -Map\u003d$(@:.elf\u003d.map) --script ${STM32_TF_LINKERFILE} $\u003c\n endif\n\nWhen you push the patch could you share the patch so that I can reference it in buildroot?",
+      "parentUuid": "4805b066_23866400",
+      "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
