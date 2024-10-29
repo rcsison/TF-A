@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf43bfb_f70c7c13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-10-29T11:02:24Z",
+      "side": 1,
+      "message": "CI failure in static checks because of newly added files, which is already included in platform.mk",
+      "revId": "8c1740e2f260e662ed13fc04e1702c20b66d459f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
