@@ -22,6 +22,30 @@
       },
       "revId": "300856a62de723e9a04376172e26fb01fa210f6f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccd36b6_4bf49512",
+        "filename": "plat/rockchip/rk3399/drivers/dram/dram_spec_timing.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000931
+      },
+      "writtenOn": "2024-10-29T10:46:57Z",
+      "side": 1,
+      "message": "IANAL but it seems it is not required legally, c.f. https://hynek.me/til/copyright-years/.\n\nAlso:\n\n```\n$ git log --oneline --since \u00272017-01-01T00:00:00\u0027 master -- plat/rockchip/rk3399/drivers/dram/dram_spec_timing.c | wc -l\n8\n```\n\nSo not sure what you\u0027re suggesting here?",
+      "parentUuid": "4f2120c6_63364902",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "300856a62de723e9a04376172e26fb01fa210f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
