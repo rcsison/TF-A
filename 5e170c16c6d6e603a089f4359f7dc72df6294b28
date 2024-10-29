@@ -181,6 +181,24 @@
       "parentUuid": "4805b066_23866400",
       "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7978b9_d9a8b1f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-29T14:12:45Z",
+      "side": 1,
+      "message": "The patch is there: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32960",
+      "parentUuid": "475314c5_468c4ec1",
+      "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
