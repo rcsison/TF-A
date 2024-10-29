@@ -145,6 +145,24 @@
       "message": "I am building on sha1 672fa93bef09 of Buildroot, containing the fixing reported",
       "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4805b066_23866400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-29T10:51:07Z",
+      "side": 1,
+      "message": "Hi,\nThanks Chris for the hint about PIE. I\u0027ve reproduced the issue, and it seems it is working if -no-pie is added to the LD command line, instead of --no-dynamic-linker.\n@Dario, could you check that on your end? If it is OK for you, I can push a patch with that.",
+      "parentUuid": "918814eb_c8352fcd",
+      "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
