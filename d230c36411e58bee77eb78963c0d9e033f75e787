@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "209c3ad9_84455f66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-29T14:57:53Z",
+      "side": 1,
+      "message": "please limit to 72 characters per line",
+      "revId": "d230c36411e58bee77eb78963c0d9e033f75e787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8800b3f0_6902eca8",
@@ -31,6 +48,86 @@
       "writtenOn": "2024-10-29T03:19:50Z",
       "side": 1,
       "message": "Add Andrew as reviewer",
+      "revId": "d230c36411e58bee77eb78963c0d9e033f75e787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8289f827_28bc1fdb",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-29T14:57:53Z",
+      "side": 1,
+      "message": "https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#conditional-statement-bodies",
+      "revId": "d230c36411e58bee77eb78963c0d9e033f75e787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6590498_57ba4760",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-29T14:57:53Z",
+      "side": 1,
+      "message": "nitpick: if (next_mode \u003d\u003d NULL)",
+      "revId": "d230c36411e58bee77eb78963c0d9e033f75e787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ece7db1_e35b0f6c",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-29T14:57:53Z",
+      "side": 1,
+      "message": "ret !\u003d 0",
+      "range": {
+        "startLine": 1765,
+        "startChar": 5,
+        "endLine": 1765,
+        "endChar": 8
+      },
+      "revId": "d230c36411e58bee77eb78963c0d9e033f75e787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964d1711_2a0e1883",
+        "filename": "plat/ti/k3/common/k3_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-10-29T14:57:53Z",
+      "side": 1,
+      "message": "!\u003d 0",
+      "range": {
+        "startLine": 259,
+        "startChar": 5,
+        "endLine": 259,
+        "endChar": 8
+      },
       "revId": "d230c36411e58bee77eb78963c0d9e033f75e787",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
