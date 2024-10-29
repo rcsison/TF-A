@@ -22,6 +22,30 @@
       },
       "revId": "3ddc30dc802058bb9db8bea165ca4dcb408fe8b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573edf2a_bc786685",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-10-29T12:45:34Z",
+      "side": 1,
+      "message": "This one: https://github.com/ARM-software/bsa-acs/blob/v23.09_REL1.0.6/docs/arm_bsa_testcase_checklist.rst?plain\u003d1#L115\n\nDo you want me to add it the commit message ?",
+      "parentUuid": "ae7cd6ee_4344d378",
+      "range": {
+        "startLine": 10,
+        "startChar": 45,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "3ddc30dc802058bb9db8bea165ca4dcb408fe8b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
