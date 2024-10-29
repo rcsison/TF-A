@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3efb412c_72484894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-29T12:31:07Z",
+      "side": 1,
+      "message": "Hi Chris, I\u0027ve added Boyan, who works on a series of patches for PSCI. And those patches could conflict with yours. I\u0027ve also added Patrick who works on low-power aspects for ST platforms.",
+      "revId": "b7ec9c98ff68220c2a2595248f286d99025b5a12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f442220e_6c5a5039",
