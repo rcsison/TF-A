@@ -16,6 +16,24 @@
       "message": "ah, I\u0027m trying to do basically the same in tftf: https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/32928\n\nThis looks good to me, but if it\u0027s a recent feature, what\u0027s the fix for before that?",
       "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2543b4fc_36a9a0d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-10-29T11:53:37Z",
+      "side": 1,
+      "message": "The feature was introduced in Make 4.3 (released January 2020). The fix for prior versions would be to depend on one file created by the rule, rather than any of the actually-generated targets.",
+      "parentUuid": "036991a9_2ad6c124",
+      "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
