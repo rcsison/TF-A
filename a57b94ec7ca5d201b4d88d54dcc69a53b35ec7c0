@@ -52,6 +52,24 @@
       "parentUuid": "2543b4fc_36a9a0d0",
       "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa170132_56e91b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-10-30T13:31:54Z",
+      "side": 1,
+      "message": "The issue with Make \u003c 4.3 that this change resolves is just that it struggles to parse the `\u0026`.\n\nIn terms of the build behaviour, this worked fine before: a rule that depends on multiple targets from the (un-)grouped target rule first generates the first file, then goes to generate the second file and realises that it\u0027s already been generated. The grouped target just allows us to tell Make \"you don\u0027t need to check that the second file has been generated\".\n\nThat\u0027s not *always* the case, but for this particular rule it is.",
+      "parentUuid": "19d4c1b3_14d03509",
+      "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
