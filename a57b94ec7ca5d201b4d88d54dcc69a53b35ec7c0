@@ -88,6 +88,24 @@
       "parentUuid": "aa170132_56e91b1b",
       "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23416e26_8c8586ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-10-30T15:53:51Z",
+      "side": 1,
+      "message": "Yes, parallel builds can impact this for sure. What this rule previously did was create a timestamp file and have anything that would have depended on the output files instead depend on the timestamp file, which was the historical solution for this problem.",
+      "parentUuid": "e1b5f12e_ab2dc36b",
+      "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
