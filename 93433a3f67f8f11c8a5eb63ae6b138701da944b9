@@ -22,6 +22,30 @@
       },
       "revId": "93433a3f67f8f11c8a5eb63ae6b138701da944b9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9659e93_9bd209c2",
+        "filename": "plat/mediatek/mt8196/plat_config.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2024-10-30T08:18:33Z",
+      "side": 1,
+      "message": "I updated new patch to set those values to 1.\nYes, it seems that only FEAT_RNG is not supported, but currently, these features are sufficient for us.",
+      "parentUuid": "25314f0e_31c580d5",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "93433a3f67f8f11c8a5eb63ae6b138701da944b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
