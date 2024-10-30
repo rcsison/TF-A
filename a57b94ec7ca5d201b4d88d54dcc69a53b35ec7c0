@@ -70,6 +70,24 @@
       "parentUuid": "19d4c1b3_14d03509",
       "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b5f12e_ab2dc36b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-30T14:00:49Z",
+      "side": 1,
+      "message": "\u003e that depends on multiple targets from the (un-)grouped target rule first generates the first file, then goes to generate the second file and realises that it\u0027s already been generated\n\nwhat about a (heavily) parallel build? Isn\u0027t there an opportunity for both to happen simultaneously?\n\nSorry for being this inquisitive, but the patch I linked before tries to address an issue that looks identical and I have a feeling that the same could happen here with older makes.",
+      "parentUuid": "aa170132_56e91b1b",
+      "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
