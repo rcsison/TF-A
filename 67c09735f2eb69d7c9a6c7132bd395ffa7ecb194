@@ -39,6 +39,30 @@
       },
       "revId": "67c09735f2eb69d7c9a6c7132bd395ffa7ecb194",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8820e70_ff781056",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-31T09:18:22Z",
+      "side": 1,
+      "message": "well at runtime, mpidr_el1.MT is used. However, at compile time there just so happens that cores that need HW_ASSISTED_COHERENCY also have their MT bit set at runtime, at least on FVP. The good solution would be to have a USE_2LVL_AFFINITY flag that each cpu requires, but at the moment there\u0027s no mismatch so I don\u0027t see the value. The CI seems to do something similar - there is the fvp-dtb.dyn rule which is set for dynamiq cores, which all have HW_ASSISTED_COHERENCY.\n\nGoing with the USE_2LVL_AFFINITY isn\u0027t perfect either, as it will impact other platforms too and the diff will be huge for the same result. I think the best solution is to explain all of this in a comment above? In any case, I don\u0027t think anyone (well me) uses this since noone has seen it thus far.",
+      "parentUuid": "85eecf87_f91a024b",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "67c09735f2eb69d7c9a6c7132bd395ffa7ecb194",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
