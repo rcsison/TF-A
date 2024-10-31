@@ -10,6 +10,7 @@
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
 #include <common/debug.h>
+#include <cortex_a55.h>
 #include <drivers/arm/gicv3.h>
 #include <drivers/console.h>
 #include <drivers/delay_timer.h>
@@ -753,17 +754,16 @@ static int cpus_power_domain_off(uint32_t cpu_id, uint32_t pd_cfg)
 	return 0;
 }
 
-static inline void cpus_pd_req_enter_wfi(void)
+static __dead2 void cpus_pd_req_enter_wfi(void)
 {
-	/* CORTEX_A55_CPUACTLR_EL1 */
-	__asm__ volatile ("msr	DBGPRCR_EL1, xzr\n"
-			  "mrs	x0, S3_0_C15_C2_7\n"
-			  "orr	x0, x0, #0x1\n"
-			  "msr	S3_0_C15_C2_7, x0\n"
-			  "wfi_loop:\n"
-			  "isb\n"
-			  "wfi\n"
-			  "b wfi_loop\n");
+	write_dbgprcr_el1(0);
+	write_cortex_a55_cpupwrctlr_el1(read_cortex_a55_cpupwrctlr_el1() |
+		CORTEX_A55_CPUPWRCTLR_EL1_CORE_PWRDN_EN);
+
+	while (1) {
+		isb();
+		wfi();
+	}
 }
 
 static void nonboot_cpus_off(void)
@@ -1324,7 +1324,6 @@ void __dead2 rockchip_soc_cores_pd_pwr_dn_wfi(const
 void __dead2 rockchip_soc_sys_pd_pwr_dn_wfi(void)
 {
 	cpus_pd_req_enter_wfi();
-	psci_power_down_wfi();
 }
 
 void __dead2 rockchip_soc_soft_reset(void)
