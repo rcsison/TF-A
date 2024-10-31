@@ -16,7 +16,7 @@
  * Function and variable prototypes
  ******************************************************************************/
 
-/* Serial console functions */
+/* Serial console */
 void rpi3_console_init(void);
 int rpi3_register_used_uart(console_t *console);
 
@@ -52,4 +52,4 @@ int plat_rpi_get_model(void);
 
 void plat_rpi_bl31_custom_setup(void);
 
-#endif /* RPI3_PRIVATE_H */
+#endif /* RPI3_SHARED_H */
