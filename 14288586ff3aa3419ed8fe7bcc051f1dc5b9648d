@@ -22,6 +22,30 @@
       },
       "revId": "14288586ff3aa3419ed8fe7bcc051f1dc5b9648d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f7f91e_fc7ad48e",
+        "filename": "plat/st/common/common_rules.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-10-31T13:35:57Z",
+      "side": 1,
+      "message": "And even `-no-pie` which is more a linker option IIUC. And that\u0027s a link command here. I\u0027ll update that.",
+      "parentUuid": "cc8d82d0_99a39641",
+      "range": {
+        "startLine": 61,
+        "startChar": 89,
+        "endLine": 61,
+        "endChar": 100
+      },
+      "revId": "14288586ff3aa3419ed8fe7bcc051f1dc5b9648d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
