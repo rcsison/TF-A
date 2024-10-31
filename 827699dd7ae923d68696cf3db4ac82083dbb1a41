@@ -52,6 +52,24 @@
       "parentUuid": "378a1a80_c40ad7b0",
       "revId": "827699dd7ae923d68696cf3db4ac82083dbb1a41",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0cfd98_3a53b8d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-10-31T10:41:01Z",
+      "side": 1,
+      "message": "ah, too late, I now already knee-deep into TFTF ;-)\nFor the features: there is FEAT_LS64, which adds the ld64b and st64b instruction, but nothing else, in particular there is nothing for firmware/EL3 to do.\nOn top of that there is the FEAT_LS64_ACCDATA *extension*, which adds that ACCDATA_EL1 system register, and consequently the SCR_EL3 enable bits, and this patch is about that extension specifically.",
+      "parentUuid": "0e5a3983_59c8102e",
+      "revId": "827699dd7ae923d68696cf3db4ac82083dbb1a41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
