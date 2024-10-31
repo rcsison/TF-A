@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064ec54e_62ecc2b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000931
+      },
+      "writtenOn": "2024-10-31T18:27:05Z",
+      "side": 1,
+      "message": "Note that Chris has suggested something different for the same issue here: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33175",
+      "revId": "c9286cee6c8b054b5535ecc19900610e6ad3b794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
