@@ -106,6 +106,24 @@
       "parentUuid": "e1b5f12e_ab2dc36b",
       "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fdaa15_2641512f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-10-31T08:53:57Z",
+      "side": 1,
+      "message": "I hadn\u0027t noticed that this patch doesn\u0027t introduce the grouped target, just makes it optional. But having neither the grouped target nor the stamp file, opens the door for race conditions on older ubuntus though. I suppose that will be less and less of a problem going forward, but isn\u0027t it likely that someone is using this with -j$(many) in a CI now which would start seeing occasional failures? I think relying on this is a bit premature.",
+      "parentUuid": "23416e26_8c8586ce",
+      "revId": "a57b94ec7ca5d201b4d88d54dcc69a53b35ec7c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
