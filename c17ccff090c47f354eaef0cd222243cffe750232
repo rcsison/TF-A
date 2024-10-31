@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccdc197_bc201b8c",
+        "filename": "plat/mediatek/mt8196/plat_config.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-10-31T02:08:00Z",
+      "side": 1,
+      "message": "MACH_MT8196 ? But I don\u0027t see why we need `-DMACH_MT8796` or `-DMACH_MT8796\u003d1`.",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "c17ccff090c47f354eaef0cd222243cffe750232",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
