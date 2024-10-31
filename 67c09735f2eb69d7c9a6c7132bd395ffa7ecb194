@@ -16,6 +16,29 @@
       "message": "All configurations except 2 pass. The 2 failing also fail in the daily and are not related to the fvp platform: https://ci.trustedfirmware.org/job/tf-a-main/1391/",
       "revId": "67c09735f2eb69d7c9a6c7132bd395ffa7ecb194",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85eecf87_f91a024b",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-10-31T09:05:04Z",
+      "side": 1,
+      "message": "I have no doubt it works, based on CI results, but I\u0027m just a bit concerned about the short cut made by directly associating the HW_ASSISTED_COHERENCY option with how MPIDR is encoded. The latter is a platform (here FVP) integration choice whereas former is a Cortex-Axx cpu feature. However, I have no better suggestion, so I\u0027m fine to resolve this comment if you also think there\u0027s no other way!",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "67c09735f2eb69d7c9a6c7132bd395ffa7ecb194",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
