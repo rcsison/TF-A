@@ -33,6 +33,24 @@
       "message": "So this is quite a massive patch, and I feel like it combines several distinctive parts. So I would like to see this split up:\n- there is the RPi3 SPI driver, which is actually a GPIO based bit-bang SPI implementation. Given that bulk of it is using the generic GPIO driver interface, I feel like this should live in drivers/, not in plat/.\n- There is the RPI3 specific setup of this driver, which assigns the GPIO pins. Is there some standard TPM hat or something that this refers to? Or is that just some TPM breakout board, with wires connected to the GPIO header? At the very least this should be documented, and maybe provided as some example rather than the \"official RPi3 TPM solution(TM)\".\n- I guess there is also some TPM *chip* specific part?\n- There seems to be some DT part, more related to some measured boot protocol than the RPi3 or SPI or TPM.\n\nSo can you please split this up in several patches?\nAnd please also explain in the respective commit message what is going on, exactly, for instance what this whole DT part is about.",
       "revId": "189d4c40f7b5321c1dbda9b7d6a16038d0e2bb10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929a5c2d_10143abf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-10-31T19:43:02Z",
+      "side": 1,
+      "message": "\u003ethere is the RPi3 SPI driver, which is actually a GPIO based bit-bang SPI \u003eimplementation. Given that bulk of it is using the generic GPIO driver interface, \u003eI feel like this should live in drivers/, not in plat/.\n\nI moved the GPIO bit-bang SPI implementation to /drivers/rpi3/GPIO/\n\n\u003eThere is the RPI3 specific setup of this driver, which assigns the GPIO pins. Is \u003ethere some standard TPM hat or something that this refers to? Or is that just some \u003eTPM breakout board, with wires connected to the GPIO header? At the very least \u003ethis should be documented, and maybe provided as some example rather than the \u003e\"official RPi3 TPM solution(TM)\"\n\nThe GPIO pins are assigned based on the assumption that the specific breakout board version of an Infineon Optiga SLB 9670 is used, there a couple different ones on the market that have this orientation. There is a documentation patch in under this topic docs/design_documents/measured_boot_dtpm_poc.rst that contains the information needed to correctly set this up. This is also a PoC demo, but for now since it is the only TPM implementation I think this is enough. Please share your thoughts on that.\n\n\u003eI guess there is also some TPM chip specific part?\n\nThe code that is specific to a TPM chip is on multiple layers, so type of Interface such as \"SPI\", then the specified pinouts in our case since we are using GPIO pins, this structure is named chip_data.\n\n\u003eThere seems to be some DT part, more related to some measured boot protocol than \u003ethe RPi3 or SPI or TPM.\n\nI will restructure this code into a different patch and post it.",
+      "parentUuid": "0afd883f_3910a403",
+      "revId": "189d4c40f7b5321c1dbda9b7d6a16038d0e2bb10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
