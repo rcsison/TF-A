@@ -15,6 +15,7 @@
 #include <drivers/delay_timer.h>
 #include <drivers/ti/uart/uart_16550.h>
 #include <lib/mmio.h>
+#include <lib/psci/psci_lib.h>
 #include <plat/common/platform.h>
 #include <platform_def.h>
 #include <pmu.h>
@@ -755,15 +756,11 @@ static int cpus_power_domain_off(uint32_t cpu_id, uint32_t pd_cfg)
 
 static inline void cpus_pd_req_enter_wfi(void)
 {
-	/* CORTEX_A55_CPUACTLR_EL1 */
-	__asm__ volatile ("msr	DBGPRCR_EL1, xzr\n"
-			  "mrs	x0, S3_0_C15_C2_7\n"
-			  "orr	x0, x0, #0x1\n"
-			  "msr	S3_0_C15_C2_7, x0\n"
-			  "1:\n"
-			  "isb\n"
-			  "wfi\n"
-			  "b 1b\n");
+	write_dbgprcr_el1(0);
+	psci_pwrdown_cpu_start(PLAT_MAX_OFF_STATE);
+	psci_power_down_wfi();
+	/* should never reach here */
+	panic();
 }
 
 static void nonboot_cpus_off(void)
@@ -1315,18 +1312,9 @@ int rockchip_soc_sys_pwr_dm_resume(void)
 	return 0;
 }
 
-void __dead2 rockchip_soc_cores_pd_pwr_dn_wfi(const
-					psci_power_state_t *target_state)
-{
-	psci_power_down_wfi();
-	/* should never reach here */
-	panic();
-}
-
 void __dead2 rockchip_soc_sys_pd_pwr_dn_wfi(void)
 {
 	cpus_pd_req_enter_wfi();
-	psci_power_down_wfi();
 	/* should never reach here */
 	panic();
 }
