@@ -183,6 +183,11 @@
 #define BL2_LIMIT			BL31_BASE
 
 /*
+ * When building TPM drivers, a larger BL2 Trusted SRAM size is required
+ */
+#define ENLARGED_BL2_SIZE		ULL(0x000FF000)
+
+/*
  * BL31 specific defines.
  *
  * Put BL31 at the top of the Trusted SRAM. BL31_BASE is calculated using the
@@ -260,5 +265,14 @@
  * System counter
  */
 #define SYS_COUNTER_FREQ_IN_TICKS	ULL(19200000)
+
+/*
+ * TCG Event Log
+ *
+ * Includes location of DT in DRAM to be consumed by BL33
+ */
+#define PLAT_RPI3_DTO_BASE          ULL(0x11530000)
+#define PLAT_RPI3_DTO_MAX_SIZE      ULL(0x001000)
+#define PLAT_ARM_EVENT_LOG_MAX_SIZE UL(0x400)
 
 #endif /* PLATFORM_DEF_H */
