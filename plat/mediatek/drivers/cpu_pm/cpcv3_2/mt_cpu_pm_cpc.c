@@ -247,7 +247,6 @@ void mtk_cpc_init(void)
 
 	mtk_cpc_config(CPC_SMC_CONFIG_AUTO_OFF_THRES, 8000);
 
-	/* enable CPC */
 	mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG, CPC_CTRL_ENABLE);
 	mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG, SSPM_CORE_PWR_ON_EN);
 }
