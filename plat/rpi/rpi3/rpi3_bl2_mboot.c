@@ -8,6 +8,8 @@
 #include <stdarg.h>
 #include <stdint.h>
 
+#include "./include/rpi3_measured_boot.h"
+
 #include <drivers/auth/crypto_mod.h>
 #if DISCRETE_TPM
 #include <drivers/gpio.h>
@@ -109,17 +111,40 @@ void bl2_plat_mboot_init(void)
 
 void bl2_plat_mboot_finish(void)
 {
+	int rc;
+
+	/* Event Log address in Non-Secure memory */
+	uintptr_t ns_log_addr;
+
 	/* Event Log filled size */
 	size_t event_log_cur_size;
 
 	event_log_cur_size = event_log_get_cur_size((uint8_t *)event_log_start);
+	rc = rpi3_set_nt_fw_info(event_log_cur_size, &ns_log_addr);
+	if (rc != 0) {
+		ERROR("%s(): Unable to update %s_FW_CONFIG\n",
+			__func__, "NT");
+		/*
+		 * It is a fatal error because on RPi U-boot assumes that
+		 * a valid event log exists and will use it to record the
+		 * measurements into the fTPM.
+		 */
+		panic();
+	}
+
+	/* Copy Event Log to Non-secure memory */
+	(void)memcpy((void *)ns_log_addr, (const void *)event_log_start,
+		     event_log_cur_size);
+
+	/* Ensure that the Event Log is visible in Non-secure memory */
+	flush_dcache_range(ns_log_addr, event_log_cur_size);
 
 	/* Dump Event Log for user view */
 	dump_event_log((uint8_t *)event_log_start, event_log_cur_size);
 
 	#if DISCRETE_TPM
 	/* relinquish control of TPM locality 0 and close interface */
-	int rc = tpm_interface_close(&chip_data, 0);
+	rc = tpm_interface_close(&chip_data, 0);
 	if (rc != 0) {
 		ERROR("BL2: TPM interface close failed\n");
 	}
