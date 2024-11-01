@@ -22,6 +22,30 @@
       },
       "revId": "4d09a25723dedf2fb0c0045be95423c964b5f365",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8cfc51_f1a37dae",
+        "filename": "plat/rpi/common/rpi3_common.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-01T18:43:25Z",
+      "side": 1,
+      "message": "This code needed to be removed, it has nothing to do with tpm initialization. It changes the UART TX and RX pins from terminal output to ALT5 mode which supports device communication. This can be handled in a better way, by using config.txt in the SD Card to set parameters as needed.",
+      "parentUuid": "ba5f3edf_9166af2a",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 1
+      },
+      "revId": "4d09a25723dedf2fb0c0045be95423c964b5f365",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
