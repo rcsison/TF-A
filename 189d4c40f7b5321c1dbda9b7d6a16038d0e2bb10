@@ -51,6 +51,24 @@
       "parentUuid": "0afd883f_3910a403",
       "revId": "189d4c40f7b5321c1dbda9b7d6a16038d0e2bb10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99f9b921_b1a5242d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-01T16:43:41Z",
+      "side": 1,
+      "message": "updated patch, now split into two patches:\n1. Measured Boot patch that contains the infrastructure for measured boot with TPM on Raspberry Pi 3. Contains GPIO bit-banged SPI driver\n2. Implementation for EventLog handoff mechanism to BL33 via FW_NT_CONFIG, this has not been validated since I have not been able to get BL33 to recieve the EventLog and handle it yet... Therefore I will put up a patch to internal gerrit for now.",
+      "parentUuid": "929a5c2d_10143abf",
+      "revId": "189d4c40f7b5321c1dbda9b7d6a16038d0e2bb10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
