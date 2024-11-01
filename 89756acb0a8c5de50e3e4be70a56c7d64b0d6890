@@ -70,6 +70,24 @@
       "parentUuid": "3457fd4c_85c71ded",
       "revId": "89756acb0a8c5de50e3e4be70a56c7d64b0d6890",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e7de70_770ba31e",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-11-01T09:45:42Z",
+      "side": 1,
+      "message": "True, TC1 should probably be an error (I would almost guarantee that you\u0027ll get a build error eventually if you try and build it anyway 😊). My preference would be:\n1. In this patch, TC1 is error, TC2 is warning\n2. We go away and remove TC2 references\n3. We make TC2 a warning as well",
+      "parentUuid": "4bd02b70_8523b0d4",
+      "revId": "89756acb0a8c5de50e3e4be70a56c7d64b0d6890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
