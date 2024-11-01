@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f68359c7_673c8898",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-01T16:20:14Z",
+      "side": 1,
+      "message": "Yes, DT access in BL31 is done in sip_svc_init() when MMU is off.",
+      "parentUuid": "b61df0bc_ec750b73",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "f18f0aec2c0ce9b396da150de72452628ca54e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd6150d8_166a0808",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2024-11-01T08:20:12Z",
       "side": 1,
       "message": "It would be nice if platforms configured GPT at the same stage.\nIf there is not enough secure memory already available, more may need to be defined with GPT before loading Secure or Realm firmware.\nAre we sure GPT never needs to be configured before loading other Secure or Realm firmware?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "f18f0aec2c0ce9b396da150de72452628ca54e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ded926_70f50044",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-01T16:20:14Z",
+      "side": 1,
+      "message": "\u003e It would be nice if platforms configured GPT at the same stage.\n\nI will talk with Jean-Philippe about moving GPT configuration on FVP to BL31 as well.  We discuss this earlier for QEMU and couldn\u0027t find a reason not to do it a BL31.  It is actually better there since all the platform specific initialization has been done. \n\n\u003e If there is not enough secure memory already available, more may need to be defined with GPT before loading Secure or Realm firmware.\n\nI\u0027m not sure to grasp the full extent of your comment.  That said it is not a question of having enough memory but when the GPT is configured and enabled.  \n\n\u003e Are we sure GPT never needs to be configured before loading other Secure or Realm firmware?\n\nEnabling GPT checks at BL2 doesn\u0027t buy much from a security point of view and almost garantees the GPT table will need to be reconfigured at BL31.  FVP and QEMU-virt are somewhat simple platforms, when using more complex configurations such as QEMU-sbsa or real hardware the shortcomings of enabling GPT check at BL2 become apparent.",
+      "parentUuid": "b7d0ca84_9f2378fa",
       "range": {
         "startLine": 20,
         "startChar": 0,
