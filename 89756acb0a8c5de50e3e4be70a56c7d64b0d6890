@@ -52,6 +52,24 @@
       "parentUuid": "67894f39_a22b1536",
       "revId": "89756acb0a8c5de50e3e4be70a56c7d64b0d6890",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd02b70_8523b0d4",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-01T09:43:00Z",
+      "side": 1,
+      "message": "I realized that TC1 has already been removed from the TF-A repository, so it makes sense to treat its compilation as an error. However, this doesn’t yet apply to TC2. If you’re all fine with keeping it as a warning for now, we can later update it to an error in future patches, once the code cleanup for TC2 is complete(same as Jackson mentioned)—making it applicable to both TC1 and TC2.\nOr we can refine this condition to trigger an error for TC1 and a warning for TC2.\nLet me know which approach you prefer.",
+      "parentUuid": "3457fd4c_85c71ded",
+      "revId": "89756acb0a8c5de50e3e4be70a56c7d64b0d6890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
