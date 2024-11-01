@@ -34,6 +34,24 @@
       "parentUuid": "850cc47f_99325667",
       "revId": "89756acb0a8c5de50e3e4be70a56c7d64b0d6890",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3457fd4c_85c71ded",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-11-01T09:27:21Z",
+      "side": 1,
+      "message": "IMO, a warning is fine for now and then we can remove references to it as a subsequent commit and then make this an error",
+      "parentUuid": "67894f39_a22b1536",
+      "revId": "89756acb0a8c5de50e3e4be70a56c7d64b0d6890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
