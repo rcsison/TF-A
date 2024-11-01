@@ -16,6 +16,24 @@
       "message": "can you make this warning to error",
       "revId": "89756acb0a8c5de50e3e4be70a56c7d64b0d6890",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67894f39_a22b1536",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-01T09:24:47Z",
+      "side": 1,
+      "message": "Generally, we mark all deprecated features with a warning as long as their code remains in the repository. Do you think all instances of TC2 have been fully removed from the TF-A repository? If not, I believe we should still allow the build but display a warning, as we have discontinued support for it. Let me know what do you think?",
+      "parentUuid": "850cc47f_99325667",
+      "revId": "89756acb0a8c5de50e3e4be70a56c7d64b0d6890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
