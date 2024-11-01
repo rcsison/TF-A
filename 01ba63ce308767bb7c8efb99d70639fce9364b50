@@ -46,6 +46,30 @@
       },
       "revId": "01ba63ce308767bb7c8efb99d70639fce9364b50",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2853a7b2_791e30cd",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-01T20:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deddc292_c2935098",
+      "range": {
+        "startLine": 924,
+        "startChar": 1,
+        "endLine": 930,
+        "endChar": 53
+      },
+      "revId": "01ba63ce308767bb7c8efb99d70639fce9364b50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
