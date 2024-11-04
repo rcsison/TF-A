@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a8770a_c3268df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-04T09:06:05Z",
+      "side": 1,
+      "message": "I think we agreed on the change, but I\u0027ll need to update the documentation to describe the modification and what needs to be done. I won\u0027t have time to do that before tag v2.12 is set, so I\u0027ll set the series as WIP for the moment.",
+      "revId": "6cea10edec1c3c70dfebf3f278408effac1e1d1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
