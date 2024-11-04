@@ -16,6 +16,47 @@
       "message": "Hi, Manish and Olivier,\n\nCan you take a look at the failure?\n\n```\n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\n\nNew source files have been identified in your patch..\nplat/mediatek/drivers/rng/mt8188/rng_plat.c\n```",
       "revId": "b88d1f527baa5e2666df465acb85e09a2f8c9f8b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92c2407_13114b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-04T07:56:35Z",
+      "side": 1,
+      "message": "Hi you\u0027d need to add a build command using the new MTK trng option in https://git.trustedfirmware.org/plugins/gitiles/ci/tf-a-ci-scripts/+/refs/heads/master/script/tf-coverity/tf-cov-make",
+      "parentUuid": "6568fc3b_a7d8a5bc",
+      "revId": "b88d1f527baa5e2666df465acb85e09a2f8c9f8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e6400e_19586e3a",
+        "filename": "plat/mediatek/mt8188/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-04T07:56:35Z",
+      "side": 1,
+      "message": "May this conflict with the already existing TF-A option ?\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/master/docs/getting_started/build-options.rst#998",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "b88d1f527baa5e2666df465acb85e09a2f8c9f8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
