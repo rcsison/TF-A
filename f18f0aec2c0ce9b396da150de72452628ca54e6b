@@ -229,6 +229,24 @@
       "message": "I\u0027m not sure what the \"commitlint\" tool is complaining about - the title of the patch seems perfectly valid.  Is this something you plan on overwriting or should I refactor?",
       "revId": "f18f0aec2c0ce9b396da150de72452628ca54e6b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158abc21_79635e86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-04T16:19:08Z",
+      "side": 1,
+      "message": "Hi Mathieu, if you click the console log for commitlint job you can have some clues about the errors, but I admit some are not very straightforward. The tool checks the commit message follows Conventional Commits specification.\n\n- subject must not be sentence-case, start-case, pascal-case, upper-case [subject-case]: this is usually triggered when the first letter after the colon is uppercase.\nYou should then have \u0027refactor(qemu): move GPT setup to BL31\u0027 for the current patch. The qemu_sbsa for topic should be changed to qemu-sbsa for the 2 patches in your series using that topic.",
+      "parentUuid": "17cbf27a_5d8f1917",
+      "revId": "f18f0aec2c0ce9b396da150de72452628ca54e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
