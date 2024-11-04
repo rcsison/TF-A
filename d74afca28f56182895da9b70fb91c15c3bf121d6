@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d998fb8f_3a6bd202",
+        "filename": "bl32/tsp/tsp_context.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-04T13:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a297122_f532980e",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc9a0d0_8698e562",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-10-29T10:45:41Z",
       "side": 1,
       "message": "Nit: I think this comment should look like this instead:\n\n```\n/**\n * --------------------------------------------------------\n * Private Helper functions required to access and modify\n * EL1 context registers at S-EL1.\n * --------------------------------------------------------\n */```\n \nor this:\n\n```\n/*\n * --------------------------------------------------------\n * Private Helper functions required to access and modify\n * EL1 context registers at S-EL1.\n * --------------------------------------------------------\n */```",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08efc6a3_b12cd31b",
+        "filename": "bl32/tsp/tsp_context.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-04T13:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc9a0d0_8698e562",
       "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -86,6 +122,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060d282e_60207a2b",
+        "filename": "bl32/tsp/tsp_context.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-04T13:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b2fb094_2e9c9894",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6d5fa2_7e3159d2",
@@ -103,6 +157,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce323ed6_db6a2a0d",
+        "filename": "bl32/tsp/tsp_context.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-04T13:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6d5fa2_7e3159d2",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfda8a93_ef02a7aa",
@@ -116,6 +188,24 @@
       "writtenOn": "2024-10-29T10:45:41Z",
       "side": 1,
       "message": "Does that function perform a check? I\u0027m not sure if it can be considered a check, but maybe.",
+      "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7402e74d_de3e8f3b",
+        "filename": "services/spd/tspd/tspd_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-04T13:32:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dfda8a93_ef02a7aa",
       "revId": "d74afca28f56182895da9b70fb91c15c3bf121d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
