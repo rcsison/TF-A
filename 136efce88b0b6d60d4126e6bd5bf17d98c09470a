@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cda1eee_09dc7f36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-04T14:22:05Z",
+      "side": 1,
+      "message": "Wrap this at 72 chars please.",
+      "revId": "136efce88b0b6d60d4126e6bd5bf17d98c09470a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
