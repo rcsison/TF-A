@@ -70,6 +70,23 @@
       "parentUuid": "0e5a3983_59c8102e",
       "revId": "827699dd7ae923d68696cf3db4ac82083dbb1a41",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f795274_eed1c98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-04T15:20:49Z",
+      "side": 1,
+      "message": "@Boyan: so I proposed an addition to the LS64-ACCDATA test to TF-A-tests:\nhttps://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/33136\nThat fails without this patch and passed with it.",
+      "revId": "827699dd7ae923d68696cf3db4ac82083dbb1a41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
