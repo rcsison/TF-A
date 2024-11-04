@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7201185d_f02d4199",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-04T14:17:46Z",
+      "side": 1,
+      "message": "nit: the optional scope should be specified within the brackets, use either tc or fpga in the optional scope field [1].\n\n[1] https://www.conventionalcommits.org/en/v1.0.0/#summary",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "3bd113821002d0bdfc6f69f1468b34b28bdb817d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
