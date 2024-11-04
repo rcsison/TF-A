@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "804538d7_6511cedb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-11-04T11:17:37Z",
+      "side": 1,
+      "message": "No need for that.",
+      "parentUuid": "8fba948e_706fb9d1",
+      "revId": "b88d1f527baa5e2666df465acb85e09a2f8c9f8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50e6400e_19586e3a",
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "No, it is the same as TF-A provide one.\nWe can also add ```TRNG_SUPPORT\u003d0``` in build option.\nIt can override the configuration in platform.mk",
       "parentUuid": "50e6400e_19586e3a",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "b88d1f527baa5e2666df465acb85e09a2f8c9f8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ff35b7_c53dc7fb",
+        "filename": "plat/mediatek/mt8188/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-11-04T11:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6723ee_07d98a34",
       "range": {
         "startLine": 42,
         "startChar": 8,
