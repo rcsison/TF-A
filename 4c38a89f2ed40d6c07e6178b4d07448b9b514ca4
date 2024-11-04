@@ -16,6 +16,24 @@
       "message": "Small nit - otherwise LGTM.",
       "revId": "4c38a89f2ed40d6c07e6178b4d07448b9b514ca4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d28ea2_ca299653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-11-04T18:03:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "0236a59b_3966229a",
+      "revId": "4c38a89f2ed40d6c07e6178b4d07448b9b514ca4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
