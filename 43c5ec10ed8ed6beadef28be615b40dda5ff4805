@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b47a32_3c27261e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-04T08:50:10Z",
+      "side": 1,
+      "message": "There are merge conflicts with this patch preventing us to merge the series. Could you rebase the entire series on top of integration branch?",
+      "revId": "43c5ec10ed8ed6beadef28be615b40dda5ff4805",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
