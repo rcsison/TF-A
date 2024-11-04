@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f513aed_bb54b839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-04T15:59:36Z",
+      "side": 1,
+      "message": "but these patches are still WIP, are they close to done? I\u0027d be fine with this but, the only problem with this is that the next release is meant to be LTS right? Having this patch in it would see several years worth of benefit (30 minutes savings on CI+1).",
+      "parentUuid": "82482cbd_1728cc28",
+      "revId": "016641dfd1e6e8e1948950c08a20a7bcb3847988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143c0db6_11beb037",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-11-04T13:56:18Z",
       "side": 1,
       "message": "Rather than accepting the upper-cased BL stage name, can we upper-case with a separate variable it at the top of this function?",
+      "revId": "016641dfd1e6e8e1948950c08a20a7bcb3847988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d55f5e8_5b0d9105",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-04T15:59:36Z",
+      "side": 1,
+      "message": "erm, that won\u0027t be ideal as there\u0027s also MAKE_S and these two are both in a foreach loop so that will result in lots of calls and won\u0027t help with the build speed. This really takes the calls down to pretty much 1 per BL",
+      "parentUuid": "143c0db6_11beb037",
       "revId": "016641dfd1e6e8e1948950c08a20a7bcb3847988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
