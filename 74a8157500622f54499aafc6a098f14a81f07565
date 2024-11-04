@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c9cb29_17e97349",
+        "filename": "docs/plat/arm/juno/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-04T07:18:57Z",
+      "side": 1,
+      "message": "this is still pointing to 2.12.0 version. This also needs an update.\nmarked below.",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "74a8157500622f54499aafc6a098f14a81f07565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b9562b_51357fce",
+        "filename": "docs/plat/arm/juno/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-04T07:18:57Z",
+      "side": 1,
+      "message": "nit: 2024",
+      "range": {
+        "startLine": 244,
+        "startChar": 20,
+        "endLine": 244,
+        "endChar": 24
+      },
+      "revId": "74a8157500622f54499aafc6a098f14a81f07565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6536f0_eb51931a",
+        "filename": "docs/plat/arm/juno/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-04T07:18:57Z",
+      "side": 1,
+      "message": "2.15.0 ?",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 88
+      },
+      "revId": "74a8157500622f54499aafc6a098f14a81f07565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
