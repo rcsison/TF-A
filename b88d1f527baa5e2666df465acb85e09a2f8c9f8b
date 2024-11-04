@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fba948e_706fb9d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2024-11-04T08:12:50Z",
+      "side": 1,
+      "message": "We enable ```TRNG_SUPPORT``` in our platform.mk by default. Should we also add the build option in ```script/tf-coverity/tf-cov-make```?\nI think that the new source C file has been compiled.\nhttps://ci-builds.trustedfirmware.org/static-files/MKGjYVRh7p-wfcnm90gM-CCP1V0YGZ6rLlpkB9fJCmsxNzMwNzA3NTAwMjgwOjk6YW5vbnltb3VzOmpvYi90Zi1hLWJ1aWxkZXIvNDQ0MTE1NC9hcnRpZmFjdA\u003d\u003d/artefacts/build.log",
+      "parentUuid": "c92c2407_13114b66",
+      "revId": "b88d1f527baa5e2666df465acb85e09a2f8c9f8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50e6400e_19586e3a",
         "filename": "plat/mediatek/mt8188/platform.mk",
         "patchSetId": 4
@@ -49,6 +67,30 @@
       "writtenOn": "2024-11-04T07:56:35Z",
       "side": 1,
       "message": "May this conflict with the already existing TF-A option ?\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/master/docs/getting_started/build-options.rst#998",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "b88d1f527baa5e2666df465acb85e09a2f8c9f8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6723ee_07d98a34",
+        "filename": "plat/mediatek/mt8188/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2024-11-04T08:12:50Z",
+      "side": 1,
+      "message": "No, it is the same as TF-A provide one.\nWe can also add ```TRNG_SUPPORT\u003d0``` in build option.\nIt can override the configuration in platform.mk",
+      "parentUuid": "50e6400e_19586e3a",
       "range": {
         "startLine": 42,
         "startChar": 8,
