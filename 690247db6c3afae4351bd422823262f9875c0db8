@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd0388f_e95b141d",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-04T11:01:17Z",
+      "side": 1,
+      "message": "Are those registers TCx implementation specific? In which case they should move to some tc header.\nOr are those registers CME implementation specific? In which case, we\u0027d want to define some cme.h header?",
+      "range": {
+        "startLine": 1545,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 39
+      },
+      "revId": "690247db6c3afae4351bd422823262f9875c0db8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6995fae_3a782312",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-04T11:01:17Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 718,
+        "startChar": 0,
+        "endLine": 723,
+        "endChar": 58
+      },
+      "revId": "690247db6c3afae4351bd422823262f9875c0db8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
