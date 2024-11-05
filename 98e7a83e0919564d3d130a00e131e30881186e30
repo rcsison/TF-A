@@ -87,6 +87,24 @@
       "message": "This doesn\u0027t look really related to me.\n\nIf this was made on purpose, could you please provide some context in the commit log? or a separate commit maybe?",
       "revId": "98e7a83e0919564d3d130a00e131e30881186e30",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877481d5_76ff9e93",
+        "filename": "plat/rockchip/rk3588/drivers/pmu/pmu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-11-05T13:29:38Z",
+      "side": 0,
+      "message": "This is on purpose - `cpus_pd_req_enter_wfi` is marked as `__dead2` now - the call to `psci_power_down_wfi` becomes unreachable and the compiler complains (it was always unreachable, but the compiler just didn\u0027t know that before).",
+      "parentUuid": "f97bb254_2ed75544",
+      "revId": "98e7a83e0919564d3d130a00e131e30881186e30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
