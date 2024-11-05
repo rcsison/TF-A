@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed91ee41_b3540a5d",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-11-05T12:45:48Z",
+      "side": 1,
+      "message": "Just wondering why it has to be arm plat specific function, can it not be used by other platforms?",
+      "revId": "feb5097663f33e5a3837bed570505ead8e3c2b08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
