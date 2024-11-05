@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2577cf9c_53d0ff30",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-11-05T04:41:26Z",
+      "side": 1,
+      "message": "We tried to avoid BL31 trying to hardcode information about GPT tables and rather pick this up from sysregs. \n\nNow it seems that it is inevitable for this information to be passed from BL2 to BL31. In this case, this will need to be part of dynamic config data passed from BL2 to BL31 to avoid FVP platform port rely on hardcoded values.",
+      "revId": "44b4849e8ecaf9236696921b7cc0a0c48039be0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
