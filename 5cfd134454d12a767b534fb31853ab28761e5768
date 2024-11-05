@@ -80,6 +80,30 @@
       },
       "revId": "5cfd134454d12a767b534fb31853ab28761e5768",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc82167_0af58bc2",
+        "filename": "tools/cert_create/include/key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-05T18:00:20Z",
+      "side": 1,
+      "message": "Apologies for the delay in reviewing this patch, it somehow slipped through. Looking into it, I recalled that when Lauren previously added support for ECDSA with the P-384 curve, she encountered an issue that was resolved here [1]. It appears that KEY_SIZE is being used on the ST platform somehow, so it would be best to update the documentation to reflect this IMO.\n\n[1]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/24060/2/plat/st/common/common.mk#180",
+      "parentUuid": "90ce6b99_97daadc7",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "5cfd134454d12a767b534fb31853ab28761e5768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
