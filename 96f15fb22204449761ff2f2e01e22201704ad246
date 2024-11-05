@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8d2ae8_4e3b80c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-05T17:50:19Z",
+      "side": 1,
+      "message": "As discussed, please move that GPIO bitbang SPI driver into a separate patch. It should be renamed to just gpio_spi.c, and ideally be moved out of drivers/rpi3, but the latter is optional: it could as well stay there, similar to drivers/ti/uart for the 8250 driver.\nIf you follow those comments below, \"grep -i rpi gpio_spi.c\" should come back empty-handed, which underlines that this is a generic driver.",
+      "revId": "96f15fb22204449761ff2f2e01e22201704ad246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cfb056_9032506b",
+        "filename": "drivers/rpi3/gpio/rpi3_gpio_spi.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-05T17:50:19Z",
+      "side": 1,
+      "message": "You don\u0027t need this line at all.",
+      "revId": "96f15fb22204449761ff2f2e01e22201704ad246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0732006a_39818925",
+        "filename": "drivers/rpi3/gpio/rpi3_gpio_spi.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-05T17:50:19Z",
+      "side": 1,
+      "message": "I suggest renaming \"rpi_spixxx\" to \"gpio_spixxx\", since this is what this driver is really about",
+      "revId": "96f15fb22204449761ff2f2e01e22201704ad246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9facce03_90c17a0c",
+        "filename": "drivers/rpi3/gpio/rpi3_gpio_spi.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-05T17:50:19Z",
+      "side": 1,
+      "message": "and this is not needed as well.",
+      "revId": "96f15fb22204449761ff2f2e01e22201704ad246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
