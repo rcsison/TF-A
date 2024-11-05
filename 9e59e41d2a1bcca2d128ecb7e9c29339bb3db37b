@@ -219,6 +219,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7938267d_528f199d",
+        "filename": "plat/mediatek/mt8196/include/plat_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2024-11-05T08:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "826c3924_7cc4f486",
+      "revId": "9e59e41d2a1bcca2d128ecb7e9c29339bb3db37b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "846e51e4_864e8781",
