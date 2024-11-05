@@ -16,6 +16,24 @@
       "message": "We tried to avoid BL31 trying to hardcode information about GPT tables and rather pick this up from sysregs. \n\nNow it seems that it is inevitable for this information to be passed from BL2 to BL31. In this case, this will need to be part of dynamic config data passed from BL2 to BL31 to avoid FVP platform port rely on hardcoded values.",
       "revId": "44b4849e8ecaf9236696921b7cc0a0c48039be0b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7fceff_88f19a6b",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-11-05T12:48:32Z",
+      "side": 1,
+      "message": "This function is called by arm_gpt_setup() \u003c- arm_bl2_plat_arch_setup(), which is in BL2 code \u0026 already uses l1_mem_base \u0026 l1_mem_size parameters.\nData from BL2 to BL31 should be passed to gpt_runtime_init() called by arm_bl31_plat_arch_setup().\nl1_bitlocks_base entry can be added to fvp_fw_config.dts \u0026 passed in FW_CONFIG image, or added as an extra arg4 parameter to bl31_setup() \u0026 bl31_early_platform_setup2() passed from bl31_entrypoint.",
+      "parentUuid": "2577cf9c_53d0ff30",
+      "revId": "44b4849e8ecaf9236696921b7cc0a0c48039be0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
