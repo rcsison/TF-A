@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "599dc077_16759526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-11-05T17:18:00Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t mean to submit this comment - I resolved to just deal with any conflicts on my branch in the end.",
+      "parentUuid": "9351d165_67999d3d",
+      "revId": "016641dfd1e6e8e1948950c08a20a7bcb3847988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143c0db6_11beb037",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "erm, that won\u0027t be ideal as there\u0027s also MAKE_S and these two are both in a foreach loop so that will result in lots of calls and won\u0027t help with the build speed. This really takes the calls down to pretty much 1 per BL",
       "parentUuid": "143c0db6_11beb037",
+      "revId": "016641dfd1e6e8e1948950c08a20a7bcb3847988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0bac6f_8c72c3c3",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-11-05T17:18:00Z",
+      "side": 1,
+      "message": "Could we pass it up from `MAKE_BL` at least, in that case?",
+      "parentUuid": "6d55f5e8_5b0d9105",
       "revId": "016641dfd1e6e8e1948950c08a20a7bcb3847988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
