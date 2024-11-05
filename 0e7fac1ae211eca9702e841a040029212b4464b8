@@ -22,6 +22,30 @@
       },
       "revId": "0e7fac1ae211eca9702e841a040029212b4464b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2b1071_33caff3d",
+        "filename": "plat/arm/board/fvp/fconf/fconf_hw_config_getter.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-11-05T09:53:15Z",
+      "side": 1,
+      "message": "https://michael2012z.medium.com/understanding-pci-node-in-fdt-769a894a13cc:\n\"ranges data is in the form of PCI address, CPU address, PCI size . Only the size in PCI space is needed. The size in CPU space is not needed, because it has to be the same as that in the PCI space.\"",
+      "parentUuid": "e1341306_2b325ac1",
+      "range": {
+        "startLine": 413,
+        "startChar": 10,
+        "endLine": 413,
+        "endChar": 13
+      },
+      "revId": "0e7fac1ae211eca9702e841a040029212b4464b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
