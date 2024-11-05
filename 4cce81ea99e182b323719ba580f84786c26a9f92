@@ -22,6 +22,75 @@
       },
       "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfa9c0b_98c304b5",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-05T17:18:14Z",
+      "side": 1,
+      "message": "static struct",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549772e1_8e98b167",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-05T17:18:14Z",
+      "side": 1,
+      "message": "spi_tpm_data_t to remain consistent with line #34?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382b7527_c1d3a354",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-05T17:18:14Z",
+      "side": 1,
+      "message": "Add a tpm_ prefix?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
