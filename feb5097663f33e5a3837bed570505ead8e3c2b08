@@ -16,6 +16,24 @@
       "message": "Just wondering why it has to be arm plat specific function, can it not be used by other platforms?",
       "revId": "feb5097663f33e5a3837bed570505ead8e3c2b08",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c322d4_7976ca5e",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-06T10:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed91ee41_b3540a5d",
+      "revId": "feb5097663f33e5a3837bed570505ead8e3c2b08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
