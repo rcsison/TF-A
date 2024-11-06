@@ -110,6 +110,7 @@ struct __attribute__((packed)) transfer_list_entry {
 CASSERT(sizeof(struct transfer_list_entry) == U(0x8), assert_transfer_list_entry_size);
 
 void transfer_list_dump(struct transfer_list_header *tl);
+struct transfer_list_header *transfer_list_ensure(void *addr, size_t size);
 entry_point_info_t *
 transfer_list_set_handoff_args(struct transfer_list_header *tl,
 			       entry_point_info_t *ep_info);
@@ -148,6 +149,7 @@ transfer_list_next(struct transfer_list_header *tl,
 
 struct transfer_list_entry *transfer_list_find(struct transfer_list_header *tl,
 					       uint32_t tag_id);
+
 
 #endif /*__ASSEMBLER__*/
 #endif /*__TRANSFER_LIST_H*/
