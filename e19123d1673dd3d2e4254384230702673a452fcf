@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b92fe6_1aee00fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-06T13:20:46Z",
+      "side": 1,
+      "message": "Ideally this patch should be split in 3. One for the common include file, one for the transfer_list header and one for arm platform changes",
+      "revId": "e19123d1673dd3d2e4254384230702673a452fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
