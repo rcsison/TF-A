@@ -1275,7 +1275,7 @@
 
 /* AMCNTENSET0_EL0 definitions */
 #define AMCNTENSET0_EL0_Pn_SHIFT	U(0)
-#define AMCNTENSET0_EL0_Pn_MASK		ULL(0xffff)
+#define AMCNTENSET0_EL0_Pn_MASK		ULL(0xf)
 
 /* AMCNTENSET1_EL0 definitions */
 #define AMCNTENSET1_EL0_Pn_SHIFT	U(0)
@@ -1283,7 +1283,7 @@
 
 /* AMCNTENCLR0_EL0 definitions */
 #define AMCNTENCLR0_EL0_Pn_SHIFT	U(0)
-#define AMCNTENCLR0_EL0_Pn_MASK		ULL(0xffff)
+#define AMCNTENCLR0_EL0_Pn_MASK		ULL(0xf)
 
 /* AMCNTENCLR1_EL0 definitions */
 #define AMCNTENCLR1_EL0_Pn_SHIFT	U(0)

@@ -639,10 +639,10 @@ void cm_setup_context(cpu_context_t *ctx, const entry_point_info_t *ep)
  * overwritten by el3_exit.
  ******************************************************************************/
 #if IMAGE_BL31
-void cm_manage_extensions_el3(void)
+void cm_manage_extensions_el3(unsigned int cpu_idx)
 {
 	if (is_feat_amu_supported()) {
-		amu_init_el3();
+		amu_init_el3(cpu_idx);
 	}
 
 	if (is_feat_sme_supported()) {
@@ -809,6 +809,7 @@ static void manage_extensions_common(cpu_context_t *ctx)
 static void manage_extensions_nonsecure(cpu_context_t *ctx)
 {
 #if IMAGE_BL31
+	/* NOTE: registers are not context switched */
 	if (is_feat_amu_supported()) {
 		amu_enable(ctx);
 	}
