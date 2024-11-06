@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b6611c1_96108dbc",
+        "filename": "include/lib/hob/mmram.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-11-06T15:24:27Z",
+      "side": 1,
+      "message": "Because we want to preserve original source code\u0027s Copyright.\nThat\u0027s why we copied StandaloneMm*.c for remain history :)",
+      "parentUuid": "b0c61f74_75a1cee0",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "f44330f87b424c127ead354c6d00f0e7d0fdeee4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4b4502b_95c65fc7",
         "filename": "include/lib/hob/mpinfo.h",
         "patchSetId": 13
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-06T11:02:16Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "f44330f87b424c127ead354c6d00f0e7d0fdeee4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db86fa8a_435439c9",
+        "filename": "include/lib/hob/mpinfo.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-11-06T15:24:27Z",
+      "side": 1,
+      "message": "Because we want to preserve original source code\u0027s Copyright.\nThat\u0027s why we copied StandaloneMm*.c for remain history :)",
+      "parentUuid": "f4b4502b_95c65fc7",
       "range": {
         "startLine": 4,
         "startChar": 0,
