@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2024, ARM Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,6 +7,8 @@
 #include <assert.h>
 
 #include <platform_def.h>
+
+#include <.include/rpi3_measured_boot.h>
 
 #include <arch_helpers.h>
 #include <common/bl_common.h>
@@ -66,6 +68,9 @@ void bl2_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 
 	/* Setup SDHost driver */
 	rpi3_sdhost_setup();
+
+	/* populate eventlog addr and size for use in bl2 mboot */
+	bl2_mboot_eventlog_init(arg2, arg3);
 
 	plat_rpi3_io_setup();
 }
