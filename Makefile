@@ -775,6 +775,32 @@ endif
 # Check incompatible options and dependencies
 ################################################################################
 
+# Ensure FEAT_S2POE and FEAT_S1POE are enabled together
+ifneq ($(ENABLE_FEAT_S2POE),0)
+	ifeq ($(ENABLE_FEAT_S1POE),0)
+                $(error "ENABLE_FEAT_S2POE and ENABLE_FEAT_S1POE should be enabled together")
+	endif
+endif
+
+ifneq ($(ENABLE_FEAT_S1POE),0)
+	ifeq ($(ENABLE_FEAT_S2POE),0)
+                $(error "ENABLE_FEAT_S2POE and ENABLE_FEAT_S1POE should be enabled together")
+	endif
+endif
+
+# Ensure FEAT_S2PIE and FEAT_S1PIE are enabled together
+ifneq ($(ENABLE_FEAT_S2PIE),0)
+	ifeq ($(ENABLE_FEAT_S1PIE),0)
+                $(error "ENABLE_FEAT_S2PIE and ENABLE_FEAT_S1PIE should be enabled together")
+	endif
+endif
+
+ifneq ($(ENABLE_FEAT_S1PIE),0)
+	ifeq ($(ENABLE_FEAT_S2PIE),0)
+                $(error "ENABLE_FEAT_S2PIE and ENABLE_FEAT_S1PIE should be enabled together")
+	endif
+endif
+
 # USE_DEBUGFS experimental feature recommended only in debug builds
 ifeq (${USE_DEBUGFS},1)
         ifeq (${DEBUG},1)
