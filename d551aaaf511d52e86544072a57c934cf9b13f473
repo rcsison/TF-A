@@ -52,6 +52,24 @@
       "parentUuid": "b2103e16_09f3fa5e",
       "revId": "d551aaaf511d52e86544072a57c934cf9b13f473",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda9be5b_dca0caf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-11-06T12:44:11Z",
+      "side": 1,
+      "message": "IIRC discussion with @Oliver Deprez, This should be waived in static check.\nPlease see his comments at \n  https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/30483/comments/b6f5366e_4792de0e\n\n\u003e The patch stack is in better shape wrt CI results, thanks for fixing.\n\nOn license check error, I\u0027ll confirm with others if we can waive which is likely.\n\nOn the issue from https://ci.trustedfirmware.org/job/tf-a-ci-gateway/84595/ this is unrelated to this change.",
+      "parentUuid": "482ba836_ac3a7449",
+      "revId": "d551aaaf511d52e86544072a57c934cf9b13f473",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
