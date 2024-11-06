@@ -521,3 +521,22 @@ void *transfer_list_entry_data(struct transfer_list_entry *entry)
 	}
 	return (uint8_t *)entry + entry->hdr_size;
 }
+
+/*******************************************************************************
+ * Checks transfer list is intialised, before initialising it at the provided
+ * memory location.
+ * Return pointer to the transfer entry data or NULL on error
+ ******************************************************************************/
+struct transfer_list_header *transfer_list_ensure(void *addr, size_t size)
+{
+	struct transfer_list_header *tl = NULL;
+
+	if (transfer_list_check_header(addr) == TL_OPS_ALL) {
+		return addr;
+	} else {
+		tl = transfer_list_init((void *)addr, size);
+		assert(tl != NULL);
+	}
+
+	return tl;
+}
