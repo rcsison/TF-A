@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8eb91857_614aabef",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-06T09:40:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand. If you mean for MAKE_BL to do the uppercasing, than that\u0027s what I\u0027ve done. If you mean for its caller to do it, I did think that but that was a bit more intrusive of a change and its performance impact wasn\u0027t going to be big so I left it as QoL. If you mean its callees to do the uppercasing, then again, that would undo the performance gain.",
+      "parentUuid": "6b0bac6f_8c72c3c3",
+      "revId": "016641dfd1e6e8e1948950c08a20a7bcb3847988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25232bdb_27e9e45c",
         "filename": "make_helpers/build_macros.mk",
         "patchSetId": 3
