@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de894536_951105c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-11-06T17:39:59Z",
+      "side": 1,
+      "message": "This fixes P-384 keys, as evidenced by this successful CI run: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/88533/",
+      "revId": "12a8e95303c051dc5671441a6419741db3b0964e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
