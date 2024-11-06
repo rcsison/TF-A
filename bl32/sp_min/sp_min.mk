@@ -8,7 +8,6 @@ ifneq (${ARCH}, aarch32)
 	$(error SP_MIN is only supported on AArch32 platforms)
 endif
 
-include lib/extensions/amu/amu.mk
 include lib/psci/psci_lib.mk
 
 INCLUDES		+=	-Iinclude/bl32/sp_min
@@ -27,7 +26,7 @@ BL32_SOURCES		+=	services/el3/ven_el3_svc.c			\
 endif
 
 ifneq (${ENABLE_FEAT_AMU},0)
-BL32_SOURCES		+=	${AMU_SOURCES}
+BL32_SOURCES		+=	lib/extensions/amu/${ARCH}/amu.c
 endif
 
 ifeq (${WORKAROUND_CVE_2017_5715},1)
