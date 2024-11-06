@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a39d30_c284493f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-06T13:54:16Z",
+      "side": 1,
+      "message": "Hi Chris, would it be possible to split the patch in 3: 1 for the new helper, 1 for cortex-a55 changes, and one (or 2) for platforms changes.\nThis could really help LTS backport if one of the generic changes (helper or Cortex-A55) could be required for errata corrections. We have seen the case recently, and it was quite tough to cherry-pick the minimal changes to have LTS working.\nThanks",
+      "revId": "ee4e7c089dac78975338c3d29f92f1fe385d1bdd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
