@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e1b8a4_b7e993c7",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-11-06T17:55:08Z",
+      "side": 1,
+      "message": "minor : would an XOR of the options result in less checks ?",
+      "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
