@@ -34,6 +34,24 @@
       "parentUuid": "317358ba_3dbff574",
       "revId": "d551aaaf511d52e86544072a57c934cf9b13f473",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482ba836_ac3a7449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-06T11:18:01Z",
+      "side": 1,
+      "message": "Sure - I\u0027ve kickstarted those jobs again to sanity check that result just in case. \n\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/88480/\n\nThe sanity checks also higlighted we\u0027re using BDS-2-Clause on these files:\n\nERROR: License ID error in include/lib/hob/mmram.h\nERROR: License ID error in include/lib/hob/mpinfo.h\n\nIs there any reasoning for this?",
+      "parentUuid": "b2103e16_09f3fa5e",
+      "revId": "d551aaaf511d52e86544072a57c934cf9b13f473",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
