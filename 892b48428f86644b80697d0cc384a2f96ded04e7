@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41bb620_80e82692",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-06T18:31:14Z",
+      "side": 1,
+      "message": "That cast is nasty, but fortunately not needed: the send prototype also has the const qualifier.\nBut actually the whole type situation in here is somewhat dodgy. Since this is a static helper function with just two callers, can\u0027t you just pass make it:\n\n    static int tpm_xfer(chip_data_t *chip_data, const tpm_cmd* send, uint8_t *receive) {\n\nAnd what is the received buffer for a type? Is it related to struct tpm_cmd_hdr?",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26eb7808_6dc58525",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-06T18:31:14Z",
+      "side": 1,
+      "message": "could be: return interface-\u003eget_info(chip_data, locality);",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015be829_ac403fa4",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-06T18:31:14Z",
+      "side": 1,
+      "message": "better make command_size unsigned, if you are dealing with bitwise functions.",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42f327d_39ec3760",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-06T18:31:14Z",
+      "side": 1,
+      "message": "This looks like asking for trouble, as you are creating an unaligned pointer (CMD_SIZE_OFFSET\u003d\u003d6). Where does CMD_SIZE_OFFSET come from? Can you define a struct for that, and let the compiler deal with the alignment, as you do for the send buffer?\nAlternatively use memcpy, maybe?",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf513de_c4425517",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-06T18:31:14Z",
+      "side": 1,
+      "message": "Same here, crafting an unaligned pointer.",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

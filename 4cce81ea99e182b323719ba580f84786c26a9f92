@@ -73,6 +73,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "617a45b2_00b58eb9",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-06T18:31:14Z",
+      "side": 1,
+      "message": "This does not seem to belong here, it\u0027s an implementation detail of the GPIO bitbang spi driver. Proper SPI controllers are typically hardwired or at least pinmux\u0027ed to certain pins.",
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "549772e1_8e98b167",
         "filename": "include/drivers/tpm/tpm2_chip.h",
         "patchSetId": 30
@@ -90,6 +107,23 @@
         "endLine": 24,
         "endChar": 14
       },
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b47e1f0_b8601a33",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-06T18:31:14Z",
+      "side": 1,
+      "message": "Do we really need those typedef\u0027s? Do they serve any particular purpose?\nThere seem to be three different names for the same thing:\n\n    struct spi_chip_data, spi_tpm_data, tpm_spi_data (below).\n    \nSo what about \"struct tpm_chip_spi_settings\" (no typedef), and:\n\n    struct tpm_chip_spi_settings tpm_chip_spi_settings;\n    \nbelow?\nOr something with \"plat\" or \"transport\" in it, because it really contains platform data specific to the transport protocol.",
       "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
