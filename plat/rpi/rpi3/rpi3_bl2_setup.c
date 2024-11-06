@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2024, ARM Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,6 +7,7 @@
 #include <assert.h>
 
 #include <platform_def.h>
+#include "./include/rpi3_measured_boot.h"
 
 #include <arch_helpers.h>
 #include <common/bl_common.h>
@@ -41,6 +42,16 @@ static void rpi3_sdhost_setup(void)
 	rpi3_sdhost_init(&params, &mmc_info);
 }
 
+/* Variables that hold the eventlog addr and size for use in BL2 Measured Boot */
+uint8_t *event_log_start;
+size_t event_log_size;
+
+void rpi3_mboot_fetch_eventlog_info(uint8_t **eventlog_addr, size_t *eventlog_size)
+{
+	*eventlog_addr = event_log_start;
+	*eventlog_size = event_log_size;
+}
+
 /*******************************************************************************
  * BL1 has passed the extents of the trusted SRAM that should be visible to BL2
  * in x0. This memory layout is sitting at the base of the free trusted SRAM.
@@ -66,6 +77,10 @@ void bl2_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 
 	/* Setup SDHost driver */
 	rpi3_sdhost_setup();
+
+	/* populate eventlog addr and size for use in bl2 mboot */
+	event_log_start = (uint8_t *)(uintptr_t)arg2;
+	event_log_size = arg3;
 
 	plat_rpi3_io_setup();
 }
