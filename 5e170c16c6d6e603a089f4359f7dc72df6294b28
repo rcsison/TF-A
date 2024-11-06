@@ -217,6 +217,24 @@
       "parentUuid": "5d7978b9_d9a8b1f7",
       "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9dbf49_1c8a9698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001389
+      },
+      "writtenOn": "2024-11-06T07:49:56Z",
+      "side": 1,
+      "message": "@Yann, I have no problem abandoning it, but before I do, I have a question. Is it correct to say that this patch is valid, and that the regression reported by the tests still highlights an issue that should be analyzed and progressively fixed?",
+      "parentUuid": "4ce33c38_96e02e77",
+      "revId": "5e170c16c6d6e603a089f4359f7dc72df6294b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
