@@ -23,8 +23,6 @@ ifeq (${SPM_MM},1)
   endif
 endif
 
-include lib/extensions/amu/amu.mk
-
 ifeq (${SPMC_AT_EL3},1)
   $(info Including EL3 SPMC makefile)
   include services/std_svc/spm/common/spm.mk
@@ -103,7 +101,7 @@ BL31_SOURCES		+=	services/std_svc/errata_abi/errata_abi_main.c
 endif
 
 ifneq (${ENABLE_FEAT_AMU},0)
-BL31_SOURCES		+=	${AMU_SOURCES}
+BL31_SOURCES		+=	lib/extensions/amu/${ARCH}/amu.c
 endif
 
 ifneq (${ENABLE_FEAT_FGT2},0)
