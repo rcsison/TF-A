@@ -22,6 +22,29 @@
       },
       "revId": "3bd113821002d0bdfc6f69f1468b34b28bdb817d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485d396c_f1fa7f44",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-06T09:54:03Z",
+      "side": 1,
+      "message": "since this is dram, should it not be related to the DRAM macros? This is a bit of a floating value as it is.\n\nAlso, wouldn\u0027t it need a reserved-memory node in the DTS?",
+      "range": {
+        "startLine": 211,
+        "startChar": 29,
+        "endLine": 211,
+        "endChar": 39
+      },
+      "revId": "3bd113821002d0bdfc6f69f1468b34b28bdb817d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
