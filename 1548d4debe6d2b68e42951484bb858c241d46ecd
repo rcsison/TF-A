@@ -22,6 +22,63 @@
       },
       "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd0826b_be6321a6",
+        "filename": "fdts/tc-fpga.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-06T09:51:23Z",
+      "side": 1,
+      "message": "why not use the macros in the platform_def?",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d8798b_9e78c88e",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-06T09:51:23Z",
+      "side": 1,
+      "message": "why does this config have 14G of ram and the other only 6? The underlying hardware is the same, it\u0027s just the carveout that changes, no?",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84afce5a_15cbf818",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-06T09:51:23Z",
+      "side": 1,
+      "message": "nit: this could be unified with the above definition by just setting ANDROID_FS_SIZE to 0",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
