@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df62ed0c_4ee5b2fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-06T13:19:14Z",
+      "side": 1,
+      "message": "sorry to intervene late in then review, but one of the changes does not belong here",
+      "revId": "5e6fbfb7d80379a097891189dca0d311e9881578",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424d273d_c517726b",
+        "filename": "include/lib/transfer_list.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-06T13:19:14Z",
+      "side": 1,
+      "message": "this change should be in the previous patch",
+      "revId": "5e6fbfb7d80379a097891189dca0d311e9881578",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
