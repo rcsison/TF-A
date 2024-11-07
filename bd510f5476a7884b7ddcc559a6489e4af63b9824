@@ -16,6 +16,24 @@
       "message": "minor : would an XOR of the options result in less checks ?",
       "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d85dc2_e20e9b78",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1000798
+      },
+      "writtenOn": "2024-11-07T10:52:18Z",
+      "side": 1,
+      "message": "the flags can be 1 or 2, so xor wont work",
+      "parentUuid": "27e1b8a4_b7e993c7",
+      "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
