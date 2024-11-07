@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d513e38_e1b78c69",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-07T14:58:06Z",
+      "side": 1,
+      "message": "I am thinking we rename this header file, to something like tpm_gpio_spi.h so that it contains the structure that is specific to what we are doing. Thoughts?",
+      "parentUuid": "617a45b2_00b58eb9",
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "549772e1_8e98b167",
         "filename": "include/drivers/tpm/tpm2_chip.h",
         "patchSetId": 30
@@ -130,6 +148,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3be6c8ed_4f873a81",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-07T14:58:06Z",
+      "side": 1,
+      "message": "The typedefs have no significance like you say so best I remove them, and I will contain this data in one struct of tpm_gpio_spi_settings or similar",
+      "parentUuid": "6b47e1f0_b8601a33",
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e11397_f810980a",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-07T14:58:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "549772e1_8e98b167",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "382b7527_c1d3a354",
         "filename": "include/drivers/tpm/tpm2_chip.h",
         "patchSetId": 30
@@ -141,6 +201,30 @@
       "writtenOn": "2024-11-05T17:18:14Z",
       "side": 1,
       "message": "Add a tpm_ prefix?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "4cce81ea99e182b323719ba580f84786c26a9f92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49dcb5e0_826c05a3",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-07T14:58:06Z",
+      "side": 1,
+      "message": "will rename to something with tpm in it",
+      "parentUuid": "382b7527_c1d3a354",
       "range": {
         "startLine": 34,
         "startChar": 2,
