@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t plat/rockchip/rk3399/drivers/m0/Makefile be updated too?",
       "revId": "7d501a369d56e7aa60fca85760c5f85b32ec05dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8f87e3_5de8a17d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-07T17:14:31Z",
+      "side": 1,
+      "message": "There is no uppercasing there and they have their own definitions of these macros. I also can\u0027t find where the argument is used. So unless I\u0027ve missed something, no, I don\u0027t think so.",
+      "parentUuid": "38bf3367_65498000",
+      "revId": "7d501a369d56e7aa60fca85760c5f85b32ec05dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
