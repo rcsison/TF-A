@@ -159,6 +159,30 @@
       },
       "revId": "b08d3af7594b60f863d2618bb1795a1621a62c3e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e5f476_ed489d5c",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2024-11-07T00:45:18Z",
+      "side": 1,
+      "message": "We could do an `assert`, sure.\n\nFor us, an out-of-bounds access here was caught with symbolic execution in an internal review, so it does seem possible for the bad thing to happen at run-time. For that kind of bug, I tend to prefer a check that is not removed in production builds, and I assume that `assert`s will be removed in production builds.",
+      "parentUuid": "625be053_516e1c37",
+      "range": {
+        "startLine": 1136,
+        "startChar": 50,
+        "endLine": 1136,
+        "endChar": 67
+      },
+      "revId": "b08d3af7594b60f863d2618bb1795a1621a62c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
