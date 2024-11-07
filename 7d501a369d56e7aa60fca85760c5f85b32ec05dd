@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bf3367_65498000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-07T16:59:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t plat/rockchip/rk3399/drivers/m0/Makefile be updated too?",
+      "revId": "7d501a369d56e7aa60fca85760c5f85b32ec05dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
