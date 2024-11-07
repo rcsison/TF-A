@@ -13,6 +13,7 @@
 #include <common/debug.h>
 #include <bl31/interrupt_mgmt.h>
 #include <drivers/console.h>
+#include <drivers/delay_timer.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
 #include <plat/common/platform.h>
 
@@ -98,6 +99,20 @@ static const mmap_region_t plat_rpi3_mmap[] = {
 	{0}
 };
 #endif
+
+/*******************************************************************************
+ * RPI3 delay function
+ ******************************************************************************/
+void rpi_delay(uint32_t us)
+{
+	uint64_t timeout_delay;
+
+	timeout_delay = timeout_init_us(us);
+
+	while (!timeout_elapsed(timeout_delay)) {
+		;
+	}
+}
 
 /*******************************************************************************
  * Function that sets up the console
