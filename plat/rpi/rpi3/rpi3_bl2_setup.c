@@ -89,7 +89,10 @@ void bl2_platform_setup(void)
 void bl2_plat_arch_setup(void)
 {
 	rpi3_setup_page_tables(bl2_tzram_layout.total_base,
-			       bl2_tzram_layout.total_size,
+				   /* TODO: debug and identify how to exclusively
+				    * increase BL2 SRAM size.
+				    */
+			       ENLARGED_BL2_SIZE,
 			       BL_CODE_BASE, BL_CODE_END,
 			       BL_RO_DATA_BASE, BL_RO_DATA_END
 #if USE_COHERENT_MEM
