@@ -183,6 +183,12 @@
 #define BL2_LIMIT			BL31_BASE
 
 /*
+ * When building TPM drivers, a larger BL2 Trusted SRAM size is required
+ * at the moment this is done by manually extending the rpi3 bl2 tzram size
+ */
+#define ENLARGED_BL2_SIZE		ULL(0x000FF000)
+
+/*
  * BL31 specific defines.
  *
  * Put BL31 at the top of the Trusted SRAM. BL31_BASE is calculated using the
