@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8833915f_bf8f2ab0",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-07T20:56:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d41bb620_80e82692",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26eb7808_6dc58525",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-06T18:31:14Z",
       "side": 1,
       "message": "could be: return interface-\u003eget_info(chip_data, locality);",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e3d117_472a3877",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-07T20:56:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "26eb7808_6dc58525",
       "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf464df_884b4ab2",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-07T20:56:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "015be829_ac403fa4",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e42f327d_39ec3760",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-11-06T18:31:14Z",
       "side": 1,
       "message": "This looks like asking for trouble, as you are creating an unaligned pointer (CMD_SIZE_OFFSET\u003d\u003d6). Where does CMD_SIZE_OFFSET come from? Can you define a struct for that, and let the compiler deal with the alignment, as you do for the send buffer?\nAlternatively use memcpy, maybe?",
+      "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a507255_de341b9f",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-07T20:56:33Z",
+      "side": 1,
+      "message": "using the struct and avoiding alignment issues by reading and writing bytes in send and receive commands, now will access the response command struct to access the tpm_rc",
+      "parentUuid": "e42f327d_39ec3760",
       "revId": "892b48428f86644b80697d0cc384a2f96ded04e7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
