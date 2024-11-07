@@ -7,7 +7,7 @@
 #ifndef TPM2_CHIP_H
 #define TPM2_CHIP_H
 
-#include "drivers/spi.h"
+#include "drivers/gpio_spi.h"
 
 #define BYTE		U(0x1)
 #define WORD		U(0x2)
@@ -16,12 +16,6 @@
 #define TPM_READ	U(0x1)
 #define TPM_WRITE	U(0x2)
 
-struct gpio_spi_data {
-	uint8_t cs_gpio, sclk_gpio, mosi_gpio, miso_gpio, reset_gpio;
-	unsigned long spi_delay_us;
-	int flags;
-	uint32_t mode;
-};
 
 struct tpm_chip_data {
 	int locality;
@@ -32,7 +26,5 @@ struct tpm_chip_data {
 	struct gpio_spi_data gpio_spi_data;
 #endif
 };
-
-struct spi_plat *gpio_spi_init(struct tpm_chip_data *chip_data);
 
 #endif /* TPM2_CHIP_H */
