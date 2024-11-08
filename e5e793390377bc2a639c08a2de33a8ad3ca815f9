@@ -33,6 +33,24 @@
       "message": "Shouldn\u0027t you just pass in a pointer to that sub-struct, so \u0027struct gpio_spi_data * spi_gpio\u0027 instead? Having \u0027tpm\" here in the name seems to break the abstraction.",
       "revId": "e5e793390377bc2a639c08a2de33a8ad3ca815f9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10011e30_6655d3f1",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-08T19:00:46Z",
+      "side": 1,
+      "message": "yes I will make that fix, so that it is completely agnostic to the main TPM struct",
+      "parentUuid": "ab6c8291_a659237f",
+      "revId": "e5e793390377bc2a639c08a2de33a8ad3ca815f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
