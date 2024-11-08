@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2024, ARM Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,5 +7,10 @@
 /dts-v1/;
 
 / {
-
+#if ENABLE_RME
+gpt_config: arm_gpt_config {
+	compatible = "arm,arm_gpt_config";
+	gpt_bitlock_base = <0x0 0x0>;
+};
+#endif
 };
