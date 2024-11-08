@@ -105,6 +105,24 @@
       "parentUuid": "5686695c_d989e650",
       "revId": "7d501a369d56e7aa60fca85760c5f85b32ec05dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320d6b16_91f2f5d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-08T09:51:25Z",
+      "side": 1,
+      "message": "Looks like someone killed the job, but issue with Jenkins might have been fixed. Let\u0027s try the normal approach again.",
+      "parentUuid": "ddfb5c1d_b947b2e5",
+      "revId": "7d501a369d56e7aa60fca85760c5f85b32ec05dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
