@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11aa019_97a529e0",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2024-11-08T20:56:02Z",
+      "side": 1,
+      "message": "Logical SPs don\u0027t currently support Dir_Req2, if we\u0027re not adding support we need to make sure that no dir_req2 invocations are targeted to an LSP.\n\nWe need to add the corresponding partition properties check for the logical partitions to check which direct messaging ABI(s) are supported and return the corresponding errors.",
+      "revId": "31d703d5a5c0403cbbef8683cce68b9e274d1d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
