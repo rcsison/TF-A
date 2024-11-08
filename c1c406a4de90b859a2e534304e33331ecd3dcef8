@@ -16,6 +16,23 @@
       "message": "Verified on top patch in series.",
       "revId": "c1c406a4de90b859a2e534304e33331ecd3dcef8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc89c21_5076008e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-08T15:15:51Z",
+      "side": 1,
+      "message": "CI failure is an unmerged test configuration that depends on subsequent patches: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/29281.",
+      "revId": "c1c406a4de90b859a2e534304e33331ecd3dcef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
