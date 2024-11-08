@@ -69,6 +69,24 @@
       "message": "Hi Yann,\n\nOpenCI seems to be having issues starting on gerrit triggers. I\u0027ve manually kickstarted the job here: https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2638/.",
       "revId": "7d501a369d56e7aa60fca85760c5f85b32ec05dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5686695c_d989e650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-08T09:05:12Z",
+      "side": 1,
+      "message": "Thanks Harrison!",
+      "parentUuid": "307571ac_42cf2430",
+      "revId": "7d501a369d56e7aa60fca85760c5f85b32ec05dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
