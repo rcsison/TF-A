@@ -143,6 +143,7 @@ static spinlock_t gpt_lock;
 #define GPT_LOCK	spin_lock(&gpt_lock)
 #define GPT_UNLOCK	spin_unlock(&gpt_lock)
 #else
+
 /*
  * Bitlocks base address.
  */
