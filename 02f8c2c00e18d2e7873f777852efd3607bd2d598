@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b02f7d_c3c93d1c",
+        "filename": "plat/rpi/rpi3/include/rpi3_measured_boot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-08T18:58:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "028a013c_ee86f058",
+      "revId": "02f8c2c00e18d2e7873f777852efd3607bd2d598",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92d5b532_debd6117",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-06T15:36:53Z",
       "side": 1,
       "message": "Arm",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "02f8c2c00e18d2e7873f777852efd3607bd2d598",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966970cd_81321f99",
+        "filename": "plat/rpi/rpi3/rpi3_dyn_cfg_helpers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-08T18:58:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "92d5b532_debd6117",
       "range": {
         "startLine": 2,
         "startChar": 23,
