@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e40ab1_2e2756ee",
+        "filename": "drivers/rpi3/gpio/rpi3_gpio_spi.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-08T23:51:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "68cfb056_9032506b",
+      "revId": "96f15fb22204449761ff2f2e01e22201704ad246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0732006a_39818925",
@@ -52,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58533444_d902fd79",
+        "filename": "drivers/rpi3/gpio/rpi3_gpio_spi.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-08T23:51:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0732006a_39818925",
+      "revId": "96f15fb22204449761ff2f2e01e22201704ad246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9facce03_90c17a0c",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-11-05T17:50:19Z",
       "side": 1,
       "message": "and this is not needed as well.",
+      "revId": "96f15fb22204449761ff2f2e01e22201704ad246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc8feee_2e98571c",
+        "filename": "drivers/rpi3/gpio/rpi3_gpio_spi.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-08T23:51:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9facce03_90c17a0c",
       "revId": "96f15fb22204449761ff2f2e01e22201704ad246",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
