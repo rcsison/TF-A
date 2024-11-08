@@ -159,6 +159,17 @@ int bl2_plat_handle_post_image_load(unsigned int image_id)
 		 */
 		flush_dcache_range(hw_config_info->secondary_config_addr,
 				   param_node->image_info.image_size);
+#if ENABLE_RME
+	} else if (image_id == SOC_FW_CONFIG_ID) {
+		bl_mem_params_node_t *param_node __unused;
+
+		param_node = get_bl_mem_params_node(image_id);
+		assert(param_node != NULL);
+
+		/* Write GPT bitlock base address in DTB */
+		(void)arm_set_bitlock_base_info(param_node->image_info.image_base,
+						ARM_L1_GPT_BITLOCK_BASE);
+#endif
 	}
 #endif /* !RESET_TO_BL2 && !EL3_PAYLOAD_BASE && !TRANSFER_LIST*/
 
