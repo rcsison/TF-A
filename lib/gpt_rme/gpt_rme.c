@@ -143,6 +143,7 @@ static spinlock_t gpt_lock;
 #define GPT_LOCK	spin_lock(&gpt_lock)
 #define GPT_UNLOCK	spin_unlock(&gpt_lock)
 #else
+
 /*
  * Bitlocks base address.
  */
@@ -528,15 +529,11 @@ static int validate_l0_params(gpccr_pps_e pps, uintptr_t l0_mem_base,
 		return -EFAULT;
 	}
 
-	/*
-	 * Check memory size for L0 table.
-	 * For PPS <= 64GB bitlocks can be allocated at the end of L0 table,
-	 * and available memory should be at least 4KB.
-	 */
-	if (l0_mem_size < l0_alignment) {
+	/* Check memory size for L0 table */
+	if (l0_mem_size < GPT_L0_TABLE_SIZE(gpt_config.t)) {
 		ERROR("GPT: Inadequate L0 memory\n");
 		ERROR("      Expected 0x%lx bytes, got 0x%lx bytes\n",
-					l0_alignment, l0_mem_size);
+				GPT_L0_TABLE_SIZE(gpt_config.t), l0_mem_size);
 		return -ENOMEM;
 	}
 
@@ -1110,7 +1107,7 @@ int gpt_init_l0_tables(gpccr_pps_e pps, uintptr_t l0_mem_base,
 	int ret;
 
 	/* Ensure that MMU and Data caches are enabled */
-	assert((read_sctlr_el3() & SCTLR_C_BIT) != 0U);
+	assert((read_sctlr_el3() & SCTLR_C_BIT) != 0UL);
 
 	/* Validate other parameters */
 	ret = validate_l0_params(pps, l0_mem_base, l0_mem_size);
@@ -1163,7 +1160,7 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs, uintptr_t l1_mem_base,
 	int l1_gpt_cnt, ret;
 
 	/* Ensure that MMU and Data caches are enabled */
-	assert((read_sctlr_el3() & SCTLR_C_BIT) != 0U);
+	assert((read_sctlr_el3() & SCTLR_C_BIT) != 0UL);
 
 	/* PGS is needed for validate_pas_mappings so check it now */
 	if (pgs > GPT_PGS_MAX) {
@@ -1257,13 +1254,11 @@ int gpt_init_pas_l1_tables(gpccr_pgs_e pgs, uintptr_t l1_mem_base,
  * enabled already or this function will return an error.
  *
  * Parameters
- *   l1_bitlocks_base	Base address of memory for L1 tables bitlocks,
- *			or 0 to allocate bitlocks at the end of L0 table
- *			(PPS <= 64GB only). This parameter is not used with
- *			RME_GPT_BITLOCK_BLOCK set to 0.
- *   l1_bitlocks_size	Total size of memory available for L1 tables bitlocks,
- *			when l1_bitlocks_base parameter is used and not 0.
+ *   l1_bitlocks_base	Base address of memory for GPT bitlocks,
+ *   l1_bitlocks_size	Total size of memory available for GPT bitlocks.
  *
+ * Note			These parameters are not used with RME_GPT_BITLOCK_BLOCK
+ *			set to 0.
  * Return
  *   Negative Linux error code in the event of a failure, 0 for success.
  */
@@ -1272,14 +1267,16 @@ int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size)
 #if (RME_GPT_BITLOCK_BLOCK == 0)
 	(void)l1_bitlocks_base;
 	(void)l1_bitlocks_size;
+#else
+	size_t locks_size;
 #endif
 	u_register_t reg;
 
 	/* Ensure that MMU and Data caches are enabled */
-	assert((read_sctlr_el3() & SCTLR_C_BIT) != 0U);
+	assert((read_sctlr_el3() & SCTLR_C_BIT) != 0UL);
 
 	/* Ensure GPC are already enabled */
-	if ((read_gpccr_el3() & GPCCR_GPC_BIT) == 0U) {
+	if ((read_gpccr_el3() & GPCCR_GPC_BIT) == 0UL) {
 		ERROR("GPT: Granule protection checks are not enabled!\n");
 		return -EPERM;
 	}
@@ -1308,11 +1305,11 @@ int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size)
 
 #if (RME_GPT_BITLOCK_BLOCK != 0)
 	/*
-	 * Size of L1 bitlocks in bytes for the protected address space
+	 * Size of GPT bitlocks in bytes for the protected address space
 	 * with RME_GPT_BITLOCK_BLOCK * 512MB per bitlock.
 	 */
-	size_t locks_size = GPT_PPS_ACTUAL_SIZE(gpt_config.t) /
-				(RME_GPT_BITLOCK_BLOCK * SZ_512M * 8U);
+	locks_size = GPT_PPS_ACTUAL_SIZE(gpt_config.t) /
+			(RME_GPT_BITLOCK_BLOCK * SZ_512M * 8U);
 	/*
 	 * If protected space size is less than the size covered
 	 * by 'bitlock' structure, check for a single bitlock.
@@ -1321,34 +1318,21 @@ int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size)
 		locks_size = LOCK_SIZE;
 	}
 
-	if (l1_bitlocks_base == 0UL) {
-		/* Bitlocks at the end of L0 table */
-		if (gpt_config.pps > GPCCR_PPS_64GB) {
-			ERROR("GPT: bitlock base is 0 for %luTB PPS\n",
-				GPT_PPS_ACTUAL_SIZE(gpt_config.t) / (SZ_1K * SZ_1G));
-			return -EINVAL;
-		}
-
-		/* Allocate bitlocks at the end of L0 table */
-		gpt_bitlock_base = (bitlock_t *)(gpt_config.plat_gpt_l0_base +
-					GPT_L0_TABLE_SIZE(gpt_config.t));
-	} else {
-		/* Check size parameter for L1 GPT bitlocks */
-		if (l1_bitlocks_size < locks_size) {
-			ERROR("GPT: Inadequate L1 bitlocks memory\n");
-			ERROR("      Expected 0x%lx bytes, got 0x%lx bytes\n",
-				locks_size, l1_bitlocks_size);
-			return -ENOMEM;
-		}
-
-		/* Save L1 bitlocks base address */
-		gpt_bitlock_base = (bitlock_t *)l1_bitlocks_base;
+	/* Check GPT bitlocks size parameter */
+	if (l1_bitlocks_size < locks_size) {
+		ERROR("GPT: Inadequate GPT bitlocks memory\n");
+		ERROR("      Expected 0x%lx bytes, got 0x%lx bytes\n",
+			locks_size, l1_bitlocks_size);
+		return -ENOMEM;
 	}
 
-	/* Initialise L1 bitlocks */
+	/* Save GPT bitlocks base address */
+	gpt_bitlock_base = (bitlock_t *)l1_bitlocks_base;
+
+	/* Initialise GPT bitlocks */
 	(void)memset((void *)gpt_bitlock_base, 0, locks_size);
 
-	/* Flush L1 bitlocks to memory */
+	/* Flush GPT bitlocks to memory */
 	flush_dcache_range((uintptr_t)gpt_bitlock_base, locks_size);
 
 #endif /* RME_GPT_BITLOCK_BLOCK */
