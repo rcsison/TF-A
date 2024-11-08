@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec14e1e2_0aa589ea",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-11-08T12:23:18Z",
+      "side": 1,
+      "message": "It would be helpful for testing to have an example of filling these new added entries for FVP platform based on DTS:\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32923/6/fdts/fvp-base-psci-common.dtsi#253\nCould you provide this info?",
+      "revId": "697b93f49fd3f788acbe9dc2504c51adad3bb6b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
