@@ -560,12 +560,7 @@ void __init arm_bl31_plat_arch_setup(void)
 	 * stage, so there is no need to provide any PAS here. This function
 	 * sets up pointers to those tables.
 	 */
-#if defined(ARM_L1_GPT_BITLOCK_BASE) && defined(ARM_L1_GPT_BITLOCK_SIZE)
-	if (gpt_runtime_init(ARM_L1_GPT_BITLOCK_BASE,
-				ARM_L1_GPT_BITLOCK_SIZE) < 0) {
-#else
-	if (gpt_runtime_init(0UL, 0UL) < 0) {
-#endif
+	if (gpt_runtime_init(ARM_GPT_BITLOCK_BASE, ARM_GPT_BITLOCK_SIZE) < 0) {
 		ERROR("gpt_runtime_init() failed!\n");
 		panic();
 	}
