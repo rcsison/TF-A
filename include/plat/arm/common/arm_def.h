@@ -439,11 +439,11 @@ MEASURED_BOOT
 #endif
 
 /*
- * Map L1 bitlocks and L0 GPT with read and write permissions
+ * Map GPT bitlocks and L0 GPT with read and write permissions
  */
 #if ENABLE_RME
-#define ARM_MAP_GPT_REGION		MAP_REGION_FLAT(ARM_GPT_BASE,	\
-						ARM_GPT_SIZE,		\
+#define ARM_MAP_GPT_REGION		MAP_REGION_FLAT(ARM_GPT_SRAM_BASE,	\
+						ARM_GPT_SRAM_SIZE,		\
 						MT_MEMORY | MT_RW | MT_ROOT)
 #endif
 
@@ -561,14 +561,14 @@ MEASURED_BOOT
  * Store the L1 GPT bitlocks on Trusted SRAM next to firmware
  * configuration memory.
  */
-#define ARM_L1_GPT_BITLOCK_BASE		ARM_FW_CONFIGS_LIMIT
-#define ARM_L1_GPT_BITLOCK_SIZE		PAGE_SIZE
-#define ARM_L1_GPT_BITLOCK_LIMIT	(ARM_L1_GPT_BITLOCK_BASE + ARM_L1_GPT_BITLOCK_SIZE)
+#define ARM_GPT_BITLOCK_BASE		ARM_FW_CONFIGS_LIMIT
+#define ARM_GPT_BITLOCK_SIZE		PAGE_SIZE
+#define ARM_GPT_BITLOCK_LIMIT		(ARM_GPT_BITLOCK_BASE + ARM_GPT_BITLOCK_SIZE)
 
 /*
- * Store the L0 GPT on Trusted SRAM next to the L1 GPT bitlocks, 8KB aligned.
+ * Store the L0 GPT on Trusted SRAM next to the GPT bitlocks, 8KB aligned.
  */
-#define ARM_L0_GPT_BASE			ARM_L1_GPT_BITLOCK_LIMIT
+#define ARM_L0_GPT_BASE			ARM_GPT_BITLOCK_LIMIT
 #define ARM_L0_GPT_SIZE			(PAGE_SIZE * 2)
 #define ARM_L0_GPT_LIMIT		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
 
@@ -578,19 +578,11 @@ CASSERT((ARM_L0_GPT_BASE & (ARM_L0_GPT_SIZE - UL(1))) == UL(0),
 		assert_l0_gpt_base_not_aligned);
 #endif
 
-/* Base address and total size of L1 GPT bitlocks and L0 GPT for mapping */
-#if (RME_GPT_BITLOCK_BLOCK != 0)
-#define ARM_GPT_BASE			ARM_L1_GPT_BITLOCK_BASE
-#define ARM_GPT_SIZE			(ARM_L1_GPT_BITLOCK_SIZE + ARM_L0_GPT_SIZE)
+/* Base address and total SRAM size of GPT bitlocks and L0 GPT for mapping */
+#define ARM_GPT_SRAM_BASE		ARM_GPT_BITLOCK_BASE
+#define ARM_GPT_SRAM_SIZE		(ARM_GPT_BITLOCK_SIZE + ARM_L0_GPT_SIZE)
 #else
-#define ARM_GPT_BASE			ARM_L0_GPT_BASE
-#define ARM_GPT_SIZE			ARM_L0_GPT_SIZE
-#endif
-
-/* Total space reserved */
-#define ARM_GPT_SPACE			(ARM_L1_GPT_BITLOCK_SIZE + ARM_L0_GPT_SIZE)
-#else
-#define ARM_GPT_SPACE			U(0)
+#define ARM_GPT_SRAM_SIZE		U(0)
 #endif /* ENABLE_RME */
 
 /*******************************************************************************

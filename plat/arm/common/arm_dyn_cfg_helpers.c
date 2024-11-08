@@ -35,6 +35,11 @@
 #define DTB_PROP_HW_LOG_MAX_SIZE	"tpm_event_log_max_size"
 #endif /* MEASURED_BOOT */
 
+#if (ENABLE_RME && RME_GPT_BITLOCK_BLOCK)
+#define DTB_PROP_BITLOCK_ADDR		"gpt_bitlock_base"
+#define DTB_PROP_BITLOCK_SIZE		"gpt_bitlock_size"
+#endif
+
 static size_t event_log_max_size __unused;
 
 /*******************************************************************************
@@ -539,3 +544,68 @@ int arm_get_tb_fw_info(uint64_t *log_addr, size_t *log_size,
 }
 #endif /* DICE_PROTECTION_ENVIRONMENT */
 #endif /* MEASURED_BOOT */
+
+#if ENABLE_RME
+/*
+ * Write GPT Bitlock base address and size in the DTB.
+ *
+ * Returns:
+ *	0 = success
+ *    < 0 = error
+ */
+int arm_set_bitlock_info(uintptr_t config_base, uintptr_t bitlock_addr,
+			 size_t bitlock_size)
+{
+	/* As libfdt uses void *, we can't avoid this cast */
+	void *dtb = (void *)config_base;
+	const char *compatible = "arm,arm_gpt_config";
+	int err, node;
+
+	/*
+	 * Verify that the DTB is valid, before attempting to write to it,
+	 * and get the DTB root node.
+	 */
+
+	/* Check if the pointer to DT is correct */
+	err = fdt_check_header(dtb);
+	if (err < 0) {
+		WARN("Invalid DTB file passed\n");
+		return err;
+	}
+
+	/* Assert the node offset point to compatible property */
+	node = fdt_node_offset_by_compatible(dtb, -1, compatible);
+	if (node < 0) {
+		WARN("The compatible property '%s' not%s", compatible,
+			" found in the config\n");
+		return node;
+	}
+
+	VERBOSE("Dyn cfg: '%s'%s", compatible, " found in the config\n");
+
+	err = fdtw_write_inplace_cells(dtb, node,
+				DTB_PROP_BITLOCK_ADDR, 2, &bitlock_addr);
+	if (err < 0) {
+		ERROR("%sDTB property '%s'\n",
+			"Unable to write ", DTB_PROP_BITLOCK_ADDR);
+		return err;
+	}
+
+	err = fdtw_write_inplace_cells(dtb, node,
+				DTB_PROP_BITLOCK_SIZE, 2, &bitlock_size);
+	if (err < 0) {
+		ERROR("%sDTB property '%s'\n",
+			"Unable to write ", DTB_PROP_BITLOCK_SIZE);
+	} else {
+		/*
+		 * Ensure that the info written to the DTB is visible
+		 * to other images.
+		 */
+		flush_dcache_range(config_base, fdt_totalsize(dtb));
+	}
+
+	return err;
+}
+#endif /* ENABLE_RME && RME_GPT_BITLOCK_BLOCK */
+
+
