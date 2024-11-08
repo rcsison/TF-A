@@ -143,6 +143,7 @@ static spinlock_t gpt_lock;
 #define GPT_LOCK	spin_lock(&gpt_lock)
 #define GPT_UNLOCK	spin_unlock(&gpt_lock)
 #else
+
 /*
  * Bitlocks base address.
  */
@@ -1329,7 +1330,6 @@ int gpt_runtime_init(uintptr_t l1_bitlocks_base, size_t l1_bitlocks_size)
 			return -EINVAL;
 		}
 
-		/* Allocate bitlocks at the end of L0 table */
 		gpt_bitlock_base = (bitlock_t *)(gpt_config.plat_gpt_l0_base +
 					GPT_L0_TABLE_SIZE(gpt_config.t));
 	} else {
