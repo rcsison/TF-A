@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c97d47_a369d3e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-08T14:13:46Z",
+      "side": 1,
+      "message": "I rebased an reran the failing group: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/88715/. Everything but 1 test passes. The failing test has been known for randomly failing in dailies over the past little bit so I believe the patch is good.",
+      "revId": "f7a41fb493a8ae74cea698d45f66470a9b30ad10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
