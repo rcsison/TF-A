@@ -25,12 +25,15 @@ endif
 
 # Specify mbed TLS configuration file
 ifeq (${PSA_CRYPTO},1)
+  TF_USE_PSA_CRYPTO      ?=    1
   MBEDTLS_CONFIG_FILE    ?=    "<drivers/auth/mbedtls/psa_mbedtls_config.h>"
 else
+  TF_USE_PSA_CRYPTO      ?=    0
   MBEDTLS_CONFIG_FILE    ?=    "<drivers/auth/mbedtls/mbedtls_config-3.h>"
 endif
 
 $(eval $(call add_define,MBEDTLS_CONFIG_FILE))
+$(eval $(call add_define,TF_USE_PSA_CRYPTO))
 
 MBEDTLS_SOURCES	+=		drivers/auth/mbedtls/mbedtls_common.c
 
