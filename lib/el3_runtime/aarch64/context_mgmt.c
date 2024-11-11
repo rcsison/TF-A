@@ -28,6 +28,7 @@
 #include <lib/extensions/brbe.h>
 #include <lib/extensions/debug_v8p9.h>
 #include <lib/extensions/fgt2.h>
+#include <lib/extensions/fpmr.h>
 #include <lib/extensions/mpam.h>
 #include <lib/extensions/pmuv3.h>
 #include <lib/extensions/sme.h>
@@ -714,6 +715,10 @@ void manage_extensions_nonsecure_per_world(void)
 	if (is_feat_mpam_supported()) {
 		mpam_enable_per_world(&per_world_context[CPU_CONTEXT_NS]);
 	}
+
+	if(is_feat_fpmr_supported()) {
+		fpmr_enable_per_world(&per_world_context[CPU_CONTEXT_NS]);
+	}
 }
 #endif /* IMAGE_BL31 */
 
@@ -827,6 +832,10 @@ static void manage_extensions_nonsecure(cpu_context_t *ctx)
 
 	if (is_feat_brbe_supported()) {
 		brbe_enable(ctx);
+	}
+
+	if (is_feat_fpmr_supported()) {
+		fpmr_enable(ctx);
 	}
 
 	pmuv3_enable(ctx);
