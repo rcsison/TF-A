@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934d14b9_db0f76a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "please fix the line breaks here, TF-A wants at most 72 characters, to accommodate for this very gerrit view here.",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9d0bff_3f206ce8",
+        "filename": "plat/rpi/rpi3/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "Do we really need this message?",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505f4378_b9b7e415",
+        "filename": "plat/rpi/rpi3/rpi3_bl1_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "Is there really a need to protect this #include? Granted, it\u0027s not needed without a TPM, but it also doesn\u0027t hurt, or changes the code, does it?",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fecb54_b4c6114c",
+        "filename": "plat/rpi/rpi3/rpi3_bl1_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "We have header files for prototypes. I think plat/rpi/common/include/rpi_shared.h would the right location, given that prototypes for other functions from rpi3_common.c are in there.",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbc0d6e_719355e2",
+        "filename": "plat/rpi/rpi3/rpi3_bl1_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "Please align preprocessor guards to the beginning of the line (more times below).",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d27952_2bdfe6b5",
+        "filename": "plat/rpi/rpi3/rpi3_bl1_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "I am bit suspicious about those error messages, they don\u0027t seem to have any further consequences, do they? Does that magically abort the init sequence, and potentially stop the boot later? Otherwise I could sabotage the security check by just say bridging some SPI pin, to make the interface init fail?",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135faf40_a6f2919f",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "same as above, guards should not be needed",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfc5359_6d98669f",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "as above, remove the prototype and include the proper header",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f299ea70_5f04cb35",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-11T18:44:46Z",
+      "side": 1,
+      "message": "That\u0027s a lot of platform specific data twice twice in the code code.\nThis should be moved into a common function, called from both BL1 and BL2.",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
