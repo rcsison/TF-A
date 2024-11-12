@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30062c3d_0005d685",
+        "filename": "plat/qemu/common/qemu_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-12T23:32:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5ad40a3_e71b7d32",
+      "revId": "ae4e29f1570cfb495cceca8d533e9e0705340ba4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24f14e92_2b662521",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-12T11:38:52Z",
       "side": 1,
       "message": "What about other memory nodes than first one?",
+      "revId": "ae4e29f1570cfb495cceca8d533e9e0705340ba4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8152607e_5f80d3af",
+        "filename": "plat/qemu/common/qemu_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-12T23:32:51Z",
+      "side": 1,
+      "message": "Right, here we should be using sbsa_platform_dt_num_memnodes() and circle through the memory information for each node.",
+      "parentUuid": "24f14e92_2b662521",
       "revId": "ae4e29f1570cfb495cceca8d533e9e0705340ba4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
