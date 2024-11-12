@@ -33,6 +33,24 @@
       "message": "look at sbsa_gic.c and sbsa_get_gicd/r() functions - should they be also renamed to keep same scheme?",
       "revId": "5ddb9e58612d87e1ed0c57eaeecc64631040bda4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee97f7bd_8b1a7965",
+        "filename": "plat/qemu/qemu_sbsa/sbsa_sip_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-12T22:45:18Z",
+      "side": 1,
+      "message": "They could but since this patchset is already disruptive enough, I would see the renaming as a separate activity.",
+      "parentUuid": "074bd4e9_a60ecf12",
+      "revId": "5ddb9e58612d87e1ed0c57eaeecc64631040bda4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
