@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88647de2_40755296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-12T11:15:19Z",
+      "side": 1,
+      "message": "Can it be named sbsa_platform.h?\n\nThere is a plan to move from DeviceTree to FirmwareHandoff for passing data QEMU-\u003eTF-A. And header does not contain any DT data - it is all platform stuff.",
+      "revId": "b39c76bd3e0504806867e2f8806ea551901e055a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
