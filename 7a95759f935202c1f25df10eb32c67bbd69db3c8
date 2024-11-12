@@ -22,6 +22,30 @@
       },
       "revId": "7a95759f935202c1f25df10eb32c67bbd69db3c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ff2b90_b8e89f61",
+        "filename": "plat/rpi/rpi3/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-11-12T14:35:28Z",
+      "side": 1,
+      "message": "Better safe than sorry in this case, in case the location of `ROTPK_HASH` ever changes. It doesn\u0027t cost us anything either way; the directory is never \"re-made\".",
+      "parentUuid": "81e15221_1d58770e",
+      "range": {
+        "startLine": 220,
+        "startChar": 29,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "7a95759f935202c1f25df10eb32c67bbd69db3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
