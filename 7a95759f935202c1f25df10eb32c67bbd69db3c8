@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e15221_1d58770e",
+        "filename": "plat/rpi/rpi3/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-12T14:29:47Z",
+      "side": 1,
+      "message": "nit: this is redundant, ROT_KEY already depends on it.",
+      "range": {
+        "startLine": 220,
+        "startChar": 29,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "7a95759f935202c1f25df10eb32c67bbd69db3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
