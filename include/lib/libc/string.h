@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2012-2017 Roberto E. Vargas Caballero
+ * Copyright (c) 2012-2025 Roberto E. Vargas Caballero
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /*
  * Portions copyright (c) 2018-2020, Arm Limited and Contributors.
  * Portions copyright (c) 2023, Intel Corporation. All rights reserved.
+ * Portions copyright (c) 2025, Altera Corporation. All rights reserved.
  * All rights reserved.
  */
 
@@ -30,5 +31,7 @@ char *strrchr(const char *p, int ch);
 size_t strlcpy(char * dst, const char * src, size_t dsize);
 size_t strlcat(char * dst, const char * src, size_t dsize);
 char *strtok_r(char *s, const char *delim, char **last);
+size_t strnlen_s(const char *str, size_t maxlen);
+int strcpy_s(char *dest, size_t dest_size, const char *src);
 
 #endif /* STRING_H */
