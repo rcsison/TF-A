@@ -22,6 +22,227 @@
       },
       "revId": "3407172bffb67039a986824a58ea3226461ddec8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6b7853_4f0951f9",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "I am not sure this message is right, it should rather be about increasing the buffer size? Since it\u0027s an internal error after all, there is no user provided input that could provoke an overflow.",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88cc369_05e23655",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "That looks borderline, and only works because this code compiles for LE only, and the TPM is apparently BE only. This would need some mentioning somewhere, in a comment nearby.",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c085b911_993b1c30",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "Just for the records: this error message should never happen, and since it\u0027s a static function and all callers uses sizeof(), it would also qualify for an assert. But we can keep it in, since it returns a failure, which is probably better (maybe safer?) than a panic.\nDo we support compile time asserts in TF-A?",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48b468e_c42ed784",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "Why that cast? It should be already the right type?",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ae1ebf_b774a6b0",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "same here, no cast needed",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25267cf9_afd7d6f5",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "That (and the whole idea LOCALITY_START_ADDRESS) looks VERY suspicious, please see below for how to avoid this.",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ab9bd8_0f382868",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "What is addr here, exactly? From looking below, it\u0027s the address of a device SPI register, right? Maybe use a more specific \"spi_reg\" then? And apparently, judging from below, the TPM SPI bit protocol just caters for 16 bits, so the type is not correct here. And it seems to get worse, as further up the call chain this becomes a uintptr_t?\n\nBut what\u0027s more important is that I see the address operator (\u0026) elsewhere (in calls to tpm2_fifo_io(), which looks completely wrong? What do I miss here? Are you (ab)suing the compiler\u0027s C struct member address calculation to derive some device register offset?",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21c2d08_dff351d1",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "I assume this is how the protocol works? After the transaction, you read single bytes and those contain the status? But it looks odd, since above the response is in the *last* byte of a (larger) transfer, so I think it warrants a comment, especially since we already have some nice ones above.",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28027d4_dc6bc2e8",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "This should be uint16_t, I think, and possibly renamed to spi_reg or something, which would make it more obvious that something is off.",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20b4696_499a4c60",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "As mentioned above, this first cast looks suspicious. And do we really need the second one?",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12853bad_6985a6d7",
+        "filename": "include/drivers/spi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "But those members would be still GPIO SPI specific, right? So nothing for generic SPI. And is this the same as below, in tpm2_chip.h? And the same as in the SPI bitbang driver header?",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f4c0cd_d682f526",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "So is this a representation of the TPM device\u0027s register layout? Please don\u0027t abuse a struct (an abstract C language construct!) for modelling this. This is already sketchy if the device is memory mapped (it\u0027s heavily frowned upon in the kernel), but becomes quite pointless in this case, I think. All those gaps and reserved members show that it\u0027s not quite right.\nAlso, comments are meant for human readers, but in this case they contain the actual information from the datasheet, that you hope the compiler will eventually calculate from all this, which sounds a bit backward.\n\nSo why not just make this easy and clear:\n\n    #define TPM_SPI_REG_ACCESS        0x00\n    #define TPM_SPI_REG_INTR_ENABLE   0x08\n    ....\n    \nand then use those names instead of the abusing the address operator. Then you can add the offset separately, and use uint16_t everywhere.",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2613de94_53e9d71c",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-12T14:50:57Z",
+      "side": 1,
+      "message": "As mentioned, this doesn\u0027t belong here. You should introduce that independently in the SPI bitbang driver (as you already do), then just include the respective header here.",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
