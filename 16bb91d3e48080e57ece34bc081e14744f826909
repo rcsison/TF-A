@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7afe70a_6bcfdc9c",
+        "filename": "plat/qemu/qemu_sbsa/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-12T11:28:25Z",
+      "side": 1,
+      "message": "Move it next to NS_DRAM0_BASE definition. Now they are over 280 lines apart.",
+      "revId": "16bb91d3e48080e57ece34bc081e14744f826909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
