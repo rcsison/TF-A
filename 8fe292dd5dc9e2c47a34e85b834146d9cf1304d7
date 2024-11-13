@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84639698_607a8770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T13:16:44Z",
+      "side": 1,
+      "message": "I\u0027ve pushed 2 other patches https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33422 \u0026 https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33423 to update some scopes.\nThere are still some missing: D128, SCTLR2 and THE",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074da627_05b25c40",
