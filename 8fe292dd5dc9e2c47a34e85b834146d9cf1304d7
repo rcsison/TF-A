@@ -126,6 +126,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "598ec7f2_a6ffefe1",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:58:36Z",
+      "side": 1,
+      "message": "The patch for STM32MP25 scopes is there: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33421",
+      "parentUuid": "65237f82_b9e8b812",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e92b2a21_99e90af7",
