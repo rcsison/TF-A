@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074da627_05b25c40",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:46:09Z",
+      "side": 1,
+      "message": "You could add a\n```\n            deprecated:\n              - corstone1000\n```\nin changelog.yaml file after `scope: corstone-1000`",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a09e3a9_1f0c7311",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:46:09Z",
+      "side": 1,
+      "message": "This will need a new entry in changelog.yaml in a dedicated poplar subsection after `scope: hisilicon`",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175b0d0c_a093381e",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:46:09Z",
+      "side": 1,
+      "message": "This one may go in RME section. You could also add a `deprecated: std_svc` under services scope",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e016e4_2fb331e8",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:46:09Z",
+      "side": 1,
+      "message": "Maybe those 3 need to be placed somewhere else.",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65673953_2ee40eec",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:46:09Z",
+      "side": 1,
+      "message": "this should be corrected with the change proposed at line 23",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ff4d28_833aba2d",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:46:09Z",
+      "side": 1,
+      "message": "several of the preceding lines will need updates in changelog.yaml",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65237f82_b9e8b812",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:46:09Z",
+      "side": 1,
+      "message": "I\u0027ll push a patch for those 2",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92b2a21_99e90af7",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-13T09:46:09Z",
+      "side": 1,
+      "message": "same comment as for line 447",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
