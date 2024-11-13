@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b598a147_e506e171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001111
+      },
+      "writtenOn": "2024-11-13T11:13:55Z",
+      "side": 1,
+      "message": "Hi Gatien,\n\nIt\u0027s an execution environment variable which you can set to specify which config file you want openssl to load.\n\nI.e. if your openssl config file path is /etc/ssl/openssl.conf, then you can run:\n$ OPENSSL_CONF\u003d/etc/ssl/openssl.conf cert_create \n\nThanks,\nRobin",
+      "parentUuid": "9983cf86_bb409ffa",
+      "revId": "4d3d9d20459651ca696949c61915061016c3e41f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a84a6219_ac030ab3",
         "filename": "tools/cert_create/src/key.c",
         "patchSetId": 1
