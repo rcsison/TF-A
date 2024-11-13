@@ -16,6 +16,24 @@
       "message": "So that change here looks like the patch order isn\u0027t right? If I get this correctly, this driver is completely independent from any TPM code, so it should come first? Then you could lose the changes to this file here altogether.",
       "revId": "3407172bffb67039a986824a58ea3226461ddec8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1422fd64_202fb0d9",
+        "filename": "include/drivers/tpm/tpm2_chip.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-13T23:44:39Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "5c9b6f8e_49aab521",
+      "revId": "3407172bffb67039a986824a58ea3226461ddec8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
