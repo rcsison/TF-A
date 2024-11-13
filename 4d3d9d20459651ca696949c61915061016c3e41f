@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "174d0fa6_422219e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001111
+      },
+      "writtenOn": "2024-11-13T08:10:44Z",
+      "side": 1,
+      "message": "Hi Gatien,\n\nYes. You want to force config loading only when it is not automatically loaded so when OPENSSL_NO_AUTOLOAD_CONFIG IS defined.\n\nI was under the impression that the OPENSSL_NO_AUTOLOAD_CONFIG define would be exported in the openssl headers, but that\u0027s not true. It\u0027s seems only defined during openssl compilation. So please ignore my suggestion about the ifdef.\n\nAnother angle:\nThat does mean a maintainer decided to compile and release openssl like that. Effectively forcing users to manually load their configs (i.e. by specifying it through OPENSSL_CONF envirionment variable). That probably means there are more applications on that system with the same issue right? Is that really something that needs to be fixed in these applications?",
+      "parentUuid": "35671305_ac889a74",
+      "revId": "4d3d9d20459651ca696949c61915061016c3e41f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a84a6219_ac030ab3",
         "filename": "tools/cert_create/src/key.c",
         "patchSetId": 1
