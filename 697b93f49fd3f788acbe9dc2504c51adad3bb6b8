@@ -16,6 +16,24 @@
       "message": "It would be helpful for testing to have an example of filling these new added entries for FVP platform based on DTS:\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32923/6/fdts/fvp-base-psci-common.dtsi#253\nCould you provide this info?",
       "revId": "697b93f49fd3f788acbe9dc2504c51adad3bb6b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be4523d_973ba9ad",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2024-11-13T13:07:47Z",
+      "side": 1,
+      "message": "Sorry for the delay. I\u0027ve appended this patch with static data (that I used earlier in testing) to show how I envisioned the new structures to be populated.\n\nI\u0027ll take a look on the DT patches to see if the information in the fields could be populated using the data there, and will update the patch again accordingly.",
+      "parentUuid": "ec14e1e2_0aa589ea",
+      "revId": "697b93f49fd3f788acbe9dc2504c51adad3bb6b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
