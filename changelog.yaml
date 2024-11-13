@@ -737,10 +737,6 @@ subsections:
       - title: BL32
         scope: bl32
 
-        subsections:
-          - title: TSP
-            scope: tsp
-
   - title: Services
     scope: services
 
@@ -804,6 +800,28 @@ subsections:
       - title: ChromeOS
         scope: cros
 
+      - title: Secure Payload Dispatcher
+        scope: spd
+
+        subsections:
+          - title: OP-TEE
+            scope: optee
+
+            deprecated:
+              - lib/optee
+
+          - title: ProvenCore
+            scope: pncd
+
+          - title: Trusted Little Kernel
+            scope: tlkd
+
+          - title: TSP
+            scope: tsp
+
+          - title: Trusty
+            scope: trusty
+
   - title: Libraries
     scope: lib
 
@@ -837,12 +855,6 @@ subsections:
 
       - title: MPMM
         scope: mpmm
-
-      - title: OP-TEE
-        scope: optee
-
-        deprecated:
-          - lib/optee
 
       - title: PSCI
         scope: psci
