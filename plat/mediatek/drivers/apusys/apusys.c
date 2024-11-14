@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, MediaTek Inc. All rights reserved.
+ * Copyright (c) 2023-2024, MediaTek Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -79,13 +79,11 @@ DECLARE_SMC_HANDLER(MTK_SIP_APUSYS_CONTROL, apusys_kernel_handler);
 
 int apusys_init(void)
 {
-	if (apusys_power_init() != 0) {
+	if (apusys_power_init() != 0)
 		return -1;
-	}
 
-	if (apusys_devapc_ao_init() != 0) {
+	if (apusys_devapc_ao_init() != 0)
 		return -1;
-	}
 
 	apusys_security_ctrl_init();
 	apusys_rv_mbox_mpu_init();
