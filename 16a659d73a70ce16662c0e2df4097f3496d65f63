@@ -16,6 +16,24 @@
       "message": "IIUC, this fix is made because, previously, we were directly using the inline APIs where generic timer initialization was not required. However, after the change introduced in commit a6485b2b3b, initialization is now mandatory for a good reason – to ensure that the generic timer can only be used after it has been properly initialized, correct?",
       "revId": "16a659d73a70ce16662c0e2df4097f3496d65f63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ef5c9c_e793dcbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-14T10:34:03Z",
+      "side": 1,
+      "message": "Yes, without the current change, there is an assert in timeout_init_us as the ops structure is not initialized, and STM32MP2 BL31 cannot boot.\nAs STM32MP2 boot and timer changes were done in parallel, we didn\u0027t notice the issue before.",
+      "parentUuid": "61943b7f_1d47ecc9",
+      "revId": "16a659d73a70ce16662c0e2df4097f3496d65f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
