@@ -102,8 +102,6 @@ static int ti_sci_get_response(struct ti_sci_msg *msg,
 	unsigned int retry = 5;
 	int ret;
 
-	/* Prepare to receive the secure header in response */
-	msg->len += sizeof(struct ti_sci_secure_msg_hdr);
 	for (; retry > 0; retry--) {
 		/* Receive the response */
 		ret = ti_sci_transport_recv(chan, msg);
@@ -111,9 +109,6 @@ static int ti_sci_get_response(struct ti_sci_msg *msg,
 			ERROR("Message receive failed (%d)\n", ret);
 			return ret;
 		}
-
-		/* Discard the secure header since we don't do anything with it today */
-		memmove(msg->buf, &msg->buf[sizeof(struct ti_sci_secure_msg_hdr)], msg->len);
 
 		/* msg is updated by Secure Proxy driver */
 		hdr = (struct ti_sci_msg_hdr *)msg->buf;
