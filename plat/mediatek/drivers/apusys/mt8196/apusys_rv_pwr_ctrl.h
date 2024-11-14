@@ -60,6 +60,12 @@ enum apu_infra_bit_id {
 #define APU_MBOX_DOMAIN_CFG(i)	(APU_MBOX(i) + MBOX_DOMAIN_CFG)
 #define APU_MBOX_WKUP_CFG(i)	(APU_MBOX(i) + MBOX_WKUP_CFG)
 
+enum {
+	HW_SEM_PUT = 0,
+	HW_SEM_GET = 1,
+};
+
+#define HW_SEM_PUT_BIT_SHIFT	(16)
 
 /* bypass mbox register Dump for secure master */
 #define APU_MBOX_DBG_EN		(0x190f2380)
@@ -78,7 +84,11 @@ enum apu_infra_bit_id {
 #define APU_INFRA_DISABLE	(APU_INFRA_BASE + 0xC18)
 #define APU_INFRA_ENABLE	(APU_INFRA_BASE + 0xC14)
 #define APU_INFRA_STATUS	(APU_INFRA_BASE + 0xC10)
+#define APU_INFRA_STATUS_MASK	(0x1fffe)
 #define APU_INFRA_HW_SEM	(APUSYS_CE_BASE + 0xE00)
 #define APU_RPC_STATUS		(0x190f0044)
+
+#define APU_INFRA_BIT_OFF	(16)
+#define APU_RPC_STATUS_BIT	BIT(0)
 
 #endif /* APUSYS_RV_PWR_CTL_H */
