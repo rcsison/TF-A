@@ -52,6 +52,24 @@
       "parentUuid": "4be4523d_973ba9ad",
       "revId": "697b93f49fd3f788acbe9dc2504c51adad3bb6b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00e9cae_630eb667",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-11-14T10:17:06Z",
+      "side": 1,
+      "message": "I\u0027ll rework TF-A patch stack to implement your changes \u0026 update RMM patch\nhttps://review.trustedfirmware.org/c/TF-RMM/tf-rmm/+/33101",
+      "parentUuid": "f253798e_e6d16e78",
+      "revId": "697b93f49fd3f788acbe9dc2504c51adad3bb6b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
