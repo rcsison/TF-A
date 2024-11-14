@@ -11,6 +11,7 @@
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
+#include <drivers/apusys_rv_public.h>
 
 /* Vendor header */
 #include "apusys.h"
@@ -419,6 +420,18 @@ int apusys_rv_cold_boot_clr_mbox_dummy(void)
 	return 0;
 #endif
 }
+
+#ifdef CONFIG_MTK_APUSYS_RV_IOMMU_HW_SEM_SUPPORT
+int apusys_rv_iommu_hw_sem_trylock(void)
+{
+	return rv_iommu_hw_sem_trylock();
+}
+
+int apusys_rv_iommu_hw_sem_unlock(void)
+{
+	return rv_iommu_hw_sem_unlock();
+}
+#endif /* CONFIG_MTK_APUSYS_RV_IOMMU_HW_SEM_SUPPORT */
 
 int apusys_rv_setup_ce_bin(void)
 {
