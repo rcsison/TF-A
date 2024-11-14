@@ -299,6 +299,10 @@ int bl2_plat_handle_post_image_load(unsigned int image_id);
 #if (MEASURED_BOOT || DICE_PROTECTION_ENVIRONMENT)
 void bl2_plat_mboot_init(void);
 void bl2_plat_mboot_finish(void);
+#if TRANSFER_LIST
+int bl2_transfer_list_mboot(const void *data, uint32_t data_size,
+			     void *tl_base);
+#endif
 #else
 static inline void bl2_plat_mboot_init(void)
 {
