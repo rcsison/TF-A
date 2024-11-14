@@ -8,6 +8,8 @@
 
 #include <stdint.h>
 
+extern void ti_boot_notification(void);
+
 /**
  * enum k3_sec_proxy_chan_id - Secure Proxy thread IDs
  *
