@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dd4c83_aaf2475c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-14T16:10:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "934d14b9_db0f76a6",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e9d0bff_3f206ce8",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a66830d_05c3f014",
+        "filename": "plat/rpi/rpi3/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-14T16:10:09Z",
+      "side": 1,
+      "message": "It is good for validation of inclusion, similar to when Measured Boot is enabled.",
+      "parentUuid": "6e9d0bff_3f206ce8",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "505f4378_b9b7e415",
         "filename": "plat/rpi/rpi3/rpi3_bl1_mboot.c",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2024-11-11T18:44:46Z",
       "side": 1,
       "message": "Is there really a need to protect this #include? Granted, it\u0027s not needed without a TPM, but it also doesn\u0027t hurt, or changes the code, does it?",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ca55ba_59c514cf",
+        "filename": "plat/rpi/rpi3/rpi3_bl1_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-14T16:10:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "505f4378_b9b7e415",
       "revId": "c86f755d5b481773265e4065716475a108cb2322",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -82,6 +136,24 @@
       "writtenOn": "2024-11-11T18:44:46Z",
       "side": 1,
       "message": "Please align preprocessor guards to the beginning of the line (more times below).",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d383f1_75bb1636",
+        "filename": "plat/rpi/rpi3/rpi3_bl1_mboot.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-14T16:10:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1bbc0d6e_719355e2",
       "revId": "c86f755d5b481773265e4065716475a108cb2322",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
