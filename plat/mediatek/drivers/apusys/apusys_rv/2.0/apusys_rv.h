@@ -100,6 +100,11 @@
 #define LOGTOP_OP_MASK			(0xFF)
 #define LOGTOP_OP_SHIFT			(8)
 
+enum {
+	APU_PWR_OFF = 0,
+	APU_PWR_ON  = 1,
+};
+
 #ifdef CONFIG_MTK_APUSYS_CE_SUPPORT
 
 enum {
@@ -116,6 +121,7 @@ enum {
 struct smccc_res;
 
 void apusys_rv_mbox_mpu_init(void);
+int apusys_infra_dcm_setup(void);
 int apusys_kernel_apusys_rv_setup_reviser(void);
 int apusys_kernel_apusys_rv_reset_mp(void);
 int apusys_kernel_apusys_rv_setup_boot(void);
@@ -127,6 +133,7 @@ int apusys_kernel_apusys_rv_clear_wdt_isr(void);
 int apusys_kernel_apusys_rv_cg_gating(void);
 int apusys_kernel_apusys_rv_cg_ungating(void);
 int apusys_kernel_apusys_rv_setup_apummu(void);
+int apusys_kernel_apusys_rv_pwr_ctrl(uint32_t op);
 int apusys_kernel_apusys_logtop_reg_dump(uint32_t op, struct smccc_res *smccc_ret);
 int apusys_kernel_apusys_logtop_reg_write(uint32_t op, uint32_t write_val,
 	struct smccc_res *smccc_ret);
