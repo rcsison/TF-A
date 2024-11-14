@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6d6d51_4596fb7f",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-14T08:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074da627_05b25c40",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a09e3a9_1f0c7311",
@@ -58,6 +82,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b9d3c0_1857b642",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-14T08:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a09e3a9_1f0c7311",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "175b0d0c_a093381e",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-11-13T09:46:09Z",
       "side": 1,
       "message": "This one may go in RME section. You could also add a `deprecated: std_svc` under services scope",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6020516a_4bbd5b44",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-14T08:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "175b0d0c_a093381e",
       "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -109,6 +169,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c13bc58_59a7b1d9",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-14T08:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65673953_2ee40eec",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39ff4d28_833aba2d",
@@ -122,6 +200,24 @@
       "writtenOn": "2024-11-13T09:46:09Z",
       "side": 1,
       "message": "several of the preceding lines will need updates in changelog.yaml",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372d3ea0_4e768b11",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-14T08:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39ff4d28_833aba2d",
       "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -174,6 +270,24 @@
       "writtenOn": "2024-11-13T09:46:09Z",
       "side": 1,
       "message": "same comment as for line 447",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c091a8ce_b4e906c8",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-14T08:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92b2a21_99e90af7",
       "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
