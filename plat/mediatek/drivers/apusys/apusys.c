@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, MediaTek Inc. All rights reserved.
+ * Copyright (c) 2023-2024, MediaTek Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,6 +9,9 @@
 
 /* Vendor header */
 #include "apusys.h"
+#ifdef CONFIG_MTK_APUSYS_SETUP_CE
+#include "apusys_ce.h"
+#endif
 #include "apusys_devapc.h"
 #include "apusys_power.h"
 #include "apusys_rv.h"
@@ -82,6 +85,10 @@ int apusys_init(void)
 	if (apusys_power_init() != 0) {
 		return -1;
 	}
+
+#ifdef CONFIG_MTK_APUSYS_SETUP_CE
+	setup_apu_ce();
+#endif
 
 	if (apusys_devapc_ao_init() != 0) {
 		return -1;
