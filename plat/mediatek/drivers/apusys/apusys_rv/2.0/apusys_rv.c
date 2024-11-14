@@ -8,6 +8,7 @@
 
 /* TF-A system header */
 #include <common/debug.h>
+#include <drivers/apusys_rv_public.h>
 #include <drivers/delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/spinlock.h>
@@ -431,6 +432,18 @@ int apusys_rv_cold_boot_clr_mbox_dummy(void)
 	return -EINVAL;
 #endif
 }
+
+#ifdef CONFIG_MTK_APUSYS_RV_IOMMU_HW_SEM_SUPPORT
+int apusys_rv_iommu_hw_sem_trylock(void)
+{
+	return rv_iommu_hw_sem_trylock();
+}
+
+int apusys_rv_iommu_hw_sem_unlock(void)
+{
+	return rv_iommu_hw_sem_unlock();
+}
+#endif /* CONFIG_MTK_APUSYS_RV_IOMMU_HW_SEM_SUPPORT */
 
 int apusys_kernel_apusys_rv_pwr_ctrl(uint32_t op)
 {
