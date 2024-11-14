@@ -34,6 +34,24 @@
       "parentUuid": "ec14e1e2_0aa589ea",
       "revId": "697b93f49fd3f788acbe9dc2504c51adad3bb6b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f253798e_e6d16e78",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2024-11-14T09:56:36Z",
+      "side": 1,
+      "message": "I\u0027ve updated the patch with the changes to read the information from DT. For now, only IOCOH ranges are populated since AFAIK FCOH ranges do not exit on FVP..\n\nWhile going through the patches in the dependency chain of https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32923/6/fdts/fvp-base-psci-common.dtsi#253, I realized that https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31696/8/include/services/rmm_core_manifest.h already has similar changes.\n\nWould you be open to incorporate other changes in this patch (PCIe ECAM base, separation between FCOH and IOCOH ranges) to your patch? This would allow avoiding unnecessarily increasing the minor version multiple times for PCIe support.",
+      "parentUuid": "4be4523d_973ba9ad",
+      "revId": "697b93f49fd3f788acbe9dc2504c51adad3bb6b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
