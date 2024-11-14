@@ -13,6 +13,7 @@ PLAT_INCLUDES += -I${MTK_PLAT}/drivers/emi/common
 PLAT_INCLUDES += -I${MTK_PLAT}/drivers/emi/${MTK_SOC}
 endif
 
+LOCAL_SRCS-y += ${LOCAL_DIR}/apusys_ce.c
 LOCAL_SRCS-y += ${LOCAL_DIR}/apusys_devapc.c
 LOCAL_SRCS-y += ${LOCAL_DIR}/apusys_power.c
 LOCAL_SRCS-y += ${LOCAL_DIR}/apusys_security_ctrl_plat.c
