@@ -19,6 +19,9 @@
 #include <k3_console.h>
 #include <k3_gicv3.h>
 #include <ti_sci.h>
+#ifdef K3_TI_SCI_MAILBOX
+#include <mailbox.h>
+#endif
 
 #define ADDR_DOWN(_adr) (_adr & XLAT_ADDR_MASK(2U))
 #define SIZE_UP(_adr, _sz) (round_up((_adr + _sz), XLAT_BLOCK_SIZE(2U)) - ADDR_DOWN(_adr))
@@ -124,6 +127,10 @@ void bl31_platform_setup(void)
 
 	k3_gic_driver_init(K3_GIC_BASE);
 	k3_gic_init();
+
+#ifdef K3_TI_SCI_MAILBOX
+	k3_sysctrler_boot_notification_response();
+#endif
 
 	ret = ti_sci_get_revision(&version);
 	if (ret) {
