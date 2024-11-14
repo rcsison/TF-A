@@ -22,6 +22,30 @@
       },
       "revId": "78e9e8186f205ddcde96f3498ffe8843322c7ac8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bc8773_9ae8b0e6",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-14T21:49:17Z",
+      "side": 1,
+      "message": "I see RD-V3 in line 250 so maybe we can drop this patch but do manual fixup in changelog generation? move all RD-Fremont changes under Rd-V3 section?",
+      "parentUuid": "95d19820_b1fcf617",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 257,
+        "endChar": 32
+      },
+      "revId": "78e9e8186f205ddcde96f3498ffe8843322c7ac8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
