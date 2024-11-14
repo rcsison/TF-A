@@ -307,6 +307,16 @@ static inline void bl2_plat_mboot_finish(void)
 {
 }
 #endif /* MEASURED_BOOT || DICE_PROTECTION_ENVIRONMENTs */
+#if ((MEASURED_BOOT || DICE_PROTECTION_ENVIRONMENT) && TRANSFER_LIST)
+int bl2_transfer_list_mboot(const void *data, uint32_t data_size,
+			     void *tl_base);
+#else
+static inline int bl2_transfer_list_mboot(const void *data, uint32_t data_size,
+					   void *tl_base)
+{
+	return -1;
+}
+#endif
 
 /*******************************************************************************
  * Mandatory BL2 at EL3 functions: Must be implemented
