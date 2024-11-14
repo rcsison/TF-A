@@ -170,6 +170,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d14800f_aa4efb4b",
+        "filename": "docs/change-log.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-14T22:10:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77569905_ef2754ef",
+      "revId": "8fe292dd5dc9e2c47a34e85b834146d9cf1304d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65673953_2ee40eec",
