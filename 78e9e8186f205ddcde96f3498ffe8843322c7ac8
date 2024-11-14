@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d19820_b1fcf617",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-14T17:35:20Z",
+      "side": 1,
+      "message": "not sure how to handle this, fremont is renamed to the official RD-V3 platform name:\nhttps://neoverse-reference-design.docs.arm.com/en/latest/platforms/rdv3.html",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 257,
+        "endChar": 32
+      },
+      "revId": "78e9e8186f205ddcde96f3498ffe8843322c7ac8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
