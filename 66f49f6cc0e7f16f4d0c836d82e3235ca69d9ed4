@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acf87d5d_4c2d2a51",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-15T11:32:16Z",
+      "side": 1,
+      "message": "Yes, I think it makes sense for TSP! \nIt might be a good idea to rename the scope in the future for better clarity, changing ``optee`` to ``opteed`` to align with the other scopes mentioned in this dispatcher.",
+      "parentUuid": "5b1e9840_0f32b199",
+      "revId": "66f49f6cc0e7f16f4d0c836d82e3235ca69d9ed4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2914ee12_eab3b8bf",
         "filename": "changelog.yaml",
         "patchSetId": 2
