@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,6 +7,8 @@
 #include <arch.h>
 #include <asm_macros.S>
 #include <lib/extensions/sysreg128.h>
+
+        .global test_sysreg128
 
         .global read_par_el1
         .global write_par_el1
@@ -26,6 +28,29 @@
         .global write_rcwsmask_el1
 
 /*
+ * _test_sysreg128 - Set flags and reg if FEAT_SYSREG128 is enabled at runtime
+ *
+ * Arguments:
+ * reg: Register for temporary use.
+ *
+ * Clobbers: reg
+ */
+.macro _test_sysreg128 reg:req
+        mrs     \reg, ID_AA64ISAR2_EL1
+        ands    \reg, \reg, #(ID_AA64ISAR2_SYSREG128_MASK << ID_AA64ISAR2_SYSREG128_SHIFT)
+.endm
+
+/*
+ * test_sysreg128 - Set register x0 if FEAT_SYSREG128 is enabled at runtime
+ *
+ * Clobbers: x0
+ */
+func test_sysreg128
+        _test_sysreg128 x0
+        ret
+endfunc test_sysreg128
+
+/*
  * _mrrs - Move System register to two adjacent general-purpose
  * registers.
  * Instruction: MRRS <Xt>, <Xt+1>, (<systemreg>|S<op0>_<op1>_<Cn>_<Cm>_<op2>)
@@ -37,10 +62,9 @@
  */
 .macro _mrrs regins:req
 #if ENABLE_FEAT_D128 == 2
-        mrs     x0, ID_AA64MMFR3_EL1
-        tst     x0, #(ID_AA64MMFR3_EL1_D128_MASK << ID_AA64MMFR3_EL1_D128_SHIFT)
+        _test_sysreg128 x0
         bne     1f
-        /* If FEAT_D128 is not implemented then use mrs */
+        /* If FEAT_SYSREG128 is not implemented then use mrs */
         .inst   0xD5300000 | (\regins)
         ret
 #endif
@@ -59,13 +83,11 @@
  * Clobbers: x0,x1,x2
  */
 .macro _msrr regins:req
-        /* If FEAT_D128 is not implemented use msr, dont tamper
-         * x0, x1 as they maybe used for mrrs */
 #if ENABLE_FEAT_D128 == 2
-        mrs     x2, ID_AA64MMFR3_EL1
-        tst     x2, #(ID_AA64MMFR3_EL1_D128_MASK << ID_AA64MMFR3_EL1_D128_SHIFT)
+        /* Don't tamper x0 as it may be used for mrrs */
+        _test_sysreg128 x2
         bne     1f
-        /* If FEAT_D128 is not implemented then use msr */
+        /* If FEAT_SYSREG128 is not implemented then use msr */
         .inst   0xD5100000 | (\regins)
         ret
 #endif
@@ -79,7 +101,7 @@ func read_par_el1
 endfunc read_par_el1
 
 func write_par_el1
-        _msrr   0x87400
+        _msrr   0x87400 /* S3_0_C7_C4_0 */
 endfunc write_par_el1
 
 func read_ttbr0_el1
@@ -87,53 +109,54 @@ func read_ttbr0_el1
 endfunc read_ttbr0_el1
 
 func write_ttbr0_el1
-        _msrr 0x82000
+        _msrr   0x82000 /* S3_0_C2_C0_0 */
 endfunc write_ttbr0_el1
 
 func read_ttbr1_el1
-        _mrrs 0x82020 /* S3_0_C2_C0_1 */
+        _mrrs   0x82020 /* S3_0_C2_C0_1 */
 endfunc read_ttbr1_el1
 
 func write_ttbr1_el1
-        _msrr 0x82020
+        _msrr   0x82020 /* S3_0_C2_C0_1 */
 endfunc write_ttbr1_el1
 
 func read_ttbr0_el2
-        _mrrs 0xC2000 /* S3_4_C2_C0_0 */
+        _mrrs   0xC2000 /* S3_4_C2_C0_0 */
 endfunc read_ttbr0_el2
 
 func write_ttbr0_el2
-        _msrr 0xC2000
+        _msrr   0xC2000 /* S3_4_C2_C0_0 */
 endfunc write_ttbr0_el2
 
 func read_ttbr1_el2
-        _mrrs 0xC2020 /* S3_4_C2_C0_1 */
+        _mrrs   0xC2020 /* S3_4_C2_C0_1 */
 endfunc read_ttbr1_el2
 
 func write_ttbr1_el2
-        _msrr 0xC2020
+        _msrr   0xC2020 /* S3_4_C2_C0_1 */
 endfunc write_ttbr1_el2
 
 func read_vttbr_el2
-        _mrrs 0xC2100 /* S3_4_C2_C1_0 */
+        _mrrs   0xC2100 /* S3_4_C2_C1_0 */
 endfunc read_vttbr_el2
 
 func write_vttbr_el2
-        _msrr 0xC2100
+        _msrr   0xC2100 /* S3_4_C2_C1_0 */
 endfunc write_vttbr_el2
 
 func read_rcwmask_el1
-        _mrrs 0x8D0C0 /* S3_0_C13_C0_6 */
+        _mrrs   0x8D0C0 /* S3_0_C13_C0_6 */
 endfunc read_rcwmask_el1
 
 func write_rcwmask_el1
-        _msrr 0x8D0C0
+        _msrr   0x8D0C0 /* S3_0_C13_C0_6 */
 endfunc write_rcwmask_el1
 
 func read_rcwsmask_el1
-        _mrrs 0x8D060 /* S3_0_C13_C0_3 */
+        _mrrs   0x8D060 /* S3_0_C13_C0_3 */
 endfunc read_rcwsmask_el1
 
 func write_rcwsmask_el1
-        _msrr 0x8D060
+        _msrr   0x8D060 /* S3_0_C13_C0_3 */
 endfunc write_rcwsmask_el1
+
