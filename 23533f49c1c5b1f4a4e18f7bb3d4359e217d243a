@@ -33,6 +33,98 @@
       "message": "Rendered version : \n\nhttps://ci-builds.trustedfirmware.org/static-files/5EaajsblnCivXYrA6qbB_k5e-1kZ1LnLX6-Q4Q3wGT0xNzMxNTE3MzczNDE2Ojk6YW5vbnltb3VzOmpvYi90Zi1hLWJ1aWxkZXIvNDQ4Mzc2NS9hcnRpZmFjdA\u003d\u003d/artefacts/release/build/html/components/context-management-library.html#root-context-el3-execution-context",
       "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22c512d_1dc20aa0",
+        "filename": "docs/components/context-management-library.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-15T09:30:48Z",
+      "side": 1,
+      "message": "architectural?",
+      "range": {
+        "startLine": 525,
+        "startChar": 52,
+        "endLine": 525,
+        "endChar": 65
+      },
+      "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2893b21_57a432f9",
+        "filename": "docs/components/context-management-library.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-15T09:30:48Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong, IIUC then this should be rephrase as below-\n\n```\nThe firmware at EL3 has traditionally operated within the context of the incoming \nworld (Secure/Non-Secure/Realm). This becomes problematic in scenarios where the \nEL3/Root world must explicitly use architectural features that depend on system\nregisters configured for lower exception levels.\n```",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 53
+      },
+      "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616b3431_a03a47db",
+        "filename": "docs/components/context-management-library.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-15T09:30:48Z",
+      "side": 1,
+      "message": "Henceforth?",
+      "range": {
+        "startLine": 542,
+        "startChar": 58,
+        "endLine": 542,
+        "endChar": 67
+      },
+      "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c885f57c_10fd2a97",
+        "filename": "docs/components/context-management-library.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-15T09:30:48Z",
+      "side": 1,
+      "message": "boot time?",
+      "range": {
+        "startLine": 555,
+        "startChar": 45,
+        "endLine": 555,
+        "endChar": 52
+      },
+      "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
