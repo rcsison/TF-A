@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d640133e_6a870977",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-15T10:55:27Z",
+      "side": 1,
+      "message": "This should be ``opteed``, right? Since it’s a dispatcher for OP-TEE, can we mention ``opteed`` here and create a separate subsection for OP-TEE with scope ``optee`` in the BL32?\n\nSimilarly, the same approach should be followed for other dispatchers and their corresponding payloads.",
+      "revId": "66f49f6cc0e7f16f4d0c836d82e3235ca69d9ed4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2914ee12_eab3b8bf",
         "filename": "changelog.yaml",
         "patchSetId": 2
