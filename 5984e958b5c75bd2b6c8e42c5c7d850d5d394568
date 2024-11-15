@@ -22,6 +22,30 @@
       },
       "revId": "5984e958b5c75bd2b6c8e42c5c7d850d5d394568",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900406da_e92d0243",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-15T09:52:37Z",
+      "side": 1,
+      "message": "Hi Jayanth,\nThanks for the info, I hadn\u0027t seen this had been discussed already. I made the patch just for changelog creation. But we could put those new scopes in a deprecated section under cpufeat scope if it is not awaited to add all new features scopes. I have no strong opinion on this.",
+      "parentUuid": "149d9a80_a07658f4",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "5984e958b5c75bd2b6c8e42c5c7d850d5d394568",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
