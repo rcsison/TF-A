@@ -87,6 +87,30 @@
       },
       "revId": "aa99881d30114e4e3a34eb4cc9808bac5f04226b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d16267_a48588f8",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-15T16:43:36Z",
+      "side": 1,
+      "message": "\u003e There is another assert on line 672 for checking that manifest is not larger than the shared buffer.\n\nYes it\u0027s all good but as said above asserts are gone with release builds.\n\n\u003e The DT is part of TBBR boot flow which means it is loaded if the SiP/OEM has authorized it.\n\nYes I agree. Just to say we had in another segment the case where SiP and OEM are mistrusting and we were told by former to not rely on the latter for platform descriptions :) Anyways this isn\u0027t a blocker and resolving, hopefully this can be refined later if you think it\u0027s worth.",
+      "parentUuid": "35c56898_1e073eea",
+      "range": {
+        "startLine": 686,
+        "startChar": 79,
+        "endLine": 686,
+        "endChar": 88
+      },
+      "revId": "aa99881d30114e4e3a34eb4cc9808bac5f04226b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
