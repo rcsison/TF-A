@@ -16,6 +16,23 @@
       "message": "Hi, I\u0027ve uploaded a bew Patchset with the changes made by Gatien",
       "revId": "2ec1f21e6c4ca49d4708e1e2fb9e6224f844312a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832e1654_84dde193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001476
+      },
+      "writtenOn": "2024-11-15T10:20:09Z",
+      "side": 1,
+      "message": "Looking at the logs, I don\u0027t really understand the CI failure. Please let me know if it\u0027s not a false positive.",
+      "revId": "2ec1f21e6c4ca49d4708e1e2fb9e6224f844312a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
