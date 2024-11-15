@@ -59,7 +59,7 @@ management library :
 (3) **Maintain EL3 sysregs which affect lower EL within CPU context**
 
     The CPU context contains some EL3 sysregs and gets applied on a per-world
-    basis (eg: cptr_el3, scr_el3, zcr_el3 is part of the context
+    basis (eg: cptr_el3, scr_el3, are part of the context
     because different settings need to be applied between each world).
     But this design pattern is not enforced in TF-A. It is possible to directly
     modify EL3 sysreg dynamically during the transition between NS and Secure
