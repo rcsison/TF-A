@@ -70,6 +70,30 @@
       },
       "revId": "78e9e8186f205ddcde96f3498ffe8843322c7ac8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9198f83_70c78397",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-15T08:23:40Z",
+      "side": 1,
+      "message": "If RD-Fremont is an old name for RD-V3, then I can simply add it in the deprecated list after board/rdn2?",
+      "parentUuid": "76cd3bd2_a29c2ddd",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 257,
+        "endChar": 32
+      },
+      "revId": "78e9e8186f205ddcde96f3498ffe8843322c7ac8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
