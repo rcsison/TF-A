@@ -46,6 +46,30 @@
       },
       "revId": "dc5d485206e168c7e86ede646e512c761bf1752e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e52dcc_192e2404",
+        "filename": "docs/getting_started/prerequisites.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-11-15T12:43:20Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "565a2ec4_af0dd6ed",
+      "range": {
+        "startLine": 106,
+        "startChar": 31,
+        "endLine": 106,
+        "endChar": 76
+      },
+      "revId": "dc5d485206e168c7e86ede646e512c761bf1752e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
