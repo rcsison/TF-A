@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e400b956_81fb17f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-11-15T14:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4dcf8f8_ec1a0126",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "1f08304c4d289aef5214191c64d02682f4ed94ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72695778_5758f617",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-15T13:51:09Z",
       "side": 1,
       "message": "\"The `name` field of `console_info` structure was missed in checksum calculation. This is corrected by adding a new helper checksum_calc() which computes the checksum in a field agnotstic manner.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "1f08304c4d289aef5214191c64d02682f4ed94ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa65260_fdff45f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-11-15T14:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72695778_5758f617",
       "range": {
         "startLine": 9,
         "startChar": 0,
