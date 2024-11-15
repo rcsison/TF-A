@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2024, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -48,16 +48,11 @@
 		adrp	x0, mmu_cfg_params
 		add	x0, x0, :lo12:mmu_cfg_params
 
-		/* MAIR */
 		ldr	x1, [x0, #(MMU_CFG_MAIR << 3)]
-		_msr	mair, \el, x1
-
-		/* TCR */
 		ldr	x2, [x0, #(MMU_CFG_TCR << 3)]
-		_msr	tcr, \el, x2
-
-		/* TTBR */
 		ldr	x3, [x0, #(MMU_CFG_TTBR0 << 3)]
+		_msr	mair, \el, x1
+		_msr	tcr, \el, x2
 		_msr	ttbr0, \el, x3
 
 		/*
