@@ -57,6 +57,47 @@
       },
       "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb57f317_a97a9fbf",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-15T10:13:23Z",
+      "side": 1,
+      "message": "didn\u0027t we discuss this before (\u003e1y ago) and established that it\u0027s better to follow whatever the current pattern is, rather than having a mixed setup where it\u0027s anybody\u0027s guess what does what. We identified SVE, RME, and a couple of others that we would keep to not break anyone and the idea was that this could change in the future, but only if we do it whole-sale with a Kconfig style refactor.\n\nso, I don\u0027t think it\u0027s a very good idea",
+      "parentUuid": "08ab4c22_6c1201a3",
+      "range": {
+        "startLine": 787,
+        "startChar": 15,
+        "endLine": 787,
+        "endChar": 93
+      },
+      "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a4cda4_02f1e1cc",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-15T10:13:23Z",
+      "side": 1,
+      "message": "I can only find `If FEAT_S2POE is implemented, then FEAT_S2PIE is implemented.` in the spec. I can\u0027t see the other direction or anything about the other 2 features. Am I missing something?",
+      "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
