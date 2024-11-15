@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b1e9840_0f32b199",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-15T11:14:27Z",
+      "side": 1,
+      "message": "Everything that concerns OP-TEE in TF-A is in fact for the dispatcher. As the optee scope was already there, I didn\u0027t want to add a new one, and just moved it here.\nThe same may also be true for ProvenCore, TLK and Trusty. As there were changes for ProvenCore and  Trusty in this release that already add scopes, I just kept what was in the patch. For TLK, I\u0027ve seen older patches that were using tlkd in the commit message.\n\nThis is different for TSP, as both the dispatcher and the payload are in TF-A repository, that\u0027s why I added a new scope for the dispatcher.",
+      "parentUuid": "d640133e_6a870977",
+      "revId": "66f49f6cc0e7f16f4d0c836d82e3235ca69d9ed4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2914ee12_eab3b8bf",
         "filename": "changelog.yaml",
         "patchSetId": 2
