@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e32e66c_2b595659",
+        "filename": "docs/change-log.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-15T11:03:42Z",
+      "side": 1,
+      "message": "Though it is added for authentication related implementation, I think now it is better to put it under ``Chain of Trust device tree to C source file`` section.",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 161
+      },
+      "revId": "988b0f45dd03a5dcd389231ff412536a8f91ecd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87cee68_a8f8d6da",
+        "filename": "docs/change-log.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-15T11:03:42Z",
+      "side": 1,
+      "message": "This should go under mbedtls-psa. The commit title mentions PSA, but it would be more appropriate to classify it as part of mbedtls-psa.",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 177
+      },
+      "revId": "988b0f45dd03a5dcd389231ff412536a8f91ecd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
