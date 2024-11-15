@@ -39,6 +39,30 @@
       },
       "revId": "aa99881d30114e4e3a34eb4cc9808bac5f04226b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ceb551f_5e9d13cf",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-11-15T15:25:34Z",
+      "side": 1,
+      "message": "There is another assert on line 672 for checking that manifest is not larger than the shared buffer. We can change these assertions to return error code (this function now always returns 0).",
+      "parentUuid": "8833b448_c90ed1e9",
+      "range": {
+        "startLine": 686,
+        "startChar": 79,
+        "endLine": 686,
+        "endChar": 88
+      },
+      "revId": "aa99881d30114e4e3a34eb4cc9808bac5f04226b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
