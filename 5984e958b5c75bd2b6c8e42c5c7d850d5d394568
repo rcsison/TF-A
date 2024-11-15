@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149d9a80_a07658f4",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-15T09:20:42Z",
+      "side": 1,
+      "message": "Hi Yann,\n\nThanks for this patch.\nJFYI: Its not a blocking comment. But would like to get some clarity here.\n\nAs we could set/agree to some standard whether to continue with this or not in future as well.\n\nIn the initial patches related to all these features, we did introduce these scopes. But was taken away after comments from reviewers.\n``\n* https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31121/1/changelog.yaml\n* https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31120/1/changelog.yaml\n``\n\nReviewers had mixed opinions on whether to add scope for each newly introduced feature rather use (cpufeat) as a common scope and henceforth we removed it.\n\nBut its evident that we need it atleast for the changelog generation.\n\nShould we continue with having a new scope for each one or group it under cpufeat.  Kindly do share your thoughts. Would wish to see other reviewers thoughts as well.\nIf we are moving ahead with this patch, then we could add some details in the generic documentation about this part, so that everyone follows it.\n\nThanks!",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "5984e958b5c75bd2b6c8e42c5c7d850d5d394568",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
