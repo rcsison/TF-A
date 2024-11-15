@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0139bc3_996276ad",
+        "filename": "docs/components/context-management-library.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-15T10:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b22c512d_1dc20aa0",
+      "range": {
+        "startLine": 525,
+        "startChar": 52,
+        "endLine": 525,
+        "endChar": 65
+      },
+      "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2893b21_57a432f9",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-11-15T09:30:48Z",
       "side": 1,
       "message": "Correct me if I\u0027m wrong, IIUC then this should be rephrase as below-\n\n```\nThe firmware at EL3 has traditionally operated within the context of the incoming \nworld (Secure/Non-Secure/Realm). This becomes problematic in scenarios where the \nEL3/Root world must explicitly use architectural features that depend on system\nregisters configured for lower exception levels.\n```",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 53
+      },
+      "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65b6644_2d0d04c3",
+        "filename": "docs/components/context-management-library.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-15T10:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2893b21_57a432f9",
       "range": {
         "startLine": 523,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76dd3b1_fa7475c4",
+        "filename": "docs/components/context-management-library.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-15T10:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616b3431_a03a47db",
+      "range": {
+        "startLine": 542,
+        "startChar": 58,
+        "endLine": 542,
+        "endChar": 67
+      },
+      "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c885f57c_10fd2a97",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-11-15T09:30:48Z",
       "side": 1,
       "message": "boot time?",
+      "range": {
+        "startLine": 555,
+        "startChar": 45,
+        "endLine": 555,
+        "endChar": 52
+      },
+      "revId": "23533f49c1c5b1f4a4e18f7bb3d4359e217d243a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6221d46_fcc56b2e",
+        "filename": "docs/components/context-management-library.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2024-11-15T10:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c885f57c_10fd2a97",
       "range": {
         "startLine": 555,
         "startChar": 45,
