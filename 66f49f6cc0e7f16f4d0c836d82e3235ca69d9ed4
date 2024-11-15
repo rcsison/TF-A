@@ -34,6 +34,24 @@
       "parentUuid": "2914ee12_eab3b8bf",
       "revId": "66f49f6cc0e7f16f4d0c836d82e3235ca69d9ed4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e528f4b_9eda9de8",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-15T09:09:45Z",
+      "side": 1,
+      "message": "I\u0027ve add TSP dispatcher here with tspd scope, as tsp scope was used for the TSP itself.",
+      "parentUuid": "c622ca74_1c3df1f9",
+      "revId": "66f49f6cc0e7f16f4d0c836d82e3235ca69d9ed4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
