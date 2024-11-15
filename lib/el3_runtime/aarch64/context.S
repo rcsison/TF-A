@@ -203,13 +203,6 @@ endfunc fpregs_context_restore
  */
 func sve_context_save
 .arch_extension sve
-	/* Temporarily enable SVE */
-	mrs	x10, cptr_el3
-	orr	x11, x10, #CPTR_EZ_BIT
-	bic	x11, x11, #TFP_BIT
-	msr	cptr_el3, x11
-	isb
-
 	/* zcr_el3 */
 	mrs	x12, S3_6_C1_C2_0
 	mov	x13, #((SVE_VECTOR_LEN >> 7) - 1)
@@ -234,7 +227,6 @@ func sve_context_save
 
 	/* Restore SVE enablement */
 	msr	S3_6_C1_C2_0, x12 /* zcr_el3 */
-	msr	cptr_el3, x10
 	isb
 .arch_extension nosve
 
@@ -254,13 +246,6 @@ endfunc sve_context_save
  */
 func sve_context_restore
 .arch_extension sve
-	/* Temporarily enable SVE for EL3 */
-	mrs	x10, cptr_el3
-	orr	x11, x10, #CPTR_EZ_BIT
-	bic	x11, x11, #TFP_BIT
-	msr	cptr_el3, x11
-	isb
-
 	/* zcr_el3 */
 	mrs	x12, S3_6_C1_C2_0
 	mov	x13, #((SVE_VECTOR_LEN >> 7) - 1)
@@ -285,7 +270,6 @@ func sve_context_restore
 
 	/* Restore SVE enablement */
 	msr	S3_6_C1_C2_0, x12 /* zcr_el3 */
-	msr	cptr_el3, x10
 	isb
 .arch_extension nosve
 
