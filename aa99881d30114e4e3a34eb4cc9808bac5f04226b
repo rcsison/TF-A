@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e691e2_2b80bfa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-18T02:34:45Z",
+      "side": 1,
+      "message": "The CI+2 failures from here: http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2649/\n\npasses on re-submission, looks like a oneoff infra failure -\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/89441/\n\nSo overriding V+1 and merging this change.",
+      "revId": "aa99881d30114e4e3a34eb4cc9808bac5f04226b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8833b448_c90ed1e9",
