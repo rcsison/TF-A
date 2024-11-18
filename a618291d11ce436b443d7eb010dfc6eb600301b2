@@ -33,6 +33,23 @@
       "message": "Apply Verified+1 from next patch",
       "revId": "a618291d11ce436b443d7eb010dfc6eb600301b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535350ec_0f13100b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-18T19:02:58Z",
+      "side": 1,
+      "message": "Would like to reproduce it locally. But cannot:\n\ncd trusted-firmware-a \u0026\u0026 rm -rf build/qemu* \u0026\u0026 CROSS_COMPILE\u003daarch64-linux-gnu- ARCH\u003darm make -j12 PLAT\u003dqemu DEBUG\u003d1  SPD\u003dspmd SPMC_AT_EL3\u003d1 SPMD_SPM_AT_SEL2\u003d0 all fip ENABLE_LTO\u003d1\nmake[1]: Entering directory \u0027/home/marcin/devel/linaro/sbsa-qemu/code/trusted-firmware-a\u0027\nIncluding services/std_svc/spmd/spmd.mk\nIncluding EL3 SPMC makefile\nbl32/tsp/tsp.mk:47: *** TSP is not supported on platform qemu.  Stop.\nmake[1]: Leaving directory \u0027/home/marcin/devel/linaro/sbsa-qemu/code/trusted-firmware-a\u0027\nmake: *** [makefile:120: tf-a-qemu] Error 2",
+      "revId": "a618291d11ce436b443d7eb010dfc6eb600301b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
