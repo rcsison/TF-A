@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e6578a_5b31b145",
+        "filename": "docs/plat/arm/tc/index.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-11-19T20:39:23Z",
+      "side": 1,
+      "message": "The above info is a bit obsolete.  It is good to rephrase the description above as:\n\nThe TF-A building is specified by the option TARGET_PLATFORM for the Total Compute platform number. The platforms support the CPU variants listed in below:",
+      "revId": "f354654f8705b538ea3f167ddf75e9ce157880bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
