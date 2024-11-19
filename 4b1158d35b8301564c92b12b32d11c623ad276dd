@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1573a9_1559122b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-19T11:06:47Z",
+      "side": 1,
+      "message": "Failures are most probably because of TF-A changes needing rebase (aligning with other more recent changes in tf-a-tests tip of tree). Would it be possible to rebase the changes and we kick a new CI run? Thanks.",
+      "revId": "4b1158d35b8301564c92b12b32d11c623ad276dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
