@@ -9,10 +9,12 @@
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <drivers/arm/smmu_v3.h>
-#include <fconf_hw_config_getter.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
 #include <lib/mmio.h>
+
+#include <fconf_hw_config_getter.h>
+#include <fconf_soc_config_getter.h>
 
 #include <plat/arm/common/arm_config.h>
 #include <plat/arm/common/plat_arm.h>
@@ -21,6 +23,7 @@
 #include "fvp_private.h"
 
 static const struct dyn_cfg_dtb_info_t *hw_config_info __unused;
+static uintptr_t soc_fw_config_addr __unused;
 
 void __init bl31_early_platform_setup2(u_register_t arg0,
 		u_register_t arg1, u_register_t arg2, u_register_t arg3)
@@ -39,9 +42,19 @@ void __init bl31_early_platform_setup2(u_register_t arg0,
 	fconf_populate("FW_CONFIG", arg1);
 
 	soc_fw_config_info = FCONF_GET_PROPERTY(dyn_cfg, dtb, SOC_FW_CONFIG_ID);
+
+#if (ENABLE_RME && RME_GPT_BITLOCK_BLOCK)
+	assert(soc_fw_config_info != NULL);
+	soc_fw_config_addr = soc_fw_config_info->config_addr;
+
+	/* Fill the properties struct with the info from the config dtb */
+	fconf_populate("SOC_CONFIG", soc_fw_config_addr);
+#else
 	if (soc_fw_config_info != NULL) {
-		arg1 = soc_fw_config_info->config_addr;
+		soc_fw_config_addr = soc_fw_config_info->config_addr;
 	}
+#endif
+	arg1 = soc_fw_config_addr;
 
 	/*
 	 * arg2 is currently holding the 'secure' address of HW_CONFIG.
@@ -100,9 +113,14 @@ void __init bl31_plat_arch_setup(void)
 	int rc __unused;
 	uintptr_t hw_config_base_align __unused;
 	size_t mapped_size_align __unused;
+	uintptr_t bitlock_addr __unused;
 
 	arm_bl31_plat_arch_setup();
 
+#if (ENABLE_RME && RME_GPT_BITLOCK_BLOCK)
+	/* Read GPT bitlock base address */
+	bitlock_addr = FCONF_GET_PROPERTY(soc_config, gpt_lib_config, bitlock_base);
+#endif
 	/*
 	 * For RESET_TO_BL31 systems, BL31 is the first bootloader to run.
 	 * So there is no BL2 to load the HW_CONFIG dtb into memory before
