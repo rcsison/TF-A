@@ -70,6 +70,30 @@
       },
       "revId": "ba25a5bb2641feeacadbd7ec01ab03169aa0da6e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83e8551_2018d6aa",
+        "filename": "plat/rockchip/common/drivers/pmu/pmu_com.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000931
+      },
+      "writtenOn": "2024-11-19T15:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59817b2a_268fe193",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "ba25a5bb2641feeacadbd7ec01ab03169aa0da6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
