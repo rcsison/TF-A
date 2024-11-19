@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc950424_5eec84b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-19T14:40:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5ed266cd_3e8da020",
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11241a0c_ec6be84a",
@@ -59,6 +77,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f98000_538d7c59",
+        "filename": "docs/change-log.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-19T14:40:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "11241a0c_ec6be84a",
+      "range": {
+        "startLine": 382,
+        "startChar": 6,
+        "endLine": 383,
+        "endChar": 1
+      },
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ecdf3cb_d0b40abb",
@@ -72,6 +114,30 @@
       "writtenOn": "2024-11-19T08:19:54Z",
       "side": 1,
       "message": "nitpick: this should be in the FVP platform section.",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 171
+      },
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfe3b08_9fbc9d35",
+        "filename": "docs/change-log.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-19T14:40:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4ecdf3cb_d0b40abb",
       "range": {
         "startLine": 390,
         "startChar": 6,
@@ -118,6 +184,30 @@
       "writtenOn": "2024-11-19T08:19:54Z",
       "side": 1,
       "message": "nitpick: typo",
+      "range": {
+        "startLine": 588,
+        "startChar": 19,
+        "endLine": 588,
+        "endChar": 25
+      },
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd8ca13_d1e94433",
+        "filename": "docs/change-log.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-19T14:40:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dbb843a6_fb76ebb0",
       "range": {
         "startLine": 588,
         "startChar": 19,

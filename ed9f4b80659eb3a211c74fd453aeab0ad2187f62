@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96721a1d_183542ca",
+        "filename": "docs/change-log.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-19T14:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eab17e29_01e06205",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 170
+      },
+      "revId": "ed9f4b80659eb3a211c74fd453aeab0ad2187f62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8237695c_f218bfe5",
@@ -87,6 +111,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f4a0cc_7baff48e",
+        "filename": "docs/change-log.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-19T14:40:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "138c94dc_2722a545",
+      "range": {
+        "startLine": 860,
+        "startChar": 2,
+        "endLine": 860,
+        "endChar": 168
+      },
+      "revId": "ed9f4b80659eb3a211c74fd453aeab0ad2187f62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1d2de87_437699a7",
@@ -123,6 +171,30 @@
       "writtenOn": "2024-11-15T09:33:56Z",
       "side": 1,
       "message": "Should create a Fiptool section to contain this rather tan leave it floating.",
+      "range": {
+        "startLine": 1024,
+        "startChar": 2,
+        "endLine": 1024,
+        "endChar": 160
+      },
+      "revId": "ed9f4b80659eb3a211c74fd453aeab0ad2187f62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8692cc16_f20d1e6f",
+        "filename": "docs/change-log.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-19T14:40:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f3dbea7_f86bbaf8",
       "range": {
         "startLine": 1024,
         "startChar": 2,
