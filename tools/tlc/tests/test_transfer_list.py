@@ -9,6 +9,7 @@
 """Contains unit tests for the types TransferEntry and TransferList."""
 
 import math
+from random import randint
 
 import pytest
 
@@ -24,6 +25,10 @@ test_entries = [
     (0xFFFFFF, small_data),
     (0xFFFFFF, large_data),
 ]
+
+
+def generate_random_bytes(n):
+    return bytes([randint(0, 255) for _ in range(n)])
 
 
 @pytest.mark.parametrize(
@@ -140,12 +145,16 @@ def test_multiple_te_transfer_list(tmpdir):
         # Ensure that TE's have the correct alignment
         for tag_id, data in test_entries:
             f.seek(int(math.ceil(f.tell() / 2**tl.alignment) * 2**tl.alignment))
-            print(f.tell())
+
             assert int.from_bytes(f.read(3), "little") == tag_id
             assert int.from_bytes(f.read(1), "little") == TransferEntry.hdr_size
             # Make sure the data in the TE matches the data in the original case
             data_size = int.from_bytes(f.read(4), "little")
             assert f.read(data_size) == data
+
+        # padding is added to align TE's, make sure padding is added to the size of
+        # the TL by checking we don't overflow.
+        assert f.tell() <= tl.size
 
 
 def test_read_empty_transfer_list_from_file(tmpdir):
@@ -196,19 +205,19 @@ def test_read_multiple_transfer_list_from_file(tmpdir):
     assert tl.sum_of_bytes() == 0
 
 
-@pytest.mark.parametrize("tag", [tag for tag, _ in test_entries])
-def test_remove_tag_from_file(tag):
-    tl = TransferList(0x1000)
+def test_remove_tag():
+    """Adds a transfer entry and remove it, size === transfer list header."""
+    tl = TransferList(0x100)
+    tag = randint(0, 0xFFFFF)
 
-    for tag_id, data in test_entries:
-        tl.add_transfer_entry(tag_id, data)
+    data = generate_random_bytes(randint(0, tl.size - tl.hdr_size))
 
-    removed_entries = list(filter(lambda te: te.id == tag, tl.entries))
-    original_size = tl.size
-    tl.remove_tag(tag)
+    te = tl.add_transfer_entry(tag, data)
+    assert te in tl.entries
 
-    assert not any(tag == te.id for te in tl.entries)
-    assert tl.size == original_size - sum(map(lambda te: te.size, removed_entries))
+    te = tl.remove_tag(tag)
+    assert te not in tl.entries
+    assert tl.size == tl.hdr_size
 
 
 def test_get_fdt_offset(tmpdir):

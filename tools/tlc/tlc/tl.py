@@ -222,7 +222,10 @@ class TransferList:
         else:
             te = TransferEntry(tag_id, len(data), data)
             self.entries.append(te)
-            self.size += te.size
+
+            # Ensure that any padding is accounted for in size of the transfer
+            # list.
+            self.size = align(self.size, 2**self.alignment) + te.size
             self.update_checksum()
             return te
 
