@@ -22,6 +22,30 @@
       },
       "revId": "5ec0d07ffcccd0aab6becf6b274a98e620448314",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "391ecabe_fc58aebd",
+        "filename": "docs/plat/arm/tc/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-11-19T17:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffbe72b_92adf448",
+      "range": {
+        "startLine": 48,
+        "startChar": 55,
+        "endLine": 48,
+        "endChar": 60
+      },
+      "revId": "5ec0d07ffcccd0aab6becf6b274a98e620448314",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
