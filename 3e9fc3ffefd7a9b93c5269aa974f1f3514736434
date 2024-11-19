@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e182020_fc0156bd",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2024-11-19T21:18:59Z",
+      "side": 1,
+      "message": "The actual name of the bit is EnFPM (as referenced here https://armv8.arm.com/latest_builds/v9A/sysreg/AArch64-scr_el3.xml ), so I believe it would be best to retain this name for consistency. That said, I’m open to changing it if others feel differently. I’ll leave this as unresolved for now to gather more input.",
+      "parentUuid": "08d289a5_7d61ea03",
+      "range": {
+        "startLine": 613,
+        "startChar": 8,
+        "endLine": 613,
+        "endChar": 21
+      },
+      "revId": "3e9fc3ffefd7a9b93c5269aa974f1f3514736434",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fdbf534_9c4ef451",
         "filename": "make_helpers/arch_features.mk",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-19T16:23:48Z",
       "side": 1,
       "message": "ENABLE_FEAT_FPMR ?",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 11
+      },
+      "revId": "3e9fc3ffefd7a9b93c5269aa974f1f3514736434",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4ea638_0ded32b2",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2024-11-19T21:18:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdbf534_9c4ef451",
       "range": {
         "startLine": 412,
         "startChar": 0,
