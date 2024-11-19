@@ -35,7 +35,7 @@
 #define DTB_PROP_HW_LOG_MAX_SIZE	"tpm_event_log_max_size"
 #endif /* MEASURED_BOOT */
 
-#if (ENABLE_RME && RME_GPT_BITLOCK_BLOCK)
+#if ENABLE_RME
 #define DTB_PROP_BITLOCK_ADDR		"gpt_bitlock_base"
 #define DTB_PROP_BITLOCK_SIZE		"gpt_bitlock_size"
 #endif
@@ -545,7 +545,7 @@ int arm_get_tb_fw_info(uint64_t *log_addr, size_t *log_size,
 #endif /* DICE_PROTECTION_ENVIRONMENT */
 #endif /* MEASURED_BOOT */
 
-#if (ENABLE_RME && RME_GPT_BITLOCK_BLOCK)
+#if ENABLE_RME
 /*
  * Write GPT Bitlock base address and size in the DTB.
  *

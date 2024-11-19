@@ -7,7 +7,7 @@
 /dts-v1/;
 
 / {
-#if (ENABLE_RME && RME_GPT_BITLOCK_BLOCK)
+#if ENABLE_RME
 gpt_config: arm_gpt_config {
 	compatible = "arm,arm_gpt_config";
 	gpt_bitlock_base = <0x0 0x0>;

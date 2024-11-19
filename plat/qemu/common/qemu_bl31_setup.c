@@ -137,7 +137,7 @@ void bl31_plat_arch_setup(void)
 	 * stage, so there is no need to provide any PAS here. This function
 	 * sets up pointers to those tables.
 	 */
-	if (gpt_runtime_init(0UL, 0UL) < 0) {
+	if (gpt_runtime_init() < 0) {
 		ERROR("gpt_runtime_init() failed!\n");
 		panic();
 	}

@@ -334,7 +334,7 @@ int arm_get_tb_fw_info(uint64_t *log_addr, size_t *log_size,
 #endif /* DICE_PROTECTION_ENVIRONMENT */
 #endif /* MEASURED_BOOT */
 
-#if (ENABLE_RME && RME_GPT_BITLOCK_BLOCK)
+#if ENABLE_RME
 /* Write GPT bitlock base address and size in DTB */
 int arm_set_bitlock_info(uintptr_t config_base, uintptr_t bitlock_addr,
 			 size_t bitlock_size);

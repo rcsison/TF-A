@@ -182,8 +182,9 @@ process.
 #. In systems that make use of the granule transition service, runtime
    firmware must call ``gpt_runtime_init`` to set up the data structures needed
    by the GTSI to find the tables and transition granules between PAS types.
-   The base address of memory for L1 tables bitlocks and its size are provided
-   to this function as arguments.
+   The base address of memory for GPT bitlocks and its size are provided
+   to this function as arguments. These parameters are not used in case of a
+   single spinlock for all GPT L1 table entries(``RME_GPT_BITLOCK_BLOCK`` is 0).
 
 API Constraints
 ~~~~~~~~~~~~~~~
@@ -226,9 +227,9 @@ The L0 table memory has some constraints that must be taken into account.
   (8 bytes). ((PPS / L0GPTSZ) * 8)
 * The L0 memory must fall within a PAS of type GPT_GPI_ROOT.
 
-The L1 bitlocks memory constraints.
+The GPT bitlocks memory constraints.
 
-* The L1 bitlocks memory size must have enough space to allocate array of
+* The GPT bitlocks memory size must have enough space to allocate array of
   ``bitlock`` structures if required (``RME_GPT_BITLOCK_BLOCK`` is not 0).
 
 The L1 memory also has some constraints.
