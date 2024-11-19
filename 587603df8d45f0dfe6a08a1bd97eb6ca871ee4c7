@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad23c17e_323dffbc",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-11-19T10:08:58Z",
+      "side": 1,
+      "message": "Yes, the documentation will be updated in a separate patch.",
+      "parentUuid": "4dcb339f_4bb38a95",
+      "revId": "587603df8d45f0dfe6a08a1bd97eb6ca871ee4c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f208d6b8_264d66e9",
         "filename": "docs/components/rmm-el3-comms-spec.rst",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-19T06:19:06Z",
       "side": 1,
       "message": "I think we will need something for describing the pci_root_bus_info. For example:\n\n    .. _pci_root_bus_struct:\n    \n    PCI Root Bus Structure\n    ~~~~~~~~~~~~~~~~~~~~~~\n    \n    PCI Root Bus Structure contains information about each root bus:\n  \n    +-----------+--------+----------------+----------------------------------------+\n    |   Name    | Offset |     Type       |               Description              |\n    +\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\n    | ecam_base |   0    |   uintptr_t    | Base address of the ECAM.              |\n    +-----------+--------+----------------+----------------------------------------+\n    |           |        |                | A pointer to SMMU info structure. Must |\n    |   smmu    |   8    |   uintptr_t    | be zero if unused.                     |\n    |           |        |                | Reserved for future usage.             |\n    +-----------+--------+----------------+----------------------------------------+\n    |  segment  |   16   |   uint64_t     | PCIe segment.                          |\n    +-----------+--------+----------------+----------------------------------------+\n    |    bus    |   24   |   uint64_t     | PCIe bus containing a type-1 header.   |\n    +-----------+--------+----------------+----------------------------------------+",
+      "revId": "587603df8d45f0dfe6a08a1bd97eb6ca871ee4c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2cf01fe_b7c162ee",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-11-19T10:08:58Z",
+      "side": 1,
+      "message": "This will be updated in a separate patch.",
+      "parentUuid": "f208d6b8_264d66e9",
       "revId": "587603df8d45f0dfe6a08a1bd97eb6ca871ee4c7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
