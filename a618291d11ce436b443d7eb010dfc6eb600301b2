@@ -50,6 +50,24 @@
       "message": "Would like to reproduce it locally. But cannot:\n\ncd trusted-firmware-a \u0026\u0026 rm -rf build/qemu* \u0026\u0026 CROSS_COMPILE\u003daarch64-linux-gnu- ARCH\u003darm make -j12 PLAT\u003dqemu DEBUG\u003d1  SPD\u003dspmd SPMC_AT_EL3\u003d1 SPMD_SPM_AT_SEL2\u003d0 all fip ENABLE_LTO\u003d1\nmake[1]: Entering directory \u0027/home/marcin/devel/linaro/sbsa-qemu/code/trusted-firmware-a\u0027\nIncluding services/std_svc/spmd/spmd.mk\nIncluding EL3 SPMC makefile\nbl32/tsp/tsp.mk:47: *** TSP is not supported on platform qemu.  Stop.\nmake[1]: Leaving directory \u0027/home/marcin/devel/linaro/sbsa-qemu/code/trusted-firmware-a\u0027\nmake: *** [makefile:120: tf-a-qemu] Error 2",
       "revId": "a618291d11ce436b443d7eb010dfc6eb600301b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82bdfd36_bac435a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2024-11-19T07:12:43Z",
+      "side": 1,
+      "message": "I\u0027m building with\nCROSS_COMPILE\u003d\"/usr/bin/ccache /home/jens/work/repos/q8_el3spmc/build/../toolchains/aarch64/bin/aarch64-linux-gnu-\" CC\u003d\"/usr/bin/ccache /home/jens/work/repos/q8_el3spmc/build/../toolchains/aarch64/bin/aarch64-linux-gnu-gcc\" make -C /home/jens/work/repos/q8_el3spmc/build/../trusted-firmware-a BL33\u003d/home/jens/work/repos/q8_el3spmc/build/../u-boot/u-boot.bin PLAT\u003dqemu QEMU_USE_GIC_DRIVER\u003dQEMU_GICV3 ENABLE_SVE_FOR_NS\u003d2 ENABLE_SME_FOR_NS\u003d2 ENABLE_SVE_FOR_SWD\u003d1 ENABLE_SME_FOR_SWD\u003d1 ENABLE_FEAT_FGT\u003d2 ENABLE_FEAT_HCX\u003d2 ENABLE_FEAT_ECV\u003d2 BL32_RAM_LOCATION\u003dtdram DEBUG\u003d0 LOG_LEVEL\u003d30 SPD\u003dspmd SPMC_AT_EL3\u003d1 CTX_INCLUDE_EL2_REGS\u003d0 SPMD_SPM_AT_SEL2\u003d0 ENABLE_SME_FOR_NS\u003d0 ENABLE_SME_FOR_SWD\u003d0 BL32\u003d/home/jens/work/repos/q8_el3spmc/build/../optee_os/out/arm/core/tee-pager_v2.bin QEMU_TOS_FW_CONFIG_DTS\u003d../build/qemu_v8/spmc_el3_manifest.dts all fip\n\nand it fails with:\n  LD      /home/jens/work/repos/q8_el3spmc/trusted-firmware-a/build/qemu/release/bl31/bl31.elf\n/home/jens/work/repos/q8_el3spmc/toolchains/aarch64/bin/../lib/gcc/aarch64-none-linux-gnu/11.3.1/../../../../aarch64-none-linux-gnu/bin/ld: /home/jens/work/repos/q8_el3spmc/trusted-firmware-a/build/qemu/release/bl31/spmd_main.o: in function `spmd_smc_handler\u0027:\nspmd_main.c:(.text.spmd_smc_handler+0x498): undefined reference to `plat_spmd_handle_group0_interrupt\u0027",
+      "parentUuid": "535350ec_0f13100b",
+      "revId": "a618291d11ce436b443d7eb010dfc6eb600301b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
