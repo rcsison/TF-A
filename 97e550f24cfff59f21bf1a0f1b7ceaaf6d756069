@@ -16,6 +16,24 @@
       "message": "It seems that I messed up your patch when pushing it on top of my series. You should do a:\ngit commit --amend --author\u003d\"Govindraj Raja \u003cgovindraj.raja@arm.com\u003e\u003e\" --no-edit",
       "revId": "97e550f24cfff59f21bf1a0f1b7ceaaf6d756069",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6415af96_686f49d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-19T16:35:52Z",
+      "side": 1,
+      "message": "Yes no problem, just noticed it fixed now 😊",
+      "parentUuid": "0080e6b8_45da9cac",
+      "revId": "97e550f24cfff59f21bf1a0f1b7ceaaf6d756069",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
