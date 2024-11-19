@@ -85,6 +85,23 @@
       "message": "Thanks. Was able to reproduce.",
       "revId": "a618291d11ce436b443d7eb010dfc6eb600301b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23878d01_b1641f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-19T09:38:46Z",
+      "side": 1,
+      "message": "Also please consider moving some of those switches into plat/qemu/common/common.mk file.\n\nENABLE_FEAT_ECV\u003d2 ENABLE_FEAT_FGT\u003d2 ENABLE_FEAT_HCX\u003d2 are there already\nENABLE_S[MV]E_FOR_NS are handled too (and you set them to 2 and 0 in one command line)\n\nHandling of ENABLE_S[MV]_FOR_SWD may get useful there as well.",
+      "revId": "a618291d11ce436b443d7eb010dfc6eb600301b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
