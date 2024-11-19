@@ -16,6 +16,116 @@
       "message": "The threat model for context management and the asymmetric CPU extension support feature is not available in the release. Could you please add a note regarding this in the document?",
       "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670f560f_2d1dcfb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-19T08:19:54Z",
+      "side": 1,
+      "message": "Should this be added to the documentation section?\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33483/7/docs/change-log.md#586",
+      "parentUuid": "5ed266cd_3e8da020",
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11241a0c_ec6be84a",
+        "filename": "docs/change-log.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-19T08:19:54Z",
+      "side": 1,
+      "message": "This may move to Libraries/GPT section?",
+      "range": {
+        "startLine": 382,
+        "startChar": 6,
+        "endLine": 383,
+        "endChar": 1
+      },
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ecdf3cb_d0b40abb",
+        "filename": "docs/change-log.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-19T08:19:54Z",
+      "side": 1,
+      "message": "nitpick: this should be in the FVP platform section.",
+      "range": {
+        "startLine": 390,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 171
+      },
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f580b918_2baf9215",
+        "filename": "docs/change-log.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-19T08:19:54Z",
+      "side": 1,
+      "message": "Should this be clubbed with others here?\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33483/7/docs/change-log.md#895",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 195
+      },
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb843a6_fb76ebb0",
+        "filename": "docs/change-log.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-19T08:19:54Z",
+      "side": 1,
+      "message": "nitpick: typo",
+      "range": {
+        "startLine": 588,
+        "startChar": 19,
+        "endLine": 588,
+        "endChar": 25
+      },
+      "revId": "40afa5c09c6ff0c6f9d180f039fc7b955235aa8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
