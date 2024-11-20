@@ -1,0 +1,9 @@
+Maintainer-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Code-Owner-Review+1: Johann Neuhauser <jneuhauser@dh-electronics.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Allow-CI+1: Yann Gautier <yann.gautier@st.com>
+Submitted-by: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-at: Wed, 20 Nov 2024 18:11:12 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33535
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
