@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b239cccf_d0fe5bb1",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-11-20T17:12:11Z",
+      "side": 1,
+      "message": "I was thinking of including this code in here, but I think that was the wrong way to go about it since this is starting to pidgeonhole the driver. I am currently moving all the gpio init for the slb9670 into its own source file.",
+      "parentUuid": "f0818532_dded997a",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c287e87_45d12e43",
