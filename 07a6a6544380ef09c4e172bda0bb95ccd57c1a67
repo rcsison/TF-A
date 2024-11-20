@@ -16,6 +16,24 @@
       "message": "Indentation appears broken in the rendered version for Arm subsections.",
       "revId": "07a6a6544380ef09c4e172bda0bb95ccd57c1a67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb51fa9_88068dd0",
+        "filename": "docs/change-log.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-20T16:22:02Z",
+      "side": 1,
+      "message": "yes that was in v14 of the patch and CI+1 was run on v14, its now fixed in v15\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33483/14..15/docs/change-log.md#482\n\nNow have run CI+1 on v15 patch version and the new rendered version is over here:\n\nhttps://ci-builds.trustedfirmware.org/static-files/vgb0f56Bfau_TrRrT8Vi1N_NkMKs9gUsxKhH1FoG-V0xNzMyMTE5NTk3MjI3OjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci80NTA4OTUxL2FydGlmYWN0/artefacts/release/build/html/change-log.html#new-features",
+      "parentUuid": "436a2f04_156f50fa",
+      "revId": "07a6a6544380ef09c4e172bda0bb95ccd57c1a67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
