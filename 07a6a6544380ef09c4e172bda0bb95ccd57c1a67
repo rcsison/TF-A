@@ -34,6 +34,24 @@
       "parentUuid": "436a2f04_156f50fa",
       "revId": "07a6a6544380ef09c4e172bda0bb95ccd57c1a67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873c964c_192d07ad",
+        "filename": "docs/change-log.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-20T17:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cb51fa9_88068dd0",
+      "revId": "07a6a6544380ef09c4e172bda0bb95ccd57c1a67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
