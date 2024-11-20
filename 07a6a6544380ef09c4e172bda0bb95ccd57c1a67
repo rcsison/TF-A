@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "436a2f04_156f50fa",
+        "filename": "docs/change-log.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2024-11-20T11:23:58Z",
+      "side": 1,
+      "message": "Indentation appears broken in the rendered version for Arm subsections.",
+      "revId": "07a6a6544380ef09c4e172bda0bb95ccd57c1a67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
