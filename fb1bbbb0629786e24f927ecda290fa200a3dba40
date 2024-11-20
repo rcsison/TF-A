@@ -148,6 +148,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cad6375_e13b3a5b",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-11-20T14:04:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b23f4147_b66ab002",
+      "revId": "fb1bbbb0629786e24f927ecda290fa200a3dba40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b79908d3_e375ea19",
@@ -161,6 +179,30 @@
       "writtenOn": "2024-09-17T23:19:04Z",
       "side": 1,
       "message": "FWIW I think writing this function in assembly is just a holdover from earlier when more of the console framework still needed to be in assembly. I think nowadays there\u0027s no reason not to write this in C anymore. (But if it\u0027s a simple console and finish_console_register does most of the work anyway, I guess if you\u0027re already implementing putc and flush in assembly anyway it might be easier to do the same with this than to create an extra C file just for one function.)",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "fb1bbbb0629786e24f927ecda290fa200a3dba40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5b2771_29e9e24b",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-11-20T14:04:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b79908d3_e375ea19",
       "range": {
         "startLine": 74,
         "startChar": 5,
