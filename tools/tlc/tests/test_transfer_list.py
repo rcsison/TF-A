@@ -154,10 +154,14 @@ def test_single_te_transfer_list(tag_id, data, tmpdir):
 def test_write_multiple_tes_to_file(tmpdir):
     """Check that we can create a TL with multiple TE's."""
     test_file = tmpdir.join("test_tl_blob.bin")
-    tl = TransferList(0x1000)
+    tl = TransferList(0x4000)
 
     for tag_id, data in test_entries:
         tl.add_transfer_entry(tag_id, data)
+
+    # Add a few entries with special alignment requirements
+    blob = generate_random_bytes(0x200)
+    tl.add_transfer_entry(0xFF, blob, data_align=12)
 
     tl.write_to_file(test_file)
 
@@ -165,13 +169,20 @@ def test_write_multiple_tes_to_file(tmpdir):
         assert f.read(tl.hdr_size) == tl.header_to_bytes()
         # Ensure that TE's have the correct alignment
         for tag_id, data in test_entries:
-            f.seek(int(math.ceil(f.tell() / 2**tl.alignment) * 2**tl.alignment))
+            f.seek(int(math.ceil(f.tell() / tl.granule) * tl.granule))
 
             assert int.from_bytes(f.read(3), "little") == tag_id
             assert int.from_bytes(f.read(1), "little") == TransferEntry.hdr_size
             # Make sure the data in the TE matches the data in the original case
             data_size = int.from_bytes(f.read(4), "little")
             assert f.read(data_size) == data
+
+        f.seek(int(math.ceil(f.tell() / (1 << 12)) * (1 << 12)) - 8)
+        assert int.from_bytes(f.read(3), "little") == 0xFF
+        assert int.from_bytes(f.read(1), "little") == TransferEntry.hdr_size
+        # Make sure the data in the TE matches the data in the original case
+        data_size = int.from_bytes(f.read(4), "little")
+        assert f.read(data_size) == blob
 
         # padding is added to align TE's, make sure padding is added to the size of
         # the TL by checking we don't overflow.
