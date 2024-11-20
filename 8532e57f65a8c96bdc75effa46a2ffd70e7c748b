@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1810c8e9_a131b642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2024-11-20T16:41:43Z",
+      "side": 1,
+      "message": "Please mention the commit you are fixing:\n\nFixes: af799814e263 (\"fix(imx8m): 8mq: enable imx_hab_handler\")\n\nI am wondering though why this didn\u0027t break for Stefan. Can you show me the error message you get?",
+      "revId": "8532e57f65a8c96bdc75effa46a2ffd70e7c748b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
