@@ -24,12 +24,12 @@ ifneq (${ENABLE_FEAT_GCIE},1)
 $(error USE_GIC_DRIVER=5 requires ENABLE_FEAT_GCIE=1)
 endif
 $(warning GICv5 support is experimental!)
-GIC_SOURCES	:=	drivers/arm/gicv5/plat_gicv5_iri.c	\
+GIC_SOURCES	:=	drivers/arm/gicv5/gicv5_iri.c	\
 			plat/common/plat_gicv5.c
 endif
 
 ifneq (${ENABLE_FEAT_GCIE},0)
-GIC_SOURCES	+=	drivers/arm/gicv5/plat_gicv5_cpuif.c	\
+GIC_SOURCES	+=	drivers/arm/gicv5/gicv5_cpuif.c	\
 			drivers/arm/gicv5/gicv5_main.c
 endif
 
