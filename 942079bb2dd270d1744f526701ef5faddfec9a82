@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec484b8_6d74ff7c",
+        "filename": "docs/design_documents/dtpm_drivers.rst",
+        "patchSetId": 23
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-11-20T10:45:47Z",
+      "side": 1,
+      "message": "Any particular reason why not supporting other hashes?",
+      "range": {
+        "startLine": 71,
+        "startChar": 36,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "942079bb2dd270d1744f526701ef5faddfec9a82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
