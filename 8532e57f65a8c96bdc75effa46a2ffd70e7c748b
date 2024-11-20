@@ -52,6 +52,24 @@
       "parentUuid": "8fe7fce9_fee98d03",
       "revId": "8532e57f65a8c96bdc75effa46a2ffd70e7c748b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182f3c55_595d1981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2024-11-20T16:57:51Z",
+      "side": 1,
+      "message": "I see now that E\u003d1 is the default. This makes me wonder more why Stefan didn\u0027t run into this. Anyhow, your patch looks fine.",
+      "parentUuid": "a06d2456_e90291ee",
+      "revId": "8532e57f65a8c96bdc75effa46a2ffd70e7c748b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
