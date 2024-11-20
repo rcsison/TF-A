@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0818532_dded997a",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-20T16:15:03Z",
+      "side": 1,
+      "message": "Did this change sneak into this patch again, a leftover from the previous one (adding SPI bitbang driver)?",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c287e87_45d12e43",
+        "filename": "include/drivers/gpio_spi.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-11-20T16:15:03Z",
+      "side": 1,
+      "message": "Is that the same issue here, changes are in the wrong patch?",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
