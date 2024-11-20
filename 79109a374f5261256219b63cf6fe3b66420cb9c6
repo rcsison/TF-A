@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a25703d_3c133657",
+        "filename": "docs/change-log.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-20T00:09:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c7dcacd5_5d16a9bf",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 51
+      },
+      "revId": "79109a374f5261256219b63cf6fe3b66420cb9c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aad8f34a_84498df8",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-19T21:29:04Z",
       "side": 1,
       "message": "This should be part of Arm Common.",
+      "range": {
+        "startLine": 432,
+        "startChar": 6,
+        "endLine": 432,
+        "endChar": 166
+      },
+      "revId": "79109a374f5261256219b63cf6fe3b66420cb9c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d12d05_ea5e3baa",
+        "filename": "docs/change-log.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-20T00:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad8f34a_84498df8",
       "range": {
         "startLine": 432,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520f943d_4db2a495",
+        "filename": "docs/change-log.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-20T00:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c2e39a_c260bc5f",
+      "range": {
+        "startLine": 433,
+        "startChar": 3,
+        "endLine": 433,
+        "endChar": 161
+      },
+      "revId": "79109a374f5261256219b63cf6fe3b66420cb9c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdcae082_7e4e866e",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-11-19T21:29:04Z",
       "side": 1,
       "message": "This should be part of Arm Common.",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 176
+      },
+      "revId": "79109a374f5261256219b63cf6fe3b66420cb9c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f43c19_05583051",
+        "filename": "docs/change-log.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-11-20T00:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdcae082_7e4e866e",
       "range": {
         "startLine": 435,
         "startChar": 6,
