@@ -16,6 +16,24 @@
       "message": "Please mention the commit you are fixing:\n\nFixes: af799814e263 (\"fix(imx8m): 8mq: enable imx_hab_handler\")\n\nI am wondering though why this didn\u0027t break for Stefan. Can you show me the error message you get?",
       "revId": "8532e57f65a8c96bdc75effa46a2ffd70e7c748b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe7fce9_fee98d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000647
+      },
+      "writtenOn": "2024-11-20T16:48:33Z",
+      "side": 1,
+      "message": "here is my log (without the patch)\n\nBUILD      atf (target)\n    TOOLCHAIN      manual\n  MD      /var/media/DATA/home-rudi/LibreELEC.kernel11/build.LibreELEC-iMX8.aarch64-13.0-devel/build/atf-2.12-rc1/build/imx8mq/release/bl31\n  MD      /var/media/DATA/home-rudi/LibreELEC.kernel11/build.LibreELEC-iMX8.aarch64-13.0-devel/build/atf-2.12-rc1/build/imx8mq/release/bl31/bl31\n  MD      /var/media/DATA/home-rudi/LibreELEC.kernel11/build.LibreELEC-iMX8.aarch64-13.0-devel/build/atf-2.12-rc1/build/imx8mq/release/libc\n  MD      /var/media/DATA/home-rudi/LibreELEC.kernel11/build.LibreELEC-iMX8.aarch64-13.0-devel/build/atf-2.12-rc1/build/imx8mq/release/lib\n  CC      bl31/bl31_context_mgmt.c\n  CC      bl31/bl31_main.c\n  CC      bl31/bl31_traps.c\n  CC      bl31/interrupt_mgmt.c\n  CC      common/runtime_svc.c\n  CC      common/bl_common.c\n  CC      common/tf_log.c\n  CC      drivers/arm/gic/v3/arm_gicv3_common.c\n  CC      lib/compiler-rt/builtins/popcountdi2.c\n  CC      drivers/delay_timer/generic_delay_timer.c\n  CC      drivers/delay_timer/delay_timer.c\n  CC      lib/cpus/errata_common.c\n  CC      lib/el3_runtime/aarch64/context_mgmt.c\n  CC      lib/el3_runtime/cpu_data_array.c\n  CC      lib/cpus/errata_report.c\n  CC      lib/el3_runtime/simd_ctx.c\n  CC      lib/compiler-rt/builtins/popcountsi2.c\n  CC      lib/extensions/mpam/mpam.c\n  CC      lib/extensions/sve/sve.c\n  CC      lib/extensions/spe/spe.c\n  CC      lib/extensions/pmuv3/aarch64/pmuv3.c\n  CC      lib/psci/psci_common.c\n  CC      lib/locks/bakery/bakery_lock_coherent.c\n  CC      drivers/console/multi_console.c\n  CC      drivers/arm/tzc/tzc380.c\n  CC      lib/psci/psci_off.c\n  CC      lib/psci/psci_suspend.c\n  CC      lib/psci/psci_system_off.c\n  CC      lib/psci/psci_setup.c\n  CC      lib/psci/psci_on.c\n  CC      lib/psci/psci_mem_protect.c\n  CC      lib/xlat_tables_v2/xlat_tables_core.c\n  CC      lib/xlat_tables_v2/xlat_tables_utils.c\n  CC      plat/common/plat_bl_common.c\n  CC      plat/common/aarch64/plat_common.c\n  CC      lib/xlat_tables_v2/xlat_tables_context.c\n  CC      plat/common/plat_gicv3.c\n  CC      lib/xlat_tables_v2/aarch64/xlat_tables_arch.c\n  CC      plat/imx/common/imx8_topology.c\n  CC      plat/imx/common/imx_sip_handler.c\n  CC      plat/imx/common/imx_sip_svc.c\n  CC      plat/common/plat_psci_common.c\n  CC      plat/common/plat_log_common.c\n  CC      lib/psci/psci_main.c\n  CC      plat/imx/imx8m/imx8mq/gpc.c\n  CC      plat/imx/imx8m/imx8m_psci_common.c\n  CC      plat/imx/imx8m/imx8m_ccm.c\n  CC      plat/imx/imx8m/imx8mq/imx8mq_bl31_setup.c\nIn file included from include/arch/aarch64/smccc_helpers.h:28,\n                 from include/common/runtime_svc.h:13,\n                 from plat/imx/common/imx_sip_svc.c:10:\nplat/imx/common/imx_sip_svc.c: In function \u0027imx_sip_handler\u0027:\nplat/imx/common/imx_sip_svc.c:86:34: error: implicit declaration of function \u0027imx_hab_handler\u0027; did you mean \u0027imx_sip_handler\u0027? [-Wimplicit-function-declaration]\n   86 |                 SMC_RET1(handle, imx_hab_handler(smc_fid, x1, x2, x3, x4));\n      |                                  ^~~~~~~~~~~~~~~\ninclude/lib/el3_runtime/aarch64/context.h:237:56: note: in definition of macro \u0027write_ctx_reg\u0027\n  237 |                                          \u003d (uint64_t) (val))\n      |                                                        ^~~\nplat/imx/common/imx_sip_svc.c:86:17: note: in expansion of macro \u0027SMC_RET1\u0027\n   86 |                 SMC_RET1(handle, imx_hab_handler(smc_fid, x1, x2, x3, x4));\n      |                 ^~~~~~~~\nmake: *** [Makefile:1556: /var/media/DATA/home-rudi/LibreELEC.kernel11/build.LibreELEC-iMX8.aarch64-13.0-devel/build/atf-2.12-rc1/build/imx8mq/release/bl31/imx_sip_svc.o] Error 1\nmake: *** Waiting for unfinished jobs....\nFAILURE: s/build atf during make_target (package.mk)",
+      "parentUuid": "1810c8e9_a131b642",
+      "revId": "8532e57f65a8c96bdc75effa46a2ffd70e7c748b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
