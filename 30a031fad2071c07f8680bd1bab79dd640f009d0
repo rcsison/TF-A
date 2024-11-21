@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91caa0dd_b3adb7ea",
+        "filename": "plat/ti/k3/board/am62l/board.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "you are adding platform support for am62l as well? separate it out as a different patch.",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c45cfae_08d66076",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "comment as in header - refactor sec_proxy driver to abstract things",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e9b112_19310497",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "why rcv_address? there is no payload here?",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b128581_896a91ba",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "this is only useful as DEBUG message. lower the priority please.",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0badd207_89a4ebac",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "Drop SoC specific naming in drivers.",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11effa09_60448580",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "are there no checks possible to see if the shared buffer can be written?",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddf6469_bb385481",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "how do we know that rcv_addr is valid address?",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb6bb9e_71d69a0f",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "s/Read/read/ -\u003e but, in the code below, we are reading 1 byte at a time?",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c0e09c_2a4a38dd",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "prefer to refactor sec_proxy APIs as tisci_transport_xyz() functions and introduce header that is a transport API header.",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03fc3ef4_e014a123",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "why not move this this one layer up? something like ti_rom_boot_notification",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5cf479e_1835b760",
+        "filename": "plat/ti/k3/common/k3_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:41Z",
+      "side": 1,
+      "message": "you can get rid of this #ifdeffery if you provide a layer of abstraction and a feature like TI_K3_ENABLE_ROM_HANDSHAKE and use that in the header with a inline static function stub when not defined",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
