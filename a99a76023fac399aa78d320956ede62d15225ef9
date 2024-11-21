@@ -38,6 +38,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72e5d18b_673db22c",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000386
+      },
+      "writtenOn": "2024-11-21T09:51:18Z",
+      "side": 1,
+      "message": "Do we really need to mention details (section no. ) of the spec ? I think we can simply explain the protocol implemented , rather then talking about details of the spec.",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12bb13b_65415485",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000386
+      },
+      "writtenOn": "2024-11-21T09:51:18Z",
+      "side": 1,
+      "message": "We can define some macros for Success and failure returns instead 0s and -1s.",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c287e87_45d12e43",
         "filename": "include/drivers/gpio_spi.h",
         "patchSetId": 35
