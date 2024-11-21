@@ -46,6 +46,30 @@
       },
       "revId": "2ba9a79f64c3c8cf6b41648c039a19b57dd2f472",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d138497_6683effa",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_setup.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-21T09:55:26Z",
+      "side": 1,
+      "message": "My concern is two-fold. Firstly, it\u0027s a minor point, but the declarations on line 49 should ideally be placed at the top of the file for better organization. More importantly, I think this highlights a separation of concerns issue. The mboot module, being the primary consumer of this data, shouldn\u0027t have to rely on external references to access it. Instead, it should be self-contained and have direct access to the data it needs.\n\nI don\u0027t think using a DT is necessary. A simpler approach would be to add a setup hook that allows the mboot module to access the information in arg2 and arg3, providing it with the necessary data without adding unnecessary complexity.",
+      "parentUuid": "f32c8f55_891437ca",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "2ba9a79f64c3c8cf6b41648c039a19b57dd2f472",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
