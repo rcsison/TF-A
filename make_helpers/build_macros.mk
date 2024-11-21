@@ -298,7 +298,9 @@ $(eval LIB := $(notdir $(1)))
 $(OBJ)-cmd  = $$($$(ARCH)-cc) $$($(LIB)_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS)
 $(OBJ)-cmd += $$(call MAKE_DEP,$(DEP),$(OBJ)) -c $2 -o $(OBJ)
 
-$(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
+$$(eval $$(call build-rule-hash,$(OBJ).hash,$$($(OBJ)-cmd)))
+
+$(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) $(OBJ).hash | $$$$(@D)/
 	$$(s)echo "  CC      $$<"
 	$$(q)$$($(OBJ)-cmd)
 
