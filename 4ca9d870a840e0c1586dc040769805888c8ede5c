@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ebed047_fc3cf2a8",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:36Z",
+      "side": 1,
+      "message": "I hope you did misra checks?",
+      "revId": "4ca9d870a840e0c1586dc040769805888c8ede5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd096a2f_59832e79",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:36Z",
+      "side": 1,
+      "message": "fix the coding style please, refactor the psc and power domain controller as it\u0027s own driver.",
+      "revId": "4ca9d870a840e0c1586dc040769805888c8ede5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a546427_b7215ec3",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:36Z",
+      "side": 1,
+      "message": "???? There is no system firmware",
+      "revId": "4ca9d870a840e0c1586dc040769805888c8ede5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f86cf7_348b68a7",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:36Z",
+      "side": 1,
+      "message": "we should be able to abstract these into functions, no?",
+      "revId": "4ca9d870a840e0c1586dc040769805888c8ede5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d19ea8_952e2f6a",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2024-11-21T13:19:36Z",
+      "side": 1,
+      "message": "There is no notification if the reset fails for any reason?",
+      "revId": "4ca9d870a840e0c1586dc040769805888c8ede5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
