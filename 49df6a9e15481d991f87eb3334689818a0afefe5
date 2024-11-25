@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83bafab_ac67c745",
+        "filename": "include/drivers/auth/mbedtls/mbedtls_config-3.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-25T16:42:29Z",
+      "side": 1,
+      "message": "It’s better to avoid making any changes related to PSA in the legacy configuration. Instead, we can handle it as below in ``psa_mbedtls_config.h`` (this approach also avoids any new compile options like ``TF_USE_PSA_CRYPTO``):\n\n```\n/*\n * Override heap size for PSA Crypto when RSA key size \u003e 2048.\n */\n#if TF_MBEDTLS_USE_RSA \u0026\u0026 TF_MBEDTLS_KEY_SIZE \u003e 2048\n#undef TF_MBEDTLS_HEAP_SIZE\n#define TF_MBEDTLS_HEAP_SIZE        U(12 * 1024)\n#endif\n```\n\n\nWe will need to add #undef statements, but I think it’s acceptable for the time being. These can be removed once we fully transition to the PSA Crypto API. What do you think?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "49df6a9e15481d991f87eb3334689818a0afefe5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
