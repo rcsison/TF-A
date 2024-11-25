@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb00806_2fd3a8bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-25T07:50:40Z",
+      "side": 1,
+      "message": "this patch has an implicit conflict with https://review.trustedfirmware.org/q/topic:%22bk/smccc_feature%22. In case that merges first, please rebase, since we could blow up the daily.",
+      "revId": "acf3c391916ba77fbcf6e137eb898b5e0ad8acb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacd3970_e975260b",
+        "filename": "Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-25T07:50:40Z",
+      "side": 1,
+      "message": "this should have dependency rules. The spec I found says:\n```\nWhen FEAT_FPMR and FEAT_EL2 are implemented, FEAT_FGT is implemented.\nWhen FEAT_FPMR and FEAT_EL2 are implemented, FEAT_HCX is implemented\n```\n\nI\u0027m not 100% sure how the check should look, but EL2 has sufficient ID registers and is the most common configuration we target. Also, I see this is only implemented for aarch64. It should probably have a quick check for that too.",
+      "revId": "acf3c391916ba77fbcf6e137eb898b5e0ad8acb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e40264_4c703315",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-25T07:50:40Z",
+      "side": 1,
+      "message": "I have the v9.4 spec and this is not in it. The only reference I can find is https://developer.arm.com/documentation/109697/2024_09/Feature-descriptions/The-Armv9-5-architecture-extension. Seems like a retcon to me, but perhaps the commit message should explain this and give a link to a spec.",
+      "range": {
+        "startLine": 357,
+        "startChar": 16,
+        "endLine": 357,
+        "endChar": 20
+      },
+      "revId": "acf3c391916ba77fbcf6e137eb898b5e0ad8acb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b540d7_8c8f1e79",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-25T07:50:40Z",
+      "side": 1,
+      "message": "the fpmr register has an implicit dependency on CPTR_EL3.TFP (again, no spec). Currently that is only set for SVE, I\u0027d imagine there is a configuration where there is no SVE. Could this be abstracted away please?",
+      "revId": "acf3c391916ba77fbcf6e137eb898b5e0ad8acb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
