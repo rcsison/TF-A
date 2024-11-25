@@ -86,6 +86,23 @@
       "parentUuid": "5073b759_dafb18cf",
       "revId": "9fd9f1d024872b440e3906eded28037330b6f422",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a8da68_9c07f3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001444
+      },
+      "writtenOn": "2024-11-25T21:37:11Z",
+      "side": 1,
+      "message": "Hello, I have noticed that this RK3566/RK3568 is missing the \"secure\" driver, as opposed to the RK3588 port, which included \"secure\" driver in the very first patch. \n\nAre there plans to add \"secure\" driver to the RK3566/RK3568 as well?\n\nAFAIK, it is required to properly use trusted OS, such as OPTEE OS?\n\nOPTEE OS port for the RK3588 can be found here: https://github.com/OP-TEE/optee_os/pull/7059\n\nThere is also some attempt for RK3566 as well: https://github.com/OP-TEE/optee_os/pull/6954 which is stuck because of missing information, and (I think) the \"secure\" driver as well.",
+      "revId": "9fd9f1d024872b440e3906eded28037330b6f422",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
