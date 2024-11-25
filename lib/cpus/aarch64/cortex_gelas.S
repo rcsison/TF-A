@@ -27,6 +27,7 @@ cpu_reset_func_start cortex_gelas
 	 * ----------------------------------------------------
 	 */
 	msr	SSBS, xzr
+	enable_mpmm
 cpu_reset_func_end cortex_gelas
 
 	/* ----------------------------------------------------
