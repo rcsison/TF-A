@@ -27,6 +27,7 @@ cpu_reset_func_start travis
 	 * ----------------------------------------------------
 	 */
 	msr	SSBS, xzr
+	enable_mpmm
 cpu_reset_func_end travis
 
 func travis_core_pwr_dwn
