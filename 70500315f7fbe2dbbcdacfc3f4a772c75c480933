@@ -16,6 +16,24 @@
       "message": "Was this an intentional omission?\n\nplat/st/stm32mp2/platform.mk:.SUFFIXES:",
       "revId": "70500315f7fbe2dbbcdacfc3f4a772c75c480933",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06814ca_80f4bafe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2024-11-25T10:19:05Z",
+      "side": 1,
+      "message": "Nope!",
+      "parentUuid": "a0221190_37ddc223",
+      "revId": "70500315f7fbe2dbbcdacfc3f4a772c75c480933",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
