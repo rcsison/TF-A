@@ -24,6 +24,7 @@
 cpu_reset_func_start cortex_a720_ae
 	/* Disable speculative loads */
 	msr	SSBS, xzr
+	enable_mpmm
 cpu_reset_func_end cortex_a720_ae
 
 	/* ----------------------------------------------------

@@ -31,6 +31,7 @@ check_erratum_ls cortex_x925, CVE(2024, 5660), CPU_REV(0, 1)
 cpu_reset_func_start cortex_x925
 	/* Disable speculative loads */
 	msr	SSBS, xzr
+	enable_mpmm
 cpu_reset_func_end cortex_x925
 
 	/* ----------------------------------------------------
