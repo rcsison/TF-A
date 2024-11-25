@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d93bb63_a45e0812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-25T14:29:03Z",
+      "side": 1,
+      "message": "There is another patch for this: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33413. Which one should be taken?",
+      "revId": "19130f5569d9aedd81fac6baee78408342b4739a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
