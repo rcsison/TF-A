@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64a7f2e0_6ad92189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-11-26T14:22:06Z",
+      "side": 1,
+      "message": "After enabled TRNG, we can remove the `rng-seed` node.  As this can be generated on the fly by TRNG.",
+      "parentUuid": "4fc380e8_9a1aa722",
+      "revId": "f09a423565557086f355a3b2edd04ad6c43be352",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a2ad813_eabdb430",
         "filename": "plat/arm/board/tc/platform.mk",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-06T09:56:41Z",
       "side": 1,
       "message": "nit: this could go",
+      "revId": "f09a423565557086f355a3b2edd04ad6c43be352",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1094156e_55ce9988",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-11-26T14:22:06Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "0a2ad813_eabdb430",
       "revId": "f09a423565557086f355a3b2edd04ad6c43be352",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
