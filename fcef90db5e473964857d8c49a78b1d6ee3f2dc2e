@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ea46da_8ec271ec",
+        "filename": "plat/qemu/qemu_sbsa/include/sbsa_platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-26T22:26:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "48cd0122_ba762cd4",
+      "revId": "fcef90db5e473964857d8c49a78b1d6ee3f2dc2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65c3b0f4_a9badb5d",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b82eaf7_d9c99d70",
+        "filename": "plat/qemu/qemu_sbsa/include/sbsa_platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-26T22:26:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "65c3b0f4_a9badb5d",
+      "revId": "fcef90db5e473964857d8c49a78b1d6ee3f2dc2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a394182a_84fa0580",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-11-26T12:52:26Z",
       "side": 1,
       "message": "Please check CI analysis, run on top patch: https://ci.trustedfirmware.org/job/tf-a-static-checks/11834/.\nThe order of includes (see https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#include-statement-ordering) should be:\n```\n#include \u003cassert.h\u003e\n\n#include \u003ccommon/fdt_wrappers.h\u003e\n#include \u003ccommon/runtime_svc.h\u003e\n#include \u003clibfdt.h\u003e\n#include \u003csmccc_helpers.h\u003e\n\n#include \u003csbsa_platform.h\u003e\n```",
+      "revId": "fcef90db5e473964857d8c49a78b1d6ee3f2dc2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb5581f_f2aa8463",
+        "filename": "plat/qemu/qemu_sbsa/sbsa_sip_svc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-26T22:26:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a394182a_84fa0580",
       "revId": "fcef90db5e473964857d8c49a78b1d6ee3f2dc2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
