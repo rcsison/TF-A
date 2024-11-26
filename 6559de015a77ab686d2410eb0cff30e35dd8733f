@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7efd536b_eee0a6d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-11-26T11:13:17Z",
+      "side": 1,
+      "message": "Hi Manish, I implemented the tabular version with both mbedtls and PSA_Crypto as you suggested.",
+      "revId": "6559de015a77ab686d2410eb0cff30e35dd8733f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
