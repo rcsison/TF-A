@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "745bdd56_22850dd5",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-11-26T15:09:08Z",
+      "side": 1,
+      "message": "hmm, yes ecam base address is needed for PDEV validation as part Alpha 10 specification. So it is needed.\n\nThe current thinking is that Enabling TDISP in RP via DVSEC and IDE register programming is something to be done in EL3.\n\nPlease see next comment on overall abstraction.",
+      "parentUuid": "4cd31764_ff661bf8",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7142bada_e585479b",
         "filename": "include/services/rmm_core_manifest.h",
         "patchSetId": 13
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "\u003e Would it be possible to have multiple SMMUs ?\n\nWhen I proposed adding this entry, I thought it would be useful to future-proof the interface. I suppose the pointer could also reference to a table that maps RID ranges to SMMUs (which as of my understanding would be similar to the ID mapping format).\n\n\u003e It is not clear to me the level of abstraction of PCIE topology being introduced.\n\nWhen I proposed the root bus info structure, my intention was to provide means to describe a single root port with means to identify which of the root ports reside in the same segment (i.e. enough information to describe where RMM needs to make exclusiveness guarantees in DA).\n\n\u003e Would an abstraction similar to IORT tables (https://developer.arm.com/documentation/den0049/latest/) of UEFI ? We dont need to necessarily replicate the same data structure but the abstraction as represented in IORT like PCIe Root Complex, SMMUv3 may be better in long term ?\n\nI\u0027d have to go through the IORT specification more carefully to comment which of the fields would be relevant for PCI. What is currently present is likely the \"minimum\".",
       "parentUuid": "7142bada_e585479b",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7034cdc3_47f571cf",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-11-26T15:09:08Z",
+      "side": 1,
+      "message": "After thinking further on this, it seems it would be better to abstract at the Root Complex level (similar to IORT and DT PCI nodes). This would align with existing description and make it easier to map from those structures.\n\nFirst level structure could be point to RC[] list.\n\nEach individual RC have the following fields:\n\nstruct RC {\n  // ECAM address\n  // PCIe segment\n  // Root port List\n}\n\nEach Root Port RP have the following fields\n\nstruct RP {\n   // root port ID\n   // list of BDF mappings \n\n}\n\n\nstruct bdf_mapping {\n  // bdf range {encoded as Bus:Device:Function}\n  // SMMU ID (SMMU can be another data structure)\n}\n\nWould a hierarchy like the above be suitable ?\n\nWe would need to version the RC data structures separately as these may need to undergo more changes in future as more requirements are known.",
+      "parentUuid": "600dae49_c36de543",
       "range": {
         "startLine": 110,
         "startChar": 11,
