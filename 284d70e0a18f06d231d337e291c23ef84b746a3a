@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29945e26_eaad89e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-26T08:34:27Z",
+      "side": 1,
+      "message": "Can\u0027t we define ARM_PRELOADED_DTB_BASE into proper place with #ifdef ENABLE_RME?\n\nJust asking, code looks good to me.",
+      "revId": "284d70e0a18f06d231d337e291c23ef84b746a3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0939efe8_677c7037",
+        "filename": "plat/qemu/common/qemu_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-26T08:34:27Z",
+      "side": 1,
+      "message": "\"When RME support is enabled\"",
+      "revId": "284d70e0a18f06d231d337e291c23ef84b746a3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
