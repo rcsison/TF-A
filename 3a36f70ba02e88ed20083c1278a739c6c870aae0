@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b8be5c_02d4501b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2024-11-26T20:36:27Z",
+      "side": 1,
+      "message": "Gentle reminder to address the open comments and obtain COR+1 vote.",
+      "revId": "3a36f70ba02e88ed20083c1278a739c6c870aae0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47b5d039_ffa85138",
