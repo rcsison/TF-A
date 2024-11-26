@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d0c8a60_aa937793",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-11-26T11:47:20Z",
+      "side": 1,
+      "message": "Let us rule out the TC2 case as it is obsolete.\n\nWe need to distinguish the two different features FEAT_RNG and FEAT_RNG_TRAP. Though TC3 doesn\u0027t support FEAT_RNG, it support FEAT_RNG_TRAP.  This gives chance to emulate RNDR and RNDRRS in secure world (e.g. in TF-A or in RSE).\n\nTC4 support both features (FEAT_RNG and FEAT_RNG_TRAP).",
+      "parentUuid": "f52befb3_135e8414",
+      "revId": "eba2609be2beed573241eb255a1084fd389d8e94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a522a9_3adc255b",
         "filename": "plat/arm/board/tc/tc_rng_trap.c",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f464afa4_026f2a45",
+        "filename": "plat/arm/board/tc/tc_rng_trap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-11-26T11:47:20Z",
+      "side": 1,
+      "message": "Sure, We will use assert here for write access. This benefit for finding issues in the first place.",
+      "parentUuid": "e2a522a9_3adc255b",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "eba2609be2beed573241eb255a1084fd389d8e94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10691073_b86d7cce",
         "filename": "plat/arm/board/tc/tc_rng_trap.c",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2024-11-06T10:06:32Z",
       "side": 1,
       "message": "Would write_ctx_reg from context.h not work? It\u0027s the preferred method to access context.",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "eba2609be2beed573241eb255a1084fd389d8e94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6cb22d_d438c466",
+        "filename": "plat/arm/board/tc/tc_rng_trap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-11-26T11:47:20Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "10691073_b86d7cce",
       "range": {
         "startLine": 29,
         "startChar": 6,
