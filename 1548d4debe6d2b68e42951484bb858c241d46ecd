@@ -145,6 +145,24 @@
       "message": "nit: this could be unified with the above definition by just setting ANDROID_FS_SIZE to 0",
       "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa70464c_9fcc4225",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001344
+      },
+      "writtenOn": "2024-11-26T10:57:43Z",
+      "side": 1,
+      "message": "This commit will introduces same memory usage in all configurations.\nhttps://gitlab.geo.arm.com/software/client-solutions-software/platsw/trusted-firmware-a/-/commit/3dfe67817c2b001bbc1f6af0b08f8a1cad84d1f2",
+      "parentUuid": "84afce5a_15cbf818",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
