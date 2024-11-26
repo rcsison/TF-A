@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5418d28_ebf3b7bb",
+        "filename": "plat/qemu/qemu_sbsa/include/platform_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-26T09:20:21Z",
+      "side": 1,
+      "message": "Can we have that block first?",
+      "revId": "a4f017c0729a4ce8352820e42224cc7d05e12645",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
