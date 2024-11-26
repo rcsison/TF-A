@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cd0122_ba762cd4",
+        "filename": "plat/qemu/qemu_sbsa/include/sbsa_platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-26T08:25:28Z",
+      "side": 1,
+      "message": "it is sbsa_platform.h now so SBSA_PLATFORM_H",
+      "revId": "fcef90db5e473964857d8c49a78b1d6ee3f2dc2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
