@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+# Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -295,9 +295,14 @@ $(eval OBJ := $(1)/$(patsubst %.c,%.o,$(notdir $(2))))
 $(eval DEP := $(patsubst %.o,%.d,$(OBJ)))
 $(eval LIB := $(notdir $(1)))
 
-$(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
+$(OBJ)-cmd  = $$($$(ARCH)-cc) $$($(LIB)_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS)
+$(OBJ)-cmd += $$(call MAKE_DEP,$(DEP),$(OBJ)) -c $2 -o $(OBJ)
+
+$$(eval $$(call build-rule-hash,$(OBJ).hash,$$($(OBJ)-cmd)))
+
+$(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) $(OBJ).hash | $$$$(@D)/
 	$$(s)echo "  CC      $$<"
-	$$(q)$($(ARCH)-cc) $$($(LIB)_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS) $(call MAKE_DEP,$(DEP),$(OBJ)) -c $$< -o $$@
+	$$(q)$$($(OBJ)-cmd)
 
 -include $(DEP)
 
@@ -312,9 +317,14 @@ define MAKE_S_LIB
 $(eval OBJ := $(1)/$(patsubst %.S,%.o,$(notdir $(2))))
 $(eval DEP := $(patsubst %.o,%.d,$(OBJ)))
 
-$(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
+$(OBJ)-cmd  = $$($$(ARCH)-as) -x assembler-with-cpp $$(TF_CFLAGS_$$(ARCH))
+$(OBJ)-cmd += $$(ASFLAGS) $$(call MAKE_DEP,$(DEP),$(OBJ)) -c $2 -o $(OBJ)
+
+$$(eval $$(call build-rule-hash,$(OBJ).hash,$$($(OBJ)-cmd)))
+
+$(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) $(OBJ).hash | $$$$(@D)/
 	$$(s)echo "  AS      $$<"
-	$$(q)$($(ARCH)-as) -x assembler-with-cpp $$(TF_CFLAGS_$(ARCH)) $$(ASFLAGS) $(call MAKE_DEP,$(DEP),$(OBJ)) -c $$< -o $$@
+	$$(q)$$($(OBJ)-cmd)
 
 -include $(DEP)
 
@@ -336,9 +346,15 @@ $(eval BL_INCLUDE_DIRS := $($(4)_INCLUDE_DIRS) $(PLAT_BL_COMMON_INCLUDE_DIRS))
 $(eval BL_CPPFLAGS := $($(4)_CPPFLAGS) $(addprefix -D,$(BL_DEFINES)) $(addprefix -I,$(BL_INCLUDE_DIRS)) $(PLAT_BL_COMMON_CPPFLAGS))
 $(eval BL_CFLAGS := $($(4)_CFLAGS) $(PLAT_BL_COMMON_CFLAGS))
 
+$(OBJ)-cmd  = $$($$(ARCH)-cc) $$(LTO_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS)
+$(OBJ)-cmd += $(BL_CPPFLAGS) $(BL_CFLAGS) $(call MAKE_DEP,$(DEP),$(OBJ))
+$(OBJ)-cmd += -c $$< -o $$@
+
+$$(eval $$(call build-rule-hash,$(OBJ).hash,$$($(OBJ)-cmd)))
+
 $(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
 	$$(s)echo "  CC      $$<"
-	$$(q)$($(ARCH)-cc) $$(LTO_CFLAGS) $$(TF_CFLAGS) $$(CFLAGS) $(BL_CPPFLAGS) $(BL_CFLAGS) $(call MAKE_DEP,$(DEP),$(OBJ)) -c $$< -o $$@
+	$$(q)$$($(OBJ)-cmd)
 
 -include $(DEP)
 
@@ -360,9 +376,15 @@ $(eval BL_INCLUDE_DIRS := $($(4)_INCLUDE_DIRS) $(PLAT_BL_COMMON_INCLUDE_DIRS))
 $(eval BL_CPPFLAGS := $($(4)_CPPFLAGS) $(addprefix -D,$(BL_DEFINES)) $(addprefix -I,$(BL_INCLUDE_DIRS)) $(PLAT_BL_COMMON_CPPFLAGS))
 $(eval BL_ASFLAGS := $($(4)_ASFLAGS) $(PLAT_BL_COMMON_ASFLAGS))
 
+$(OBJ)-cmd  = $$($$(ARCH)-as) -x assembler-with-cpp $$(TF_CFLAGS_$$(ARCH))
+$(OBJ)-cmd += $$(ASFLAGS) $(BL_CPPFLAGS) $(BL_ASFLAGS)
+$(OBJ)-cmd += $(call MAKE_DEP,$(DEP),$(OBJ)) -c $$< -o $$@
+
+$$(eval $$(call build-rule-hash,$(OBJ).hash,$$($(OBJ)-cmd)))
+
 $(OBJ): $(2) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/
 	$$(s)echo "  AS      $$<"
-	$$(q)$($(ARCH)-as) -x assembler-with-cpp $$(TF_CFLAGS_$(ARCH)) $$(ASFLAGS) $(BL_CPPFLAGS) $(BL_ASFLAGS) $(call MAKE_DEP,$(DEP),$(OBJ)) -c $$< -o $$@
+	$$(q)$$($(OBJ)-cmd)
 
 -include $(DEP)
 
