@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1176be6f_03519bcf",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-26T15:30:48Z",
+      "side": 1,
+      "message": "You are entirely correct, and my suggestion is only an optimisation. Setting it to 2 will work just as you intend it to, but since the feature set of TC is known at compile time, it is redundant to have it checked. 2 is mostly meant for platform where the underlying hardware can change (eg qemu,base fvp, etc).\n\nI\u0027m currently looking at the performance of TC and in certain hot paths this can generally make a difference.",
+      "parentUuid": "9cde4834_50130362",
+      "revId": "eba2609be2beed573241eb255a1084fd389d8e94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a522a9_3adc255b",
         "filename": "plat/arm/board/tc/tc_rng_trap.c",
         "patchSetId": 1
