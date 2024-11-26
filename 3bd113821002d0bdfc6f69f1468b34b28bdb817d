@@ -69,6 +69,30 @@
       },
       "revId": "3bd113821002d0bdfc6f69f1468b34b28bdb817d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7783524_552f6179",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001344
+      },
+      "writtenOn": "2024-11-26T10:54:25Z",
+      "side": 1,
+      "message": "This memory is reserved by TF-A here https://gitlab.geo.arm.com/software/client-solutions-software/platsw/trusted-firmware-a/-/blob/tc_development/plat/arm/board/tc/tc_plat.c?ref_type\u003dheads#L34\n\n\nAnd this comes in DRAM1 (bank 1), TFA will map the region according like this\nconst mmap_region_t plat_arm_mmap[] \u003d {\n\tARM_MAP_SHARED_RAM,\n\tTC_MAP_NS_DRAM1,\n\tTC_FLASH0_RO,\n\tTC_MAP_DEVICE,\n\t{0}\n};\n\nSo we need to have this in DRAM macros.",
+      "parentUuid": "485d396c_f1fa7f44",
+      "range": {
+        "startLine": 211,
+        "startChar": 29,
+        "endLine": 211,
+        "endChar": 39
+      },
+      "revId": "3bd113821002d0bdfc6f69f1468b34b28bdb817d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
