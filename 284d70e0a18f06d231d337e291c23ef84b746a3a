@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cddbf12_0a3239d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-26T22:48:50Z",
+      "side": 1,
+      "message": "ARM_PRELOADED_DTB_BASE is defined in [1], which is in line with what the virt platform does.  As such we don\u0027t really want to move it anywhere else.  Moreover, the location where QEMU installs the DT doesn\u0027t change when RME is supported, so making that value conditional to ENABLE_RME would look bizarre.  What does change is the value of the NS RAM base, something that is held by NS_DRAM0_BASE.  That gets changed based on whether RME support is enabled or not and lumped with the rest of the RME conditional values in [2].\n\n[1] plat/qemu/qemu_sbsa/platform.mk\n[2] qemu_sbsa/include/platform_def.h",
+      "parentUuid": "29945e26_eaad89e0",
+      "revId": "284d70e0a18f06d231d337e291c23ef84b746a3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0939efe8_677c7037",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-26T08:34:27Z",
       "side": 1,
       "message": "\"When RME support is enabled\"",
+      "revId": "284d70e0a18f06d231d337e291c23ef84b746a3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f466f4b7_67a16afa",
+        "filename": "plat/qemu/common/qemu_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-26T22:48:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0939efe8_677c7037",
       "revId": "284d70e0a18f06d231d337e291c23ef84b746a3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
