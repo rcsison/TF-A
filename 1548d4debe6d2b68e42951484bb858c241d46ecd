@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8759a438_98f0ab9c",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-26T16:15:03Z",
+      "side": 1,
+      "message": "\u003e We had to use whole 14GB bank 2, so that 8GB of Android can be loaded and rest can be used for system.\n\nThat is absolutely fine, it\u0027s just that here it looks like the Android config has 14G minus whatever is needed for the carveout, whereas the other one just has 6G with the rest unused. It is a bit inconsistent.\n\nAnd I can\u0027t see the commit you\u0027re referring to here.",
+      "parentUuid": "2dc2878f_144055d4",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84afce5a_15cbf818",
         "filename": "plat/arm/board/tc/include/platform_def.h",
         "patchSetId": 1
@@ -161,6 +179,24 @@
       "side": 1,
       "message": "This commit will introduces same memory usage in all configurations.\nhttps://gitlab.geo.arm.com/software/client-solutions-software/platsw/trusted-firmware-a/-/commit/3dfe67817c2b001bbc1f6af0b08f8a1cad84d1f2",
       "parentUuid": "84afce5a_15cbf818",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2254426d_123e0bbe",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-26T16:15:03Z",
+      "side": 1,
+      "message": "sure, but this commit is in the downstream and not visible here. So, addressing it here would be a bit better until you\u0027re ready to post that commit",
+      "parentUuid": "fa70464c_9fcc4225",
       "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
