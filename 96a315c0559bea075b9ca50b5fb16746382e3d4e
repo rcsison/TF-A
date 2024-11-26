@@ -142,6 +142,30 @@
       },
       "revId": "96a315c0559bea075b9ca50b5fb16746382e3d4e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955cf69e_fb02f2e7",
+        "filename": "plat/qemu/qemu_sbsa/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-11-26T09:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108d6f68_5cea389c",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "96a315c0559bea075b9ca50b5fb16746382e3d4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
