@@ -93,6 +93,30 @@
       },
       "revId": "3bd113821002d0bdfc6f69f1468b34b28bdb817d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bda9126_d283c07d",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-27T14:19:46Z",
+      "side": 1,
+      "message": "I\u0027m sure this will be mapped correctly in tfa, I\u0027m just suggesting the value is related to one of the existing macros for clarity.\n\nI don\u0027t see how this applies to the device tree though. The kernel might still use it as memory, no?",
+      "parentUuid": "f7783524_552f6179",
+      "range": {
+        "startLine": 211,
+        "startChar": 29,
+        "endLine": 211,
+        "endChar": 39
+      },
+      "revId": "3bd113821002d0bdfc6f69f1468b34b28bdb817d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
