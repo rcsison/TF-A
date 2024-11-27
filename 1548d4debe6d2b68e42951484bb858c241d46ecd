@@ -337,6 +337,24 @@
       "parentUuid": "8dd46afd_be063d12",
       "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706832a5_acde5bd6",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-11-27T14:20:27Z",
+      "side": 1,
+      "message": "you could squich that patch into this one, or reorder. Might be a bit clearer",
+      "parentUuid": "eca71de7_658594ff",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
