@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f8849f_94c7427f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-27T10:13:48Z",
+      "side": 1,
+      "message": "Same with this patch, ideally split in 3: one for transfer list, generic platform code, and QEMU changes.",
+      "revId": "c2779178314fa65308d111a6e9d0fa468327ebd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
