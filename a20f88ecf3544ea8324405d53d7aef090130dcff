@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4eaeeb5e_c26d729e",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-11-27T11:27:46Z",
+      "side": 1,
+      "message": "Hi Arto\n\nYes, having checked the diagram you mentioned in Alpha 10, I agree it is confusing. As Yousuf mentions, the TDISP_EN\u003d1 would be done in EL3.  This should be corrected.\n\n\u003e RMM locks the stream\nRMM programs root port keys and enables streams\n\nRMM would initiate the operation via an SMC to EL3 and EL3 would do the actual RP programming AIU. The diagram will an update to show this.",
+      "parentUuid": "fe7711d4_76753ec4",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7142bada_e585479b",
         "filename": "include/services/rmm_core_manifest.h",
         "patchSetId": 13
