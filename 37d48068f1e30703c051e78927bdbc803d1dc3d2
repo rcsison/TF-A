@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04bccb4_f6442ab4",
+        "filename": "plat/arm/board/fvp/fvp_bl1_measured_boot.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-27T10:31:27Z",
+      "side": 1,
+      "message": "Can this be define instead as the size is constant I believe?",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "37d48068f1e30703c051e78927bdbc803d1dc3d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d951837_139c1012",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-27T10:31:27Z",
+      "side": 1,
+      "message": "why this is unused?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 35
+      },
+      "revId": "37d48068f1e30703c051e78927bdbc803d1dc3d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34831d8_3ffe3d75",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-27T10:31:27Z",
+      "side": 1,
+      "message": "This is constant I believe. Why we need to retrieve the size details?",
+      "range": {
+        "startLine": 69,
+        "startChar": 48,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "revId": "37d48068f1e30703c051e78927bdbc803d1dc3d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f824d5fa_04b40cba",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-27T10:31:27Z",
+      "side": 1,
+      "message": "respect the return value from the function? Possibly panic if not able to initialize?",
+      "revId": "37d48068f1e30703c051e78927bdbc803d1dc3d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29898c1_a0491f58",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-27T10:31:27Z",
+      "side": 1,
+      "message": "Looks like un-related change?",
+      "revId": "37d48068f1e30703c051e78927bdbc803d1dc3d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da37b0df_94bd928d",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-27T10:31:27Z",
+      "side": 1,
+      "message": "This function and below one are mainly needed when MEASURED_BOOT is enabled. Possibly guard them or move them to explicit file and compile it when MEASURED_BOOT\u003d1?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 71
+      },
+      "revId": "37d48068f1e30703c051e78927bdbc803d1dc3d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcda1c8b_18e930de",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-27T10:31:27Z",
+      "side": 1,
+      "message": "This should go as a define. Also, if you intend to provide the EventLog as 0x200, as per the below currently this size included EventLog Size + Reserved Bytes (4).\n\nI think you can add the entry considering EventLog size + reserved bytes as below\n\n``te \u003d transfer_list_add(secure_tl, TL_TAG_XFERLIST_EVLOG, EVLOG_SIZE+RESERVED_BYTES, NULL)``",
+      "revId": "37d48068f1e30703c051e78927bdbc803d1dc3d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77089e8_ebce3b91",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-27T10:31:27Z",
+      "side": 1,
+      "message": "Allocate with considering reserved bytes (PLAT_ARM_EVENT_LOG_MAX_SIZE + 4)",
+      "revId": "37d48068f1e30703c051e78927bdbc803d1dc3d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
