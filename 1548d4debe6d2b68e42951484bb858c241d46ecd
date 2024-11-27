@@ -119,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2245000e_7d35940d",
+        "filename": "fdts/tc-fpga.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-11-27T11:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04ec911c_d5781b4c",
+      "range": {
+        "startLine": 35,
+        "startChar": 29,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5d8798b_9e78c88e",
@@ -190,6 +214,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6860f69c_fbbc639a",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-11-27T11:53:49Z",
+      "side": 1,
+      "message": "See below for the commit",
+      "parentUuid": "5e24c07b_44897124",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84afce5a_15cbf818",
@@ -257,6 +299,42 @@
       "side": 1,
       "message": "Okay",
       "parentUuid": "2254426d_123e0bbe",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2aa0550_0bd78925",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-11-27T11:53:49Z",
+      "side": 1,
+      "message": "I will push it to the upstream after it gets ip-reviewed",
+      "parentUuid": "2254426d_123e0bbe",
+      "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca71de7_658594ff",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-11-27T11:53:49Z",
+      "side": 1,
+      "message": "Pushed it on top of the chain https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33706",
+      "parentUuid": "8dd46afd_be063d12",
       "revId": "1548d4debe6d2b68e42951484bb858c241d46ecd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
