@@ -16,6 +16,24 @@
       "message": "Hi Raymond,\n\nThanks for this change! I\u0027m working on related changes for FVP, which this series helps with. To help with reviewing this, would you mind splitting the patch in two (one for generic changes, and one for QEMU)? This would make the review process easier and be cleaner in the history :)",
       "revId": "f140c8ec39f46891406f0d3fc3f2e25e3056c5a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c1aab8_343cf63d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2024-11-27T14:57:51Z",
+      "side": 1,
+      "message": "Yes, sure. I will split them.",
+      "parentUuid": "2b7dcd67_bf83809e",
+      "revId": "f140c8ec39f46891406f0d3fc3f2e25e3056c5a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
