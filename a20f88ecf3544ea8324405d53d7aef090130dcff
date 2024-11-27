@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe7711d4_76753ec4",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001371
+      },
+      "writtenOn": "2024-11-27T10:44:17Z",
+      "side": 1,
+      "message": "Thanks Arto for bringing this up. My view is that RMM ideally should not walk the PCIe space. Having said that if there are any corner cases which RMM will have to walk PCIe in the future, then the spec should allow that (and hence all the parameters) but we should stay away from PCIe probing etc as much as possible within the RMM. I would like to shift the problem (mainly RP setup, checking, locking etc) to TF-A EL3 because it has to do this for key-programming reasons. Also TFA-EL3 has the platform info and could take shortcuts like for example, it knows all the RPs BDF to be fixed (by SCP or so) etc which the RMM cannot leverage on.\n\nThe ECAM argument is mainly for sanity checking against the platform info. For example, RMM can check an ECAM address X is indeed an ECAM address and\nnot something the host has control of like DRAM/device.\n\n\u003e Host configures IDE streams (IDE extcap in ECAM)\nYes the Host configures IDE selective stream configuration registers including address/RID association, TC etc. My understanding\nis that if a malicious where to make any misconfiguration, then it can amount to only a DoS attack provided we have the following:\n1. A RP should not allow overlapping MMIO ranges in the IDE address association registers for any streams within that RP. This is ideally enforced by the Hardware. If this is not enforced in the hardware, then TF-A EL3 as part of the locking interface should also check for any overlaps witin the active IDE streams. \n\n2. MMIO ranges configured for all RPs in a system should be distinc ranges. In otherwords, there should not be any overlapping addresses\nconfigured to different RPs in the system. This should be ensured by the trusted software (SCP and/or TFA). Note that this is different from the Type-1 config which is part of the config space. The settings done for MMIO range in the RP IP should take precedence and only accessible to trusted software.\n\nIf we can ensure that (1) and (2) is followed, then all Host can do is cause a denial of service attack however it configures the IDE stream. \n\n\u003e RMM sets TDISP_EN\u003d1\nThis should be done by the TF-A EL3/SCP code which on a CCA-Da platform should unconditionally enable it.\n\n\u003eRMM locks the stream\n\u003eRMM programs root port keys and enables streams\nBoth of these operations should all be performed by TF-A interface provided to EL3. Since we want El3 to do part of it, then why not lock,\nprogram and enable in different API calls of course?\n\nIf this means that the platform has a fixed enumeration of the RPs and PCIe hierarchies, then that is a platform choice and RMM ideally\nis not involved in this. \n\nPlease let me know your thoughts on this.",
+      "parentUuid": "febd21a1_56fe4ebf",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7142bada_e585479b",
         "filename": "include/services/rmm_core_manifest.h",
         "patchSetId": 13
@@ -187,6 +211,23 @@
         "endLine": 110,
         "endChar": 15
       },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864ba967_55c6b720",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001371
+      },
+      "writtenOn": "2024-11-27T10:44:17Z",
+      "side": 1,
+      "message": "Hi Arto,\n Thanks for bringing this up.\n\nIn general, RMM should ideally stay away from PCI probing or walking. \n \u003e Arto Merilainen: Enabling TDISP in RP through a write to an RME-DA DVSEC register\n I think TFA-EL3 on a CCA-DA platform should set TDISP_EN\u003d1 unconditionally on all RPs.\n \n\u003e Locking selective IDE register blocks through a write to an RME-DA DVSEC register\nAgain IDE_KM progrmming on a RP should be done through an EL3 interface, where RMM provisions all the keys, locks and enables the stream\n\n\u003e Verifying the selective IDE configuration made by Host after locking the selective IDE blocks\nThis is an interesting one. And from the minimal RMM perspective, again my view is that we will go ahead with what Host has programmed. As long as:\n1. RP does not allow overlapping ranges within its own streams. Hardware should enforce this.\n2. Each RP MMIO ranges are non-overlapping within the system. Trusted software (SCP and TFA) should make sure this is happening at the CMN, RC and RP settings. Note that the RP settings through type-1 config is different from",
       "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
