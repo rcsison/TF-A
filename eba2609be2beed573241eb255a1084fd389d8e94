@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "826562a6_00ff278b",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-11-27T09:58:13Z",
+      "side": 1,
+      "message": "As said, TC3 doesn\u0027t support FEAT_RNG_TRAP but TC4 does. We need to check the feature on the fly to support both platforms.",
+      "parentUuid": "1176be6f_03519bcf",
+      "revId": "eba2609be2beed573241eb255a1084fd389d8e94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a522a9_3adc255b",
         "filename": "plat/arm/board/tc/tc_rng_trap.c",
         "patchSetId": 1
