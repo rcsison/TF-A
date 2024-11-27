@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88387767_c27f1817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-27T17:31:18Z",
+      "side": 1,
+      "message": "Is this filename change really needed? If a new 3.6.3 version of MbedTLS is released, will we then need to change the file name again?\nMaybe I miss the point here.",
+      "revId": "f8456f29c721d975434ac22b149dca638cb320ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
