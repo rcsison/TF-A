@@ -65,6 +65,7 @@ endef
 #   $(1) = module name
 #   $(2) = source file
 #   $(3) = BL stage
+#   $(4) = uppercase BL stage
 define MAKE_MODULE
         $(eval MODULE := $(strip $(1)))
         $(eval BUILD_DIR  := ${BUILD_PLAT}/${3})
@@ -72,7 +73,7 @@ define MAKE_MODULE
         $(eval OBJS_TEMP  := $(addprefix $(BUILD_DIR)/$(MODULE)/,$(call SOURCES_TO_OBJS,$(SOURCES))))
         $(eval MODULE_OBJS += $(OBJS_TEMP))
 
-$(eval $(call MAKE_OBJS,$(BUILD_DIR)/$(MODULE),$(SOURCES),${3}))
+$(eval $(call MAKE_OBJS,$(BUILD_DIR)/$(MODULE),$(SOURCES),${3}),BL31)
 
 libraries: $(OBJS_TEMP)
 endef
