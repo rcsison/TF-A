@@ -128,6 +128,30 @@
       },
       "revId": "5cfd134454d12a767b534fb31853ab28761e5768",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc7cc46_ddd2ed75",
+        "filename": "tools/cert_create/include/key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2024-11-27T16:41:00Z",
+      "side": 1,
+      "message": "Hi Manish,\n\nSorry for the delay; I\u0027ve had quite busy days in the last month. Of course, I can update the documentation. KEY_SIZES matrix must have a value in its table to avoid problems when KEY_SIZE is defined. I will push a new patchset",
+      "parentUuid": "162f7c9f_7bf7f444",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "5cfd134454d12a767b534fb31853ab28761e5768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
