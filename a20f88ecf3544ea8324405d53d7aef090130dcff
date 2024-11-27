@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "febd21a1_56fe4ebf",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2024-11-27T07:46:00Z",
+      "side": 1,
+      "message": "I0166 in the alpha-10 spec seems not to show the interactions exactly as I recalled. As per the diagram:\n\n* Host configures IDE streams (IDE extcap in ECAM)\n* RMM sets TDISP_EN\u003d1\n* RMM locks the stream\n* RMM programs root port keys and enables streams\n\nMy understanding is that only the last step above would involve an EL3 call... however, if the last step in the diagram seems incorrect, it might be worthwhile to double check whether the other two RMM-\u003erootport interactions are also expected to involve EL3 calls.",
+      "parentUuid": "745bdd56_22850dd5",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7142bada_e585479b",
         "filename": "include/services/rmm_core_manifest.h",
         "patchSetId": 13
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "After thinking further on this, it seems it would be better to abstract at the Root Complex level (similar to IORT and DT PCI nodes). This would align with existing description and make it easier to map from those structures.\n\nFirst level structure could be point to RC[] list.\n\nEach individual RC have the following fields:\n\nstruct RC {\n  // ECAM address\n  // PCIe segment\n  // Root port List\n}\n\nEach Root Port RP have the following fields\n\nstruct RP {\n   // root port ID\n   // list of BDF mappings \n\n}\n\n\nstruct bdf_mapping {\n  // bdf range {encoded as Bus:Device:Function}\n  // SMMU ID (SMMU can be another data structure)\n}\n\nWould a hierarchy like the above be suitable ?\n\nWe would need to version the RC data structures separately as these may need to undergo more changes in future as more requirements are known.",
       "parentUuid": "600dae49_c36de543",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71ced1f_d1403039",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2024-11-27T07:46:00Z",
+      "side": 1,
+      "message": "Yes, I think this should work.",
+      "parentUuid": "7034cdc3_47f571cf",
       "range": {
         "startLine": 110,
         "startChar": 11,
