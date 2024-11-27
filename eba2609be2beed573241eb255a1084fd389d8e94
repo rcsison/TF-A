@@ -136,6 +136,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff4bc54_1c4744ca",
+        "filename": "plat/arm/board/tc/tc_rng_trap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-11-27T08:59:53Z",
+      "side": 1,
+      "message": "Done. Please check new patchset to confirm usage.",
+      "parentUuid": "f464afa4_026f2a45",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "eba2609be2beed573241eb255a1084fd389d8e94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10691073_b86d7cce",
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "Will do.",
       "parentUuid": "10691073_b86d7cce",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "eba2609be2beed573241eb255a1084fd389d8e94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb755574_3e9eb3b1",
+        "filename": "plat/arm/board/tc/tc_rng_trap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-11-27T08:59:53Z",
+      "side": 1,
+      "message": "Done. Please check new patchset to confirm usage.",
+      "parentUuid": "0f6cb22d_d438c466",
       "range": {
         "startLine": 29,
         "startChar": 6,
