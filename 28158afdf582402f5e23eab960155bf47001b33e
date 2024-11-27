@@ -34,6 +34,24 @@
       "parentUuid": "ed263719_e2edd85d",
       "revId": "28158afdf582402f5e23eab960155bf47001b33e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1debd59b_44256aab",
+        "filename": "plat/arm/board/tc/tc_stack_protector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-11-27T08:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81c445b_3a2ae174",
+      "revId": "28158afdf582402f5e23eab960155bf47001b33e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
