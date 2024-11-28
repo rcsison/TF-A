@@ -108,8 +108,12 @@ void backtrace(const char *cookie);
 void __dead2 el3_panic(void);
 void __dead2 elx_panic(void);
 
-#define panic()				\
-	do {				\
+#define panic(...)				\
+	do {					\
+		if (sizeof((char[]){#__VA_ARGS__}) > 1)	\
+		{						\
+			ERROR(__VA_ARGS__);			\
+		}						\
 		backtrace(__func__);	\
 		console_flush();	\
 		el3_panic();		\
