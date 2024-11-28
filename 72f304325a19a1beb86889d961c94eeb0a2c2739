@@ -33,6 +33,24 @@
       "message": "wouldn\u0027t it be better with:\n`#include MBEDTLS_CONFIG_FILE`",
       "revId": "72f304325a19a1beb86889d961c94eeb0a2c2739",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4e1415_e911c411",
+        "filename": "plat/arm/board/tc/plat_tc_mbedtls_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-28T12:52:24Z",
+      "side": 1,
+      "message": "The ``plat_tc_mbedtls_config.h`` serves as the MBEDTLS_CONFIG_FILE for the TC platform [1]. It includes the default configuration and adds a few additional options on top of it.\n\n[1]: https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/master/plat/arm/board/tc/platform_test.mk#57",
+      "parentUuid": "b35578cf_0f779469",
+      "revId": "72f304325a19a1beb86889d961c94eeb0a2c2739",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
