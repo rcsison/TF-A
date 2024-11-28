@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7a428ed_3007afe4",
+        "filename": "docs/plat/arm/automotive_rd/index.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-11-28T17:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59a00c31_a882fe4e",
+      "revId": "795b9dd154fd1efe0ead875146e9270c7a86a594",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1a7a73e_faa756f2",
         "filename": "docs/plat/arm/automotive_rd/index.rst",
         "patchSetId": 4
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89f589e5_6dad6a9c",
+        "filename": "docs/plat/arm/automotive_rd/index.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-11-28T17:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a7a73e_faa756f2",
+      "revId": "795b9dd154fd1efe0ead875146e9270c7a86a594",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aaac2749_248c8cdb",
         "filename": "docs/plat/arm/automotive_rd/index.rst",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2024-11-28T16:43:35Z",
       "side": 1,
       "message": "can we provide a command with OPTEE also for completeness?",
+      "revId": "795b9dd154fd1efe0ead875146e9270c7a86a594",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc29f4d8_82b7be42",
+        "filename": "docs/plat/arm/automotive_rd/index.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-11-28T17:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaac2749_248c8cdb",
       "revId": "795b9dd154fd1efe0ead875146e9270c7a86a594",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
