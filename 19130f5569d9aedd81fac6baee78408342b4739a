@@ -33,6 +33,24 @@
       "message": "Hi Jacky\nPlease review and provide COR+1 vote.",
       "revId": "19130f5569d9aedd81fac6baee78408342b4739a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bc2432_3d568ec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2024-11-28T06:49:47Z",
+      "side": 1,
+      "message": "Thanks, Yann. It looks like we should take the other patch, because actually calling the SIPs newly made available by this patch would trigger an abort without adding the correct memory mappings.",
+      "parentUuid": "5d93bb63_a45e0812",
+      "revId": "19130f5569d9aedd81fac6baee78408342b4739a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
