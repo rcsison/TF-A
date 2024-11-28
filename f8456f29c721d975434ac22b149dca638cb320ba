@@ -34,6 +34,24 @@
       "parentUuid": "88387767_c27f1817",
       "revId": "f8456f29c721d975434ac22b149dca638cb320ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20e1843_36de3b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-11-28T10:55:16Z",
+      "side": 1,
+      "message": "Good point, Yann. I would be happy with `default_mbedtls_config.h` and also the analogous change to `default_psa_mbedtls_config.h`.",
+      "parentUuid": "6a512f81_94ba2c9b",
+      "revId": "f8456f29c721d975434ac22b149dca638cb320ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
