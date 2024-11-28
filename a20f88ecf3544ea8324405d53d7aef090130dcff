@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7aecd5f_b765d092",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2024-11-28T10:11:08Z",
+      "side": 1,
+      "message": "\u003e\u003e RMM sets TDISP_EN\u003d1\n\n\u003e This should be done by the TF-A EL3/SCP code which on a CCA-Da platform should unconditionally enable it.\n\n\u003e\u003e RMM locks the stream\n\u003e\u003e RMM programs root port keys and enables streams\n\n\u003e Both of these operations should all be performed by TF-A interface provided to EL3. Since we want El3 to do part of it, then why not lock,\n\u003e program and enable in different API calls of course?\n\nTo answer the last question: Unlike programming and IDE triggering, RMM already has access to ECAM, and therefore it would be straightforward to simply perform writes to the relevant config space registers from RMM without an EL3 call.\n\nPerforming RME-DA writes via EL3 would have (a small) overhead to this process and require duplicating ECAM accessory functions in both RMM and EL3.\n\nI am not strictly against having RME-DA register programming in EL3 but I\u0027m trying to understand if there are upsides (or simply a requirement) on having it there. Further, it\u0027s possible that RME-DA writes must be done from EL3 and I\u0027ve missed it from the documentation. Just let me know if this is the case.",
+      "parentUuid": "4eaeeb5e_c26d729e",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7142bada_e585479b",
         "filename": "include/services/rmm_core_manifest.h",
         "patchSetId": 13
