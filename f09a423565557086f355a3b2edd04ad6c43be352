@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf219887_306e6204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-11-28T13:43:31Z",
+      "side": 1,
+      "message": "The Linux kernel will register \"smccc_trng\" device, and then it will register hwrng.  When registering hwrng, it will call the function `add_hwgenerator_randomness()` to fill RNGs. \n\n```\nhwrng_register()\n  `\u003e set_current_rng()\n       `\u003e hwrng_fillfn()\n            `\u003e add_hwgenerator_randomness()\n```\n\nAs a result, we can use this flow to replace the DT node `rng-seed`.",
+      "parentUuid": "caa3766b_7402379b",
+      "revId": "f09a423565557086f355a3b2edd04ad6c43be352",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a2ad813_eabdb430",
         "filename": "plat/arm/board/tc/platform.mk",
         "patchSetId": 1
