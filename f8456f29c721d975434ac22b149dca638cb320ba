@@ -88,6 +88,24 @@
       "parentUuid": "0ceed270_88880978",
       "revId": "f8456f29c721d975434ac22b149dca638cb320ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1a4cf6_ba135022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-28T12:40:11Z",
+      "side": 1,
+      "message": "Thanks, I will prepare a patch for that when yours is merged.",
+      "parentUuid": "53e506dc_a3ccc6ae",
+      "revId": "f8456f29c721d975434ac22b149dca638cb320ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
