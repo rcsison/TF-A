@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3b3188_492de234",
+        "filename": "lib/transfer_list/transfer_list.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-28T14:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40dcd0fa_800cf6e3",
+      "range": {
+        "startLine": 526,
+        "startChar": 27,
+        "endLine": 526,
+        "endChar": 37
+      },
+      "revId": "0558bb2b2bde807cd2a9bc903ad0f8ad32806e83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6b27f95_0f8f2fae",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44f476a_ec72db16",
+        "filename": "lib/transfer_list/transfer_list.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-28T14:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b27f95_0f8f2fae",
+      "revId": "0558bb2b2bde807cd2a9bc903ad0f8ad32806e83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e05beb35_e6f5da6f",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-11-27T12:26:19Z",
       "side": 1,
       "message": "Do we need this assert, can\u0027t caller handle the return value as per the need?",
+      "range": {
+        "startLine": 539,
+        "startChar": 1,
+        "endLine": 539,
+        "endChar": 20
+      },
+      "revId": "0558bb2b2bde807cd2a9bc903ad0f8ad32806e83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a822182b_c5607a96",
+        "filename": "lib/transfer_list/transfer_list.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-11-28T14:59:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e05beb35_e6f5da6f",
       "range": {
         "startLine": 539,
         "startChar": 1,
