@@ -16,6 +16,24 @@
       "message": "looking at size of that code can we get \"#if !ENABLE_RME\" with this code being first?",
       "revId": "9b5825ebbeb1091266b2a86655bb99c1c51af49a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64c5edc_5dda9640",
+        "filename": "plat/qemu/qemu_sbsa/sbsa_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-28T21:39:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2015e1a1_b8b122ab",
+      "revId": "9b5825ebbeb1091266b2a86655bb99c1c51af49a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
