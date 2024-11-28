@@ -16,6 +16,24 @@
       "message": "Can we have that block first?",
       "revId": "a4f017c0729a4ce8352820e42224cc7d05e12645",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b092aab_ce188aab",
+        "filename": "plat/qemu/qemu_sbsa/include/platform_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-11-28T21:57:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5418d28_ebf3b7bb",
+      "revId": "a4f017c0729a4ce8352820e42224cc7d05e12645",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
