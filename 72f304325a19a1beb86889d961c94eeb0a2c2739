@@ -51,6 +51,24 @@
       "parentUuid": "b35578cf_0f779469",
       "revId": "72f304325a19a1beb86889d961c94eeb0a2c2739",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5943fe14_e6319b4e",
+        "filename": "plat/arm/board/tc/plat_tc_mbedtls_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-11-28T12:57:09Z",
+      "side": 1,
+      "message": "OK, I hadn\u0027t seen that. Fine by me.",
+      "parentUuid": "2d4e1415_e911c411",
+      "revId": "72f304325a19a1beb86889d961c94eeb0a2c2739",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
