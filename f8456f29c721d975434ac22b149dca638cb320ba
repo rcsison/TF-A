@@ -70,6 +70,24 @@
       "parentUuid": "c20e1843_36de3b3c",
       "revId": "f8456f29c721d975434ac22b149dca638cb320ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e506dc_a3ccc6ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-11-28T11:22:36Z",
+      "side": 1,
+      "message": "If the ST config includes the default config file then it will force you to compile with mbedTLS 3.6.2 or higher. Adding this `MBEDTLS_CONFIG_VERSION` flag to our default config is useful as it ensures that we test with the correct version of mbedTLS, and somewhat enforces our minimum required version of mbedTLS.",
+      "parentUuid": "0ceed270_88880978",
+      "revId": "f8456f29c721d975434ac22b149dca638cb320ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
