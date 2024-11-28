@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffba68b2_d63a5a88",
+        "filename": "fdts/tc-fpga.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-11-28T16:29:01Z",
+      "side": 1,
+      "message": "This is a platform definition and can change, so I wouldn\u0027t mention the fixed size value in a comment.",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "0aa395f37f9cb42c267271e530b2e066c30a49ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
