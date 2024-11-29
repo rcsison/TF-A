@@ -16,6 +16,46 @@
       "message": "Rendered version: https://ci-builds.trustedfirmware.org/static-files/AtfyweIfQM8sv6qiTZOkU8DzgrHgHDyr5dWlg5Djw5MxNzMyODY4MTg3NzM0OjEyOk1hbmlzaFZCLUFybTpqb2IvdGYtYS1idWlsZGVyLzQ1NDM0NTcvYXJ0aWZhY3Q\u003d/artefacts/debug/build/html/design/auth-framework.html",
       "revId": "6f70999e42092b28f25bcddd74382251ca6d7ab1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e451109_8ce98446",
+        "filename": "docs/design/auth-framework.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-29T11:27:44Z",
+      "side": 1,
+      "message": "missed to provide _init details?",
+      "revId": "6f70999e42092b28f25bcddd74382251ca6d7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a16783a_18c1edea",
+        "filename": "docs/design/auth-framework.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-29T11:27:44Z",
+      "side": 1,
+      "message": "You need to remove this right?",
+      "range": {
+        "startLine": 1059,
+        "startChar": 0,
+        "endLine": 1062,
+        "endChar": 34
+      },
+      "revId": "6f70999e42092b28f25bcddd74382251ca6d7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
