@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b41ae04c_1098e566",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2024-11-29T06:22:12Z",
+      "side": 1,
+      "message": "\u003e Thanks Arto for bringing this up. My view is that RMM ideally should not walk the PCIe space. Having said that if there are any corner cases which RMM will have to walk PCIe in the future, then the spec should allow that (and hence all the parameters) but we should stay away from PCIe probing etc as much as possible within the RMM. I would like to shift the problem (mainly RP setup, checking, locking etc) to TF-A EL3 because it has to do this for key-programming reasons. Also TFA-EL3 has the platform info and could take shortcuts like for example, it knows all the RPs BDF to be fixed (by SCP or so) etc which the RMM cannot leverage on.\n\nSorry Yousuf, I missed this part of the answer.\n\nAs of my understanding IMP_DEF RP programming (IDE triggering, key programming) could be decoupled from ECAM accesses in a way that EL3 wouldn\u0027t need to perform any ECAM accesses.\n\nHowever, I can see this to work also in the way that you described: If ECAM accesses related to TDISP enablement, stream locking and SEL_IDE validation are moved from RMM to EL3, there shouldn\u0027t be code duplication.\n\nI don\u0027t have a strong preference which route to go ahead.\n\n\u003e The ECAM argument is mainly for sanity checking against the platform info. For example, RMM can check an ECAM address X is indeed an ECAM address and\nnot something the host has control of like DRAM/device.\n\nAck. It sounds that we are in alignment that ECAM information should be delivered :-)\n\nDo you think we should also include other PCIe related data to allow sanity checks for e.g., validating the RP BDF or segment during PDEV_CREATE?\n\n\u003e Hi Arto, \n\u003e I am reading up on the details of this access and the related hardware. Will reply once I have a better understanding.\n\nI also tried to find some documentation around this. As per the ARM DEN 0129 (https://developer.arm.com/documentation/den0129/latest/) Section B3.2.6.2, Root Port Registers:\n\n* RNPGJV: \"The RMEDA_CTL registers are RMSD write-protect by hardware default.\"\n* IFLPRX: \"RMSD write-protect is a register security property which means that the register can only be written by accesses in the Realm PAS or the Root PAS. Reads are permitted in any PAS.\"\n\nSo this seems that the register can be written both from EL3 or RMM.",
+      "parentUuid": "f957d9d8_5889820c",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7142bada_e585479b",
         "filename": "include/services/rmm_core_manifest.h",
         "patchSetId": 13
