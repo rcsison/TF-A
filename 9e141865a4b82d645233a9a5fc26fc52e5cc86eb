@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249a22c9_741154ca",
+        "filename": "lib/transfer_list/transfer_list.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2024-11-29T14:56:14Z",
+      "side": 1,
+      "message": "Maybe \"0x%x\" can be replaced by \"%#x\"? Ditto for the below changes.",
+      "revId": "9e141865a4b82d645233a9a5fc26fc52e5cc86eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
