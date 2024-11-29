@@ -16,6 +16,23 @@
       "message": "All groups but 1 passed. The failing one broke, rerun had it run correctly but with 1 fail: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/89745/. The failing test was a 502 form gerrit, so another rerun passes: https://ci.trustedfirmware.org/job/tf-a-builder/4508931/. I think this is Verified",
       "revId": "0cf68fff1dfa631e26398ed31aaafb2c23a498ca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e9f4eb_2740b16b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000814
+      },
+      "writtenOn": "2024-11-29T12:35:26Z",
+      "side": 1,
+      "message": "Does this handle the case when features are asymmetric across cpus? For instance, SPE which is only present on the medium and big cores in TC4, and linux uses it on those cores.",
+      "revId": "0cf68fff1dfa631e26398ed31aaafb2c23a498ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
