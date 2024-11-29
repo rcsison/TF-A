@@ -218,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20f2d53_b14591b8",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-11-29T15:38:57Z",
+      "side": 1,
+      "message": "i dont see why this needs to be pushed to EL3 honestly. We are not really \"probing\" pcie space, rather simply checking for overlaps in standard registers that are not platform specific. I dont follow why \"ideally RMM should not be involved\", i would imagine it is \"ideally EL3 is not involved\" given it has root access and we want to minimize code in EL3.\nCan we summarize the reason to move it to EL3? Generally, rule of thumb is keep thngs in RMM, unless we HAVE to move to EL3. I\u0027m not seeing anytnign platform specific (other than AMAP), which i\u0027d rather pass to RMM and have RMM do those checks, than have additional code in EL3 and additional overhead.\nEL3 already is being used to shove platform specific things in, that we cannot put in a \"standard\" RMM, pushing thigns that CAN be done in RMM into EL3 is something i would not advocate.\nThis also creates yet another EL3-RMM interface dependency in an IMPDEF manner (RMM spec does not define this interface) and further limits live updates of RMM, in case there are incompatibilities. not seeing the reason to move to El3 here.",
+      "parentUuid": "b41ae04c_1098e566",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7142bada_e585479b",
         "filename": "include/services/rmm_core_manifest.h",
         "patchSetId": 13
@@ -324,6 +348,24 @@
       "writtenOn": "2024-11-27T10:44:17Z",
       "side": 1,
       "message": "Hi Arto,\n Thanks for bringing this up.\n\nIn general, RMM should ideally stay away from PCI probing or walking. \n \u003e Arto Merilainen: Enabling TDISP in RP through a write to an RME-DA DVSEC register\n I think TFA-EL3 on a CCA-DA platform should set TDISP_EN\u003d1 unconditionally on all RPs.\n \n\u003e Locking selective IDE register blocks through a write to an RME-DA DVSEC register\nAgain IDE_KM progrmming on a RP should be done through an EL3 interface, where RMM provisions all the keys, locks and enables the stream\n\n\u003e Verifying the selective IDE configuration made by Host after locking the selective IDE blocks\nThis is an interesting one. And from the minimal RMM perspective, again my view is that we will go ahead with what Host has programmed. As long as:\n1. RP does not allow overlapping ranges within its own streams. Hardware should enforce this.\n2. Each RP MMIO ranges are non-overlapping within the system. Trusted software (SCP and TFA) should make sure this is happening at the CMN, RC and RP settings. Note that the RP settings through type-1 config is different from",
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c18669_ddcf4b78",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2024-11-29T15:38:57Z",
+      "side": 1,
+      "message": "Disagree with this. I dont think this is PCI probing or walking like enumeration of the hierarchy, but really platform providing RMM information to walk root ports to check for overlaps, which IMO squarely belongs to the RMM, given things are standard DVSEC registers.\nOnly IMPDEF and platform specific things that cannot go into RMM should go into EL3, because El3 has root privileges. MInimizing RMM should not mean bloating EL3 unnecessarily.",
+      "parentUuid": "864ba967_55c6b720",
       "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
