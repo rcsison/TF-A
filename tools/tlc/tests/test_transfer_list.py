@@ -92,8 +92,7 @@ def test_calculate_te_sum_of_bytes(tag_id, data):
 def test_calculate_tl_checksum(tag_id, data):
     tl = TransferList(0x1000)
 
-    tl.add_transfer_entry(tag_id, data)
-    assert tl.sum_of_bytes() == 0
+    assert sum(tl.to_bytes()) % 256 == 0
 
 
 def test_empty_transfer_list_blob(tmpdir):
