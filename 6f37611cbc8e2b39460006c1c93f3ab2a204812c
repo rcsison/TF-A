@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c1eb6b_40dfbb1a",
+        "filename": "docs/design/auth-framework.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-29T11:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ef41a0_ac3d70e8",
+      "range": {
+        "startLine": 1009,
+        "startChar": 56,
+        "endLine": 1009,
+        "endChar": 72
+      },
+      "revId": "6f37611cbc8e2b39460006c1c93f3ab2a204812c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c812fb8_a8390f85",
@@ -61,6 +85,30 @@
       "writtenOn": "2024-11-21T09:54:33Z",
       "side": 1,
       "message": "I think we should mention the PSA Crypto APIs we\u0027re using from the mbedTLS library during the authentication process, as we plan to go with this interface once the legacy mbedTLS is deprecated.",
+      "range": {
+        "startLine": 1052,
+        "startChar": 0,
+        "endLine": 1053,
+        "endChar": 45
+      },
+      "revId": "6f37611cbc8e2b39460006c1c93f3ab2a204812c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d04da4a_92f8f78b",
+        "filename": "docs/design/auth-framework.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-11-29T11:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c812fb8_a8390f85",
       "range": {
         "startLine": 1052,
         "startChar": 0,
