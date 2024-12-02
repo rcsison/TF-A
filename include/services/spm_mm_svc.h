@@ -120,6 +120,16 @@ uint64_t spm_mm_sp_call(uint32_t smc_fid,
 			uint64_t x2,
 			uint64_t x3);
 
+/* Helper to handle TPM Start SVC call */
+uint64_t spm_mm_tpm_start_handler(uint32_t smc_fid,
+			    uint64_t x1,
+			    uint64_t x2,
+			    uint64_t x3,
+			    uint64_t x4,
+			    void *cookie,
+			    void *handle,
+			    uint64_t flags);
+
 #endif /* __ASSEMBLER__ */
 
 #endif /* SPM_MM_SVC_H */
