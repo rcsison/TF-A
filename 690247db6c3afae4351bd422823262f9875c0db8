@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4f1a69f_9575df48",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-12-02T10:37:55Z",
+      "side": 1,
+      "message": "Yes, of course. There are a couple outstanding things I need to work out before splitting out the CME definitions (and also perhaps adding a CME \u0027driver\u0027)...\n- Are these definitions generic to all CME implementations or are they Griffin only\n- How to detect if we have a CME (I believe you can check for streaming SVE but not 100% sure about that)",
+      "parentUuid": "d28fcf4a_828e2232",
+      "range": {
+        "startLine": 1545,
+        "startChar": 0,
+        "endLine": 1556,
+        "endChar": 39
+      },
+      "revId": "690247db6c3afae4351bd422823262f9875c0db8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6995fae_3a782312",
         "filename": "include/arch/aarch64/arch_helpers.h",
         "patchSetId": 1
