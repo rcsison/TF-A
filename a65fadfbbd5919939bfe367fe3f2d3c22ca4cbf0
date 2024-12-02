@@ -16,6 +16,23 @@
       "message": "@Olivier, can you review this patch ?\n\nThe failure is about coverity coverage and MediaTek already submitted https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/32913.\n\n```\nResult : FAILURE\n\nNew source files have been identified in your patch..\nplat/mediatek/mt8196/plat_mmap.c\nplat/mediatek/topology/armv9/topology.c\n```",
       "revId": "a65fadfbbd5919939bfe367fe3f2d3c22ca4cbf0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e31af3_54263386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-02T08:35:36Z",
+      "side": 1,
+      "message": "CI failures are unrelated to this change.",
+      "revId": "a65fadfbbd5919939bfe367fe3f2d3c22ca4cbf0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
