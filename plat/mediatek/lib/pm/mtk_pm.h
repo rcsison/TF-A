@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Mediatek Inc. All rights reserved.
+ * Copyright (c) 2024, Mediatek Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -70,17 +70,22 @@ struct plat_pm_smp_ctrl {
 };
 
 struct plat_pm_pwr_ctrl {
-	void (*pwr_domain_suspend)(const psci_power_state_t *target_state);
-	void (*pwr_domain_on_finish_late)(const psci_power_state_t *target_state);
-	void (*pwr_domain_suspend_finish)(const psci_power_state_t *target_state);
-	int (*validate_power_state)(unsigned int power_state, psci_power_state_t *req_state);
+	void (*pwr_domain_suspend)(
+		const psci_power_state_t *target_state);
+	void (*pwr_domain_on_finish_late)(
+		const psci_power_state_t *target_state);
+	void (*pwr_domain_suspend_finish)(
+		const psci_power_state_t *target_state);
+	int (*validate_power_state)(
+		unsigned int power_state, psci_power_state_t *req_state);
 	void (*get_sys_suspend_power_state)(psci_power_state_t *req_state);
 };
 
 struct plat_pm_reset_ctrl {
 	__dead2 void (*system_off)();
 	__dead2 void (*system_reset)();
-	int (*system_reset2)(int is_vendor, int reset_type, u_register_t cookie);
+	int (*system_reset2)(
+		int is_vendor, int reset_type, u_register_t cookie);
 };
 
 struct mtk_cpu_pm_info {
@@ -170,6 +175,10 @@ struct mt_cpupm_event_data {
 #define MT_CPUPM_SUBCRIBE_MCUSYS_PWR_OFF(_fn) \
 	SUBSCRIBE_TO_EVENT(mt_cpupm_publish_afflv_pwr_off, _fn)
 
+/* [PUB_EVENT] el3 time sync */
+#define MT_CPUPM_SUBCRIBE_EL3_UPTIME_SYNC_WITH_KERNEL(_fn) \
+	SUBSCRIBE_TO_EVENT(el3_uptime_sync_with_kernel, _fn)
+
 #else
 #define MT_CPUPM_SUBCRIBE_EVENT_PWR_ON(_fn)
 #define MT_CPUPM_SUBCRIBE_EVENT_PWR_OFF(_fn)
@@ -177,6 +186,7 @@ struct mt_cpupm_event_data {
 #define MT_CPUPM_SUBCRIBE_CLUSTER_PWR_OFF(_fn)
 #define MT_CPUPM_SUBCRIBE_MCUSYS_PWR_ON(_fn)
 #define MT_CPUPM_SUBCRIBE_MCUSYS_PWR_OFF(_fn)
+#define MT_CPUPM_SUBCRIBE_EL3_UPTIME_SYNC_WITH_KERNEL(_fn)
 #endif
 
 /*
@@ -201,8 +211,10 @@ struct mt_cpupm_event_data {
 #define MT_PLAT_PWR_STATE_SYSTEM_BUS	(0x0050)
 #define MT_PLAT_PWR_STATE_SUSPEND	(0x00f0)
 
-#define IS_MT_PLAT_PWR_STATE(state, target_state)	((state & target_state) == target_state)
-#define IS_MT_PLAT_PWR_STATE_MCUSYS(state)  IS_MT_PLAT_PWR_STATE(state, MT_PLAT_PWR_STATE_MCUSYS)
+#define IS_MT_PLAT_PWR_STATE(state, target_state) \
+	((state & target_state) == target_state)
+#define IS_MT_PLAT_PWR_STATE_MCUSYS(state) \
+	IS_MT_PLAT_PWR_STATE(state, MT_PLAT_PWR_STATE_MCUSYS)
 
 #define PLAT_MT_SYSTEM_SUSPEND		PLAT_MAX_OFF_STATE
 #define PLAT_MT_CPU_SUSPEND_CLUSTER	PLAT_MAX_RET_STATE
