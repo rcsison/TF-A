@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b573f4b5_da015fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-02T09:58:55Z",
+      "side": 1,
+      "message": "Just curious to know, why AP-\u003eRSE communication now needed unconditionally?",
+      "revId": "ac272e8fd6b57dd3569aae98cc202b88d67dc82b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
