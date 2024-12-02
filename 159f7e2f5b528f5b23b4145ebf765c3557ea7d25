@@ -48,6 +48,53 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcded9be_171d3949",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-02T07:46:15Z",
+      "side": 1,
+      "message": "I\u0027ve rephrased it completely, I hope it\u0027s more clear",
+      "parentUuid": "d0ca4449_caa35e2f",
+      "range": {
+        "startLine": 25,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "159f7e2f5b528f5b23b4145ebf765c3557ea7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9764dd4e_cae1524e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-02T07:46:15Z",
+      "side": 1,
+      "message": "say I\u0027ve solved the problem",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "159f7e2f5b528f5b23b4145ebf765c3557ea7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f092c3e0_5adce242",
@@ -112,6 +159,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd37ee6_79fd611e",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-02T07:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20bf40f_98019e98",
+      "range": {
+        "startLine": 658,
+        "startChar": 8,
+        "endLine": 658,
+        "endChar": 23
+      },
+      "revId": "159f7e2f5b528f5b23b4145ebf765c3557ea7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0719d3e8_00243aab",
@@ -125,6 +196,30 @@
       "writtenOn": "2024-11-29T12:55:16Z",
       "side": 1,
       "message": "them",
+      "range": {
+        "startLine": 926,
+        "startChar": 54,
+        "endLine": 926,
+        "endChar": 58
+      },
+      "revId": "159f7e2f5b528f5b23b4145ebf765c3557ea7d25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4d2b23_cce263da",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-02T07:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0719d3e8_00243aab",
       "range": {
         "startLine": 926,
         "startChar": 54,
