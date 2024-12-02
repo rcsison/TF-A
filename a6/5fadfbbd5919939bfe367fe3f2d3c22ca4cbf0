@@ -1,0 +1,13 @@
+Allow-CI+1: jason-ch.chen <Jason-ch.Chen@mediatek.com>
+Maintainer-Review+1: Olivier Deprez <olivier.deprez@arm.com>
+Code-Review+1: Yidi Lin <yidilin@chromium.org>
+Code-Review+1: jason-ch.chen <Jason-ch.Chen@mediatek.com>
+Allow-CI+2: Yidi Lin <yidilin@chromium.org>
+Verified+1: jason-ch.chen <Jason-ch.Chen@mediatek.com>
+Code-Owner-Review+1: jason-ch.chen <Jason-ch.Chen@mediatek.com>
+Submitted-by: Olivier Deprez <olivier.deprez@arm.com>
+Submitted-at: Mon, 02 Dec 2024 09:36:01 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32912
+Comments-Total: 26
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
