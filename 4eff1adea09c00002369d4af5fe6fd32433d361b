@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b50bdb_2b62578b",
+        "filename": "plat/qemu/qemu_sbsa/include/sbsa_platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-03T09:47:48Z",
+      "side": 1,
+      "message": "see my comment in patch https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33191 about typedefs",
+      "revId": "4eff1adea09c00002369d4af5fe6fd32433d361b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
