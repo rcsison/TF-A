@@ -16,6 +16,24 @@
       "message": "As discussed offline, it would be better to revise this note to clarify that TF-A does not provide any mitigation for this issue. The responsibility lies with the platform owners to address it as below -\n\nTF-A does not provide any built-in mitigation for this issue. It is the responsibility of the platform owners to address this based on their specific threat model. Mitigation can be achieved through dedicated hardware solutions, such as an encrypted AP/dTPM bus, or via software-based approaches designed to achieve equivalent protection.",
       "revId": "00860f8671a24c41d414c52bec859cdae28e9629",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab61cd2_2b58501b",
+        "filename": "docs/threat_model/firmware_threat_model/threat_model.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T22:12:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "85c84bae_3a935700",
+      "revId": "00860f8671a24c41d414c52bec859cdae28e9629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
