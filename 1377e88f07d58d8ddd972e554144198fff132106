@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f9311d_e550939a",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-03T19:06:22Z",
+      "side": 1,
+      "message": "why is this required?",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 42
+      },
+      "revId": "1377e88f07d58d8ddd972e554144198fff132106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
