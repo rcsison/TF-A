@@ -125,6 +125,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebe395b5_72d24fbf",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T19:53:59Z",
+      "side": 1,
+      "message": "added spec version to avoid confusion around the sections, and the PTP spec is pretty well established already and not subject to change for TPM 2.0\n\nfor your second question I have not ran across this in many drivers in TFA just from a quick glance of some source files. Mostly just short descriptions of operations in parts of the code. The mbedtls has some pointers to SPECs and versions...",
+      "parentUuid": "68897b95_5cdea1cb",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781246d9_5b7fab8c",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T19:53:59Z",
+      "side": 1,
+      "message": "defining some macros for this, will also need to include in documentation...",
+      "parentUuid": "f12bb13b_65415485",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c287e87_45d12e43",
         "filename": "include/drivers/gpio_spi.h",
         "patchSetId": 35
@@ -136,6 +172,24 @@
       "writtenOn": "2024-11-20T16:15:03Z",
       "side": 1,
       "message": "Is that the same issue here, changes are in the wrong patch?",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afd6dea_081fe4f8",
+        "filename": "include/drivers/gpio_spi.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T19:53:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2c287e87_45d12e43",
       "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
