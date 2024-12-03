@@ -8,6 +8,7 @@
 #define MT_CPU_PM_SMC_H
 
 #include <lpm/mt_lp_rm.h>
+#include <lpm/mt_lpm_dispatch.h>
 #include <lpm/mt_lpm_smc.h>
 
 void cpupm_smc_init(void);
