@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2deb3d1_0cf1e4e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-03T08:42:39Z",
+      "side": 1,
+      "message": "Apply Verified+1 from patch https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33189/2?usp\u003drelated-change",
+      "revId": "27a3de342fb816d69fb017a541373cc892fae2f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
