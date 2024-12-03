@@ -346,7 +346,7 @@ static void cpupm_smp_init(unsigned int cpu, uintptr_t sec_entrypoint)
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN
 
-#ifndef CPU_PM_DOMAIN_CORE_ONLY
+#if !CPU_PM_DOMAIN_CORE_ONLY
 static unsigned int plat_prev_stateid;
 static int mcusys_prepare_suspend(unsigned int cur_afflv,
 				  const struct mtk_cpupm_pwrstate *state,
@@ -408,18 +408,6 @@ mt_pwr_mcusysoff_reflect:
 	mtk_cpc_mcusys_off_reflect();
 mt_pwr_mcusysoff_break:
 	plat_mt_lp_cpu_rc = -1;
-
-	if (IS_PLAT_ALL_ONLINE_CORES_S2IDLE(state)) {
-		/* set SPM pending if s2idle fail to turn mcusys off */
-		if (suspend_abort_reason == MTK_PM_SUSPEND_ABORT_PWR_REQ)
-			NOTICE("[LPM] PWR_REQ is held\n");
-		else if (suspend_abort_reason == MTK_PM_SUSPEND_ABORT_LAST_CORE)
-			NOTICE("[LPM] suspend last core prot fail\n");
-		else if (suspend_abort_reason ==
-			 MTK_PM_SUSPEND_ABORT_RC_INVALID)
-			NOTICE("[LPM] no available RC\n");
-		mt_lp_rm_do_hwctrl(PLAT_AP_ASSERT_SPM_IRQ, 0, NULL);
-	}
 
 	return MTK_CPUPM_E_FAIL;
 }
@@ -689,7 +677,7 @@ static void cpupm_mcusys_resume(const struct mtk_cpupm_pwrstate *state)
 
 static void cpupm_mcusys_suspend(const struct mtk_cpupm_pwrstate *state)
 {
-#ifndef CPU_PM_DOMAIN_CORE_ONLY
+#if !CPU_PM_DOMAIN_CORE_ONLY
 	struct cluster_pwr_ctrl cls_pwr_ctrl;
 
 	assert(state);

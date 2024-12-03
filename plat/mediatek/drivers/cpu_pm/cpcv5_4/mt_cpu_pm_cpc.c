@@ -530,7 +530,7 @@ void mtk_cpu_pm_counter_update(unsigned int cpu)
 	}
 
 	if (reset == true) {
-		last_dump_us = el3_uptime();
+		last_dump_us = sched_clock() / 1000;
 		prev_mcusys_cnt = mmio_read_32(MCUPM_TCM_MCUSYS_COUNTER);
 		mtk_cpu_pm_counter_clear();
 		cpu_cnt[cpu] = 0;
@@ -539,7 +539,7 @@ void mtk_cpu_pm_counter_update(unsigned int cpu)
 
 	cpu_cnt[cpu]++;
 
-	curr_us = el3_uptime();
+	curr_us = sched_clock() / 1000;
 	if (curr_us - last_dump_us > DUMP_INTERVAL) {
 		last_dump_us = curr_us;
 
