@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc41b3d0_a10de826",
+        "filename": "plat/qemu/qemu_sbsa/sbsa_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-03T10:02:30Z",
+      "side": 1,
+      "message": "Those functions should have been static in the previous file. But now you want to use them in other places. They should then be declared in a header file I think. And the ones you don\u0027t want to use outside this should be static.",
+      "revId": "9287d8f5bd7006991dc921c4325b7563cadc0dda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
