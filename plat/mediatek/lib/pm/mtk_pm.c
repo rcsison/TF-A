@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, MediaTek Inc. All rights reserved.
+ * Copyright (c) 2024, MediaTek Inc. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -34,7 +34,8 @@ int plat_pm_ops_setup_pwr(struct plat_pm_pwr_ctrl *ops)
 	}
 
 	if (!mtk_pm_ops.pwr_domain_suspend_finish) {
-		mtk_pm_ops.pwr_domain_suspend_finish = ops->pwr_domain_suspend_finish;
+		mtk_pm_ops.pwr_domain_suspend_finish =
+			ops->pwr_domain_suspend_finish;
 	}
 
 	if (!mtk_pm_ops.validate_power_state) {
@@ -42,8 +43,13 @@ int plat_pm_ops_setup_pwr(struct plat_pm_pwr_ctrl *ops)
 	}
 
 	if (!mtk_pm_ops.get_sys_suspend_power_state) {
-		mtk_pm_ops.get_sys_suspend_power_state = ops->get_sys_suspend_power_state;
+		mtk_pm_ops.get_sys_suspend_power_state =
+			ops->get_sys_suspend_power_state;
 	}
+
+	if (!mtk_pm_ops.pwr_domain_pwr_down_wfi)
+		mtk_pm_ops.pwr_domain_pwr_down_wfi =
+			ops->pwr_domain_pwr_down_wfi;
 
 	mtk_pm_status |= MTK_PM_ST_PWR_READY;
 #endif
