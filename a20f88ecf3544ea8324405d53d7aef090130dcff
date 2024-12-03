@@ -386,6 +386,24 @@
       "parentUuid": "49c18669_ddcf4b78",
       "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c98ef5e_5716b01b",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-12-03T13:25:31Z",
+      "side": 1,
+      "message": "OK, internally we dont have full conclusion on this. It seems setting up Selective IDE Streams for Devices assigned to NS VMs could be a use-case in future. Another potential intersection is that there are talks of standardizing the RMM-EL3 interface (outside the TF-A TF-RMM IMP specific definitions). \n\nIt does seem that setting TDISP_EN in DVSEC and IDE Stream lock are simple operations which may not increase EL3 complexity in a big way. But there is also the recognition that we should not stuff operations into EL3 and should be avoided if possible.\n\nFor now, there is some alignment that the DVSEC and IDE Stream locking can be done in RMM with the caveat that this may need to be re-evaluated in future when some of the above cases materialize.",
+      "parentUuid": "f74285fb_c1c0c44c",
+      "revId": "a20f88ecf3544ea8324405d53d7aef090130dcff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
