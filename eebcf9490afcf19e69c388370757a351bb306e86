@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e08279_d53302a2",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T21:27:36Z",
+      "side": 1,
+      "message": "fix line count",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "eebcf9490afcf19e69c388370757a351bb306e86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fba9fac_18a22690",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T21:27:36Z",
+      "side": 1,
+      "message": "fix line count",
+      "range": {
+        "startLine": 276,
+        "startChar": 7,
+        "endLine": 276,
+        "endChar": 20
+      },
+      "revId": "eebcf9490afcf19e69c388370757a351bb306e86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfac026e_db85b5d6",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T21:27:36Z",
+      "side": 1,
+      "message": "fix line count",
+      "range": {
+        "startLine": 310,
+        "startChar": 7,
+        "endLine": 310,
+        "endChar": 22
+      },
+      "revId": "eebcf9490afcf19e69c388370757a351bb306e86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

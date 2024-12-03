@@ -45,6 +45,30 @@
       },
       "revId": "99456492a4c38ee879cd40c474470396d7b8eda4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da5594a_e6f82215",
+        "filename": "include/drivers/tpm/tpm2.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T21:27:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0758a1ac_1c374b41",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "99456492a4c38ee879cd40c474470396d7b8eda4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
