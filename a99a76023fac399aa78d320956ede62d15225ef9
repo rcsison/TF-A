@@ -159,6 +159,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "586c3344_380497ef",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-03T21:28:33Z",
+      "side": 1,
+      "message": "added an enum for the return types in the tpm2.h file, don\u0027t think it needs further explanation as the return codes make sense as is...",
+      "parentUuid": "781246d9_5b7fab8c",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c287e87_45d12e43",
