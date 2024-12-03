@@ -7,6 +7,7 @@
 #ifndef MT_CPU_PM_SMC_H
 #define MT_CPU_PM_SMC_H
 
+#include <lpm/mt_lpm_dispatch.h>
 #include <lpm/mt_lpm_smc.h>
 #include <lpm/mt_lp_rm.h>
 
