@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "495f7623_3c0c0499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-03T13:47:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure it does. The entire patch is meant to specifically not change any behaviour. All the changes are meant to change how we achieve this behaviour. So in my mind it makes better sense as it is. Does it not look like it?",
+      "parentUuid": "e4ae301d_cd80428e",
+      "revId": "2fdb9fde8d5f7e411aee4ef0c7100513ed73215f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761cec43_1435676f",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd51443_ea82e325",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-03T13:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761cec43_1435676f",
+      "range": {
+        "startLine": 817,
+        "startChar": 49,
+        "endLine": 817,
+        "endChar": 55
+      },
+      "revId": "2fdb9fde8d5f7e411aee4ef0c7100513ed73215f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03bffa68_f625dee4",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-12-02T11:13:43Z",
       "side": 1,
       "message": "typo: them",
+      "range": {
+        "startLine": 135,
+        "startChar": 54,
+        "endLine": 135,
+        "endChar": 58
+      },
+      "revId": "2fdb9fde8d5f7e411aee4ef0c7100513ed73215f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b47d56_d0b8848e",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-03T13:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bffa68_f625dee4",
       "range": {
         "startLine": 135,
         "startChar": 54,
