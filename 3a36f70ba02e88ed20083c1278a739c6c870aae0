@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f4a0659_8a9d845b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-03T16:21:40Z",
+      "side": 1,
+      "message": "@Rudi, have you been able to test with the patch on top of this series?\nIf it is OK for you, could you also abandon patch https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33616?",
+      "parentUuid": "00926b5d_dade0b44",
+      "revId": "3a36f70ba02e88ed20083c1278a739c6c870aae0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47b5d039_ffa85138",
         "filename": "plat/imx/imx8m/imx8mq/imx8mq_bl31_setup.c",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Hi Ahmad,\n\nyes, we need to provide valid memory mapping for these regions.",
       "parentUuid": "47b5d039_ffa85138",
+      "revId": "3a36f70ba02e88ed20083c1278a739c6c870aae0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70e8fec_2cace67b",
+        "filename": "plat/imx/imx8m/imx8mq/imx8mq_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-03T16:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc92312_9dd4d0bb",
       "revId": "3a36f70ba02e88ed20083c1278a739c6c870aae0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
