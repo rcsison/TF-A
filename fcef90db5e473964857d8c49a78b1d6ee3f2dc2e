@@ -73,6 +73,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcbcd615_2ba27796",
+        "filename": "plat/qemu/qemu_sbsa/include/sbsa_platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-03T09:40:03Z",
+      "side": 1,
+      "message": "something I forgot in my last review: https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#avoid-anonymous-typedefs-of-structs-enums-in-headers",
+      "revId": "fcef90db5e473964857d8c49a78b1d6ee3f2dc2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a394182a_84fa0580",
         "filename": "plat/qemu/qemu_sbsa/sbsa_sip_svc.c",
         "patchSetId": 2
