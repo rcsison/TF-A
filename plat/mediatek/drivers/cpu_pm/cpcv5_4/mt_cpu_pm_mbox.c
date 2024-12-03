@@ -8,6 +8,7 @@
 #include <lib/mmio.h>
 #include <platform_def.h>
 
+#include <mcupm_cfg.h>
 #include "mt_cpu_pm_mbox.h"
 
 #ifdef __GNUC__
@@ -92,6 +93,7 @@ int mtk_lp_depd_condition(enum cpupm_mbox_depd_type type)
 				  (status != MCUPM_TASK_INIT_FINISH)))
 			ret = -ENXIO;
 	}
+
 	return ret;
 }
 
