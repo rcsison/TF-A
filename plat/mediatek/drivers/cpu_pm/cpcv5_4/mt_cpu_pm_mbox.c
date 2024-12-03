@@ -8,6 +8,7 @@
 #include <lib/mmio.h>
 #include <platform_def.h>
 
+#include <mcupm_cfg.h>
 #include "mt_cpu_pm_mbox.h"
 
 #ifdef __GNUC__

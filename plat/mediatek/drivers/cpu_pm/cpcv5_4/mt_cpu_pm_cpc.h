@@ -10,6 +10,7 @@
 #include <lib/mmio.h>
 #include <platform_def.h>
 #include <mcucfg.h>
+#include <mcupm_cfg.h>
 
 #define NEED_CPUSYS_PROT_WORKAROUND	1
 
