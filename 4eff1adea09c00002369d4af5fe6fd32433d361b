@@ -16,6 +16,24 @@
       "message": "IMHO, those 3 functions declaration should go in a header file.",
       "revId": "4eff1adea09c00002369d4af5fe6fd32433d361b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854b4f67_c49065aa",
+        "filename": "plat/qemu/qemu_sbsa/sbsa_sip_svc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-12-03T21:34:02Z",
+      "side": 0,
+      "message": "This goes along the same line as my previous comment.  I agree that moving those files to a header is the right thing to do but not at all related to adding RME support to SBSA, something that other people will surely point out.  I can do that extra work but we must all be on the same page.",
+      "parentUuid": "29a6f551_bf96c100",
+      "revId": "4eff1adea09c00002369d4af5fe6fd32433d361b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
