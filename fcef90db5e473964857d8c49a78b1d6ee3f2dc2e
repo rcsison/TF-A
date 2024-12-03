@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff1948f4_410c50af",
+        "filename": "plat/qemu/qemu_sbsa/include/sbsa_platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-12-03T21:08:30Z",
+      "side": 1,
+      "message": "This patch is taking structure declarations that already exists in a .c file and moves them to a .h file rather than a code clean-up exercise.  Refactoring the \"typedef\" for cpu_data, memory_data and cpu_topology will introduce code churn that is not related to adding RME support to the SBSA platform.  I can add an extra patch that does that but we have to agree on the downside.",
+      "parentUuid": "fcbcd615_2ba27796",
+      "revId": "fcef90db5e473964857d8c49a78b1d6ee3f2dc2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a394182a_84fa0580",
         "filename": "plat/qemu/qemu_sbsa/sbsa_sip_svc.c",
         "patchSetId": 2
