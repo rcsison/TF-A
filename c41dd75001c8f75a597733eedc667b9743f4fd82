@@ -22,6 +22,30 @@
       },
       "revId": "c41dd75001c8f75a597733eedc667b9743f4fd82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8cf202_6cf9bc6e",
+        "filename": "plat/mediatek/mt8196/drivers/gpio/mtgpio.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001479
+      },
+      "writtenOn": "2024-12-04T06:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb0d564_c031719f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "c41dd75001c8f75a597733eedc667b9743f4fd82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
