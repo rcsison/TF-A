@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a84ac97_862cdc9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-12-04T12:52:25Z",
+      "side": 1,
+      "message": "The CI failure on rdae1-default is because of `PLAT_ARM_SPMC_BASE` macro absent.\n\n```\n11:58:36 include/plat/arm/common/arm_def.h:710:41: error: \u0027PLAT_ARM_SPMC_BASE\u0027 undeclared (first use in this function); did you mean \u0027PLAT_ARM_GICC_BASE\u0027?\n11:58:36   710 | #  define BL32_BASE                     PLAT_ARM_SPMC_BASE\n\n```\n\nThis is totally not related to this patchset.",
+      "revId": "fbfd04834d4857369195a5b8394be21fd26be7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
