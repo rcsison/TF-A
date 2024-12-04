@@ -16,6 +16,24 @@
       "message": "Just curious to know, why AP-\u003eRSE communication now needed unconditionally?",
       "revId": "ac272e8fd6b57dd3569aae98cc202b88d67dc82b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031618a3_a87e7224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-12-04T10:19:37Z",
+      "side": 1,
+      "message": "AP\u003c-\u003eRSE communication is not necessarily dependent on the config `MEASURED_BOOT`.  So far, AP/RSE comm is enabled for `TRUSTED_BOARD_BOOT` on FVP platform.\n\n@Icen, we might consider to squash the patch https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33823 into this one to be bisectable.",
+      "parentUuid": "b573f4b5_da015fb7",
+      "revId": "ac272e8fd6b57dd3569aae98cc202b88d67dc82b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
