@@ -22,6 +22,30 @@
       },
       "revId": "0aa395f37f9cb42c267271e530b2e066c30a49ca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ac7b55_2bf5e01a",
+        "filename": "fdts/tc-fpga.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-04T08:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffba68b2_d63a5a88",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "0aa395f37f9cb42c267271e530b2e066c30a49ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
