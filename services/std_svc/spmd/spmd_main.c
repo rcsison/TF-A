@@ -20,6 +20,7 @@
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
+#include <lib/transfer_list.h>
 #include <lib/smccc.h>
 #include <lib/spinlock.h>
 #include <lib/utils.h>
@@ -618,6 +619,7 @@ int spmd_setup(void)
 {
 	int rc;
 	void *spmc_manifest;
+	struct transfer_list_header *tl __unused;
 
 	/*
 	 * If the SPMC is at EL3, then just initialise it directly. The
@@ -647,7 +649,22 @@ int spmd_setup(void)
 	 * Check if BL32 ep_info has a reference to 'tos_fw_config'. This will
 	 * be used as a manifest for the SPM Core at the next lower EL/mode.
 	 */
+#if TRANSFER_LIST
+	tl = (struct transfer_list_header *)spmc_ep_info->args.arg3;
+	assert(tl != NULL);
+
+	print_entry_point_info(spmc_ep_info);
+	transfer_list_dump(tl);
+	spmc_manifest = transfer_list_entry_data(
+		transfer_list_find(tl, TL_TAG_DT_SPMC_MANIFEST));
+
+
+	/* For backward compatiblity with legacy SPMC's pass the SPMC manifest in x0 */
+	spmc_ep_info->args.arg0 = (uintptr_t)spmc_manifest;
+#else
+	print_entry_point_info(spmc_ep_info);
 	spmc_manifest = (void *)spmc_ep_info->args.arg0;
+#endif
 	if (spmc_manifest == NULL) {
 		WARN("Invalid or absent SPM Core manifest.\n");
 		return 0;
