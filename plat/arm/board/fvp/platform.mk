@@ -31,6 +31,9 @@ FVP_TRUSTED_SRAM_SIZE		:= 256
 # Macro to enable helpers for running SPM tests. Disabled by default.
 PLAT_TEST_SPM	:= 0
 
+# FIXME: try and run with TRANSFER_LIST as default
+TRANSFER_LIST	:= 1
+
 # By default dont build CPUs with no FVP model.
 BUILD_CPUS_WITH_NO_FVP_MODEL	?= 0
 
