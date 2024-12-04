@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5dfc4e5_85192020",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001479
+      },
+      "writtenOn": "2024-12-04T05:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d123a7_1bf12606",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "97ec7dc14c8cc8c06502f6675c694e59e408f2f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32945b62_c78bb76a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-04T04:45:29Z",
       "side": 1,
       "message": "seems not related ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "97ec7dc14c8cc8c06502f6675c694e59e408f2f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff03d3a_c8677cc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001479
+      },
+      "writtenOn": "2024-12-04T05:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32945b62_c78bb76a",
       "range": {
         "startLine": 9,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3fb438d_966a5503",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001479
+      },
+      "writtenOn": "2024-12-04T05:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "885c9ed2_373e4014",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "97ec7dc14c8cc8c06502f6675c694e59e408f2f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf214ad8_cdf46ff4",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-12-04T04:45:29Z",
       "side": 1,
       "message": "Add GPIO support for MT8196.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "97ec7dc14c8cc8c06502f6675c694e59e408f2f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26b048d_148645bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001479
+      },
+      "writtenOn": "2024-12-04T05:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf214ad8_cdf46ff4",
       "range": {
         "startLine": 11,
         "startChar": 2,
