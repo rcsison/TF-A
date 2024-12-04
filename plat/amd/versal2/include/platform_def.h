@@ -145,4 +145,10 @@
 
 #define IRQ_MAX		200U
 
+#if (defined(XILINX_OF_BOARD_DTB_ADDR) || (TRANSFER_LIST == 1))
+#define XLNX_DT_CFG 1
+#else
+#define XLNX_DT_CFG 0
+#endif
+
 #endif /* PLATFORM_DEF_H */
