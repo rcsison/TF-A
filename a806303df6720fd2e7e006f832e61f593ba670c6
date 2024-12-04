@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846c0b24_a9ecb918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-04T04:38:04Z",
+      "side": 1,
+      "message": "You probably need to revise the SIP functions registered via `DECLARE_SMC_HANDLER`.",
+      "revId": "a806303df6720fd2e7e006f832e61f593ba670c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
