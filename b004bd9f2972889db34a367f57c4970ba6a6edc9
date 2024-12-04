@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d292cd_a140bcfb",
+        "filename": "include/lib/cpus/aarch64/cortex_alto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-12-04T14:18:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7412910d_9ecfec1e",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "b004bd9f2972889db34a367f57c4970ba6a6edc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe0c77e3_f084a221",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I will change it to preserve the order of addition, although my idea was to place it close to Travis.",
       "parentUuid": "36a52d19_be38b1e1",
+      "range": {
+        "startLine": 217,
+        "startChar": 20,
+        "endLine": 222,
+        "endChar": 37
+      },
+      "revId": "b004bd9f2972889db34a367f57c4970ba6a6edc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a708e8_68ea76b2",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-12-04T14:18:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ccd7f3_53de705e",
       "range": {
         "startLine": 217,
         "startChar": 20,
