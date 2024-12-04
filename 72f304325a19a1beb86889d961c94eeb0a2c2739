@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96d93314_1b39ef35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-12-04T18:02:48Z",
+      "side": 1,
+      "message": "Sure. I\u0027m still learning how to use the TF-A commit titles, would the following be appropriate for these 3 patches:\n    1. refactor(mbedtls)\n    2. docs(prerequisits)\n    3. feat(mbedtls)? (This one I\u0027m not sure about)",
+      "parentUuid": "b3700c0f_dbb81481",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "72f304325a19a1beb86889d961c94eeb0a2c2739",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0430536_8f1208ca",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
