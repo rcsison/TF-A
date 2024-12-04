@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97838d48_3702e901",
+        "filename": "plat/mediatek/mt8196/drivers/gpio/mtgpio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001479
+      },
+      "writtenOn": "2024-12-04T03:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232da58a_2b0a3abd",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "acec0eb28497bddddb4ad05b28cc38aff9e4c9b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1bd9b00_d7805f5b",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9383347f_40137124",
+        "filename": "plat/mediatek/mt8196/drivers/gpio/mtgpio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1001479
+      },
+      "writtenOn": "2024-12-04T03:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1bd9b00_d7805f5b",
+      "revId": "acec0eb28497bddddb4ad05b28cc38aff9e4c9b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ce074a4_dd3d7f6b",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-12-03T07:23:29Z",
       "side": 1,
       "message": "sort",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "acec0eb28497bddddb4ad05b28cc38aff9e4c9b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e11e9e_b2ea946d",
+        "filename": "plat/mediatek/mt8196/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001479
+      },
+      "writtenOn": "2024-12-04T03:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ce074a4_dd3d7f6b",
       "range": {
         "startLine": 38,
         "startChar": 15,
