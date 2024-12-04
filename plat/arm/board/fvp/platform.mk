@@ -26,7 +26,10 @@ FVP_DT_PREFIX			:= fvp-base-gicv3-psci
 
 # Size (in kilobytes) of the Trusted SRAM region to  utilize when building for
 # the FVP platform. This option defaults to 256.
-FVP_TRUSTED_SRAM_SIZE		:= 256
+FVP_TRUSTED_SRAM_SIZE		:= 384
+
+# FIXME: try and run with TRANSFER_LIST as default
+TRANSFER_LIST	:= 1
 
 # Macro to enable helpers for running SPM tests. Disabled by default.
 PLAT_TEST_SPM	:= 0
