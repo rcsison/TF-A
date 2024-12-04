@@ -546,7 +546,11 @@ MEASURED_BOOT
  * configuration memory, 4KB aligned.
  */
 #define ARM_L0_GPT_SIZE			(PAGE_SIZE)
+#ifndef TRANSFER_LIST
 #define ARM_L0_GPT_BASE		(ARM_FW_CONFIGS_LIMIT)
+#else
+#define ARM_L0_GPT_BASE		(PLAT_ARM_EL3_FW_HANDOFF_LIMIT)
+#endif
 #define ARM_L0_GPT_LIMIT		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
 #else
 #define ARM_L0_GPT_SIZE			U(0)
