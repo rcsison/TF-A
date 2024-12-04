@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -2088,7 +2088,7 @@ static int find_and_prepare_sp_context(void)
 {
 	void *sp_manifest;
 	uintptr_t manifest_base;
-	uintptr_t manifest_base_align;
+	uintptr_t manifest_base_align __unused;
 	entry_point_info_t *next_image_ep_info;
 	int32_t ret, boot_info_reg = -1;
 	struct secure_partition_desc *sp;
@@ -2106,6 +2106,10 @@ static int find_and_prepare_sp_context(void)
 	}
 
 	manifest_base = (uintptr_t)sp_manifest;
+
+	// TODO: if firmware handoff is enabled do we need to constrain the mapping
+	// of this information?
+#if !TRANSFER_LIST
 	manifest_base_align = page_align(manifest_base, DOWN);
 
 	/*
@@ -2123,6 +2127,7 @@ static int find_and_prepare_sp_context(void)
 		ERROR("Error while mapping SP manifest (%d).\n", ret);
 		return ret;
 	}
+#endif
 
 	ret = fdt_node_offset_by_compatible(sp_manifest, -1,
 					    "arm,ffa-manifest-1.0");

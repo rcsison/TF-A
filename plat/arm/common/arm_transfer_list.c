@@ -46,25 +46,50 @@ int __init arm_get_mbedtls_heap(void **heap_addr, size_t *heap_size)
 }
 #endif /* CRYPTO_SUPPORT */
 
-void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *tl)
+static int populate_tl_with_dt(struct transfer_list_header *tl,
+				    uint32_t image_id, size_t max_size)
 {
 	struct transfer_list_entry *te;
-	bl_mem_params_node_t *next_param_node =
-		get_bl_mem_params_node(HW_CONFIG_ID);
-	assert(next_param_node != NULL);
+	uint32_t tag_id;
+	bl_mem_params_node_t *param_node;
 
+	switch (image_id) {
+	case HW_CONFIG_ID:
+		tag_id = TL_TAG_FDT;
+		break;
+	case TOS_FW_CONFIG_ID:
+		tag_id = TL_TAG_DT_SPMC_MANIFEST;
+		break;
+	default:
+		return -1;
+	}
+
+	param_node = get_bl_mem_params_node(image_id);
+	assert(param_node != NULL);
+
+	te = transfer_list_add(tl, tag_id, max_size, NULL);
+	assert(te != NULL);
+
+	param_node->image_info.h.attr &= ~IMAGE_ATTRIB_SKIP_LOADING;
+	param_node->image_info.image_max_size = te->data_size;
+	param_node->image_info.image_base =
+		(uintptr_t)transfer_list_entry_data(te);
+	return 0;
+}
+
+void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *tl)
+{
 	/*
 	 * The HW_CONFIG needs to be authenticated via the normal loading
 	 * mechanism. Pre-allocate a TE for the configuration and update the
 	 * load information so the configuration is loaded directly into the TE.
 	 */
-	te = transfer_list_add(tl, TL_TAG_FDT, PLAT_ARM_HW_CONFIG_SIZE, NULL);
-	assert(te != NULL);
+	populate_tl_with_dt(tl, HW_CONFIG_ID, PLAT_ARM_HW_CONFIG_SIZE);
 
-	next_param_node->image_info.h.attr &= ~IMAGE_ATTRIB_SKIP_LOADING;
-	next_param_node->image_info.image_max_size = PLAT_ARM_HW_CONFIG_SIZE;
-	next_param_node->image_info.image_base =
-		(uintptr_t)transfer_list_entry_data(te);
+#if defined(SPD_spmd)
+	populate_tl_with_dt(tl, TOS_FW_CONFIG_ID,
+				 PLAT_ARM_TOS_FW_CONFIG_SIZE);
+#endif
 }
 
 void arm_transfer_list_populate_ep_info(bl_mem_params_node_t *next_param_node,

@@ -116,6 +116,8 @@
 /* Define memory configuration for device tree files. */
 #define PLAT_ARM_HW_CONFIG_SIZE			U(0x4000)
 
+#define PLAT_ARM_TOS_FW_CONFIG_SIZE		U(0x900)
+
 #if SPMC_AT_EL3
 /*
  * Number of Secure Partitions supported.
@@ -146,7 +148,7 @@
 #define PLAT_ARM_NS_IMAGE_BASE		(ARM_DRAM1_BASE + UL(0x8000000))
 
 #if TRANSFER_LIST
-#define PLAT_ARM_FW_HANDOFF_SIZE	U(0x5000)
+#define PLAT_ARM_FW_HANDOFF_SIZE	U(0x6000)
 
 #define FW_NS_HANDOFF_BASE		(PLAT_ARM_NS_IMAGE_BASE - PLAT_ARM_FW_HANDOFF_SIZE)
 #define PLAT_ARM_EL3_FW_HANDOFF_BASE	ARM_BL_RAM_BASE
@@ -176,7 +178,7 @@
 #  define PLAT_SP_IMAGE_MMAP_REGIONS	30
 #  define PLAT_SP_IMAGE_MAX_XLAT_TABLES	10
 # else
-#  define PLAT_ARM_MMAP_ENTRIES		9
+#  define PLAT_ARM_MMAP_ENTRIES		10
 #  if USE_DEBUGFS
 #   if ENABLE_RME
 #    define MAX_XLAT_TABLES		9

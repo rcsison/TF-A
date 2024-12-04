@@ -116,12 +116,15 @@ static int manifest_parse_root(spmc_manifest_attribute_t *manifest,
 int plat_spm_core_manifest_load(spmc_manifest_attribute_t *manifest,
 				const void *pm_addr)
 {
-	int rc, unmap_ret;
-	uintptr_t pm_base, pm_base_align;
-	size_t mapped_size;
-
 	assert(manifest != NULL);
 	assert(pm_addr != NULL);
+
+	int rc;
+
+#if !TRANSFER_LIST
+	int unmap_ret;
+	uintptr_t pm_base, pm_base_align;
+	size_t mapped_size;
 
 	/*
 	 * Assume TOS_FW_CONFIG is not necessarily aligned to a page
@@ -156,19 +159,19 @@ int plat_spm_core_manifest_load(spmc_manifest_attribute_t *manifest,
 		return rc;
 	}
 
-	rc = fdt_check_header(pm_addr);
-	if (rc != 0) {
-		ERROR("Wrong format for SPM Core manifest (%d).\n", rc);
-		goto exit_unmap;
-	}
-
 	/* Check SPMC manifest fits within the upper mapped page boundary */
 	if (mapped_size < fdt_totalsize(pm_addr)) {
 		ERROR("SPM Core manifest too large.\n");
 		rc = -EINVAL;
 		goto exit_unmap;
 	}
+#endif
 
+	rc = fdt_check_header(pm_addr);
+	if (rc != 0) {
+		ERROR("Wrong format for SPM Core manifest (%d).\n", rc);
+		goto exit_unmap;
+	}
 	VERBOSE("Reading SPM Core manifest at address %p\n", pm_addr);
 
 	rc = fdt_node_offset_by_compatible(pm_addr, -1,
@@ -181,6 +184,7 @@ int plat_spm_core_manifest_load(spmc_manifest_attribute_t *manifest,
 	rc = manifest_parse_root(manifest, pm_addr, rc);
 
 exit_unmap:
+#if !TRANSFER_LIST
 	unmap_ret = mmap_remove_dynamic_region(pm_base_align, PAGE_SIZE);
 	if (unmap_ret != 0) {
 		ERROR("Error while unmapping SPM Core manifest (%d).\n",
@@ -189,6 +193,7 @@ exit_unmap:
 			rc = unmap_ret;
 		}
 	}
+#endif
 
 	return rc;
 }
