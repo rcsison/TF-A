@@ -6,6 +6,8 @@
 
 include common/fdt_wrappers.mk
 
+TRANSFER_LIST			:= 1
+
 # Use the GICv3 driver on the FVP by default
 FVP_USE_GIC_DRIVER		:= FVP_GICV3
 
