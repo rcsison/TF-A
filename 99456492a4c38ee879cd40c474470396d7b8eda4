@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f5283f_20333b9a",
+        "filename": "include/drivers/gpio_spi.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-04T18:15:14Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "d8cbff63_e6267a13",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 7
+      },
+      "revId": "99456492a4c38ee879cd40c474470396d7b8eda4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0758a1ac_1c374b41",
