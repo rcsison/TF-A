@@ -73,6 +73,24 @@
       "message": "the fpmr register has an implicit dependency on CPTR_EL3.TFP (again, no spec). Currently that is only set for SVE, I\u0027d imagine there is a configuration where there is no SVE. Could this be abstracted away please?",
       "revId": "acf3c391916ba77fbcf6e137eb898b5e0ad8acb6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a785f73c_04729e1a",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-05T07:40:53Z",
+      "side": 1,
+      "message": "I happen to have written a patch that could address this: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33750",
+      "parentUuid": "67b540d7_8c8f1e79",
+      "revId": "acf3c391916ba77fbcf6e137eb898b5e0ad8acb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
