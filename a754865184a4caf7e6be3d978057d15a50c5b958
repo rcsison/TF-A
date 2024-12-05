@@ -16,6 +16,24 @@
       "message": "Could you rebase the patch, it conflicts with one patch that has just been merged (https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33412)",
       "revId": "a754865184a4caf7e6be3d978057d15a50c5b958",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c157da_16e190f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2024-12-05T03:46:36Z",
+      "side": 1,
+      "message": "rebase and resolve conflict on our side. Thanks.",
+      "parentUuid": "f4071f7b_a3afa33f",
+      "revId": "a754865184a4caf7e6be3d978057d15a50c5b958",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
