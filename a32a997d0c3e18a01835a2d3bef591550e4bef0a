@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3917ee80_b4965f4f",
+        "filename": "plat/intel/soc/common/fdts/agilex5_fdt.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-05T09:51:30Z",
+      "side": 1,
+      "message": "That compatible looks weird, or at least it is not common to put spaces. I\u0027d put `arm,altera socfpga-agilex5`\nFor the record, the DT spec (especially compatible chapter) can be found there: https://github.com/devicetree-org/devicetree-specification/blob/v0.4/source/chapter2-devicetree-basics.rst",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce5c416_6ca34c02",
+        "filename": "plat/intel/soc/common/include/socfpga_dt.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-05T09:51:30Z",
+      "side": 1,
+      "message": "to silence checkpatch warning, you could use:\n`__section(\".socfpga_populator\") __used`",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e90c24_1b36dacb",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-05T09:51:30Z",
+      "side": 1,
+      "message": "this DT_DEBUG does not seem to be used, it can be removed",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd27290f_d4765c49",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-05T09:51:30Z",
+      "side": 1,
+      "message": "you should `return ret;` here. Or maybe better written:\n```\n\tif (ret !\u003d 0) {\n\t\tERROR(\"SOCFPGA: FDT Header invalid\\n\");\n\t\treturn ret;\n\t}\n\n\tfdt \u003d (void *)dt_addr;\n```",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c84d5c_80d8b770",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-05T09:51:30Z",
+      "side": 1,
+      "message": "const void *",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96a683e_95a9f362",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-05T09:51:30Z",
+      "side": 1,
+      "message": "You should remove \"arm,tb_fw\"",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd6b3c6_b7c6a4c1",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-05T09:51:30Z",
+      "side": 1,
+      "message": "this line should be removed",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
