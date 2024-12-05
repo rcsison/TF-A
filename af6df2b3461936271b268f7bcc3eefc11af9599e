@@ -16,6 +16,24 @@
       "message": "Remove this line.",
       "revId": "af6df2b3461936271b268f7bcc3eefc11af9599e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe8d4e6_822b48f7",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-05T09:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "471f727c_80fa397b",
+      "revId": "af6df2b3461936271b268f7bcc3eefc11af9599e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
