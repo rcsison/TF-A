@@ -191,8 +191,8 @@ static int32_t opteed_setup(void)
 		return 1;
 
 	if (TRANSFER_LIST &&
-		optee_ep_info->args.arg1 == (TRANSFER_LIST_SIGNATURE |
-					REGISTER_CONVENTION_VERSION_MASK)) {
+		optee_ep_info->args.arg1 ==
+		(TRANSFER_LIST_HANDOFF_X1_VALUE(REGISTER_CONVENTION_VERSION))) {
 		tl = (void *)optee_ep_info->args.arg3;
 		if (transfer_list_check_header(tl) == TL_OPS_NON) {
 			return 1;
