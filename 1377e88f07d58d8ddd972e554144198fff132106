@@ -46,6 +46,30 @@
       },
       "revId": "1377e88f07d58d8ddd972e554144198fff132106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780fe9ca_fb89740d",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-05T18:15:16Z",
+      "side": 1,
+      "message": "Hi Harrison, \nWhat is the plan for moving additional fields from TB_FW_CONFIG to the handoff mechanism? The fields include:\n\n1.Disable authentication (primarily used during development)\n2.IO policies in the device tree\n3.Secure partition information (UUIDs and their load addresses)\n4.Chain of Trust (CoT) device tree\n5.Non-Volatile counter information\n\nAFAIU, only the following have been moved so far:\n1.MbedTLS heap information (handled via a TF-A specific tag)\n2.Event log information (handled as a standard tag)\n\nI noticed that the next patch does not plan to include TB_FW_CONFIG DT as a TE then what is the plan for handling the remaining fields?",
+      "parentUuid": "cc72feb9_ca181853",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 42
+      },
+      "revId": "1377e88f07d58d8ddd972e554144198fff132106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
