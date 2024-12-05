@@ -22,6 +22,23 @@
       },
       "revId": "882644c3120dac86ff6b54d7a1437a0fb4595923",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9ae7d0_e668e4ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2024-12-05T22:42:26Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with poetry, but I had to update the tlc version number in \u003c./tools/tlc/pyproject.toml\u003e and then run \u003cpoetry add tools/tlc\u003e to get the changes to be used\n\nIs the toml file something that should be tracked in git?\nDoes the version need to be updated each time there is a change in the tlc source code?",
+      "revId": "882644c3120dac86ff6b54d7a1437a0fb4595923",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
