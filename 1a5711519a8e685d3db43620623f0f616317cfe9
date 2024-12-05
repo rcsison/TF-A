@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f20a00e_9dde0a80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-05T08:50:20Z",
+      "side": 1,
+      "message": "@Biju, @Prabhakar, could you provide a Code-Owner-Review+1?\nOverriding Verified+1, as it is a checkpatch issue that conflicts with coding style of this file.",
+      "revId": "1a5711519a8e685d3db43620623f0f616317cfe9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
