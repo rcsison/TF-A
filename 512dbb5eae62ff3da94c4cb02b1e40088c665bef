@@ -33,6 +33,86 @@
       "message": "Rendered version: https://ci-builds.trustedfirmware.org/static-files/YRU4TXGCdPDPiHd-3bBZVbHwcHc18hfNh8GnQ7tsTxQxNzMzNDIyNTgyMjI3OjEyOk1hbmlzaFZCLUFybTpqb2IvdGYtYS1idWlsZGVyLzQ1NDk3NzMvYXJ0aWZhY3Q\u003d/artefacts/debug/build/html/design/auth-framework.html",
       "revId": "512dbb5eae62ff3da94c4cb02b1e40088c665bef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d6aaca_33e3c90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-05T18:31:00Z",
+      "side": 1,
+      "message": "Some final nits to fix, thanks!\nOtherwise LGTM!",
+      "revId": "512dbb5eae62ff3da94c4cb02b1e40088c665bef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ed4c5f_d8546269",
+        "filename": "docs/design/auth-framework.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-05T18:31:00Z",
+      "side": 1,
+      "message": "nit: append semicolon to look uniform?",
+      "range": {
+        "startLine": 250,
+        "startChar": 68,
+        "endLine": 250,
+        "endChar": 69
+      },
+      "revId": "512dbb5eae62ff3da94c4cb02b1e40088c665bef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ee7cc9_db9f3eb1",
+        "filename": "docs/design/auth-framework.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-05T18:31:00Z",
+      "side": 1,
+      "message": "nit: used to?",
+      "range": {
+        "startLine": 289,
+        "startChar": 24,
+        "endLine": 289,
+        "endChar": 29
+      },
+      "revId": "512dbb5eae62ff3da94c4cb02b1e40088c665bef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d6d9db_99c0ba90",
+        "filename": "docs/design/auth-framework.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-05T18:31:00Z",
+      "side": 1,
+      "message": "nit: mbedtls_gcm?",
+      "revId": "512dbb5eae62ff3da94c4cb02b1e40088c665bef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
