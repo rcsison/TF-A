@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99d8bab6_97bb4f6c",
+        "filename": "tools/tlc/tests/test_transfer_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000467
+      },
+      "writtenOn": "2024-12-05T17:51:19Z",
+      "side": 1,
+      "message": "Is this meant to be a \u003d\u003d\u003d? If not please can you correct the comment",
+      "range": {
+        "startLine": 247,
+        "startChar": 19,
+        "endLine": 247,
+        "endChar": 21
+      },
+      "revId": "56244ea42bf9720f2dd2c160aed45ad0498ced93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1fe10bc_4e163f32",
         "filename": "tools/tlc/tlc/tl.py",
         "patchSetId": 4
