@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d09cf0_b57a2581",
+        "filename": "tools/tlc/tlc/tl.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2024-12-05T21:41:47Z",
+      "side": 1,
+      "message": "typo alignment",
+      "range": {
+        "startLine": 169,
+        "startChar": 28,
+        "endLine": 169,
+        "endChar": 38
+      },
+      "revId": "f6fe3b8854314e4b39d054e2e2e1182aa5a576be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
