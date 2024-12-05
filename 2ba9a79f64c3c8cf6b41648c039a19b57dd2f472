@@ -70,6 +70,30 @@
       },
       "revId": "2ba9a79f64c3c8cf6b41648c039a19b57dd2f472",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f052870c_feb3ebfd",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_setup.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-05T21:10:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d138497_6683effa",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "2ba9a79f64c3c8cf6b41648c039a19b57dd2f472",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
