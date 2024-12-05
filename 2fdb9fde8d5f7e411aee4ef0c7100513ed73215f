@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1953c118_f0b87c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-05T10:21:30Z",
+      "side": 1,
+      "message": "no, all behavious is the same (or at least it\u0027s meant to be). I try to rationalise this in the commit message - just changing context_mgmt.c opens up a gap I\u0027m not comfortable with and this is me trying to close it. But the behaviour of every world should be identical before and after this patch.\n\nStrictly speaking, I think it will still work if i split them, but the rationale about why no longer makes sense, so I\u0027d really prefer to keep it",
+      "parentUuid": "0ed75305_74b07f18",
+      "revId": "2fdb9fde8d5f7e411aee4ef0c7100513ed73215f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "761cec43_1435676f",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 6
