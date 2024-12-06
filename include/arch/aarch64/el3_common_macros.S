@@ -219,7 +219,12 @@
 	 */
 	adr	x0, \_exception_vectors
 	msr	vbar_el3, x0
+
+	/* no exceptions are expected and there is an isb soon. In debug builds
+	 * though, we want to catch programmer errors */
+#if DEBUG
 	isb
+#endif
 
 	call_reset_handler
 
