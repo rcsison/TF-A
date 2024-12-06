@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d8cacb_f8d8d780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2024-12-06T15:26:27Z",
+      "side": 1,
+      "message": "Hi Amey,\n\nI think this change is duplicated with one of my patch at:\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33545/2/services/spd/opteed/opteed_main.c\n\nRegards,\nRaymond",
+      "revId": "47153ce266c73896fb8230eb732fa408845467dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60dd3cea_88709607",
