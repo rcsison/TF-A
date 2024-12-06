@@ -363,7 +363,7 @@ CREATE_FEATURE_FUNCS(feat_rng_trap, id_aa64pfr1_el1, ID_AA64PFR1_EL1_RNDR_TRAP_S
 
 /* Return the RME version, zero if not supported. */
 CREATE_FEATURE_FUNCS(feat_rme, id_aa64pfr0_el1, ID_AA64PFR0_FEAT_RME_SHIFT,
-		    ID_AA64PFR0_FEAT_RME_MASK, 1U, ENABLE_RME)
+		    ID_AA64PFR0_FEAT_RME_MASK, 1U, ENABLE_FEAT_RME)
 
 /* FEAT_SB: Speculation barrier instruction */
 CREATE_FEATURE_PRESENT(feat_sb, id_aa64isar1_el1, ID_AA64ISAR1_SB_SHIFT,

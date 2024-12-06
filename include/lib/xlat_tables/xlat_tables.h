@@ -73,7 +73,7 @@
 #define MT_RO_DATA		(MT_MEMORY | MT_RO | MT_EXECUTE_NEVER)
 
 /* Memory type for EL3 regions */
-#if ENABLE_RME
+#if ENABLE_FEAT_RME
 #error FEAT_RME requires version 2 of the Translation Tables Library
 #else
 #define EL3_PAS			MT_SECURE

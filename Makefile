@@ -602,6 +602,7 @@ endif #(SUPPORT_STACK_MEMTAG)
 ################################################################################
 # FEAT_RME
 ifeq (${ENABLE_RME},1)
+	ENABLE_FEAT_RME = 1
 	# RME requires AARCH64
 	ifneq (${ARCH},aarch64)
                 $(error ENABLE_RME requires AArch64)
@@ -619,7 +620,7 @@ endif #(FEAT_RME)
 ################################################################################
 # Include rmmd Makefile if RME is enabled
 ################################################################################
-ifneq (${ENABLE_RME},0)
+ifeq (${ENABLE_RME},1)
 	ifneq (${ARCH},aarch64)
                 $(error ENABLE_RME requires AArch64)
 	endif
@@ -1195,6 +1196,7 @@ $(eval $(call assert_booleans,\
 	ENABLE_SME_FOR_SWD \
 	ENABLE_SVE_FOR_SWD \
 	ENABLE_FEAT_RAS	\
+	ENABLE_RME \
 	FFH_SUPPORT	\
 	ERROR_DEPRECATED \
 	FAULT_INJECTION_SUPPORT \
@@ -1310,7 +1312,7 @@ $(eval $(call assert_numerics,\
 	ENABLE_FEAT_GCS \
 	ENABLE_FEAT_VHE \
 	ENABLE_FEAT_MPAM \
-	ENABLE_RME \
+	ENABLE_FEAT_RME \
 	ENABLE_SPE_FOR_NS \
 	ENABLE_SYS_REG_TRACE_FOR_NS \
 	ENABLE_SME_FOR_NS \
@@ -1369,6 +1371,7 @@ $(eval $(call add_defines,\
 	ENABLE_PIE \
 	ENABLE_PMF \
 	ENABLE_PSCI_STAT \
+	ENABLE_FEAT_RME \
 	ENABLE_RME \
 	RMMD_ENABLE_EL3_TOKEN_SIGN \
 	ENABLE_RUNTIME_INSTRUMENTATION \

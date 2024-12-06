@@ -59,13 +59,18 @@ uint32_t xlat_arch_get_pas(uint32_t attr)
 	uint32_t pas = MT_PAS(attr);
 
 	switch (pas) {
-#if ENABLE_RME
+	case MT_ROOT:
+		if (is_feat_rme_supported()) {
+			/* TTD.NSE = 1 and TTD.NS = 0 for Root PAS */
+			return LOWER_ATTRS(EL3_S1_NSE);
+		} else {
+			/* TTD.NSE = 0 and TTD.NS = 0 for secure PAS */
+			return 0U;
+		}
+#if ENABLE_FEAT_RME
 	/* TTD.NSE = 1 and TTD.NS = 1 for Realm PAS */
 	case MT_REALM:
 		return LOWER_ATTRS(EL3_S1_NSE | NS);
-	/* TTD.NSE = 1 and TTD.NS = 0 for Root PAS */
-	case MT_ROOT:
-		return LOWER_ATTRS(EL3_S1_NSE);
 #endif
 	case MT_NS:
 		return LOWER_ATTRS(NS);

@@ -97,7 +97,6 @@ static void xlat_desc_print(const xlat_ctx_t *ctx, uint64_t desc)
 			  ? "-USER" : "-PRIV");
 	}
 
-#if ENABLE_RME
 	switch (desc & LOWER_ATTRS(EL3_S1_NSE | NS)) {
 	case 0ULL:
 		printf("-S");
@@ -105,14 +104,13 @@ static void xlat_desc_print(const xlat_ctx_t *ctx, uint64_t desc)
 	case LOWER_ATTRS(NS):
 		printf("-NS");
 		break;
+#if ENABLE_FEAT_RME
 	case LOWER_ATTRS(EL3_S1_NSE):
 		printf("-RT");
 		break;
 	default: /* LOWER_ATTRS(EL3_S1_NSE | NS) */
 		printf("-RL");
 	}
-#else
-	printf(((LOWER_ATTRS(NS) & desc) != 0ULL) ? "-NS" : "-S");
 #endif
 
 #ifdef __aarch64__
@@ -422,7 +420,7 @@ static int xlat_get_mem_attributes_internal(const xlat_ctx_t *ctx,
 
 	uint64_t ns_bit = (desc >> NS_SHIFT) & 1ULL;
 
-#if ENABLE_RME
+#if ENABLE_FEAT_RME
 	uint64_t nse_bit = (desc >> NSE_SHIFT) & 1ULL;
 	uint32_t sec_state = (uint32_t)(ns_bit | (nse_bit << 1ULL));
 
@@ -466,13 +464,13 @@ static int xlat_get_mem_attributes_internal(const xlat_ctx_t *ctx,
 		assert(false);
 		break;
 	}
-#else /* !ENABLE_RME */
+#else /* !ENABLE_FEAT_RME */
 	if (ns_bit == 1ULL) {
 		*attributes |= MT_NS;
 	} else {
 		*attributes |= MT_SECURE;
 	}
-#endif /* ENABLE_RME */
+#endif /* ENABLE_FEAT_RME */
 
 	uint64_t xn_mask = xlat_arch_regime_get_xn_desc(ctx->xlat_regime);
 
