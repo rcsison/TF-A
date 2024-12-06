@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff9c850_7906ee7a",
+        "filename": "include/common/bl_common.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-06T08:34:06Z",
+      "side": 1,
+      "message": "I\u0027ve made the comment in another patch stack. We should avoid new typedefs in header files: https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#avoid-anonymous-typedefs-of-structs-enums-in-headers",
+      "revId": "fe3d20748f1b75e958492bab6fadd348466fe820",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
