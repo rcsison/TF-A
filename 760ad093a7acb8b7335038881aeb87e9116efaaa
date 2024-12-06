@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf39e9c_68dbb790",
+        "filename": "tools/tlc/tlc/tl.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000467
+      },
+      "writtenOn": "2024-12-06T15:30:44Z",
+      "side": 1,
+      "message": "SHould these be the same?",
+      "range": {
+        "startLine": 223,
+        "startChar": 43,
+        "endLine": 224,
+        "endChar": 1
+      },
+      "revId": "760ad093a7acb8b7335038881aeb87e9116efaaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
