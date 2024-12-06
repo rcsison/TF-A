@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2265db61_853bbd11",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-06T15:40:35Z",
+      "side": 1,
+      "message": "I didn’t fully understand the purpose of initializing RSE communication in the BL31 runtime and why it must depend on TRUSTED_BOARD_BOOT\u003d1. \nSince TRUSTED_BOARD_BOOT and MEASURED_BOOT are mutually exclusive, if only MEASURED_BOOT is enabled, the TC_WITH_RSE_COMMS flag remains set to 0, which doesn’t seem ideal to me.\n\nCan\u0027t you enable RSE communication unconditionally for FVP platform? Why it must be guarded under some flag?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "f9617e6912a56751d22cf26e2533899092d32787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
