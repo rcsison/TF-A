@@ -16,6 +16,23 @@
       "message": "CI ran on higher patch",
       "revId": "23a4aea1700d4a8ed6f8a1d6d1c27fde2ad06d5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10ecbbe_f9b40d00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2024-12-09T23:19:22Z",
+      "side": 1,
+      "message": "Just curious but does the model team acknowledge this bug but not fix it? \n\nWhy are we applying a fix for fvp model in common cpu library? Should we move this to platform code or do you expect this to be an issue in every platform that has Travis/Gelas core.",
+      "revId": "23a4aea1700d4a8ed6f8a1d6d1c27fde2ad06d5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
