@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <assert.h>
 #include <cdefs.h>
 
 #include <arch.h>
@@ -13,8 +14,41 @@
 #include <common/debug.h>
 #include <drivers/arm/gicv5.h>
 
+static void irs_enable(const struct gicv5_irs *config)
+{
+	uint32_t spi_base, spi_range;
+	uintptr_t base_addr = config->el3_config_frame;
+
+	spi_base  = EXTRACT(IRS_IDR7_SPI_BASE, read_IRS_IDR7(base_addr));
+	spi_range = EXTRACT(IRS_IDR6_SPI_IRS_RANGE, read_IRS_IDR6(base_addr));
+
+	if (spi_range == 0) {
+		assert(config->num_spis == 0);
+	}
+
+	for (uint32_t i = 0; i < config->num_spis; i++) {
+		assert((config->spis[i].id >= spi_base) &&
+		       (config->spis[i].id <= spi_base + spi_range));
+
+		write_IRS_SPI_SELR(base_addr, config->spis[i].id);
+		WAIT_FOR_VIDLE(base_addr, IRS_SPI_STATUSR);
+
+		write_IRS_SPI_DOMAINR(base_addr, config->spis[i].domain);
+		WAIT_FOR_VIDLE(base_addr, IRS_SPI_STATUSR);
+
+		/* don't (can't) configure TM of wires for other domains */
+		if (config->spis[i].domain == INTDMN_EL3) {
+			write_IRS_SPI_CFGR(base_addr, config->spis[i].tm);
+			WAIT_FOR_VIDLE(base_addr, IRS_SPI_STATUSR);
+		}
+	}
+}
+
 void __init gicv5_driver_init(void)
 {
+	for (size_t i = 0; i < plat_gicv5_driver_data.num_irss; i++) {
+		irs_enable(&plat_gicv5_driver_data.irss[i]);
+	}
 }
 
 /*
