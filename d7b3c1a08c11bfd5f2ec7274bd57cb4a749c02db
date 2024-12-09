@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6afdb66_3b871dc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000793
+      },
+      "writtenOn": "2024-12-09T11:27:06Z",
+      "side": 1,
+      "message": "isn\u0027t this other way around? StMM manifest is using GUID, and you are changing it to UUID",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "d7b3c1a08c11bfd5f2ec7274bd57cb4a749c02db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
