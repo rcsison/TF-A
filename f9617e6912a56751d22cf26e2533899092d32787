@@ -22,6 +22,30 @@
       },
       "revId": "f9617e6912a56751d22cf26e2533899092d32787",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18420684_6f2a0b48",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-09T12:47:17Z",
+      "side": 1,
+      "message": "Leo is currently testing it. Will update this when that is done.",
+      "parentUuid": "2265db61_853bbd11",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "f9617e6912a56751d22cf26e2533899092d32787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
