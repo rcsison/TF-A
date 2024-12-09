@@ -39,6 +39,30 @@
       },
       "revId": "ca6e56951b28b2e7af603542daba33c98a8bce87",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8064f1_448f6c3e",
+        "filename": "docs/design/auth-framework.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-09T14:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec236028_b56a8504",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 68
+      },
+      "revId": "ca6e56951b28b2e7af603542daba33c98a8bce87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
