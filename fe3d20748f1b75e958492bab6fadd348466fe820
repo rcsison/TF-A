@@ -16,6 +16,24 @@
       "message": "I\u0027ve made the comment in another patch stack. We should avoid new typedefs in header files: https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#avoid-anonymous-typedefs-of-structs-enums-in-headers",
       "revId": "fe3d20748f1b75e958492bab6fadd348466fe820",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed35f56_e8d10a0e",
+        "filename": "include/common/bl_common.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-09T13:58:56Z",
+      "side": 1,
+      "message": "Hi Yann,\n\nThanks for highlighting this. I didn\u0027t know it was a policy we had, so will certainly keep it mind for future changes. I\u0027ve converted the declaration following guidance on the linked page.\n\nThanks,\nHarrison",
+      "parentUuid": "cff9c850_7906ee7a",
+      "revId": "fe3d20748f1b75e958492bab6fadd348466fe820",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
