@@ -1,0 +1,12 @@
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Maintainer-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Code-Review+1: Gatien Chevallier
+Code-Owner-Review+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Code-Review+1: Robin van der Gracht <robin@protonic.nl>
+Allow-CI+2: Yann Gautier <yann.gautier@st.com>
+Submitted-by: Manish V Badarkhe <manish.badarkhe@arm.com>
+Submitted-at: Mon, 09 Dec 2024 11:40:48 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33419
+Comments-Total: 12
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
