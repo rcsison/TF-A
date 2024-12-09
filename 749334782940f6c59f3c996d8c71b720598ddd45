@@ -22,6 +22,30 @@
       },
       "revId": "749334782940f6c59f3c996d8c71b720598ddd45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5422664_33211690",
+        "filename": "plat/arm/board/fvp/include/fvp_pas_def.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-12-09T16:52:03Z",
+      "side": 1,
+      "message": "Hmm , yes, think this is for the sake of other Arm platforms which may copy code from FVP, but this is not essential for FVP. I am in 2 minds about this. we could get rid of the and say the ARM_PAS_EL3_DRAM includes GPT and EL3 specific data.",
+      "parentUuid": "6de336c9_87a89539",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "749334782940f6c59f3c996d8c71b720598ddd45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
