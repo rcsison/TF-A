@@ -52,6 +52,24 @@
       "parentUuid": "e9f6eb76_7a8c628c",
       "revId": "623758a28abf6a612e3545ccf2a5a3f473556b74",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a8b09e_5342094f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-09T08:28:22Z",
+      "side": 1,
+      "message": "In that case, please add this platform for build compilation and Coverity. Refer to the patch [here] for reference.\n\n\n[here]: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/32913",
+      "parentUuid": "4f40d3dc_fa63c0d1",
+      "revId": "623758a28abf6a612e3545ccf2a5a3f473556b74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
