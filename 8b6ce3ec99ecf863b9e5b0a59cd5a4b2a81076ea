@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354b2c7b_447d5bef",
+        "filename": "include/plat/arm/common/plat_arm.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-12-09T16:43:53Z",
+      "side": 1,
+      "message": "always write this info regardless for Bit lock Block",
+      "range": {
+        "startLine": 337,
+        "startChar": 16,
+        "endLine": 337,
+        "endChar": 40
+      },
+      "revId": "8b6ce3ec99ecf863b9e5b0a59cd5a4b2a81076ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d76b13f_85c16b6f",
+        "filename": "plat/arm/board/fvp/fdts/fvp_soc_fw_config.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-12-09T16:43:53Z",
+      "side": 1,
+      "message": "remove.",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "8b6ce3ec99ecf863b9e5b0a59cd5a4b2a81076ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8fcb2c_955b193b",
+        "filename": "plat/arm/board/fvp/fvp_bl2_setup.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-12-09T16:43:53Z",
+      "side": 1,
+      "message": "remove.",
+      "range": {
+        "startLine": 160,
+        "startChar": 16,
+        "endLine": 160,
+        "endChar": 40
+      },
+      "revId": "8b6ce3ec99ecf863b9e5b0a59cd5a4b2a81076ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
