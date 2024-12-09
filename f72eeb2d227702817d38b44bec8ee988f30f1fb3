@@ -87,6 +87,23 @@
       "message": "Manually verified on RD1-AE platform.",
       "revId": "f72eeb2d227702817d38b44bec8ee988f30f1fb3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873c760d_3b0eb707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-09T11:11:53Z",
+      "side": 1,
+      "message": "Marking V+1 as patch author stated \u0027Manually verified on RD1-AE platform.\u0027",
+      "revId": "f72eeb2d227702817d38b44bec8ee988f30f1fb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
