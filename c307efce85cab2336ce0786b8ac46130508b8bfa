@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae83913_d9563276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-12-09T16:25:24Z",
+      "side": 1,
+      "message": "Triggered tf-a-main at https://ci.trustedfirmware.org/job/tf-a-main/1455/\nTriggered tf-a-coverity at https://ci.trustedfirmware.org/job/tf-a-coverity/1231/",
+      "revId": "c307efce85cab2336ce0786b8ac46130508b8bfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
