@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b122b45c_51597608",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_setup.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-09T16:10:27Z",
+      "side": 1,
+      "message": "Creating multiple init functions at various places seems confusing to me, especially since we already have ``bl2_plat_mboot_init``. I understand the intent behind creating this new function, but handling all the initialization within ``bl2_plat_mboot_init`` feels more logical to me.\n\nCan’t we retrieve the Event Log address and size information directly inside ``bl2_plat_mboot_init`` by calling a dedicated function to gather the Event Log base and size? (This might involve stashing the Event Log base and size during the BL2 setup and introducing a helper function to access these values.)\n\nThe helper function should follow the rpi3_* naming convention, such as ``rpi3_mboot_event_log_info`` or something similar.",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "a9812e0a4aa1175e29938620008dbf740695e841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
