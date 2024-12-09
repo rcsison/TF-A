@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d64a7a_8818610a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-09T07:50:55Z",
+      "side": 1,
+      "message": "If the intent is to \u0027avoid any confusion\u0027, why not doing the same with cpu_off?",
+      "range": {
+        "startLine": 15,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 47
+      },
+      "revId": "f72eeb2d227702817d38b44bec8ee988f30f1fb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd0dd765_de27696d",
