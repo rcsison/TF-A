@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5db971_f6c26bc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-09T12:10:32Z",
+      "side": 1,
+      "message": "Overriding Verified+1 vote, as the only point was because of a new file that is always compiled.",
+      "revId": "acb09373baa1f951b68168e044ddf94d299ef44f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
