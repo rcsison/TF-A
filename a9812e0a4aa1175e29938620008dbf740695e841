@@ -46,6 +46,30 @@
       },
       "revId": "a9812e0a4aa1175e29938620008dbf740695e841",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23aafc8b_2026eeb2",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_setup.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-09T17:01:31Z",
+      "side": 1,
+      "message": "correcting my previous question: \"suggest creating a helper function in bl2 setup that consumes the stashed data, and then the use of the helper function throughout bl2 mboot?\"",
+      "parentUuid": "7c2706d4_b25d77cd",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "a9812e0a4aa1175e29938620008dbf740695e841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
