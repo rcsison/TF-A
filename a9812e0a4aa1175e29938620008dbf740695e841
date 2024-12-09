@@ -70,6 +70,30 @@
       },
       "revId": "a9812e0a4aa1175e29938620008dbf740695e841",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4874e3_e65bb1cc",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_setup.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-09T17:46:36Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right! \nMay be you can save this info via static global variables in ``rpi3_bl2_mboot.c`` file after calling this helper first time and then use it in all other functions, it is up-to you.",
+      "parentUuid": "23aafc8b_2026eeb2",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "a9812e0a4aa1175e29938620008dbf740695e841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
