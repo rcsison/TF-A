@@ -34,6 +34,24 @@
       "parentUuid": "2577cf9c_53d0ff30",
       "revId": "44b4849e8ecaf9236696921b7cc0a0c48039be0b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8046f8a4_1817ab0e",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-12-09T16:38:50Z",
+      "side": 1,
+      "message": "this is resovled",
+      "parentUuid": "4e7fceff_88f19a6b",
+      "revId": "44b4849e8ecaf9236696921b7cc0a0c48039be0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
