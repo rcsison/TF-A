@@ -22,6 +22,30 @@
       },
       "revId": "760ad093a7acb8b7335038881aeb87e9116efaaa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13623dc_11fdf0f3",
+        "filename": "tools/tlc/tlc/tl.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-10T10:11:23Z",
+      "side": 1,
+      "message": "Yes, this is the same as:\n\n    if not data_align:\n        data_align \u003d self.alignment\n    else:\n        data_align \u003d data_align\n\nWould it be clearer to express it like that? Open to suggestions.",
+      "parentUuid": "baf39e9c_68dbb790",
+      "range": {
+        "startLine": 223,
+        "startChar": 43,
+        "endLine": 224,
+        "endChar": 1
+      },
+      "revId": "760ad093a7acb8b7335038881aeb87e9116efaaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
