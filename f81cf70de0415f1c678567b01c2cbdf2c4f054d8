@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8499c867_30ea8712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-10T10:54:36Z",
+      "side": 1,
+      "message": "Same patch as this one: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33176. And with another correction proposition there: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33175",
+      "revId": "f81cf70de0415f1c678567b01c2cbdf2c4f054d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
