@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea08ca8_544d5237",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-10T07:33:25Z",
+      "side": 1,
+      "message": "insert one tab for indentation",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26d9131_50fd6e05",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-10T07:33:25Z",
+      "side": 1,
+      "message": "align with first param",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 6
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64b203f_ee4c9bfe",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-10T07:33:25Z",
+      "side": 1,
+      "message": "Just use uint32_t then you don\u0027t need the data type conversion.\n```\nuint32_t base \u003d 0;\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 11
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7b5020_51b92ceb",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-10T07:33:25Z",
+      "side": 1,
+      "message": "use `mmio_setbits_32` and `mmio_clrbits_32`",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 74
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db875f54_cf558d3c",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-10T07:33:25Z",
+      "side": 1,
+      "message": "unused var",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fce3ad8_6b1bf074",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-10T07:33:25Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed.",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 26
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
