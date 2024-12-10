@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8ba1b1_087a44ee",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "824b140e_1d10adf5",
+      "range": {
+        "startLine": 564,
+        "startChar": 8,
+        "endLine": 564,
+        "endChar": 33
+      },
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd6c3737_f1b5149e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-09T16:38:50Z",
       "side": 1,
       "message": "remove L1 from bit lock.",
+      "range": {
+        "startLine": 581,
+        "startChar": 34,
+        "endLine": 581,
+        "endChar": 36
+      },
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c45350_d625753a",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd6c3737_f1b5149e",
       "range": {
         "startLine": 581,
         "startChar": 34,
@@ -93,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4e0d00_43544e87",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e7b016b_94689cad",
+      "range": {
+        "startLine": 583,
+        "startChar": 8,
+        "endLine": 583,
+        "endChar": 23
+      },
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f090c282_8d47b24b",
@@ -106,6 +178,30 @@
       "writtenOn": "2024-12-09T16:38:50Z",
       "side": 1,
       "message": "\"Total space reserved in SRAM for GPT, including L0 and Bit locks.\"",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 26
+      },
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b4a912_e0afe8d9",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f090c282_8d47b24b",
       "range": {
         "startLine": 590,
         "startChar": 0,
@@ -139,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfae772_73aae323",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a07bca04_2c09946b",
+      "range": {
+        "startLine": 591,
+        "startChar": 8,
+        "endLine": 591,
+        "endChar": 24
+      },
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9052d4fa_568d6c4a",
@@ -152,6 +272,30 @@
       "writtenOn": "2024-12-09T16:38:50Z",
       "side": 1,
       "message": "Hmm, I see why this is done this way, but it makes the API more complicated to use. I would rather have a clean API and fixup platforms.\n\nThe check below should be l0_mem_size \u003c GPT_L0_TABLE_SIZE(gpt_config.t) I think.",
+      "range": {
+        "startLine": 533,
+        "startChar": 4,
+        "endLine": 534,
+        "endChar": 48
+      },
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90617cff_aaacca76",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9052d4fa_568d6c4a",
       "range": {
         "startLine": 533,
         "startChar": 4,
@@ -221,6 +365,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7057c492_73fe06f9",
+        "filename": "lib/gpt_rme/gpt_rme.mk",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "To get rid of filtering values 0...512 \u0026 make it possible to use values above 512.",
+      "parentUuid": "841733ae_20b335a3",
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "925e4c82_cdc08810",
         "filename": "plat/arm/board/fvp/include/platform_def.h",
         "patchSetId": 15
@@ -244,6 +406,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb5a5196_a17cbeb8",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "ARM_GPT_SRAM_SIZE",
+      "parentUuid": "925e4c82_cdc08810",
+      "range": {
+        "startLine": 274,
+        "startChar": 6,
+        "endLine": 274,
+        "endChar": 19
+      },
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84a48d93_809de82f",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 15
@@ -255,6 +441,24 @@
       "writtenOn": "2024-12-09T16:38:50Z",
       "side": 1,
       "message": "only have this case, remove the #else.",
+      "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ba8fc5_50fa9646",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T14:09:03Z",
+      "side": 1,
+      "message": "ACK. It is removed in the later patch",
+      "parentUuid": "84a48d93_809de82f",
       "revId": "f20c4653b31433a7b9e78202cf0afeb69a07ac02",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
