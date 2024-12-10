@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee343a6_d0df2b57",
+        "filename": "include/plat/arm/common/plat_arm.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T17:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "354b2c7b_447d5bef",
+      "range": {
+        "startLine": 337,
+        "startChar": 16,
+        "endLine": 337,
+        "endChar": 40
+      },
+      "revId": "8b6ce3ec99ecf863b9e5b0a59cd5a4b2a81076ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d76b13f_85c16b6f",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-12-09T16:43:53Z",
       "side": 1,
       "message": "remove.",
+      "range": {
+        "startLine": 160,
+        "startChar": 16,
+        "endLine": 160,
+        "endChar": 40
+      },
+      "revId": "8b6ce3ec99ecf863b9e5b0a59cd5a4b2a81076ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3feaa3c_e7877fe0",
+        "filename": "plat/arm/board/fvp/fvp_bl2_setup.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T17:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8fcb2c_955b193b",
       "range": {
         "startLine": 160,
         "startChar": 16,
