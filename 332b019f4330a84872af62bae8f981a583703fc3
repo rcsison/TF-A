@@ -16,6 +16,24 @@
       "message": "IMHO TF-A repository is not the right place for this file.\n\n- The content might be SPMC specific.\n- The content may depend on StMM version.\n\nEach dependency (StMM version, SPMC) may require dependency specific build flow. E.g. if using the C preprocessor for adding compile time configuration support, may need specific include paths and macro definitions. Pushing the SP manifest build to TF-A creates an indirect dependency between 3rd party components (e.g. between two SPMCs).\nDifferent dependencies may use diverging tooling (e.g. using CMake for compile time configuration vs using the C preprocessor). \n\nIMHO the best is to keep this file in the integration system as that is the place where all dependencies are known.",
       "revId": "332b019f4330a84872af62bae8f981a583703fc3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68481289_d059d254",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_manifest.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-12-10T16:16:30Z",
+      "side": 1,
+      "message": "But rdn2 platform already includes StandaloneMm\u0027s manifest as a example.\n(See ./plat/arm/board/neoverse_rd/platform/rdn2/fdts/rdn2_stmm_sel0_manitfest.dts)\n\nand consider people who want to use StandaloneMm with tf-a, IMHO, there is no more proper repositroy for this manifest than tf-a because anyway the user who uses this manifest file is tf-a. and I don\u0027t think this manifest file affected by StandaloneMm version.\n\nAlso, IMHO, In that view, I think other manifest files already exists (i.e) fvp_spmc_optee_sp_manifest.dts seems located in proper place.....",
+      "parentUuid": "fd32fe81_5d833a5e",
+      "revId": "332b019f4330a84872af62bae8f981a583703fc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
