@@ -71,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "328c28a1_ef87bfd4",
+        "filename": "plat/arm/board/fvp/fdts/fvp_soc_fw_config.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2024-12-10T17:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d76b13f_85c16b6f",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "8b6ce3ec99ecf863b9e5b0a59cd5a4b2a81076ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc8fcb2c_955b193b",
