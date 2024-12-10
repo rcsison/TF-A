@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e20bb4_5d4f3ae4",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-10T17:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd565bba_0eeff8bb",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "f9617e6912a56751d22cf26e2533899092d32787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a56b4c41_6b83d1e1",
@@ -85,6 +109,24 @@
       "writtenOn": "2024-12-10T17:22:13Z",
       "side": 1,
       "message": "Remove this line.",
+      "revId": "f9617e6912a56751d22cf26e2533899092d32787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2b2283_c19ae30b",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-10T17:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a56b4c41_6b83d1e1",
       "revId": "f9617e6912a56751d22cf26e2533899092d32787",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -106,6 +148,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf07b18a_2f9d54fe",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-10T17:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e213b0a_d8053649",
+      "revId": "f9617e6912a56751d22cf26e2533899092d32787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62d8be67_ad38d061",
@@ -123,6 +183,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c738699_336df7c1",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-10T17:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d8be67_ad38d061",
+      "revId": "f9617e6912a56751d22cf26e2533899092d32787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf6057d_a2ffdf1a",
@@ -136,6 +214,24 @@
       "writtenOn": "2024-12-10T17:22:13Z",
       "side": 1,
       "message": "This line is not needed.  Remove it.",
+      "revId": "f9617e6912a56751d22cf26e2533899092d32787",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5f337a_00f46f32",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-10T17:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf6057d_a2ffdf1a",
       "revId": "f9617e6912a56751d22cf26e2533899092d32787",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
