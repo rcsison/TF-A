@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ec41d69_03f574a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-10T17:44:55Z",
+      "side": 1,
+      "message": "i actually discovered that these are not sufficient workarounds to what I was considering. I\u0027ve added two more patches under and a couple of the cosmetic changes are at the top patch now. Please have another look",
+      "parentUuid": "284e59ee_02e3d79f",
+      "revId": "2fdb9fde8d5f7e411aee4ef0c7100513ed73215f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "761cec43_1435676f",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 6
