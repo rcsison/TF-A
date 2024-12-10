@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83038b5a_dc817f65",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-12-10T17:33:25Z",
+      "side": 1,
+      "message": "Remove this checking.",
+      "revId": "ef0e6b2a5825130f080ca0d42ec5aa3a2d6af396",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a046841b_25ab22ec",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-12-10T17:33:25Z",
+      "side": 1,
+      "message": "Remove the checking.",
+      "revId": "ef0e6b2a5825130f080ca0d42ec5aa3a2d6af396",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
