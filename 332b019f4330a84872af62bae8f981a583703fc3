@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd32fe81_5d833a5e",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_manifest.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2024-12-10T16:03:42Z",
+      "side": 1,
+      "message": "IMHO TF-A repository is not the right place for this file.\n\n- The content might be SPMC specific.\n- The content may depend on StMM version.\n\nEach dependency (StMM version, SPMC) may require dependency specific build flow. E.g. if using the C preprocessor for adding compile time configuration support, may need specific include paths and macro definitions. Pushing the SP manifest build to TF-A creates an indirect dependency between 3rd party components (e.g. between two SPMCs).\nDifferent dependencies may use diverging tooling (e.g. using CMake for compile time configuration vs using the C preprocessor). \n\nIMHO the best is to keep this file in the integration system as that is the place where all dependencies are known.",
+      "revId": "332b019f4330a84872af62bae8f981a583703fc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
