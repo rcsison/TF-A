@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -188,6 +188,14 @@ static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_inf
 		 * SCTLR2_ELx registers.
 		 */
 		scr_el3 |= SCR_SCTLR2En_BIT;
+	}
+
+	if (is_feat_fgt2_supported()) {
+		fgt2_enable()
+	}
+
+	if (is_feat_debugv8p9_supported()) {
+		debugv8p9_extended_bp_wp_enable(ctx);
 	}
 
 	write_ctx_reg(state, CTX_SCR_EL3, scr_el3);
