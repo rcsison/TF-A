@@ -94,6 +94,30 @@
       },
       "revId": "1377e88f07d58d8ddd972e554144198fff132106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef221fb3_3b6b1ce7",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-10T09:37:10Z",
+      "side": 1,
+      "message": "Yes, I believe we should gradually start exploring the idea of moving this information via Firmware Hand-off.FYI, some configurations in TB_FW_CONFIG are  presented in the form of device tree. For example, the CoT, while others are more like structural information. I think it’s feasible to pass the CoT entirely through a DT tag.\n\nThat said, I don’t want to block this patch. I’m just checking if there’s anything already in place or under discussion for this.\n\n\u003e For instance, iirc for io policies the UUIDs are ignored for the most part by the image loader, which uses the numeric ID\u0027s instead, right?\n\nUUIDs are being used to extract information from the FIP, so they are not being ignored.\n\nHowever, most platforms provide IO information statically. We did experiment with passing this information through the Device Tree, but it’s not actively used. This functionality is guarded under ARM_IO_IN_DTB, which is currently not enabled for any platform. IMO, it’s fine not to include this immediately for Firmware Hand-off.",
+      "parentUuid": "0032a422_389e67bf",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 42
+      },
+      "revId": "1377e88f07d58d8ddd972e554144198fff132106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
