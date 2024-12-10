@@ -52,6 +52,24 @@
       "parentUuid": "68481289_d059d254",
       "revId": "332b019f4330a84872af62bae8f981a583703fc3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad482c58_1f6bd49d",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_manifest.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2024-12-10T18:15:15Z",
+      "side": 1,
+      "message": "\u003e Same for the StMM SP manifest files. If StMM SP is an S-EL3 SPMC test component, then yes, the StMM SP manifest files might be at the right place in this repo.\n\nIf this true, But IIRC, MSFT seems use this manifest file at S-EL3 SPMC as not a test component but using with SPMC_AT_EL3\n\nBecuase this file is too, It could be only used for S-EL3 SPMC enviroments and it could be use test. and I don\u0027t expect it could be used in other platform\n(i.e) with hafnium, andn optee. and in case of optee, this file never used.\n\nSo I think it it right place because this file can be used only in SPMC_AT_EL3.\n\nThanks.",
+      "parentUuid": "77f16cd8_7633d186",
+      "revId": "332b019f4330a84872af62bae8f981a583703fc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
