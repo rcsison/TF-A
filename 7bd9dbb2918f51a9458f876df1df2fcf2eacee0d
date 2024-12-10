@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c80a94d5_a5dee5e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-10T07:39:28Z",
+      "side": 1,
+      "message": "power-on",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "7bd9dbb2918f51a9458f876df1df2fcf2eacee0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33fcd66c_b33bb87a",
         "filename": "plat/mediatek/drivers/apusys/apusys.c",
         "patchSetId": 1
