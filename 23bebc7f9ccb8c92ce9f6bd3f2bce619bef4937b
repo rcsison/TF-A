@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee9e799_c94c2149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2024-12-10T09:04:50Z",
+      "side": 1,
+      "message": "Hi @Olivier \u0026 @Madhukar,\n\nThe CI jobs failed because a new file was introduced. It needs the maintainer\u0027s approval to be included in Coverity scans. Could you please help?\n\n```\n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\nNew source files have been identified in your patch..\nplat/nxp/s32/s32g274ardb2/s32cc_bl_common.c\n```\n\nRegards,\nGhennadi",
+      "revId": "23bebc7f9ccb8c92ce9f6bd3f2bce619bef4937b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
