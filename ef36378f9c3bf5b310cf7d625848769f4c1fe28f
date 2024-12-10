@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afc0281_cf708a25",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 19
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-10T17:43:21Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better with:\n`PLAT_BL_COMMON_SOURCES\t:\u003d\t${RSE_COMMS_SOURCES}`",
+      "revId": "ef36378f9c3bf5b310cf7d625848769f4c1fe28f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
