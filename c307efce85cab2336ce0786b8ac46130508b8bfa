@@ -33,6 +33,24 @@
       "message": "Troggered tf-a-main at https://ci.trustedfirmware.org/job/tf-a-main/1455/\nTriggered tf-a-coverity at https://ci.trustedfirmware.org/job/tf-a-coverity/1231/",
       "revId": "c307efce85cab2336ce0786b8ac46130508b8bfa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc28e2b0_cbd987b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-10T14:18:18Z",
+      "side": 1,
+      "message": "I\u0027m seeing a few failure in tf-a-main and coverity. Can you please have a look at it? Thanks!",
+      "parentUuid": "734377eb_3edbe145",
+      "revId": "c307efce85cab2336ce0786b8ac46130508b8bfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
