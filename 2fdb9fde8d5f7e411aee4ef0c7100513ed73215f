@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "284e59ee_02e3d79f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-10T15:44:36Z",
+      "side": 1,
+      "message": "Hi Boyan,\nTo continue on Harrison\u0027s request, I\u0027d say the split can really help if one part of the patch is required for a erratum correction in the LTS branch. We\u0027ve struggled recently to merge this patch in LTS branches to disable TRBE: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31734.\nAs the patch was mixing new features, reworks and fix, the original patch had to be reworked, to avoid fetching too many dependencies.\nSo it would help LTS releases (if one day we need one part of your patch) to split it.\nI would say:\n- 1 patch for macros updates (include/arch/aarch64/arch.h \u0026 lib/extensions/brbe/brbe.c files)\n- 1 for include/arch/aarch64/arch_features.h to create the is_feat_rng_trap_supported() helper\nFor the rest, I\u0027m not sure, maybe that could remain in this patch",
+      "parentUuid": "1953c118_f0b87c90",
+      "revId": "2fdb9fde8d5f7e411aee4ef0c7100513ed73215f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "761cec43_1435676f",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 6
