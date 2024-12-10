@@ -46,6 +46,30 @@
       },
       "revId": "760ad093a7acb8b7335038881aeb87e9116efaaa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1b292f_d1aa5e52",
+        "filename": "tools/tlc/tlc/tl.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000467
+      },
+      "writtenOn": "2024-12-10T17:24:50Z",
+      "side": 1,
+      "message": "That\u0027s fine, I\u0027m sure it would be clear to someone more familiar with the syntax",
+      "parentUuid": "e13623dc_11fdf0f3",
+      "range": {
+        "startLine": 223,
+        "startChar": 43,
+        "endLine": 224,
+        "endChar": 1
+      },
+      "revId": "760ad093a7acb8b7335038881aeb87e9116efaaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
