@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82049ea5_de256509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-10T15:30:26Z",
+      "side": 1,
+      "message": "Hi Manishi and Olivier,\n\nThe CI failures are irrelevant to this patch. Please review this patch.",
+      "revId": "3e43d1d317fa0f4ba6fdfc95583b8e313333769d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
