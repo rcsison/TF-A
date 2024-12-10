@@ -34,6 +34,24 @@
       "parentUuid": "fd32fe81_5d833a5e",
       "revId": "332b019f4330a84872af62bae8f981a583703fc3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f16cd8_7633d186",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_manifest.dts",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2024-12-10T18:07:26Z",
+      "side": 1,
+      "message": "As I see it, TF-A implements an \"end-to-end\" build flow for testing and demonstration purposes. This build flow needs metadata files, and all this is stored in the TF-A repo.\n\nReusing this in 3rd party components can be done, but is not right, as it creates indirect dependencies between unrelated components. E.g. if I reuse the TF-A base fvp platform files in Yocto, and I need to change the memory map, my modifications may break TF-A testing or other environments.\nMoreover the TF-A build flow and related files IMHO are not maintained with a product mindset. When changes are made, requirements of 3rd party components are not in focus, and chances are these may break.\n\nSo, when we consider if a metadata file is at the right place in the TF-A repo the best might be to look from this perspective.\n\n\u003e Also, IMHO, In that view, I think other manifest files already exists (i.e) fvp_spmc_optee_sp_manifest.dts seems located in proper place.....\n\nThis is a HF specific file. If HF is considered an SPMD test component, then this file might be at the right place.\n\nSame for the StMM SP manifest files. If StMM SP is an S-EL3 SPMC test component, then yes, the StMM SP manifest files might be at the right place in this repo.",
+      "parentUuid": "68481289_d059d254",
+      "revId": "332b019f4330a84872af62bae8f981a583703fc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
