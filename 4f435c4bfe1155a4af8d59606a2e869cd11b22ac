@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ae9cf2_585d96f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T03:51:54Z",
+      "side": 1,
+      "message": "reach 72 characters per line",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "4f435c4bfe1155a4af8d59606a2e869cd11b22ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c49bae_050ef4d2",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T03:51:54Z",
+      "side": 1,
+      "message": "\u003c....\u003e",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "4f435c4bfe1155a4af8d59606a2e869cd11b22ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bc2d57_656da4b0",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T03:51:54Z",
+      "side": 1,
+      "message": "I don\u0027t see why this is necessary.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "4f435c4bfe1155a4af8d59606a2e869cd11b22ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209d5b21_05d9bfe4",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T03:51:54Z",
+      "side": 1,
+      "message": "one line",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "4f435c4bfe1155a4af8d59606a2e869cd11b22ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96638e45_dc07bd9f",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T03:51:54Z",
+      "side": 1,
+      "message": "add `,`",
+      "range": {
+        "startLine": 47,
+        "startChar": 70,
+        "endLine": 47,
+        "endChar": 72
+      },
+      "revId": "4f435c4bfe1155a4af8d59606a2e869cd11b22ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3feacd79_c6e77f3d",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T03:51:54Z",
+      "side": 1,
+      "message": "```\nhigher_domain |\u003d (remap_domains[i] \u003c\u003c\n\t\t  ((i - SEC_CTRL_REG_DOMAIN_NUM) * REG_DOMAIN_BITS));\n```\nThe `(` in the second line aligns with `remap_domains[i]`",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "4f435c4bfe1155a4af8d59606a2e869cd11b22ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414a54a4_9094e474",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_plat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T03:51:54Z",
+      "side": 1,
+      "message": "Add `#include \u003clib/utils_def.h\u003e` for BIT(x)",
+      "revId": "4f435c4bfe1155a4af8d59606a2e869cd11b22ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
