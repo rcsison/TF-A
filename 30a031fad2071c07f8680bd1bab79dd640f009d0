@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3da158_f53a742e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2024-12-11T12:04:03Z",
+      "side": 1,
+      "message": "Addressing comments 1-by-1, thanks for the reviews. Will mark as ready to review once I have addressed all.",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91caa0dd_b3adb7ea",
@@ -14,6 +31,24 @@
       "writtenOn": "2024-11-21T13:19:41Z",
       "side": 1,
       "message": "you are adding platform support for am62l as well? separate it out as a different patch.",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1974e825_2d1c535b",
+        "filename": "plat/ti/k3/board/am62l/board.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2024-12-11T12:04:03Z",
+      "side": 1,
+      "message": "Acknowledged, done",
+      "parentUuid": "91caa0dd_b3adb7ea",
       "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -154,6 +189,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef148dc_0855469c",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2024-12-11T12:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c0e09c_2a4a38dd",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03fc3ef4_e014a123",
@@ -167,6 +220,24 @@
       "writtenOn": "2024-11-21T13:19:41Z",
       "side": 1,
       "message": "why not move this this one layer up? something like ti_rom_boot_notification",
+      "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821d01c2_92c26f12",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2024-12-11T12:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03fc3ef4_e014a123",
       "revId": "30a031fad2071c07f8680bd1bab79dd640f009d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
