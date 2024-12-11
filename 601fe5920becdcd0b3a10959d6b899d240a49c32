@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b928d193_5491cb7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:21:12Z",
+      "side": 1,
+      "message": "601fe5920::plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c:\nInclude ordering error, order should be:\n\t#include \u003ccommon/debug.h\u003e\n\t#include \u003clib/utils_def.h\u003e\n\t#include \u003cplatform_def.h\u003e\n\n\t#include \u003capusys_devapc_def.h\u003e\n\t#include \u003cmtk_mmap_pool.h\u003e\n\n006151809::plat/mediatek/drivers/apusys/mt8196/apusys_power.c:\nInclude ordering error, order should be:\n\t#include \u003cinttypes.h\u003e\n\n\t#include \u003cinclude/drivers/spmi_api.h\u003e\n\n\t#include \u003ccommon/debug.h\u003e\n\t#include \u003cdrivers/delay_timer.h\u003e\n\t#include \u003clib/mmio.h\u003e\n\t#include \u003clib/spinlock.h\u003e\n\t#include \u003clib/utils_def.h\u003e\n\t#include \u003clib/xlat_tables/xlat_tables_v2.h\u003e\n\n\t#include \"apusys_power.h\"",
+      "revId": "601fe5920becdcd0b3a10959d6b899d240a49c32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
