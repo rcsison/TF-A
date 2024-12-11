@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35808da6_83aac50f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T03:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93aba49a_de227261",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b91d01d_08a4545e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-10T07:40:30Z",
       "side": 1,
       "message": "AO (Always On)",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92db581_6afe4a00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T03:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b91d01d_08a4545e",
       "range": {
         "startLine": 10,
         "startChar": 30,
@@ -93,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0a82f9_a5ad3a97",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T03:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea08ca8_544d5237",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 32
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f26d9131_50fd6e05",
@@ -106,6 +178,30 @@
       "writtenOn": "2024-12-10T07:33:25Z",
       "side": 1,
       "message": "align with first param",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 6
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395e8d49_d4983e73",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T03:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f26d9131_50fd6e05",
       "range": {
         "startLine": 100,
         "startChar": 2,
@@ -139,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b615c32b_77f9f1ed",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T03:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64b203f_ee4c9bfe",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 11
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7b5020_51b92ceb",
@@ -152,6 +272,30 @@
       "writtenOn": "2024-12-10T07:33:25Z",
       "side": 1,
       "message": "use `mmio_setbits_32` and `mmio_clrbits_32`",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 74
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff781953_501d5d0f",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T03:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7b5020_51b92ceb",
       "range": {
         "startLine": 131,
         "startChar": 2,
@@ -185,6 +329,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f707a6f7_8c40b6af",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T03:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db875f54_cf558d3c",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fce3ad8_6b1bf074",
@@ -198,6 +366,30 @@
       "writtenOn": "2024-12-10T07:33:25Z",
       "side": 1,
       "message": "I don\u0027t think this is needed.",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 26
+      },
+      "revId": "d76541a2eb9e9df34564b5ec4e1691c0a785ea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8569664f_39a16a10",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T03:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fce3ad8_6b1bf074",
       "range": {
         "startLine": 142,
         "startChar": 16,
