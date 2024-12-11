@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c414ce_3d64a36a",
+        "filename": "plat/xilinx/versal_net/plat_psci_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2024-12-11T15:42:53Z",
+      "side": 1,
+      "message": "please check if that int32_t change wasn\u0027t added by your previous patch,",
+      "revId": "a7b50bbe745242f9d8e59d8c4c4f19f4cc4b6bdc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
