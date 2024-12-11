@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9844a3_57de4de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T09:30:24Z",
+      "side": 1,
+      "message": "It seems that there\u0027re some environmental issue when I using my local checker.\nI\u0027ll re-run it and resolve the related error before I update the patch.",
+      "revId": "006151809399c0a1c882e7e8fdae376f63d69e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
