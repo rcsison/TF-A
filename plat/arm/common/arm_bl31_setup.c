@@ -56,6 +56,9 @@ CASSERT(BL31_BASE >= ARM_FW_CONFIG_LIMIT, assert_bl31_base_overflows);
 #pragma weak bl31_plat_arch_setup
 #pragma weak bl31_plat_get_next_image_ep_info
 #pragma weak bl31_plat_runtime_setup
+#if ENABLE_RME
+#pragma weak bl31_plat_gpt_runtime_init
+#endif
 
 #define MAP_BL31_TOTAL		MAP_REGION_FLAT(			\
 					BL31_START,			\
@@ -510,6 +513,13 @@ void bl31_plat_runtime_setup(void)
 	arm_bl31_plat_runtime_setup();
 }
 
+#if ENABLE_RME
+int bl31_plat_gpt_runtime_init(void)
+{
+	return gpt_runtime_init(ARM_GPT_BITLOCK_BASE, ARM_GPT_BITLOCK_SIZE);
+}
+#endif
+
 /*******************************************************************************
  * Perform the very early platform specific architectural setup shared between
  * ARM standard platforms. This only does basic initialization. Later
@@ -559,8 +569,8 @@ void __init arm_bl31_plat_arch_setup(void)
 	 * stage, so there is no need to provide any PAS here. This function
 	 * sets up pointers to those tables.
 	 */
-	if (gpt_runtime_init(ARM_GPT_BITLOCK_BASE, ARM_GPT_BITLOCK_SIZE) < 0) {
-		ERROR("gpt_runtime_init() failed!\n");
+	if (bl31_plat_gpt_runtime_init() < 0) {
+		ERROR("bl31_plat_gpt_runtime_init() failed!\n");
 		panic();
 	}
 #endif /* ENABLE_RME */
