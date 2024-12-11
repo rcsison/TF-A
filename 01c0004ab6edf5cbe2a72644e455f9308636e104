@@ -70,6 +70,30 @@
       },
       "revId": "01c0004ab6edf5cbe2a72644e455f9308636e104",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab27369_e9b1e16b",
+        "filename": "tools/tlc/tlc/tl.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-11T09:22:01Z",
+      "side": 1,
+      "message": "The process of adding a new entry from a YAML configuration can be simplified, but the general approach is to handle two cases: when the entry type is recognized by the tool and when it\u0027s not. If the entry type is unknown, the user must provide the data as a raw blob, which is then added to the transfer list without modification. On the other hand, if a blob is not provided, the tool attempts to construct the entry based on its known format, and raises an error if it\u0027s unable to do so.",
+      "parentUuid": "75bad86e_5acebd3c",
+      "range": {
+        "startLine": 367,
+        "startChar": 22,
+        "endLine": 367,
+        "endChar": 32
+      },
+      "revId": "01c0004ab6edf5cbe2a72644e455f9308636e104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
