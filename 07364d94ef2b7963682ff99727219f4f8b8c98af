@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a067dab4_a1e47e53",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "I can\u0027t find this implementation.",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 22
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ef6bb7_7feeaa2c",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "```\nstatic int hw_sema2_acquire(uint32_t timeout)\n{\n#ifdef CONFIG_MTK_APUSYS_RV_COREDUMP_WA_SUPPORT\n    int ret;\n    \n    ret \u003d apu_hw_sema_ctl(HW_SEMA2, HW_SEMA_USER, 1, timeout, 0);\n    if (ret) {\n        ERROR(\"%s: HW semaphore acquire timeout\\n\", __func__);\n    }\n    \n    return ret;\n#else\n    return 0;\n#endif\n}\n\n\nstatic int hw_sema2_release(uint32_t timeout)\n{\n#ifdef CONFIG_MTK_APUSYS_RV_COREDUMP_WA_SUPPORT\n    int ret;\n    ret \u003d apu_hw_sema_ctl(HW_SEMA2, HW_SEMA_USER, 0, timeout, 0);\n    if (ret)\n        ERROR(\"%s: HW semaphore release timeout\\n\", __func__);\n    return ret;\n#else\n    return 0;\n#endif\n}\n```\n\nCall these two functions to minimize the guard macro `CONFIG_MTK_APUSYS_RV_COREDUMP_WA_SUPPORT`.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 6
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c711dbc5_51b9f923",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "move this block before `spin_lock(\u0026apusys_rv_lock);` to align the behavior in other functions.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 6
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe4d532_da2b77ea",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "```\nif (reg_addr[i] \u003d\u003d 0)\n    continue;\nswitch (i) {\n...\n}\n```",
+      "range": {
+        "startLine": 350,
+        "startChar": 2,
+        "endLine": 350,
+        "endChar": 25
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad2adc9_dcadfbc7",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "Move to default case.",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 2
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf5ffba_7063dba8",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "align with first param",
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf5f67e_2cbe75ee",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be an error.",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 431,
+        "endChar": 16
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0396d9_083f2206",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "uintptr_t",
+      "range": {
+        "startLine": 437,
+        "startChar": 1,
+        "endLine": 437,
+        "endChar": 9
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54a3691_bcbc0cc0",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "please check if the conversions are necessary.",
+      "range": {
+        "startLine": 445,
+        "startChar": 21,
+        "endLine": 449,
+        "endChar": 45
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec0da03_d9447cd3",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "I don\u0027t see this cast is necessary.",
+      "range": {
+        "startLine": 459,
+        "startChar": 2,
+        "endLine": 459,
+        "endChar": 12
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6405ea76_a63cf334",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "uintptr_t",
+      "range": {
+        "startLine": 460,
+        "startChar": 39,
+        "endLine": 460,
+        "endChar": 47
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534cbd46_8fd1464b",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "sizeof(uint32_t)",
+      "range": {
+        "startLine": 474,
+        "startChar": 45,
+        "endLine": 474,
+        "endChar": 46
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf3b916_61882b7f",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "define a variable for `ce_sub_hdr + ce_sub_hdr-\u003ebin_offset`.",
+      "range": {
+        "startLine": 475,
+        "startChar": 31,
+        "endLine": 476,
+        "endChar": 37
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c562127_4a6e341d",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:08:29Z",
+      "side": 1,
+      "message": "use `mmio_clrsetbits_32` API",
+      "range": {
+        "startLine": 481,
+        "startChar": 3,
+        "endLine": 486,
+        "endChar": 48
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
