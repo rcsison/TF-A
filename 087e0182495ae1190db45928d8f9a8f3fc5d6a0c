@@ -45,6 +45,30 @@
       },
       "revId": "087e0182495ae1190db45928d8f9a8f3fc5d6a0c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721f0dec_fdcd5453",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-11T13:42:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e39f59_7ca9eef7",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "087e0182495ae1190db45928d8f9a8f3fc5d6a0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
