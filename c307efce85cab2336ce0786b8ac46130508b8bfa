@@ -85,6 +85,24 @@
       "message": "Upgrading CR+1 to CoR+1.\n\nHi Yann,\n\nI believe you mentioned this in a previous patch, just a reminder that you might need to update the [ST MbedTLS configuration] to align with this version.\n\n[ST MbedTLS configuration]: https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/plat/st/common/include/stm32mp_mbedtls_config-3.h",
       "revId": "c307efce85cab2336ce0786b8ac46130508b8bfa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a0256f_a9d9dc62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-11T13:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc28e2b0_cbd987b8",
+      "revId": "c307efce85cab2336ce0786b8ac46130508b8bfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
