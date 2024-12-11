@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ab24fc_645c4642",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-11T09:13:56Z",
+      "side": 1,
+      "message": "It is almost identical to `set_slave_ao_ctrl_apc`. Can we try to reuse `set_slave_ao_ctrl_apc` ?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 22
+      },
+      "revId": "d0bac0658256ea3de8cab5f80b2678f05259e803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
