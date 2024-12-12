@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2024 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier:    BSD-3-Clause
  */
@@ -31,7 +31,7 @@ drtm_memory_region_descriptor_table_t *drtm_build_address_map(void)
 
 	/* Get the platform memory map. */
 	const mmap_region_t *mmap = plat_get_addr_mmap();
-	unsigned int i;
+	unsigned int i, j;
 
 	/* Set up header for address map structure. */
 	map->revision = DRTM_ADDRESS_MAP_REVISION;
@@ -74,6 +74,18 @@ drtm_memory_region_descriptor_table_t *drtm_build_address_map(void)
 	}
 
 	map->num_regions = i;
+
+	for (i = 1U; i < map->num_regions; i++) {
+		drtm_mem_region_t key_region = map->region[i];
+		j = i - 1;
+
+		while (j >= 0U && 
+		       (map->region[j].region_address > key_region.region_address)) {
+			map->region[j + 1] = map->region[j];
+			j--;
+		}
+		map->region[j + 1] = key_region;
+	}
 
 	/* Store total size of address map. */
 	drtm_address_map_size = sizeof(drtm_memory_region_descriptor_table_t);
