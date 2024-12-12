@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a78ccd_15ca3214",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-12T17:00:29Z",
+      "side": 1,
+      "message": "supporting all four SPI modes is nice, but I feel like the CPHA\u003d0 and CPHA\u003d1 functions are similar enough to be unified into one, controlled by an additonal cpha variable",
+      "revId": "1abe719be968fab60865808eef184885e6db94ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ac0181_7491f49d",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-12T17:00:29Z",
+      "side": 1,
+      "message": "should this be a for-loop instead?",
+      "revId": "1abe719be968fab60865808eef184885e6db94ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd2adb3_d4e45ee3",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-12T17:00:29Z",
+      "side": 1,
+      "message": "there seems to be tab after the \"in_byte\", which should be a space",
+      "revId": "1abe719be968fab60865808eef184885e6db94ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0602c80c_a11960b1",
+        "filename": "include/drivers/gpio_spi.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-12T17:00:29Z",
+      "side": 1,
+      "message": "I think start, stop, and xfer are self-explanatory, but get_access would deserve some comment, explaining what it\u0027s supposed to do or when to use it.",
+      "revId": "1abe719be968fab60865808eef184885e6db94ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
