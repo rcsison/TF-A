@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22b1e33_5751fe02",
+        "filename": "fdts/tc4.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-12T10:11:21Z",
+      "side": 1,
+      "message": "Commit says 290, is this right?",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "50ad0cfda371f520c3b0452af8955aac30634431",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
