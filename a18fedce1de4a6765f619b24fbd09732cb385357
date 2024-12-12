@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82eaabe6_9fadee41",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-12T15:17:00Z",
+      "side": 1,
+      "message": "We might want to make it configurable in a future change, BL32_AP_MM.fd from EDKII is 1MB so this size would break the build as the image payload is same size as the pkg.",
+      "range": {
+        "startLine": 200,
+        "startChar": 35,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "a18fedce1de4a6765f619b24fbd09732cb385357",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba030fc6_8e31f782",
         "filename": "tools/sptool/sp_mk_generator.py",
         "patchSetId": 2
