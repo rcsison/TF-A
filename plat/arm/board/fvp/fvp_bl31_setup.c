@@ -92,6 +92,14 @@ void __init bl31_early_platform_setup2(u_register_t arg0,
 }
 
 #if !TRANSFER_LIST
+void __init bl31_platform_setup(void)
+{
+	fvp_pcpu_init();
+	fvp_gic_driver_pre_init();
+
+	arm_bl31_platform_setup();
+}
+
 void __init bl31_plat_arch_setup(void)
 {
 	int rc __unused;
