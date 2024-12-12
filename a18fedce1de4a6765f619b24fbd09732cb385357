@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba030fc6_8e31f782",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-12T15:12:24Z",
+      "side": 1,
+      "message": "is this really necessary beyond debugging the script?",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 35
+      },
+      "revId": "a18fedce1de4a6765f619b24fbd09732cb385357",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f91636d_e78b0ba1",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-12T15:12:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 35
+      },
+      "revId": "a18fedce1de4a6765f619b24fbd09732cb385357",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
