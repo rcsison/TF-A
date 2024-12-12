@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e0c584_672bbdc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T03:20:36Z",
+      "side": 1,
+      "message": "Olivier, it looks to me that the MISRA C does not check the newly added files.\n\nhttps://ci-builds.trustedfirmware.org/static-files/NbbrDTz_-m8mCRHF6BYFwPIlN3-mX8GOTfiGcjcBsHkxNzMzOTczNDg3MTY4Ojk6YW5vbnltb3VzOmpvYi90Zi1hLWVjbGFpci1kZWx0YS8zMTQ2L2FydGlmYWN0/resolved_issues_html/files.html\n\nDo you know how to include the newly added files in MISRA C build ?",
+      "revId": "6f2d948ad4cc7d0c121231cad1e58ef9cb10b90d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
