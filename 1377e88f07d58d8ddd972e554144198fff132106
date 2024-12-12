@@ -142,6 +142,30 @@
       },
       "revId": "1377e88f07d58d8ddd972e554144198fff132106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9077a23b_e9eb406b",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-12T19:00:56Z",
+      "side": 1,
+      "message": "IIRC, tag ID 1 is used for HW config Device Tree and categorized as a standard tag, correct me if I\u0027m wrong? so I think it is better to have separate entry for CoT device tree rather than using a standard one. \n\n\u003e I assume we\u0027ll need to formalize its properties, ideally by specifying them in the DT schema, as is the expectation for special DT types.\n\nYes, these are not standard properties at the moment, but we do have a binding document for this [1]. Wouldn\u0027t that suffice for now?\n\nI’m also curious—how do you plan to adapt other firmware configuration DTs (like the SPMC manifest, etc.)? Do those already have standard properties?\n\n[1]: https://trustedfirmware-a.readthedocs.io/en/latest/components/cot-binding.html",
+      "parentUuid": "4080747e_718513d9",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 42
+      },
+      "revId": "1377e88f07d58d8ddd972e554144198fff132106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
