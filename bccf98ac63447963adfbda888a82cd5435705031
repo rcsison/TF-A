@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b48a66_dbfcc9e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-12T09:17:34Z",
+      "side": 1,
+      "message": "Hi Icen,\n\nHave you added an ENABLE_STACK_PROTECTOR config to script/tf-coverity/tf-cov-make?",
+      "revId": "bccf98ac63447963adfbda888a82cd5435705031",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
