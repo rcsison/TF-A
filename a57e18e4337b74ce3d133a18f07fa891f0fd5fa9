@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09a1345_21460c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2024-12-12T20:59:37Z",
+      "side": 1,
+      "message": "Fail due to unrelated cause. Manually setting verified +1",
+      "revId": "a57e18e4337b74ce3d133a18f07fa891f0fd5fa9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
