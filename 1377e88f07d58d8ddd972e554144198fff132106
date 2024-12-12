@@ -118,6 +118,30 @@
       },
       "revId": "1377e88f07d58d8ddd972e554144198fff132106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4080747e_718513d9",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-12T16:40:24Z",
+      "side": 1,
+      "message": "\u003e Yes, I believe we should gradually start exploring the idea of moving this information via Firmware Hand-off.FYI, some configurations in TB_FW_CONFIG are presented in the form of device tree. For example, the CoT, while others are more like structural information. I think it’s feasible to pass the CoT entirely through a DT tag.\n\nTo clarify, are you suggesting that the CoT will be represented using the existing FDT tag (tag ID 1), or will it have a separate entry? If it\u0027s the latter, I assume we\u0027ll need to formalize its properties, ideally by specifying them in the DT schema, as is the expectation for special DT types.\n\nAdditionally, I hope we have test configurations in place to cover these scenarios. For now, my approach is to run l2 and tf-a-main with TRANSFER_LIST\u003d1 on FVP for all jobs and identify what fails.",
+      "parentUuid": "ef221fb3_3b6b1ce7",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 42
+      },
+      "revId": "1377e88f07d58d8ddd972e554144198fff132106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
