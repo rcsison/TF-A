@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ac61d4_4184c48c",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-12T18:16:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28a78ccd_15ca3214",
+      "revId": "1abe719be968fab60865808eef184885e6db94ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ac0181_7491f49d",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-12T17:00:29Z",
       "side": 1,
       "message": "should this be a for-loop instead?",
+      "revId": "1abe719be968fab60865808eef184885e6db94ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4b63c3_f85c7e3c",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-12T18:16:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6ac0181_7491f49d",
       "revId": "1abe719be968fab60865808eef184885e6db94ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21fb00b4_11c2ec71",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-12T18:16:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2dd2adb3_d4e45ee3",
+      "revId": "1abe719be968fab60865808eef184885e6db94ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0602c80c_a11960b1",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-12-12T17:00:29Z",
       "side": 1,
       "message": "I think start, stop, and xfer are self-explanatory, but get_access would deserve some comment, explaining what it\u0027s supposed to do or when to use it.",
+      "revId": "1abe719be968fab60865808eef184885e6db94ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6be8c05_3e0fe55a",
+        "filename": "include/drivers/gpio_spi.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-12T18:16:46Z",
+      "side": 1,
+      "message": "get_access() is pretty redundant when used with start(), but it sets the clk to a know value before proceeding with any other operations... realistically this function could be removed and we can perform the set_sclk(0) at the beginning of start(), I added a comment for now...",
+      "parentUuid": "0602c80c_a11960b1",
       "revId": "1abe719be968fab60865808eef184885e6db94ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
