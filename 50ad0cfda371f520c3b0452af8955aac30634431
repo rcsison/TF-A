@@ -22,6 +22,30 @@
       },
       "revId": "50ad0cfda371f520c3b0452af8955aac30634431",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45eed29_9bb5c9e6",
+        "filename": "fdts/tc4.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001337
+      },
+      "writtenOn": "2024-12-12T10:22:54Z",
+      "side": 1,
+      "message": "yes, it is correct, 290 is actual irq number but we need to subtract 32 from it while adding it in dts (as 1st 32 irqs are SGIs and PPIs)",
+      "parentUuid": "a22b1e33_5751fe02",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "50ad0cfda371f520c3b0452af8955aac30634431",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
