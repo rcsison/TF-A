@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be11b20a_f3e09806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-12T22:38:56Z",
+      "side": 1,
+      "message": "Is this change really required? The backtrace in panic function gives some info on where the panic was called from.\nAlso, if you look at the comment on backtrace function there are limitations on how much info we will actually get. Most importantly it may leak security sensitive information as you are printing with ERROR which is enabled in release builds also.\n\nI am keeping -1 vote until we do through investigation.",
+      "revId": "6cec0cd5b74f1825532ea5af5a468324baecb2dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
