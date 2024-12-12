@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56a0d26_fe62d250",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "align with `\"`.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69cdfb03_a433bdda",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "Does it make sense to retry it multiple times ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa08a565_dedbd710",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "implement a wait_for_state_reay function like this\n```\nstatic int wait_for_state_ready(uint32_t reg, uint32_t mask, uint32_t expect, uint32 retry)\n{\n    uint32_t count \u003d 0;\n    while ((mmio_read_32(reg) \u0026 mask) !\u003d expect) {\n        if (count \u003e retry) {\n            ERROR(\"%s apu infra hw sem lock fail, apu_infra_hwsem :0x%08x\\n\",\n                  __func__, mmio_read_32(reg));\n            return -EBUSY;\n        }\n        count++;\n\n        mmio_write_32(reg, expect);\n\tudelay(1);\n   }\n   return 0;\n}\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6d4960_6b9d3642",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "use wait_for_state_ready",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8db7ae_511cf4e1",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "Do you want to check if a bit has been cleared or not ?\nWhy don\u0027t you just check by `pwr_total_cnt \u0026 BIT(id)` ?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 10
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef554e65_c6e6a1c8",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "is currently",
+      "range": {
+        "startLine": 101,
+        "startChar": 29,
+        "endLine": 101,
+        "endChar": 63
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34f4d08_c151dd10",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "just `return 0;`",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 11
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d00278_2d28f820",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "Use wait_for_state_ready",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9019b8_6c5e7112",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "Please use enum",
+      "range": {
+        "startLine": 130,
+        "startChar": 23,
+        "endLine": 130,
+        "endChar": 34
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d57c08e_66174b7b",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "align with first param",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 12
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903ac035_6f5f133f",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "In this case, Do you still want to execute `apu_hw_sema_ctl_per_mbox` ?",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63df4ba4_df9f1851",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "just return `apu_hw_sema_ctl_per_mbox()` ?",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 12
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720005f6_4b0d85f9",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T02:42:20Z",
+      "side": 1,
+      "message": "use wait_for_state_ready",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 2
+      },
+      "revId": "4bda8b35616f48d80367ef9750e9625a6581779e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
