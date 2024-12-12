@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64f44a0_2c779009",
+        "filename": "plat/mediatek/drivers/vcp/mt8196/vcp_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001468
+      },
+      "writtenOn": "2024-12-12T12:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c70651_1ebdd6f4",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8db2a7b_48069147",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50787059_0bb9e007",
+        "filename": "plat/mediatek/drivers/vcp/mt8196/vcp_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001468
+      },
+      "writtenOn": "2024-12-12T12:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8db2a7b_48069147",
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4d335ae_c62de928",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-12-12T06:48:00Z",
       "side": 1,
       "message": "BIT(13)",
+      "range": {
+        "startLine": 34,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e108887_86d6f204",
+        "filename": "plat/mediatek/drivers/vcp/mt8196/vcp_reg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001468
+      },
+      "writtenOn": "2024-12-12T12:30:40Z",
+      "side": 1,
+      "message": "vcp_reg.h no include utils_deh.h, so direct setting VCP_R_GIPC_IN_SET\u0026VCP_R_GIPC_IN_CLR register expected value for check.",
+      "parentUuid": "b4d335ae_c62de928",
       "range": {
         "startLine": 34,
         "startChar": 26,
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d839bc_985a442b",
+        "filename": "plat/mediatek/drivers/vcp/rv/mmup_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001468
+      },
+      "writtenOn": "2024-12-12T12:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71380c9d_62532dce",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 74
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cbc8e8b_cb5e1a69",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-12-12T06:48:00Z",
       "side": 1,
       "message": "BIT(0) ?",
+      "range": {
+        "startLine": 36,
+        "startChar": 39,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0815e0_bb9b6327",
+        "filename": "plat/mediatek/drivers/vcp/rv/mmup_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001468
+      },
+      "writtenOn": "2024-12-12T12:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cbc8e8b_cb5e1a69",
       "range": {
         "startLine": 36,
         "startChar": 39,
@@ -133,6 +247,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9381e34_4542a6f8",
+        "filename": "plat/mediatek/drivers/vcp/rv/mmup_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001468
+      },
+      "writtenOn": "2024-12-12T12:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0029e796_3115eb8f",
+      "range": {
+        "startLine": 62,
+        "startChar": 46,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee5b61b1_4d65ec9f",
@@ -146,6 +284,30 @@
       "writtenOn": "2024-12-12T06:48:00Z",
       "side": 1,
       "message": "bool",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25672069_92a23f58",
+        "filename": "plat/mediatek/drivers/vcp/rv/mmup_common.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001468
+      },
+      "writtenOn": "2024-12-12T12:30:40Z",
+      "side": 1,
+      "message": "--------------------------------------------\ncase MTK_TINYSYS_MMUP_KERNEL_OP_RESET_SET:\n\t\tret \u003d mmup_smc_rstn_set(arg1);\n---------------------------------------------\nabove case get arg1 params is uint64_t type, direct Cast type have coverity issue. so using uint64_t type better",
+      "parentUuid": "ee5b61b1_4d65ec9f",
       "range": {
         "startLine": 10,
         "startChar": 23,
