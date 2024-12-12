@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd29d4bc_ce8ccabe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-12T22:15:08Z",
+      "side": 1,
+      "message": "I won\u0027t call it problematic, as it is expected that lower EL need to first check feat_present then only check SMCCC_ARCH_FEATURE_AVAILABILITY",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "ca5ec37cfb403b2c4399083f6229d76cd264c674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "55439e89_5f425d43",
