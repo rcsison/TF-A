@@ -16,6 +16,24 @@
       "message": "Please rebase this patch.",
       "revId": "b1bd8278d8ef3358d548cef5ab765476bec3f2cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ab9dbd_0adfe749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-12-12T10:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29bd7b91_50e3840b",
+      "revId": "b1bd8278d8ef3358d548cef5ab765476bec3f2cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
