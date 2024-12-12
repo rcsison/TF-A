@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235f7aa0_102969bc",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T10:02:45Z",
+      "side": 1,
+      "message": "BIT(RG_PLL_SDM_PCW_CHG_OFF)",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 213,
+        "endChar": 42
+      },
+      "revId": "55e75cc81af138bc73eb7c725e9a01397f23804a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
