@@ -16,6 +16,23 @@
       "message": "CI passed on top patch",
       "revId": "00839581fbe4491d149224f8ba03f3b36f2b1f6c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536ce24a_0b95cdb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-12T17:44:34Z",
+      "side": 1,
+      "message": "This patch is feature parity with current TF-A.PMBLIMITR_EL1 has never been contexted meaning, in future if Realm starts using it, RMM needs to save/restore this.",
+      "revId": "00839581fbe4491d149224f8ba03f3b36f2b1f6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
