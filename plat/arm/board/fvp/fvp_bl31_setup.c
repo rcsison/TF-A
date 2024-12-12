@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -92,6 +92,14 @@ void __init bl31_early_platform_setup2(u_register_t arg0,
 			WARN("Failed initializing SMMU.\n");
 		}
 	}
+}
+
+void __init bl31_platform_setup(void)
+{
+	fvp_pcpu_init();
+	fvp_gic_driver_pre_init();
+
+	arm_bl31_platform_setup();
 }
 
 #if !TRANSFER_LIST
