@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c70651_1ebdd6f4",
+        "filename": "plat/mediatek/drivers/vcp/mt8196/vcp_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T06:48:00Z",
+      "side": 1,
+      "message": "Remove. Add APIs to get these variables.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8db2a7b_48069147",
+        "filename": "plat/mediatek/drivers/vcp/mt8196/vcp_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T06:48:00Z",
+      "side": 1,
+      "message": "remove blank line",
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d335ae_c62de928",
+        "filename": "plat/mediatek/drivers/vcp/mt8196/vcp_reg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T06:48:00Z",
+      "side": 1,
+      "message": "BIT(13)",
+      "range": {
+        "startLine": 34,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71380c9d_62532dce",
+        "filename": "plat/mediatek/drivers/vcp/rv/mmup_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T06:48:00Z",
+      "side": 1,
+      "message": "use built-in API `round_up`",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 74
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbc8e8b_cb5e1a69",
+        "filename": "plat/mediatek/drivers/vcp/rv/mmup_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T06:48:00Z",
+      "side": 1,
+      "message": "BIT(0) ?",
+      "range": {
+        "startLine": 36,
+        "startChar": 39,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0029e796_3115eb8f",
+        "filename": "plat/mediatek/drivers/vcp/rv/mmup_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T06:48:00Z",
+      "side": 1,
+      "message": "BIT(0)",
+      "range": {
+        "startLine": 62,
+        "startChar": 46,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5b61b1_4d65ec9f",
+        "filename": "plat/mediatek/drivers/vcp/rv/mmup_common.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T06:48:00Z",
+      "side": 1,
+      "message": "bool",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "b08af0266a41b9c6caabb9d33c5ff5d3282a8dee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
