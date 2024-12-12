@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e50b8d_fa7f5650",
+        "filename": "fdts/tc3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-12-12T09:13:22Z",
+      "side": 1,
+      "message": "Best to fix the indent",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "a9c236a59c006082f15083b7b69697e4a5037f27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac76aa5_49f1aeca",
+        "filename": "fdts/tc4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-12-12T09:13:22Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "a9c236a59c006082f15083b7b69697e4a5037f27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
