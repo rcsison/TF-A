@@ -622,3 +622,17 @@ define MAKE_DTBS
 dtbs: $(addprefix $(1)/,$(call SOURCES_TO_DTBS,$(2)))
 all: dtbs
 endef
+
+# Inserts the initrd start and end memory offsets into the Device tree blob
+# $(1) = initrd start in dec format
+# $(2) = initrd end address in dec format
+define INSERT_INITRD
+insert_initrd_dtb: dtbs
+	$(eval initrd_start = $(shell printf "0x%x\n" $(1)))
+	$(eval initrd_end = $(shell printf "0x%x\n" $(2)))
+	$(s)echo "  FDT     $(PLAT_HW_CONFIG)"
+	$(q)fdtput -t x $(PLAT_HW_CONFIG) /chosen linux,initrd-start $(initrd_start)
+	$(q)fdtput -t x $(PLAT_HW_CONFIG) /chosen linux,initrd-end $(initrd_end)
+
+all: insert_initrd_dtb
+endef

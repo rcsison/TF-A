@@ -1622,6 +1622,36 @@ endif #(NEED_BL2U)
 # Expand build macros for the different images
 ifeq (${NEED_FDT},yes)
     $(eval $(call MAKE_DTBS,$(BUILD_PLAT)/fdts,$(FDT_SOURCES)))
+
+    ifeq ($(INSERT_INITRD_TO_DTB),1)
+        $(eval FIP_DEPS += insert_initrd_dtb)
+
+        ifdef INITRD_SIZE
+            $(eval initrd_size = $(shell printf "%d\n" $(INITRD_SIZE)))
+        else ifdef INITRD_PATH
+            $(eval initrd_size = $(shell stat -Lc %s $(INITRD_PATH)))
+        else
+            $(eval initrd_size = 0x8000000)
+            $(eval initrd_size = $(shell printf "%d\n" $(initrd_size)))
+        endif
+
+        ifdef INITRD_BASE
+            $(eval initrd_start = $(INITRD_BASE))
+        else
+            $(eval initrd_start = 0x88000000)
+        endif
+
+        ifdef INITRD_UBOOT_HEADER
+            $(eval initrd_start = $(shell printf "%d\n" $(initrd_start)))
+            $(eval initrd_end = $(shell echo $(initrd_start) + $(initrd_size) | bc))
+            $(eval initrd_start = $(shell echo $(initrd_start) + 64 | bc))
+        else
+            $(eval initrd_start = $(shell printf "%d\n" $(initrd_start)))
+            $(eval initrd_end = $(shell echo $(initrd_start) + $(initrd_size) | bc))
+        endif
+
+        $(eval $(call INSERT_INITRD,$(initrd_start),$(initrd_end)))
+    endif
 endif #(NEED_FDT)
 
 # Add Secure Partition packages
