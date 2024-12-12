@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8deae2df_4c34335b",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T10:54:35Z",
+      "side": 1,
+      "message": "return an error ?",
+      "revId": "f0f9918a3c3ba64cb1ff33b117ef8ebd2542ab6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
