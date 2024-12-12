@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a506855_16d602d8",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T10:51:49Z",
+      "side": 1,
+      "message": "Align with APUSYS_BASE",
+      "range": {
+        "startLine": 174,
+        "startChar": 7,
+        "endLine": 174,
+        "endChar": 9
+      },
+      "revId": "55e75cc81af138bc73eb7c725e9a01397f23804a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f9be71_361476aa",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T10:51:49Z",
+      "side": 1,
+      "message": "Why is this different from others ?",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 71
+      },
+      "revId": "55e75cc81af138bc73eb7c725e9a01397f23804a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "235f7aa0_102969bc",
         "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
         "patchSetId": 5
@@ -19,6 +65,63 @@
         "startChar": 11,
         "endLine": 213,
         "endChar": 42
+      },
+      "revId": "55e75cc81af138bc73eb7c725e9a01397f23804a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e77cd7_a063e67c",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T10:51:49Z",
+      "side": 1,
+      "message": "```\nuint32_t _A_PROPER_NAMING_[] \u003d {\n  APU_ACX0_RPC_LITE,\n  APU_ACX1_RPC_LITE,\n  APU_ACX2_RPC_LITE,\n};\n\nfor (i \u003d 0, i \u003c ARRAY_SIZE(_A_PROPER_NAMING_); i++) {\n    base \u003d APUSYS_BASE + _A_PROPER_NAMING_[i];\n    for (ofs_idx \u003d 0 ; ofs_idx \u003c ARRAY_SIZE(sleep_type_offset) ; ofs_idx++)\n        mmio_clrbits_32(base + sleep_type_offset[ofs_idx], SW_TYPE_MVPU_MDLA_RV);\n    mmio_setbits_32(base + APU_RPC_TOP_SEL, TOP_SEL_VAL);\n}\n```",
+      "revId": "55e75cc81af138bc73eb7c725e9a01397f23804a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46508002_33e194a6",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T10:51:49Z",
+      "side": 1,
+      "message": "```\nreg \u003d APUSYS_AO_CTL + APUSYS_AO_SRAM_SET;\n\nmmio_setbits_32(reg, BIT(8));\n...\n...\n\nreg \u003d APUSYS_RPC + APU_RPC_HW_CON;\n\nmio_write_32(reg, BUCK_ELS_EN_CLR);\n...\n...\n\n```",
+      "revId": "55e75cc81af138bc73eb7c725e9a01397f23804a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a547675_6d63c547",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-12T10:51:49Z",
+      "side": 1,
+      "message": "do we want to set this even `init_hw_setting` failed ?",
+      "range": {
+        "startLine": 418,
+        "startChar": 1,
+        "endLine": 418,
+        "endChar": 14
       },
       "revId": "55e75cc81af138bc73eb7c725e9a01397f23804a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
