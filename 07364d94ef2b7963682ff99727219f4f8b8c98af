@@ -388,6 +388,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7024652b_11a0fe88",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-12T07:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f54a3691_bcbc0cc0",
+      "range": {
+        "startLine": 445,
+        "startChar": 21,
+        "endLine": 449,
+        "endChar": 45
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec0da03_d9447cd3",
@@ -589,6 +613,30 @@
       "writtenOn": "2024-12-11T09:08:29Z",
       "side": 1,
       "message": "use `mmio_clrsetbits_32` API",
+      "range": {
+        "startLine": 481,
+        "startChar": 3,
+        "endLine": 486,
+        "endChar": 48
+      },
+      "revId": "07364d94ef2b7963682ff99727219f4f8b8c98af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960348e0_09af5f83",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-12T07:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c562127_4a6e341d",
       "range": {
         "startLine": 481,
         "startChar": 3,
