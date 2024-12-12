@@ -1,10 +1,11 @@
 /*
- * Copyright (c) 2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier:    BSD-3-Clause
  */
 
 #include <stdint.h>
+#include <stdlib.h>
 
 #include <plat/common/platform.h>
 #include <services/drtm_svc.h>
@@ -22,6 +23,12 @@
 static uint8_t drtm_address_map[DRTM_ADDRESS_MAP_SIZE];
 
 static uint64_t drtm_address_map_size;
+
+static int compare_regions(const void *a, const void *b)
+{
+	return ((const drtm_mem_region_t *)a)->region_address -
+		((const drtm_mem_region_t *)b)->region_address;
+}
 
 drtm_memory_region_descriptor_table_t *drtm_build_address_map(void)
 {
@@ -74,6 +81,9 @@ drtm_memory_region_descriptor_table_t *drtm_build_address_map(void)
 	}
 
 	map->num_regions = i;
+
+	qsort(map->region, map->num_regions, sizeof(drtm_mem_region_t),
+	     compare_regions);
 
 	/* Store total size of address map. */
 	drtm_address_map_size = sizeof(drtm_memory_region_descriptor_table_t);
