@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5f3629_c6552c54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-13T12:29:33Z",
+      "side": 1,
+      "message": "Override Verified+1 vote.\nOne of the issues is due to a new platform test added whereas it was not merged in TF-A when this series was pushed.\nThe other is about new files that are always compiled for this STM32MP2 platform.",
+      "revId": "7f41506fa7c10ba8cc393a9e67ae81bed379d07b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
