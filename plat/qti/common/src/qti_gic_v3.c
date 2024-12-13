@@ -1,6 +1,6 @@
 /*
- * Copyright (c) 2015-2018, 2024, ARM Limited and Contributors. All rights reserved.
- * Copyright (c) 2018-2021, 2024, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2015-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2024, The Linux Foundation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
