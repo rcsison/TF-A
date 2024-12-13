@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8552342c_fefb226b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T13:58:53Z",
+      "side": 1,
+      "message": "Can you please explain what the bug was, for reference? It\u0027s a bit tricky to see that exactly, especially since the patch is mixing in some refactoring as well - which would also be worth explaining in the commit message.",
+      "revId": "ec9affdd1855ff7554903e1d773c5fdfbb2a7d5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592b8f14_093aa520",
+        "filename": "include/lib/el3_runtime/context_el1.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T13:58:53Z",
+      "side": 1,
+      "message": "Do we still need this macro? Aren\u0027t now both the two users using only the 128-bit capable version?",
+      "revId": "ec9affdd1855ff7554903e1d773c5fdfbb2a7d5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
