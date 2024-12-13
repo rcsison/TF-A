@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd59f4e_8d1ebfca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-13T15:35:33Z",
+      "side": 1,
+      "message": "Thanks for the review Andre!",
+      "revId": "c56f97992ce43cc1184d105a65f55831382c5dae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad7e727_dc293590",
@@ -35,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb32b686_a4a59bac",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-13T15:35:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bad7e727_dc293590",
+      "revId": "c56f97992ce43cc1184d105a65f55831382c5dae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d10595bf_18e02686",
@@ -48,6 +83,24 @@
       "writtenOn": "2024-12-13T10:56:56Z",
       "side": 1,
       "message": "same here, please indent with tabs",
+      "revId": "c56f97992ce43cc1184d105a65f55831382c5dae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0077d623_c49baf23",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2024-12-13T15:35:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d10595bf_18e02686",
       "revId": "c56f97992ce43cc1184d105a65f55831382c5dae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
