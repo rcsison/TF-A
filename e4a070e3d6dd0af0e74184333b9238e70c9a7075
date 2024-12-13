@@ -16,6 +16,23 @@
       "message": "One failures passed after re-triggering it and another one is known so giving Verified+1 manually.",
       "revId": "e4a070e3d6dd0af0e74184333b9238e70c9a7075",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2274681_1b94d190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-13T11:16:37Z",
+      "side": 1,
+      "message": "Upgrading Ryan\u0027s vote to CoR+1.",
+      "revId": "e4a070e3d6dd0af0e74184333b9238e70c9a7075",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
