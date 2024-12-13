@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c21a4bc_f6374cc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-13T10:29:36Z",
+      "side": 1,
+      "message": "JFYI, we generally do not allow self-review votes.\nRetaining Verified+1 from previous patch as there are no functional changes.",
+      "revId": "f60617d3b1f9446d7f1528b3ac16fe6c4db9779d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
