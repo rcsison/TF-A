@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a51d2d6_bd2c25fc",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "Just seeing that we have endian.h, with the proper conditional conversion routines. So please use htobe32() (for writing something into the TPM, \"h\" stands for \"host\") and be32toh() (for reading something from the TPM). That would end up using the same bswap32() at the end, but is the canonical way of dealing with fixed endian data sources or sinks.\nApplies to all the bswapxx() users below as well.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383f0e82_4c111811",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit sketchy to reuse the new_data storage in here, since it\u0027s a function parameter, and thus would normally just be a register. MISRA would dislike this. What about:\n\n    union {\n        uint8_t var8;\n        uint16_t var16;\n        uint32_t var32;\n        uint8_t array[4];\n    } tpm_var_buf;\n    ....\n    tpm_var.buf.var8 \u003d new_data \u0026 0xff;\n    ...\n    tpm_var_buf.var16 \u003d htobe16(new_data \u0026 0xffff);\n    ...\n    tpm_var_buf.var32 \u003d htobe32(new_data);\n    ....\n        buf-\u003edata[i] \u003d tpm_var_buf.array[j];\n        \nThis should then actually work when compiled for big endian as well.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a5770c_0952405d",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "any reason this is not on a single line?",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33054eb4_1aebbdab",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "same here, should fit on a single line",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f382cc_20bd93ab",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "I wonder if we should have a convenience wrapper around this \"write a byte\" operation. So for instance in tpm2_interface.h:\n\n    static inline int tpm2_fifo_write_byte(uint16_t tpm_reg, uint8_t val)\n    {\n        return tpm2_fifo_io(tpm_reg, TPM_WRITE, BYTE, \u0026val);\n    }\n    \nSince we often (only?) write a single byte, this would save those dummy variables, in the users below.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9a3dac_1c0d4704",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "If the higher 8 bits are in +1, that looks like little endian to me. So is this correct? Could call the variables hi and lo, or something.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792562fc_0d5b46cb",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "but that\u0027s a compile time check, isn\u0027t it? So if we are really paranoid, it should be an assert, but since we define both tpm_cmd and TPM_HEADER_SIZE in the same file below, you could as well skip it.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a539311_aa4a675f",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "Is that below really the meaning of \"burst\"? Looks like you are reading one byte per transactions, and if the burst runs out, start over, without any extra actions? I would assume burst would allow to read multiple bytes in one transaction, so using a single tpm2_fifo_io() call (which wouldn\u0027t work because how tpm2_fifo_io() is implemented).\nSo do you need to check the burst count at all? Can\u0027t you just use a loop over the header? Or read into the three header fields with three separate tpm2_fifo_io() calls?",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabf6f02_10b32e8d",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "Isn\u0027t that the same loop (and tpm2_wait_reg_bits() call) as above? If you really need it, this should be a separate helper function. But I wonder if this could be a single loop, somehow.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053b47e8_e4e5dcab",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "could be:\n\n    if ((header_response[3] \u0026 0x01) !\u003d 0U) {",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6f683e_eca440f6",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2024-12-13T16:50:52Z",
+      "side": 1,
+      "message": "Why do we have this function anyway? All the users have fixed values for \"rw\", so can\u0027t we just expose tpm2_spi_{read,write} directly, and use that?",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
