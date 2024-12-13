@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02df7700_19cab2e0",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-13T07:37:34Z",
+      "side": 1,
+      "message": "move to the next line",
+      "range": {
+        "startLine": 19,
+        "startChar": 77,
+        "endLine": 19,
+        "endChar": 95
+      },
+      "revId": "22bf4df642bc7a3c374bbc7a4a7095c58ab9a57a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482785ba_283464e0",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-13T07:37:34Z",
+      "side": 1,
+      "message": "use enum",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "22bf4df642bc7a3c374bbc7a4a7095c58ab9a57a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87de1b0_fc8b7354",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-13T07:37:34Z",
+      "side": 1,
+      "message": "why don\u0027t you just use a `static uint32_t ref_cnt` without saving the count to HW semaphore?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "22bf4df642bc7a3c374bbc7a4a7095c58ab9a57a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc5ef7d_c9cf09c3",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-13T07:37:34Z",
+      "side": 1,
+      "message": "It is safe to use BIT(ctl_bit)",
+      "range": {
+        "startLine": 154,
+        "startChar": 52,
+        "endLine": 154,
+        "endChar": 79
+      },
+      "revId": "22bf4df642bc7a3c374bbc7a4a7095c58ab9a57a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
