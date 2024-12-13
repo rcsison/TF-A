@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e6cbba_82439bfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-13T06:49:23Z",
+      "side": 1,
+      "message": "Can we load this binary from SMC call ? or by the coreboot ?",
+      "revId": "59e400cf3117d5fad1dcf03a095dc9edad7d7ed6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
