@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c360fd5a_396652f2",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2024-12-13T10:07:50Z",
+      "side": 1,
+      "message": "besides that no.\nI will drop.\nThis patch is still WIP overall.\nGiven we will still try using YAML files.",
+      "parentUuid": "ba030fc6_8e31f782",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 35
+      },
+      "revId": "a18fedce1de4a6765f619b24fbd09732cb385357",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f91636d_e78b0ba1",
         "filename": "tools/sptool/sp_mk_generator.py",
         "patchSetId": 2
