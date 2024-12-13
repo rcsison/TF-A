@@ -491,7 +491,12 @@ defined(IMAGE_BL2) && MEASURED_BOOT
 /* Account for additional measurements of secure partitions and SPM. */
 #define	PLAT_ARM_EVENT_LOG_MAX_SIZE		UL(0x800)
 #else
+#if TRANSFER_LIST
+#define PLAT_ARM_BL1_EVENT_LOG_SIZE		UL(0x200)
+#define PLAT_ARM_BL2_EVENT_LOG_SIZE		UL(0x400)
+#else
 #define	PLAT_ARM_EVENT_LOG_MAX_SIZE		UL(0x400)
+#endif
 #endif
 
 /*
