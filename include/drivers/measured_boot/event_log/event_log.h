@@ -13,6 +13,7 @@
 #include <common/tbbr/tbbr_img_def.h>
 #include <drivers/auth/crypto_mod.h>
 #include <drivers/measured_boot/event_log/tcg.h>
+#include <drivers/measured_boot/event_log/event_handoff.h>
 
 /*
  * Set Event Log debug level to one of:
