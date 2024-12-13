@@ -13,3 +13,4 @@ Marvell
    armada/misc/mvebu-ccu
    armada/misc/mvebu-io-win
    armada/misc/mvebu-iob
+   odyssey/build
