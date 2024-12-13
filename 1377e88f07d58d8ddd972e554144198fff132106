@@ -190,6 +190,30 @@
       },
       "revId": "1377e88f07d58d8ddd972e554144198fff132106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c1ead4_197f9cea",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-13T09:23:22Z",
+      "side": 1,
+      "message": "\u003eFrom a quick look it would probably be sufficient. I\u0027m just mindful given our experience with TB_FW_CONFIG. The main arguments against TB_FW_CONFIG was the lack of standardisation. I presume you think this has a more solid case?\n\nYes, with the binding document in hand, we can add this as an entry if there are no major objections. Arm is already using CoT via Device Tree format for TBBR, DualRoot, and CCA CoT, and we have active CI support for this to exercised. Additionally, AFAIK, the ST platform is also utilizing CoT information via Device Tree, so this approach is gradually becoming a standard practice.\n\nJFYI, some platforms may prefer not to consume CoT directly via Device Tree. However, there is a recommendation that they should create CoT in Device Tree  format and convert it into a C file using the CoT Device Tree-to-C tool introduced.",
+      "parentUuid": "7c0f3d68_b14f1ba4",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 42
+      },
+      "revId": "1377e88f07d58d8ddd972e554144198fff132106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
