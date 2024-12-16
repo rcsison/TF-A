@@ -16,6 +16,24 @@
       "message": "Can we load this binary from SMC call ? or by the coreboot ?",
       "revId": "59e400cf3117d5fad1dcf03a095dc9edad7d7ed6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a79966_160cb7b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-16T05:54:33Z",
+      "side": 1,
+      "message": "Due to the limited capacity of flash memory, it may be challenge to load this binary on coreboot.\n\nIt may be possible to load it via smc call, but we should still place these binaries in TF-A.\nLoading the binary in the power driver may be improper and potentially complicate the process of kernel upstream.",
+      "parentUuid": "96e6cbba_82439bfb",
+      "revId": "59e400cf3117d5fad1dcf03a095dc9edad7d7ed6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
