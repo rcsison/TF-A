@@ -22,6 +22,30 @@
       },
       "revId": "051c5d06fdbffd33fe2557ce89bef02b07a3584e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833c7bf9_bd1a5441",
+        "filename": "plat/mediatek/drivers/vcp/mt8196/vcp_reg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001468
+      },
+      "writtenOn": "2024-12-16T02:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2774f595_5591e837",
+      "range": {
+        "startLine": 34,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "051c5d06fdbffd33fe2557ce89bef02b07a3584e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
