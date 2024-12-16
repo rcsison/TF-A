@@ -300,8 +300,13 @@ int bl1_plat_handle_post_image_load(unsigned int image_id)
 	struct transfer_list_entry *te;
 
 	/* Convey this information to BL2 via its TL. */
+#ifdef __aarch64__
 	te = transfer_list_add(secure_tl, TL_TAG_SRAM_LAYOUT64,
 			       sizeof(meminfo_t), NULL);
+#else
+	te = transfer_list_add(secure_tl, TL_TAG_SRAM_LAYOUT32,
+			       sizeof(meminfo_t), NULL);
+#endif
 	assert(te != NULL);
 
 	bl1_plat_calc_bl2_layout(&bl1_tzram_layout,
