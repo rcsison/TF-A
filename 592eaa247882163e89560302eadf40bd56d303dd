@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e642aea8_dfa20daf",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2024-12-16T11:38:51Z",
+      "side": 1,
+      "message": "these 2 should be added in a separate patch on top. The version number should be v0.5 for that patch so as to differentiate adding the region info from PCI topology.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "592eaa247882163e89560302eadf40bd56d303dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
