@@ -1,11 +1,14 @@
-FF-A manifest binding to device tree
-====================================
+FF-A manifests binding to device tree
+=====================================
 
 This document defines the nodes and properties used to define a partition,
-according to the FF-A specification.
+according to the FF-A specification, and the SPMC manifest.
 
-Partition Properties
---------------------
+FF-A Partition Manifest Properties
+----------------------------------
+
+The FF-A partition manifest is consumed by the SPMC to configure the state
+associated with the related Secure Partition.
 
 - compatible [mandatory]
    - value type: <string>
@@ -186,7 +189,7 @@ Partition Properties
 .. _memory_region_node:
 
 Memory Regions
---------------
+~~~~~~~~~~~~~~
 
 - compatible [mandatory]
    - value type: <string>
@@ -250,7 +253,7 @@ Memory Regions
 .. _device_region_node:
 
 Device Regions
---------------
+~~~~~~~~~~~~~~
 
 - compatible [mandatory]
    - value type: <string>
@@ -342,6 +345,41 @@ Device Regions
    - value type: <empty>
    - Presence of this field implies that this endpoint must be granted exclusive
      access and ownership of this device's MMIO region.
+
+SPMC Manifest Properties
+------------------------
+
+This manifest containes the SPMC *attribute* node consumed by the SPMD at
+boot time.
+
+attribute
+~~~~~~~~~
+
+- spmc_id
+   - value type: <u32>
+   - Defines the endpoint ID value that SPMC can query through ``FFA_ID_GET``.
+- maj_ver
+   - value type: <u32>
+   - Major of the FF-A version implemented by the SPMC. SPMD checks against its own
+     version.
+- min_ver
+   - value type> <u32>
+   - Minor of the FF-A version implemented by the SPMC. SPMD checks against its own
+     version.
+- exec_state
+   - value type: <u32>
+   - Defines the SPMC execution state (AArch64 or aarch32).
+- load_address
+   - value type: <u64>
+   - Base physicall address in which the SPMC binary is placed.
+- entrypoint:
+   - value type: <u64>
+   - Defines the cold boot primary core entry point used by the SPMD (currently matches
+     ``BL32_BASE``) to enter the SPMC.
+- binary_size
+   - value type: <u32>
+   - Defines the size of the SPMC binary. It is used with load_address to sanitise the
+     specified entrypoint.
 
 --------------
 
