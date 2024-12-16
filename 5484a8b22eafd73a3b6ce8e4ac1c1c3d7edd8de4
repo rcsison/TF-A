@@ -16,6 +16,24 @@
       "message": "Nice implementation of bubble sort! It might be worthwhile to implement this in common code though similar to what u-boot does [1]. This should help anyone who has a need for such a function in future.\n\n[1] https://github.com/u-boot/u-boot/blob/master/include/sort.h#L20",
       "revId": "5484a8b22eafd73a3b6ce8e4ac1c1c3d7edd8de4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f31e51_e0b0d2f7",
+        "filename": "services/std_svc/drtm/drtm_res_address_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-16T15:43:24Z",
+      "side": 1,
+      "message": "This is actually insertion sort.\nI will address this in a follow-up patch where this implementation is required by other features. In the future, it might also be needed for DMA protection regions.",
+      "parentUuid": "9b518ae0_5925a88d",
+      "revId": "5484a8b22eafd73a3b6ce8e4ac1c1c3d7edd8de4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
