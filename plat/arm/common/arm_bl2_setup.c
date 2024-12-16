@@ -79,7 +79,7 @@ void arm_bl2_early_platform_setup(uintptr_t fw_config,
 	// TODO: modify the prototype of this function fw_config != bl2_tl
 	secure_tl = (struct transfer_list_header *)fw_config;
 
-	te = transfer_list_find(secure_tl, TL_TAG_SRAM_LAYOUT64);
+	te = transfer_list_find(secure_tl, TL_TAG_SRAM_LAYOUT);
 	assert(te != NULL);
 
 	bl2_tzram_layout = *(meminfo_t *)transfer_list_entry_data(te);
