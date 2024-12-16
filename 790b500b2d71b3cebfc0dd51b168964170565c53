@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87abb48_a1df9ac2",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-12-16T16:20:59Z",
+      "side": 1,
+      "message": "minor nit - can we move this to line 40? I see all CVE grouped from line 33 to line 39",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "790b500b2d71b3cebfc0dd51b168964170565c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
