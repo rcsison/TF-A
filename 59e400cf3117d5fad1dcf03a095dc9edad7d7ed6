@@ -34,6 +34,24 @@
       "parentUuid": "96e6cbba_82439bfb",
       "revId": "59e400cf3117d5fad1dcf03a095dc9edad7d7ed6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ec564a_f617c6aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-16T07:18:18Z",
+      "side": 1,
+      "message": "\u003e Due to the limited capacity of flash memory, it may be challenge to load this binary on coreboot.\n\nATF is built as the coreboot payload. It is included in the AP FW. (i.g. it already consumes the the flash memory size). We should move the binaries to coreboot if possible.",
+      "parentUuid": "31a79966_160cb7b0",
+      "revId": "59e400cf3117d5fad1dcf03a095dc9edad7d7ed6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
