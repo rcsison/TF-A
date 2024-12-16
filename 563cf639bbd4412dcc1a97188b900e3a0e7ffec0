@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d67f911_832b6ed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-12-16T22:29:00Z",
+      "side": 1,
+      "message": "Rendered doc is in here for review: https://ci-builds.trustedfirmware.org/static-files/gb_zvo2bqjO-cl_cCnGPweRT2lIMQOeF7wFv28y_ohsxNzM0Mzg4MTA3MjM5OjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci80NjI4NzE5L2FydGlmYWN0/artefacts/debug/build/html/lts.html",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
