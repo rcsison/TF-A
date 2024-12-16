@@ -214,10 +214,12 @@ def generate_sp_pkg(sp_node, sp_pkg, sp_img, sp_dtb):
 
 def generate_tl_pkg(sp_node, sp_pkg, sp_img, sp_dtb, hob_path = None):
     ''' Generate make rules for a Transfer List type package. '''
+    tlc_add_hob=f"\t$(Q)poetry run tlc add --entry 3 {hob_path} {sp_pkg}" if hob_path is not None else ""
     return f'''
 {sp_pkg}: {sp_dtb} {sp_img}
 \t$(Q)echo Generating {sp_pkg}
 \t$(Q)poetry run tlc create --size {get_size(sp_node)} --entry 262 {sp_dtb} {sp_pkg} --align 12
+{tlc_add_hob}
 \t$(Q)poetry run tlc add --entry 259 {sp_img} {sp_pkg}
 '''
 
@@ -241,7 +243,10 @@ def gen_partition_pkg(sp_layout, sp, args :dict):
     if package_type == "sp_pkg":
         partition_pkg_rule = generate_sp_pkg(sp_layout[sp], pkg, sp_img, sp_dtb)
     elif package_type == "tl_pkg":
-        partition_pkg_rule = generate_tl_pkg(sp_layout[sp], pkg, sp_img, sp_dtb)
+        # Conditionally provide the Hob.
+        hob_path = sp_layout[sp]["hob_path"] if sp_layout[sp].__contains__("hob_path") else None
+        partition_pkg_rule = generate_tl_pkg(
+                sp_layout[sp], pkg, sp_img, sp_dtb, hob_path)
     else:
         raise ValueError(f"Specified invalid pkg type {package_type}")
 
