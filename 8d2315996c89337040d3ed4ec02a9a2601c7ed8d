@@ -22,6 +22,30 @@
       },
       "revId": "8d2315996c89337040d3ed4ec02a9a2601c7ed8d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694555e2_b51f7db5",
+        "filename": "services/std_svc/drtm/drtm_main.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-16T17:00:04Z",
+      "side": 1,
+      "message": "oh yes, it is KiB. Fixed in the latest patch.",
+      "parentUuid": "e77aea62_70cb18a8",
+      "range": {
+        "startLine": 40,
+        "startChar": 43,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "8d2315996c89337040d3ed4ec02a9a2601c7ed8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
