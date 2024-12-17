@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69d2ee4_76b0c1e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-17T17:42:25Z",
+      "side": 1,
+      "message": "Verified on top change in series.",
+      "revId": "bc010c129c5b8ef9d88d382cbe209b1d6ddf6930",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
