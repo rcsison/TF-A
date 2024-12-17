@@ -22,6 +22,30 @@
       },
       "revId": "80db87f05e584489fb23a923cd1a85aa037367b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0c89d0_bf003aeb",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-17T16:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cacf3462_a2b50137",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 1
+      },
+      "revId": "80db87f05e584489fb23a923cd1a85aa037367b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
