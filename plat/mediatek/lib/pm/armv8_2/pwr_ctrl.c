@@ -103,10 +103,9 @@ unsigned int armv8_2_get_pwr_afflv(const psci_power_state_t *state_info)
 /* MediaTek mcusys power on control interface */
 static void armv8_2_mcusys_pwr_on_common(const struct mtk_cpupm_pwrstate *state)
 {
-	gicv3_distif_init();
-	mt_gic_distif_restore();
-	gic_sgi_restore_all();
 
+	mt_gic_distif_restore();
+	mt_gic_rdistif_restore();
 	dfd_resume();
 
 	/* Add code here that behavior before system enter mcusys'on */
@@ -118,13 +117,14 @@ static void armv8_2_mcusys_pwr_on_common(const struct mtk_cpupm_pwrstate *state)
 /* MediaTek mcusys power down control interface */
 static void armv8_2_mcusys_pwr_dwn_common(const struct mtk_cpupm_pwrstate *state)
 {
-	mt_gic_distif_save();
-	gic_sgi_save_all();
-
 	/* Add code here that behaves before entering mcusys off */
 	if (IS_CPUIDLE_FN_ENABLE(MTK_CPUPM_FN_SUSPEND_MCUSYS)) {
 		mtk_cpu_pwr.ops->mcusys_suspend(state);
 	}
+
+	mt_gic_rdistif_save();
+	/* save gic context after cirq enable */
+	mt_gic_distif_save();
 }
 
 /* MediaTek Cluster power on control interface */
@@ -154,15 +154,7 @@ static void armv8_2_cpu_pwr_on_common(const struct mtk_cpupm_pwrstate *state, un
 {
 	coordinate_cluster_pwron();
 
-	gicv3_rdistif_init(plat_my_core_pos());
-	gicv3_cpuif_enable(plat_my_core_pos());
-
-	/* If MCUSYS has been powered down then restore GIC redistributor for all CPUs. */
-	if (IS_PLAT_SYSTEM_RETENTION(state->pwr.afflv)) {
-		mt_gic_rdistif_restore_all();
-	} else {
-		mt_gic_rdistif_restore();
-	}
+	mt_gic_cpuif_enable();
 }
 
 /* MediaTek CPU power down control interface */
@@ -172,9 +164,7 @@ static void armv8_2_cpu_pwr_dwn_common(const struct mtk_cpupm_pwrstate *state, u
 		coordinate_cluster_pwroff();
 	}
 
-	mt_gic_rdistif_save();
-	gicv3_cpuif_disable(plat_my_core_pos());
-	gicv3_rdistif_off(plat_my_core_pos());
+	mt_gic_cpuif_disable();
 }
 
 static void armv8_2_cpu_pwr_resume(const struct mtk_cpupm_pwrstate *state, unsigned int pstate)
@@ -242,6 +232,8 @@ static void armv8_2_power_domain_on_finish(const psci_power_state_t *state)
 		},
 	};
 
+	mt_gic_pcpu_init();
+
 	armv8_2_cpu_pwr_on(&pm_state, pstate);
 
 	nb.cpuid = pm_state.info.cpuid;
@@ -267,6 +259,8 @@ static void armv8_2_power_domain_off(const psci_power_state_t *state)
 		},
 	};
 	armv8_2_cpu_pwr_off(&pm_state, pstate);
+
+	mt_gic_redistif_off();
 
 	nb.cpuid = pm_state.info.cpuid;
 	nb.pwr_domain = pstate;
