@@ -1,0 +1,11 @@
+Allow-CI+2: Manish Pandey <manish.pandey2@arm.com>
+Maintainer-Review+1: André Przywara <andre.przywara@arm.com>
+Code-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Owner-Review+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Submitted-by: André Przywara <andre.przywara@arm.com>
+Submitted-at: Tue, 17 Dec 2024 11:39:10 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34000
+Comments-Total: 6
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
