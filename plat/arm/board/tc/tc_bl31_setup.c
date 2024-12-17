@@ -193,6 +193,8 @@ void tc_bl31_plat_runtime_setup(void)
 	/* Start secure watchdog timer. */
 	plat_arm_secure_wdt_start();
 
+	psa_status_t status;
+
 	arm_bl31_plat_runtime_setup();
 
 	/* Initialise RSE communication channel */
