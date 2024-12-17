@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb865392_bf27ed16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-12-17T22:32:02Z",
+      "side": 1,
+      "message": "Propagating verified+1 from https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34038/3 based on CI+2 run https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2720/",
+      "revId": "26293a746319e7073dd3699be0afcd2277ad1999",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
