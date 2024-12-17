@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "034f5f6f_cc7dbeb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2024-12-17T19:35:07Z",
+      "side": 1,
+      "message": "Please note that this patch also adds new registers TTBR0_EL2 and VTTBR_EL2 to the crash dump regardless of 128-bit support.",
+      "parentUuid": "4c016bcb_c2c29ab5",
+      "revId": "0572eb55ebfccec133f21eda3e71387e41308d14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b8022a5_33c7719b",
