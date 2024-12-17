@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a18e36_e3498d32",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-17T06:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dfc3681_52bfa0ce",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 18
+      },
+      "revId": "651ea478b53db7caf4dc88a87550f7f6d63cadfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b7c54f5_88725ee9",
@@ -81,6 +105,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d43d92_d83a8c57",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-17T06:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b7c54f5_88725ee9",
+      "revId": "651ea478b53db7caf4dc88a87550f7f6d63cadfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100617a1_ab1df9d1",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-17T06:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d9b888_09a1ff99",
+      "range": {
+        "startLine": 231,
+        "startChar": 60,
+        "endLine": 231,
+        "endChar": 61
+      },
+      "revId": "651ea478b53db7caf4dc88a87550f7f6d63cadfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63cd34b4_60e626fc",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-12-16T06:32:45Z",
       "side": 1,
       "message": "move to the next line",
+      "range": {
+        "startLine": 232,
+        "startChar": 54,
+        "endLine": 232,
+        "endChar": 76
+      },
+      "revId": "651ea478b53db7caf4dc88a87550f7f6d63cadfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03480ed_3807151b",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_power.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-17T06:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63cd34b4_60e626fc",
       "range": {
         "startLine": 232,
         "startChar": 54,
