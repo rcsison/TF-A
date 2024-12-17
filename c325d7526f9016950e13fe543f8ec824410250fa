@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d72cc2_319cf5ee",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-17T15:48:19Z",
+      "side": 1,
+      "message": "Why this need to be defined a global? can you move this to line no. 195?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "c325d7526f9016950e13fe543f8ec824410250fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
