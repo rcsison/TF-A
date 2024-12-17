@@ -88,6 +88,24 @@
       "parentUuid": "eaf5b936_0c0f5564",
       "revId": "acb09373baa1f951b68168e044ddf94d299ef44f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba7d9f7_944b3b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2024-12-17T14:28:01Z",
+      "side": 1,
+      "message": "Thanks to Yann, Marcin and Jens for the time they spent on this patchset.",
+      "parentUuid": "fe248596_b08867a7",
+      "revId": "acb09373baa1f951b68168e044ddf94d299ef44f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
