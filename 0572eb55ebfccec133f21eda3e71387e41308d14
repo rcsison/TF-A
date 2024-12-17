@@ -99,6 +99,30 @@
       },
       "revId": "0572eb55ebfccec133f21eda3e71387e41308d14",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ac1d70_679ee8c4",
+        "filename": "include/arch/aarch64/sysreg128_macros.S",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2024-12-17T22:39:46Z",
+      "side": 1,
+      "message": "\u003eadd a declaration to the respective .h file.\n\nmay not be needed if we just make it global just like read/writes funcs ?",
+      "parentUuid": "0e645c78_31756435",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "0572eb55ebfccec133f21eda3e71387e41308d14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
