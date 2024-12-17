@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f938ed3f_05db85ba",
+        "filename": "docs/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T14:16:53Z",
+      "side": 1,
+      "message": "Maybe this should go in the `about` section, near the `1.2. Release Processes` page.\nBy the way we could also add a link to the LTS page at https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/docs/about/release-information.rst#38",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55fe09ae_49b140c4",
         "filename": "docs/lts.rst",
         "patchSetId": 3
@@ -43,6 +60,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a76c10d5_a0c299bf",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T14:16:53Z",
+      "side": 1,
+      "message": "Maybe (in another patch) we could also mention some registration like the European Cyber Resilience Act",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ef8683_01e25e13",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T14:16:53Z",
+      "side": 1,
+      "message": "This is no more the case. The latest kernel LTS is v6.12 and will be supported for only 2 years.",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7927ed88_1f107783",
         "filename": "docs/lts.rst",
         "patchSetId": 3
@@ -59,6 +110,103 @@
         "startChar": 0,
         "endLine": 129,
         "endChar": 18
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f1fcf0_a3ea1c12",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T14:16:53Z",
+      "side": 1,
+      "message": "The first LTS version in the v2.10 branch was v2.10.1. Putting a zero was a mistake on lts-v2.8 branch, as the official release v2.8 has also a tag v2.8.0, which is confusing with lts-v2.8.0. That\u0027s why the first lts-v2.10 release was lts-v2.10.1.\n\nThe error is also in the PNG file.",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 22
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8ff9cf_b865b30d",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T14:16:53Z",
+      "side": 1,
+      "message": "We could directly point to https://trustedfirmware-a.readthedocs.io/en/latest/about/maintainers.html#lts-maintainers",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ff510c_fe0abb72",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T14:16:53Z",
+      "side": 1,
+      "message": "Some of the things of this list are now automated, this could be mention (in a follow-up patch)",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5153e7_7aa8639a",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T14:16:53Z",
+      "side": 1,
+      "message": "We can have more than one \"logical\" fix in a LTS release.",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccbe00ce_49676ab5",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T14:16:53Z",
+      "side": 1,
+      "message": "Doesn\u0027t that sound too strong? (Maybe that\u0027s just a translation problem for me 😊)",
+      "range": {
+        "startLine": 279,
+        "startChar": 11,
+        "endLine": 279,
+        "endChar": 14
       },
       "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
