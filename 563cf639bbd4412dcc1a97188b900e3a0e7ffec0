@@ -16,6 +16,52 @@
       "message": "Rendered doc is in here for review: https://ci-builds.trustedfirmware.org/static-files/gb_zvo2bqjO-cl_cCnGPweRT2lIMQOeF7wFv28y_ohsxNzM0Mzg4MTA3MjM5OjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci80NjI4NzE5L2FydGlmYWN0/artefacts/debug/build/html/lts.html",
       "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fe09ae_49b140c4",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-12-17T13:01:28Z",
+      "side": 1,
+      "message": "We should add one more entry to document the conversion from pdf to rst.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7927ed88_1f107783",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2024-12-17T13:01:28Z",
+      "side": 1,
+      "message": "We should also add sections for the dependent components - hafnium, optee, CI scripts. Maybe a new commit? Your choice.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
