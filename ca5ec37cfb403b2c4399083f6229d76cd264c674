@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10af1a8_230cd15c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-17T09:05:08Z",
+      "side": 1,
+      "message": "true, but this doesn\u0027t refer to the lower EL - it refers to the EL3 implementation of the SMCCC call. All I\u0027m saying is that I want to have a naive implementation where it simply reads the sysreg to gather all information it needs.",
+      "parentUuid": "fd29d4bc_ce8ccabe",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "ca5ec37cfb403b2c4399083f6229d76cd264c674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "55439e89_5f425d43",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-12T22:05:20Z",
       "side": 1,
       "message": "unrelated to your changes, is this true? This function is called from each world ctx setup.",
+      "range": {
+        "startLine": 774,
+        "startChar": 33,
+        "endLine": 774,
+        "endChar": 62
+      },
+      "revId": "ca5ec37cfb403b2c4399083f6229d76cd264c674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d43a37_d278e256",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-17T09:05:08Z",
+      "side": 1,
+      "message": "I\u0027ve dropped the comment altogether.",
+      "parentUuid": "e295773e_caf39dce",
       "range": {
         "startLine": 774,
         "startChar": 33,
