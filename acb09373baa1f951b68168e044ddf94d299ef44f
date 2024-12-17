@@ -70,6 +70,24 @@
       "parentUuid": "4a4047b2_7668228c",
       "revId": "acb09373baa1f951b68168e044ddf94d299ef44f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe248596_b08867a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-17T09:05:07Z",
+      "side": 1,
+      "message": "Thanks Marcin! I only pinged Jens as he\u0027s the only one listed for QEMU platform maintainers (https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/docs/about/maintainers.rst#787). Should we add your name as well?",
+      "parentUuid": "eaf5b936_0c0f5564",
+      "revId": "acb09373baa1f951b68168e044ddf94d299ef44f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
