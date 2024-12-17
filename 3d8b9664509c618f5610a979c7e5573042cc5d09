@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9bb9c45_da2bdea7",
+        "filename": "plat/mediatek/include/lpm/mt_lpm_dispatch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2024-12-17T08:33:44Z",
+      "side": 1,
+      "message": "```\n#include \u003cstdint.h\u003e\n\n#include \"mt_lpm_smc.h\"\n#include \u003cmtk_sip_svc.h\u003e\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "3d8b9664509c618f5610a979c7e5573042cc5d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59be7a61_c443b491",
         "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
         "patchSetId": 2
