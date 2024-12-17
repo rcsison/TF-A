@@ -52,6 +52,24 @@
       "parentUuid": "31a79966_160cb7b0",
       "revId": "59e400cf3117d5fad1dcf03a095dc9edad7d7ed6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0922cebd_61ec6090",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-17T06:27:28Z",
+      "side": 1,
+      "message": "Got it.\nAfter discussion, we\u0027ll do this ce loading on kernel side and try to upstream it.\nThis patch is no longer needed on tf-a side, thanks😊.",
+      "parentUuid": "68ec564a_f617c6aa",
+      "revId": "59e400cf3117d5fad1dcf03a095dc9edad7d7ed6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
