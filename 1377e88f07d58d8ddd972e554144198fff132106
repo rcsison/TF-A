@@ -214,6 +214,30 @@
       },
       "revId": "1377e88f07d58d8ddd972e554144198fff132106",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec18c2e9_233ed34d",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-17T18:56:41Z",
+      "side": 1,
+      "message": "Resolving this, as it is not blocking this patch and need some discussion for other properties in the tb_fw_config.",
+      "parentUuid": "99c1ead4_197f9cea",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 42
+      },
+      "revId": "1377e88f07d58d8ddd972e554144198fff132106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
