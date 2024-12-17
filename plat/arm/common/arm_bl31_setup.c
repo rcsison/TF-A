@@ -95,15 +95,10 @@ IMPORT_SYM(unsigned long, __STACKS_END__, BL_STACKS_END_UNALIGNED);
 struct entry_point_info *bl31_plat_get_next_image_ep_info(uint32_t type)
 {
 	entry_point_info_t *next_image_info;
-
 	assert(sec_state_is_valid(type));
+
 	if (type == NON_SECURE) {
-#if TRANSFER_LIST && !RESET_TO_BL31
-		next_image_info = transfer_list_set_handoff_args(
-			ns_tl, &bl33_image_ep_info);
-#else
 		next_image_info = &bl33_image_ep_info;
-#endif
 	}
 #if ENABLE_RME
 	else if (type == REALM) {
@@ -113,6 +108,11 @@ struct entry_point_info *bl31_plat_get_next_image_ep_info(uint32_t type)
 	else {
 		next_image_info = &bl32_image_ep_info;
 	}
+
+#if TRANSFER_LIST
+	transfer_list_set_handoff_args(type == SECURE ? secure_tl : ns_tl,
+				       next_image_info);
+#endif /* TRANSFER_LIST */
 
 	/*
 	 * None of the images on the ARM development platforms can have 0x0
