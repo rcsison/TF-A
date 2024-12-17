@@ -30,6 +30,8 @@
 #include <drivers/arm/rse_comms.h>
 #include <plat/common/platform.h>
 
+psa_status_t status;
+
 #ifdef PLATFORM_TEST_TFM_TESTSUITE
 /*
  * We pretend using an external RNG (through MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG
