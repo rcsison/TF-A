@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3042cb_b2b7b20f",
+        "filename": "plat/xilinx/common/plat_startup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-12-18T11:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d75aa801_16743610",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "edfadba04d03104880ac68ffac0e909db7c706c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d523df1_57785735",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dee32a3_447086be",
+        "filename": "plat/xilinx/common/plat_startup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-12-18T11:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d523df1_57785735",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "edfadba04d03104880ac68ffac0e909db7c706c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d75afeeb_591e8573",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-18T08:51:15Z",
       "side": 1,
       "message": "same as above",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 14
+      },
+      "revId": "edfadba04d03104880ac68ffac0e909db7c706c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a786a4e_f00d30a5",
+        "filename": "plat/xilinx/common/plat_startup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-12-18T11:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d75afeeb_591e8573",
       "range": {
         "startLine": 113,
         "startChar": 0,
