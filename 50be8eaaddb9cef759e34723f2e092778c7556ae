@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dee0d5dd_b5ab544e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-12-18T13:17:20Z",
+      "side": 1,
+      "message": "Thanks for pointing out this.\n\nLet us refine the commit log as:\n\nfeat(tc): Get entropy with PSA Crypto API\n\nThe PSA Crypto API is available with sending messages to RSE.  Change to invoke PSA Crypto API for getting entropy.",
+      "parentUuid": "d318704f_a31361ce",
+      "revId": "50be8eaaddb9cef759e34723f2e092778c7556ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdb4c299_d209f3b9",
         "filename": "plat/arm/board/tc/tc_trng.c",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-18T12:01:57Z",
       "side": 1,
       "message": "is this flag defined anywhere? I don\u0027t see it in platform.mk",
+      "revId": "50be8eaaddb9cef759e34723f2e092778c7556ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8902df_5627b78a",
+        "filename": "plat/arm/board/tc/tc_trng.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-12-18T13:17:20Z",
+      "side": 1,
+      "message": "Yeah, we need to remove the macro `TC_WITH_RSE_COMMS`.  This build config has been removed in the MHUv3 channel enabling patch.",
+      "parentUuid": "cdb4c299_d209f3b9",
       "revId": "50be8eaaddb9cef759e34723f2e092778c7556ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
