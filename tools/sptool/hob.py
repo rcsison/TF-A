@@ -74,6 +74,12 @@ STMM_BOOT_MODE = EFI_BOOT_WITH_FULL_CONFIGURATION
 STMM_MMRAM_REGION_STATE_DEFAULT = EFI_CACHEABLE | EFI_ALLOCATED
 STMM_MMRAM_REGION_STATE_HEAP = EFI_CACHEABLE | EFI_ALLOCATED
 
+'''`struct` python module allows user to specify endianness.
+We are expecting FVP or STMM platform as target and that they will be
+little-endian. See `struct` python module documentation if other endianness is
+needed.'''
+ENDIANNESS="<"
+
 #helper for fdt nose property parsing
 def get_uint32_property_value(fdt_node, name):
     if fdt_node.exist_property(name):
@@ -119,7 +125,7 @@ class EFI_GUID:
         self.format_str = "IHH8B"
 
     def pack(self):
-        return struct.pack(self.format_str, self.time_low, self.time_mid,
+        return struct.pack((ENDIANNESS+self.format_str), self.time_low, self.time_mid,
                 self.time_hi_and_version, *self.clock_seq_and_node)
 
 class Hob_Generic_Header:
@@ -130,7 +136,7 @@ class Hob_Generic_Header:
         self.reserved = 0
 
     def pack(self):
-        return struct.pack(self.format_str, self.hob_type, self.hob_length, self.reserved)
+        return struct.pack((ENDIANNESS+self.format_str), self.hob_type, self.hob_length, self.reserved)
 
 class Hob_Guid:
     def __init__(self, name : EFI_GUID, data_format_str, data):
@@ -145,7 +151,7 @@ class Hob_Guid:
         self.format_str = self.header.format_str + self.name.format_str + data_format_str
 
     def pack(self):
-        return self.header.pack() + self.name.pack() + struct.pack(self.data_format_str, *self.data)
+        return self.header.pack() + self.name.pack() + struct.pack((ENDIANNESS+self.data_format_str), *self.data)
 
 class Handoff_Info_Table:
     def __init__(self, memory_base, memory_size, free_memory_base,
@@ -174,7 +180,7 @@ class Handoff_Info_Table:
         self.hob_end = hob_end_addr
 
     def pack(self):
-        return self.header.pack() + struct.pack(self.format_str, self.version,
+        return self.header.pack() + struct.pack((ENDIANNESS+self.format_str), self.version,
                 self.boot_mode, self.memory_top, self.memory_bottom,
                 self.free_memory_top, self.free_memory_bottom, self.hob_end)
 
@@ -189,7 +195,7 @@ class Firmware_Volume_Hob:
         self.length = int(page_count << (PAGE_SIZE_SHIFT + granule << 1))
 
     def pack(self):
-        return self.header.pack() + struct.pack(self.data_format_str,
+        return self.header.pack() + struct.pack((ENDIANNESS+self.data_format_str),
                 self.base_address, self.length)
 
 class End_of_Hoblist_Hob:
