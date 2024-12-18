@@ -73,12 +73,44 @@ used:
    The address provided to the FVP must match the ``EL3_PAYLOAD_BASE`` address
    used when building TF-A.
 
-Booting a preloaded kernel image
---------------------------------
+Booting a kernel image in BL33
+------------------------------
 
 TF-A can boot a Linux kernel, which uses a ramdisk as a filesystem. The
 required initrd properties are injected in to the device tree at build
 time.
+
+Kernel image packaged in fip as a BL33 image
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A Linux kernel image can be packaged in the fip as a BL33 image and then
+booted in TF-A.
+
+For example, the firmware can be built as:
+
+.. code:: shell
+
+    make PLAT=fvp DEBUG=1             \
+    ARM_LINUX_KERNEL_AS_BL33          \
+    BL33=<path-to-kernel-binary>      \
+    INSERT_INITRD_TO_DTB=1            \
+    INITRD_BASE=0x90000000            \
+    INITRD_SIZE=0x8000000             \
+    all fip
+
+.. note::
+    ``INITRD_SIZE`` value can also be set by obtaining it directly from an initrd
+    file on the command line as:
+    ``INITRD_SIZE=`printf "0x%x\n" $(stat -Lc %s ./path-to/initrd-img.bin)` \``
+
+Now the fvp binary can be run as:
+
+.. code:: shell
+
+    <path-to>/FVP_Base_AEMv8A-AEMv8A                            \
+    -C bp.secureflashloader.fname=<path-to>/bl1.bin             \
+    -C bp.flashloader0.fname=<path-to>/fip.bin                  \
+    --data cluster0.cpu0="<path-to>/<initrd.bin>"@0x90000000
 
 Preloaded kernel image - RESET_TO_BL1
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -100,11 +132,6 @@ built like this:
     INITRD_SIZE=0x8000000             \
     all fip
 
-.. note::
-    ``INITRD_SIZE`` value can also be set by obtaining it directly from an initrd
-    file on the command line as:
-    ``INITRD_SIZE=`printf "0x%x\n" $(stat -Lc %s ./path-to/initrd-img.bin)` \``
-
 Now the FVP binary can be run with the following command:
 
 .. code:: shell
@@ -115,8 +142,8 @@ Now the FVP binary can be run with the following command:
     --data cluster0.cpu0="<path-to>/<kernel-binary>"@0x80080000 \
     --data cluster0.cpu0="<path-to>/<initrd.bin>"@0x90000000
 
-Booting a preloaded kernel image - Reset to BL31 (Base FVP)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Preloaded kernel image - Reset to BL31
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 We can also boot a Linux kernel by jumping directly to BL31 ``RESET_TO_BL31=1``.
 This requires preloading a DTB into memory. We can inject the initrd start and
