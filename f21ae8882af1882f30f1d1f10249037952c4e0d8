@@ -70,6 +70,24 @@
       "parentUuid": "328cf105_24cd0bf1",
       "revId": "f21ae8882af1882f30f1d1f10249037952c4e0d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703f3b8e_05c89df0",
+        "filename": "fdts/tc3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-18T14:06:26Z",
+      "side": 1,
+      "message": "Added. Let me know if that is suitable.",
+      "parentUuid": "733fbbfe_bb8c47f6",
+      "revId": "f21ae8882af1882f30f1d1f10249037952c4e0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
