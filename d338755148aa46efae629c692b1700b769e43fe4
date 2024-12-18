@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1ddaa7_e5f7fb8d",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-18T06:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2db429a_05a77b7e",
+      "range": {
+        "startLine": 54,
+        "startChar": 89,
+        "endLine": 54,
+        "endChar": 90
+      },
+      "revId": "d338755148aa46efae629c692b1700b769e43fe4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2858b3d_ab91647e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-18T03:21:09Z",
       "side": 1,
       "message": "Exceed 96 characters. Print the message in `wait_for_state_ready`.",
+      "range": {
+        "startLine": 68,
+        "startChar": 77,
+        "endLine": 68,
+        "endChar": 85
+      },
+      "revId": "d338755148aa46efae629c692b1700b769e43fe4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddc16e6_c360fbf9",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2024-12-18T06:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2858b3d_ab91647e",
       "range": {
         "startLine": 68,
         "startChar": 77,
