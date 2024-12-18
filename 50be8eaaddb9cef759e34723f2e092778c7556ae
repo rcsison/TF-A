@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d318704f_a31361ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-18T11:47:46Z",
+      "side": 1,
+      "message": "I don\u0027t think your commit message is relevant. There are no additional/fewer calls to plat_get_entropy() and I don\u0027t see what the unification is.\n\nCode LGTM though",
+      "revId": "50be8eaaddb9cef759e34723f2e092778c7556ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
