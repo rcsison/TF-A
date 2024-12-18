@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc079c9_5d97ead2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-18T08:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97537f77_db6f7910",
+      "revId": "22c8520791c75912eed83de96043ea4320e918b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d8053a_c06ca48a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-18T07:58:12Z",
       "side": 1,
       "message": "Can you provide explanation in the commit message regarding this failure?",
+      "revId": "22c8520791c75912eed83de96043ea4320e918b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32fdb85b_5f0bd885",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-18T08:26:04Z",
+      "side": 1,
+      "message": "I updated it, can you let me know if this is any better?",
+      "parentUuid": "69d8053a_c06ca48a",
       "revId": "22c8520791c75912eed83de96043ea4320e918b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
