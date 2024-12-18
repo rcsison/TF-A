@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecc8530_628f916b",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-18T04:06:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0483bd55_ce556128",
+      "range": {
+        "startLine": 340,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 9
+      },
+      "revId": "5ecfd7fd8d2ffe65ddc5e4c49caf10d6cb4595dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cb383d7_16a0f22f",
