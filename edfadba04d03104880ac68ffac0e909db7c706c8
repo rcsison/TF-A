@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75aa801_16743610",
+        "filename": "plat/xilinx/common/plat_startup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2024-12-18T08:51:15Z",
+      "side": 1,
+      "message": "function return type is uint32_t and \"flags\" is of uint64_t.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "edfadba04d03104880ac68ffac0e909db7c706c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d523df1_57785735",
+        "filename": "plat/xilinx/common/plat_startup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2024-12-18T08:51:15Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "edfadba04d03104880ac68ffac0e909db7c706c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75afeeb_591e8573",
+        "filename": "plat/xilinx/common/plat_startup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2024-12-18T08:51:15Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 14
+      },
+      "revId": "edfadba04d03104880ac68ffac0e909db7c706c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
