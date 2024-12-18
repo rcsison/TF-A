@@ -1626,7 +1626,7 @@ ifeq (${NEED_FDT},yes)
     ifeq ($(INSERT_INITRD_TO_DTB),1)
         $(eval FIP_DEPS += insert_initrd_dtb)
         INITRD_SIZE ?= 0x8000000
-        INITRD_BASE ?= 0x88000000
+        INITRD_BASE ?= 0x90000000
         $(eval initrd_start = $(shell printf "%d\n" $(INITRD_BASE)))
 
         ifdef INITRD_PATH
