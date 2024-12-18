@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03bdc1f_20cfddbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-18T09:35:22Z",
+      "side": 1,
+      "message": "Out of curiosity, why did we stop providing a reference to the errata notice for the specific CPU? How should one cross reference the affected CPU versions without it?",
+      "revId": "ebc090fbf47a25a1ef84657d03198fc3a29d28e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
