@@ -22,6 +22,30 @@
       },
       "revId": "b19248eec1f1b7f56a7de98d7b98db9c4ee4b249",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c375140_4582c069",
+        "filename": "plat/arm/board/common/board_common.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001289
+      },
+      "writtenOn": "2024-12-18T14:27:04Z",
+      "side": 1,
+      "message": "Indeed, we need the default fall-back ROTprivk as we now generate the public key regardless.\n\nAs for your final point: I\u0027m not sure I understand the case for making an exception here for 384-bit eliptic curve. Throughout this patch stack I have assumed that ROT_KEY\u003decdsa and KEY_SIZE-384 implies that the ROT key should be a 384-bit eliptic curve. If someone specifies `KEY_SIZE\u003d384` then presumably they want to use 384-bit eliptic curves everywhere, instead of also having to support 256-bit keys for this single case. I may be misunderstanding the use-cases here.",
+      "parentUuid": "83bd3c3c_8fd91a2c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "b19248eec1f1b7f56a7de98d7b98db9c4ee4b249",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
