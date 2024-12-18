@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f6f39e_1c9ab893",
+        "filename": "plat/mediatek/drivers/apusys/apusys_rv/2.0/apusys_rv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-18T07:10:26Z",
+      "side": 1,
+      "message": "If I understand it correctly, HW semaphore is used for guarding the critical section between hardwares and spin_lock is used for guarding  the critical section between CPUs. right ?\n\nIt is fine to keep currently code.",
+      "parentUuid": "eace4c6b_e2a29aac",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "21726aea479371f81dd54d73dda2025df455a7b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f4972e_14d2f35e",
