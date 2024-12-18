@@ -34,6 +34,24 @@
       "parentUuid": "642ab93d_925be37e",
       "revId": "668ec21c4ba8197dd0aca7926b585cbcb6df4a52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c02ad9_0f194994",
+        "filename": "plat/arm/board/tc/tc_stack_protector.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2024-12-18T13:22:42Z",
+      "side": 1,
+      "message": "A better way is to send message to RSE for getting RNG.  This requires to refactor common code to allow RSE comm initialization in very early phase.  From the development perspective, this is not bad for us to enable the stack sanity checking.",
+      "parentUuid": "d218347f_d4597ed9",
+      "revId": "668ec21c4ba8197dd0aca7926b585cbcb6df4a52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
