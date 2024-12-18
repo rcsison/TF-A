@@ -69,6 +69,24 @@
       "parentUuid": "3ab5dcf6_587e6e21",
       "revId": "514dd5f7e3ebcf007b5ad60748ab2fb6bcd579b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e06ce5_136130cc",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-18T12:47:37Z",
+      "side": 1,
+      "message": "I checked the comment and the one above, in one Leo said to remove the MTE setting, and from my understanding from the latter comment it seemed like we wanted it as 0. Just changed it to 1 though.",
+      "parentUuid": "a345221d_4da8dccd",
+      "revId": "514dd5f7e3ebcf007b5ad60748ab2fb6bcd579b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
