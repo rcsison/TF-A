@@ -105,6 +105,24 @@
       "parentUuid": "50e06ce5_136130cc",
       "revId": "514dd5f7e3ebcf007b5ad60748ab2fb6bcd579b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b065c029_47919472",
+        "filename": "plat/arm/board/tc/platform.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-18T12:54:36Z",
+      "side": 1,
+      "message": "I believe I did both.",
+      "parentUuid": "13386f92_c3f53a18",
+      "revId": "514dd5f7e3ebcf007b5ad60748ab2fb6bcd579b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
