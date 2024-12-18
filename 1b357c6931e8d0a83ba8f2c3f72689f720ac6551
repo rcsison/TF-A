@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f575b354_75784bd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-18T19:13:16Z",
+      "side": 1,
+      "message": "This should be \"rdv3\" instead of rme",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "1b357c6931e8d0a83ba8f2c3f72689f720ac6551",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d03008_cfbbefe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-18T19:13:16Z",
+      "side": 1,
+      "message": "I also see this implementation fvp_common.c (again under RME), was just wondering can we have a common implementation of this in plat/arm/common/arm_common.c near arm_gpt_setup() inside ENABLE_RME flag.",
+      "revId": "1b357c6931e8d0a83ba8f2c3f72689f720ac6551",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
