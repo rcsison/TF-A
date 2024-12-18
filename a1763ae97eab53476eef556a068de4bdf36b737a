@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8c45be_b36f960a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-18T09:31:50Z",
+      "side": 1,
+      "message": "@Jason-ch.Chen and @gavin.liu this patch needs `Code-Owner-Review` and `Verified`.",
+      "revId": "a1763ae97eab53476eef556a068de4bdf36b737a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
