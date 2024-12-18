@@ -46,6 +46,12 @@ Arm FVP Platform Specific Build Options
    is ``0``, which means the redistributor pages of all CPU cores are marked
    as read and write.
 
+-  ``INSERT_INITRD_TO_DTB`` : Enable the insertion of initrd properties to the
+   device tree blob at build time.
+
+   - ``INITRD_SIZE`` : Provide the initrd size value (hex format)
+   - ``INITRD_BASE`` : Provide the initrd base address in memory (hex format)
+
 --------------
 
-*Copyright (c) 2019-2024, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2025, Arm Limited. All rights reserved.*
