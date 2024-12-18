@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497ab0a4_1013ea3f",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-18T03:21:09Z",
+      "side": 1,
+      "message": "initialization is not needed.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "dae9b73ffd824f56611a7bf264742addba981ddc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
