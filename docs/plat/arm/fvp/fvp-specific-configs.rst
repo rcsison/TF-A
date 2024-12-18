@@ -73,21 +73,26 @@ used:
    The address provided to the FVP must match the ``EL3_PAYLOAD_BASE`` address
    used when building TF-A.
 
-Booting a preloaded kernel image
---------------------------------
+Booting a kernel image in BL33
+------------------------------
 
-The following example uses a simplified boot flow to boot a Linux kernel
-using TF-A, which will use a ramdisk as filesystem. This can be useful if
-the kernel is already present in memory (like in FVP).
+TF-A can boot a Linux kernel, which uses a ramdisk as a filesystem. The
+required initrd properties are injected in to the device tree at build
+time.
 
-For example, if the kernel is loaded at ``0x80080000`` the firmware can be
-built like this:
+Kernel image packaged in fip as a BL33 image
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A Linux kernel image can be packaged in the fip as a BL33 image and then
+booted in TF-A.
+
+For example, the firmware can be built as:
 
 .. code:: shell
 
     make PLAT=fvp DEBUG=1             \
-    ARM_LINUX_KERNEL_AS_BL33=1        \
-    PRELOADED_BL33_BASE=0x80080000    \
+    ARM_LINUX_KERNEL_AS_BL33          \
+    BL33=<path-to-kernel-binary>      \
     INSERT_INITRD_TO_DTB=1            \
     all fip
 
@@ -98,12 +103,40 @@ built like this:
     below. Users can override these defaults per their use case.
 
     | ``INITRD_SIZE         :      Default 0x8000000``
-    | ``INITRD_BASE         :      Default 0x88000000``
+    | ``INITRD_BASE         :      Default 0x90000000``
     | ``INITRD_UBOOT_HEADER :      Default initrd has no uboot header``
 
     ``INITRD_PATH`` option can also be used, which takes the path of an initrd
     file to determine its exact size. Path can be absolute or relative. No
     need to provide ``INITRD_SIZE`` if providing the path to a valid initrd.
+
+Now the fvp binary can be run as:
+
+.. code:: shell
+
+    <path-to>/FVP_Base_AEMv8A-AEMv8A                            \
+    -C bp.secureflashloader.fname=<path-to>/bl1.bin             \
+    -C bp.flashloader0.fname=<path-to>/fip.bin                  \
+    --data cluster0.cpu0="<path-to>/<initrd.bin>"@0x90000000
+
+Preloaded kernel image - RESET_TO_BL1
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The following example uses a simplified boot flow to boot a Linux kernel
+using TF-A. This can be useful if the kernel is already present in memory
+(like in FVP).
+
+For example, if the kernel is loaded at ``0x80080000`` the firmware can be
+built like this:
+
+.. code:: shell
+
+    make PLAT=fvp DEBUG=1             \
+    ARM_LINUX_KERNEL_AS_BL33=1        \
+    PRELOADED_BL33_BASE=0x80080000    \
+    INSERT_INITRD_TO_DTB=1            \
+    INITRD_SIZE=0x8000000             \
+    all fip
 
 Now the FVP binary can be run with the following command:
 
@@ -113,10 +146,10 @@ Now the FVP binary can be run with the following command:
     -C bp.secureflashloader.fname=<path-to>/bl1.bin             \
     -C bp.flashloader0.fname=<path-to>/fip.bin                  \
     --data cluster0.cpu0="<path-to>/<kernel-binary>"@0x80080000 \
-    --data cluster0.cpu0="<path-to>/<initrd.bin>"@0x88000000
+    --data cluster0.cpu0="<path-to>/<initrd.bin>"@0x90000000
 
-Booting a preloaded kernel image - Reset to BL31 (Base FVP)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Preloaded kernel image - Reset to BL31
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 We can also boot a Linux kernel by jumping directly to BL31 ``RESET_TO_BL31=1``.
 This requires preloading a Device Tree Blob in to memory. We can inject the
