@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992637ff_3ad66cc6",
+        "filename": "fdts/tc3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-18T12:03:00Z",
+      "side": 1,
+      "message": "a comment saying this isn\u0027t secure and why it\u0027s here might be good",
+      "revId": "f21ae8882af1882f30f1d1f10249037952c4e0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
