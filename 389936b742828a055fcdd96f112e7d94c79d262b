@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6210ed48_311d7f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-18T14:42:08Z",
+      "side": 1,
+      "message": "This patch is being abandoned as this runtime functionality is being implemented at build time.\nSee: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34117",
+      "revId": "389936b742828a055fcdd96f112e7d94c79d262b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

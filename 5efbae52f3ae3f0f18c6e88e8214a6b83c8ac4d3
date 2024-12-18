@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d238519d_2c9a4d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-18T14:42:08Z",
+      "side": 1,
+      "message": "I also think, if we impose this size check (32bit and 64bit) on both the initrd start and end properties, then users will not be able to use the 4GiB memory region. For example, if the initrd_base is 3.75GiB (32bit) and its size is 512MiB, then the initrd_end will be 64bit, which I think is valid function but if we impose the above then the user will not be able to do that.",
+      "parentUuid": "b354ccde_f142dcf3",
+      "revId": "5efbae52f3ae3f0f18c6e88e8214a6b83c8ac4d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a4d31ea_5853d4e1",
         "filename": "common/fdt_fixup.c",
         "patchSetId": 4
