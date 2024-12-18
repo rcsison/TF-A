@@ -71,6 +71,18 @@ STMM_BOOT_MODE = EFI_BOOT_WITH_FULL_CONFIGURATION
 STMM_MMRAM_REGION_STATE_DEFAULT = EFI_CACHEABLE | EFI_ALLOCATED
 STMM_MMRAM_REGION_STATE_HEAP = EFI_CACHEABLE
 
+'''`struct` python module allows user to specify endianness.
+We are expecting FVP or STMM platform as target and that they will be
+little-endian. See `struct` python module documentation if other endianness is
+needed.'''
+ENDIANNESS="<"
+
+def struct_pack_with_endianness(format_str, *args):
+    return struct.pack((ENDIANNESS + format_str), *args)
+
+def struct_calcsize_with_endianness(format_str):
+    return struct.calcsize(ENDIANNESS + format_str)
+
 # Helper for fdt node property parsing
 def get_uint32_property_value(fdt_node, name):
     if fdt_node.exist_property(name):
@@ -121,7 +133,7 @@ class EFI_GUID:
         self.format_str = "IHH8B"
 
     def pack(self):
-        return struct.pack(self.format_str, self.time_low, self.time_mid,
+        return struct_pack_with_endianness(self.format_str, self.time_low, self.time_mid,
                 self.time_hi_and_version, *self.clock_seq_and_node)
 
     def __str__(self):
@@ -138,11 +150,11 @@ class Hob_Generic_Header:
     def __init__(self, hob_type, hob_length):
         self.format_str = "HHI"
         self.hob_type = hob_type
-        self.hob_length = struct.calcsize(self.format_str) + hob_length
+        self.hob_length = struct_calcsize_with_endianness(self.format_str) + hob_length
         self.reserved = 0
 
     def pack(self):
-        return struct.pack(self.format_str, self.hob_type, self.hob_length, self.reserved)
+        return struct_pack_with_endianness(self.format_str, self.hob_type, self.hob_length, self.reserved)
 
     def __str__(self):
         return f'Hob Type: {self.hob_type} Hob Length: {self.hob_length}'
@@ -155,8 +167,8 @@ class Hob_Guid:
     specification by generating a GUID for the HOB entry.'''
 
     def __init__(self, name : EFI_GUID, data_format_str, data):
-        hob_length = struct.calcsize(name.format_str) + \
-            struct.calcsize(data_format_str)
+        hob_length = struct_calcsize_with_endianness(name.format_str) + \
+            struct_calcsize_with_endianness(data_format_str)
         self.header = Hob_Generic_Header(EFI_HOB_TYPE_GUID_EXTENSION,
                 hob_length)
         self.name = name
@@ -165,7 +177,7 @@ class Hob_Guid:
         self.format_str = self.header.format_str + self.name.format_str + data_format_str
 
     def pack(self):
-        return self.header.pack() + self.name.pack() + struct.pack(self.data_format_str, *self.data)
+        return self.header.pack() + self.name.pack() + struct_pack_with_endianness(self.data_format_str, *self.data)
 
     def __str__(self):
         return f'Header: {self.header}\n Name: {self.name}\n Data: {self.data}'
@@ -186,7 +198,7 @@ class Handoff_Info_Table:
             free_memory_size):
         #header,uint32t,uint32t, uint64_t * 5
         self.format_str = "II5Q"
-        hob_length = struct.calcsize(self.format_str)
+        hob_length = struct_calcsize_with_endianness(self.format_str)
         self.header = Hob_Generic_Header(EFI_HOB_TYPE_HANDOFF, hob_length)
         self.version = EFI_HOB_HANDOFF_TABLE_VERSION
         self.boot_mode = STMM_BOOT_MODE
@@ -203,7 +215,7 @@ class Handoff_Info_Table:
         self.free_memory_bottom = addr
 
     def pack(self):
-        return self.header.pack() + struct.pack(self.format_str, self.version,
+        return self.header.pack() + struct_pack_with_endianness(self.format_str, self.version,
                 self.boot_mode, self.memory_top, self.memory_bottom,
                 self.free_memory_top, self.free_memory_bottom, self.hob_end)
 
@@ -217,14 +229,14 @@ class Firmware_Volume_Hob:
     def __init__(self, base_address, img_offset, img_size):
         #header, uint64_t, uint64_t
         self.data_format_str = "2Q"
-        hob_length = struct.calcsize(self.data_format_str)
+        hob_length = struct_calcsize_with_endianness(self.data_format_str)
         self.header = Hob_Generic_Header(EFI_HOB_TYPE_FV, hob_length)
         self.format_str = self.header.format_str + self.data_format_str
         self.base_address = base_address + img_offset
         self.length = base_address + img_size - img_offset
 
     def pack(self):
-        return self.header.pack() + struct.pack(self.data_format_str,
+        return self.header.pack() + struct_pack_with_endianness(self.data_format_str,
                 self.base_address, self.length)
 
 class End_of_Hoblist_Hob:
@@ -256,8 +268,9 @@ def generate_shared_buf_guid(base_addr, page_count):
     return Hob_Guid(EFI_GUID(*MM_COMM_BUFFER_GUID), *shared_buf_desc)
 
 def generate_pei_mmram_memory_reserve_guid(regions):
-    #uint32t n_reserved regions, array of mmram descriptors
-    format_str = "I"
+    # uint32t n_reserved regions, 4 bytes for padding so that array is aligned,
+    # array of mmram descriptors
+    format_str = "I4x"
     data = [len(regions)]
     for desc_format_str, mmram_desc in regions:
         format_str += desc_format_str
@@ -336,8 +349,9 @@ def generate_hob_from_fdt_node(sp_fdt, hob_offset, hob_size=None):
         hob_list.add(end_hob)
 
     hob_list.get_phit().set_hob_end_addr(hob_list_base +
-            struct.calcsize(phit.header.format_str + hob_list.format_str))
-    hob_list.get_phit().set_free_memory_bottom_addr(hob_list.get_phit().hob_end
-        + struct.calcsize(end_hob.header.format_str))
+            struct_calcsize_with_endianness(phit.header.format_str +
+                hob_list.format_str))
+    hob_list.get_phit().set_free_memory_bottom_addr(hob_list.get_phit().hob_end +
+            struct_calcsize_with_endianness(end_hob.header.format_str))
 
     return hob_list
