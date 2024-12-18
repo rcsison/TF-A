@@ -16,6 +16,24 @@
       "message": "you should align also that tabs at the end of line. The same case for changes below.",
       "revId": "05e65ed29f3c95a8f47ba602a5e5d4312fa43a84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1d6240_dd6f9c66",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2024-12-18T06:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcfa039_58bbed12",
+      "revId": "05e65ed29f3c95a8f47ba602a5e5d4312fa43a84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
