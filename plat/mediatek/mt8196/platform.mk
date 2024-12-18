@@ -35,10 +35,14 @@ MODULES-y += $(MTK_PLAT)/drivers/vcp
 MODULES-y += $(MTK_PLAT)/helpers
 MODULES-y += $(MTK_PLAT)/topology
 
+<<<<<<< PATCH SET (43f90a feat(mt8196): add mtcmos driver)
+MODULES-$(CONFIG_MTK_MTCMOS) += $(MTK_PLAT)/drivers/mtcmos
+=======
 ifneq ($(MTKLIB_PATH),)
 LDFLAGS += -L $(dir $(MTKLIB_PATH))
 LDLIBS += -l$(patsubst lib%.a,%,$(notdir $(MTKLIB_PATH)))
 endif
+>>>>>>> BASE      (daa798 feat(mt8196): add DCM driver)
 
 PLAT_BL_COMMON_SOURCES := common/desc_image_load.c \
 			  drivers/ti/uart/aarch64/16550_console.S \
