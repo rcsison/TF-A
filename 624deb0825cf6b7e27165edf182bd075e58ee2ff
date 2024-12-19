@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f1d426_7d17856e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-19T13:31:46Z",
+      "side": 1,
+      "message": "CI failed due to known failures so overriding Verified vote to Verified+1.",
+      "revId": "624deb0825cf6b7e27165edf182bd075e58ee2ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
