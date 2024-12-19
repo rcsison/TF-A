@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a45a37_e0ee1d37",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2024-12-19T10:49:27Z",
+      "side": 1,
+      "message": "can i ask that you consider this patch with the series at: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32906\n\nwould help a lot with resolving conflicts",
+      "revId": "f4aa40fe7d2b5ddfc99a2f8a82f3802dc3e3b3dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
