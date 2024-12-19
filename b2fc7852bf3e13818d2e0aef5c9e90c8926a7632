@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968314bf_bbf67d14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-19T09:42:14Z",
+      "side": 1,
+      "message": "Minor nit otherwise LGTM",
+      "revId": "b2fc7852bf3e13818d2e0aef5c9e90c8926a7632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee7cb95_efe4045d",
+        "filename": "include/services/spm_mm_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-19T09:42:14Z",
+      "side": 1,
+      "message": "nit: these were here before but probably worthwhile replacing with space for style consistency",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "b2fc7852bf3e13818d2e0aef5c9e90c8926a7632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
