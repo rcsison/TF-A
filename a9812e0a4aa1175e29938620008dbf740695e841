@@ -94,6 +94,30 @@
       },
       "revId": "a9812e0a4aa1175e29938620008dbf740695e841",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2112c9c_4f8b2398",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_setup.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-19T09:28:40Z",
+      "side": 1,
+      "message": "@ManishBadarkhe, I agree it\u0027s probably confusing to have two init functions. Can\u0027t we in this case just rename this function to something more appropriate? Something along the lines rpi3_mboot_event_log_{configure,prepare,set_info}. rpi3_bl2_setup.c doesn\u0027t have any other use for the event log information other than to pass it to the mboot module. In my mind it makes sense to hand that info over to its consumer and avoid having multiple copies of the same data.",
+      "parentUuid": "8a4874e3_e65bb1cc",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 37
+      },
+      "revId": "a9812e0a4aa1175e29938620008dbf740695e841",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
