@@ -16,6 +16,23 @@
       "message": "Hi Varun, I am surprised you get away with just those two little changes, but I guess this relates to the nature of your problem and this being a workaround for one particular problem.\n\nI guess normally people wouldn\u0027t go through the rigmarole of the whole RME (system) enablement if the cores then don\u0027t have the feature.\nSo I think introducing those feature checks unconditionally looks a bit over the top, and doesn\u0027t cover everything that would break if FEAT_RME is not set, but in general I agree that the current single \"ENABLE_RME\" feature is a bit coarse grained, conflating protection of several distinct code blocks into one.\n\nSo I have an early version of a patch series to split this up, into:\n- introducing ENABLE_FEAT_RME, with the usual {0,1,2} semantics, to cover for the architected CPU bits (.NSE bits in the PTEs, for instance). This allows for autodetection, but only when set to 2, not unconditionally. This is mostly for CPUs that implement FEAT_RME, but where people don\u0027t want or need an RMM.\n- RUN_BL2_IN_EL3, to control the bits that pull BL2 up into EL3\n- FEAT_RME_GPT, to guard everything GPT related\n- FEAT_RMMD, to guard the RMM dispatcher and SMC handling\nI am not sure we really need the latter two, but it helped me to categorise the various pieces that ENABLE_RME guards currently.\n\nENABLE_RME would then force all those bits on, and also additionally guard the RMM image loading code.\n\nSo I don\u0027t think there will be much enthusiasm in merging your change as is, in particular since it only seems to address a very particular (hardware?) problem, but just wanted to give you a heads up about a more general solution being in the works. I won\u0027t be able to post anything this year still, but would love to hear your feedback on my patch series in January then.",
       "revId": "ddb199958b2643008bfe73a1baed01a878061776",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfad0b3_1e08e51f",
+        "filename": "bl31/aarch64/bl31_entrypoint.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2024-12-19T23:55:09Z",
+      "side": 1,
+      "message": "Sounds like this should be `SCTLR_EL3.C`.",
+      "revId": "ddb199958b2643008bfe73a1baed01a878061776",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
