@@ -198,6 +198,30 @@
       },
       "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1e51e9_736d152b",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-19T11:33:28Z",
+      "side": 1,
+      "message": "Please scratch what I said 😊. I don\u0027t see a problem with using HW_CONFIG instead of PLAT_HW_CONFIG.",
+      "parentUuid": "e0ee1346_01a7a4f4",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 14
+      },
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
