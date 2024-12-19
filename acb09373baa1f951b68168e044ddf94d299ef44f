@@ -106,6 +106,24 @@
       "parentUuid": "fe248596_b08867a7",
       "revId": "acb09373baa1f951b68168e044ddf94d299ef44f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d09ec4e_54f21207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000443
+      },
+      "writtenOn": "2024-12-19T08:18:41Z",
+      "side": 1,
+      "message": "@Yann: Leif Lindholm should be listed as he maintains EDK2 for this platform.\n\nI am ending my time with Linaro so would soon abandon qemu/sbsa.",
+      "parentUuid": "fe248596_b08867a7",
+      "revId": "acb09373baa1f951b68168e044ddf94d299ef44f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
