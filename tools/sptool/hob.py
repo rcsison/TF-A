@@ -185,14 +185,14 @@ class Handoff_Info_Table:
                 self.free_memory_top, self.free_memory_bottom, self.hob_end)
 
 class Firmware_Volume_Hob:
-    def __init__(self, base_address, page_count, granule):
+    def __init__(self, base_address, img_size):
         #header, uint64_t, uint64_t
         self.data_format_str = "2Q"
         hob_length = struct.calcsize(self.data_format_str)
         self.header = Hob_Generic_Header(EFI_HOB_TYPE_FV, hob_length)
         self.format_str = self.header.format_str + self.data_format_str
         self.base_address = base_address
-        self.length = int(page_count << (PAGE_SIZE_SHIFT + granule << 1))
+        self.length = img_size
 
     def pack(self):
         return self.header.pack() + struct.pack((ENDIANNESS+self.data_format_str),
@@ -258,10 +258,7 @@ def generate_hob_from_fdt_node(sp_fdt):
             base_addr = get_uint32_property_value(node, 'base-address')
             page_count = get_uint32_property_value(node, 'pages-count')
 
-            if node.name.strip() == "stmm_region":
-                fv_hob = Firmware_Volume_Hob(base_addr, page_count, granule)
-                check_stmm_fv_hob(fv_hob, load_address, img_size)
-                img_size = fv_hob.length
+            fv_hob = Firmware_Volume_Hob(load_address, img_size)
 
             if node.name.strip() == "heap":
                 region_state = STMM_MMRAM_REGION_STATE_HEAP
