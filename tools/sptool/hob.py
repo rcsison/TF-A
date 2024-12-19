@@ -242,11 +242,8 @@ def generate_hob_from_fdt_node(sp_fdt):
 
     load_address = get_uint32_property_value(sp_fdt, 'load-address')
     img_size = get_uint32_property_value(sp_fdt, 'image-size')
+    hob_offset = get_uint32_property_value(sp_fdt, 'hob-offset')
 #   TODO:  boot_info_size = get_pm_offset(sp_node)
-    boot_info_size = 0
-    max_table_size = boot_info_size - (SIZEOF_BOOT_INFO_HEADER + SIZEOF_BOOT_INFO_DESC)
-    free_memory_base = load_address + (SIZEOF_BOOT_INFO_HEADER +
-            SIZEOF_BOOT_INFO_DESC)
 
     if sp_fdt.exist_node('memory-regions'):
         if sp_fdt.exist_property('xlat-granule'):
@@ -277,9 +274,18 @@ def generate_hob_from_fdt_node(sp_fdt):
         mmram_reserve_hob = generate_pei_mmram_memory_reserve_guid(regions)
 
     #TODO remove
+    #Assume hob is after ffa boot info blob and pm
+    if hob_offset is None:
+        hob_offset = 0x2000
     if img_size is None:
         img_size = 0
 
+    hob_list_base = load_address + hob_offset
+    #TODO assuming boot info size is single page
+    boot_info_size = (PAGE_SIZE_SHIFT + granule << 1)
+    max_table_size = boot_info_size - (SIZEOF_BOOT_INFO_HEADER + SIZEOF_BOOT_INFO_DESC)
+    free_memory_base = load_address + (SIZEOF_BOOT_INFO_HEADER +
+            SIZEOF_BOOT_INFO_DESC)
     phit = Handoff_Info_Table(load_address, img_size, free_memory_base, max_table_size)
     end_hob = End_of_Hoblist_Hob()
     hob_list = HobList("", [])
@@ -297,7 +303,7 @@ def generate_hob_from_fdt_node(sp_fdt):
         hob_list.add(end_hob)
 
     #TODO check this
-    hob_list.get_phit().set_hob_end_addr(free_memory_base +
+    hob_list.get_phit().set_hob_end_addr(hob_list_base +
             struct.calcsize(hob_list.format_str))
 
     return hob_list
