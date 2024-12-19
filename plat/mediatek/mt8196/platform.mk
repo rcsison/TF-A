@@ -27,7 +27,11 @@ MODULES-y += $(MTK_PLAT)/lib/mtk_init
 MODULES-y += $(MTK_PLAT)/lib/pm
 MODULES-y += $(MTK_PLAT)/drivers/apusys
 MODULES-y += $(MTK_PLAT)/drivers/dp
+<<<<<<< PATCH SET (9462fd feat(mediatek): add gic driver)
+MODULES-y += $(MTK_PLAT)/drivers/gicv3
+=======
 MODULES-y += $(MTK_PLAT)/drivers/emi
+>>>>>>> BASE      (d0658e Merge "fix(intel): handle cold reset via physical reset swit)
 MODULES-y += $(MTK_PLAT)/drivers/mcusys
 MODULES-y += $(MTK_PLAT)/drivers/timer
 MODULES-y += $(MTK_PLAT)/drivers/vcp
