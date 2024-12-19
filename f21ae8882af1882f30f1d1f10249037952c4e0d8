@@ -106,6 +106,24 @@
       "parentUuid": "703f3b8e_05c89df0",
       "revId": "f21ae8882af1882f30f1d1f10249037952c4e0d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "127a8e10_2edf54d7",
+        "filename": "fdts/tc3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-19T07:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffff5277_b3cc0740",
+      "revId": "f21ae8882af1882f30f1d1f10249037952c4e0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
