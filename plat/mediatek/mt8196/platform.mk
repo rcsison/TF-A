@@ -25,7 +25,11 @@ PLAT_INCLUDES := -I${MTK_PLAT}/common \
 MODULES-y += $(MTK_PLAT)/common
 MODULES-y += $(MTK_PLAT)/lib/mtk_init
 MODULES-y += $(MTK_PLAT)/lib/pm
+<<<<<<< PATCH SET (3a7857 feat(mediatek): add gic driver)
+MODULES-y += $(MTK_PLAT)/drivers/gicv3
+=======
 MODULES-y += $(MTK_PLAT)/drivers/dp
+>>>>>>> BASE      (66a1d5 Merge "fix(pubsub): make sure LTO doesn't garbage collect th)
 MODULES-y += $(MTK_PLAT)/drivers/mcusys
 MODULES-y += $(MTK_PLAT)/drivers/timer
 MODULES-y += $(MTK_PLAT)/helpers

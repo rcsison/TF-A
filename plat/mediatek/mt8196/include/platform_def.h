@@ -78,6 +78,8 @@
 #define BASE_GICD_BASE		(MT_GIC_BASE)
 #define MT_GIC_RDIST_BASE	(MT_GIC_BASE + 0x40000)
 #define MTK_GIC_REG_SIZE	0x400000
+#define SGI_MASK		0xffff
+#define PLATFORM_G0_PROPS(grp)
 
 /*******************************************************************************
  * MM IOMMU & SMI related constants
