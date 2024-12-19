@@ -52,6 +52,24 @@
       "parentUuid": "84f31e51_e0b0d2f7",
       "revId": "5484a8b22eafd73a3b6ce8e4ac1c1c3d7edd8de4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe542db_92e793f3",
+        "filename": "services/std_svc/drtm/drtm_res_address_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-19T09:22:55Z",
+      "side": 1,
+      "message": "We can but I don\u0027t see any specific use case to make this a generalized helper at the moment, but if we identify any in the future, I’ll address it in the subsequent iteration. For now, I’m focused on fixing it for this address map instance.",
+      "parentUuid": "3613d2a2_bb008d40",
+      "revId": "5484a8b22eafd73a3b6ce8e4ac1c1c3d7edd8de4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
