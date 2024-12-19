@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c9b9f6_ef85de6b",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2024-12-19T16:22:30Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense to use REGISTER_CONVENTION_VERSION instead of \"1\"?",
+      "revId": "20369d65db25edf1e13ec91d1ae5e6a39446d119",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
