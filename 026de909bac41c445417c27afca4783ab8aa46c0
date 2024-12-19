@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58d88a4_b29e617a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2024-12-19T08:22:33Z",
+      "side": 1,
+      "message": "Errors are not related to this patchset that\u0027s why adding +1 on Verified.\nPlease check\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/92269/\nor feel free to run CI again if these issues on other platforms are fixed.",
+      "revId": "026de909bac41c445417c27afca4783ab8aa46c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
