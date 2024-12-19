@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978043a8_0bcbc651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-19T09:30:30Z",
+      "side": 1,
+      "message": "Holding merging of this series temporarily to test it against all TC test configs.",
+      "revId": "b7ce8b3c0d745a2c11b9b85f02c11721455ce14f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
