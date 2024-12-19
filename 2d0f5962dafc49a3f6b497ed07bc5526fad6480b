@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e77d5f0_e33ade2d",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-19T11:07:27Z",
+      "side": 1,
+      "message": "First, if we specify a higher than the initrd exact size (for example, 128MiB or 0x8000000) the kernel would expand the given initrd and then tries to look for another initrd straight after in the rest of the space (because initrd\u0027s can be stacked together). When the kernel doesn\u0027t find another initrd it will give a \"non-breaking\" initrd unpacking failed error but since the first initrd has been unpacked that will be used to boot Linux successfully.\n\nWe let the user assign a higher initrd (or the default) because we didn\u0027t want the user to be fixed to a single initrd size i.e. they might want to use another initrd with different size at runtime than the one they used (or didn\u0027t use) to determine the initrd size when building the firmware.",
+      "parentUuid": "1fb2112e_e5e3040d",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6552f50_2fc2f8a2",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-19T11:07:27Z",
+      "side": 1,
+      "message": "That\u0027s a good point, thanks for pointing that out",
+      "parentUuid": "37f2c517_f18d55f5",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29c2e5e6_492cce07",
         "filename": "Makefile",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2024-12-19T10:29:50Z",
       "side": 1,
       "message": "similar to the above, why does this need a subshell? DTC is pretty good at understanding numbers I thought\n\nAnd dtc also understands basic arithmetic, can it not be charged with computing that?",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690497f4_5b29b1b9",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-19T11:07:27Z",
+      "side": 1,
+      "message": "I had trouble with arithmetic operations during fdt value injection. Also, make can\u0027t do arithmetic operations so had to rely on \"bc\" and \"printf\" functions.\n\nIf you know a way of doing this another way, please do share.",
+      "parentUuid": "29c2e5e6_492cce07",
       "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -77,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66e2eff4_8040d768",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-19T11:07:27Z",
+      "side": 1,
+      "message": "Although we are focusing Arm with this, specifically fvp, but the reason for the PLAT_HW_CONFIG instead of FVP_HW_CONFIG is so not to make it fvp specific as others may want to use it too.",
+      "parentUuid": "25925016_ae84b345",
+      "range": {
+        "startLine": 634,
+        "startChar": 19,
+        "endLine": 634,
+        "endChar": 33
+      },
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92277395_18aba983",
         "filename": "plat/arm/board/fvp/platform.mk",
         "patchSetId": 1
@@ -88,6 +166,30 @@
       "writtenOn": "2024-12-19T10:29:50Z",
       "side": 1,
       "message": "there already is a variable for this - HW_CONFIG on line 404",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 14
+      },
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ee1346_01a7a4f4",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-19T11:07:27Z",
+      "side": 1,
+      "message": "That HW_CONFIG at line 404 takes effect if we RESET_TO_BL31 and by the time the HW_CONFIG (DTB) has become part of the fip. We are targeting multiple ways of using this functionality which means the dtb needs to be edited before it becomes part of the fip image.",
+      "parentUuid": "92277395_18aba983",
       "range": {
         "startLine": 347,
         "startChar": 0,
