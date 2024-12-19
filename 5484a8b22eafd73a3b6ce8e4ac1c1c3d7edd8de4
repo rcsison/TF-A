@@ -34,6 +34,24 @@
       "parentUuid": "9b518ae0_5925a88d",
       "revId": "5484a8b22eafd73a3b6ce8e4ac1c1c3d7edd8de4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3613d2a2_bb008d40",
+        "filename": "services/std_svc/drtm/drtm_res_address_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-19T09:16:56Z",
+      "side": 1,
+      "message": "Happy to see it brought in later but just curious if there\u0027s a specific reason we can\u0027t generalise it now?",
+      "parentUuid": "84f31e51_e0b0d2f7",
+      "revId": "5484a8b22eafd73a3b6ce8e4ac1c1c3d7edd8de4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
