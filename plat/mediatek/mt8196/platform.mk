@@ -25,7 +25,11 @@ PLAT_INCLUDES := -I${MTK_PLAT}/common \
 MODULES-y += $(MTK_PLAT)/common
 MODULES-y += $(MTK_PLAT)/lib/mtk_init
 MODULES-y += $(MTK_PLAT)/lib/pm
+<<<<<<< PATCH SET (a804be feat(mediatek): add gic driver)
+MODULES-y += $(MTK_PLAT)/drivers/gicv3
+=======
 MODULES-y += $(MTK_PLAT)/drivers/dp
+>>>>>>> BASE      (fded3a Merge changes from topic "hm/heap-info" into integration)
 MODULES-y += $(MTK_PLAT)/drivers/mcusys
 MODULES-y += $(MTK_PLAT)/drivers/timer
 MODULES-y += $(MTK_PLAT)/helpers
