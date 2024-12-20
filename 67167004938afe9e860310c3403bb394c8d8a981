@@ -16,6 +16,52 @@
       "message": "Verified by https://ci.trustedfirmware.org/job/tf-a-ci-gateway/92370/",
       "revId": "67167004938afe9e860310c3403bb394c8d8a981",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734b70cd_aa37a5bd",
+        "filename": "plat/arm/board/tc/tc_bl2_dpe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-20T12:56:56Z",
+      "side": 1,
+      "message": "could be size_t as comparison is made against array_size which implies implicit type conversion",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 233,
+        "endChar": 4
+      },
+      "revId": "67167004938afe9e860310c3403bb394c8d8a981",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a986ee_90d18298",
+        "filename": "plat/arm/board/tc/tc_bl2_dpe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-20T12:56:56Z",
+      "side": 1,
+      "message": "ideally should check i is strictly greater than 0?",
+      "range": {
+        "startLine": 254,
+        "startChar": 18,
+        "endLine": 254,
+        "endChar": 23
+      },
+      "revId": "67167004938afe9e860310c3403bb394c8d8a981",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
