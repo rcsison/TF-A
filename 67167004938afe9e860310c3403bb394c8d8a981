@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe103346_e7745d6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-20T12:16:11Z",
+      "side": 1,
+      "message": "Verified by https://ci.trustedfirmware.org/job/tf-a-ci-gateway/92370/",
+      "revId": "67167004938afe9e860310c3403bb394c8d8a981",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
