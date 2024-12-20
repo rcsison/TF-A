@@ -16,6 +16,24 @@
       "message": "all tc configs failed in CI",
       "revId": "b5279a944134ece1ee5f1b24dda6c8cf7d423967",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d760b97a_82ad6c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2024-12-20T07:31:04Z",
+      "side": 1,
+      "message": "Yes. I am talking to Leo about it.",
+      "parentUuid": "b960d1ce_5b49e10b",
+      "revId": "b5279a944134ece1ee5f1b24dda6c8cf7d423967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
