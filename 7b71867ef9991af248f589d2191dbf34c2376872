@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c60f418_aac81a81",
+        "filename": "docs/components/ffa-manifest-binding.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2024-12-20T09:53:06Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 352,
+        "startChar": 14,
+        "endLine": 352,
+        "endChar": 23
+      },
+      "revId": "7b71867ef9991af248f589d2191dbf34c2376872",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385f6647_58d25e38",
+        "filename": "docs/components/ffa-manifest-binding.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2024-12-20T09:53:06Z",
+      "side": 1,
+      "message": "I assume this address shall be aligned to granule size. If yes, shall this description be extended?",
+      "range": {
+        "startLine": 374,
+        "startChar": 5,
+        "endLine": 374,
+        "endChar": 63
+      },
+      "revId": "7b71867ef9991af248f589d2191dbf34c2376872",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ee5e2f_02643ded",
+        "filename": "docs/components/ffa-manifest-binding.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2024-12-20T09:53:06Z",
+      "side": 1,
+      "message": "I assume this is a physical address. Shall this be called out?",
+      "range": {
+        "startLine": 377,
+        "startChar": 40,
+        "endLine": 377,
+        "endChar": 51
+      },
+      "revId": "7b71867ef9991af248f589d2191dbf34c2376872",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089615bf_61dc32e6",
+        "filename": "docs/components/ffa-manifest-binding.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2024-12-20T09:53:06Z",
+      "side": 1,
+      "message": "I assume this is a maximum size and specifies the memory region reserved for the SPMC and the value does not have to match the actual size of the binary.\nMoreover the reservation probably shall be done in full pages and thus be exact multiple of the granule size. A non matching number could work but would cause the last full page being reserved.\n\nShall this be renamed to \"pages-count\" to:\n- better express the purpose\n- align with memory and device region definitions and hence for consistency\n- to avoid partial page allocation and thus to match system configuration that actually will be used?",
+      "range": {
+        "startLine": 379,
+        "startChar": 2,
+        "endLine": 379,
+        "endChar": 13
+      },
+      "revId": "7b71867ef9991af248f589d2191dbf34c2376872",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
