@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cd5903d_8cce6722",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-20T11:41:12Z",
+      "side": 1,
+      "message": "The idea was, suppose the one building the firmware isn\u0027t the user and the user won\u0027t have access to the same initrd that the builder has. Thus, the builder of the firmware can provide a safe initrd-max size at build time. The user can then use the firmware with any initrd as long as it isn\u0027t higher than the initrd size set at build time.",
+      "parentUuid": "22d549f6_2d10ad4d",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "That\u0027s a good point, thanks for pointing that out",
       "parentUuid": "37f2c517_f18d55f5",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d336d5f1_726f1e5e",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-20T11:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6552f50_2fc2f8a2",
       "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -161,6 +197,30 @@
       "side": 1,
       "message": "Although we are focusing Arm with this, specifically fvp, but the reason for the PLAT_HW_CONFIG instead of FVP_HW_CONFIG is so not to make it fvp specific as others may want to use it too.",
       "parentUuid": "25925016_ae84b345",
+      "range": {
+        "startLine": 634,
+        "startChar": 19,
+        "endLine": 634,
+        "endChar": 33
+      },
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cfc6eef_99f5b895",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2024-12-20T11:41:12Z",
+      "side": 1,
+      "message": "PLAT_HW_CONFIG has been changed to HW_CONFIG.",
+      "parentUuid": "66e2eff4_8040d768",
       "range": {
         "startLine": 634,
         "startChar": 19,
