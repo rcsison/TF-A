@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6b148d_65b99cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-20T17:08:22Z",
+      "side": 1,
+      "message": "From what I can see the only places spe_disable and trbe_disable are called is cm_handle_asymmetric_features which mainly handles the non-secure context. So setting these here has no effect on any other context?",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "7ed2c1f070f71f1f4dbc7b34c60c7428488f75e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e3d26649_c6b871ba",
@@ -14,6 +37,52 @@
       "writtenOn": "2024-12-19T11:00:02Z",
       "side": 1,
       "message": "CI passed on top patch",
+      "revId": "7ed2c1f070f71f1f4dbc7b34c60c7428488f75e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d497787_10df4f53",
+        "filename": "lib/extensions/spe/spe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-20T17:08:22Z",
+      "side": 1,
+      "message": "nit: missing full stop",
+      "range": {
+        "startLine": 47,
+        "startChar": 72,
+        "endLine": 47,
+        "endChar": 75
+      },
+      "revId": "7ed2c1f070f71f1f4dbc7b34c60c7428488f75e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68b5fdc_5b1973d5",
+        "filename": "lib/extensions/trbe/trbe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2024-12-20T17:08:22Z",
+      "side": 1,
+      "message": "nit: full stop",
+      "range": {
+        "startLine": 40,
+        "startChar": 45,
+        "endLine": 40,
+        "endChar": 51
+      },
       "revId": "7ed2c1f070f71f1f4dbc7b34c60c7428488f75e9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
