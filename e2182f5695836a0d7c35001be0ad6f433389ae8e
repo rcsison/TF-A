@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3da02cb_3a521ed5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-20T15:40:26Z",
+      "side": 1,
+      "message": "nitpick: remove",
+      "range": {
+        "startLine": 15,
+        "startChar": 107,
+        "endLine": 15,
+        "endChar": 108
+      },
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ede65f_e78e07c1",
+        "filename": "include/services/ven_el3_svc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-20T15:40:26Z",
+      "side": 1,
+      "message": "needs update https://trustedfirmware-a.readthedocs.io/en/latest/components/ven-el3-service.html?",
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc671786_3b037e5a",
         "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
         "patchSetId": 3
@@ -19,6 +59,75 @@
         "startChar": 0,
         "endLine": 303,
         "endChar": 2
+      },
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becbd470_e96c7c2f",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-20T15:40:26Z",
+      "side": 1,
+      "message": "nitpick: keep a single full stop.",
+      "range": {
+        "startLine": 306,
+        "startChar": 66,
+        "endLine": 306,
+        "endChar": 69
+      },
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ebb9c8_bfe3b580",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-20T15:40:26Z",
+      "side": 1,
+      "message": "I gather smc_fid can only be TPM_START_SMC_32 or TPM_START_SMC_64 but it would be better making it explicit perhaps with a switch case and reject other values rather than going though the \u0027else\u0027 statement fallback.",
+      "range": {
+        "startLine": 312,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 9
+      },
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50fcd15_57a0f8eb",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2024-12-20T15:40:26Z",
+      "side": 1,
+      "message": "nitpick: 0U",
+      "range": {
+        "startLine": 317,
+        "startChar": 24,
+        "endLine": 317,
+        "endChar": 28
       },
       "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
