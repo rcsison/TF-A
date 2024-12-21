@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb0cd226_0aea1b78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-21T15:32:19Z",
+      "side": 1,
+      "message": "TPM",
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3da02cb_3a521ed5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -54,6 +71,30 @@
       "writtenOn": "2024-12-19T09:57:33Z",
       "side": 1,
       "message": "Where do these values come from? It might be helpful to provide a reference to help others know how we got them.",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 2
+      },
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff08927_2488bef7",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-21T15:32:19Z",
+      "side": 1,
+      "message": "this could be defined as an efi_guid struct. Or use a macro, built with EFI_GUID, that would be used at line 318 without using tpm_serice_uuid.",
+      "parentUuid": "bc671786_3b037e5a",
       "range": {
         "startLine": 303,
         "startChar": 0,
