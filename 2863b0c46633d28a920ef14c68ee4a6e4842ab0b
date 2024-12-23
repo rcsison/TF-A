@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399ccd0b_c3cd1542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2024-12-23T06:54:26Z",
+      "side": 1,
+      "message": "Propagating \"Verified+1\" from the top most patch in the series!",
+      "revId": "2863b0c46633d28a920ef14c68ee4a6e4842ab0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
