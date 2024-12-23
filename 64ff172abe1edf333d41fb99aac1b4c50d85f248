@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42707766_7f636896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2024-12-23T10:49:43Z",
+      "side": 1,
+      "message": "V1-\u003eV2 is a trivial commit/comment update. Carrying forward votes from last version",
+      "revId": "64ff172abe1edf333d41fb99aac1b4c50d85f248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
