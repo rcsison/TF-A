@@ -22,6 +22,30 @@
       },
       "revId": "3338b79e3c49866da7cdb247c0f1fce9ba3313f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6968f71d_425a88c6",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1001493
+      },
+      "writtenOn": "2024-12-23T09:49:48Z",
+      "side": 1,
+      "message": "Ok, will do it and submit new patchset",
+      "parentUuid": "27888efd_5128eff6",
+      "range": {
+        "startLine": 657,
+        "startChar": 7,
+        "endLine": 657,
+        "endChar": 17
+      },
+      "revId": "3338b79e3c49866da7cdb247c0f1fce9ba3313f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
