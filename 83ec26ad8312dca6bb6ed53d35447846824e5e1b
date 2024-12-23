@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6879949_d493c7ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2024-12-23T18:33:46Z",
+      "side": 1,
+      "message": "+ Kamlesh, Andrew and Vignesh as reviewers\n\nThis patch is based on base support for AM62L, as it\u0027s currently the only user of SCMI.",
+      "revId": "83ec26ad8312dca6bb6ed53d35447846824e5e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
