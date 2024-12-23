@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd7bfd2_c6818d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001165
+      },
+      "writtenOn": "2024-12-23T16:36:06Z",
+      "side": 1,
+      "message": "Fixed styling issue.",
+      "revId": "8f2b789797584e8dc6ed3dca2ca5149e9285983c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
