@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdeaeb5_00e43d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2024-12-23T10:49:15Z",
+      "side": 1,
+      "message": "+ Manorit, Kamlesh, Vignesh and Andrew as this touches across all TI platforms.",
+      "revId": "c5b8d6bf62c45212b584be0798b0ed39cedbb7a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
