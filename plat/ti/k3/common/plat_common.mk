@@ -54,6 +54,7 @@ PLAT_INCLUDES		+=	\
 				-I${PLAT_PATH}/common/drivers/sec_proxy	\
 				-I${PLAT_PATH}/common/drivers/ti_sci	\
 				-I${PLAT_PATH}/common/drivers/mailbox	\
+				-Idrivers/scmi-msg			\
 
 K3_CONSOLE_SOURCES	+=	\
 				drivers/ti/uart/aarch64/16550_console.S	\
@@ -84,6 +85,10 @@ BL31_SOURCES		+=	\
 				${PLAT_PATH}/common/k3_bl31_setup.c	\
 				${PLAT_PATH}/common/k3_helpers.S	\
 				${PLAT_PATH}/common/k3_topology.c	\
+				${PLAT_PATH}/common/k3_svc.c		\
+				drivers/scmi-msg/base.c			\
+				drivers/scmi-msg/entry.c			\
+				drivers/scmi-msg/smt.c			\
 				${K3_GIC_SOURCES}			\
 				${K3_PSCI_SOURCES}			\
 				${K3_TI_SCI_SOURCES}			\

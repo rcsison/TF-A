@@ -16,3 +16,5 @@ $(eval $(call add_define,BL32_BASE))
 
 K3_HW_CONFIG_BASE ?= 0x88000000
 $(eval $(call add_define,K3_HW_CONFIG_BASE))
+
+include ${PLAT_PATH}/common/drivers/scmi/ti_scmi.mk
