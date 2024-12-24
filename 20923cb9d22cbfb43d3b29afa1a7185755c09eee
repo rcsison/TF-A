@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e7b2bc_1aabff28",
+        "filename": "plat/mediatek/mt8196/drivers/dcm/mtk_dcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2024-12-24T13:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c675b345_0c47f52c",
+      "range": {
+        "startLine": 158,
+        "startChar": 7,
+        "endLine": 158,
+        "endChar": 16
+      },
+      "revId": "20923cb9d22cbfb43d3b29afa1a7185755c09eee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19145831_dafbde56",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed1779c_49bf3b37",
+        "filename": "plat/mediatek/mt8196/drivers/dcm/mtk_dcm_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2024-12-24T13:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19145831_dafbde56",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 54
+      },
+      "revId": "20923cb9d22cbfb43d3b29afa1a7185755c09eee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a8cc3d1_a7e0b784",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-12-20T06:38:23Z",
       "side": 1,
       "message": "Below operations are very similar. Is it possible to create the macro to main the register operation ?",
+      "revId": "20923cb9d22cbfb43d3b29afa1a7185755c09eee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707d9887_8f327ef3",
+        "filename": "plat/mediatek/mt8196/drivers/dcm/mtk_dcm_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2024-12-24T13:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a8cc3d1_a7e0b784",
       "revId": "20923cb9d22cbfb43d3b29afa1a7185755c09eee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
