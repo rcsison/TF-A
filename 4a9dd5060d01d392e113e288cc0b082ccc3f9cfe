@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5fd52a_b013931e",
+        "filename": "plat/mediatek/mt8196/drivers/dcm/mtk_dcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-24T14:46:37Z",
+      "side": 1,
+      "message": "change to `void` since all callbacks return 0.",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "4a9dd5060d01d392e113e288cc0b082ccc3f9cfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a843b3a4_43ef43ad",
+        "filename": "plat/mediatek/mt8196/drivers/dcm/mtk_dcm_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-24T14:46:37Z",
+      "side": 1,
+      "message": "Can we keep patchset1\u0027s version of those defines ?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "4a9dd5060d01d392e113e288cc0b082ccc3f9cfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c81433_20cbaf50",
+        "filename": "plat/mediatek/mt8196/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-24T14:46:37Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 21,
+        "startChar": 33,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "4a9dd5060d01d392e113e288cc0b082ccc3f9cfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0705296b_fbcfe92a",
+        "filename": "plat/mediatek/mt8196/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-24T14:46:37Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 52,
+        "startChar": 46,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "4a9dd5060d01d392e113e288cc0b082ccc3f9cfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14af5b40_ad2798ef",
+        "filename": "plat/mediatek/mt8196/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-24T14:46:37Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 53,
+        "startChar": 52,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "4a9dd5060d01d392e113e288cc0b082ccc3f9cfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
