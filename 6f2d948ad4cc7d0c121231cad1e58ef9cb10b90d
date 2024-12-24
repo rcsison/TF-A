@@ -16,6 +16,24 @@
       "message": "Olivier, it looks to me that the MISRA C does not check the newly added files.\n\nhttps://ci-builds.trustedfirmware.org/static-files/NbbrDTz_-m8mCRHF6BYFwPIlN3-mX8GOTfiGcjcBsHkxNzMzOTczNDg3MTY4Ojk6YW5vbnltb3VzOmpvYi90Zi1hLWVjbGFpci1kZWx0YS8zMTQ2L2FydGlmYWN0/resolved_issues_html/files.html\n\nDo you know how to include the newly added files in MISRA C build ?",
       "revId": "6f2d948ad4cc7d0c121231cad1e58ef9cb10b90d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131811e5_e8d25828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-24T13:34:00Z",
+      "side": 1,
+      "message": "Are you talking about following failure?\n\nThe ci script always complains about newly added file but as a code owner/maintainers we ensure that the newly added files are compiled by one of the configuration present in https://review.trustedfirmware.org/plugins/gitiles/ci/tf-a-ci-scripts/+/refs/heads/master/script/tf-coverity/tf-cov-make#436\n\nIf the new files are compiled in mt8196 default configuration then these errors can be ignored\n\n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\n\nNew source files have been identified in your patch..\nplat/mediatek/drivers/apusys/mt8196/apusys_ammu.c\nplat/mediatek/drivers/apusys/mt8196/apusys_devapc.c\nplat/mediatek/drivers/apusys/mt8196/apusys_power.c\nplat/mediatek/drivers/apusys/mt8196/apusys_rv_pwr_ctrl.c\nplat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_perm_plat.c\nplat/mediatek/drivers/apusys/mt8196/apusys_security_ctrl_plat.c",
+      "parentUuid": "d3e0c584_672bbdc5",
+      "revId": "6f2d948ad4cc7d0c121231cad1e58ef9cb10b90d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
