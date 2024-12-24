@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ffac03_cd2a14c7",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-24T15:00:11Z",
+      "side": 1,
+      "message": "move to next line and align with SPM_BUS_PROTECT_RDY_STA",
+      "range": {
+        "startLine": 104,
+        "startChar": 79,
+        "endLine": 104,
+        "endChar": 85
+      },
+      "revId": "691b32e90192d453a62ee4dcf9dd9a886cfd487e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14c57e1_ce4bee82",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-24T15:00:11Z",
+      "side": 1,
+      "message": "I think then can share the same logic by passing the mask.\n\n`static int spm_mtcmos_ctrl_bus_prot(int state, uint32_t mask)`",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 1
+      },
+      "revId": "691b32e90192d453a62ee4dcf9dd9a886cfd487e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965e4469_1a64d408",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-24T15:00:11Z",
+      "side": 1,
+      "message": "share the logic by passing reg and mask ?\n\n`int spm_mtcmos_ctrl(enum mtcmos_state state, uintptr_t reg, uint32_t mask)`",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 1
+      },
+      "revId": "691b32e90192d453a62ee4dcf9dd9a886cfd487e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
