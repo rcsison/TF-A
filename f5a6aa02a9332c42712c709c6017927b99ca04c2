@@ -16,6 +16,23 @@
       "message": "Olivier, please review this patch ?",
       "revId": "f5a6aa02a9332c42712c709c6017927b99ca04c2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c461eba6_bfb6c27d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-24T13:38:27Z",
+      "side": 1,
+      "message": "I checked the m8196 build locally and all newly introduced files are compiled, so ignore static check failures.",
+      "revId": "f5a6aa02a9332c42712c709c6017927b99ca04c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
