@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2886c0a5_69c13b84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-26T20:26:06Z",
+      "side": 1,
+      "message": "Hi,\nThanks for your patch. I\u0027ve a minor comment.\nI will also remove your Code-Owner-Review+1 vote. As per TF-A contribution rules, it is prohibited to self-review, see https://trustedfirmware-a.readthedocs.io/en/latest/process/contributing.html#submitting-changes. This should be done by one of the MediaTek platforms owners, listed there: https://trustedfirmware-a.readthedocs.io/en/latest/about/maintainers.html#mediatek-platform-ports. This is OK, you\u0027ve already put them in the list of reviewers.",
+      "revId": "f66b567e61e93c37b31745b9adfdd477ed972282",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afcafaa_975c7603",
+        "filename": "plat/mediatek/build_helpers/mtk_build_helpers.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2024-12-26T20:26:06Z",
+      "side": 1,
+      "message": "You could use `$(call uppercase,$(3))` instead of the hard-coded BL31",
+      "range": {
+        "startLine": 76,
+        "startChar": 64,
+        "endLine": 76,
+        "endChar": 68
+      },
+      "revId": "f66b567e61e93c37b31745b9adfdd477ed972282",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
