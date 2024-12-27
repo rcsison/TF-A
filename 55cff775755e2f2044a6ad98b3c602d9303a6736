@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce9cd41_6773b882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2024-12-27T15:40:11Z",
+      "side": 1,
+      "message": "Split the patch and keep only the changes in common platform. Drop the changes for TE ID since Harrison did it already.",
+      "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
