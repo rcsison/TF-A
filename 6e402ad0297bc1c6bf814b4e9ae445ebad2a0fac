@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89a4699_6df6bf27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2024-12-27T16:30:43Z",
+      "side": 1,
+      "message": "This is RFC.\n\nNot sure how to have single tfa scmi clock protocol version which support both u-boot and linux, u-boot supports \u003c2.0 clock protocol and linux \u003e2.1\n\nIn this RFC I have commented the code, which actually confirm the size of structure to verify the protocol version used.\n\n2.1 version also have oem_config_value which causes size mis match of structure",
+      "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
