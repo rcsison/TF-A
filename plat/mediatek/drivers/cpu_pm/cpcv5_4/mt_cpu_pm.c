@@ -69,7 +69,7 @@ enum cpupm_pwr_req_def {
 				 CPU_PM_PLAT_READY)
 #else
 #define CPU_PM_LP_READY		(CPU_PM_PLAT_READY)
-#endif
+#endif /* CPU_PM_TINYSYS_SUPPORT */
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN && \
 	!CPU_PM_DOMAIN_CORE_ONLY
@@ -77,7 +77,8 @@ static int mt_pwr_nodes[MT_PWR_MAX];
 static int plat_mt_lp_cpu_rc;
 static struct mt_cpu_pm_record cpu_pm_record;
 static uint64_t suspend_abort_reason;
-#endif
+#endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN && \
+	!CPU_PM_DOMAIN_CORE_ONLY */
 
 static struct mtk_plat_dev_config plat_dev;
 
@@ -89,7 +90,7 @@ static unsigned int cpu_pm_status;
 
 #ifdef CPU_PM_PWR_REQ
 unsigned int cpupm_pwr_reqs[CPUPM_PWR_REQ_MAX];
-#endif
+#endif /* CPU_PM_PWR_REQ */
 
 #ifdef CPU_PM_SUSPEND_NOTIFY
 #define IS_CPU_SUPEND_SAVE(__cid) (cpu_stage[__cid].cpu_status & \
@@ -118,7 +119,7 @@ unsigned int cpupm_pwr_reqs[CPUPM_PWR_REQ_MAX];
 
 #ifdef CPU_PM_SUSPEND_NOTIFY
 static struct per_cpu_stage cpu_stage[PLATFORM_CORE_COUNT];
-#endif
+#endif /* CPU_PM_SUSPEND_NOTIFY */
 
 #if CONFIG_MTK_CPU_SUSPEND_EN || CONFIG_MTK_SMP_EN
 #if CONFIG_MTK_PM_SUPPORT
@@ -215,7 +216,7 @@ unsigned int cpupm_cpu_retention_control(unsigned int enable)
 }
 #else
 #define cpupm_cpu_ildo_state_valid(cpu)
-#endif
+#endif /* CONFIG_MTK_CPU_ILDO */
 
 static void cpupm_cpu_resume_common(const struct mtk_cpupm_pwrstate *state)
 {
@@ -223,8 +224,8 @@ static void cpupm_cpu_resume_common(const struct mtk_cpupm_pwrstate *state)
 	mtk_cpc_core_on_hint_clr(state->info.cpuid);
 	cpupm_cpu_ildo_state_valid(state->info.cpuid);
 }
-#endif
-#endif
+#endif /* CONFIG_MTK_PM_SUPPORT */
+#endif /* CONFIG_MTK_CPU_SUSPEND_EN || CONFIG_MTK_SMP_EN */
 
 #define RVBARADDR_ONKEEPON_SEL		(MCUCFG_BASE + 0x388)
 
@@ -236,7 +237,7 @@ static int cpupm_cpu_smp_afflv(unsigned int cur_afflv,
 #ifdef CPU_PM_TINYSYS_SUPPORT
 	if (topology)
 		mtk_set_mcupm_group_hint(topology->group);
-#endif
+#endif /* CPU_PM_TINYSYS_SUPPORT */
 	return 0;
 }
 
@@ -267,7 +268,7 @@ void cpupm_cpu_resume_smp(const struct mtk_cpupm_pwrstate *state)
 	cpupm_cpu_resume_common(state);
 #ifdef CPU_PM_SUSPEND_NOTIFY
 	cpu_stage[state->info.cpuid].cpu_status &= ~PER_CPU_STATUS_HOTPLUG;
-#endif
+#endif /* CPU_PM_SUSPEND_NOTIFY */
 	pwr_domain_coordination(PWR_DOMAIN_SMP_ON,
 				0,
 				state,
@@ -285,7 +286,7 @@ void cpupm_cpu_suspend_smp(const struct mtk_cpupm_pwrstate *state)
 
 #ifdef CPU_PM_SUSPEND_NOTIFY
 	cpu_stage[state->info.cpuid].cpu_status |= PER_CPU_STATUS_HOTPLUG;
-#endif
+#endif /* CPU_PM_SUSPEND_NOTIFY */
 	pwr_domain_coordination(PWR_DOMAIN_SMP_OFF,
 				0,
 				state,
@@ -325,7 +326,7 @@ static void cpupm_smp_init(unsigned int cpu, uintptr_t sec_entrypoint)
 	cpupm_cpu_pwr_on_prepare(cpu, sec_entrypoint);
 	cpupm_cpu_resume_smp(&state);
 }
-#endif
+#endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_SMP_EN */
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN
 
@@ -345,7 +346,7 @@ static int mcusys_prepare_suspend(unsigned int cur_afflv,
 #ifdef CPU_PM_TINYSYS_SUPPORT
 	if (topology)
 		mtk_set_mcupm_group_hint(topology->group);
-#endif
+#endif /* CPU_PM_TINYSYS_SUPPORT */
 
 	if (!IS_PLAT_MCUSYSOFF_AFFLV(cur_afflv))
 		return MTK_CPUPM_E_OK;
@@ -356,7 +357,7 @@ static int mcusys_prepare_suspend(unsigned int cur_afflv,
 		suspend_abort_reason = MTK_PM_SUSPEND_ABORT_PWR_REQ;
 		goto mt_pwr_mcusysoff_break;
 	}
-#endif
+#endif /* CPU_PM_PWR_REQ */
 
 	if (mtk_cpc_mcusys_off_prepare() != CPC_SUCCESS) {
 		suspend_abort_reason = MTK_PM_SUSPEND_ABORT_LAST_CORE;
@@ -383,7 +384,7 @@ static int mcusys_prepare_suspend(unsigned int cur_afflv,
 
 #ifdef CPU_PM_TINYSYS_SUPPORT
 	mtk_set_cpu_pm_preffered_cpu(state->info.cpuid);
-#endif
+#endif /* CPU_PM_TINYSYS_SUPPORT */
 	suspend_abort_reason = MTK_PM_SUSPEND_OK;
 	return MTK_CPUPM_E_OK;
 
@@ -491,7 +492,7 @@ static int mcusys_prepare_resume(unsigned int cur_afflv,
 #ifdef CPU_PM_TINYSYS_SUPPORT
 	if (topology)
 		mtk_set_mcupm_group_hint(topology->group);
-#endif
+#endif /* CPU_PM_TINYSYS_SUPPORT */
 
 	if (!IS_PLAT_MCUSYSOFF_AFFLV(cur_afflv))
 		return MTK_CPUPM_E_OK;
@@ -500,7 +501,7 @@ static int mcusys_prepare_resume(unsigned int cur_afflv,
 	if (cpupm_pwr_reqs[CPUPM_PWR_REQ_CLUSTER] ||
 	    cpupm_pwr_reqs[CPUPM_PWR_REQ_MCUSYS])
 		return MTK_CPUPM_E_FAIL;
-#endif
+#endif /* CPU_PM_PWR_REQ */
 
 	if (plat_mt_lp_cpu_rc < 0)
 		return MTK_CPUPM_E_FAIL;
@@ -528,7 +529,7 @@ uint64_t mtk_suspend_abort_reason_get(void)
 {
 	return suspend_abort_reason;
 }
-#endif
+#endif /* CPU_PM_DOMAIN_CORE_ONLY */
 
 static unsigned int cpupm_do_pstate_off(const mtk_pstate_type psci_state,
 					const struct mtk_cpupm_pwrstate *state)
@@ -629,7 +630,7 @@ static void cpupm_cluster_suspend(const struct mtk_cpupm_pwrstate *state)
 					   PPU_PWPR_ON);
 		return;
 	}
-#endif
+#endif /* CPU_PM_PWR_REQ */
 #ifdef CPU_PM_ACP_FSM
 	unsigned int val, pwsr, timeout_cnt = 0;
 
@@ -651,15 +652,15 @@ static void cpupm_cluster_suspend(const struct mtk_cpupm_pwrstate *state)
 		pwsr = mmio_read_32(cls_pwr_ctrl.pwr.ppu_pwsr);
 		DO_ACP_FSM_WAIT_TIMEOUT(timeout_cnt);
 	} while ((pwsr & PPU_PWSR_OP_STATUS) == PPU_OP_ST_SF_ONLY);
-#endif
+#endif /* CPU_PM_ACP_FSM */
 }
-#endif
+#endif /* CPU_PM_PWR_REQ || CPU_PM_ACP_FSM */
 
 static void cpupm_mcusys_resume(const struct mtk_cpupm_pwrstate *state)
 {
 #ifdef CPU_PM_IRQ_REMAIN_ENABLE
 	mt_lp_irqremain_release();
-#endif
+#endif /* CPU_PM_IRQ_REMAIN_ENABLE */
 	mtk_cpu_pm_save_cpc_latency(DEV_TYPE_MCUSYS);
 }
 
@@ -679,7 +680,7 @@ static void cpupm_mcusys_suspend(const struct mtk_cpupm_pwrstate *state)
 
 #ifdef CPU_PM_IRQ_REMAIN_ENABLE
 	mt_lp_irqremain_aquire();
-#endif
+#endif /* CPU_PM_IRQ_REMAIN_ENABLE */
 	if (plat_dev.auto_off) {
 		/*
 		 * The DSU ppu setting is DYN_MEM_RET when auto dormant enable.
@@ -691,7 +692,7 @@ static void cpupm_mcusys_suspend(const struct mtk_cpupm_pwrstate *state)
 				   PPU_PWPR_DYNAMIC_MODE,
 				   PPU_PWPR_OFF);
 	}
-#endif
+#endif /* CPU_PM_DOMAIN_CORE_ONLY */
 }
 
 static unsigned int cpupm_get_pstate(enum mt_cpupm_pwr_domain domain,
@@ -746,7 +747,7 @@ static int cpupm_pwr_state_valid(unsigned int afflv, unsigned int state)
 				plat_cpu_pm_unlock();
 			}
 		} else {
-#endif
+#endif /* CPU_PM_TINYSYS_SUPPORT */
 			uint64_t arch_time = read_cntpct_el0();
 
 			if (arch_time > (uint64_t)CPUPM_BOOTUP_TIME_THR) {
@@ -756,7 +757,7 @@ static int cpupm_pwr_state_valid(unsigned int afflv, unsigned int state)
 			}
 #ifdef CPU_PM_TINYSYS_SUPPORT
 		}
-#endif
+#endif /* CPU_PM_TINYSYS_SUPPORT */
 		return MTK_CPUPM_E_FAIL;
 	}
 	return MTK_CPUPM_E_OK;
@@ -791,7 +792,7 @@ static int cpupm_invoke(unsigned int func_id, void *priv)
 		} else
 			ret = MTK_CPUPM_E_ERR;
 		break;
-#endif
+#endif /* CPU_PM_SUSPEND_NOTIFY */
 
 #ifdef CPU_PM_PWR_REQ
 	case CPUPM_INVOKE_PWR_REQ_ACTIVE:
@@ -851,14 +852,14 @@ static int cpupm_invoke(unsigned int func_id, void *priv)
 		} else
 			ret = MTK_CPUPM_E_ERR;
 		break;
-#endif
+#endif /* CPU_PM_PWR_REQ */
 	default:
 		ret = MTK_CPUPM_E_ERR;
 		break;
 	}
 	return ret;
 }
-#endif
+#endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN */
 
 void mt_plat_cpu_pm_dev_update(struct mtk_plat_dev_config *config)
 {
@@ -883,7 +884,7 @@ static struct mtk_cpu_smp_ops cpcv5_0_cpu_smp = {
 	.cpu_on = cpupm_cpu_resume_smp,
 	.cpu_off = cpupm_cpu_suspend_smp,
 };
-#endif
+#endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_SMP_EN */
 
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN
 static struct mtk_cpu_pm_ops cpcv5_0_mcdi = {
@@ -892,13 +893,13 @@ static struct mtk_cpu_pm_ops cpcv5_0_mcdi = {
 	.cpu_resume = cpupm_cpu_resume,
 #if CPU_PM_PWR_REQ || CPU_PM_ACP_FSM
 	.cluster_suspend = cpupm_cluster_suspend,
-#endif
+#endif /* CPU_PM_PWR_REQ || CPU_PM_ACP_FSM */
 	.cluster_resume = cpupm_cluster_resume,
 	.mcusys_suspend = cpupm_mcusys_suspend,
 	.mcusys_resume = cpupm_mcusys_resume,
 	.invoke = cpupm_invoke,
 };
-#endif
+#endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN */
 
 /* Init cpu_state.cpu_status as Hotplugged for non-boot CPUs. */
 static void mtk_cpu_status_init(void)
@@ -906,7 +907,7 @@ static void mtk_cpu_status_init(void)
 #ifdef CPU_PM_SUSPEND_NOTIFY
 	for (int i = 1 ; i < PLATFORM_CORE_COUNT; i++)
 		cpu_stage[i].cpu_status |= PER_CPU_STATUS_HOTPLUG;
-#endif
+#endif /* CPU_PM_SUSPEND_NOTIFY */
 }
 
 /*
@@ -921,17 +922,17 @@ int mt_plat_cpu_pm_init(void)
 	mtk_cpu_status_init();
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN
 	register_cpu_pm_ops(CPU_PM_FN(), &cpcv5_0_mcdi);
-#endif
+#endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_CPU_SUSPEND_EN */
 #if CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_SMP_EN
 	register_cpu_smp_ops(CPU_PM_FN(), &cpcv5_0_cpu_smp);
-#endif
+#endif /* CONFIG_MTK_PM_SUPPORT && CONFIG_MTK_SMP_EN */
 #ifdef CPU_PM_IRQ_REMAIN_ENABLE
 	mt_lp_irqremain_init();
-#endif
+#endif /* CPU_PM_IRQ_REMAIN_ENABLE */
 	cpupm_smc_init();
 #ifdef CONFIG_MTK_CPU_ILDO
 	cpupm_cpu_retention_init();
-#endif
+#endif /* CONFIG_MTK_CPU_ILDO */
 	INFO("[%s:%d] - MCDI finished\n", __func__, __LINE__);
 	return 0;
 }
@@ -968,13 +969,13 @@ static void *cpupm_core_pwr_handler(const void *arg, unsigned int act)
 	if (act & MT_CPUPM_PWR_ON) {
 #ifdef CPU_PM_SUSPEND_NOTIFY
 		cpu_stage[nb->cpuid].cpu_status &= ~PER_CPU_STATUS_PDN;
-#endif
+#endif /* CPU_PM_SUSPEND_NOTIFY */
 		mtk_cpu_pm_counter_update(nb->cpuid);
 		mtk_cpu_pm_save_cpc_latency(nb->cpuid);
 	} else {
 #ifdef CPU_PM_SUSPEND_NOTIFY
 		cpu_stage[nb->cpuid].cpu_status |= PER_CPU_STATUS_PDN;
-#endif
+#endif /* CPU_PM_SUSPEND_NOTIFY */
 	}
 
 	return (void *)arg;
@@ -1005,4 +1006,4 @@ int cpupm_set_suspend_state(unsigned int act, unsigned int cpuid)
 
 	return 0;
 }
-#endif
+#endif /* CPU_PM_SUSPEND_NOTIFY */

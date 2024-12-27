@@ -37,7 +37,7 @@ void mt_smp_core_init_arch(int cluster,
 		mmio_clrbits_32(pwr_ctrl->arch_addr,
 				BIT(AA64NAA32_FLAG_START_BIT + cpu));
 }
-#endif
+#endif /* CPU_PM_CORE_ARCH64_ONLY */
 
 void mt_smp_core_bootup_address_set(int cluster,
 				    int cpu,
@@ -104,5 +104,5 @@ void mt_smp_init(void)
 #ifdef SPM_CPU_BUCK_ISO_CON
 	/* Make sure that buck iso have been released before power on */
 	mmio_write_32(SPM_CPU_BUCK_ISO_CON, SPM_CPU_BUCK_ISO_DEFAUT);
-#endif
+#endif /* SPM_CPU_BUCK_ISO_CON */
 }

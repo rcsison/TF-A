@@ -16,7 +16,7 @@
 #else
 #define mcdi_likely(x)		(x)
 #define mcdi_unlikely(x)	(x)
-#endif
+#endif /* __GNUC__ */
 
 #define MCUPM_MBOX_3_BASE	(CPU_EB_TCM_BASE + CPU_EB_MBOX3_OFFSET)
 

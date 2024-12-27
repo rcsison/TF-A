@@ -138,4 +138,4 @@ bool mtk_cpc_prof_is_enabled(void);
 void mtk_cpu_pm_save_cpc_latency(enum dev_type dev_type);
 void mtk_cpc_init(void);
 
-#endif
+#endif /* MT_CPU_PM_CPC_H */

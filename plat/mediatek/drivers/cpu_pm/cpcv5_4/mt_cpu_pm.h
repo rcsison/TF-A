@@ -15,7 +15,7 @@
 
 #if !HW_ASSISTED_COHERENCY
 #define MT_CPU_PM_USING_BAKERY_LOCK
-#endif
+#endif /* !HW_ASSISTED_COHERENCY */
 
 /*
  * Enable bit of CPU_PM callbacks
@@ -28,7 +28,7 @@ static inline unsigned int CPU_PM_FN(void)
 		MTK_CPUPM_FN_RESUME_CORE |
 #ifdef CPU_PM_PWR_REQ
 		MTK_CPUPM_FN_SUSPEND_CLUSTER |
-#endif
+#endif /* CPU_PM_PWR_REQ */
 		MTK_CPUPM_FN_RESUME_CLUSTER |
 		MTK_CPUPM_FN_SUSPEND_MCUSYS |
 		MTK_CPUPM_FN_RESUME_MCUSYS |
@@ -204,7 +204,7 @@ struct cpu_pwr_ctrl {
 	unsigned int rvbaraddr_h;
 #ifndef CPU_PM_CORE_ARCH64_ONLY
 	unsigned int arch_addr;
-#endif
+#endif /* CPU_PM_CORE_ARCH64_ONLY */
 	struct ppu_pwr_ctrl pwr;
 	unsigned int pwr_ctrl;
 };
@@ -311,4 +311,4 @@ uint64_t mtk_mcusys_off_record_cnt_get(void);
 uint64_t mtk_mcusys_off_record_name_get(void);
 uint64_t mtk_suspend_abort_reason_get(void);
 
-#endif
+#endif /* MT_CPU_PM_H */

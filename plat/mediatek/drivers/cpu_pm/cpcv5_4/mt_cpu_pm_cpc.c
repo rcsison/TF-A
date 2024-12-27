@@ -183,7 +183,7 @@ int mtk_cpc_mcusys_off_prepare(void)
 		mtk_cpu_pm_mcusys_prot_release();
 		return CPC_ERR_FAIL;
 	}
-#endif
+#endif /* CHECK_GIC_SGI_PENDING */
 	mtk_cpc_cluster_cnt_backup();
 	mtk_cpc_mcusys_off_en();
 
@@ -230,7 +230,7 @@ void mtk_cpc_time_sync(void)
 	/* sync system timer to cpc */
 	mmio_write_32(CPC_MCUSYS_CPC_SYSTEM_TIME_L_BASE, systime_l);
 	mmio_write_32(CPC_MCUSYS_CPC_SYSTEM_TIME_H_BASE, systime_h);
-#endif
+#endif /* MTK_SYS_TIMER_SYNC_SUPPORT */
 }
 
 static void mtk_cpc_time_freeze(bool is_freeze)
@@ -241,7 +241,7 @@ static void mtk_cpc_time_freeze(bool is_freeze)
 		mmio_setbits_32(CPC_MCUSYS_CPC_DBG_SETTING, CPC_FREEZE);
 	else
 		mmio_clrbits_32(CPC_MCUSYS_CPC_DBG_SETTING, CPC_FREEZE);
-#endif
+#endif /* MTK_SYS_TIMER_SYNC_SUPPORT */
 }
 
 static void *mtk_cpc_el3_timesync_handler(const void *arg)
@@ -446,14 +446,14 @@ uint64_t mtk_cpc_handler(uint64_t act, uint64_t arg1, uint64_t arg2)
 		/* isolated_status = x2; */
 		break;
 	case CPC_SMC_EVENT_CPC_CONFIG:
-		mtk_cpc_config((uint64_t)arg1, (uint64_t)arg2);
+		mtk_cpc_config((unsigned int)arg1, (unsigned int)arg2);
 		break;
 	case CPC_SMC_EVENT_READ_CONFIG:
-		res = mtk_cpc_read_config((uint64_t)arg1);
+		res = mtk_cpc_read_config((unsigned int)arg1);
 		break;
 	case CPC_SMC_EVENT_PROF_LATENCY:
-		res = mtk_cpc_prof_latency((uint64_t)arg1,
-					   (uint64_t)arg2);
+		res = mtk_cpc_prof_latency((unsigned int)arg1,
+					   (unsigned int)arg2);
 		break;
 	default:
 		break;
@@ -583,7 +583,7 @@ void mtk_cpu_pm_counter_update(unsigned int cpu)
 		mmio_write_32(SYSRAM_RECENT_CNT_TS_L,
 			      (unsigned int)(last_dump_us & 0xFFFFFFFF));
 	}
-#endif
+#endif /* CONFIG_MTK_CPU_SUSPEND_EN */
 }
 
 #define __mtk_cpc_record_lat(sum, min, max, lat)\
@@ -679,11 +679,11 @@ void mtk_cpc_init(void)
 
 #if CONFIG_MTK_SMP_EN
 	mt_smp_init();
-#endif
+#endif /* CONFIG_MTK_SMP_EN */
 
 #if CONFIG_MTK_CPU_SUSPEND_EN
 	mtk_cpu_pm_counter_clear();
-#endif
+#endif /* CONFIG_MTK_CPU_SUSPEND_EN */
 
 	mtk_cpc_auto_dormant_en(cfg.auto_off);
 	mtk_cpc_auto_dormant_tick(cfg.auto_thres_us);

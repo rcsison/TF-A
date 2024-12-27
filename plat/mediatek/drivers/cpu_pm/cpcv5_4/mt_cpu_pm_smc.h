@@ -12,4 +12,4 @@
 
 void cpupm_smc_init(void);
 
-#endif
+#endif /* MT_CPU_PM_SMC_H */

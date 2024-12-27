@@ -30,7 +30,7 @@
 #else
 void mt_smp_core_init_arch(int cluster, int cpu, int arm64,
 			   struct cpu_pwr_ctrl *pwr_ctrl);
-#endif
+#endif /* CPU_PM_CORE_ARCH64_ONLY */
 
 void mt_smp_core_bootup_address_set(int cluster,
 				    int cpu,
@@ -45,4 +45,4 @@ void mt_smp_init(void);
 int mt_smp_cluster_pwpr_init(struct cluster_pwr_ctrl *pwr_ctrl);
 int mt_smp_cluster_pwpr_op_init(struct cluster_pwr_ctrl *pwr_ctrl);
 
-#endif
+#endif /* MT_SMP_H */

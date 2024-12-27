@@ -29,4 +29,4 @@ int mt_lp_irqremain_aquire(void);
 int mt_lp_irqremain_release(void);
 void mt_lp_irqremain_init(void);
 
-#endif
+#endif /* MT_LP_IRQREMAIN_H */

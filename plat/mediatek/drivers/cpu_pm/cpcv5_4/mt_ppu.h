@@ -65,4 +65,4 @@ void mt_smp_ppu_set(struct ppu_pwr_ctrl *ctrl,
 		    unsigned int pwr_mode,
 		    unsigned int pwr_policy);
 
-#endif
+#endif /* MT_PPU_H */

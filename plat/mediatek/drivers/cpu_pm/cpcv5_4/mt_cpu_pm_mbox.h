@@ -66,4 +66,4 @@ enum cpupm_mbox_depd_type {
 
 int mtk_lp_depd_condition(enum cpupm_mbox_depd_type type);
 
-#endif
+#endif /* MT_CPU_PM_MBOX_H */
