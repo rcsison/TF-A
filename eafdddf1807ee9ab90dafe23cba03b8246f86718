@@ -16,6 +16,24 @@
       "message": "Can you split this patch into the smaller patches ?",
       "revId": "eafdddf1807ee9ab90dafe23cba03b8246f86718",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5390aa9a_eb938afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2024-12-28T13:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a114e8_e27eee4e",
+      "revId": "eafdddf1807ee9ab90dafe23cba03b8246f86718",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
