@@ -1,0 +1,510 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab0b7b4_ed9e939b",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "why can\u0027t it use enum to represent the state but encoding the state with the string ?",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 1
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cebb87_b995d373",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "align with first param",
+      "range": {
+        "startLine": 557,
+        "startChar": 3,
+        "endLine": 557,
+        "endChar": 8
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998557ef_9b56ca83",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "align with above `MT_`",
+      "range": {
+        "startLine": 563,
+        "startChar": 5,
+        "endLine": 563,
+        "endChar": 36
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54d265c_c045de40",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "can we define this ?",
+      "range": {
+        "startLine": 562,
+        "startChar": 13,
+        "endLine": 564,
+        "endChar": 31
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80389d64_2fdfbca6",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "just `++`",
+      "range": {
+        "startLine": 575,
+        "startChar": 36,
+        "endLine": 575,
+        "endChar": 41
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a689adfd_62cb1a0b",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 594,
+        "startChar": 3,
+        "endLine": 594,
+        "endChar": 8
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b66e7d_84e79e75",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "`--`",
+      "range": {
+        "startLine": 610,
+        "startChar": 36,
+        "endLine": 610,
+        "endChar": 41
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4abd96d_1db63f49",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "just return ? then outside `do { } while ()` can be removed.",
+      "range": {
+        "startLine": 652,
+        "startChar": 3,
+        "endLine": 652,
+        "endChar": 8
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2de368e_8afcad8f",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "You can move the var declaration outside the switch case. Then do while is not needed.",
+      "range": {
+        "startLine": 832,
+        "startChar": 2,
+        "endLine": 832,
+        "endChar": 6
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3569c62_f0669211",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "I don\u0027t see the need of this. You can just print req-\u003estat.name for debugging.",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 890,
+        "endChar": 6
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ad9e0e_c17d119c",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": ",",
+      "range": {
+        "startLine": 1008,
+        "startChar": 3,
+        "endLine": 1008,
+        "endChar": 4
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed158d8_cec8363c",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95b9e25_6b95e72a",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 278,
+        "startChar": 19,
+        "endLine": 278,
+        "endChar": 22
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44532ec_96256203",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "\u003d 0,",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 14
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c927676d_2d2da47c",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "\u003d 0,",
+      "range": {
+        "startLine": 286,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 16
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe75d085_010c691f",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "\u003d NULL ?\n\nCan we declare a global dev_cfg and get the obj in the `mtk_cpc_init` ?",
+      "range": {
+        "startLine": 69,
+        "startChar": 29,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f61d975_0c9d5d8f",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "```\nif (sta \u003d\u003d PROT_GIVEUP)\n    return CPC_ERR_FAIL;\n\nif (mmio_read_32(CPC_WAKEUP_REQ) \u003d\u003d CPC_WAKEUP_STAT_NONE)\n    return CPC_SUCCESS;\n\nmtk_cpu_pm_mcusys_prot_release();\n\nretry++;\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054a2e21_438811c2",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "`prof_dev_name[dev_id][i]` ?",
+      "range": {
+        "startLine": 325,
+        "startChar": 20,
+        "endLine": 325,
+        "endChar": 47
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d412b32d_e75141a3",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "wrong indent",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 349,
+        "endChar": 56
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be22e6b5_67d5e279",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "casting is not needed.",
+      "range": {
+        "startLine": 379,
+        "startChar": 8,
+        "endLine": 379,
+        "endChar": 18
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c91d7d_bf10db6c",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 40
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c17485f_12884e78",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_lp_irqremain.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-29T01:38:02Z",
+      "side": 1,
+      "message": "lower case",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "77dcf8e322f7f287cdb53fcb09b04ad69b030574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
