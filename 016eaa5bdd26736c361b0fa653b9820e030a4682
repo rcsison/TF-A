@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0c880c_f73ed797",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2024-12-30T14:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbab513f_d8e3b00f",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "016eaa5bdd26736c361b0fa653b9820e030a4682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3bf79fa_1af6a2a5",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7744c65e_8ebb72b1",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2024-12-30T14:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3bf79fa_1af6a2a5",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "016eaa5bdd26736c361b0fa653b9820e030a4682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b3e0c7f_3fd5b195",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-30T03:02:04Z",
       "side": 1,
       "message": "can we use clrsetbits API ? or it requires a specific set/clear sequence.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 34
+      },
+      "revId": "016eaa5bdd26736c361b0fa653b9820e030a4682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cece5e6_0ed43c8a",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2024-12-30T14:43:44Z",
+      "side": 1,
+      "message": "it requires set/clear sequence",
+      "parentUuid": "8b3e0c7f_3fd5b195",
       "range": {
         "startLine": 114,
         "startChar": 0,
