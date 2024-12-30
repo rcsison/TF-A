@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfca81f7_47cc6ad9",
+        "filename": "plat/mediatek/mt8196/drivers/dcm/mtk_dcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-30T02:53:05Z",
+      "side": 1,
+      "message": "We can just create an array of callbacks. I don\u0027t the needs of `type` and `state`.\nWe can just pass `true` or `DCM_ON` to the callback.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "d5dfc01bb706471d3d9a7f5b85c45f3ea24241f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cc213a_f3c6fbb9",
+        "filename": "plat/mediatek/mt8196/drivers/dcm/mtk_dcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-30T02:53:05Z",
+      "side": 1,
+      "message": "```\nvoid (*init_func[])(boot state) \u003d {\n  dcm_infra,\n  dcm_mcusys,\n  ...\n};\n\nfor (int i \u003d 0; i \u003c ARRAY_SIZE(init_func); i++)\n  init_func[i](true);\n```",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "d5dfc01bb706471d3d9a7f5b85c45f3ea24241f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
