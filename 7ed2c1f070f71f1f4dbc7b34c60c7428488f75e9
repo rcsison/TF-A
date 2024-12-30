@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc301b5_1d7f0e67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-30T13:13:10Z",
+      "side": 1,
+      "message": "In the next patch in series this is called from S/Realm context as well to disable the feature.\n\nSPE and TRBE cannot be fully disabled from EL3 registers alone but only the system register access is trapped to EL3.\nUsage model for 0b10 is to allow EL3 to trap and emulate system register access and let NS do the profiling. It also helps in lazy/deffered context switching. It also allows EL3 to hide the feature in case of Errata (used in asymmetric calls)",
+      "parentUuid": "0d6b148d_65b99cfb",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "7ed2c1f070f71f1f4dbc7b34c60c7428488f75e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e3d26649_c6b871ba",
