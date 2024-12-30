@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbab513f_d8e3b00f",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-30T03:02:04Z",
+      "side": 1,
+      "message": "enum",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "016eaa5bdd26736c361b0fa653b9820e030a4682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bf79fa_1af6a2a5",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-30T03:02:04Z",
+      "side": 1,
+      "message": "```\ndo {\n    if (mmio_read_32(reg) \u0026 mask) \u003d\u003d expect)\n        return 0;\n    retry--;\n} while (retry);\n\nERROR(\"%s(0x%x, 0x%x, %u) timeout, reg_val\u003d0x%x\\n\",\n      __func__, reg, mask, expect, mmio_read_32(reg));\n\nreturn -ETIMEDOUT;\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "016eaa5bdd26736c361b0fa653b9820e030a4682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3e0c7f_3fd5b195",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2024-12-30T03:02:04Z",
+      "side": 1,
+      "message": "can we use clrsetbits API ? or it requires a specific set/clear sequence.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 34
+      },
+      "revId": "016eaa5bdd26736c361b0fa653b9820e030a4682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
