@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03298f08_f1e106ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-31T12:55:22Z",
+      "side": 1,
+      "message": "Providing CoR in Olivier\u0027s behalf as his previous comment has been taken care of",
+      "revId": "108fe25b59e85693864918a821deff2e31132fb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
