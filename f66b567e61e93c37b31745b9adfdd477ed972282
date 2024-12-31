@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff7940e_e415f2d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000224
+      },
+      "writtenOn": "2024-12-31T07:09:42Z",
+      "side": 1,
+      "message": "thanks for the remind.",
+      "parentUuid": "2886c0a5_69c13b84",
+      "revId": "f66b567e61e93c37b31745b9adfdd477ed972282",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7afcafaa_975c7603",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-26T20:26:06Z",
       "side": 1,
       "message": "You could use `$(call uppercase,$(3))` instead of the hard-coded BL31",
+      "range": {
+        "startLine": 76,
+        "startChar": 64,
+        "endLine": 76,
+        "endChar": 68
+      },
+      "revId": "f66b567e61e93c37b31745b9adfdd477ed972282",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5454e059_93a40a54",
+        "filename": "plat/mediatek/build_helpers/mtk_build_helpers.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000224
+      },
+      "writtenOn": "2024-12-31T07:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7afcafaa_975c7603",
       "range": {
         "startLine": 76,
         "startChar": 64,
