@@ -16,6 +16,24 @@
       "message": "The CI build failure because of medtls.\nI think this build failure isn\u0027t related to this change.\nThanks!",
       "revId": "c9026e55d9671a748652f02971b2541b47a25fab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8fd93b9_b7444a64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2024-12-31T17:21:53Z",
+      "side": 1,
+      "message": "I think because I forgot to rebase CI patch build failures happening",
+      "parentUuid": "b5258f53_e0f62431",
+      "revId": "c9026e55d9671a748652f02971b2541b47a25fab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
