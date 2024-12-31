@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82f26fb_c119c8d8",
+        "filename": "plat/mediatek/drivers/emi/emi_stub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2024-12-31T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11be4ce0_7557e0c0",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "92980b101fd0ca89c7016c019f04becb60337c8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58798b3e_5f93b208",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-31T06:54:47Z",
       "side": 1,
       "message": "remove blank lines",
+      "revId": "92980b101fd0ca89c7016c019f04becb60337c8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b40f2eb_539c5452",
+        "filename": "plat/mediatek/drivers/emi/emi_stub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2024-12-31T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58798b3e_5f93b208",
       "revId": "92980b101fd0ca89c7016c019f04becb60337c8a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
