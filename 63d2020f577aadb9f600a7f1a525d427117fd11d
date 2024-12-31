@@ -16,6 +16,23 @@
       "message": "Propagating Verified+1 from the top patch.",
       "revId": "63d2020f577aadb9f600a7f1a525d427117fd11d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cce26c_dfefcfe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2024-12-31T15:00:29Z",
+      "side": 1,
+      "message": "Upgrading Stuart\u0027s and Harrison\u0027s vote to CoR+1.",
+      "revId": "63d2020f577aadb9f600a7f1a525d427117fd11d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
