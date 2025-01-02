@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9d903a_eb901728",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2025-01-02T13:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa881f0_fd76e16b",
+      "revId": "d25c3fde1893c88aa0bc21f35e5b671a36094521",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de7023a5_5e245798",
@@ -58,6 +76,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7028474_0067a7c0",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2025-01-02T13:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de7023a5_5e245798",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "d25c3fde1893c88aa0bc21f35e5b671a36094521",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28855d9c_9d211cf8",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-01-02T12:05:10Z",
       "side": 1,
       "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "d25c3fde1893c88aa0bc21f35e5b671a36094521",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d449007_f22cd62e",
+        "filename": "plat/mediatek/drivers/mtcmos/rules.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001495
+      },
+      "writtenOn": "2025-01-02T13:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28855d9c_9d211cf8",
       "range": {
         "startLine": 2,
         "startChar": 16,
