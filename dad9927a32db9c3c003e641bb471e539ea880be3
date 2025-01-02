@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24e4b13_317bf483",
+        "filename": "plat/qemu/common/qemu_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-01-02T14:33:03Z",
+      "side": 1,
+      "message": "This is hard to read. How about:\nif (is64)\n     hval \u003d TRANSFER_LIST_HANDOFF_X1_VALUE(REGISTER_CONVENTION_VERSION);\nelse\n     hval \u003d TRANSFER_LIST_HANDOFF_R1_VALUE(REGISTER_CONVENTION_VERSION);\n\nif (arg1 !\u003d hval)\n    return;",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 12
+      },
+      "revId": "dad9927a32db9c3c003e641bb471e539ea880be3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
