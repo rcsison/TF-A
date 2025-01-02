@@ -140,6 +140,30 @@
       },
       "revId": "016eaa5bdd26736c361b0fa653b9820e030a4682",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be297c50_1d0b81d9",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-02T12:05:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cece5e6_0ed43c8a",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 34
+      },
+      "revId": "016eaa5bdd26736c361b0fa653b9820e030a4682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
