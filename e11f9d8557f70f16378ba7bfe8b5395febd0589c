@@ -16,6 +16,23 @@
       "message": "Addressed most comments that were received on previous revision of AM62L PSCI DRV.",
       "revId": "e11f9d8557f70f16378ba7bfe8b5395febd0589c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd02de5a_72823807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-02T09:42:29Z",
+      "side": 1,
+      "message": "Changelog:\n* Removed the raw LPSC operations code from this driver as it shall be added as part of the entire PM drivers series at a later point.\n* Removed unnecessary comments\n* Added an ERROR in case device fails to reset properly",
+      "revId": "e11f9d8557f70f16378ba7bfe8b5395febd0589c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
