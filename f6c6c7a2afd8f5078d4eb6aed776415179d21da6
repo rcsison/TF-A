@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5b770e_aada0555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-01-02T11:10:24Z",
+      "side": 1,
+      "message": "The current patch is based on top of the latest integration; not sure why Gerrit  thinks there\u0027s a merge conflict...",
+      "revId": "f6c6c7a2afd8f5078d4eb6aed776415179d21da6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
