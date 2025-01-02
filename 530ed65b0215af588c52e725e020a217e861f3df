@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b822e9_16de963b",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-02T06:08:24Z",
+      "side": 1,
+      "message": "Previously, the upstream driver for MTK used custom-written code, which resulted in the loss of some settings. Since ARM itself has common functions available, this new upstream GIC driver is intended to reuse all of ARM\u0027s common flow for MTK in the future.",
+      "parentUuid": "e876d451_4083b390",
+      "revId": "530ed65b0215af588c52e725e020a217e861f3df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9808faf2_3d96c2de",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-31T02:35:25Z",
       "side": 1,
       "message": "This is identical to plat/mediatek/drivers/gic600/mt_gic_v3.h. Please reuse upstreamed code.",
+      "revId": "530ed65b0215af588c52e725e020a217e861f3df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a223fcdb_e6f70688",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-02T06:08:24Z",
+      "side": 1,
+      "message": "Previously, the upstream driver for MTK used custom-written code, which resulted in the loss of some settings. Since ARM itself has common functions available, this new upstream GIC driver is intended to reuse all of ARM\u0027s common flow for MTK in the future.",
+      "parentUuid": "9808faf2_3d96c2de",
       "revId": "530ed65b0215af588c52e725e020a217e861f3df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
