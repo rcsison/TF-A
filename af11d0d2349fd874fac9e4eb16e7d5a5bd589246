@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd9e988_551cb268",
+        "filename": "docs/plat/arm/fvp/fvp-build-options.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-03T11:49:05Z",
+      "side": 1,
+      "message": "Is this hex formatted as well?",
+      "range": {
+        "startLine": 53,
+        "startChar": 51,
+        "endLine": 53,
+        "endChar": 73
+      },
+      "revId": "af11d0d2349fd874fac9e4eb16e7d5a5bd589246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becab9c6_4a30a43b",
+        "filename": "docs/plat/arm/fvp/fvp-build-options.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-03T11:49:05Z",
+      "side": 1,
+      "message": "Are these mutually exclusive? Can you use INITRD_PATH with INITRD_SIZE?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "af11d0d2349fd874fac9e4eb16e7d5a5bd589246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
