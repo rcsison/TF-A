@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c274277_7a875b89",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc3456ac_d085b426",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f80883_b30dad97",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-02T09:59:14Z",
       "side": 1,
       "message": "I don\u0027t see `used` attribute. Is this comment correct ?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7192c1_768bd146",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "15f80883_b30dad97",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35866ad_351e12c6",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c03d7e5_ac3b37aa",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9438e871_a43e6fcb",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-02T09:59:14Z",
       "side": 1,
       "message": "unused function ? and why does it return a signed value ?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "971a5eed_cfbe4d93",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "This is to allow some modules to obtain the current interrupt status during development. If it could be retained?",
+      "parentUuid": "9438e871_a43e6fcb",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3616d06f_de6e511d",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "There is only one blank line between these two functions, maybe comment visually takes up one line?",
+      "parentUuid": "d44cb0d5_b16e2e33",
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7500208_0603d222",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-01-02T09:59:14Z",
       "side": 1,
       "message": "useless comment ?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 1
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbbb98a_a981f57e",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7500208_0603d222",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3902c640_81eab7eb",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "This is to remind for future development. It can be and has been removed.",
+      "parentUuid": "116e84ca_190f1824",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3129162c_42d0333e",
@@ -169,6 +331,30 @@
       "writtenOn": "2025-01-02T09:59:14Z",
       "side": 1,
       "message": "useless comment ?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 4
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f07f12_0413ee0e",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "This is to remind for future development. It can be and has been removed.",
+      "parentUuid": "3129162c_42d0333e",
       "range": {
         "startLine": 150,
         "startChar": 0,
@@ -202,6 +388,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19078b1_b13b2dae",
+        "filename": "plat/mediatek/drivers/gicv3/mt_gic_v3.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dde8460_63fe5d85",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11e13e4f_30747351",
@@ -215,6 +425,30 @@
       "writtenOn": "2025-01-02T09:59:14Z",
       "side": 1,
       "message": "Can you add comment why it is an empty define on MT8196 ?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "3a7857e59f3d7b3ca4d9bedc4a27460a01e2cf4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02ecfc0_f36b06aa",
+        "filename": "plat/mediatek/mt8196/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2025-01-03T01:43:21Z",
+      "side": 1,
+      "message": "Currently, MTK does not support group0 interrupts, so this item is empty. The latest patchset has already removed this macro.",
+      "parentUuid": "11e13e4f_30747351",
       "range": {
         "startLine": 99,
         "startChar": 0,
