@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14b9a6a_698b7140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-03T10:44:06Z",
+      "side": 1,
+      "message": "There look to be some genuine CI failures here e.g. \n\ntrusted-firmware-a/build/tc/debug/bl31/rse_platform.o\n15:02:33 In file included from lib/psa/rse_platform.c:10:\n15:02:33 include/lib/psa/rse_crypto_defs.h:12:10: fatal error: psa/crypto_types.h: No such file or directory\n15:02:33    12 | #include \"psa/crypto_types.h\"\n\nhttps://ci.trustedfirmware.org/job/tf-a-builder/4659245",
+      "revId": "9f3433a4be6779e71e1bf3f276509803c5c07b77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
