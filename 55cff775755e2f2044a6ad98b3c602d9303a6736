@@ -16,6 +16,52 @@
       "message": "Split the patch and keep only the changes in common platform. Drop the changes for TE ID since Harrison did it already.",
       "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a39a3b_8d564e1c",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-03T10:17:07Z",
+      "side": 1,
+      "message": "I wonder if we could make this generic to boot stages? For Arm platforms, we perform some measurements in BL1, so we might need to duplicate this function there as well.",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 23
+      },
+      "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc9ecd3_62c38329",
+        "filename": "plat/common/plat_bl_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-03T10:17:07Z",
+      "side": 1,
+      "message": "How is a consumer expected to handle this event log? More specifically, when the next stage receives the event log, how does it know where to continue extending the log from? Are you still passing the cursor position in the DT?\n\nThis is a related problem we are facing while porting the FVP event log. It\u0027s somewhat inconvenient that there\u0027s no way to encode the current log position in the transfer entry.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
