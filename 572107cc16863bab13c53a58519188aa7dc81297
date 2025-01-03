@@ -16,6 +16,23 @@
       "message": "there are a couple of platform build failures to analyze",
       "revId": "572107cc16863bab13c53a58519188aa7dc81297",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012fd413_056c5e80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2025-01-03T15:20:01Z",
+      "side": 1,
+      "message": "I observed the building failure on TC platform.  platform.mk depends on `ENABLE_PAUTH : 1` to include source file arm_pauth.c (see plat/arm/common/arm_common.mk). With this change, the variable `ENABLE_PAUTH : 1` is defined after platform.mk, thus, it misses to add source file arm_pauth.c, this lead to missing plat functions.",
+      "revId": "572107cc16863bab13c53a58519188aa7dc81297",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
