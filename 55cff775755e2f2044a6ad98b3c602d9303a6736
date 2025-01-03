@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6a8726_a82eed22",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-01-03T16:38:12Z",
+      "side": 1,
+      "message": "I see. The function now is located at \"plat_bl_common.c\" and should be a generic location for different boot stages. I can rename it with a more generic name.",
+      "parentUuid": "05a39a3b_8d564e1c",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 23
+      },
+      "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afc9ecd3_62c38329",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-03T10:17:07Z",
       "side": 1,
       "message": "How is a consumer expected to handle this event log? More specifically, when the next stage receives the event log, how does it know where to continue extending the log from? Are you still passing the cursor position in the DT?\n\nThis is a related problem we are facing while porting the FVP event log. It\u0027s somewhat inconvenient that there\u0027s no way to encode the current log position in the transfer entry.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c5fa1e_925c4367",
+        "filename": "plat/common/plat_bl_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-01-03T16:38:12Z",
+      "side": 1,
+      "message": "From the practice in U-Boot, we don\u0027t need the cursor position. See tcg2_measure_data() as a reference for appending the log.\nAnd I have sent two patches to U-Boot to allow handing over TPM event log via bloblist which are under review [1].\nThey can be tested togetther with my commits with topic \"handoff_tpm_event_log\".\n\n[1]:\nhttps://lore.kernel.org/u-boot/20241213225543.392282-1-raymond.mao@linaro.org/\nhttps://lore.kernel.org/u-boot/20241213225543.392282-2-raymond.mao@linaro.org/",
+      "parentUuid": "afc9ecd3_62c38329",
       "range": {
         "startLine": 138,
         "startChar": 0,
