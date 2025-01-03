@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59bb80a4_56fd2826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-03T03:38:58Z",
+      "side": 1,
+      "message": "You should rebase onto latest DCM patch. Otherwise, it will use the wrong patchset.",
+      "revId": "77f1b8da278199861ffb8b1b5ef99209d0f2b51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
