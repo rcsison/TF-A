@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7d1d5f_3e6bec82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-03T14:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d33ea146_cc337be6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "a8997f0285cbb5c647b67536772e76c8c7ae61d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94b8d6fe_d080e6c0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-03T14:06:14Z",
       "side": 1,
       "message": "I suggest rephrasing,\n\nIn the past the StMM partition received its boot information through the use of a device tree passed through the FF-A boot protocol. The StMM itself converted the DT into a HOB. To better match the UEFI PI spec, the EL3 SPMC must now produce the HOB including the PHIT (Phase Handoff Information Table) as first item in the HOB list. The SPMC then passes the HOB through the FF-A boot protocol for the StMM consumption. This discards the use of a DT between the SPMC and the StMM partition.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 58
+      },
+      "revId": "a8997f0285cbb5c647b67536772e76c8c7ae61d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7416ca72_60d22216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-03T14:48:14Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll change this!",
+      "parentUuid": "94b8d6fe_d080e6c0",
       "range": {
         "startLine": 10,
         "startChar": 0,
