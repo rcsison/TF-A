@@ -67,6 +67,23 @@
       "message": "Please align with \"optee_ep_info\" in the line above.",
       "revId": "e2a168923414971ecd45e7a731807429d044ecfe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c1b952_4d24133b",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-03T10:40:49Z",
+      "side": 1,
+      "message": "I know this was there from before, but shouldn\u0027t it be uint32_t?",
+      "revId": "e2a168923414971ecd45e7a731807429d044ecfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
