@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a11ed3_070c1c4d",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-01-03T15:33:14Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d96f9479_eec18f7d",
+      "revId": "e2a168923414971ecd45e7a731807429d044ecfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4a36971_b3c49135",
@@ -69,6 +87,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d545e35b_697c2013",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-01-03T15:33:14Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d4a36971_b3c49135",
+      "revId": "e2a168923414971ecd45e7a731807429d044ecfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51c1b952_4d24133b",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-01-03T10:40:49Z",
       "side": 1,
       "message": "I know this was there from before, but shouldn\u0027t it be uint32_t?",
+      "revId": "e2a168923414971ecd45e7a731807429d044ecfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4ef1a5_5e0a2b10",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-01-03T15:33:14Z",
+      "side": 1,
+      "message": "Since opteed_init_optee_ep_state() is using uint64_t args, I think it is reasonable to keep it as uint64_t for all cases.",
+      "parentUuid": "51c1b952_4d24133b",
       "revId": "e2a168923414971ecd45e7a731807429d044ecfe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
