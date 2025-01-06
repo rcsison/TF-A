@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4655d2cb_2e547a8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-01-06T06:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d084d111_7e518c7f",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "3fa06b762e9a7c4711a0ae52aa455665f7b60cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be308a2d_8d7878db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-01-06T06:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68e70b_b42d86a8",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "3fa06b762e9a7c4711a0ae52aa455665f7b60cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5953c64_a356b7e5",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-05T02:50:16Z",
       "side": 1,
       "message": "Please add more details. I think this is the stub implementation.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "3fa06b762e9a7c4711a0ae52aa455665f7b60cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3373d26d_e90b6394",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-01-06T06:02:55Z",
+      "side": 1,
+      "message": "Ok. I add more details",
+      "parentUuid": "c5953c64_a356b7e5",
       "range": {
         "startLine": 9,
         "startChar": 0,
