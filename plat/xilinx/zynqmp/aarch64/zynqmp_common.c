@@ -9,7 +9,6 @@
 #include <string.h>
 
 #include <common/debug.h>
-#include <drivers/generic_delay_timer.h>
 #include <lib/mmio.h>
 #include <lib/smccc.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
@@ -401,8 +400,6 @@ void zynqmp_config_setup(void)
 	if (counter_freq == ZYNQMP_DEFAULT_COUNTER_FREQ) {
 		write_cntfrq_el0(plat_get_syscnt_freq2());
 	}
-
-	generic_delay_timer_init();
 }
 
 uint32_t plat_get_syscnt_freq2(void)
