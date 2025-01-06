@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962e8e6b_a41e9fb9",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-06T10:08:47Z",
+      "side": 1,
+      "message": "This is still a platform hook, so maybe name it plat_handoff_mboot?",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 13
+      },
+      "revId": "29e5faa7e647fdaf6a369cf005745be04c056059",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
