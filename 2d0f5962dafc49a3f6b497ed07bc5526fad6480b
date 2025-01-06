@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efa5465f_088c8962",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-06T07:28:57Z",
+      "side": 1,
+      "message": "In that case I don\u0027t think this is the correct approach to achieve this. What\u0027s wrong with something like fdts/arm_fpga.dts:30? It gives the end result you describe with 2 lines. If the kernel doesn\u0027t like it when it doesn\u0027t find an initrd there, the node can be hidden behind a #define. The FVP is quite arbitrary anyway so all this configurability is easily substituted by changing the fvp incantation.\n\nThe only way in which this feature makes sense to me is to have it add the initrd to the FIP and have it be loaded by BL2. Then the load address should be a mandatory configuration (commandline or platform.mk) and the size can be computed from the file. I could see this as a useful platform agnostic feature.\n\nOtherwise, this is a job for u-boot and not tf-a\u0027s business.",
+      "parentUuid": "5cd5903d_8cce6722",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
