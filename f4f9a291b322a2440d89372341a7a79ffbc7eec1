@@ -39,6 +39,30 @@
       },
       "revId": "f4f9a291b322a2440d89372341a7a79ffbc7eec1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a85439_5c7c48e0",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-06T07:29:08Z",
+      "side": 1,
+      "message": "if you mean that it sets everything to the default of 0, yes we could do away with this entirely, although this is okay for clarity. Otherwise I think the current values are okay - enables for NS, disables for S, implicitly disables for Realm, which I can add.",
+      "parentUuid": "8ade4a0c_9a3424dd",
+      "range": {
+        "startLine": 788,
+        "startChar": 0,
+        "endLine": 792,
+        "endChar": 18
+      },
+      "revId": "f4f9a291b322a2440d89372341a7a79ffbc7eec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
