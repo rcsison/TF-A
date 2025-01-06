@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebb458b_c8fdd79f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-01-06T09:50:15Z",
+      "side": 1,
+      "message": "Hello everyone, I\u0027d like to use my first gerrit push of 2025 to wish you a Happy New Year.",
+      "revId": "39d7edfab8c23e382e33f9785e91d775343c6b38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
