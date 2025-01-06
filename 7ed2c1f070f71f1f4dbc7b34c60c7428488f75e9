@@ -136,6 +136,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9d3b00_6b77c6bf",
+        "filename": "lib/extensions/spe/spe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-06T07:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d497787_10df4f53",
+      "range": {
+        "startLine": 47,
+        "startChar": 72,
+        "endLine": 47,
+        "endChar": 75
+      },
+      "revId": "7ed2c1f070f71f1f4dbc7b34c60c7428488f75e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68b5fdc_5b1973d5",
@@ -149,6 +173,30 @@
       "writtenOn": "2024-12-20T17:08:22Z",
       "side": 1,
       "message": "nit: full stop",
+      "range": {
+        "startLine": 40,
+        "startChar": 45,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "7ed2c1f070f71f1f4dbc7b34c60c7428488f75e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c53bd8_85a59928",
+        "filename": "lib/extensions/trbe/trbe.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-06T07:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c68b5fdc_5b1973d5",
       "range": {
         "startLine": 40,
         "startChar": 45,
