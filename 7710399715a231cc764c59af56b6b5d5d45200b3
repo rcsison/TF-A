@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5108fae9_6186bc6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-06T10:06:53Z",
+      "side": 1,
+      "message": "Btw - it may be worthwhile to re-base this change on-top of the master branch. CI failures are mainly because the change is out of sync with master.",
+      "revId": "7710399715a231cc764c59af56b6b5d5d45200b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
