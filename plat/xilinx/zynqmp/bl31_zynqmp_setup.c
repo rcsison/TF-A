@@ -78,10 +78,10 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	(void)arg3;
 	uint64_t tfa_handoff_addr;
 
-	setup_console();
-
 	/* Initialize the platform config for future decision making */
 	zynqmp_config_setup();
+
+	setup_console();
 
 	/*
 	 * Do initial security configuration to allow DRAM/device access. On
