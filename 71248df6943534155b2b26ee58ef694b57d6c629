@@ -1,0 +1,678 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c46ea8e_450fcf7d",
+        "filename": "plat/xilinx/zynqmp/aarch64/zynqmp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "This is not necessary, as it will be set later anyway. If you wish to keep it (some extra coding-rules, like e.g. the ones for OP-TEE mandate that), then it should be `0U`",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eed8155_fcab0f17",
+        "filename": "plat/xilinx/zynqmp/aarch64/zynqmp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "this should be unsigned: `133000000U`",
+      "range": {
+        "startLine": 63,
+        "startChar": 13,
+        "endLine": 63,
+        "endChar": 22
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a302bb00_ef7916b9",
+        "filename": "plat/xilinx/zynqmp/aarch64/zynqmp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "`100000000U`",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b6dbf6_a137e16e",
+        "filename": "plat/xilinx/zynqmp/aarch64/zynqmp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "This line is not necessary, as `ret` is already initialized with this value.",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1149194_db62ab06",
+        "filename": "plat/xilinx/zynqmp/aarch64/zynqmp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 418,
+        "startChar": 13,
+        "endLine": 418,
+        "endChar": 17
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9bf5ce_f2803aae",
+        "filename": "plat/xilinx/zynqmp/aarch64/zynqmp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "`65000000U`",
+      "range": {
+        "startLine": 421,
+        "startChar": 8,
+        "endLine": 421,
+        "endChar": 16
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4068d99_ac27dbae",
+        "filename": "plat/xilinx/zynqmp/plat_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "nit: I understand that you don\u0027t want to modify the code too much, but you could set result to an error code here:\n```\n\tint32_t result \u003d PSCI_E_INTERN_FAIL;\n```\nThen you could remove lines 44, 50 and57. And have this at line 67:\n```\n\tresult \u003d PSCI_E_SUCCESS;\n```",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629f7321_6c216f1f",
+        "filename": "plat/xilinx/zynqmp/plat_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "Here as well, you could have:\n```\n\tint32_t result \u003d PSCI_E_INVALID_PARAMS;\n```",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae92c729_7496b9d4",
+        "filename": "plat/xilinx/zynqmp/plat_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "And here:\n```\n\tif (psci_get_pstate_id(power_state) \u003d\u003d 0U) {\n\t\tresult \u003d PSCI_E_SUCCESS;\n\t}\n\t\n\treturn result;\n```",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0826abba_883cafb8",
+        "filename": "plat/xilinx/zynqmp/plat_zynqmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "Is it OK (or useful) to call that function if one of the conditions you test after are not valid? I\u0027d do something like this:\n```\n\tint32_t core_pos \u003d -1;\n\n\tif (((mpidr \u0026 MPIDR_CLUSTER_MASK) \u003d\u003d 0U) \u0026\u0026\n\t    ((mpidr \u0026 MPIDR_CPU_MASK) \u003c PLATFORM_CORE_COUNT)) {\n\t\tcore_pos \u003d (int32_t)zynqmp_calc_core_pos(mpidr);\n\t}\n\n\treturn core_pos;\n```\n\nIf you want to keep it like this, then you have a new MISRA issue, as there is no else part in your `if`/`else if` tests. And you could do:\n\n```\n\tif (((mpidr \u0026 MPIDR_CLUSTER_MASK) !\u003d 0U) ||\n\t    ((mpidr \u0026 MPIDR_CPU_MASK) \u003e\u003d PLATFORM_CORE_COUNT)) {\n\t\tcore_pos \u003d -1;\n\t}\n```",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea5682d_6406687b",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "nit: I usually prefer setting status variable to an error value. But that could change the code a bit in this function and some others in this file.",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f641ac_b5dd8d64",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "This line is not needed, `status` is already initialized with this value.",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc2faa3_4491416c",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "You could directly initialize status with PM_RET_ERROR_ARGS, and get rid of lines 2830 \u0026 2831.",
+      "range": {
+        "startLine": 2825,
+        "startChar": 29,
+        "endLine": 2825,
+        "endChar": 30
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69b9900_f72bfb7e",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "```\n\tenum pm_ret_status status \u003d PM_RET_ERROR_ARGS;\n\n\tif (pll !\u003d NULL) {\n\t\t/* Set the PLL mode according to the buffered mode value */\n```",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55f4115_3ef57ba5",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2908,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "same as previous function:\n```\n\tenum pm_ret_status status \u003d PM_RET_ERROR_ARGS;\n\n\tif (pll !\u003d NULL) {\n\t\tstatus \u003d pm_pll_set_mode(pll-\u003enid, PM_PLL_MODE_RESET);\n\t}\n\n\treturn status;\n```",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa55ee3_84b483b9",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "this line is no more needed",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1310153d_75beef41",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18758a2a_8047beca",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3120,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "0U",
+      "range": {
+        "startLine": 3120,
+        "startChar": 18,
+        "endLine": 3120,
+        "endChar": 19
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502a192b_c4c8a7a0",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3123,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 3123,
+        "startChar": 2,
+        "endLine": 3123,
+        "endChar": 13
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c091ec_11bd5cb6",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "1U",
+      "range": {
+        "startLine": 3131,
+        "startChar": 13,
+        "endLine": 3131,
+        "endChar": 14
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf32e027_7f504521",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3136,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "1U",
+      "range": {
+        "startLine": 3136,
+        "startChar": 13,
+        "endLine": 3136,
+        "endChar": 14
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd35211_b75e0018",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure you need a ret_status variable here, you could have:\n```\n\tif (status \u003d\u003d PM_RET_SUCCESS) {\n\t\tstatus \u003d pm_pll_set_parameter(pll_nid, PM_PLL_PARAM_DATA, data);\n\t}\n\t\n\treturn status;\n```",
+      "range": {
+        "startLine": 384,
+        "startChar": 50,
+        "endLine": 391,
+        "endChar": 19
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c92dbde_9a389092",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "same as previous function",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712c1ef2_8de9603a",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "PM_RET_ERROR_ARGS",
+      "range": {
+        "startLine": 511,
+        "startChar": 29,
+        "endLine": 511,
+        "endChar": 30
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8969a676_923a7081",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "If you initialize status to PM_RET_ERROR_ARGS, you can replace the if/else with:\n\n```\n\tif (index \u003c ARRAY_SIZE(regarr)) {\n```",
+      "range": {
+        "startLine": 530,
+        "startChar": 1,
+        "endLine": 532,
+        "endChar": 9
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af207fe_17b7f25b",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_client.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "```\n\tif (cpuid !\u003d UNDEFINED_CPUID) {\n```",
+      "range": {
+        "startLine": 332,
+        "startChar": 1,
+        "endLine": 334,
+        "endChar": 9
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d69cb79_3c53cfd7",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_client.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "Could be simplified with:\n```\n\tenum pm_ret_status suspend_mode_status \u003d PM_RET_ERROR_ARGS;\n\t\n\tif ((mode \u003d\u003d PM_SUSPEND_MODE_STD) ||\n\t    (mode \u003d\u003d PM_SUSPEND_MODE_POWER_OFF)) {\n\t\tsuspend_mode \u003d mode;\n\t\tsuspend_mode_status \u003d PM_RET_SUCCESS;\n\t}\n\t\n\treturn suspend_mode_status;\n```",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 359,
+        "endChar": 28
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b7cbbf_9029152b",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_api_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "not needed, or you can initialize ret with an error value",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8d5973_2052047c",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_api_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "I\u0027d initilialize ret with this value PM_RET_ERROR_NO_FEATURE at line 831 and remove this line.",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5096f64c_9fb1a0f4",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_api_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc6bfb8_711438d9",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_api_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b73d14_5cea2042",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_api_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "not really needed to initialize it here, it will be overwritten 2 lines after",
+      "range": {
+        "startLine": 966,
+        "startChar": 26,
+        "endLine": 966,
+        "endChar": 43
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ffb017_2117dfbb",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_api_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1153,
+        "startChar": 26,
+        "endLine": 1153,
+        "endChar": 43
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521abb9d_990e27ad",
+        "filename": "plat/xilinx/zynqmp/pm_service/zynqmp_pm_svc_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-06T10:38:12Z",
+      "side": 1,
+      "message": "You could directly define `ret` here and use it, instead of defining a new variable. I\u0027d set it to `-EINVAL` and remove lines 231 \u0026 239",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
