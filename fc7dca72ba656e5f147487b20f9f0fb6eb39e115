@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0beb83_83026b6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-01-06T13:08:15Z",
+      "side": 1,
+      "message": "Overall LGTM.",
+      "revId": "fc7dca72ba656e5f147487b20f9f0fb6eb39e115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7252b413_ac079ffd",
+        "filename": "lib/extensions/brbe/brbe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-01-06T13:08:15Z",
+      "side": 1,
+      "message": "nit: Minor.\nupdate year here and in other file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "fc7dca72ba656e5f147487b20f9f0fb6eb39e115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af878c4_7e79b3e8",
+        "filename": "lib/extensions/spe/spe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-01-06T13:08:15Z",
+      "side": 1,
+      "message": "nit: Feel free to skip it.\n\nCould be mentioned as:\n\n```\nMDCR_EL3.NSPB: set to 0x2, to disable the profiling for Secure and Realm states.\n\nAfter setting these bits (0x2), Non-Secure state owns the Profiling Buffer and\naccesses to Statistical Profiling and Profiling Buffer control registers at EL2 and EL1 generate Trap exceptions to EL3.\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 47,
+        "endChar": 76
+      },
+      "revId": "fc7dca72ba656e5f147487b20f9f0fb6eb39e115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
