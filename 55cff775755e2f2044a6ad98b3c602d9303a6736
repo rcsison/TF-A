@@ -134,6 +134,30 @@
       },
       "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde6ead6_3d445778",
+        "filename": "plat/common/plat_bl_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-01-06T15:39:56Z",
+      "side": 1,
+      "message": "No, the cursor is not required to be passed for U-Boot since the parsed size of each event can determine when the log ends.\nAnother option is to hand off only the actual size of a TE to the next boot stage, and in the next stage, right before user wants to append new TE data, call transfer_list_set_data_size() to extend the available space for it - Then each time when appending new data, user can always knows the end by the TE size without parsing the data.",
+      "parentUuid": "48c881ea_c4b0578d",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
