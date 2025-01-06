@@ -70,6 +70,24 @@
       "parentUuid": "3613d2a2_bb008d40",
       "revId": "5484a8b22eafd73a3b6ce8e4ac1c1c3d7edd8de4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc079ba6_2c0db94a",
+        "filename": "services/std_svc/drtm/drtm_res_address_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-06T11:23:37Z",
+      "side": 1,
+      "message": "It\u0027s generally a good idea to write code in a more general and reusable way, even if the current use case doesn\u0027t strictly require it. Doing so upfront is usually easier than trying to generalize the code later on. If someone else needs to sort some data, they\u0027ll likely implement their own custom solution rather than spend time cleaning up and refactoring the existing code (see, for example, lib/pmf/pmf_main.c:98).",
+      "parentUuid": "4fe542db_92e793f3",
+      "revId": "5484a8b22eafd73a3b6ce8e4ac1c1c3d7edd8de4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
