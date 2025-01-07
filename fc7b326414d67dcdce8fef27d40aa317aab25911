@@ -16,6 +16,24 @@
       "message": "Why do we have this as ti_boot_notification? Does this differ from other ti_sci calls that we have in this file?\n\nAlso I think extern can be removed, should compile IMO.",
       "revId": "fc7b326414d67dcdce8fef27d40aa317aab25911",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732d3637_1f13f28d",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-07T10:30:09Z",
+      "side": 1,
+      "message": "Yes, this is unique in the sense that the TIFS core (security core) sends it to us self-initiated and that ensures that system-firmware is ready to begin receiving and processing TISCI messages [1].\n\nU-boot does this[2] for K3 devices like AM62x, but on the R5 SPL stage. It has a whole k3_sysctrl driver for this which I felt was an overkill to add in TF-A for just boot notif. Hence as per @Nishanth\u0027s comment[3] I decided to put it a layer above mailbox.h ie. into the transport.h layer.\n\nRef:\n[1] https://software-dl.ti.com/tisci/esd/09_02_07/2_tisci_msgs/general/core.html#tisci-msg-boot-notification\n[2] https://github.com/u-boot/u-boot/blob/master/drivers/remoteproc/k3_system_controller.c#L135\n[3] https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33625/comment/03fc3ef4_e014a123/",
+      "parentUuid": "f826d43e_6c995410",
+      "revId": "fc7b326414d67dcdce8fef27d40aa317aab25911",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
