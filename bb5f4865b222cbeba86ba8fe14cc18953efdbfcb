@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c828dd5d_67c95549",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-07T09:20:17Z",
+      "side": 1,
+      "message": "typo: a direct",
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0aec442_cf251837",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-07T09:20:17Z",
+      "side": 1,
+      "message": "typo: When an",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e74aa1_1a8c707b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-07T09:20:17Z",
+      "side": 1,
+      "message": "\"there\" is a bit ambigious, could you rephrase this to: Otherwise, the system would re-enter the secure partition...\". Or clarify if you meant something else.",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f65282_77d3f11d",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-07T09:20:17Z",
+      "side": 1,
+      "message": "Need braces around this statement [1].\n\n[1] https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#conditional-statement-bodies",
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47aea979_cdfa3aeb",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-07T09:20:17Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 740,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 2
+      },
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
