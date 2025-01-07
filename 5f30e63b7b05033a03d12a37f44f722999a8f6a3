@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d879f5_7a82a44a",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-07T08:26:29Z",
+      "side": 1,
+      "message": "the PSCI library\u0027s common implementation knows how to do the wfi. Shouldn\u0027t this hook be pwr_domain_off or pwr_domain_suspend without the wfi? That would enable PSCI off/suspend calls as well.",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da8e911d_f0d41f71",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-07T08:26:29Z",
+      "side": 1,
+      "message": "will this function ever be used? I only see it in the PSCI off/suspend paths and those require another hook to function which I don\u0027t see.",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
