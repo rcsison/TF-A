@@ -1,0 +1,15 @@
+/*
+ * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+#ifndef GIC_H
+#define GIC_H
+void plat_gic_init(unsigned int cpu_idx);
+void plat_gic_cpuif_enable(unsigned int cpu_idx);
+void plat_gic_cpuif_disable(unsigned int cpu_idx);
+void plat_gic_pcpu_off(unsigned int cpu_idx);
+void plat_gic_pcpu_init(unsigned int cpu_idx);
+void plat_gic_save(void);
+void plat_gic_resume(void);
+#endif /* GIC_H */

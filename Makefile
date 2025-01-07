@@ -770,6 +770,10 @@ ifeq (${OVERRIDE_LIBC},0)
 include lib/libc/libc.mk
 endif
 
+ifneq (${USE_GIC_DRIVER},0)
+include drivers/arm/gic/gic.mk
+endif
+
 ################################################################################
 # Check incompatible options and dependencies
 ################################################################################
@@ -1387,6 +1391,7 @@ $(eval $(call add_defines,\
 	ERROR_DEPRECATED \
 	FAULT_INJECTION_SUPPORT \
 	GICV2_G0_FOR_EL3 \
+	USE_GIC_DRIVER \
 	HANDLE_EA_EL3_FIRST_NS \
 	HW_ASSISTED_COHERENCY \
 	LOG_LEVEL \
