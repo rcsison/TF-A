@@ -13,6 +13,7 @@
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <context.h>
+#include <drivers/arm/gic.h>
 #include <drivers/delay_timer.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/extensions/spe.h>
@@ -1025,6 +1026,11 @@ void psci_warmboot_entrypoint(void)
 		assert(max_off_lvl != PSCI_INVALID_PWR_LVL);
 		psci_cpu_suspend_to_powerdown_finish(cpu_idx, max_off_lvl, &state_info);
 	}
+
+#if USE_GIC_DRIVER
+	/* GIC on after platform has had its say */
+	plat_gic_cpuif_enable(cpu_idx);
+#endif /* USE_GIC_DRIVER */
 
 	/*
 	 * Generic management: Now we just need to retrieve the
