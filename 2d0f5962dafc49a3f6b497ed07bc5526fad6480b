@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05c9bf88_e4fb08e0",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-01-07T16:56:47Z",
+      "side": 1,
+      "message": "\u003e Otherwise, this is a job for u-boot and not tf-a\u0027s business.\n\nThat\u0027s a good point: Injecting the initrd data into the DT - and loading the kernel plus providing the kernel command line - is indeed a bootloader\u0027s job, and TF-A should stay out of this.\n\n*But* a while ago TF-A gained this LINUX_KERNEL_AS_BL33 feature, which allows to skip the bootloader, as the kernel (and initrd) could more easily be pre-loaded into DRAM on the model command line. But I think this was never really thought through, and the instructions provided to add an initrd into that are honestly pathetic: it asks to hack the DT and inject the DT nodes somewhat manually:\nhttps://trustedfirmware-a.readthedocs.io/en/latest/plat/arm/fvp/fvp-specific-configs.html#booting-a-preloaded-kernel-image-base-fvp\nThe same goes for the kernel command line, which would need to be hardcoded into the DT.\n\nSo this patch set tries to simplify this whole approach for the *user*. I agree that it looks odd at places, but I\u0027d say this is due to the somewhat odd nature of LINUX_KERNEL_AS_BL33 in general, and the fact that the initrd not only requires a load address, but also a size. A bootloader has both pieces of information available when *loading* the initrd file, but we don\u0027t, as loading (on the FVP command line) and DT generation (during TF-A build) are separate steps.\n\nSo to summarise: TF-A bites more than it can chew by claiming to cover some of the bootloader\u0027s tasks: ERETing to the kernel and providing the DTB address in x0 is just one part of it, but initrd and command line should be part of the picture as well.\n\nSo if we would be honest we should maybe drop the LINUX_KERNEL_AS_BL33 feature, or find a way to provide the whole story. This patch set is a compromise to make it easier for the user, without boiling the ocean, but if you think we should support this properly, I am all ears as to how achieve this.\n\nAs for arm_fpga: the Arm FPGA boards have no mass storage or network, so they naturally lack a boot*loader*, and an initrd is mandatory to get something booted. For convenience we hardcoded something in the DT. On this platform we provide more runtime code that deals with DT adjustments and finds and injects a command line.",
+      "parentUuid": "efa5465f_088c8962",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
