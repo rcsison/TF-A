@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2021-2024, Arm Limited. All rights reserved.
+# Copyright (c) 2021-2025, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -105,7 +105,6 @@ GIC_ENABLE_V4_EXTN	:=	1
 include drivers/arm/gic/v3/gicv3.mk
 
 FPGA_GIC_SOURCES	:=	${GICV3_SOURCES}			\
-				plat/common/plat_gicv3.c		\
 				plat/arm/board/arm_fpga/fpga_gicv3.c
 
 FDT_SOURCES		:=	fdts/arm_fpga.dts
