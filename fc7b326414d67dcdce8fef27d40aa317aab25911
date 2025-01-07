@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f826d43e_6c995410",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000966
+      },
+      "writtenOn": "2025-01-07T08:51:16Z",
+      "side": 1,
+      "message": "Why do we have this as ti_boot_notification? Does this differ from other ti_sci calls that we have in this file?\n\nAlso I think extern can be removed, should compile IMO.",
+      "revId": "fc7b326414d67dcdce8fef27d40aa317aab25911",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
