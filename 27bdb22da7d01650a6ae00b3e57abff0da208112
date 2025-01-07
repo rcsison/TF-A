@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd15227c_eb9f1909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-07T14:40:21Z",
+      "side": 1,
+      "message": "Thanks for all the changes they look much better now, much appreciated.",
+      "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2e4673_dea1ec5a",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-07T14:40:21Z",
+      "side": 1,
+      "message": "Could we use the function call itself? macro and function does the same?\n(if we use function itself we could get rid of the macro and may not be needed?)",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
