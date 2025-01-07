@@ -41,6 +41,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cccda20_7ca53793",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-07T09:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0aec442_cf251837",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef310111_d22ff123",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-07T09:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c828dd5d_67c95549",
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61e74aa1_1a8c707b",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-07T09:20:17Z",
       "side": 1,
       "message": "\"there\" is a bit ambigious, could you rephrase this to: Otherwise, the system would re-enter the secure partition...\". Or clarify if you meant something else.",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8eefec_0b36968f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-07T09:36:14Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll. modify it :)",
+      "parentUuid": "61e74aa1_1a8c707b",
       "range": {
         "startLine": 11,
         "startChar": 11,
@@ -81,6 +147,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70dbdc6c_fe83dd54",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-07T09:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f65282_77d3f11d",
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47aea979_cdfa3aeb",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-01-07T09:20:17Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 740,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 2
+      },
+      "revId": "bb5f4865b222cbeba86ba8fe14cc18953efdbfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80080f07_e05e679a",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-07T09:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47aea979_cdfa3aeb",
       "range": {
         "startLine": 740,
         "startChar": 0,
