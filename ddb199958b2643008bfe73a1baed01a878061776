@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "822eff57_ace01bbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-01-07T17:03:03Z",
+      "side": 1,
+      "message": "Hi Andre. We see boot hang when ENABLE_RME is 1 and the core does not support RME. The root cause is the two places in the patch where we dont have dynamic checks. It would similar to the ENABLE_FEAT_RME addition in your patch series.\n\nThere isn\u0027t a particular hardware problem with our platform. The current code is not flexible enough to detect the presence of RME in all places. This patch improves the current code.\n\nI would be more than happy to review your patch series. But, I propose that we merge this change in the interim as it solves a real problem for us. I expect the check from this patch to use the check_feat helper that you will add in your series, so dont think it would be a big rebasing issue.",
+      "parentUuid": "066a5ad7_5ffeb05b",
+      "revId": "ddb199958b2643008bfe73a1baed01a878061776",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cfad0b3_1e08e51f",
