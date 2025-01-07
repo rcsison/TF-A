@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -177,8 +177,11 @@ void arm_sp_min_plat_runtime_setup(void)
 void sp_min_platform_setup(void)
 {
 	/* Initialize the GIC driver, cpu and distributor interfaces */
-	plat_arm_gic_driver_init();
-	plat_arm_gic_init();
+	unsigned int core_pos = plat_my_core_pos();
+
+	plat_gic_init(core_pos);
+	plat_gic_pcpu_init(core_pos);
+	plat_gic_cpuif_enable(core_pos);
 
 	/*
 	 * Do initial security configuration to allow DRAM/device access
