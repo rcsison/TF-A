@@ -16,6 +16,24 @@
       "message": "This patch chain is very large. You should write the detailed commit message in each patch.",
       "revId": "6412dcfa27d4d80b90eae20021e6fa819bf07f7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6091b08a_ccf647f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-07T08:34:27Z",
+      "side": 1,
+      "message": "done， thanks",
+      "parentUuid": "0f6861ff_87e54a45",
+      "revId": "6412dcfa27d4d80b90eae20021e6fa819bf07f7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
