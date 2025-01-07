@@ -39,6 +39,30 @@
       },
       "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fde9a5_182f12bd",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-07T14:47:18Z",
+      "side": 1,
+      "message": "I\u0027ve left the macro in for the read \u0026 write functions, because changing it to bl may make it slower due to the branches, and I\u0027ve created an additional function \"test_sysreg128_x8\" just for use in \"crash_reporting.S\".",
+      "parentUuid": "8c2e4673_dea1ec5a",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
