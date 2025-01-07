@@ -86,12 +86,10 @@ void plat_arm_gic_pcpu_init(void)
  *****************************************************************************/
 void plat_arm_gic_redistif_on(void)
 {
-	return;
 }
 
 void plat_arm_gic_redistif_off(void)
 {
-	return;
 }
 
 
@@ -103,7 +101,6 @@ void plat_arm_gic_redistif_off(void)
  *****************************************************************************/
 void plat_arm_gic_save(void)
 {
-	return;
 }
 
 void plat_arm_gic_resume(void)
