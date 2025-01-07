@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d135c9_6bc79f0a",
+        "filename": "lib/extensions/brbe/brbe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-01-07T08:32:45Z",
+      "side": 1,
+      "message": "ok.",
+      "parentUuid": "e1df1ff3_ea022861",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "fc7dca72ba656e5f147487b20f9f0fb6eb39e115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5af878c4_7e79b3e8",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I like that the current version is a bit shorter. May I skip this?",
       "parentUuid": "5af878c4_7e79b3e8",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 47,
+        "endChar": 76
+      },
+      "revId": "fc7dca72ba656e5f147487b20f9f0fb6eb39e115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028abc7a_dbac2d71",
+        "filename": "lib/extensions/spe/spe.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-01-07T08:32:45Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "14401d78_cb7e9da7",
       "range": {
         "startLine": 45,
         "startChar": 31,
