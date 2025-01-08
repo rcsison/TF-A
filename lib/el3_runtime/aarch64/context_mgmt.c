@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -1672,12 +1672,12 @@ void cm_prepare_el3_exit_ns(void)
 #endif /* (CTX_INCLUDE_EL2_REGS && IMAGE_BL31) */
 }
 
-#if ((IMAGE_BL1) || (IMAGE_BL31 && (!CTX_INCLUDE_EL2_REGS)))
+
 /*******************************************************************************
  * The next set of six functions are used by runtime services to save and restore
  * EL1 context on the 'cpu_context' structure for the specified security state.
  ******************************************************************************/
-static void el1_sysregs_context_save(el1_sysregs_t *ctx)
+void el1_sysregs_context_save(el1_sysregs_t *ctx)
 {
 	write_el1_ctx_common(ctx, spsr_el1, read_spsr_el1());
 	write_el1_ctx_common(ctx, elr_el1, read_elr_el1());
@@ -1786,7 +1786,7 @@ static void el1_sysregs_context_save(el1_sysregs_t *ctx)
 	}
 }
 
-static void el1_sysregs_context_restore(el1_sysregs_t *ctx)
+void el1_sysregs_context_restore(el1_sysregs_t *ctx)
 {
 	write_spsr_el1(read_el1_ctx_common(ctx, spsr_el1));
 	write_elr_el1(read_el1_ctx_common(ctx, elr_el1));
@@ -1894,6 +1894,7 @@ static void el1_sysregs_context_restore(el1_sysregs_t *ctx)
 	}
 }
 
+#if ((IMAGE_BL1) || (IMAGE_BL31 && (!CTX_INCLUDE_EL2_REGS)))
 /*******************************************************************************
  * The next couple of functions are used by runtime services to save and restore
  * EL1 context on the 'cpu_context' structure for the specified security state.
