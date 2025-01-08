@@ -1,0 +1,14 @@
+Code-Review+1: Jens Wiklander <jens.wiklander@linaro.org>
+Maintainer-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Code-Owner-Review+1: Jens Wiklander <jens.wiklander@linaro.org>
+Verified+1: Leo Yan <leo.yan@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Review+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Code-Review+1: Leo Yan <leo.yan@arm.com>
+Allow-CI+2: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-by: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-at: Thu, 09 Jan 2025 00:03:31 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34286
+Comments-Total: 4
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
