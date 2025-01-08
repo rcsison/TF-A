@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -18,42 +18,9 @@
 #include <common/debug.h>
 #include <common/runtime_svc.h>
 #include <lib/cassert.h>
-#include <services/sdei.h>
+#include <lib/el3_runtime/context_el1.h>
 
 #include "sdei_private.h"
-
-/* x0-x17 GPREGS context */
-#define SDEI_SAVED_GPREGS	18U
-
-/* Maximum preemption nesting levels: Critical priority and Normal priority */
-#define MAX_EVENT_NESTING	2U
-
-/* Per-CPU SDEI state access macro */
-#define sdei_get_this_pe_state()	(&cpu_state[plat_my_core_pos()])
-
-/* Structure to store information about an outstanding dispatch */
-typedef struct sdei_dispatch_context {
-	sdei_ev_map_t *map;
-	uint64_t x[SDEI_SAVED_GPREGS];
-	jmp_buf *dispatch_jmp;
-
-	/* Exception state registers */
-	uint64_t elr_el3;
-	uint64_t spsr_el3;
-
-#if DYNAMIC_WORKAROUND_CVE_2018_3639
-	/* CVE-2018-3639 mitigation state */
-	uint64_t disable_cve_2018_3639;
-#endif
-} sdei_dispatch_context_t;
-
-/* Per-CPU SDEI state data */
-typedef struct sdei_cpu_state {
-	sdei_dispatch_context_t dispatch_stack[MAX_EVENT_NESTING];
-	unsigned short stack_top; /* Empty ascending */
-	bool pe_masked;
-	bool pending_enables;
-} sdei_cpu_state_t;
 
 /* SDEI states for all cores in the system */
 static sdei_cpu_state_t cpu_state[PLATFORM_CORE_COUNT];
@@ -206,27 +173,74 @@ static void restore_event_ctx(const sdei_dispatch_context_t *disp_ctx, void *tgt
 #endif
 }
 
-static void save_secure_context(void)
+/* The below two functions are explicitly required when SPMD_SPM_AT_SEL2=1. */
+#if (SPD == SPMD && SPMD_SPM_AT_SEL2 ==1)
+/* Save the secure context (EL1 regs), when SPD=spmd */
+static void sdei_el1_sysregs_context_save(uint32_t security_state)
 {
+	sdei_cpu_state_t *state = sdei_get_this_pe_state();
+
+	assert(state != NULL);
+
+	el1_sysregs_context_save(get_sdei_el1_sysregs_ctx(
+		&(state->sdei_el1_ctx_regs[security_state])));
+
+}
+
+/* Restore the secure context (EL1 regs) when SPD=spmd */
+static void sdei_el1_sysregs_context_restore(uint32_t security_state)
+{
+	sdei_cpu_state_t *state = sdei_get_this_pe_state();
+
+	assert(state != NULL);
+
+	el1_sysregs_context_restore(get_sdei_el1_sysregs_ctx(
+		&(state->sdei_el1_ctx_regs[security_state])));
+}
+#endif /* #if (SPD == SPMD && SPMD_SPM_AT_SEL2 ==1) */
+
+/**
+ * Function to save the secure world context, depending on the secure world
+ * software components running at S-EL2.
+ * If SPMD_SPM_AT_SEL2=1, and SPD=spmd it implies SPMC is running at S-EL2.
+ * In the other case, nothing runs at S-EL2.
+ */
+static void sdei_save_secure_context(void)
+{
+#if (SPD == SPMD && SPMD_SPM_AT_SEL2 == 1)
+	sdei_el1_sysregs_context_save(SECURE);
+	cm_el2_sysregs_context_save(SECURE);
+#else
 	cm_el1_sysregs_context_save(SECURE);
+#endif
 }
 
 /* Restore Secure context and arrange to resume it at the next ERET */
-static void restore_and_resume_secure_context(void)
+static void sdei_restore_and_resume_secure_context(void)
 {
+#if (SPD == SPMD && SPMD_SPM_AT_SEL2 == 1)
+	sdei_el1_sysregs_context_restore(SECURE);
+	cm_el2_sysregs_context_restore(SECURE);
+#else
 	cm_el1_sysregs_context_restore(SECURE);
+#endif
 	cm_set_next_eret_context(SECURE);
 }
 
 /*
- * Restore Non-secure context and arrange to resume it at the next ERET. Return
- * pointer to the Non-secure context.
+ * Restore Non-secure context and arrange to resume it at the next ERET.
+ * Return pointer to the Non-secure context.
  */
-static cpu_context_t *restore_and_resume_ns_context(void)
+static cpu_context_t *sdei_restore_and_resume_ns_context(void)
 {
 	cpu_context_t *ns_ctx;
 
+#if (SPD == SPMD && SPMD_SPM_AT_SEL2 == 1)
+	cm_el2_sysregs_context_restore(NON_SECURE);
+#else
 	cm_el1_sysregs_context_restore(NON_SECURE);
+#endif
+
 	cm_set_next_eret_context(NON_SECURE);
 
 	ns_ctx = cm_get_context(NON_SECURE);
@@ -492,8 +506,8 @@ int sdei_intr_handler(uint32_t intr_raw, uint32_t flags, void *handle,
 	 * that we can delegate to NS.
 	 */
 	if (sec_state == SECURE) {
-		save_secure_context();
-		ctx = restore_and_resume_ns_context();
+		sdei_save_secure_context();
+		ctx = sdei_restore_and_resume_ns_context();
 	}
 
 	/* Synchronously dispatch event */
@@ -511,7 +525,7 @@ int sdei_intr_handler(uint32_t intr_raw, uint32_t flags, void *handle,
 	 * returned to its pre-dispatch state.
 	 */
 	if (sec_state == SECURE)
-		restore_and_resume_secure_context();
+		sdei_restore_and_resume_secure_context();
 
 	/*
 	 * The event was dispatched after receiving SDEI interrupt. With
@@ -591,7 +605,7 @@ int sdei_dispatch_event(int ev_num)
 	 * Prepare for NS dispatch by restoring the Non-secure context and
 	 * marking that as active.
 	 */
-	ns_ctx = restore_and_resume_ns_context();
+	ns_ctx = sdei_restore_and_resume_ns_context();
 
 	/* Activate the priority corresponding to the event being dispatched */
 	ehf_activate_priority(sdei_event_priority(map));
