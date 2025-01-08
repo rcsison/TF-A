@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a4f4f9_51eb83c0",
+        "filename": "plat/arm/board/tc/tc_bl2_dpe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2025-01-08T10:44:40Z",
+      "side": 1,
+      "message": "Have updated to size_t type.",
+      "parentUuid": "734b70cd_aa37a5bd",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 233,
+        "endChar": 4
+      },
+      "revId": "67167004938afe9e860310c3403bb394c8d8a981",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50a986ee_90d18298",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-20T12:56:56Z",
       "side": 1,
       "message": "ideally should check i is strictly greater than 0?",
+      "range": {
+        "startLine": 254,
+        "startChar": 18,
+        "endLine": 254,
+        "endChar": 23
+      },
+      "revId": "67167004938afe9e860310c3403bb394c8d8a981",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9094ae7f_33182701",
+        "filename": "plat/arm/board/tc/tc_bl2_dpe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2025-01-08T10:44:40Z",
+      "side": 1,
+      "message": "Add checking for (i - 1 + NUM_SP \u003c 0) for range checking in the new patch.",
+      "parentUuid": "50a986ee_90d18298",
       "range": {
         "startLine": 254,
         "startChar": 18,
