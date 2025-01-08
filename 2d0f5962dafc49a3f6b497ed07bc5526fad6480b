@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "348e72f5_a4f99432",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-08T09:28:50Z",
+      "side": 1,
+      "message": "some thinking out loud:\nthe purpose of LINUX_KERNEL_AS_BL33 is to have a no-hassle tfa build that can get into Linux in the easiest way possible which is quite useful for development. So to do that, we hardcode a random address (PRELOADED_BL33_BASE, commandline only for FVP) at build and BL31 will blindly jump there so can have a completely different image on each run.\n\n\u003e So this patch set tries to simplify this whole approach for the user.\n\nSo using a similar logic, we\u0027d have a PRELOADED_INITRD_BASE (INITRD_BASE here), have tf-a stick it into the DTB and send Linux on its merry way. To give the same flexibility as for the kernel, it\u0027s on the commandline rather than straight hardcoded.\n\n\u003e the initrd not only requires a load address, but also a size. A bootloader has both pieces of information available when loading the initrd file, but we don\u0027t\n\ncarrying on with the pattern, PRELOADED_INITRD_SIZE (INITRD_SIZE here) can do that job in the same way.\n\n\u003e TF-A bites more than it can chew by claiming to cover some of the bootloader\u0027s tasks\n\nI suppose my main problem with the current patch is that it does try to act as a real bootloader when it really can\u0027t. It doesn\u0027t help that it has some platform specific stuff in the common code.\n\nSo to go back, would having INITRD_BASE + INITRD_SIZE on the commandline that go straight into the `chosen` node if set, achieve what you mean? There can\u0027t really be a sensible common default, so don\u0027t set one. A platform can do that itself in platform.mk (but on fvp we don\u0027t set PRELOADED_BL33_BASE so I don\u0027t think that should be set either).\n\nSince the initrd itself can change, having an INITRD_PATH option is a bit meaningless. A user can still achieve the same effect with `INITRD_SIZE\u003d$(stat --printf\u003d\"%s\" /path/to/initrd)`\n\nI\u0027m not sure about INITRD_UBOOT_HEADER though. It\u0027s a simple 0x40 offset to the start, right? So it could be skipped and expect the user to set it right.",
+      "parentUuid": "05c9bf88_e4fb08e0",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
