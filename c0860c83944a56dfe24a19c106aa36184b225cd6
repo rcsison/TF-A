@@ -52,6 +52,24 @@
       "parentUuid": "9ce813a4_ec825cd4",
       "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77340930_0f6506c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2025-01-08T19:19:26Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/20480 was merged on Dec 17 14:11",
+      "parentUuid": "02a3a7ca_73f67ba2",
+      "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
