@@ -70,6 +70,23 @@
       },
       "revId": "8db170524de1eb83c21ee6344d628961f9b84456",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c8eed0_dc17f41d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-08T21:01:06Z",
+      "side": 1,
+      "message": "CI run for all feats test config https://ci.trustedfirmware.org/job/tf-a-ci-gateway/93544/",
+      "revId": "8db170524de1eb83c21ee6344d628961f9b84456",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
