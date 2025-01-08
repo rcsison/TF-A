@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9f4a0ab_f74dd185",
+        "filename": "bl31/bl31.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-08T15:54:49Z",
+      "side": 1,
+      "message": "sure, but what\u0027s the preferred alternative? This is identical to the other features and I\u0027m not sure what a general solution would look like.",
+      "parentUuid": "108427fc_8b62a008",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 49
+      },
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6c2f447_09b8f551",
         "filename": "docs/components/activity-monitors.rst",
         "patchSetId": 1
@@ -192,6 +216,30 @@
       "writtenOn": "2025-01-08T15:31:18Z",
       "side": 1,
       "message": "I\u0027m not sure I see the benefit of manually unrolling this loop - it\u0027s a bit hard to read and it\u0027s something that the compiler can do quite easily if it thinks it would be beneficial.\n\nHas benchmarking showed an improvement here? If so then we can ask GCC explicitly to unroll via `#pragma GCC unroll`.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 83
+      },
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfac242_deb37527",
+        "filename": "lib/extensions/amu/aarch32/amu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-08T15:54:49Z",
+      "side": 1,
+      "message": "unrolling this loop wasn\u0027t actually the goal but it turned out to be the easiest way to implement. The purpose of this bit is to get rid of `amu_group1_cnt_read_internal()` and co. And the reason I want to do that is because it\u0027s heavily branched, uninlineable (since it\u0027s assembly), and generally has a low work to control flow ratio.\n\nSince each accessor is a separate function, I can\u0027t think of an easy way to correlate them at runtime. And I think that writing a wrapper like the one in assembly would yield a similar work to control flow ratio. I could go down the macro rabbit hole, but I don\u0027t think this would be much easier to read.\n\nI\u0027m open to ideas but this feels quite clean (if your screen is wide enough :D)",
+      "parentUuid": "97e0b109_2d72bd34",
       "range": {
         "startLine": 101,
         "startChar": 1,
