@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, ARM Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -33,6 +33,101 @@
 #ifndef PLAT_SDEI_NORMAL_PRI
 # error Platform must define SDEI normal priority value
 #endif
+
+/* x0-x17 GPREGS context */
+#define SDEI_SAVED_GPREGS	18U
+
+/* Maximum preemption nesting levels: Critical priority and Normal priority */
+#define MAX_EVENT_NESTING	2U
+
+#if ENABLE_RME
+/* Size of cpu_context array */
+#define SDEI_EL1_DATA_CONTEXT_NUM		3
+#else /* ENABLE_RME */
+#define SDEI_EL1_DATA_CONTEXT_NUM		2
+#endif
+
+/* Per-CPU SDEI state access macro */
+#define sdei_get_this_pe_state()	(&cpu_state[plat_my_core_pos()])
+
+#define get_sdei_el1_sysregs_ctx(h)	(&((sdei_el1_context_t *) h)->el1_sysregs_ctx)
+
+/*******************************************************************************
+ * Structure to store information about SDEI-EL1 ctx registers.
+ *
+ * By default, SDEI uses the cpu_context structure for all its operations.
+ *
+ * But in certain corner cases, it additionally needs to save & restore
+ * EL1 registers of secure world. The table below summarises the possible
+ * scenarios with SDEI and build combinations.
+ *
+ * =========================================================================================
+ * | Build Combinbation         | CPU_Context Structure  |  SDEI specific save/restore of  |
+ * |    Nwd      |  SWd         | Registers (EL1 or EL2) | regs, with or without world     |
+ * | SDEI(Client)| Software(EL) | on build combination.  | switch for SDEI event handling  |
+ * =========================================================================================
+ * |   EL1       |   S-EL1      |     EL1 regs           |  EL1 regs (Utilise CPU ctx)     |
+ * |-------------|--------------|------------------------|---------------------------------|
+ * |             |              |                        |  EL2 regs (Utilise CPU ctx)     |
+ * |   EL1       |   S-EL2      |     EL2 regs           | ** Not an usual combination.    |
+ * |             |              |                        |     Almost invalid case.        |
+ * |-------------|--------------|------------------------|---------------------------------|
+ * |   EL2       |   S-EL1      |     EL1 regs           |  EL1 regs (Utilise CPU ctx)     |
+ * |-------------|--------------|------------------------|---------------------------------|
+ * |   EL2       |   S-EL2      |     EL2 regs           |  EL2 regs (Utilise CPU ctx)     |
+ * |-------------|--------------|------------------------|---------------------------------|
+ * |             |              |                        |  EL1 regs (Need additional copy)|
+ * |   EL2       |   S-EL2      |     EL2 regs           |  as CPU ctx struct has only     |
+ * |             |              |                        |  EL2 regs in this case.         |
+ * |             |              |                        |  ** Exceptional case.           |
+ * =========================================================================================
+ *
+ * The last combination above, is the exceptional one as EL3 (SDEI-dispatcher)
+ * needs to handle EL1 regs explicitly, as the top level design of context
+ * management library at EL3 excludes EL1 regs from cpu_ctx structure, when
+ * SPD=spmd. Ideally EL3 should save/restore next immediate excpetion level
+ * registers, which in this case being EL2.
+ *
+ * But RAS handling cases often involves EL3 communicating directly with a
+ * SecurePartiton at S-EL1 without any intervention from software component at
+ * S-EL2. In these scenarios, EL1 regs might be modified during world switch and
+ * S-EL2 component has no control over handling it.
+ *
+ * To counter these situations, SDEI dispatcher explicitly needs to save/restore
+ * the incoming (secure) EL1 regs alongside EL2 regs( part of cpu_ctx_t)
+ * when SPD=spmd.
+ * *****************************************************************************
+ */
+typedef struct sdei_el1_context {
+	el1_sysregs_t el1_sysregs_ctx;
+} sdei_el1_context_t;
+
+/* Structure to store information about an outstanding dispatch */
+typedef struct sdei_dispatch_context {
+	sdei_ev_map_t *map;
+	uint64_t x[SDEI_SAVED_GPREGS];
+	jmp_buf *dispatch_jmp;
+
+	/* Exception state registers */
+	uint64_t elr_el3;
+	uint64_t spsr_el3;
+
+#if DYNAMIC_WORKAROUND_CVE_2018_3639
+	/* CVE-2018-3639 mitigation state */
+	uint64_t disable_cve_2018_3639;
+#endif
+} sdei_dispatch_context_t;
+
+/* Per-CPU SDEI state data */
+typedef struct sdei_cpu_state {
+	sdei_dispatch_context_t dispatch_stack[MAX_EVENT_NESTING];
+#if CTX_INCLUDE_EL2_REGS
+	sdei_el1_context_t sdei_el1_ctx_regs[SDEI_EL1_DATA_CONTEXT_NUM];
+#endif
+	unsigned short stack_top; /* Empty ascending */
+	bool pe_masked;
+	bool pending_enables;
+} sdei_cpu_state_t;
 
 /* Output SDEI logs as verbose */
 #define SDEI_LOG(...)	VERBOSE("SDEI: " __VA_ARGS__)
