@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46794da9_ec791416",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-08T13:52:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50742d4a_b689ecdb",
+      "range": {
+        "startLine": 200,
+        "startChar": 35,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "a18fedce1de4a6765f619b24fbd09732cb385357",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba030fc6_8e31f782",
