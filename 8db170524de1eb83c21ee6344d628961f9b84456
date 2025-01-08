@@ -46,6 +46,30 @@
       },
       "revId": "8db170524de1eb83c21ee6344d628961f9b84456",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07162f2_d502acd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-08T13:47:52Z",
+      "side": 1,
+      "message": "The part i wanted to be documented is to add this as TODO in adding a new feature. Currently we have not documented the steps to add a new feature so can ignore for now but make sure to create a document on what all need to be done to add a new feature support.",
+      "parentUuid": "28fab5cf_421d44ca",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "8db170524de1eb83c21ee6344d628961f9b84456",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
