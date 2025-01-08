@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -18,6 +18,7 @@
 #include <common/debug.h>
 #include <common/runtime_svc.h>
 #include <lib/cassert.h>
+#include <lib/el3_runtime/context_el1.h>
 #include <services/sdei.h>
 
 #include "sdei_private.h"
@@ -28,8 +29,22 @@
 /* Maximum preemption nesting levels: Critical priority and Normal priority */
 #define MAX_EVENT_NESTING	2U
 
+#if ENABLE_RME
+/* Size of cpu_context array */
+#define SDEI_EL1_DATA_CONTEXT_NUM		3
+#else /* ENABLE_RME */
+#define SDEI_EL1_DATA_CONTEXT_NUM		2
+#endif
+
 /* Per-CPU SDEI state access macro */
 #define sdei_get_this_pe_state()	(&cpu_state[plat_my_core_pos()])
+
+#define get_sdei_el1_sysregs_ctx(h)	(&((sdei_el1_context_t *) h)->el1_sysregs_ctx)
+
+/* Structure to store information about SDEI- EL1 ctx registers */
+typedef struct sdei_el1_context {
+	el1_sysregs_t el1_sysregs_ctx;
+} sdei_el1_context_t;
 
 /* Structure to store information about an outstanding dispatch */
 typedef struct sdei_dispatch_context {
@@ -50,6 +65,7 @@ typedef struct sdei_dispatch_context {
 /* Per-CPU SDEI state data */
 typedef struct sdei_cpu_state {
 	sdei_dispatch_context_t dispatch_stack[MAX_EVENT_NESTING];
+	sdei_el1_context_t sdei_el1_ctx_regs[SDEI_EL1_DATA_CONTEXT_NUM];
 	unsigned short stack_top; /* Empty ascending */
 	bool pe_masked;
 	bool pending_enables;
@@ -206,15 +222,36 @@ static void restore_event_ctx(const sdei_dispatch_context_t *disp_ctx, void *tgt
 #endif
 }
 
+static void sdei_el1_sysregs_context_save(uint32_t security_state)
+{
+	sdei_cpu_state_t *state = sdei_get_this_pe_state();
+
+	assert(state != NULL);
+
+	el1_sysregs_context_save(get_sdei_el1_sysregs_ctx(
+		&(state->sdei_el1_ctx_regs[security_state])));
+
+}
+
+static void sdei_el1_sysregs_context_restore(uint32_t security_state)
+{
+	sdei_cpu_state_t *state = sdei_get_this_pe_state();
+
+	assert(state != NULL);
+
+	el1_sysregs_context_restore(get_sdei_el1_sysregs_ctx(
+		&(state->sdei_el1_ctx_regs[security_state])));
+}
+
 static void save_secure_context(void)
 {
-	cm_el1_sysregs_context_save(SECURE);
+	sdei_el1_sysregs_context_save(SECURE);
 }
 
 /* Restore Secure context and arrange to resume it at the next ERET */
 static void restore_and_resume_secure_context(void)
 {
-	cm_el1_sysregs_context_restore(SECURE);
+	sdei_el1_sysregs_context_restore(SECURE);
 	cm_set_next_eret_context(SECURE);
 }
 
@@ -226,7 +263,7 @@ static cpu_context_t *restore_and_resume_ns_context(void)
 {
 	cpu_context_t *ns_ctx;
 
-	cm_el1_sysregs_context_restore(NON_SECURE);
+	sdei_el1_sysregs_context_restore(NON_SECURE);
 	cm_set_next_eret_context(NON_SECURE);
 
 	ns_ctx = cm_get_context(NON_SECURE);
@@ -721,3 +758,6 @@ int64_t sdei_event_context(void *handle, unsigned int param)
 
 	return (int64_t) disp_ctx->x[param];
 }
+
+/*********************************************************/
+
