@@ -58,6 +58,9 @@ endif
       ENABLE_TRBE_FOR_NS	:= 2
       ENABLE_FEAT_D128		:= 2
       ENABLE_FEAT_FPMR		:= 2
+ifeq (${INIT_UNUSED_NS_EL2}, 1)
+      ENABLE_FEAT_MOPS		:= 2
+endif
 endif
 
 ENABLE_SYS_REG_TRACE_FOR_NS	:= 2
