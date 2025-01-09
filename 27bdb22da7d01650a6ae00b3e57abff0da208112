@@ -254,6 +254,30 @@
       },
       "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7762b33_8a32fc84",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-09T10:12:03Z",
+      "side": 1,
+      "message": "I meant that the AArch32 stub must have been added there for a reason. And also I don\u0027t think that having `is_feat_d128_present` as an Assembly macro would be consistent, since it is used in a lot of C code, for example, in `include/common/par.h`:\n```\n\tif (is_feat_d128_supported() \u0026\u0026 (par \u0026 PAR_EL1_D128)) {```\nThe function `is_feat_d128_supported` eventually calls `is_feat_d128_present` and that requires a return value.",
+      "parentUuid": "521e6596_46b1920b",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
