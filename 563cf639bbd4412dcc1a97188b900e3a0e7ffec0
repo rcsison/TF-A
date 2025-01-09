@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41045e18_bfe6ed24",
+        "filename": "docs/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f938ed3f_05db85ba",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55fe09ae_49b140c4",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-12-17T13:01:28Z",
       "side": 1,
       "message": "We should add one more entry to document the conversion from pdf to rst.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c9306d_a11983c2",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55fe09ae_49b140c4",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -138,6 +180,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efd7fc2_126bab25",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f1fcf0_a3ea1c12",
+      "range": {
+        "startLine": 185,
+        "startChar": 16,
+        "endLine": 185,
+        "endChar": 22
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f8ff9cf_b865b30d",
@@ -151,6 +217,24 @@
       "writtenOn": "2024-12-17T14:16:53Z",
       "side": 1,
       "message": "We could directly point to https://trustedfirmware-a.readthedocs.io/en/latest/about/maintainers.html#lts-maintainers",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9253b92_f4f850e2",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8ff9cf_b865b30d",
       "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
