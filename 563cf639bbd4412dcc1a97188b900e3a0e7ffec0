@@ -558,6 +558,30 @@
       },
       "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a645f2e5_bd1428b9",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:52:17Z",
+      "side": 1,
+      "message": "oops... I took it seriously and updated it 😊..",
+      "parentUuid": "3c07b187_d8df3028",
+      "range": {
+        "startLine": 279,
+        "startChar": 11,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
