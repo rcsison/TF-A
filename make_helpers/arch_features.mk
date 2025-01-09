@@ -346,6 +346,10 @@ ENABLE_FEAT_LS64_ACCDATA		?=	0
 # Flag to enable FEAT_THE (Translation Hardening Extension)
 ENABLE_FEAT_THE				?=	0
 
+# Flag to enable FEAT_MOPS (Standardization of Memory operations)
+# when INIT_UNUSED_NS_EL2 = 1
+ENABLE_FEAT_MOPS			?=	0
+
 #----
 # 8.9
 #----
