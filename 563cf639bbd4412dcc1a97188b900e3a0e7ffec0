@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f90fc007_4fd51dce",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:48:48Z",
+      "side": 1,
+      "message": "Updated in here - https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34386/1",
+      "parentUuid": "a76c10d5_a0c299bf",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9ef8683_01e25e13",
         "filename": "docs/lts.rst",
         "patchSetId": 3
@@ -136,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b790199_e484d12f",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:48:48Z",
+      "side": 1,
+      "message": "Updated in here - https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34386/1",
+      "parentUuid": "e9ef8683_01e25e13",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7927ed88_1f107783",
         "filename": "docs/lts.rst",
         "patchSetId": 3
@@ -147,6 +183,30 @@
       "writtenOn": "2024-12-17T13:01:28Z",
       "side": 1,
       "message": "We should also add sections for the dependent components - hafnium, optee, CI scripts. Maybe a new commit? Your choice.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc17608_1db57246",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:48:48Z",
+      "side": 1,
+      "message": "Updated in here - https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34386/1",
+      "parentUuid": "7927ed88_1f107783",
       "range": {
         "startLine": 129,
         "startChar": 0,
@@ -258,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daa6a0ca_5a7d7df7",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:48:48Z",
+      "side": 1,
+      "message": "Updated in here - https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34386/1",
+      "parentUuid": "73ff510c_fe0abb72",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a5153e7_7aa8639a",
         "filename": "docs/lts.rst",
         "patchSetId": 3
@@ -275,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc2c611f_7feadaa4",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:48:48Z",
+      "side": 1,
+      "message": "Updated in here - https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34386/1",
+      "parentUuid": "5a5153e7_7aa8639a",
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccbe00ce_49676ab5",
         "filename": "docs/lts.rst",
         "patchSetId": 3
@@ -286,6 +382,30 @@
       "writtenOn": "2024-12-17T14:16:53Z",
       "side": 1,
       "message": "Doesn\u0027t that sound too strong? (Maybe that\u0027s just a translation problem for me 😊)",
+      "range": {
+        "startLine": 279,
+        "startChar": 11,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301f5770_a70f76fb",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-09T00:48:48Z",
+      "side": 1,
+      "message": "Updated in here - https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34386/1",
+      "parentUuid": "ccbe00ce_49676ab5",
       "range": {
         "startLine": 279,
         "startChar": 11,
