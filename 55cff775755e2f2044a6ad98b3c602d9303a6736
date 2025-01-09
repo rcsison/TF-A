@@ -206,6 +206,30 @@
       },
       "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43251cfe_f2f28a3d",
+        "filename": "plat/common/plat_bl_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-09T10:12:46Z",
+      "side": 1,
+      "message": "Thanks for the reference! I\u0027ve had a look at the source, and can see where the log position is updated in tcg2_replay_eventlog. One benefit over the other approach I can see is that it avoids any fragmentation that might arise from re-sizing the event log between stages.",
+      "parentUuid": "628c1196_acc17c84",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "55cff775755e2f2044a6ad98b3c602d9303a6736",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
