@@ -534,6 +534,30 @@
       },
       "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c07b187_d8df3028",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-01-09T00:50:42Z",
+      "side": 1,
+      "message": "Because it would be too strong if taken seriously, people tend to read it as gently joking. So it is often used as a sign of levity in contexts like this. 😊",
+      "parentUuid": "ccbe00ce_49676ab5",
+      "range": {
+        "startLine": 279,
+        "startChar": 11,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
