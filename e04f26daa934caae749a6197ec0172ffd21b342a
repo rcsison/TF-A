@@ -74,6 +74,24 @@
       "parentUuid": "780ac1b5_e7cd66cb",
       "revId": "e04f26daa934caae749a6197ec0172ffd21b342a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b415533_f50d597e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-01-09T13:02:57Z",
+      "side": 1,
+      "message": "As far as I can tell 2.44 is still under active development - I can\u0027t find a tag for it and the documentation page isn\u0027t up yet, so I think we\u0027ll want to wait for the release before we determine whether this is still necessary and, if so, how we can transition",
+      "parentUuid": "95928045_ba53344c",
+      "revId": "e04f26daa934caae749a6197ec0172ffd21b342a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
