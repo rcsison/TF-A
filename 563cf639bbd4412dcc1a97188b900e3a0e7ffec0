@@ -606,6 +606,30 @@
       },
       "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b24a23_1af04ac1",
+        "filename": "docs/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-09T08:17:22Z",
+      "side": 1,
+      "message": "Thanks for the explanation ;-)",
+      "parentUuid": "1932da6e_6bff874f",
+      "range": {
+        "startLine": 279,
+        "startChar": 11,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "563cf639bbd4412dcc1a97188b900e3a0e7ffec0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
