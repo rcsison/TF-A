@@ -812,6 +812,10 @@ static void manage_extensions_common(cpu_context_t *ctx)
 		 */
 		trf_enable(ctx);
 	}
+
+	if (is_feat_pmuv3_present()) {
+		pmuv3_enable(ctx);
+	}
 #endif /* IMAGE_BL31 */
 }
 
@@ -840,8 +844,6 @@ static void manage_extensions_nonsecure(cpu_context_t *ctx)
 	if (is_feat_brbe_supported()) {
 		brbe_enable(ctx);
 	}
-
-	pmuv3_enable(ctx);
 #endif /* IMAGE_BL31 */
 }
 
