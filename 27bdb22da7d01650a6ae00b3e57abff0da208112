@@ -230,6 +230,30 @@
       },
       "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521e6596_46b1920b",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-09T08:34:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean, this is all aarch64 code, it shouldn\u0027t be affected?\n\nI didn\u0027t consider that these functions are already defined in C, why not use them directly?",
+      "parentUuid": "4538341c_d03b4a9e",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
