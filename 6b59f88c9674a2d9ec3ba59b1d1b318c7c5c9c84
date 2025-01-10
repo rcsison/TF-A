@@ -55,6 +55,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59abb757_354fa454",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-01-10T22:15:15Z",
+      "side": 1,
+      "message": "Minor: \"the European...\"",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68a8940_eb66e696",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-01-10T22:15:15Z",
+      "side": 1,
+      "message": "Minor: \"The Linux kernel maintainers support...\"\n\n\"than a HLOS...\"\n\n\"at least\"",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95d675c2_785deb5c",
         "filename": "docs/about/lts.rst",
         "patchSetId": 1
@@ -120,6 +154,98 @@
         "endLine": 93,
         "endChar": 20
       },
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f9862e_4ae29df7",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-01-10T22:15:15Z",
+      "side": 1,
+      "message": "The consensus was, \"Sounds good to us, assuming the infrastructure cost doesn\u0027t explode\", and then infra said, \"Well, let\u0027s see how it goes when we get there in 5 years.\"\n\nSo I think there\u0027s consensus that we like a 7-year support window, but we don\u0027t have experience doing it yet. It might therefore be better to soften the promise, saying something like \"the TF-A project intends to maintain a 7-year support window for its LTS.\"",
+      "parentUuid": "746a31ac_990b707a",
+      "range": {
+        "startLine": 92,
+        "startChar": 47,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f38d41_af134fd8",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-01-10T22:15:15Z",
+      "side": 1,
+      "message": "Minor: \"CI scripts move forward with TF-A changes, since we need to check out...\"",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f5b2b8_fb16b91e",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-01-10T22:15:15Z",
+      "side": 1,
+      "message": "Not sure what this means.",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee636e2d_efe9cbc9",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-01-10T22:15:15Z",
+      "side": 1,
+      "message": "Minor: \"...move forward\"",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63374958_b55c44c5",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-01-10T22:15:15Z",
+      "side": 1,
+      "message": "Minor: \"the version\"",
       "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
