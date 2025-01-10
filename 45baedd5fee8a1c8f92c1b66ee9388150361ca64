@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8066529c_e9f17bf9",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-10T16:05:25Z",
+      "side": 1,
+      "message": "Nit: `lvl` and `cpu_idx` here seem to only be used inside the two for loops. Perhaps you could bring them in there as you did with `cpu_idx` in `psci_is_last_on_cpu`.",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f815bc_34adc217",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-10T16:05:25Z",
+      "side": 1,
+      "message": "Nit: Maybe you can move `lvl` inside the for loop, the same way you did in `psci_is_last_on_cpu` (however, for uniformity reasons with other functions maybe this should not be done).",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285e1953_fe43c458",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-10T16:05:25Z",
+      "side": 1,
+      "message": "Nit: Maybe you can move this declaration inside the for loop, the same way you did in `psci_is_last_on_cpu`.",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e0d201_1b5e35bc",
+        "filename": "lib/psci/psci_stat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-10T16:05:25Z",
+      "side": 1,
+      "message": "Nit: Maybe you can move `lvl` inside the for loop, the same way you did in `psci_is_last_on_cpu` (however, for uniformity reasons with other functions maybe this should not be done).",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a319b2e6_1adf8eac",
+        "filename": "lib/psci/psci_stat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-10T16:05:25Z",
+      "side": 1,
+      "message": "Nit: Maybe you can move `lvl` inside the for loop, the same way you did in `psci_is_last_on_cpu` (however, for uniformity reasons with other functions maybe this should not be done).",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50d3122_6cfbcc7b",
+        "filename": "plat/xilinx/common/pm_service/pm_svc_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-10T16:05:25Z",
+      "side": 1,
+      "message": "Nit: Do you think this line should be broken, since it is 100 columns wide?",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
