@@ -326,6 +326,30 @@
       },
       "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8b89c0_060738a2",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-10T12:41:41Z",
+      "side": 1,
+      "message": "I have now created \u0027is_feat_sysreg128_present_asm\u0027 in `asm_macros.S` and it\u0027s working as intended.",
+      "parentUuid": "6c4511da_fb2d52f0",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "27bdb22da7d01650a6ae00b3e57abff0da208112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
