@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95a53d5_53530fdb",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "Acknowledged, this is a clear way of doing this, thanks for referring this!",
+      "parentUuid": "1a51d2d6_bd2c25fc",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "383f0e82_4c111811",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-13T16:50:52Z",
       "side": 1,
       "message": "I think it\u0027s a bit sketchy to reuse the new_data storage in here, since it\u0027s a function parameter, and thus would normally just be a register. MISRA would dislike this. What about:\n\n    union {\n        uint8_t var8;\n        uint16_t var16;\n        uint32_t var32;\n        uint8_t array[4];\n    } tpm_var_buf;\n    ....\n    tpm_var.buf.var8 \u003d new_data \u0026 0xff;\n    ...\n    tpm_var_buf.var16 \u003d htobe16(new_data \u0026 0xffff);\n    ...\n    tpm_var_buf.var32 \u003d htobe32(new_data);\n    ....\n        buf-\u003edata[i] \u003d tpm_var_buf.array[j];\n        \nThis should then actually work when compiled for big endian as well.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c1b137_4c0f792f",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "383f0e82_4c111811",
       "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9c8d6f_e68e216c",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37a5770c_0952405d",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33054eb4_1aebbdab",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-12-13T16:50:52Z",
       "side": 1,
       "message": "same here, should fit on a single line",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d2d27f_9fd80aa9",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "33054eb4_1aebbdab",
       "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -86,6 +158,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8c7e66_a9cf224d",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "23f382cc_20bd93ab",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb9a3dac_1c0d4704",
@@ -103,6 +193,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82292a9d_3b2f340c",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "This is correct, the byte order is LE for the status register access in this case, we are accessing byte 1 \u0026 2 of the STS register, I will rename to HI LO bytes.",
+      "parentUuid": "eb9a3dac_1c0d4704",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "792562fc_0d5b46cb",
@@ -116,6 +224,24 @@
       "writtenOn": "2024-12-13T16:50:52Z",
       "side": 1,
       "message": "but that\u0027s a compile time check, isn\u0027t it? So if we are really paranoid, it should be an assert, but since we define both tpm_cmd and TPM_HEADER_SIZE in the same file below, you could as well skip it.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec34cf9_a3d8bac4",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "792562fc_0d5b46cb",
       "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -139,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "961479ad_5ec62234",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "if we get rid of the burstcount within the loop, if the FIFO buffer does not have the required byte ready, then the read will be made on the buffer when it is not ready. Byte reads still require the use of burstcount to avoid this scenario.",
+      "parentUuid": "3a539311_aa4a675f",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aabf6f02_10b32e8d",
         "filename": "drivers/tpm/tpm2_fifo.c",
         "patchSetId": 41
@@ -150,6 +294,24 @@
       "writtenOn": "2024-12-13T16:50:52Z",
       "side": 1,
       "message": "Isn\u0027t that the same loop (and tpm2_wait_reg_bits() call) as above? If you really need it, this should be a separate helper function. But I wonder if this could be a single loop, somehow.",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec343f42_1073480f",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "abstracted this into a separate helper called tpm2_read_data",
+      "parentUuid": "aabf6f02_10b32e8d",
       "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -171,6 +333,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d59ab1_d01b8387",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "053b47e8_e4e5dcab",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb6f683e_eca440f6",
@@ -184,6 +364,24 @@
       "writtenOn": "2024-12-13T16:50:52Z",
       "side": 1,
       "message": "Why do we have this function anyway? All the users have fixed values for \"rw\", so can\u0027t we just expose tpm2_spi_{read,write} directly, and use that?",
+      "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c42468_8feca575",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-01-10T20:53:51Z",
+      "side": 1,
+      "message": "moving away from the use of rw parameter and have tpm2_fifo_read and tpm2_fifo_write...",
+      "parentUuid": "fb6f683e_eca440f6",
       "revId": "0efa9e887ac598ded4661c85327a7b55ce9d8376",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
