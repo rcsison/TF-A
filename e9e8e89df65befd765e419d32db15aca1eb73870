@@ -16,6 +16,23 @@
       "message": "CI passed on top patch",
       "revId": "e9e8e89df65befd765e419d32db15aca1eb73870",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71544ce_c8c109fa",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-10T16:56:38Z",
+      "side": 1,
+      "message": "This was called after the `plat_psci_stat_accounting_stop` call in the previous version. Is the change intended?",
+      "revId": "e9e8e89df65befd765e419d32db15aca1eb73870",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
