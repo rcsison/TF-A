@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b953170_ea1c468e",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-10T14:31:44Z",
+      "side": 1,
+      "message": "well the common implementation will either call the platform specific hook (this one) or the generic one but not both (I have a patch to change that, but that\u0027s still some time away). What I meant is, why not move everything but the wfi to the pwr_domain_off/pwr_domain_suspend hook? Then you don\u0027t need to implement the pwr_domain_pwr_down_wfi hook in the first place. The added benefit is that you get automatic errata mitigations around powerdown.",
+      "parentUuid": "230a0e9b_408c57a2",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da8e911d_f0d41f71",
         "filename": "plat/ti/k3/common/am62l_psci.c",
         "patchSetId": 5
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I am not sure I follow what you mean by the other hook? Which other function callback is required?\nFrom what I understand `pwr_domain_pwr_down_wfi` is enough for something like a CPU hotplug operation.",
       "parentUuid": "da8e911d_f0d41f71",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b09afc_2e372b41",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-10T14:31:44Z",
+      "side": 1,
+      "message": "sure, for CPU_ON, only pwr_domain_on and pwr_domain_on_finish are required. But for CPU_OFF, the pwr_domain_off (or pwr_domain_suspend and pwr_domain_suspend_finish for CPU_SUSPEND) hook is also necessary. And unless that hook is defined, pwr_domain_pwr_down_wfi will never be called.",
+      "parentUuid": "7064371a_7b2e4342",
       "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
