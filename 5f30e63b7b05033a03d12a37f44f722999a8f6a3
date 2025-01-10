@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39e4d5d_d33f08a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-10T12:10:14Z",
+      "side": 1,
+      "message": "Hi Boyan,\nThanks for your review. Left inline replies.",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83d879f5_7a82a44a",
@@ -20,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "230a0e9b_408c57a2",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-10T12:10:14Z",
+      "side": 1,
+      "message": "I had that in mind that the common implementation knows how to do wfi, but then if I compile without the wfi then it complains:\n```\n  CC      plat/ti/k3/common/k3_psci.c\nplat/ti/k3/common/k3_psci.c: In function ‘k3_pwr_domain_off_wfi’:\nplat/ti/k3/common/k3_psci.c:140:1: error: ‘noreturn’ function does return [-Werror]\n  140 | }\n      | ^\ncc1: all warnings being treated as errors\n```\n\n``device_pwr_domain_suspend`` is planned to be added at a later point which shall essentially be the ``.pwr_domain_suspend`` callback. This will be specific for SOC wide suspend resume/ low power modes.\nThis hook here is planned mainly from a CPU hotplug/ per CPU power off functionality",
+      "parentUuid": "83d879f5_7a82a44a",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da8e911d_f0d41f71",
         "filename": "plat/ti/k3/common/am62l_psci.c",
         "patchSetId": 5
@@ -31,6 +66,24 @@
       "writtenOn": "2025-01-07T08:26:29Z",
       "side": 1,
       "message": "will this function ever be used? I only see it in the PSCI off/suspend paths and those require another hook to function which I don\u0027t see.",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7064371a_7b2e4342",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-10T12:10:14Z",
+      "side": 1,
+      "message": "I am not sure I follow what you mean by the other hook? Which other function callback is required?\nFrom what I understand `pwr_domain_pwr_down_wfi` is enough for something like a CPU hotplug operation.",
+      "parentUuid": "da8e911d_f0d41f71",
       "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
