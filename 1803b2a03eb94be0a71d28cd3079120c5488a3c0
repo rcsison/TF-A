@@ -22,6 +22,30 @@
       },
       "revId": "1803b2a03eb94be0a71d28cd3079120c5488a3c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a577f4_eb82f993",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-10T14:13:08Z",
+      "side": 1,
+      "message": "I think it should stay. This check is only when NOT powering down, while my changes relate only to when powering down. This checks if the state_info is correct which shouldn\u0027t be related to what I\u0027m trying to do",
+      "parentUuid": "c9c7ca9d_3a34b4ff",
+      "range": {
+        "startLine": 745,
+        "startChar": 20,
+        "endLine": 745,
+        "endChar": 40
+      },
+      "revId": "1803b2a03eb94be0a71d28cd3079120c5488a3c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
