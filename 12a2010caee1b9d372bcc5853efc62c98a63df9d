@@ -22,6 +22,30 @@
       },
       "revId": "12a2010caee1b9d372bcc5853efc62c98a63df9d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20e2a22_fc12fd25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-10T15:12:42Z",
+      "side": 1,
+      "message": "Please remove.\nWe discovered the reason.\nBut it needs to be in this order.\nIt is an integration aspect of Cactus, not necessarily to other SPs.",
+      "parentUuid": "f66b57dc_e81c6dc2",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 50
+      },
+      "revId": "12a2010caee1b9d372bcc5853efc62c98a63df9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
