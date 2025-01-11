@@ -3,6 +3,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a8d7f89_36fe7f6e",
+        "filename": "plat/mediatek/common/lpm/mt_lpm_dispatch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-11T06:54:39Z",
+      "side": 1,
+      "message": "```\nunint64_t res;\nunint32_t user;\n\nif (!IS_MT_LPM_SMC(x1))\n  return 0;\n\nuser \u003d MT_LPM_SMC_USER(x1);\nif ((user \u003c MT_LPM_SMC_USER_MAX) \u0026\u0026\n    (mt_dispatcher.enable \u0026 (BIT(user)))) {\n\n    res \u003d mt_dispatcher.fn[user](MT_LPM_SMC_USER_ID(x1), x2, x3, x4, handle, smccc_ret);\n}\n\nreturn res;\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "f4aa40fe7d2b5ddfc99a2f8a82f3802dc3e3b3dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12d4311_a0a1d46f",
+        "filename": "plat/mediatek/common/lpm/mt_lpm_dispatch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-11T06:54:39Z",
+      "side": 1,
+      "message": "refer to the above comment",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "f4aa40fe7d2b5ddfc99a2f8a82f3802dc3e3b3dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff4e5e6_0002bd37",
+        "filename": "plat/mediatek/common/lpm/rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-11T06:54:39Z",
+      "side": 1,
+      "message": "2023-2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "f4aa40fe7d2b5ddfc99a2f8a82f3802dc3e3b3dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2478ee_7e800eb2",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_mbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-11T06:54:39Z",
+      "side": 1,
+      "message": "not related",
+      "revId": "f4aa40fe7d2b5ddfc99a2f8a82f3802dc3e3b3dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6a45a37_e0ee1d37",
         "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
         "patchSetId": 3
