@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2745b5f0_74f4ddf7",
+        "filename": "plat/mediatek/mt8196/drivers/dcm/mtk_dcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000060
+      },
+      "writtenOn": "2025-01-11T00:50:02Z",
+      "side": 1,
+      "message": "What\u0027s the point of writing this rather than just writing the function calls one after the other directly? (In particular since most of these functions also just call one other function, why don\u0027t you just call that function directly?)",
+      "revId": "0bf5a16c2686d2a203b1ec53b2d5a5dcafb5ddd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
