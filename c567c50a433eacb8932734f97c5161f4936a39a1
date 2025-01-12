@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe2b8f3_780944e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "Please apply the review comments to whole patch.",
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7888793e_8df181e0",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/default/pwr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "please enable `ENABLE_ASSERTIONS` and use built-in assert",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bf4006_63cbda0e",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/default/pwr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "why does this section not require lock/unlock protection ?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 48
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa8b30b_643f1af6",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/default/rules.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d1df95_bf019393",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/group_4_3_1/pwr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "use built-in assert",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30849221_8ea7f8d5",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/group_4_3_1/pwr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "BIT(0)",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c34916f_bf65f789",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/group_4_3_1/pwr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "align with first param",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131998a3_4668c674",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/group_4_3_1/pwr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "wrong indent",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 7
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b86be0_5c00130f",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/group_4_3_1/rules.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebdfdbc_b52aa55b",
+        "filename": "plat/mediatek/include/drivers/mcusys/mcupm/mcupm_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e93c1d_195a9a06",
+        "filename": "plat/mediatek/include/drivers/mcusys/mcupm/mcupm_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "remove the parenthnese",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d97dd5_2df0a7b7",
+        "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 108,
+        "startChar": 32,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b87451_b11001e9",
+        "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "(cpu)",
+      "range": {
+        "startLine": 113,
+        "startChar": 42,
+        "endLine": 113,
+        "endChar": 45
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab30461_ead4bfa6",
+        "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "add one space before and after `\u003c\u003c`",
+      "range": {
+        "startLine": 221,
+        "startChar": 20,
+        "endLine": 221,
+        "endChar": 40
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dffd524f_03d6733f",
+        "filename": "plat/mediatek/include/drivers/mcusys/v2/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "(cpu)",
+      "range": {
+        "startLine": 56,
+        "startChar": 42,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbfc544_78fc61b4",
+        "filename": "plat/mediatek/include/drivers/mcusys/v2/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-12T02:35:04Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 63,
+        "startChar": 35,
+        "endLine": 63,
+        "endChar": 36
+      },
+      "revId": "c567c50a433eacb8932734f97c5161f4936a39a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
