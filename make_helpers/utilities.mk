@@ -141,3 +141,19 @@ defined = $(call bool,$(filter-out undefined,$(origin $(1))))
 #
 
 which = $(shell command -v $(call escape-shell,$(1)) 2>/dev/null)
+
+#
+# Recursively search for a filename in a directory.
+#
+# Parameters:
+#
+#   - $(1): The directory root to search in (blank for the current directory).
+#   - $(2): The file name to search for.
+#
+# Example usage:
+#
+#     platform-makefiles := $(call rwildcard,plat,platform.mk)
+#
+
+rwildcard = $(strip $(foreach d,$(wildcard $(1)*),$\
+        $(call rwildcard,$(d)/,$(2)) $(filter $(subst *,%,%$(2)),$(d))))

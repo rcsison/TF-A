@@ -18,8 +18,6 @@ include ${MAKE_HELPERS_DIRECTORY}toolchain.mk
 include ${MAKE_HELPERS_DIRECTORY}utilities.mk
 
 ifneq (${PLAT},none)
-TF_PLATFORM_ROOT	:=	../../plat/
-include ${MAKE_HELPERS_DIRECTORY}plat_helpers.mk
 PLAT_CERT_CREATE_HELPER_MK := ${PLAT_DIR}/cert_create_tbbr.mk
 endif
 

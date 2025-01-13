@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2016-2024, Arm Limited. All rights reserved.
+# Copyright (c) 2016-2025, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -71,9 +71,6 @@ DEBUG				:= 0
 
 # By default disable authenticated decryption support.
 DECRYPTION_SUPPORT		:= none
-
-# Build platform
-DEFAULT_PLAT			:= fvp
 
 # Disable the generation of the binary image (ELF only).
 DISABLE_BIN_GENERATION		:= 0
