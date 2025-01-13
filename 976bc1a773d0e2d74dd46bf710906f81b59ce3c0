@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d9b8f8_ec15694c",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-13T01:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df067ccc_6accfe68",
+      "revId": "976bc1a773d0e2d74dd46bf710906f81b59ce3c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a46b245c_7b8ebe06",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-11T04:21:49Z",
       "side": 1,
       "message": "no need to be static",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "976bc1a773d0e2d74dd46bf710906f81b59ce3c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1d4b87_caebf35a",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-13T01:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46b245c_7b8ebe06",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96679d8e_00e5122a",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-13T01:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccde5758_e864eda7",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 6
+      },
+      "revId": "976bc1a773d0e2d74dd46bf710906f81b59ce3c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21154bdf_2969ad06",
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3755b2_c4dfbc23",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-13T01:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21154bdf_2969ad06",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 8
+      },
+      "revId": "976bc1a773d0e2d74dd46bf710906f81b59ce3c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "950c81fa_002fec69",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-01-11T04:21:49Z",
       "side": 1,
       "message": "Determine the values in the `if else` condition and write the values at the end of the function.\n\n```\nif (type \u003d\u003d SPM_LP_ENTER)\n  xxxx \u003d\n  oooo \u003d \n} else {\n  xxxx \u003d \n  oooo \u003d \n}\n\npmic_ldo_set_lp(xxxxxx....)\n....\n```",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 6
+      },
+      "revId": "976bc1a773d0e2d74dd46bf710906f81b59ce3c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331c7c01_252cdb53",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-13T01:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "950c81fa_002fec69",
       "range": {
         "startLine": 242,
         "startChar": 0,
