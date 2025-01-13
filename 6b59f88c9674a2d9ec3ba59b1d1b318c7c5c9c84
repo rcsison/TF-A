@@ -70,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d78feea_18d299f8",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-13T22:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59abb757_354fa454",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f68a8940_eb66e696",
@@ -83,6 +101,24 @@
       "writtenOn": "2025-01-10T22:15:15Z",
       "side": 1,
       "message": "Minor: \"The Linux kernel maintainers support...\"\n\n\"than a HLOS...\"\n\n\"at least\"",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409b32a1_3fe5ba43",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-13T22:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68a8940_eb66e696",
       "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -199,6 +235,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "492b6729_c5a96fa7",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-13T22:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f38d41_af134fd8",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7f5b2b8_fb16b91e",
@@ -212,6 +266,24 @@
       "writtenOn": "2025-01-10T22:15:15Z",
       "side": 1,
       "message": "Not sure what this means.",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9756d8_98570e2c",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-13T22:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7f5b2b8_fb16b91e",
       "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -233,6 +305,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48733240_94f05c54",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-13T22:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee636e2d_efe9cbc9",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63374958_b55c44c5",
@@ -246,6 +336,24 @@
       "writtenOn": "2025-01-10T22:15:15Z",
       "side": 1,
       "message": "Minor: \"the version\"",
+      "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d469f149_c92b852a",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-13T22:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63374958_b55c44c5",
       "revId": "6b59f88c9674a2d9ec3ba59b1d1b318c7c5c9c84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
