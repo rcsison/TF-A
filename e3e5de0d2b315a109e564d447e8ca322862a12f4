@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c891f78_308539e7",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "remove parentheses for constants",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a799ec5_182cb915",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "use BIT(x) if possbile",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab942c83_3e03c924",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7498e8_c475730d",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "(x)",
+      "range": {
+        "startLine": 83,
+        "startChar": 77,
+        "endLine": 83,
+        "endChar": 78
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0130e45_3e7d403d",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "static",
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029e8460_2ec93746",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 21
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26cb03c_0a0bfbac",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106b4f69_8b9d7183",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "int i \u003d PLAT_MAX_PWR_LVL;",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c864170_b1652645",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e75eb22_1d8f24a5",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "This prefix is not needed in this file scope.",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 20
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08806eb0_b98651ab",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "move to above line",
+      "range": {
+        "startLine": 416,
+        "startChar": 5,
+        "endLine": 416,
+        "endChar": 8
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b436ed7_7b7ee346",
+        "filename": "plat/mediatek/lib/pm/mtk_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:56:45Z",
+      "side": 1,
+      "message": "this file should only contain these two changes.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 58
+      },
+      "revId": "e3e5de0d2b315a109e564d447e8ca322862a12f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
