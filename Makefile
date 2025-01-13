@@ -30,11 +30,10 @@ include ${MAKE_HELPERS_DIRECTORY}common.mk
 ################################################################################
 
 include ${MAKE_HELPERS_DIRECTORY}defaults.mk
-include ${MAKE_HELPERS_DIRECTORY}plat_helpers.mk
 
 # To be able to set platform specific defaults
-ifneq ($(PLAT_DEFAULTS_MAKEFILE_FULL),)
-include ${PLAT_DEFAULTS_MAKEFILE_FULL}
+ifneq ($(platform-defaults-mk),)
+        include ${platform-defaults-mk}
 endif
 
 ################################################################################
@@ -515,7 +514,7 @@ endif
 # Include the platform specific Makefile after the SPD Makefile (the platform
 # makefile may use all previous definitions in this file)
 ################################################################################
-include ${PLAT_MAKEFILE_FULL}
+include $(platform-mk)
 
 ################################################################################
 # Process BRANCH_PROTECTION value and set
@@ -1774,9 +1773,9 @@ help:
 	$(s)echo "usage: ${MAKE} [PLAT=<platform>] [OPTIONS] [TARGET]"
 	$(s)echo ""
 	$(s)echo "PLAT is used to specify which platform you wish to build."
-	$(s)echo "If no platform is specified, PLAT defaults to: ${DEFAULT_PLAT}"
+	$(s)echo "If no platform is specified, PLAT defaults to: fvp"
 	$(s)echo ""
-	$(s)echo "platform = ${PLATFORM_LIST}"
+	$(s)echo "platform = $(platform-list)"
 	$(s)echo ""
 	$(s)echo "Please refer to the User Guide for a list of all supported options."
 	$(s)echo "Note that the build system doesn't track dependencies for build "

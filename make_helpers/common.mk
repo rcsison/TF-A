@@ -7,6 +7,7 @@
 ifndef common-mk
         common-mk := $(lastword $(MAKEFILE_LIST))
 
+        include $(dir $(common-mk))common-platform.mk
         include $(dir $(common-mk))utilities.mk
 
         silent := $(call bool,$(findstring s,$(firstword ~$(MAKEFLAGS))))
