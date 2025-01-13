@@ -15,6 +15,8 @@ ifndef common-mk
         s := @$(if $(or $(verbose),$(silent)),: )
         q := $(if $(verbose),,@)
 
+        .exe := $(if $(filter Windows_NT,$(OS)),.exe)
+
         .SECONDEXPANSION:
         .SUFFIXES:
 
