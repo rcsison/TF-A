@@ -449,6 +449,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad9643ad_2815a04b",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:04:20Z",
+      "side": 1,
+      "message": "not done",
+      "parentUuid": "ce10f56d_40227851",
+      "range": {
+        "startLine": 793,
+        "startChar": 37,
+        "endLine": 793,
+        "endChar": 43
+      },
+      "revId": "700e29f2dee29c01b8f5c97dabd5e1b8ed78715a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "415a5683_6773da8f",
         "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
         "patchSetId": 7
@@ -766,6 +790,30 @@
       "side": 1,
       "message": "There\u0027s a \u0027return ret\u0027 at the end, right? Won\u0027t it cause problems if we don\u0027t assign a value to it?",
       "parentUuid": "db0cb02a_bf43cc46",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "700e29f2dee29c01b8f5c97dabd5e1b8ed78715a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601903d2_b0dd0b75",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_mbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T04:04:20Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "27b3e156_218a88a5",
       "range": {
         "startLine": 83,
         "startChar": 8,
