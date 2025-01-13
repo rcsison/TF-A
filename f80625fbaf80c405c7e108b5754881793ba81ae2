@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4447a0cc_66e59c6f",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T10:02:16Z",
+      "side": 1,
+      "message": "Indeed \"__contains__\" is the respective \"__\" method.\nCheers",
+      "parentUuid": "36c5b490_0cab3463",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "f80625fbaf80c405c7e108b5754881793ba81ae2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee69e96c_de0cb8bd",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-09T16:12:57Z",
       "side": 1,
       "message": "Do we need this temporary variable? Looks like we can just reference the member directly in lines 96 and 100. There isn\u0027t really any performance benefit to doing this.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 2
+      },
+      "revId": "f80625fbaf80c405c7e108b5754881793ba81ae2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800b1c07_43d9bdca",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T10:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee69e96c_de0cb8bd",
       "range": {
         "startLine": 92,
         "startChar": 0,
