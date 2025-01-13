@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9f4d19_c5f76ee5",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_dbg_dispatcher.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab84bdf8_35ee0f01",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_dbg_dispatcher.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "can we have a smarter way to map index and struct member ?",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f14e10_92f6b584",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_dbg_dispatcher.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2685,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "declare this outside `switch case` then `do ... while` can be removed.",
+      "range": {
+        "startLine": 2685,
+        "startChar": 3,
+        "endLine": 2685,
+        "endChar": 29
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6537ed_cf7f4aca",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_dbg_dispatcher.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "Please move similar code section to a static function and differentiate the operation by parameters. Apply this comment to all cases.",
+      "range": {
+        "startLine": 2698,
+        "startChar": 0,
+        "endLine": 2706,
+        "endChar": 25
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb9b821_21a6382f",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_dbg_dispatcher.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "Why is `{...}` needed.",
+      "range": {
+        "startLine": 2896,
+        "startChar": 2,
+        "endLine": 2896,
+        "endChar": 3
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42dad8b3_b2512423",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_hwreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "not needed.",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edf9603_8739082d",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_hwreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 27,
+        "startChar": 53,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da572fc2_02ea4a72",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_hwreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "`sz - 1`",
+      "range": {
+        "startLine": 318,
+        "startChar": 23,
+        "endLine": 318,
+        "endChar": 27
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0a1d78_2d04b982",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_stats.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-13T03:58:48Z",
+      "side": 1,
+      "message": "define a macro for those operations ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 51
+      },
+      "revId": "162fc5c1bae95b5882cbc0ebcd8bb535e6903ae5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
