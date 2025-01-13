@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd92354_180dcaf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "Thanks for the reviews Harrison",
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f73aaa68_8991746f",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-01-13T12:40:43Z",
       "side": 1,
       "message": "nit: return at lines 94 and 98, don\u0027t really need `value` here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b198f7_acc695af",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73aaa68_8991746f",
       "range": {
         "startLine": 100,
         "startChar": 0,
@@ -47,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "317d28f5_3e48ca33",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f89a3f7_76acaa56",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 25
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c724a6de_6d0ec7cc",
@@ -70,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb460f2a_b4fc4e87",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c724a6de_6d0ec7cc",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 53
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40c7d879_e2864065",
@@ -83,6 +172,30 @@
       "writtenOn": "2025-01-13T12:40:43Z",
       "side": 1,
       "message": "nit: invalid",
+      "range": {
+        "startLine": 192,
+        "startChar": 42,
+        "endLine": 192,
+        "endChar": 49
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd8d243_5f82f6de",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c7d879_e2864065",
       "range": {
         "startLine": 192,
         "startChar": 42,
@@ -118,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cea51183_1f348a35",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "The intent is to have a default type.\nAvoid to break configurations and deployments downstream.",
+      "parentUuid": "1545cd9a_1fbdc282",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 19
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b64d58b6_83b269a3",
         "filename": "tools/sptool/sp_mk_generator.py",
         "patchSetId": 5
@@ -129,6 +266,30 @@
       "writtenOn": "2025-01-13T12:40:43Z",
       "side": 1,
       "message": "nit: does this need a docstring as other functions have?",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 2
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a114f74_a49fe0cd",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b64d58b6_83b269a3",
       "range": {
         "startLine": 211,
         "startChar": 0,
@@ -162,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5405e126_8723ff95",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de08f42_87888eaa",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 22
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e035722_a2716328",
@@ -175,6 +360,30 @@
       "writtenOn": "2025-01-13T12:40:43Z",
       "side": 1,
       "message": "nit: this can be `print(f\"Requested a {package_type}\")` and moved out of the if-else block.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 2
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c4aad5_d2a82db7",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-13T13:51:44Z",
+      "side": 1,
+      "message": "Preferred to drop the logs.",
+      "parentUuid": "6e035722_a2716328",
       "range": {
         "startLine": 238,
         "startChar": 0,
