@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88028e7c_eb9c50e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-14T15:36:29Z",
+      "side": 1,
+      "message": "The other comment i have on the patch is, this piece of code should be somehow linked with INIT_UNUSED_EL2 so that when we remove this support in future we delete everything together",
+      "revId": "e6ed9e3e77ec7ba7f207047502ede515b1c10988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "594b0d9a_8d8eaa12",
