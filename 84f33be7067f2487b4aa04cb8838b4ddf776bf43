@@ -71,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c677334_eba1a5fe",
+        "filename": "docs/components/activity-monitors.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6c2f447_09b8f551",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d871a439_4cb9e96c",
@@ -84,6 +108,30 @@
       "writtenOn": "2025-01-08T15:31:18Z",
       "side": 1,
       "message": "One space less for consistency with the others",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5e17da_95b5cac4",
+        "filename": "include/arch/aarch32/arch_features.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d871a439_4cb9e96c",
       "range": {
         "startLine": 90,
         "startChar": 6,
@@ -111,6 +159,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa3c3f5_941c6b97",
+        "filename": "include/lib/extensions/amu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:35:00Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment and included a note in docs/components/activity-monitors.rst.",
+      "parentUuid": "f3bf37bc_e3b35a6a",
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef52c2a5_8b1e3ce7",
@@ -124,6 +190,30 @@
       "writtenOn": "2025-01-08T15:31:18Z",
       "side": 1,
       "message": "Can we make these static inline functions rather than macros per MISRA 19.7?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36045140_4230aace",
+        "filename": "include/lib/extensions/amu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef52c2a5_8b1e3ce7",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -157,6 +247,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8449a4_d6305f8f",
+        "filename": "lib/extensions/amu/aarch32/amu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c47799e_062e7afe",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b763ab64_ca788c61",
@@ -180,6 +294,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745b7ca8_f64e3873",
+        "filename": "lib/extensions/amu/aarch32/amu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b763ab64_ca788c61",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2127ca7_15d3d8d2",
@@ -193,6 +331,30 @@
       "writtenOn": "2025-01-08T15:31:18Z",
       "side": 1,
       "message": "\"write to\"",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "84f33be7067f2487b4aa04cb8838b4ddf776bf43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55c1088_4564fc39",
+        "filename": "lib/extensions/amu/aarch32/amu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2127ca7_15d3d8d2",
       "range": {
         "startLine": 84,
         "startChar": 35,
