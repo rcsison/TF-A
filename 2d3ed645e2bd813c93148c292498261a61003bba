@@ -69,6 +69,24 @@
       "parentUuid": "6803b627_aacd6c80",
       "revId": "2d3ed645e2bd813c93148c292498261a61003bba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c886b9_253f3eb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-01-14T09:06:37Z",
+      "side": 1,
+      "message": "Hi Boyan,\n\nI have looked into that part but haven\u0027t found a place where such a change might be added because this file is already included in the coverage scan. I have verified it locally.\nDo you have an example of this being performed in the past for similar cases?\n\nRegards,\nGhennadi",
+      "parentUuid": "d6fc1b9e_b9d4d4b4",
+      "revId": "2d3ed645e2bd813c93148c292498261a61003bba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
