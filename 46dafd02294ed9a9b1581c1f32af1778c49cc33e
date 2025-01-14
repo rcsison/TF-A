@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb25ea3f_ad8f07a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001405
+      },
+      "writtenOn": "2025-01-14T11:29:17Z",
+      "side": 1,
+      "message": "Originally I\u0027ve also made this change to `manage_extensions_common`:\n\n```\ndiff a/lib/el3_runtime/aarch64/context_mgmt.c b/lib/el3_runtime/aarch64/context_mgmt.c\t(rejected hunks)\n@@ -815,6 +815,10 @@ static void manage_extensions_common(cpu_context_t *ctx)\n \t\t */\n \t\ttrf_enable(ctx);\n \t}\n+\n+\tif (is_feat_pmuv3_present()) {\n+\t\tpmuv3_enable(ctx);\n+\t}\n #endif /* IMAGE_BL31 */\n }\n \n```\n\nBut I saw that this function has been removed recently.",
+      "revId": "46dafd02294ed9a9b1581c1f32af1778c49cc33e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
