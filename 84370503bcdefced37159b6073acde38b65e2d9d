@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "087d4270_fe18f01a",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-14T09:25:32Z",
+      "side": 1,
+      "message": "Indeed we wouldn\u0027t want to break down stream deployments. Am I mistaken in assuming that the there\u0027s really two cases we want to support: when the user specifies a package type (e.g., \"sp_pkg\"), and when they don\u0027t? If this is the case, we already satisfy the check for the first condition at line 184. Everything we do after just duplicates the checks in `gen_partition_pkg`.",
+      "parentUuid": "cea51183_1f348a35",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 19
+      },
+      "revId": "84370503bcdefced37159b6073acde38b65e2d9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b64d58b6_83b269a3",
         "filename": "tools/sptool/sp_mk_generator.py",
         "patchSetId": 5
