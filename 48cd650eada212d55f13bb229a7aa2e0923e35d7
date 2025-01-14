@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3906c5_1574dcbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000467
+      },
+      "writtenOn": "2025-01-14T16:28:12Z",
+      "side": 1,
+      "message": "nit: HOB",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "48cd650eada212d55f13bb229a7aa2e0923e35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f97c1e_a8e3d430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000467
+      },
+      "writtenOn": "2025-01-14T16:28:12Z",
+      "side": 1,
+      "message": "There are quite a few todos so I didn\u0027t know if it was ready for reviews. I\u0027ve just made a couple of comments for now but let me know if you want me to take a closer look",
+      "revId": "48cd650eada212d55f13bb229a7aa2e0923e35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8a52dc_402455ee",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000467
+      },
+      "writtenOn": "2025-01-14T16:28:12Z",
+      "side": 1,
+      "message": "node",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "48cd650eada212d55f13bb229a7aa2e0923e35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d90d929_487531dc",
+        "filename": "tools/sptool/test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000467
+      },
+      "writtenOn": "2025-01-14T16:28:12Z",
+      "side": 1,
+      "message": "forest\nAlthough I\u0027m not sure you meant to include this :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "48cd650eada212d55f13bb229a7aa2e0923e35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
