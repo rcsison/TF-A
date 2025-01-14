@@ -16,6 +16,24 @@
       "message": "CI passed on the top patch",
       "revId": "eb4d4185fa67edb6d137a5f7a0eb5e209b4e6299",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5278ca68_23d83387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-01-14T15:25:31Z",
+      "side": 1,
+      "message": "Hi Boyan,\n\nThank you a lot for helping me out here.\nCould you please help with two other commits from the same series?\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33722\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33723\n\nRegards,\nGhennadi",
+      "parentUuid": "1cc79612_81a0a5b1",
+      "revId": "eb4d4185fa67edb6d137a5f7a0eb5e209b4e6299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
