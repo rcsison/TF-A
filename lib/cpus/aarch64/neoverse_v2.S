@@ -101,6 +101,12 @@ workaround_reset_end neoverse_v2, ERRATUM(2855383)
 
 check_erratum_ls neoverse_v2, ERRATUM(2855383), CPU_REV(1, 2)
 
+workaround_reset_start neoverse_v2, ERRATUM(3604871), ERRATA_V2_3604871
+	sysreg_bit_set NEOVERSE_V2_CPUACTLR3_EL1, NEOVERSE_V2_CPUACTLR3_EL1_BIT_58
+workaround_reset_end neoverse_v2, ERRATUM(3604871)
+
+check_erratum_ls neoverse_v2, ERRATUM(3604871), CPU_REV(1, 2)
+
 #if WORKAROUND_CVE_2022_23960
 	wa_cve_2022_23960_bhb_vector_table NEOVERSE_V2_BHB_LOOP_COUNT, neoverse_v2
 #endif /* WORKAROUND_CVE_2022_23960 */
