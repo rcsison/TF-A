@@ -51,6 +51,24 @@
       "message": "Hi @everyone,\n\nCould someone from ARM help with the above error? In the past, @Madhukar helped with this type of issue, but now he\u0027s OOO.\n\nThank you!",
       "revId": "2d3ed645e2bd813c93148c292498261a61003bba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fc1b9e_b9d4d4b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T09:03:07Z",
+      "side": 1,
+      "message": "my understanding is that you\u0027d need to post a new patch in the tf-a-ci-scripts repository with an update to script/tf-coverity/tf-cov-make such that this file gets built somehow. Then if that patch has the same topic as this one, CI should pick it up and pass. If that doesn\u0027t happen, one of us can manually override the verified vote",
+      "parentUuid": "6803b627_aacd6c80",
+      "revId": "2d3ed645e2bd813c93148c292498261a61003bba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
