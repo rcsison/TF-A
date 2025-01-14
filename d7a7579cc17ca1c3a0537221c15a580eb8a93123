@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc7938c_1aef370c",
+        "filename": "plat/mediatek/drivers/pmic/mt6363/mt6363_psc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-14T13:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e14852_26636309",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 7
+      },
+      "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eff6ed8f_aa795b59",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-12T03:28:39Z",
       "side": 1,
       "message": "we don\u0027t have BL33 stage",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2907144_d335176c",
+        "filename": "plat/mediatek/drivers/pmic/mt6363/mt6363_psc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-14T13:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff6ed8f_aa795b59",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e563d251_fa6190b7",
+        "filename": "plat/mediatek/drivers/pmic/mt8196/pmic_shutdown_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-14T13:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b69988_958cf573",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 160,
+        "endChar": 24
+      },
+      "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78ed5c8c_585d10ed",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-12T03:28:39Z",
       "side": 1,
       "message": "please define those magic numbers",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 2
+      },
+      "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d12be0_3ec1e645",
+        "filename": "plat/mediatek/drivers/pmic/mt8196/pmic_shutdown_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-14T13:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ed5c8c_585d10ed",
       "range": {
         "startLine": 194,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20c5552_8c30ab57",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6316_lowpower_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-14T13:05:34Z",
+      "side": 1,
+      "message": "these define will be used in pmic_lowpower_init.c, so this file cannot be removed",
+      "parentUuid": "8b252e59_cca1b672",
+      "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf376b3_ef8ea512",
@@ -123,6 +237,24 @@
       "writtenOn": "2025-01-12T03:28:39Z",
       "side": 1,
       "message": "can we remove this file ? all defines are not used.",
+      "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa721b2_b707a9ec",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6363_lowpower_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-14T13:05:34Z",
+      "side": 1,
+      "message": "these define will be used in pmic_lowpower_init.c, so this file cannot be removed",
+      "parentUuid": "acf376b3_ef8ea512",
       "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -144,6 +276,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53c651e_90bd764c",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6373_lowpower_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-14T13:05:34Z",
+      "side": 1,
+      "message": "these define will be used in pmic_lowpower_init.c, so this file cannot be removed",
+      "parentUuid": "1ab2be3a_55da93df",
+      "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f6bdc10_23e2ee45",
@@ -157,6 +307,30 @@
       "writtenOn": "2025-01-12T03:28:39Z",
       "side": 1,
       "message": "please use either built-in `u8_t` or just use `uint8_t`",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "d7a7579cc17ca1c3a0537221c15a580eb8a93123",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fb150d_b7e45052",
+        "filename": "plat/mediatek/include/drivers/pmic/pmic_psc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-14T13:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6bdc10_23e2ee45",
       "range": {
         "startLine": 11,
         "startChar": 0,
