@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73848354_d089f99a",
+        "filename": "plat/mediatek/drivers/spm/version/notifier/v4/mt_spm_sspm_notifier.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T16:29:08Z",
+      "side": 1,
+      "message": "BIT(31)",
+      "range": {
+        "startLine": 83,
+        "startChar": 14,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "17dbafe3fa204c93e2ddd7220589e2f90df9b21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af8ad69_1c095b57",
+        "filename": "plat/mediatek/drivers/spm/version/notifier/v4/mt_spm_sspm_notifier.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T16:29:08Z",
+      "side": 1,
+      "message": "why this is needed ?",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "17dbafe3fa204c93e2ddd7220589e2f90df9b21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e6d9a5_997e4041",
+        "filename": "plat/mediatek/drivers/spm/version/pmic_wrap/v1/mt_spm_pmic_wrap.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T16:29:08Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 13,
+        "startChar": 26,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "17dbafe3fa204c93e2ddd7220589e2f90df9b21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e7199a_60a0aa51",
+        "filename": "plat/mediatek/drivers/spm/version/pmic_wrap/v1/mt_spm_pmic_wrap.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T16:29:08Z",
+      "side": 1,
+      "message": "align to a variable",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "17dbafe3fa204c93e2ddd7220589e2f90df9b21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db83f47e_f8f4c154",
+        "filename": "plat/mediatek/drivers/spm/version/pmic_wrap/v1/mt_spm_pmic_wrap.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T16:29:08Z",
+      "side": 1,
+      "message": "align to a variable",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "17dbafe3fa204c93e2ddd7220589e2f90df9b21f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
