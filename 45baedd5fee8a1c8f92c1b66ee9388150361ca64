@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "779256fc_d9a770c7",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-14T10:27:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5bc1252_d7c101a3",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80f815bc_34adc217",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "same as the other comment",
       "parentUuid": "80f815bc_34adc217",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05391fa3_de4097d0",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-14T10:27:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15f83060_b8ab4408",
       "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -123,6 +159,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed73c3b9_a43e76e9",
+        "filename": "lib/psci/psci_stat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-14T10:27:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "44e0d201_1b5e35bc",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a319b2e6_1adf8eac",
@@ -136,6 +190,24 @@
       "writtenOn": "2025-01-10T16:05:25Z",
       "side": 1,
       "message": "Nit: Maybe you can move `lvl` inside the for loop, the same way you did in `psci_is_last_on_cpu` (however, for uniformity reasons with other functions maybe this should not be done).",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a272a9_1f090059",
+        "filename": "lib/psci/psci_stat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-14T10:27:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a319b2e6_1adf8eac",
       "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
