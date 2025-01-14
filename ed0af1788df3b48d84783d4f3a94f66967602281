@@ -46,6 +46,30 @@
       },
       "revId": "ed0af1788df3b48d84783d4f3a94f66967602281",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d8ad8e_bd8055d2",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1001405
+      },
+      "writtenOn": "2025-01-14T16:22:05Z",
+      "side": 1,
+      "message": "what about `manage_extensions_nonsecure`? it also calls `pmuv3_enable`",
+      "parentUuid": "51d8adc1_6d2ac762",
+      "range": {
+        "startLine": 578,
+        "startChar": 1,
+        "endLine": 578,
+        "endChar": 19
+      },
+      "revId": "ed0af1788df3b48d84783d4f3a94f66967602281",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
