@@ -75,6 +75,12 @@ workaround_reset_end neoverse_v2, ERRATUM(2855383)
 
 check_erratum_ls neoverse_v2, ERRATUM(2855383), CPU_REV(1, 2)
 
+workaround_reset_start neoverse_v2, ERRATUM(3442699), ERRATA_V2_3442699
+	sysreg_bit_set NEOVERSE_V2_CPUACTLR_EL1, NEOVERSE_V2_CPUACTLR_EL1_BIT_36
+workaround_reset_end neoverse_v2, ERRATUM(3442699)
+
+check_erratum_ls neoverse_v2, ERRATUM(3442699), CPU_REV(0, 2)
+
 workaround_reset_start neoverse_v2, ERRATUM(3604871), ERRATA_V2_3604871
 	sysreg_bit_set NEOVERSE_V2_CPUACTLR3_EL1, NEOVERSE_V2_CPUACTLR3_EL1_BIT_58
 workaround_reset_end neoverse_v2, ERRATUM(3604871)
