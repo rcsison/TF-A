@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb3f3f2_9bbd785e",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "VSRAM_CORE_0_55V",
+      "range": {
+        "startLine": 48,
+        "startChar": 45,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2edc01_46c147f1",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "VSRAM_CORE_0_55V",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 11
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33aedc41_ad869f89",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "what does this mean ? can we remove  ?",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b6b86c_3ff99ac9",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "%u",
+      "range": {
+        "startLine": 74,
+        "startChar": 46,
+        "endLine": 74,
+        "endChar": 47
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665e0324_711cca99",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "VSRAM_CORE_0_75V",
+      "range": {
+        "startLine": 172,
+        "startChar": 25,
+        "endLine": 172,
+        "endChar": 28
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5046214_c051abee",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "please define",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 172,
+        "endChar": 14
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb7d25a_5c68cdeb",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "u8 or uint8_t",
+      "range": {
+        "startLine": 182,
+        "startChar": 27,
+        "endLine": 182,
+        "endChar": 40
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5774dd_fa6d1ae5",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 184,
+        "startChar": 8,
+        "endLine": 184,
+        "endChar": 12
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20f7670_231cba1c",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 186,
+        "startChar": 18,
+        "endLine": 186,
+        "endChar": 20
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193074bc_1c8452d4",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "cat we just use data ?",
+      "range": {
+        "startLine": 202,
+        "startChar": 57,
+        "endLine": 202,
+        "endChar": 63
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba06abd1_8eda11a2",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 214,
+        "endChar": 12
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b20656_8c8a5e40",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "can we define this and pass the define to spmi_ext_register_writel ?",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 26
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e75af53_399e502f",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "remove one space",
+      "range": {
+        "startLine": 217,
+        "startChar": 28,
+        "endLine": 217,
+        "endChar": 29
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580c7957_fb6a0013",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 217,
+        "startChar": 20,
+        "endLine": 217,
+        "endChar": 27
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6b7389_e4b1de1a",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_pmic_lp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T15:17:52Z",
+      "side": 1,
+      "message": "Enable",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 10
+      },
+      "revId": "f07d9fdeb9b93c79811fa3a64eb24f7749d3dd9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
