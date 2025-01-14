@@ -43,7 +43,8 @@
  * CPU Auxiliary Control register 2 specific definitions.
  ******************************************************************************/
 #define NEOVERSE_V2_CPUACTLR2_EL1			S3_0_C15_C1_1
-#define NEOVERSE_V2_CPUACTLR2_EL1_BIT_0			(ULL(1) << 0)
+#define NEOVERSE_V2_CPUACTLR2_EL1_BIT_0 		(ULL(1) << 0)
+#define NEOVERSE_V2_CPUACTLR2_EL1_BIT_51		(ULL(1) << 51)
 
 /*******************************************************************************
  * CPU Auxiliary Control register 3 specific definitions.
