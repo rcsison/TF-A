@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5684c67_d404433c",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T00:11:56Z",
+      "side": 1,
+      "message": "can we just return `MTK_CPUPM_E_FAIL` and remove `ret` ?",
+      "range": {
+        "startLine": 775,
+        "startChar": 8,
+        "endLine": 775,
+        "endChar": 11
+      },
+      "revId": "848b40847a0d102608dda9aa2ca5eeb2a934abe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a0cb22_d6d6246f",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/group_4_3_1/pwr.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T00:11:56Z",
+      "side": 1,
+      "message": "remove tab",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "848b40847a0d102608dda9aa2ca5eeb2a934abe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da84dc7_4ba118d5",
+        "filename": "plat/mediatek/drivers/cpu_pm/topology/group_4_3_1/pwr.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T00:11:56Z",
+      "side": 1,
+      "message": "move to the above line",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "848b40847a0d102608dda9aa2ca5eeb2a934abe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

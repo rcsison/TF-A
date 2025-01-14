@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f08c19_ae8b289c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T00:11:56Z",
+      "side": 1,
+      "message": "You should split the patch into two patches. First one is for topology. Another is cpcv5_4",
+      "revId": "9d7218da68d4240f111ef7840101eb583e6431c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
