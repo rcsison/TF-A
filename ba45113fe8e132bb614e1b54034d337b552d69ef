@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cccc9f5_2ca9094b",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_plat_spm_setting.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T06:53:06Z",
+      "side": 1,
+      "message": "what about\n```\n#define CMD_DATA(h, l, v)  (GENMASK(h, l) \u0026 (VOLT_TO_PMIC_VAL(v) \u003c\u003c (l)))\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "ba45113fe8e132bb614e1b54034d337b552d69ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a499b459_75f7977e",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_plat_spm_setting.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-14T06:53:06Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "ba45113fe8e132bb614e1b54034d337b552d69ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
