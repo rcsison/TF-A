@@ -1,4 +1,28 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e032c7f_df36c968",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_setup.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-14T04:35:02Z",
+      "side": 1,
+      "message": "Hi, I am working on a similar implementation for hob list using hafnium SPMC and I am wondering, in your use case, does BL32_BASE match the load address of the partition or the image address of the partition?",
+      "range": {
+        "startLine": 149,
+        "startChar": 29,
+        "endLine": 149,
+        "endChar": 38
+      },
+      "revId": "4053a647f6eca71e5a34bc52303a049e3324ca90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
