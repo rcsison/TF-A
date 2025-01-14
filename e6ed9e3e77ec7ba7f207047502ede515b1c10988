@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "594b0d9a_8d8eaa12",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:29:25Z",
+      "side": 1,
+      "message": "nit: FEAT_MOPS",
+      "range": {
+        "startLine": 381,
+        "startChar": 48,
+        "endLine": 381,
+        "endChar": 52
+      },
+      "revId": "e6ed9e3e77ec7ba7f207047502ede515b1c10988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f1f16d0_eeb2a2d4",
         "filename": "docs/getting_started/build-options.rst",
         "patchSetId": 2
@@ -20,6 +43,46 @@
         "endLine": 382,
         "endChar": 31
       },
+      "revId": "e6ed9e3e77ec7ba7f207047502ede515b1c10988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5827051_2bd6810a",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:29:25Z",
+      "side": 1,
+      "message": "mandatory features get enabled by default in arch_features.mk. This should get enabled there",
+      "range": {
+        "startLine": 382,
+        "startChar": 51,
+        "endLine": 382,
+        "endChar": 60
+      },
+      "revId": "e6ed9e3e77ec7ba7f207047502ede515b1c10988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5a16d6_8066b2b7",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T13:29:25Z",
+      "side": 1,
+      "message": "there is no check in the top-level Makefile that this can only be enabled on an aarch64 build but here it\u0027s only enabled on aarch64.\n\nAlso, the INIT_UNUSED_NS_EL2 check is a bit redundant IMO as otherwise it\u0027s a safe NOP",
       "revId": "e6ed9e3e77ec7ba7f207047502ede515b1c10988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
