@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5bc1252_d7c101a3",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T09:27:41Z",
+      "side": 1,
+      "message": "I agree, but I\u0027ve tried to only do that when it\u0027s a minimal change. I feel like this would pollute the diff and distract from what I\u0027m trying to do with the patch. So I\u0027d prefer it if I kept this as-is",
+      "parentUuid": "8066529c_e9f17bf9",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80f815bc_34adc217",
         "filename": "lib/psci/psci_common.c",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15f83060_b8ab4408",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T09:27:41Z",
+      "side": 1,
+      "message": "same as the other comment",
+      "parentUuid": "80f815bc_34adc217",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "285e1953_fe43c458",
         "filename": "lib/psci/psci_common.c",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-10T16:05:25Z",
       "side": 1,
       "message": "Nit: Maybe you can move this declaration inside the for loop, the same way you did in `psci_is_last_on_cpu`.",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a7210f_ccb8fd49",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T09:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285e1953_fe43c458",
       "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -99,6 +153,24 @@
       "writtenOn": "2025-01-10T16:05:25Z",
       "side": 1,
       "message": "Nit: Do you think this line should be broken, since it is 100 columns wide?",
+      "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25d7844_188124f0",
+        "filename": "plat/xilinx/common/pm_service/pm_svc_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-14T09:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50d3122_6cfbcc7b",
       "revId": "45baedd5fee8a1c8f92c1b66ee9388150361ca64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
