@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e2598b_39820f31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-14T16:21:24Z",
+      "side": 1,
+      "message": "Since the newly added files is default included in platform mk, it will be compiled with existing coverity of s32g274ardb2 platform.",
+      "parentUuid": "bee9e799_c94c2149",
+      "revId": "23bebc7f9ccb8c92ce9f6bd3f2bce619bef4937b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "455bd9ec_bbd06cdc",
