@@ -399,6 +399,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "123ea1ce_2936d73d",
+        "filename": "plat/xilinx/zynqmp/plat_zynqmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0826abba_883cafb8",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fea5682d_6406687b",
@@ -416,6 +434,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91239000_8a7df1f6",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea5682d_6406687b",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78f641ac_b5dd8d64",
@@ -429,6 +465,24 @@
       "writtenOn": "2025-01-06T10:38:12Z",
       "side": 1,
       "message": "This line is not needed, `status` is already initialized with this value.",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18a599b_830a524c",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f641ac_b5dd8d64",
       "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -456,6 +510,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d544384f_ac0b3745",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2825,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcc2faa3_4491416c",
+      "range": {
+        "startLine": 2825,
+        "startChar": 29,
+        "endLine": 2825,
+        "endChar": 30
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69b9900_f72bfb7e",
@@ -469,6 +547,24 @@
       "writtenOn": "2025-01-06T10:38:12Z",
       "side": 1,
       "message": "```\n\tenum pm_ret_status status \u003d PM_RET_ERROR_ARGS;\n\n\tif (pll !\u003d NULL) {\n\t\t/* Set the PLL mode according to the buffered mode value */\n```",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24934e5d_b656f5a5",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b69b9900_f72bfb7e",
       "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -490,6 +586,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5acccaa_e8428711",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2908,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a55f4115_3ef57ba5",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa55ee3_84b483b9",
@@ -503,6 +617,24 @@
       "writtenOn": "2025-01-06T10:38:12Z",
       "side": 1,
       "message": "this line is no more needed",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32d0f98_1ed3c0f4",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa55ee3_84b483b9",
       "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -524,6 +656,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3e110e_f464d78d",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1310153d_75beef41",
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18758a2a_8047beca",
@@ -537,6 +687,30 @@
       "writtenOn": "2025-01-06T10:38:12Z",
       "side": 1,
       "message": "0U",
+      "range": {
+        "startLine": 3120,
+        "startChar": 18,
+        "endLine": 3120,
+        "endChar": 19
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a59ee0_1073e9de",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3120,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18758a2a_8047beca",
       "range": {
         "startLine": 3120,
         "startChar": 18,
@@ -570,6 +744,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e20977_c532a72e",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3123,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502a192b_c4c8a7a0",
+      "range": {
+        "startLine": 3123,
+        "startChar": 2,
+        "endLine": 3123,
+        "endChar": 13
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9c091ec_11bd5cb6",
@@ -593,6 +791,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46470a8e_063a5916",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c091ec_11bd5cb6",
+      "range": {
+        "startLine": 3131,
+        "startChar": 13,
+        "endLine": 3131,
+        "endChar": 14
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf32e027_7f504521",
@@ -606,6 +828,30 @@
       "writtenOn": "2025-01-06T10:38:12Z",
       "side": 1,
       "message": "1U",
+      "range": {
+        "startLine": 3136,
+        "startChar": 13,
+        "endLine": 3136,
+        "endChar": 14
+      },
+      "revId": "71248df6943534155b2b26ee58ef694b57d6c629",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90075af9_deb352a5",
+        "filename": "plat/xilinx/zynqmp/pm_service/pm_api_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3136,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-15T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf32e027_7f504521",
       "range": {
         "startLine": 3136,
         "startChar": 13,
