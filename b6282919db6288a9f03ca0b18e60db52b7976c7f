@@ -183,6 +183,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db460ca_d6fd5677",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001158
+      },
+      "writtenOn": "2025-01-15T07:41:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44afa884_53a5d244",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94aeb376_92e9dcd8",
@@ -291,6 +315,30 @@
       "side": 1,
       "message": "We don\u0027t need to align the field when we declare a struct type.",
       "parentUuid": "7d9e89b1_a20d4702",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 18
+      },
+      "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f07b75_2ba2dd0f",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001158
+      },
+      "writtenOn": "2025-01-15T07:41:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ca9c4c_d046f1c1",
       "range": {
         "startLine": 72,
         "startChar": 17,
