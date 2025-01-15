@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44afa884_53a5d244",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001158
+      },
+      "writtenOn": "2025-01-15T07:41:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "cab2d340_841ef896",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94aeb376_92e9dcd8",
         "filename": "plat/mediatek/drivers/smmu/smmu.c",
         "patchSetId": 10
@@ -414,6 +438,54 @@
         "startChar": 0,
         "endLine": 81,
         "endChar": 9
+      },
+      "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774045a6_3982b8f0",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001158
+      },
+      "writtenOn": "2025-01-15T07:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b029493_bda1fe0c",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a650d57_cc51751a",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001158
+      },
+      "writtenOn": "2025-01-15T07:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "030f0d75_09937e53",
+      "range": {
+        "startLine": 81,
+        "startChar": 75,
+        "endLine": 81,
+        "endChar": 84
       },
       "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
