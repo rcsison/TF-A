@@ -482,6 +482,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a041ee1_ea3573fd",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_vcore_dvfsrc_plat.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-01-15T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1192e9ba_b55019a7",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 62
+      },
+      "revId": "f7dbc62742419533e61749becdfa52be1e5b909f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af5ef70_689c00f8",
@@ -546,6 +570,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4142074_c115b860",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_vcore_dvfsrc_plat.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-01-15T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c93303_e55bd18a",
+      "revId": "f7dbc62742419533e61749becdfa52be1e5b909f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c03e4491_b24a6875",
@@ -559,6 +601,30 @@
       "writtenOn": "2025-01-14T08:58:24Z",
       "side": 1,
       "message": "just return ret",
+      "range": {
+        "startLine": 441,
+        "startChar": 8,
+        "endLine": 441,
+        "endChar": 11
+      },
+      "revId": "f7dbc62742419533e61749becdfa52be1e5b909f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "491efbff_9dc9a21a",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_vcore_dvfsrc_plat.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-01-15T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c03e4491_b24a6875",
       "range": {
         "startLine": 441,
         "startChar": 8,
