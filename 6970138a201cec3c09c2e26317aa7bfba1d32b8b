@@ -82,6 +82,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d53f72_2674cc82",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-15T11:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e84f524_a15f415d",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "6970138a201cec3c09c2e26317aa7bfba1d32b8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceb7026e_d947d25d",
@@ -95,6 +119,30 @@
       "writtenOn": "2025-01-14T20:06:11Z",
       "side": 1,
       "message": "nit: it\u0027s a bit confusing to call this sp_pkg when the whole purpose of this patch serves to differentiate between sp_pkg and tl_pkg\n\ncould be renamed to just pkg or pkg_name, same for line 173\n\nor keep line 173 as sp_pkg and change this to tl_pkg?",
+      "range": {
+        "startLine": 188,
+        "startChar": 29,
+        "endLine": 188,
+        "endChar": 35
+      },
+      "revId": "6970138a201cec3c09c2e26317aa7bfba1d32b8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5021693_f6ba219c",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-15T11:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb7026e_d947d25d",
       "range": {
         "startLine": 188,
         "startChar": 29,
@@ -128,6 +176,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6d5d6a_399eb5f4",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-15T11:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5d92803_31c713a2",
+      "range": {
+        "startLine": 193,
+        "startChar": 63,
+        "endLine": 193,
+        "endChar": 67
+      },
+      "revId": "6970138a201cec3c09c2e26317aa7bfba1d32b8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee2ead1e_791b938b",
@@ -141,6 +213,30 @@
       "writtenOn": "2025-01-14T20:06:11Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 194,
+        "startChar": 33,
+        "endLine": 194,
+        "endChar": 37
+      },
+      "revId": "6970138a201cec3c09c2e26317aa7bfba1d32b8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26dc8d45_948d05e9",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-15T11:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2ead1e_791b938b",
       "range": {
         "startLine": 194,
         "startChar": 33,
