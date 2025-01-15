@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba77e576_275d8389",
+        "filename": "plat/xilinx/common/pm_service/pm_api_sys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-01-15T06:55:17Z",
+      "side": 1,
+      "message": "Initialize to some value from enum",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 28
+      },
+      "revId": "51bdb32c199088884e59c7bf60f690124c5aa0c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9f9280_682b2b7a",
+        "filename": "plat/xilinx/common/pm_service/pm_api_sys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-01-15T06:55:17Z",
+      "side": 1,
+      "message": "Initialize to some value from enum",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 28
+      },
+      "revId": "51bdb32c199088884e59c7bf60f690124c5aa0c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417e0257_032c0ecf",
+        "filename": "plat/xilinx/common/pm_service/pm_api_sys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-01-15T06:55:17Z",
+      "side": 1,
+      "message": "Initialize to some value from enum",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 28
+      },
+      "revId": "51bdb32c199088884e59c7bf60f690124c5aa0c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f13d951_a1fdd8c0",
+        "filename": "plat/xilinx/common/pm_service/pm_api_sys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-01-15T06:55:17Z",
+      "side": 1,
+      "message": "Initialize to some value from enum",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 28
+      },
+      "revId": "51bdb32c199088884e59c7bf60f690124c5aa0c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78843efa_6ad89f08",
+        "filename": "plat/xilinx/common/pm_service/pm_svc_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-01-15T06:55:17Z",
+      "side": 1,
+      "message": "this is redundant",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 10
+      },
+      "revId": "51bdb32c199088884e59c7bf60f690124c5aa0c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
