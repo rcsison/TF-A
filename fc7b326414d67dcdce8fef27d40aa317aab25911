@@ -52,6 +52,24 @@
       "parentUuid": "732d3637_1f13f28d",
       "revId": "fc7b326414d67dcdce8fef27d40aa317aab25911",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89290a43_9c938bbb",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-15T12:30:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e9100313_0153634e",
+      "revId": "fc7b326414d67dcdce8fef27d40aa317aab25911",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
