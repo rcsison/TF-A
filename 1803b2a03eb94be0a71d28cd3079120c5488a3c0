@@ -46,6 +46,30 @@
       },
       "revId": "1803b2a03eb94be0a71d28cd3079120c5488a3c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf474de7_44365e1d",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-15T12:02:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c1a577f4_eb82f993",
+      "range": {
+        "startLine": 745,
+        "startChar": 20,
+        "endLine": 745,
+        "endChar": 40
+      },
+      "revId": "1803b2a03eb94be0a71d28cd3079120c5488a3c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
