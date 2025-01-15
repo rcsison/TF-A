@@ -94,6 +94,20 @@ workaround_reset_end neoverse_v2, ERRATUM(2855383)
 
 check_erratum_ls neoverse_v2, ERRATUM(2855383), CPU_REV(1, 2)
 
+workaround_reset_start neoverse_v2, ERRATUM(3099206), ERRATA_V2_3099206
+	/* Toggle the value of SCR_EL3.EA, context synchronize,
+	 * then restore the value of SCR_EL
+	 */
+	mrs     x0,scr_el3
+	ldr     x1,=SCR_EA_BIT
+	eor     x2,x0,x1
+	msr     scr_el3,x2
+	isb
+	msr     scr_el3,x0
+workaround_reset_end neoverse_v2, ERRATUM(3099206)
+
+check_erratum_range neoverse_v2, ERRATUM(3099206), CPU_REV(0, 0), CPU_REV(0, 2)
+
 workaround_reset_start neoverse_v2, ERRATUM(3442699), ERRATA_V2_3442699
 	sysreg_bit_set NEOVERSE_V2_CPUACTLR_EL1, NEOVERSE_V2_CPUACTLR_EL1_BIT_36
 workaround_reset_end neoverse_v2, ERRATUM(3442699)
