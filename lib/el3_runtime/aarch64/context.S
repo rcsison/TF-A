@@ -566,6 +566,18 @@ func el3_exit
 	msr	spsel, #MODE_SP_ELX
 	str	x17, [sp, #CTX_EL3STATE_OFFSET + CTX_RUNTIME_SP]
 
+#if ERRATA_V2_3099206
+	/* Toggle the value of SCR_EL3.EA, context synchronize,
+	 * then restore the value of SCR_EL
+	 */
+	mrs     x0,scr_el3
+	ldr     x1,=SCR_EA_BIT
+	eor     x2,x0,x1
+	msr     scr_el3,x2
+	isb
+	msr     scr_el3,x0
+#endif
+
 	/* ----------------------------------------------------------
 	 * Restore CPTR_EL3.
 	 * ---------------------------------------------------------- */
