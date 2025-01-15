@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9549359a_ed40c5a1",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_vcorefs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-01-15T10:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85d2d44_fa52586a",
+      "range": {
+        "startLine": 550,
+        "startChar": 5,
+        "endLine": 550,
+        "endChar": 33
+      },
+      "revId": "8fac22ef2ff1062ff411e82941f07044489cc932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd969ee8_bdd54341",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "264e18ba_57726b6a",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_vcorefs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-01-15T10:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd969ee8_bdd54341",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 52
+      },
+      "revId": "8fac22ef2ff1062ff411e82941f07044489cc932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c945162_2d5d29f5",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-01-15T07:56:53Z",
       "side": 1,
       "message": "one blank line above #endif",
+      "revId": "8fac22ef2ff1062ff411e82941f07044489cc932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8c17f6_68b67c94",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_vcorefs_ext.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-01-15T10:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c945162_2d5d29f5",
       "revId": "8fac22ef2ff1062ff411e82941f07044489cc932",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }

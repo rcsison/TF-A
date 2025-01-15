@@ -659,6 +659,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3d928b_d7dd1f9c",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_vcore_dvfsrc_plat.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-01-15T10:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a69c38ac_3cc49d85",
+      "range": {
+        "startLine": 441,
+        "startChar": 8,
+        "endLine": 441,
+        "endChar": 11
+      },
+      "revId": "f7dbc62742419533e61749becdfa52be1e5b909f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39c64062_5193031d",
@@ -767,6 +791,30 @@
       "side": 1,
       "message": "You do not include the right header. Is it compilable ?",
       "parentUuid": "cc86a5ae_09e0874a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "f7dbc62742419533e61749becdfa52be1e5b909f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16f8fdc_4afc78dc",
+        "filename": "plat/mediatek/drivers/spm/mt_spm_vcorefs_common.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-01-15T10:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c55be5f_e0063945",
       "range": {
         "startLine": 20,
         "startChar": 0,
