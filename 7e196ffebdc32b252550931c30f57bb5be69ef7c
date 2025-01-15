@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e0dff3_0bc63f47",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-15T09:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daadccad_898f19b1",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 15
+      },
+      "revId": "7e196ffebdc32b252550931c30f57bb5be69ef7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2c5a190_2d954ab6",
@@ -37,6 +61,54 @@
       "writtenOn": "2025-01-14T16:25:57Z",
       "side": 1,
       "message": "space",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "7e196ffebdc32b252550931c30f57bb5be69ef7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82a9347_d38e3397",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_internal.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-15T09:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c5a190_2d954ab6",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "7e196ffebdc32b252550931c30f57bb5be69ef7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf4ba9b_84074161",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_internal.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-15T09:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c5a190_2d954ab6",
       "range": {
         "startLine": 28,
         "startChar": 7,
