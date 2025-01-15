@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c7c878_2a27ad1c",
+        "filename": "plat/xilinx/versal_net/plat_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-01-15T06:49:47Z",
+      "side": 1,
+      "message": "macro",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "89bbba7a32ad78fc84e45d0167793c3294ef18a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b59d2aa_866e03f9",
+        "filename": "plat/xilinx/versal_net/plat_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-01-15T06:49:47Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "89bbba7a32ad78fc84e45d0167793c3294ef18a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
