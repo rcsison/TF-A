@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd44c47_05acbd48",
+        "filename": "plat/mediatek/drivers/pmic/mt6363/mt6363_psc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-15T06:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7625624_08de2477",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "580c3790a53733efa16aa62143f1545f99ac4305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37528821_5d11bd16",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-15T00:29:17Z",
       "side": 1,
       "message": "use upper case for macro",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "580c3790a53733efa16aa62143f1545f99ac4305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2007d97_ec257b15",
+        "filename": "plat/mediatek/drivers/pmic/mt8196/pmic_lowpower_init.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-15T06:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37528821_5d11bd16",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e285ef_d4df3769",
+        "filename": "plat/mediatek/drivers/pmic/mt8196/pmic_shutdown_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-15T06:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5fe6b22_2d1dda46",
+      "range": {
+        "startLine": 164,
+        "startChar": 18,
+        "endLine": 164,
+        "endChar": 19
+      },
+      "revId": "580c3790a53733efa16aa62143f1545f99ac4305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d569a2b_b9b7c039",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-15T00:29:17Z",
       "side": 1,
       "message": "define",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 14
+      },
+      "revId": "580c3790a53733efa16aa62143f1545f99ac4305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af4f20c_c6078c72",
+        "filename": "plat/mediatek/drivers/pmic/mt8196/pmic_shutdown_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-15T06:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d569a2b_b9b7c039",
       "range": {
         "startLine": 192,
         "startChar": 13,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8bf2e3d_0cc1bf98",
+        "filename": "plat/mediatek/drivers/pmic/mt8196/pmic_shutdown_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-15T06:17:50Z",
+      "side": 1,
+      "message": "Unlock register and choose the current source of VIO75.",
+      "parentUuid": "c5f348bc_e6514d45",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 224,
+        "endChar": 55
+      },
+      "revId": "580c3790a53733efa16aa62143f1545f99ac4305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65753919_5c9dfb82",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-01-15T00:29:17Z",
       "side": 1,
       "message": "Some",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "580c3790a53733efa16aa62143f1545f99ac4305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9edcbc7_257ecb73",
+        "filename": "plat/mediatek/drivers/pmic/pmic_psc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-15T06:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65753919_5c9dfb82",
       "range": {
         "startLine": 89,
         "startChar": 4,
