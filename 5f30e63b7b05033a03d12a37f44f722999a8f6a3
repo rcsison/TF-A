@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24061d9_b036413d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-15T12:27:47Z",
+      "side": 1,
+      "message": "Addressed in next revision",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83d879f5_7a82a44a",
@@ -71,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6dc122a_cb177b08",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-15T12:27:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b953170_ea1c468e",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da8e911d_f0d41f71",
@@ -120,6 +155,24 @@
       "side": 1,
       "message": "sure, for CPU_ON, only pwr_domain_on and pwr_domain_on_finish are required. But for CPU_OFF, the pwr_domain_off (or pwr_domain_suspend and pwr_domain_suspend_finish for CPU_SUSPEND) hook is also necessary. And unless that hook is defined, pwr_domain_pwr_down_wfi will never be called.",
       "parentUuid": "7064371a_7b2e4342",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1f4be1_a383a566",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-15T12:27:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "92b09afc_2e372b41",
       "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
