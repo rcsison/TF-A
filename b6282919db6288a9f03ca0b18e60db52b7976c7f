@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43ca9c4c_d046f1c1",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-15T01:02:47Z",
+      "side": 1,
+      "message": "We don\u0027t need to align the field when we declare a struct type.",
+      "parentUuid": "7d9e89b1_a20d4702",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 18
+      },
+      "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2429748e_014d48ae",
         "filename": "plat/mediatek/drivers/smmu/smmu.c",
         "patchSetId": 10
@@ -295,6 +319,53 @@
         "startChar": 75,
         "endLine": 81,
         "endChar": 84
+      },
+      "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030f0d75_09937e53",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-15T01:02:47Z",
+      "side": 1,
+      "message": "You can differentiate by its datatype.",
+      "parentUuid": "8c630522_318aff5d",
+      "range": {
+        "startLine": 81,
+        "startChar": 75,
+        "endLine": 81,
+        "endChar": 84
+      },
+      "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6016585b_5e9111cb",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-15T01:02:47Z",
+      "side": 1,
+      "message": "I think we can remove `hw_sema_` prefix",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 9
       },
       "revId": "b6282919db6288a9f03ca0b18e60db52b7976c7f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
