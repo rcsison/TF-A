@@ -16,6 +16,23 @@
       "message": "LGTM. The Windows builder job passes: https://ci.trustedfirmware.org/job/tf-a-windows-builder/455/.",
       "revId": "c32737033cf2b0ae9649a08273c07b739d368818",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9ae5c5_3e7405e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000321
+      },
+      "writtenOn": "2025-01-16T09:49:55Z",
+      "side": 1,
+      "message": "FYI folks: We aren\u0027t able to verify the A5DS platform because it\u0027s EOL. We have plans to remove it from TF-A. Cheers.",
+      "revId": "c32737033cf2b0ae9649a08273c07b739d368818",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
