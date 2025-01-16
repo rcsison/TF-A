@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4131a155_c36593e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-16T09:21:20Z",
+      "side": 1,
+      "message": "LGTM. The Windows builder job passes: https://ci.trustedfirmware.org/job/tf-a-windows-builder/455/.",
+      "revId": "c32737033cf2b0ae9649a08273c07b739d368818",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
