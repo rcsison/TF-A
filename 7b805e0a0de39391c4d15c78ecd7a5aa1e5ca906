@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b218796_530e0a8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-16T10:11:54Z",
+      "side": 1,
+      "message": "Only QEMU build is failing:\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/94227/\nwhich is expected.",
+      "revId": "7b805e0a0de39391c4d15c78ecd7a5aa1e5ca906",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
