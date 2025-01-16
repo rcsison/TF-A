@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21cbb9cd_8e9ee5b0",
+        "filename": "plat/arm/board/tc/tc_bl2_dpe.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-16T10:35:47Z",
+      "side": 1,
+      "message": "typo: array",
+      "range": {
+        "startLine": 249,
+        "startChar": 21,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "64f68c1c7a0d5a6958a946136e7269394dfd0117",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
