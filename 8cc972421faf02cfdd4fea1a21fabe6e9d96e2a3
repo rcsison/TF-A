@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163d3cc2_b0fc7b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-16T10:11:54Z",
+      "side": 1,
+      "message": "Version 1 of patch has passed CI and the only difference between version 3 and 1 is just print comment.",
+      "revId": "8cc972421faf02cfdd4fea1a21fabe6e9d96e2a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
