@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5267794_5b8d45a7",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2025-01-16T13:35:22Z",
+      "side": 1,
+      "message": "FYI: As of my understanding the RMM spec version alpha-11.1 updates the naming scheme as:\n\n* iocoh -\u003e ncoh\n* fcoh -\u003e coh",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 39
+      },
+      "revId": "7901f89667c7c7e6a0ee4d484b7832ba64ab7e4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
