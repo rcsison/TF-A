@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ddd560_888bd0d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T00:42:21Z",
+      "side": 1,
+      "message": "Some changes seem to be the fix of the previous patches. Please squash those changes to the previous patches accordingly.",
+      "revId": "0c10ef3960361ccc056b880fc4b5f5bfb4c5a656",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7219309e_7a61100f",
+        "filename": "plat/mediatek/common/lpm/mt_lpm_dispatch.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T00:42:21Z",
+      "side": 1,
+      "message": "move to above line",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "0c10ef3960361ccc056b880fc4b5f5bfb4c5a656",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd82d5f_4b1a27d0",
+        "filename": "plat/mediatek/include/lpm/mt_lpm_dispatch.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T00:42:21Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0c10ef3960361ccc056b880fc4b5f5bfb4c5a656",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc675a4_142d738e",
+        "filename": "plat/mediatek/lib/pm/mtk_pm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T00:42:21Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0c10ef3960361ccc056b880fc4b5f5bfb4c5a656",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
