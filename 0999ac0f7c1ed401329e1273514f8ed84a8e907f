@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9042abf7_8bcaf359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-17T14:46:51Z",
+      "side": 1,
+      "message": "The previous version was failing to build the docs, as it seems the dedicated script for this in TF-A CI repo somehow sets PLAT\u003d\"\", so the macro exists, but as it is empty, it fails to build. To correct that I\u0027ve put it back to top Makefile.",
+      "revId": "0999ac0f7c1ed401329e1273514f8ed84a8e907f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
