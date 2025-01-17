@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde77dcf_48155f24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "188c019e_0c0e36e5",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "ac1fc344bccc003bb896a8ded440fd3a275d0fa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85180348_ce6597e7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-17T01:06:19Z",
       "side": 1,
       "message": "Please elaborate more.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "ac1fc344bccc003bb896a8ded440fd3a275d0fa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51326661_400a7506",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85180348_ce6597e7",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c19d53_f3bf520b",
+        "filename": "plat/mediatek/drivers/spmi/pmif_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62421177_6a030359",
+      "revId": "ac1fc344bccc003bb896a8ded440fd3a275d0fa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2df65efd_134870c9",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-01-17T01:06:19Z",
       "side": 1,
       "message": "(x)",
+      "range": {
+        "startLine": 42,
+        "startChar": 28,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "ac1fc344bccc003bb896a8ded440fd3a275d0fa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfc0242_9a7cfa73",
+        "filename": "plat/mediatek/drivers/spmi/pmif_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df65efd_134870c9",
       "range": {
         "startLine": 42,
         "startChar": 28,
@@ -128,6 +218,54 @@
         "startChar": 50,
         "endLine": 46,
         "endChar": 60
+      },
+      "revId": "ac1fc344bccc003bb896a8ded440fd3a275d0fa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0313e250_7b658696",
+        "filename": "plat/mediatek/drivers/spmi/pmif_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b10eb41a_95a2eb17",
+      "range": {
+        "startLine": 46,
+        "startChar": 50,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "ac1fc344bccc003bb896a8ded440fd3a275d0fa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b8db9b_4cf40c18",
+        "filename": "plat/mediatek/drivers/spmi/pmif_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8459b5_e9a04e4d",
+      "range": {
+        "startLine": 46,
+        "startChar": 60,
+        "endLine": 46,
+        "endChar": 63
       },
       "revId": "ac1fc344bccc003bb896a8ded440fd3a275d0fa2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
