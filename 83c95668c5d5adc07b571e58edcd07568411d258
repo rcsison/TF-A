@@ -952,6 +952,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab1b6b8_0947d4f4",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_suspend.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T04:37:57Z",
+      "side": 1,
+      "message": "See `plat/mediatek/drivers/gpio/mtgpio_common.c`.",
+      "parentUuid": "1845c762_e43137ba",
+      "range": {
+        "startLine": 617,
+        "startChar": 1,
+        "endLine": 628,
+        "endChar": 47
+      },
+      "revId": "83c95668c5d5adc07b571e58edcd07568411d258",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9626d08_422427c2",
