@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c868673_329fe975",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6316_lowpower_reg.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T04:48:38Z",
+      "side": 1,
+      "message": "please fix the license",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "a9615cc24d1445bf60e0dea9fd4843f42fa4fb3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb11798_2b32000a",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6363_lowpower_reg.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T04:48:38Z",
+      "side": 1,
+      "message": "Fix the license",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "a9615cc24d1445bf60e0dea9fd4843f42fa4fb3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa18bcd_22856af6",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6373_lowpower_reg.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T04:48:38Z",
+      "side": 1,
+      "message": "fix",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "a9615cc24d1445bf60e0dea9fd4843f42fa4fb3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
