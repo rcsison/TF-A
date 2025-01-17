@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54204344_d40d5cca",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-17T11:30:17Z",
+      "side": 1,
+      "message": "I think this is an extension to the below",
+      "parentUuid": "be13f893_e0ff34f9",
+      "revId": "116bda99bb0a0f019e3fd24396bf9c468451862d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "250020db_28a63bd9",
         "filename": "lib/psci/psci_suspend.c",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-17T06:46:49Z",
       "side": 1,
       "message": "In our testing, we needed to restore the el1 and el3 registers _after_ calling `psci_cpu_suspend_to_powerdown_finish`.  tspd service calls during the powerdown sequence will change `elr_el3`.  If el1 registers aren\u0027t restored, `vbar_el1` can wind up set to 0, and cause exceptions to jump to the wrong place.\n```\nif (is_power_down_state !\u003d 0U) {\n\tpsci_cpu_suspend_to_powerdown_finish(max_off_lvl, idx, state_info);\n#if HW_ASSISTED_COHERENCY\n\t// memcpy(cm_get_context(NON_SECURE), \u0026copied_contexts[idx], sizeof(cpu_context_t));\n\tcm_el1_sysregs_context_restore(NON_SECURE);\n\tcm_set_next_eret_context(NON_SECURE);\n#endif\n```",
+      "revId": "116bda99bb0a0f019e3fd24396bf9c468451862d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109546d5_dac92fbf",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-17T11:30:17Z",
+      "side": 1,
+      "message": "I see, I tested this with SPM\u003dspmd which doesn\u0027t do anything on suspend. The rest assume that they are the first to run, since it\u0027s usually a warmboot, and don\u0027t bother saving. I\u0027ll have a look",
+      "parentUuid": "250020db_28a63bd9",
       "revId": "116bda99bb0a0f019e3fd24396bf9c468451862d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }

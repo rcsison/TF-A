@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f3a3af4_2f243b9a",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-17T11:30:17Z",
+      "side": 1,
+      "message": "sadly, this is will known and is what I was waiting on so far. I don\u0027t know of anything that can be done in the current state of things. I do want to transfer ownership of the context structure to the wakeup path which should allow for this second copy to be dropped. But that\u0027s a fairly big task that I can\u0027t tickle right now.",
+      "parentUuid": "9c9d32bb_cc8837ed",
+      "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4e70d68_aaa97132",
         "filename": "lib/psci/psci_suspend.c",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-17T06:30:12Z",
       "side": 1,
       "message": "It would be nice to have the platform op `pwr_domain_pwr_down_wfi` called exclusively of the TF-A `wfi` function.  That way the platform code can issue `wfi`, and then do some handling of the powerdown abandon case if necessary.  There\u0027s no way for the platform to know if powerdown abandon happened otherwise (that I can think of).  `prepare_cpu_pwr_dwn` can be brought into `psci_cpu_suspend_start` so the platform doesn\u0027t need to re-implement that code.  Ex:\n\n```\n...\nif (psci_plat_pm_ops-\u003epwr_domain_pwr_down_wfi !\u003d NULL) {\n\t/* This function may not return */\n\tpsci_plat_pm_ops-\u003epwr_domain_pwr_down_wfi(state_info);\n} else {\n\t/*\n\t * Usually, will be terminal. In some circumstances the powerdown will\n\t * be denied and we\u0027ll need to unwind\n\t */\n\tpsci_power_down_wfi();\n}\n\n/*\n * Waking up does not require hardware-assisted coherency, but that is\n * the case for every core that can wake up. Untangling the cache\n * coherency code from powerdown is a non-trivial effort which isn\u0027t\n * needed for our purposes.\n */\n#if !HW_ASSISTED_COHERENCY\nERROR(\"Systems without HW_ASSISTED_COHERENCY shouldn\u0027t wake up.\\n\");\npanic();\n#else /* HW_ASSISTED_COHERENCY */\n\n/*\n * Begin unwinding. Everything can be shared with CPU_ON and co later,\n * except the CPU specific bit. Cores that have hardware-assisted\n * coherency don\u0027t have much to do so just calling the hook again is\n * the simplest way to achieve this\n */\nprepare_cpu_pwr_dwn(power_level);\n...\n```",
+      "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990dc9b5_6e1e19ee",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-17T11:30:17Z",
+      "side": 1,
+      "message": "I specifically don\u0027t want to have these two be mutually exclusive. At least 3 things happen around this wfi:\n* handling of errata\n* handling the sme thing in the patch above\n* accounting for transient wakeups on CPU_OFF\nHaving this in platform code will lead to inconsistent implementations and likely just miss something. This list has steadily been growing over the past couple of years.\n\nNow, on a pabandon, the `pwr_domain_suspend_finish()` hook will be called a little bit later on. Is this not sufficient? Is there something specific you would want to be doing? I would be happy to consider ais not sufficient? Is there something specific you would want to be doing? I would be happy to consider a new `pwr_domain_pwr_up()` hook or similar to cater for this if really necessary.",
+      "parentUuid": "c4e70d68_aaa97132",
       "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
