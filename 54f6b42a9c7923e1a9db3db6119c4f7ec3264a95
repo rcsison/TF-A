@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81331fa_27e1a08e",
+        "filename": "plat/mediatek/drivers/spm/version/inc/mt_spm_ver.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-17T11:14:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00ba489_64a2324e",
+      "range": {
+        "startLine": 36,
+        "startChar": 24,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "54f6b42a9c7923e1a9db3db6119c4f7ec3264a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39dd4e70_5deacaca",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84521851_882cac95",
+        "filename": "plat/mediatek/drivers/spm/version/notifier/v4/mt_spm_sspm_intc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-17T11:14:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39dd4e70_5deacaca",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "54f6b42a9c7923e1a9db3db6119c4f7ec3264a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbdfa7d0_3ddad913",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-01-17T04:45:13Z",
       "side": 1,
       "message": "These two are the same. Why ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "54f6b42a9c7923e1a9db3db6119c4f7ec3264a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9005d49_fa78c2bc",
+        "filename": "plat/mediatek/drivers/spm/version/notifier/v4/mt_spm_sspm_intc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-17T11:14:03Z",
+      "side": 1,
+      "message": "During AP suspend/resume, an IRQ notification needs to be sent to SSPM. Therefore, the same action is performed here.",
+      "parentUuid": "fbdfa7d0_3ddad913",
       "range": {
         "startLine": 33,
         "startChar": 0,
