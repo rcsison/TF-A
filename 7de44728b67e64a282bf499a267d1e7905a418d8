@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "665ff648_019d275b",
+        "filename": "plat/amd/versal2/plat_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-17T06:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1687eee7_6fb8bd50",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "7de44728b67e64a282bf499a267d1e7905a418d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c09731_85097c23",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-15T06:49:39Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "7de44728b67e64a282bf499a267d1e7905a418d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d7ca37_faf04180",
+        "filename": "plat/amd/versal2/plat_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-17T06:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c09731_85097c23",
       "range": {
         "startLine": 61,
         "startChar": 2,
