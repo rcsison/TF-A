@@ -50,6 +50,24 @@
       "message": "Would prefer to have separate fields for this\n\nplat_dev_io and plat_dev_coh. Remove the enum `range_type`.",
       "revId": "c615ed921b82110d0b1c2c9f25f6b3e9e86146d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce924c8_6b075a99",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T11:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b859c57d_484a9683",
+      "revId": "c615ed921b82110d0b1c2c9f25f6b3e9e86146d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

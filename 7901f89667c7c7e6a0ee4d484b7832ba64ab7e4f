@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9116bbe_8f04ee86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T11:51:56Z",
+      "side": 1,
+      "message": "minor comments",
+      "revId": "7901f89667c7c7e6a0ee4d484b7832ba64ab7e4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfce6da5_63779323",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T11:51:56Z",
+      "side": 1,
+      "message": "\"Memory (DRAM/MMIO) layout info structure\"",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "7901f89667c7c7e6a0ee4d484b7832ba64ab7e4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7335b78b_263ea85c",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T11:51:56Z",
+      "side": 1,
+      "message": "Number of memory regions",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "7901f89667c7c7e6a0ee4d484b7832ba64ab7e4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5267794_5b8d45a7",
@@ -14,6 +77,30 @@
       "writtenOn": "2025-01-16T13:35:22Z",
       "side": 1,
       "message": "FYI: As of my understanding the RMM spec version alpha-11.1 updates the naming scheme as:\n\n* iocoh -\u003e ncoh\n* fcoh -\u003e coh",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 39
+      },
+      "revId": "7901f89667c7c7e6a0ee4d484b7832ba64ab7e4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bc65a2_df00b62d",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T11:51:56Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a5267794_5b8d45a7",
       "range": {
         "startLine": 111,
         "startChar": 0,
