@@ -976,6 +976,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca25d17_14d9d74e",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_suspend.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-17T11:05:59Z",
+      "side": 1,
+      "message": "I use the direction/value APIs provided by GPIO driver to set the GPIO high or low. However, GPIO111 needs to be backed up before use (it is not in GPIO mode by default), and the GPIO driver in ATF does not provide an API to switch modes(switch to gpio mode). Therefore, I have retained this part:\n\tgpio_bk1 \u003d mmio_read_32(MODE_BACKUP_REG);\n\tgpio_bk2 \u003d mmio_read_32(DIR_BACKUP_REG);\n\tgpio_bk3 \u003d mmio_read_32(DOUT_BACKUP_REG);\n\n\tmmio_write_32(MODE_SET, SET_GPIO_MODE);",
+      "parentUuid": "1ab1b6b8_0947d4f4",
+      "range": {
+        "startLine": 617,
+        "startChar": 1,
+        "endLine": 628,
+        "endChar": 47
+      },
+      "revId": "83c95668c5d5adc07b571e58edcd07568411d258",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9626d08_422427c2",
