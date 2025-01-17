@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cec2399_af9e0906",
+        "filename": "plat/mediatek/drivers/spm/common/mt_spm_smc.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-17T11:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24450859_6f2d3070",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "a7c570fbe1aaf18383930e6a740c10c42caec5bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebe0dc30_aa7a3540",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a825c416_c525c20f",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-17T11:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebe0dc30_aa7a3540",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "a7c570fbe1aaf18383930e6a740c10c42caec5bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1f30765_6307413e",
@@ -77,6 +125,24 @@
       "writtenOn": "2025-01-17T04:43:25Z",
       "side": 1,
       "message": "spm_internal.c",
+      "revId": "a7c570fbe1aaf18383930e6a740c10c42caec5bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f12840_52796f78",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-17T11:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f30765_6307413e",
       "revId": "a7c570fbe1aaf18383930e6a740c10c42caec5bd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
