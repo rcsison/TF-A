@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64937dba_1c5f72dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T16:37:27Z",
+      "side": 1,
+      "message": "While looking at this patch, I realized there is potentially another solution to get around the conundrum of defining all the macros and passing this from BL2 and BL31.\n\nThe gpt bit lock is only required for BL31. This means potentially this can be allocated within the BL31 Image by platform layer and the address of the array can be passed to gpt_runtime_init(). Let\u0027s discuss this.",
+      "revId": "655e99f25131eaed40700f79b2dca5d0dbbab954",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
