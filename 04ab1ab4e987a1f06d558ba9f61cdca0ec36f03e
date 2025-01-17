@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12ebf10_2cbbc9b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6fb7e50_5b0bd955",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "04ab1ab4e987a1f06d558ba9f61cdca0ec36f03e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8096cec4_14abc701",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-17T00:57:01Z",
       "side": 1,
       "message": "1. Add PMIC shutdown API\n2. Add PMIC low power settings",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "04ab1ab4e987a1f06d558ba9f61cdca0ec36f03e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b303095_958400e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8096cec4_14abc701",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b5f2b0_9654d53f",
+        "filename": "plat/mediatek/drivers/pmic/mt6363/registers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4003c332_27487c15",
+      "revId": "04ab1ab4e987a1f06d558ba9f61cdca0ec36f03e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e740ba1_7c7f6f41",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-01-17T00:57:01Z",
       "side": 1,
       "message": "single line ?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "04ab1ab4e987a1f06d558ba9f61cdca0ec36f03e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b88c843_5b549908",
+        "filename": "plat/mediatek/drivers/pmic/pmic_psc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e740ba1_7c7f6f41",
       "range": {
         "startLine": 29,
         "startChar": 1,
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51735fbd_09d52127",
+        "filename": "plat/mediatek/include/drivers/pmic/pmic_set_lowpower.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "362e7245_1fad5c59",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 10
+      },
+      "revId": "04ab1ab4e987a1f06d558ba9f61cdca0ec36f03e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e57f46e_2281cf2e",
@@ -133,6 +247,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9595c33b_54e26f2d",
+        "filename": "plat/mediatek/include/drivers/pmic/pmic_set_lowpower.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e57f46e_2281cf2e",
+      "range": {
+        "startLine": 113,
+        "startChar": 15,
+        "endLine": 113,
+        "endChar": 20
+      },
+      "revId": "04ab1ab4e987a1f06d558ba9f61cdca0ec36f03e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fc1651_2a6fb66d",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-01-17T00:57:01Z",
       "side": 1,
       "message": "(_mode)",
+      "range": {
+        "startLine": 118,
+        "startChar": 10,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "04ab1ab4e987a1f06d558ba9f61cdca0ec36f03e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a839b7a0_bcdfab36",
+        "filename": "plat/mediatek/include/drivers/pmic/pmic_set_lowpower.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-17T03:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89fc1651_2a6fb66d",
       "range": {
         "startLine": 118,
         "startChar": 10,
