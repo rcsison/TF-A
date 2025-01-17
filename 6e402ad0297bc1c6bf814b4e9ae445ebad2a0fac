@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b21b014_9824ae1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-01-17T16:52:46Z",
+      "side": 1,
+      "message": "Lower-case \"add\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e89a4699_6df6bf27",
@@ -14,6 +37,52 @@
       "writtenOn": "2024-12-27T16:30:43Z",
       "side": 1,
       "message": "This is RFC.\n\nNot sure how to have single tfa scmi clock protocol version which support both u-boot and linux, u-boot supports \u003c2.0 clock protocol and linux \u003e2.1\n\nIn this RFC I have commented the code, which actually confirm the size of structure to verify the protocol version used.\n\n2.1 version also have oem_config_value which causes size mis match of structure",
+      "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97b9004_ed20411d",
+        "filename": "drivers/scmi-msg/clock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-01-17T16:52:46Z",
+      "side": 1,
+      "message": "Which version of the SCMI spec is this from? In v3.1 I am seeing 0x20000, and in v3.2 0x30000 - I can\u0027t find a version of the spec which uses 0x20001",
+      "range": {
+        "startLine": 14,
+        "startChar": 36,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a3022f_1f4cc641",
+        "filename": "drivers/scmi-msg/clock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-01-17T16:52:46Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be necessary to disable this - platforms which support \u003c2.1 should be able to handle this fine, they would just read only the first two fields. Is U-Boot having issues with this?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 3
+      },
       "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
