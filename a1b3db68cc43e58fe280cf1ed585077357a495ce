@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb1d4e2_1b88fbb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T16:34:15Z",
+      "side": 1,
+      "message": "feat(rme): supply GPT l1_bitlock memory separately",
+      "revId": "a1b3db68cc43e58fe280cf1ed585077357a495ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72d0bff_0f9e3cc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T16:34:15Z",
+      "side": 1,
+      "message": "add some description about GPT lib changes. \n\nThe plaform specific changes can be described after that.",
+      "revId": "a1b3db68cc43e58fe280cf1ed585077357a495ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79f0c23_f07e91d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T16:34:15Z",
+      "side": 1,
+      "message": "There are 2 changes coupled together. One is GPT bit lock allocation and other is mapping PCIe space. The  patch would need to e broken up to make it clear.",
+      "revId": "a1b3db68cc43e58fe280cf1ed585077357a495ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b657db2_210ed91d",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T16:34:15Z",
+      "side": 1,
+      "message": "These should not be in Arm_def but in fvp_def.h\n\nAlso, aren\u0027t these values populated in DTB ?",
+      "revId": "a1b3db68cc43e58fe280cf1ed585077357a495ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99f8d01_9702d1b6",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-17T16:34:15Z",
+      "side": 1,
+      "message": "ARM_MAP_GPT_SRAM_REGION",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 20
+      },
+      "revId": "a1b3db68cc43e58fe280cf1ed585077357a495ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
