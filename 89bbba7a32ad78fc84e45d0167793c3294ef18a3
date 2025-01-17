@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a078ff_ee9dd945",
+        "filename": "plat/xilinx/versal_net/plat_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-17T06:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c7c878_2a27ad1c",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "89bbba7a32ad78fc84e45d0167793c3294ef18a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b59d2aa_866e03f9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-15T06:49:47Z",
       "side": 1,
       "message": "same as above",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "89bbba7a32ad78fc84e45d0167793c3294ef18a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f206398_5dc410ea",
+        "filename": "plat/xilinx/versal_net/plat_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-17T06:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b59d2aa_866e03f9",
       "range": {
         "startLine": 61,
         "startChar": 2,
