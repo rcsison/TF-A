@@ -16,6 +16,24 @@
       "message": "Does it depend on any patch chain ?",
       "revId": "3296e00d5cc3654dc30a09c686ae9dc1769643f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c8bc21_69564b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001050
+      },
+      "writtenOn": "2025-01-17T06:55:27Z",
+      "side": 1,
+      "message": "It depends on the smpu patch, which has been merged previously.\nSo I think it is fine to trigger CI for this patch 😊.",
+      "parentUuid": "8b1bed53_d96cb9f4",
+      "revId": "3296e00d5cc3654dc30a09c686ae9dc1769643f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
