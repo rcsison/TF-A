@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2459428_e683618c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-17T04:40:48Z",
+      "side": 1,
+      "message": "remove `-` and fit 72 characters per line if possible.\nApply this comment to all patches",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "517fbc80982463a990d1f9fbddfc214edac45478",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bcec4578_2d7b15a4",
