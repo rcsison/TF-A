@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c86d30_b7ddb897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-18T00:07:27Z",
+      "side": 1,
+      "message": "1. Please rebase this chain to latest ToT.\n2. Fix the static check failures\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/12479/",
+      "revId": "5cf029ef29fbd026e9e7fdf09bcde0c4a57583b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
