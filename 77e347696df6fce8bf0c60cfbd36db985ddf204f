@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649cf6a8_3874a113",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-18T01:42:46Z",
+      "side": 1,
+      "message": "Please fix the static check failures\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/12489/",
+      "revId": "77e347696df6fce8bf0c60cfbd36db985ddf204f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
