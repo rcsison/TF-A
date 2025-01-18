@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762b2ffb_bc909d82",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-18T00:30:55Z",
+      "side": 1,
+      "message": "why ?",
+      "range": {
+        "startLine": 449,
+        "startChar": 18,
+        "endLine": 449,
+        "endChar": 26
+      },
+      "revId": "bd8ab81dfec5dbbe80bca347d60ffdc66d71eabc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e6fea7_3eeced97",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-18T00:30:55Z",
+      "side": 1,
+      "message": "why ?",
+      "range": {
+        "startLine": 452,
+        "startChar": 29,
+        "endLine": 452,
+        "endChar": 37
+      },
+      "revId": "bd8ab81dfec5dbbe80bca347d60ffdc66d71eabc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef32484_8da15f11",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-18T00:30:55Z",
+      "side": 1,
+      "message": "why ?",
+      "range": {
+        "startLine": 455,
+        "startChar": 30,
+        "endLine": 455,
+        "endChar": 38
+      },
+      "revId": "bd8ab81dfec5dbbe80bca347d60ffdc66d71eabc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

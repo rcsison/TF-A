@@ -802,6 +802,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c432d78_9a9f5497",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-18T00:30:55Z",
+      "side": 1,
+      "message": "No, you don\u0027t. MTK code uses a lot of `#if #ifdef` defines. Please at add the comments to nested `#if, #ifdef #endif` sections.",
+      "parentUuid": "1003536e_aaa0aa4a",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 6
+      },
+      "revId": "b24766e8912f28b26238abbfdd7378c7961e67db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74f96431_d9966df0",
         "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
         "patchSetId": 20
