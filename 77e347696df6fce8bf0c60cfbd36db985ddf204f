@@ -16,6 +16,24 @@
       "message": "Please fix the static check failures\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/12489/",
       "revId": "77e347696df6fce8bf0c60cfbd36db985ddf204f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3224aba_2626b5ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-18T01:43:18Z",
+      "side": 1,
+      "message": "leave this comment open",
+      "parentUuid": "649cf6a8_3874a113",
+      "revId": "77e347696df6fce8bf0c60cfbd36db985ddf204f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
