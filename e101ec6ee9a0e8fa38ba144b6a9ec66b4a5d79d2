@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58d7b87_4cbcf240",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-18T14:43:10Z",
+      "side": 1,
+      "message": "rebase SPMI and PMIC patch if they are in the same chain.",
+      "revId": "e101ec6ee9a0e8fa38ba144b6a9ec66b4a5d79d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
