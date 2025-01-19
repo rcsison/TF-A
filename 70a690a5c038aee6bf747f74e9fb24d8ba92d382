@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "514fcf5c_4cefd903",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb3ac898_06e15543",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95961958_398c1c82",
@@ -70,6 +94,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1e04b5_1b04b090",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3574d9cf_e44aa0a2",
+      "range": {
+        "startLine": 116,
+        "startChar": 38,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd51dc48_69612caa",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95961958_398c1c82",
+      "range": {
+        "startLine": 116,
+        "startChar": 48,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e8be4f3_fcf9e76e",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-15T16:28:06Z",
       "side": 1,
       "message": "what is this ?",
+      "range": {
+        "startLine": 171,
+        "startChar": 15,
+        "endLine": 171,
+        "endChar": 20
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aadebfa_603291ed",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "A 32-bit unsigned integer value used to store the wake-up status of CPUs",
+      "parentUuid": "8e8be4f3_fcf9e76e",
       "range": {
         "startLine": 171,
         "startChar": 15,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "296e6119_9b2f474f",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "637035a7_e1e2c662",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 6
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc06d5b_551f41e2",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-01-15T16:28:06Z",
       "side": 1,
       "message": "BIT(0)",
+      "range": {
+        "startLine": 186,
+        "startChar": 35,
+        "endLine": 186,
+        "endChar": 42
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f319bf16_5426a929",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fc06d5b_551f41e2",
       "range": {
         "startLine": 186,
         "startChar": 35,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd7339f_5db9136d",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c17d80b4_81772dd6",
+      "range": {
+        "startLine": 283,
+        "startChar": 43,
+        "endLine": 283,
+        "endChar": 44
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcccc506_1f53a849",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-01-15T16:28:06Z",
       "side": 1,
       "message": "()",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 9
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3951d7_b3ce65ff",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcccc506_1f53a849",
       "range": {
         "startLine": 293,
         "startChar": 3,
@@ -208,6 +400,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e348a6b_fae7f19c",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295e183e_7d0d5772",
+      "range": {
+        "startLine": 296,
+        "startChar": 45,
+        "endLine": 296,
+        "endChar": 50
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0acbea1_aaaa28b9",
@@ -221,6 +437,30 @@
       "writtenOn": "2025-01-15T16:28:06Z",
       "side": 1,
       "message": "(aff)",
+      "range": {
+        "startLine": 316,
+        "startChar": 37,
+        "endLine": 316,
+        "endChar": 40
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fe5b7b_fa0c3d2b",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0acbea1_aaaa28b9",
       "range": {
         "startLine": 316,
         "startChar": 37,
@@ -254,6 +494,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa65202_c41cb035",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a0a10f_173387d6",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 9
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8f78ce_c4ee93ad",
@@ -267,6 +531,30 @@
       "writtenOn": "2025-01-15T16:28:06Z",
       "side": 1,
       "message": "()",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 8
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51925ddb_1f9cced3",
+        "filename": "plat/mediatek/include/lib/pm/mtk_pm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8f78ce_c4ee93ad",
       "range": {
         "startLine": 323,
         "startChar": 2,
@@ -300,6 +588,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df22430_0d40db32",
+        "filename": "plat/mediatek/mt8196/include/platform_def.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a102ee7f_65be3196",
+      "range": {
+        "startLine": 188,
+        "startChar": 77,
+        "endLine": 188,
+        "endChar": 80
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55408175_7a868370",
@@ -313,6 +625,30 @@
       "writtenOn": "2025-01-15T16:28:06Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 232,
+        "startChar": 36,
+        "endLine": 232,
+        "endChar": 37
+      },
+      "revId": "70a690a5c038aee6bf747f74e9fb24d8ba92d382",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bddbea_20bca7af",
+        "filename": "plat/mediatek/mt8196/include/platform_def.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-19T15:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55408175_7a868370",
       "range": {
         "startLine": 232,
         "startChar": 36,
