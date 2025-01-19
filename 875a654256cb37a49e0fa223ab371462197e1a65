@@ -33,6 +33,23 @@
       "message": "Is it depending on other patch ?",
       "revId": "875a654256cb37a49e0fa223ab371462197e1a65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6448737_aa880aeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-19T08:03:42Z",
+      "side": 1,
+      "message": "Please rebase this patch once depended patch is ready.",
+      "revId": "875a654256cb37a49e0fa223ab371462197e1a65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
