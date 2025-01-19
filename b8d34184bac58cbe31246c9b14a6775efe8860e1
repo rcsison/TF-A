@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ec52fb_c64ead28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-19T08:11:33Z",
+      "side": 1,
+      "message": "The signed-off is wrong.",
+      "range": {
+        "startLine": 13,
+        "startChar": 15,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "b8d34184bac58cbe31246c9b14a6775efe8860e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c65351c_a21e51ac",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm_vcorefs.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-19T08:11:33Z",
+      "side": 1,
+      "message": "```\n#include \u003cstddef.h\u003e\n#include \u003cstdio.h\u003e\n#include \u003cstring.h\u003e\n\n#include \u003cdrivers/spmi_api.h\u003e\n#include \u003cmt_plat_spm_setting.h\u003e\n#include \u003cpmic_wrap/inc/mt_spm_pmic_wrap.h\u003e\n\n#include \u003ccommon/debug.h\u003e\n#include \u003clib/mmio.h\u003e\n#include \u003cplat/common/platform.h\u003e\n#include \u003cplatform_def.h\u003e\n\n#include \u003clib/pm/mtk_pm.h\u003e\n#include \u003cmt_spm.h\u003e\n#include \u003cmt_spm_internal.h\u003e\n#include \u003cmt_spm_reg.h\u003e\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "b8d34184bac58cbe31246c9b14a6775efe8860e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7508984f_30b6d559",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_vcore_dvfsrc_plat.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-19T08:11:33Z",
+      "side": 1,
+      "message": "#include \u003cerrno.h\u003e\n\n\t#include \u003cdrivers/spmi/spmi_common.h\u003e\n\t#include \u003cdrivers/spmi_api.h\u003e\n\t#include \u003cmt_plat_spm_setting.h\u003e\n\t#include \u003cpmic_wrap/inc/mt_spm_pmic_wrap.h\u003e\n\n\t#include \u003ccommon/debug.h\u003e\n\t#include \u003cdrivers/delay_timer.h\u003e\n\t#include \u003clib/mmio.h\u003e\n\n\t#include \u003cdrivers/dbgtop.h\u003e\n\t#include \u003cdrivers/dramc.h\u003e\n\t#include \u003cdrivers/sramrc.h\u003e\n\t#include \u003clib/mtk_init/mtk_init.h\u003e\n\t#include \u003cmt_spm.h\u003e\n\t#include \u003cmt_spm_reg.h\u003e\n\t#include \u003cmt_spm_vcorefs.h\u003e\n\t#include \u003cmt_spm_vcorefs_common.h\u003e\n\t#include \u003cmt_spm_vcorefs_ext.h\u003e\n\t#include \u003cmt_spm_vcorefs_reg.h\u003e\n\t#include \u003cmt_vcore_dvfsrc_plat_def.h\u003e\n\t#include \u003cmtk_mmap_pool.h\u003e\n\t#include \u003cmtk_sip_svc.h\u003e\n\t#include \u003csleep_def.h\u003e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "b8d34184bac58cbe31246c9b14a6775efe8860e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7ade4e_6aa75467",
+        "filename": "plat/mediatek/include/drivers/spm/mt_spm_vcorefs_api.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-19T08:11:33Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b8d34184bac58cbe31246c9b14a6775efe8860e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
