@@ -141,6 +141,24 @@
       "parentUuid": "c0219ea7_d38fdd2b",
       "revId": "0999ac0f7c1ed401329e1273514f8ed84a8e907f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f6ccd4_ff3d5c5e",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-20T13:58:31Z",
+      "side": 1,
+      "message": "PLAT is set to \"linux-x86_64\" when building the doc. If we don\u0027t want to modify the ci-scripts (and maybe other ones), the better is to come back to version 2 of the patch. This v3 was mainly for debug.",
+      "parentUuid": "45a9c06a_0d044b49",
+      "revId": "0999ac0f7c1ed401329e1273514f8ed84a8e907f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
