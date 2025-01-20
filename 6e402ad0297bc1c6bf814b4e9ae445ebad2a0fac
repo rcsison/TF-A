@@ -43,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e3bea74_b7332b06",
+        "filename": "drivers/scmi-msg/clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1001528
+      },
+      "writtenOn": "2025-01-20T10:35:24Z",
+      "side": 1,
+      "message": "I am really involved only in SCMI/client development, so take the following comments of mine with a grain of salt.\n\nI see 2 problems here on this server-side v3.2 support.\n\nFirst of all, on one side you are ideally adding support for v3.2 (0x30000) Clock protocol operations related to Clocks parents, and so you are advertising the new protocol version, BUT the clients (like Linux) can decide to use ANY v3.2(0x30000) new feature: as a consequence you are also correctly introducing a check against the new expected in-message size.\nANYWAY, on the other side you are NOT considering at all the possibility that a client, seeing you support 0x30000, had asked also some OEM extended config type related stuff...basically here you just ignore any OEM extended type requests: the requesting client will be just silently ignored in this regards, since you return success anyway, even though it had set attibutes[23:16] !\u003d 0 in its request.\n\nThe other issue instead, as you hinted, is related to the possibility of having to talk with different clients using different, older, versions of the protocol, while the server seems to be structured to support only the latest/newest protocol version AND many times in general protocols-backward compatibility is NOT assured.\nAFAIK, also the SCP/SCMI reference server is structured to support only one version at the moment. The additional issue in this context is that, in the SCMI client/server model, the agents/client DO know what version the server support and so they(clients) can decide to use an older version if in use by the server, BUT the server, till v3.2 at least, could NOT know what version the clients are speaking, so the server just assumes that any active client is speaking the version that the server have advertised.\n\nI think that NEGOTIATE_PROTOCOL_VERSION optional command, introduced in v3.2, is an attempt to address these issues: a client NOT supporting the newest version advertised by the server could try to negotiate an older version to be used for its own communication, while agents could keep on speaking the newest versions: this probably would solve your scenario in which one client speaks v3.2 and another v3.1 only; BUT, it seems to me, that all such support is missing as of now in this server, so maybe the immediate solution can only be an hack to support multiple command sizes and flavours....BUT I am NOT an SCMI developer nor maintainer on this server-side of the SCMI world...so definitely better to check with some TF-A proper reviewer :D",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 48
+      },
+      "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b270a616_a6a899f7",
+        "filename": "drivers/scmi-msg/clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1001528
+      },
+      "writtenOn": "2025-01-20T10:35:24Z",
+      "side": 1,
+      "message": "As I commented elsewhere, this reply definition is out of spec from the payload point of view: the client speaking v3.2 and issuing a CLOCK_CONFIG_GET could ask for an Extended Config Type in flags[7:0] BUT here you are just silently ignoring them. Since the command is mandatory I think that you should at least parse flags in the request and send back an error if Bits[7:0] !\u003d 0 IF the specific HW platform does NOT support OEM types, BUT in any case a successful reply MUST carry anyway a zeroed extended_config_val in any case by the spec: the client will expect that field to be present.",
+      "range": {
+        "startLine": 423,
+        "startChar": 8,
+        "endLine": 423,
+        "endChar": 33
+      },
+      "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f97b9004_ed20411d",
         "filename": "drivers/scmi-msg/clock.h",
         "patchSetId": 1
@@ -54,6 +100,29 @@
       "writtenOn": "2025-01-17T16:52:46Z",
       "side": 1,
       "message": "Which version of the SCMI spec is this from? In v3.1 I am seeing 0x20000, and in v3.2 0x30000 - I can\u0027t find a version of the spec which uses 0x20001",
+      "range": {
+        "startLine": 14,
+        "startChar": 36,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ce7f33_e8ba9935",
+        "filename": "drivers/scmi-msg/clock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001528
+      },
+      "writtenOn": "2025-01-20T10:35:24Z",
+      "side": 1,
+      "message": "As mentioned already by Chris, this version is non-existent: v3.2 had a number of BETAs version and this 0x20001 was indeed the new Clock protocol version as defined in v3.2-BETA2, then it was finalized to 0x30000 in BETA3 and for the final release.",
       "range": {
         "startLine": 14,
         "startChar": 36,
@@ -82,6 +151,29 @@
         "startChar": 0,
         "endLine": 112,
         "endChar": 3
+      },
+      "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abb39b1_2a273b75",
+        "filename": "drivers/scmi-msg/clock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001528
+      },
+      "writtenOn": "2025-01-20T10:35:24Z",
+      "side": 1,
+      "message": "This P2A message definition is out-of spec, since the extended_config_val field is NOT optional: the spec said that CAN be IGNORED, depending on attributes Bits[7:0], BUT this means that the client will EXPECT the additional, possibly zeroed, field \u0027extended_config_val\u0027 to be present in the reply payload. IOW you cannot support Clock version 0x30000 ONLY regarding PARENTS related stuff and ignore other features, if specified as mandatory.",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 32
       },
       "revId": "6e402ad0297bc1c6bf814b4e9ae445ebad2a0fac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
