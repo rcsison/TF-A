@@ -33,6 +33,24 @@
       "message": "FYI folks: We aren\u0027t able to verify the A5DS platform because it\u0027s EOL. We have plans to remove it from TF-A. Cheers.",
       "revId": "c32737033cf2b0ae9649a08273c07b739d368818",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872fd067_834e8f16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-20T11:52:10Z",
+      "side": 1,
+      "message": "I would post a patch for deprecation of this platform.",
+      "parentUuid": "0f9ae5c5_3e7405e3",
+      "revId": "c32737033cf2b0ae9649a08273c07b739d368818",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
