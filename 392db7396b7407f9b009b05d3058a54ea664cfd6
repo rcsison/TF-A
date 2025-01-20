@@ -22,6 +22,30 @@
       },
       "revId": "392db7396b7407f9b009b05d3058a54ea664cfd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6269ef_ba156ecf",
+        "filename": "plat/mediatek/drivers/spmi/pmif_common.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-20T03:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b1f3050_202a71ac",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "392db7396b7407f9b009b05d3058a54ea664cfd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
