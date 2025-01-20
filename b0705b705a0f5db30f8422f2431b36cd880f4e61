@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975387bf_96e375f9",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-20T00:06:19Z",
+      "side": 1,
+      "message": "align with `\"[`",
+      "range": {
+        "startLine": 446,
+        "startChar": 5,
+        "endLine": 446,
+        "endChar": 13
+      },
+      "revId": "b0705b705a0f5db30f8422f2431b36cd880f4e61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
