@@ -16,6 +16,24 @@
       "message": "this is only for gelas right? If so, it should live in gelas\u0027 header. But our cores tend to (always?) share register encodings, is there no arm-generic place to put these (maybe a CSS header?)?",
       "revId": "a43a9bcb2e86acc766d3bab331d7f33adee9950d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d088b812_17e50c02",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1001337
+      },
+      "writtenOn": "2025-01-20T18:42:39Z",
+      "side": 1,
+      "message": "There is a scope for clean-up in existing code as well, based on the tf-a source code, it seems like this register\u0027s encoding is same across CPU types, so all existing cpu specific macro can be converted to common definition and can be put somewhere, may be in include/arch/aarch64/arch.h, however as this register is implementation defined, individual bits definition will be needed to be put into CPU specific header。",
+      "parentUuid": "0921b8db_9ebc4ea6",
+      "revId": "a43a9bcb2e86acc766d3bab331d7f33adee9950d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
