@@ -16,6 +16,24 @@
       "message": "https://ci.trustedfirmware.org/job/tf-a-static-checks/12495/\n\n```\n  CHECKING STYLE\n\n[*] Checking style of \u0027226b460d9cd7de54099433a080b9734c64a77fa4\u0027\n\nplat/mediatek/drivers/spmi/pmif_common.c:46: WARNING: line length of 118 exceeds 100 columns\n+#define PMIF_RW_CMD_SET(opc, rw, sid, bc, addr) (((opc) \u003c\u003c 30) | ((rw) \u003c\u003c 29) | ((sid) \u003c\u003c 24) | ((bc) \u003c\u003c 16) | (addr))\n\nplat/mediatek/drivers/spmi/spmi_common.c:143: WARNING: line length of 104 exceeds 100 columns\n+\t\tif (platform_spmi_dev[i].slvid \u003e\u003d SPMI_MAX_SLAVE_ID || platform_spmi_dev[i].slvid \u003c 0) {\n\nplat/mediatek/drivers/spmi/spmi_common.c:162: WARNING: line length of 107 exceeds 100 columns\n+\tuintptr_t spmi_grp_id_en_addr \u003d (uintptr_t)(arb-\u003espmimst_base + arb-\u003espmimst_regs[SPMI_GRP_ID_EN]);\n\nplat/mediatek/drivers/spmi/spmi_common.c:163: WARNING: line length of 109 exceeds 100 columns\n+\tuintptr_t spmi_op_st_ctrl_addr \u003d (uintptr_t)(arb-\u003espmimst_base + arb-\u003espmimst_regs[SPMI_OP_ST_CTRL]);\n\nplat/mediatek/drivers/spmi/spmi_common.c:164: WARNING: line length of 107 exceeds 100 columns\n+\tuintptr_t spmi_op_st_sta_addr \u003d (uintptr_t)(arb-\u003espmimst_base + arb-\u003espmimst_regs[SPMI_OP_ST_STA]);\n```",
       "revId": "226b460d9cd7de54099433a080b9734c64a77fa4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66427e9e_e3f0bf0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001516
+      },
+      "writtenOn": "2025-01-20T03:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c880d0e_4096688c",
+      "revId": "226b460d9cd7de54099433a080b9734c64a77fa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
