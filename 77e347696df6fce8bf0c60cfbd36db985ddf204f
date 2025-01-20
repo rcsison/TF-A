@@ -51,6 +51,24 @@
       "message": "Is this chain ready for review ? Please also resolve static check failures.",
       "revId": "77e347696df6fce8bf0c60cfbd36db985ddf204f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a46e26d_208c8923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-20T01:02:57Z",
+      "side": 1,
+      "message": "Please take a look at latest CI failures.\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/12494/",
+      "parentUuid": "b3224aba_2626b5ce",
+      "revId": "77e347696df6fce8bf0c60cfbd36db985ddf204f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
