@@ -16,6 +16,24 @@
       "message": "Hi @Madhukar,\n\nThe CI jobs fail with a strange error, which is odd because it seems like an internal CI issue:\n```bash\n22:36:49 + /home/buildslave/workspace/tf-a-ci-gateway/tf-a-ci-scripts/script/gen_test_report.py --job tf-a-builder --build-job tf-a-builder --meta-data clone.data --meta-data override.data --meta-data inject.data --meta-data html:coverity.data\n22:36:50 Traceback (most recent call last):\n22:36:50   File \"/home/buildslave/workspace/tf-a-ci-gateway/tf-a-ci-scripts/script/gen_test_report.py\", line 512, in \u003cmodule\u003e\n22:36:50     main(fd)\n22:36:50   File \"/home/buildslave/workspace/tf-a-ci-gateway/tf-a-ci-scripts/script/gen_test_report.py\", line 446, in main\n22:36:50     build_number \u003d child_build_numbers[i]\n22:36:50 IndexError: list index out of range\n```\n\nCould you please give a clue where to look in order to fix it in case I can address it?\n\nRegards,\nGhennadi",
       "revId": "5a0b78fb008f7a6de5f54ee62b27c6f09530ddaa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a7f2b6_f4ffe97c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-20T21:35:51Z",
+      "side": 1,
+      "message": "Hi Ghennadi,\nI suspect it could be due to an intermittent infrastructure issue with OpenCI environment. I believe the CI failure is not related to this patch. If necessary, I will provide the Verified+1 vote manually.",
+      "parentUuid": "5e01e36f_37df0b6f",
+      "revId": "5a0b78fb008f7a6de5f54ee62b27c6f09530ddaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
