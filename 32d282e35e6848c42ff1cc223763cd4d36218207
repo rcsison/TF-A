@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacf2ad9_688164cf",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-20T11:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44cfc794_f6186edc",
+      "range": {
+        "startLine": 529,
+        "startChar": 12,
+        "endLine": 529,
+        "endChar": 38
+      },
+      "revId": "32d282e35e6848c42ff1cc223763cd4d36218207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "085f0973_6f99821e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-15T16:32:27Z",
       "side": 1,
       "message": "why ? can we add this in the .c file ?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "32d282e35e6848c42ff1cc223763cd4d36218207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c33dca0_a67d8be5",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm_cpc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-20T11:33:48Z",
+      "side": 1,
+      "message": "The actual power on/off actions are in MCUPM, provided in the form of mcupm.bin.",
+      "parentUuid": "085f0973_6f99821e",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94db075_f499a0bf",
+        "filename": "plat/mediatek/lib/pm/armv9_0/pwr_ctrl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-20T11:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41a070c_836da76b",
+      "range": {
+        "startLine": 514,
+        "startChar": 7,
+        "endLine": 514,
+        "endChar": 32
+      },
+      "revId": "32d282e35e6848c42ff1cc223763cd4d36218207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd6ac06_8b8c4fe8",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-15T16:32:27Z",
       "side": 1,
       "message": "Please send a separate patch for coding style",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "32d282e35e6848c42ff1cc223763cd4d36218207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86134782_c2620b3d",
+        "filename": "plat/mediatek/lib/pm/mtk_pm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-01-20T11:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd6ac06_8b8c4fe8",
       "range": {
         "startLine": 35,
         "startChar": 0,
