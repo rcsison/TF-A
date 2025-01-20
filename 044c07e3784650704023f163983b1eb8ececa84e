@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1f29188_6fc936a6",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-20T18:58:16Z",
+      "side": 1,
+      "message": "This code changed from a base + index addressing mode to address post-increment introducing this issue:\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/tags/v2.11.0/lib/el3_runtime/aarch64/context.S#83\n\nAnd I believe Boyan\u0027s suggestion is fine.",
+      "parentUuid": "0656e692_99e6bd4b",
+      "revId": "044c07e3784650704023f163983b1eb8ececa84e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46152d4c_74b1d61a",
         "filename": "lib/el3_runtime/aarch64/context.S",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2025-01-20T17:15:39Z",
       "side": 1,
       "message": "Interestingly x9 is used as scratch register in fpregs_state_* functions, considering fpregs_context_* are called from C functions we can use x0 , x1 only \nDo what Boyan suggested and then call fpregs_state_save x0",
+      "range": {
+        "startLine": 98,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "044c07e3784650704023f163983b1eb8ececa84e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161547f0_4c66f272",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-20T18:58:16Z",
+      "side": 1,
+      "message": "just curious, is it really an issue? afair by aapcs64 the callee is free to use x0-x18?\n\nanyways, yes you could use as x1 scratch reg, I guess this came with x9 as essentially being a copy from line 248.",
+      "parentUuid": "46152d4c_74b1d61a",
       "range": {
         "startLine": 98,
         "startChar": 23,
