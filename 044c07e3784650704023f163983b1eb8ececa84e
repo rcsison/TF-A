@@ -33,6 +33,29 @@
       "message": "wouldn\u0027t it be a bit better to copy x0 into x1 at the start and then pass x1 to fpregs_state_save/restore? This feels a bit finicky especially with the unlabelled constants",
       "revId": "044c07e3784650704023f163983b1eb8ececa84e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46152d4c_74b1d61a",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-20T17:15:39Z",
+      "side": 1,
+      "message": "Interestingly x9 is used as scratch register in fpregs_state_* functions, considering fpregs_context_* are called from C functions we can use x0 , x1 only \nDo what Boyan suggested and then call fpregs_state_save x0",
+      "range": {
+        "startLine": 98,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "044c07e3784650704023f163983b1eb8ececa84e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
