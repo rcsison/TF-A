@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8899e1_457c92c1",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-21T14:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54204344_d40d5cca",
+      "revId": "116bda99bb0a0f019e3fd24396bf9c468451862d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "250020db_28a63bd9",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "I\u0027ve had a look, and this is a bit annoying. It would need figuring out how to handle the context saving for each dispatcher without introducing even more overhead. That overlaps quite a bit with the context refactor I mentioned in the other comment, so I would like to tackle them together.\n\nI\u0027ve tested this in a NS only config and with SPM\u003dspmd and I\u0027m confident this will work there. So would you be okay to merge this as-is and wait for the context refactoring to tackle this? In the meantime, could you carry the diff you posted in your downstream? I feel like it\u0027s the best solution to merge most of this now, but not write a lot of suspicous code.",
       "parentUuid": "109546d5_dac92fbf",
+      "revId": "116bda99bb0a0f019e3fd24396bf9c468451862d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478ea81a_592f66d4",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-21T14:45:42Z",
+      "side": 1,
+      "message": "I\u0027ve added an EL1 context save/restore. I\u0027m really not a fan of this piece of code and I don\u0027t expect it to be performant, but it should work until we get around to tidying it up.",
+      "parentUuid": "df49e6b8_5825911d",
       "revId": "116bda99bb0a0f019e3fd24396bf9c468451862d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
