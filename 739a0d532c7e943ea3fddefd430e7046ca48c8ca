@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a34ad7_0b8dfb2a",
+        "filename": "drivers/gpio/gpio_spi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-21T17:02:58Z",
+      "side": 1,
+      "message": "Apologies if I\u0027m missing something obvious here but is this a typo?",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "739a0d532c7e943ea3fddefd430e7046ca48c8ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
