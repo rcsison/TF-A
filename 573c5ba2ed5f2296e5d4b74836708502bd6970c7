@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15cdcb0d_f0dc002e",
+        "filename": "services/std_svc/std_svc_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-21T07:51:54Z",
+      "side": 1,
+      "message": "could you rename the function\u0027s parameters instead please? Something like x1_arg and keep x1 as-is. This thrashes the diff below and would be nice to avoid",
+      "revId": "573c5ba2ed5f2296e5d4b74836708502bd6970c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
