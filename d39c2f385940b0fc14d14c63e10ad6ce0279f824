@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4eee44_4302f04b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-21T18:04:09Z",
+      "side": 1,
+      "message": "Based on - https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l1/8481/ \n\nRendered doc is in here - https://ci-builds.trustedfirmware.org/static-files/ooXpm436Ekjeq8XPR7AnPo1kBV6JxXQYCIJvQH3PyVkxNzM3NDgyNTk3OTMyOjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci80Nzc4NjM2L2FydGlmYWN0/artefacts/debug/build/html/about/lts.html",
+      "revId": "d39c2f385940b0fc14d14c63e10ad6ce0279f824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
