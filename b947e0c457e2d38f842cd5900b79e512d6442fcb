@@ -16,6 +16,24 @@
       "message": "This chapter (or part of it) may go to the new patch commit message",
       "revId": "b947e0c457e2d38f842cd5900b79e512d6442fcb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f18d8a_949ea9a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-21T14:45:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93a06d1_bc5638dd",
+      "revId": "b947e0c457e2d38f842cd5900b79e512d6442fcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
