@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2986e42_087cc0e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-21T22:16:47Z",
+      "side": 1,
+      "message": "I had accidentally reverted some changes. Patchset 16 restores this commit to the state at patchset 13 which was the last patch updated by author Joao with actual changes to the content.",
+      "revId": "0c624e2f0c42f0c9079c3998e1d4a0ff414c6425",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
