@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8741ead_6a46b4b3",
+        "filename": "plat/xilinx/zynqmp/aarch64/zynqmp_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-21T09:53:53Z",
+      "side": 1,
+      "message": "You will need the cntfrq_el0 to be set properly before using `generic_delay_timer_init()`. So I think you\u0027ll have to move lines 398 to 402 to plat/xilinx/zynqmp/bl31_zynqmp_setup.c",
+      "revId": "d222343a9b0251fbeb240708ddc7c2544140e72d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
