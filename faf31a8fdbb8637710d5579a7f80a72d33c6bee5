@@ -22,6 +22,30 @@
       },
       "revId": "faf31a8fdbb8637710d5579a7f80a72d33c6bee5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8019016d_12c8ee3e",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-21T14:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b649729_d9343ec3",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "revId": "faf31a8fdbb8637710d5579a7f80a72d33c6bee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
