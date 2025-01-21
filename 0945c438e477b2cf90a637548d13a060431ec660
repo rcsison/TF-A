@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68605e08_571f55fb",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-21T01:51:19Z",
+      "side": 1,
+      "message": "```\n06:43:26 plat/mediatek/drivers/spm/mt8196/mt_spm.c:162:17: error: \u0027is_spmfw_running\u0027 defined but not used [-Werror\u003dunused-function]\n06:43:26   162 | static uint32_t is_spmfw_running(void)\n06:43:26       |                 ^~~~~~~~~~~~~~~~\n06:43:26 cc1: all warnings being treated as errors\n```\nhttps://ci.trustedfirmware.org/job/tf-a-builder/4772882/console",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 1
+      },
+      "revId": "0945c438e477b2cf90a637548d13a060431ec660",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
