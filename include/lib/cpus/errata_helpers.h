@@ -24,7 +24,11 @@ static inline bool errata_a75_764081_applies(void)
 unsigned int check_if_affected_core(void);
 #endif
 
-#if ERRATA_A710_3701772
+#define ERRATA_ICH_VMCR_EL2               \
+              (ERRATA_A710_3701772 ||     \
+              ERRATA_A715_3699560)
+
+#if ERRATA_ICH_VMCR_EL2
 bool errata_ich_vmcr_el2_applies(void);
 #else
 static inline bool errata_ich_vmcr_el2_applies(void)
