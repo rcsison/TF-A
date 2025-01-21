@@ -141,6 +141,24 @@
       "parentUuid": "5f667247_a9dcd103",
       "revId": "7df2b06a624158a38ad9ee6639fab7241a75c947",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631c348f_d96bfe8e",
+        "filename": "lib/psci/aarch64/psci_helpers.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-21T12:59:59Z",
+      "side": 1,
+      "message": "Sorry if I wasn\u0027t clear in my previous message, but my idea of the split was:\n`feat(cpus): add sysreg_bit_toggle` for all the changes in include/lib/cpus/aarch64/cpu_macros.S, lib/cpus/aarch64/cortex_a710.S, lib/cpus/aarch64/cortex_x3.S and lib/cpus/aarch64/neoverse_n2.S. And this current patch just for lib/psci/aarch64/psci_helpers.S change, and with `(psci)` scope. But maybe there is something I don\u0027t see that prevents such a split?",
+      "parentUuid": "0f25da7f_7774e2b5",
+      "revId": "7df2b06a624158a38ad9ee6639fab7241a75c947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
