@@ -42,3 +42,25 @@ bool errata_a75_764081_applies(void)
 	return false;
 }
 #endif /* ERRATA_A75_764081 */
+
+#if ERRATA_A710_3701772
+bool errata_ich_vmcr_el2_applies(void)
+{
+	uint32_t midr_val = read_midr();
+	long rev_var  = cpu_get_rev_var();
+	bool ret = false;
+
+	switch (EXTRACT_PARTNUM(midr_val))
+	{
+	case EXTRACT_PARTNUM(CORTEX_A710_MIDR):
+		if (check_erratum_cortex_a710_3701772(rev_var) == ERRATA_APPLIES)
+			ret = true;
+		break;
+
+	default:
+		break;
+	}
+
+       return ret;
+}
+#endif /* ERRATA_A710_3701772 */

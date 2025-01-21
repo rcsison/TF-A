@@ -24,5 +24,16 @@ static inline bool errata_a75_764081_applies(void)
 unsigned int check_if_affected_core(void);
 #endif
 
+#if ERRATA_A710_3701772
+bool errata_ich_vmcr_el2_applies(void);
+#else
+static inline bool errata_ich_vmcr_el2_applies(void)
+{
+       return false;
+}
+#endif
+
+
 #endif /* __ASSEMBLER__ */
+
 #endif /* ERRATA_HELPERS_H */
