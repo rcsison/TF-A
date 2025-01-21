@@ -83,6 +83,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "713e8edb_b9137310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-21T16:22:29Z",
+      "side": 1,
+      "message": "Tested-by: Yeoreum Yun \u003cyeoreum.yun@arm.com\u003e\n\nI",
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ede65f_e78e07c1",
@@ -155,6 +172,30 @@
       "side": 1,
       "message": "this could be defined as an efi_guid struct. Or use a macro, built with EFI_GUID, that would be used at line 318 without using tpm_serice_uuid.",
       "parentUuid": "bc671786_3b037e5a",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 2
+      },
+      "revId": "e2182f5695836a0d7c35001be0ad6f433389ae8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6f4715_d9a8b62a",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-01-21T16:22:29Z",
+      "side": 1,
+      "message": "This is came from https://developer.arm.com/documentation/den0138/latest/ (TPM service agent).",
+      "parentUuid": "5ff08927_2488bef7",
       "range": {
         "startLine": 303,
         "startChar": 0,
