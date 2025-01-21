@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861112e8_8993bf9b",
+        "filename": "plat/xilinx/versal_net/plat_psci_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-21T11:09:13Z",
+      "side": 1,
+      "message": "I\u0027d do the opposite:\n`int32_t ret \u003d PSCI_E_INVALID_PARAMS;`",
+      "revId": "aa2635dbd5b94c8071ba6a9ee1ab6bb14ce3fdf1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87250962_6f9f8f6d",
+        "filename": "plat/xilinx/versal_net/plat_psci_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-21T11:09:13Z",
+      "side": 1,
+      "message": "And here:\n```\n\tif (psci_get_pstate_id(power_state) \u003d\u003d 0U) {\n\t\tret \u003d PSCI_E_SUCCESS;\n\t}\n```",
+      "revId": "aa2635dbd5b94c8071ba6a9ee1ab6bb14ce3fdf1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
