@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ab3bc2_bc2a1043",
+        "filename": "lib/cpus/aarch64/cortex_gelas.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-21T14:50:57Z",
+      "side": 1,
+      "message": "since its a model bug should this done in platform FVP files ?",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
