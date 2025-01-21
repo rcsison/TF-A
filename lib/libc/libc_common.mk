@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+# Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -18,6 +18,7 @@ LIBC_SRCS	:=	$(addprefix lib/libc/,		\
 			putchar.c			\
 			puts.c				\
 			snprintf.c			\
+			sort.c				\
 			strchr.c			\
 			strcmp.c			\
 			strlcat.c			\
