@@ -1,0 +1,28 @@
+/*
+ * Copyright (c) 2025, Arm Limited and Contributors. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+#ifndef ERRATA_HELPERS_H
+#define ERRATA_HELPERS_H
+
+#ifndef __ASSEMBLER__
+#include <lib/cassert.h>
+#include <lib/cpus/errata.h>
+
+#if ERRATA_A75_764081
+bool errata_a75_764081_applies(void);
+#else
+static inline bool errata_a75_764081_applies(void)
+{
+       return false;
+}
+#endif
+
+#if ERRATA_A520_2938996 || ERRATA_X4_2726228
+unsigned int check_if_affected_core(void);
+#endif
+
+#endif /* __ASSEMBLER__ */
+#endif /* ERRATA_HELPERS_H */
