@@ -16,6 +16,24 @@
       "message": "This alone does not work and breaks aarch32 platforms. You have to modify all subsequent uses of x1, x2, x3 and x4 with the _temp version in the whole function.",
       "revId": "f466bffaa85dcb6cfe9621bb9d1a5277436b1065",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37048e5_05351988",
+        "filename": "services/std_svc/std_svc_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-21T04:10:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed04c4c_fe132c8f",
+      "revId": "f466bffaa85dcb6cfe9621bb9d1a5277436b1065",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
