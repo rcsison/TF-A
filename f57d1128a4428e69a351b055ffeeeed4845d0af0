@@ -46,6 +46,30 @@
       },
       "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e97868b_cec7d8b2",
+        "filename": "lib/cpus/aarch64/cortex_gelas.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-21T17:55:10Z",
+      "side": 1,
+      "message": "IIUC, I am just wondering if any partners using this and facing any side effects on their side, will eventually lead to needing a fix ? So may be we should add platforms hooks? which also be useful even for adding any workarounds needed on partner platforms?",
+      "parentUuid": "ca96af85_1f3327b3",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
