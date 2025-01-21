@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36027b40_80410efa",
+        "filename": "include/drivers/console.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-21T08:54:28Z",
+      "side": 1,
+      "message": "minor: you could use `GENMASK(7, 0)`",
+      "revId": "8c2b94bb8fc11c75ea5f1eb74bc2fb88c206acb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
