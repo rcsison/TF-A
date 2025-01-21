@@ -27,7 +27,8 @@ unsigned int check_if_affected_core(void);
 #define ERRATA_ICH_VMCR_EL2               \
               (ERRATA_A710_3701772 ||     \
               ERRATA_A715_3699560  ||     \
-              ERRATA_A720_3699561)
+              ERRATA_A720_3699561  ||     \
+              ERRATA_A720_AE_3699562)
 
 #if ERRATA_ICH_VMCR_EL2
 bool errata_ich_vmcr_el2_applies(void);

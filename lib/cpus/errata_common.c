@@ -13,6 +13,7 @@
 #include <cortex_a710.h>
 #include <cortex_a715.h>
 #include <cortex_a720.h>
+#include <cortex_a720_ae.h>
 #include <cortex_x4.h>
 #include <lib/cpus/cpu_ops.h>
 #include <lib/cpus/errata.h>
@@ -74,6 +75,13 @@ bool errata_ich_vmcr_el2_applies(void)
 			ret = true;
 		break;
 #endif /* ERRATA_A720_3699561 */
+
+#if ERRATA_A720_AE_3699562
+	case EXTRACT_PARTNUM(CORTEX_A720_AE_MIDR):
+		if (check_erratum_cortex_a720_ae_3699562(rev_var) == ERRATA_APPLIES)
+			ret = true;
+		break;
+#endif /* ERRATA_A720_AE_3699562 */
 
 	default:
 		break;
