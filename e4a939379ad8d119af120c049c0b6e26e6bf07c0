@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df89bfdd_51e6ed10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-21T04:58:49Z",
+      "side": 1,
+      "message": "Does whole patch chain depend any other patches ? Please resolve the build failure.\n\nhttps://ci.trustedfirmware.org/job/tf-a-builder/4774539/console",
+      "revId": "e4a939379ad8d119af120c049c0b6e26e6bf07c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
