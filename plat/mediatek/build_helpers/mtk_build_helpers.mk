@@ -70,7 +70,8 @@ define MAKE_MODULE
         $(eval BUILD_DIR  := ${BUILD_PLAT}/${3})
         $(eval SOURCES    := $(2))
         $(eval OBJS_TEMP  := $(addprefix $(BUILD_DIR)/$(MODULE)/,$(call SOURCES_TO_OBJS,$(SOURCES))))
-        $(eval MODULE_OBJS += $(OBJS_TEMP))
+        $(eval LIB_MODULE_OBJS += $(if $(MTK_USE_LIB_MODULE),$(OBJS_TEMP),))
+        $(eval MODULE_OBJS += $(if $(MTK_USE_LIB_MODULE),,$(OBJS_TEMP)))
         $(eval BL         := $(call uppercase,$(3)))
 
 $(eval $(call MAKE_OBJS,$(BUILD_DIR)/$(MODULE),$(SOURCES),${3},$(BL)))
