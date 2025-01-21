@@ -22,6 +22,30 @@
       },
       "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca96af85_1f3327b3",
+        "filename": "lib/cpus/aarch64/cortex_gelas.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-21T14:56:23Z",
+      "side": 1,
+      "message": "yeah probably. My thinking was that this is the easiest way to do this and it won\u0027t impact other platforms - the 3 instructions are practically free with no side effects.\n\nI could add a plat_reset_handler() to the fvp platform, but that felt like unnecessary effort.\n\nI\u0027ll do it if you don\u0027t agree though.",
+      "parentUuid": "f3ab3bc2_bc2a1043",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
