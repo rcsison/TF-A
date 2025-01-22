@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -43,7 +43,7 @@ static const arm_gpt_info_t arm_gpt_info = {
 	.l1_base = (uintptr_t)ARM_L1_GPT_BASE,
 	.l0_size = (size_t)ARM_L0_GPT_SIZE,
 	.l1_size = (size_t)ARM_L1_GPT_SIZE,
-	.pps = GPCCR_PPS_64GB,
+	.pps = PLAT_ARM_PPS,
 	.pgs = GPCCR_PGS_4K
 };
 #endif
