@@ -20,6 +20,7 @@
 #include <cortex_x4.h>
 #include <cortex_x925.h>
 #include <neoverse_n2.h>
+#include <neoverse_n3.h>
 #include <lib/cpus/cpu_ops.h>
 #include <lib/cpus/errata.h>
 
@@ -124,6 +125,12 @@ bool errata_ich_vmcr_el2_applies(void)
 		break;
 #endif /* ERRATA_N2_3701773 */
 
+#if ERRATA_N3_3699563
+	case EXTRACT_PARTNUM(NEOVERSE_N3_MIDR):
+		if (check_erratum_neoverse_n3_3699563(cpu_get_rev_var()) == ERRATA_APPLIES)
+			return true;
+		break;
+#endif /* ERRATA_N3_3699563 */
 	default:
 		break;
 	}
