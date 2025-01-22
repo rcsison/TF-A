@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -53,11 +53,30 @@
 #define ARM_TRUSTED_DRAM_ID		1
 #define ARM_DRAM_ID			2
 
+/* Store level 0 GPT at the start of Trusted SRAM */
 #ifdef PLAT_ARM_TRUSTED_SRAM_BASE
-#define ARM_TRUSTED_SRAM_BASE		PLAT_ARM_TRUSTED_SRAM_BASE
+#define ARM_L0_GPT_BASE			PLAT_ARM_TRUSTED_SRAM_BASE
 #else
-#define ARM_TRUSTED_SRAM_BASE		UL(0x04000000)
+#define ARM_L0_GPT_BASE			UL(0x04000000)
 #endif /* PLAT_ARM_TRUSTED_SRAM_BASE */
+
+#if ENABLE_RME
+#define ARM_L0_GPT_SIZE			UL(0x00001000)	/* 4 KB */
+#ifndef __ASSEMBLER__
+/*
+ * The level 0 GPT is aligned in memory to the greater of:
+ * - The size of the level 0 GPT in bytes.
+ * - 4KB.
+ */
+CASSERT((ARM_L0_GPT_BASE & (ARM_L0_GPT_SIZE - UL(1))) == UL(0),
+	assert_l0_gpt_base_not_aligned);
+#endif
+#else
+#define ARM_L0_GPT_SIZE			UL(0)
+#endif /* ENABLE_RME */
+
+#define ARM_TRUSTED_SRAM_BASE		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
+#define ARM_TRUSTED_SRAM_SIZE		(PLAT_ARM_TRUSTED_SRAM_SIZE - ARM_L0_GPT_SIZE)
 
 #define ARM_SHARED_RAM_BASE		ARM_TRUSTED_SRAM_BASE
 #define ARM_SHARED_RAM_SIZE		UL(0x00001000)	/* 4 KB */
@@ -65,8 +84,7 @@
 /* The remaining Trusted SRAM is used to load the BL images */
 #define ARM_BL_RAM_BASE			(ARM_SHARED_RAM_BASE +	\
 					 ARM_SHARED_RAM_SIZE)
-#define ARM_BL_RAM_SIZE			(PLAT_ARM_TRUSTED_SRAM_SIZE -	\
-					 ARM_SHARED_RAM_SIZE)
+#define ARM_BL_RAM_SIZE			(ARM_TRUSTED_SRAM_SIZE - ARM_SHARED_RAM_SIZE)
 
 /*
  * The top 16MB (or 64MB if RME is enabled) of DRAM1 is configured as
@@ -543,18 +561,6 @@ MEASURED_BOOT
 #define ARM_FW_CONFIGS_LIMIT		(ARM_BL_RAM_BASE + ARM_FW_CONFIGS_SIZE)
 #endif
 
-#if ENABLE_RME
-/*
- * Store the L0 GPT on Trusted SRAM next to firmware
- * configuration memory, 4KB aligned.
- */
-#define ARM_L0_GPT_SIZE			(PAGE_SIZE)
-#define ARM_L0_GPT_BASE			(ARM_FW_CONFIGS_LIMIT)
-#define ARM_L0_GPT_LIMIT		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
-#else
-#define ARM_L0_GPT_SIZE			U(0)
-#endif
-
 /*******************************************************************************
  * BL1 specific defines.
  * BL1 RW data is relocated from ROM to RAM at runtime so we need 2 sets of
@@ -601,7 +607,7 @@ MEASURED_BOOT
 #endif /* ENABLE_PIE */
 
 #define BL2_BASE			(ARM_TRUSTED_SRAM_BASE + \
-					    (PLAT_ARM_TRUSTED_SRAM_SIZE >> 1) + \
+					    (ARM_TRUSTED_SRAM_SIZE >> 1) + \
 					    BL2_OFFSET)
 #define BL2_LIMIT			(ARM_BL_RAM_BASE + ARM_BL_RAM_SIZE)
 
