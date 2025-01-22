@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2014-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2014-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -249,11 +249,11 @@ FVP_TRUSTED_SRAM_SIZE == 512
  */
 #if CRYPTO_SUPPORT
 #if (TF_MBEDTLS_KEY_ALG_ID == TF_MBEDTLS_RSA_AND_ECDSA) || COT_DESC_IN_DTB
-# define PLAT_ARM_MAX_BL2_SIZE	((PLAT_ARM_TRUSTED_SRAM_SIZE / 2) - \
+# define PLAT_ARM_MAX_BL2_SIZE	((ARM_TRUSTED_SRAM_SIZE / 2) - \
 				 (2 * PAGE_SIZE) - \
 				 FVP_BL2_ROMLIB_OPTIMIZATION)
 #else
-# define PLAT_ARM_MAX_BL2_SIZE	((PLAT_ARM_TRUSTED_SRAM_SIZE / 2) - \
+# define PLAT_ARM_MAX_BL2_SIZE	((ARM_TRUSTED_SRAM_SIZE / 2) - \
 				 (3 * PAGE_SIZE) - \
 				 FVP_BL2_ROMLIB_OPTIMIZATION)
 #endif
@@ -266,13 +266,13 @@ FVP_TRUSTED_SRAM_SIZE == 512
  * large BL31 build configurations when using the default SRAM size (256 Kb).
  */
 #define PLAT_ARM_MAX_BL2_SIZE                                               \
-	(((PLAT_ARM_TRUSTED_SRAM_SIZE / 3) & ~PAGE_SIZE_MASK) - PAGE_SIZE - \
+	(((ARM_TRUSTED_SRAM_SIZE / 3) & ~PAGE_SIZE_MASK) - PAGE_SIZE - \
 	 FVP_BL2_ROMLIB_OPTIMIZATION)
 #endif
 
 #if RESET_TO_BL31
 /* Size of Trusted SRAM - the first 4KB of shared memory - GPT L0 Tables */
-#define PLAT_ARM_MAX_BL31_SIZE		(PLAT_ARM_TRUSTED_SRAM_SIZE - \
+#define PLAT_ARM_MAX_BL31_SIZE		(ARM_TRUSTED_SRAM_SIZE - \
 					 ARM_SHARED_RAM_SIZE - \
 					 ARM_L0_GPT_SIZE)
 #else
@@ -284,10 +284,10 @@ FVP_TRUSTED_SRAM_SIZE == 512
  */
 #if TRANSFER_LIST
 #define PLAT_ARM_MAX_BL31_SIZE                              \
-	(PLAT_ARM_TRUSTED_SRAM_SIZE - ARM_SHARED_RAM_SIZE - \
+	(ARM_TRUSTED_SRAM_SIZE - ARM_SHARED_RAM_SIZE - \
 	 PLAT_ARM_FW_HANDOFF_SIZE - ARM_L0_GPT_SIZE)
 #else
-#define PLAT_ARM_MAX_BL31_SIZE		(PLAT_ARM_TRUSTED_SRAM_SIZE - \
+#define PLAT_ARM_MAX_BL31_SIZE		(ARM_TRUSTED_SRAM_SIZE - \
 					 ARM_SHARED_RAM_SIZE - \
 					 ARM_FW_CONFIGS_SIZE - ARM_L0_GPT_SIZE)
 #endif /* TRANSFER_LIST */
@@ -296,7 +296,7 @@ FVP_TRUSTED_SRAM_SIZE == 512
 #ifndef __aarch64__
 #if RESET_TO_SP_MIN
 /* Size of Trusted SRAM - the first 4KB of shared memory */
-#define PLAT_ARM_MAX_BL32_SIZE		(PLAT_ARM_TRUSTED_SRAM_SIZE - \
+#define PLAT_ARM_MAX_BL32_SIZE		(ARM_TRUSTED_SRAM_SIZE - \
 					 ARM_SHARED_RAM_SIZE)
 #else
 /*
@@ -304,7 +304,7 @@ FVP_TRUSTED_SRAM_SIZE == 512
  * calculated using the current SP_MIN PROGBITS debug size plus the sizes of
  * BL2 and BL1-RW
  */
-# define PLAT_ARM_MAX_BL32_SIZE		(PLAT_ARM_TRUSTED_SRAM_SIZE - \
+# define PLAT_ARM_MAX_BL32_SIZE		(ARM_TRUSTED_SRAM_SIZE - \
 					 ARM_SHARED_RAM_SIZE - \
 					 ARM_FW_CONFIGS_SIZE)
 #endif /* RESET_TO_SP_MIN */
