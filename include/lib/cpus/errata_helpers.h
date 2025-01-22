@@ -35,7 +35,8 @@ unsigned int check_if_affected_core(void);
               ERRATA_X4_3701758    ||     \
               ERRATA_X925_3701747  ||     \
               ERRATA_N2_3701773    ||     \
-              ERRATA_N3_3699563)
+              ERRATA_N3_3699563    ||     \
+              ERRATA_V3_3701767)
 
 #if ERRATA_ICH_VMCR_EL2
 bool errata_ich_vmcr_el2_applies(void);
