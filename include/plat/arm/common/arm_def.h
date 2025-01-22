@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -355,7 +355,6 @@ MEASURED_BOOT
 					ARM_EL3_RMM_SHARED_BASE,	\
 					ARM_EL3_RMM_SHARED_SIZE,	\
 					MT_MEMORY | MT_RW | MT_REALM)
-
 #endif /* ENABLE_RME */
 
 /*
@@ -543,18 +542,6 @@ MEASURED_BOOT
 #define ARM_FW_CONFIGS_LIMIT		(ARM_BL_RAM_BASE + ARM_FW_CONFIGS_SIZE)
 #endif
 
-#if ENABLE_RME
-/*
- * Store the L0 GPT on Trusted SRAM next to firmware
- * configuration memory, 4KB aligned.
- */
-#define ARM_L0_GPT_SIZE			(PAGE_SIZE)
-#define ARM_L0_GPT_BASE			(ARM_FW_CONFIGS_LIMIT)
-#define ARM_L0_GPT_LIMIT		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
-#else
-#define ARM_L0_GPT_SIZE			U(0)
-#endif
-
 /*******************************************************************************
  * BL1 specific defines.
  * BL1 RW data is relocated from ROM to RAM at runtime so we need 2 sets of
@@ -569,15 +556,32 @@ MEASURED_BOOT
 					    PLAT_ARM_MAX_ROMLIB_RO_SIZE))
 #endif
 
+/* Store level 0 GPT at the top of the Trusted SRAM */
+#if ENABLE_RME
+#define ARM_L0_GPT_SIZE			UL(0x00001000)	/* 4 KB */
 /*
- * Put BL1 RW at the top of the Trusted SRAM.
+ * L0 GPT is aligned in memory to the greater of:
+ * - The size of the level 0 GPT in bytes.
+ * - 4KB.
  */
-#define BL1_RW_BASE			(ARM_BL_RAM_BASE +		\
+#define ARM_L0_GPT_BASE			((ARM_BL_RAM_BASE +		\
 						ARM_BL_RAM_SIZE -	\
-						(PLAT_ARM_MAX_BL1_RW_SIZE +\
+						ARM_L0_GPT_SIZE) &	\
+						~(ARM_L0_GPT_SIZE - UL(1)))
+#else
+#define ARM_L0_GPT_SIZE			UL(0)
+#define ARM_L0_GPT_BASE			(ARM_BL_RAM_BASE +		\
+						ARM_BL_RAM_SIZE)
+#endif /* ENABLE_RME */
+
+/*
+ * Put BL1 RW after level 0 GPT
+ */
+#define BL1_RW_BASE			(ARM_L0_GPT_BASE -		\
+						(PLAT_ARM_MAX_BL1_RW_SIZE + \
 						 PLAT_ARM_MAX_ROMLIB_RW_SIZE))
-#define BL1_RW_LIMIT			(ARM_BL_RAM_BASE + 		\
-					    (ARM_BL_RAM_SIZE - PLAT_ARM_MAX_ROMLIB_RW_SIZE))
+#define BL1_RW_LIMIT			(ARM_L0_GPT_BASE -		\
+						PLAT_ARM_MAX_ROMLIB_RW_SIZE)
 
 #define ROMLIB_RO_BASE			BL1_RO_LIMIT
 #define ROMLIB_RO_LIMIT			(PLAT_ARM_TRUSTED_ROM_BASE + PLAT_ARM_TRUSTED_ROM_SIZE)
