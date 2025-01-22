@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aef64db_15862a77",
+        "filename": "plat/xilinx/versal_net/plat_psci_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-22T04:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "861112e8_8993bf9b",
+      "revId": "aa2635dbd5b94c8071ba6a9ee1ab6bb14ce3fdf1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87250962_6f9f8f6d",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-21T11:09:13Z",
       "side": 1,
       "message": "And here:\n```\n\tif (psci_get_pstate_id(power_state) \u003d\u003d 0U) {\n\t\tret \u003d PSCI_E_SUCCESS;\n\t}\n```",
+      "revId": "aa2635dbd5b94c8071ba6a9ee1ab6bb14ce3fdf1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17b22e5_df9629f8",
+        "filename": "plat/xilinx/versal_net/plat_psci_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-22T04:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87250962_6f9f8f6d",
       "revId": "aa2635dbd5b94c8071ba6a9ee1ab6bb14ce3fdf1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
