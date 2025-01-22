@@ -94,6 +94,30 @@
       },
       "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40476edd_02a22289",
+        "filename": "lib/cpus/aarch64/cortex_gelas.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-22T15:34:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "514699ec_3d1a3136",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
