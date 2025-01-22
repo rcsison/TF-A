@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,8 +8,7 @@
 #define GPT_RME_H
 
 #include <stdint.h>
-
-#include <arch.h>
+#include <platform_def.h>
 
 /******************************************************************************/
 /* GPT helper macros and definitions                                          */
@@ -171,15 +170,44 @@ typedef enum {
 #define GPCCR_PPS_MASK		U(0x7)
 #define SET_GPCCR_PPS(x)	(((x) & GPCCR_PPS_MASK) << GPCCR_PPS_SHIFT)
 
+#define	PPS_4GB			U(0)
+#define PPS_64GB		U(1)
+#define	PPS_1TB			U(2)
+#define	PPS_4TB			U(3)
+#define	PPS_16TB		U(4)
+#define	PPS_256TB		U(5)
+#define	PPS_4PB			U(6)
+
 typedef enum {
-	GPCCR_PPS_4GB		= U(0x0),
-	GPCCR_PPS_64GB		= U(0x1),
-	GPCCR_PPS_1TB		= U(0x2),
-	GPCCR_PPS_4TB		= U(0x3),
-	GPCCR_PPS_16TB		= U(0x4),
-	GPCCR_PPS_256TB		= U(0x5),
-	GPCCR_PPS_4PB		= U(0x6)
+	GPCCR_PPS_4GB	= PPS_4GB,
+	GPCCR_PPS_64GB	= PPS_64GB,
+	GPCCR_PPS_1TB	= PPS_1TB,
+	GPCCR_PPS_4TB	= PPS_4TB,
+	GPCCR_PPS_16TB	= PPS_16TB,
+	GPCCR_PPS_256TB	= PPS_256TB,
+	GPCCR_PPS_4PB	= PPS_4PB
 } gpccr_pps_e;
+
+/* Protected Physical Address Size */
+#ifdef PLAT_ARM_PPS
+#if (PLAT_ARM_PPS == (4 * SZ_1G))
+#define GPCCR_PPS	PPS_4GB		/* 4GB */
+#elif (PLAT_ARM_PPS == (64 * SZ_1G))
+#define GPCCR_PPS	PPS_64GB	/* 64GB */
+#elif (PLAT_ARM_PPS == SZ_1T)
+#define GPCCR_PPS	PPS_1TB		/* 1TB */
+#elif (PLAT_ARM_PPS == (4 * SZ_1T))
+#define GPCCR_PPS	PPS_4TB		/* 1TB */
+#elif (PLAT_ARM_PPS == (16 * SZ_1T))
+#define GPCCR_PPS	PPS_16TB	/* 16TB */
+#elif (PLAT_ARM_PPS == (256 * SZ_1T))
+#define GPCCR_PPS	PPS_256TB	/* 256TB */
+#elif (PLAT_ARM_PPS == (4 * SZ_1P))
+#define GPCCR_PPS	PPS_4PB		/* 4PB */
+#else
+#pragma message "Invalid PLAT_ARM_PPS value " __XSTRING(PLAT_ARM_PPS)
+#endif
+#endif /* PLAT_ARM_PPS */
 
 /* Base Address for the GPT bit definitions */
 #define GPTBR_BADDR_SHIFT	U(0)
