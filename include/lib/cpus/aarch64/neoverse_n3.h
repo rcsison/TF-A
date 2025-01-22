@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -20,5 +20,11 @@
  ******************************************************************************/
 #define NEOVERSE_N3_CPUPWRCTLR_EL1			S3_0_C15_C2_7
 #define NEOVERSE_N3_CPUPWRCTLR_EL1_CORE_PWRDN_BIT	U(1)
+
+#ifndef __ASSEMBLER__
+#if ERRATA_N3_3699563
+long check_erratum_neoverse_n3_3699563(long cpu_rev);
+#endif /* ERRATA_N3_3699563 */
+#endif /* __ASSEMBLER__ */
 
 #endif /* NEOVERSE_N3_H */
