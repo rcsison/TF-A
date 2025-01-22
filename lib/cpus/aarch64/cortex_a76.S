@@ -341,6 +341,7 @@ workaround_reset_end cortex_a76, ERRATUM(1275112)
 
 check_erratum_ls cortex_a76, ERRATUM(1275112), CPU_REV(3, 0)
 
+// TODO I'm okay keeping these, they seem reasonable. Maybe a helper?
 check_erratum_custom_start cortex_a76, ERRATUM(1286807)
 #if ERRATA_A76_1286807
 	mov x0, #ERRATA_APPLIES
@@ -427,7 +428,7 @@ check_erratum_custom_end cortex_a76, ERRATUM(1165522)
 check_erratum_chosen cortex_a76, CVE(2022, 23960), WORKAROUND_CVE_2022_23960
 
 /* erratum has no workaround in the cpu. Generic code must take care */
-add_erratum_entry cortex_a76, CVE(2022, 23960), WORKAROUND_CVE_2022_23960, NO_APPLY_AT_RESET
+add_erratum_entry cortex_a76, CVE(2022, 23960), WORKAROUND_CVE_2022_23960
 
 /* ERRATA_DSU_798953 :
  * The errata is defined in dsu_helpers.S but applies to cortex_a76
@@ -436,7 +437,7 @@ add_erratum_entry cortex_a76, CVE(2022, 23960), WORKAROUND_CVE_2022_23960, NO_AP
  */
 .equ check_erratum_cortex_a76_798953, check_errata_dsu_798953
 .equ erratum_cortex_a76_798953_wa, errata_dsu_798953_wa
-add_erratum_entry cortex_a76, ERRATUM(798953), ERRATA_DSU_798953, APPLY_AT_RESET
+add_erratum_entry cortex_a76, ERRATUM(798953), ERRATA_DSU_798953
 
 /* ERRATA_DSU_936184 :
  * The errata is defined in dsu_helpers.S but applies to cortex_a76
@@ -445,7 +446,7 @@ add_erratum_entry cortex_a76, ERRATUM(798953), ERRATA_DSU_798953, APPLY_AT_RESET
  */
 .equ check_erratum_cortex_a76_936184, check_errata_dsu_936184
 .equ erratum_cortex_a76_936184_wa, errata_dsu_936184_wa
-add_erratum_entry cortex_a76, ERRATUM(936184), ERRATA_DSU_936184, APPLY_AT_RESET
+add_erratum_entry cortex_a76, ERRATUM(936184), ERRATA_DSU_936184
 
 cpu_reset_func_start cortex_a76
 

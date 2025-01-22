@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -22,6 +22,8 @@
 #error "Cortex-A65AE supports only AArch64. Compile with CTX_INCLUDE_AARCH32_REGS=0"
 #endif
 
+cpu_reset_prologue acortex_a65ae
+
  /*
   * ERRATA_DSU_936184 :
   * The errata is defined in dsu_helpers.S but applies to cortex_a65ae
@@ -30,7 +32,7 @@
   */
 .equ check_erratum_cortex_a65ae_936184, check_errata_dsu_936184
 .equ erratum_cortex_a65ae_936184_wa, errata_dsu_936184_wa
-add_erratum_entry cortex_a65ae, ERRATUM(936184), ERRATA_DSU_936184, APPLY_AT_RESET
+add_erratum_entry cortex_a65ae, ERRATUM(936184), ERRATA_DSU_936184
 
 cpu_reset_func_start cortex_a65ae
 cpu_reset_func_end cortex_a65ae

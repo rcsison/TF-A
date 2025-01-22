@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -16,6 +16,8 @@
 #if HW_ASSISTED_COHERENCY == 0
 #error "Cortex-A75 must be compiled with HW_ASSISTED_COHERENCY enabled"
 #endif
+
+cpu_reset_prologue cortex_a75
 
 workaround_reset_start cortex_a75, ERRATUM(764081), ERRATA_A75_764081
 	sysreg_bit_set sctlr_el3, SCTLR_IESB_BIT
@@ -36,7 +38,7 @@ check_erratum_ls cortex_a75, ERRATUM(790748), CPU_REV(0, 0)
  */
 .equ check_erratum_cortex_a75_798953, check_errata_dsu_798953
 .equ erratum_cortex_a75_798953_wa, errata_dsu_798953_wa
-add_erratum_entry cortex_a75, ERRATUM(798953), ERRATA_DSU_798953, APPLY_AT_RESET
+add_erratum_entry cortex_a75, ERRATUM(798953), ERRATA_DSU_798953
 
 /* ERRATA_DSU_936184 :
  * The errata is defined in dsu_helpers.S but applies to cortex_a75
@@ -45,7 +47,7 @@ add_erratum_entry cortex_a75, ERRATUM(798953), ERRATA_DSU_798953, APPLY_AT_RESET
  */
 .equ check_erratum_cortex_a75_936184, check_errata_dsu_936184
 .equ erratum_cortex_a75_936184_wa, errata_dsu_936184_wa
-add_erratum_entry cortex_a75, ERRATUM(936184), ERRATA_DSU_936184, APPLY_AT_RESET
+add_erratum_entry cortex_a75, ERRATUM(936184), ERRATA_DSU_936184
 
 workaround_reset_start cortex_a75, CVE(2017, 5715), WORKAROUND_CVE_2017_5715
 #if IMAGE_BL31

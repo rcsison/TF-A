@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -21,6 +21,8 @@
 #error "Neoverse-E1 supports only AArch64. Compile with CTX_INCLUDE_AARCH32_REGS=0"
 #endif
 
+cpu_reset_prologue neoverse_e1
+
 /*
  * ERRATA_DSU_936184:
  * The errata is defined in dsu_helpers.S and applies to neoverse_e1.
@@ -29,7 +31,7 @@
  */
 .equ check_erratum_neoverse_e1_936184, check_errata_dsu_936184
 .equ erratum_neoverse_e1_936184_wa, errata_dsu_936184_wa
-add_erratum_entry neoverse_e1, ERRATUM(936184), ERRATA_DSU_936184, APPLY_AT_RESET
+add_erratum_entry neoverse_e1, ERRATUM(936184), ERRATA_DSU_936184
 
 cpu_reset_func_start neoverse_e1
 cpu_reset_func_end neoverse_e1
