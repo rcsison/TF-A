@@ -70,6 +70,24 @@
       "parentUuid": "9a7941c7_0ec10719",
       "revId": "e4a939379ad8d119af120c049c0b6e26e6bf07c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6cfeaa2_6063f2da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-01-22T06:01:45Z",
+      "side": 1,
+      "message": "I have integrated the SPM patch chain and the MCDI/PMIC patch chain together. The current patch chain relationship is PMIC ---\u003e MCDI ---\u003e SPM. Based on this patch chain, my local tests can solve build failure， thanks~",
+      "parentUuid": "ab8e1b57_a8ef3645",
+      "revId": "e4a939379ad8d119af120c049c0b6e26e6bf07c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
