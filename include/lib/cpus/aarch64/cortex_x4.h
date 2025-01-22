@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -45,6 +45,12 @@ static inline long check_erratum_cortex_x4_2726228(long cpu_rev)
        return 0;
 }
 #endif /* ERRATA_X4_2726228 */
+
+#if ERRATA_X4_3701758
+long check_erratum_cortex_x4_3701758(long cpu_rev);
+#endif /* ERRATA_X4_3701758 */
+
 #endif /* __ASSEMBLER__ */
+
 
 #endif /* CORTEX_X4_H */

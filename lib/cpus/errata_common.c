@@ -107,6 +107,13 @@ bool errata_ich_vmcr_el2_applies(void)
 		break;
 #endif /* ERRATA_X3_3701769 */
 
+#if ERRATA_X4_3701758
+	case EXTRACT_PARTNUM(CORTEX_X4_MIDR):
+		if (check_erratum_cortex_x4_3701758(rev_var) == ERRATA_APPLIES)
+			ret = true;
+		break;
+#endif /* ERRATA_X4_3701758 */
+
 	default:
 		break;
 	}
