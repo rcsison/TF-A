@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96df1220_d005efde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-22T11:56:43Z",
+      "side": 1,
+      "message": "This is tested with DRTM app, which previously throws error as memory map was not sorted in ascending order.",
+      "parentUuid": "25c7e3bd_1a292a2f",
+      "revId": "20f6b94d9fe28322872bd0a668568b504cfb7683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89260fc2_68915b55",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "356098b6_b01af857",
+        "filename": "lib/libc/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-22T11:56:43Z",
+      "side": 1,
+      "message": "Agreed, it is a typo but it didn\u0027t give me any error, this notation is still treated as unsigned int.",
+      "parentUuid": "89260fc2_68915b55",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "20f6b94d9fe28322872bd0a668568b504cfb7683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ddbfcaf_b6dcdaf6",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-22T11:43:37Z",
       "side": 1,
       "message": "Should this be `j \u003d i - 1`?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "20f6b94d9fe28322872bd0a668568b504cfb7683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05388396_26aa687a",
+        "filename": "lib/libc/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-22T11:56:43Z",
+      "side": 1,
+      "message": "No this should be j\u003di, I modified the logic a bit.",
+      "parentUuid": "7ddbfcaf_b6dcdaf6",
       "range": {
         "startLine": 20,
         "startChar": 0,
