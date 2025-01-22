@@ -70,6 +70,30 @@
       },
       "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514699ec_3d1a3136",
+        "filename": "lib/cpus/aarch64/cortex_gelas.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-22T10:05:40Z",
+      "side": 1,
+      "message": "there are no side effects. The TRM lists that CPUPWRCTLR_EL1.CORE_PWRDN resets to 0. It is an active high bit, so setting it to 0 on reset is a NOP on all platforms except fvp. I would be extremely surprised if any sort of fix was ever needed on this\n\nI don\u0027t understand your comment for adding platform hooks. There already exist sufficient hooks to do this and partner platforms already use them successfully. I just don\u0027t find it necessary to use them in this case.",
+      "parentUuid": "3e97868b_cec7d8b2",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "f57d1128a4428e69a351b055ffeeeed4845d0af0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
