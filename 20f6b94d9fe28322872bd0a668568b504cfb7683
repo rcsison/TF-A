@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c7e3bd_1a292a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-22T11:43:37Z",
+      "side": 1,
+      "message": "Hi Manish,\n\nThanks for this. Out of curiousity, what tests have you done on the function?",
+      "revId": "20f6b94d9fe28322872bd0a668568b504cfb7683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89260fc2_68915b55",
+        "filename": "lib/libc/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-22T11:43:37Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "20f6b94d9fe28322872bd0a668568b504cfb7683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddbfcaf_b6dcdaf6",
+        "filename": "lib/libc/sort.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-22T11:43:37Z",
+      "side": 1,
+      "message": "Should this be `j \u003d i - 1`?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "20f6b94d9fe28322872bd0a668568b504cfb7683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
