@@ -88,6 +88,24 @@
       "parentUuid": "c1c02bfc_003ea9b7",
       "revId": "d905b3df300c1a822e666c5d8bd903ce16f5d507",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dce3bfb_4288c2ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-01-22T11:32:01Z",
+      "side": 1,
+      "message": "@Boyan, the callers are spread among various drivers. I can help to refactor GIC driver after all mt8196 patches are merged. @Boyan and @Runyang what do you think ?",
+      "parentUuid": "148ddc4d_de1ccc4d",
+      "revId": "d905b3df300c1a822e666c5d8bd903ce16f5d507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
