@@ -33,6 +33,75 @@
       "message": "Add more reviewers",
       "revId": "0f88e969acaba936f56cd87c523bb0bb54cff0fd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5a056e_d8d930dd",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-23T16:52:51Z",
+      "side": 1,
+      "message": "may be unsigned type? we don\u0027t expect num_bytes to be negative?",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "0f88e969acaba936f56cd87c523bb0bb54cff0fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fbf7766_4813004c",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-23T16:52:51Z",
+      "side": 1,
+      "message": "Should this be `sizeof(msg-\u003ebuf[0])` rather?",
+      "range": {
+        "startLine": 75,
+        "startChar": 31,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "0f88e969acaba936f56cd87c523bb0bb54cff0fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f374f06a_a5ab81e1",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-23T16:52:51Z",
+      "side": 1,
+      "message": "Not sure minor nit: should we check if `*msg`(maybe not null?) is valid before we use it?",
+      "range": {
+        "startLine": 87,
+        "startChar": 75,
+        "endLine": 87,
+        "endChar": 78
+      },
+      "revId": "0f88e969acaba936f56cd87c523bb0bb54cff0fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
