@@ -54,6 +54,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68563566_59300bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-23T11:23:02Z",
+      "side": 1,
+      "message": "Okay, let me look into this, I think I have",
+      "parentUuid": "879d3235_4d8abfc4",
+      "revId": "20f6b94d9fe28322872bd0a668568b504cfb7683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a4cbc7_4116cd70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-23T11:23:02Z",
+      "side": 1,
+      "message": "I got the problem, thanks! Let me put this patch in WIP. I will shortly provide a proper one",
+      "parentUuid": "879d3235_4d8abfc4",
+      "revId": "20f6b94d9fe28322872bd0a668568b504cfb7683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89260fc2_68915b55",
