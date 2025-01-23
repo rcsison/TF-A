@@ -69,6 +69,10 @@
 #define CPUECTLR2_EL1_TXREQ_LSB				U(0)
 #define CPUECTLR2_EL1_TXREQ_WIDTH			U(3)
 
+#define CPUCFR_EL1		S3_0_C15_C0_0
+/* SCU bit of CPU Configuration Register, EL1 */
+#define SCU_SHIFT		U(2)
+
 #ifndef __ASSEMBLER__
 long check_erratum_neoverse_n2_3701773(long cpu_rev);
 #endif /* __ASSEMBLER__ */
