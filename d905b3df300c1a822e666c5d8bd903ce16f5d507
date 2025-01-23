@@ -124,6 +124,24 @@
       "parentUuid": "3dce3bfb_4288c2ba",
       "revId": "d905b3df300c1a822e666c5d8bd903ce16f5d507",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "487f9947_61ef5bd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-23T07:36:40Z",
+      "side": 1,
+      "message": "\u003e Are you suggesting that the callers should use the native ARM APIs instead of the MTK-vendor driver?\n\nyes, exactly. As far as I can tell their implementations are identical",
+      "parentUuid": "8dcf8e7e_e2f4f62f",
+      "revId": "d905b3df300c1a822e666c5d8bd903ce16f5d507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
