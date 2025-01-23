@@ -16,6 +16,23 @@
       "message": "Added +1 as the only change was a comment",
       "revId": "bea55e3c7dc07524fd29b41b303b370d0998d069",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aebe79db_48899bd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-23T09:39:00Z",
+      "side": 1,
+      "message": "CI+2 has already completed on the latest patchset, so the currently running one is being stopped.",
+      "revId": "bea55e3c7dc07524fd29b41b303b370d0998d069",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
