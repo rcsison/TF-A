@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "671d416a_68efbc05",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001526
+      },
+      "writtenOn": "2025-01-23T21:23:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7f3a3af4_2f243b9a",
+      "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4e70d68_aaa97132",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "I specifically don\u0027t want to have these two be mutually exclusive. At least 3 things happen around this wfi:\n* handling of errata\n* handling the sme thing in the patch above\n* accounting for transient wakeups on CPU_OFF\nHaving this in platform code will lead to inconsistent implementations and likely just miss something. This list has steadily been growing over the past couple of years.\n\nNow, on a pabandon, the `pwr_domain_suspend_finish()` hook will be called a little bit later on. Is this not sufficient? Is there something specific you would want to be doing? I would be happy to consider ais not sufficient? Is there something specific you would want to be doing? I would be happy to consider a new `pwr_domain_pwr_up()` hook or similar to cater for this if really necessary.",
       "parentUuid": "c4e70d68_aaa97132",
+      "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388382cb_caed7a4e",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001526
+      },
+      "writtenOn": "2025-01-23T21:23:24Z",
+      "side": 1,
+      "message": "Our use case is to record that powerdown abandon occurred, but there may be other things we want to do in the future.  The `pwr_domain_suspend_finish` hook also gets called from `psci_warmboot_entrypoint`, but if there\u0027s a way to differentiate in that function whether the core went to sleep or not, that should be sufficient.",
+      "parentUuid": "990dc9b5_6e1e19ee",
       "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
