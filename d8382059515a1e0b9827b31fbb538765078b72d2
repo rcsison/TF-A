@@ -16,6 +16,24 @@
       "message": "what\u0027s wrong with having a single header for all things errata? It\u0027s small and if someone needs the helper they need this one as well. This way it\u0027s a little bit harder to read as things are more scattered",
       "revId": "d8382059515a1e0b9827b31fbb538765078b72d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df86b436_df893828",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-23T17:08:25Z",
+      "side": 0,
+      "message": "To have a clear separation and make this file to be CPU agnostic and helpers are cpus specific, anyone needs both helpers and this one just need to use helpers and if we don\u0027t need helpers then just include this will work.\n\nwith incoming erratas and cpu specific needs this file will look misplaced with many cpus specific stuffs so made a clear separation now before it gets a bit convoluted",
+      "parentUuid": "262bc1fc_b9463888",
+      "revId": "d8382059515a1e0b9827b31fbb538765078b72d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
