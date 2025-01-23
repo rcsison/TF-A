@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f5f851_99be3ea5",
+        "filename": "lib/libc/sort.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-01-23T10:55:32Z",
+      "side": 1,
+      "message": "Can we make this interface consistent with other libc sorting functions? Generally the element size comes after the number of elements, e.g.:\n\n    void qsort(void *base, size_t nmemb, size_t size,\n\t       int (*compar)(const void *s1, const void *s2));",
+      "revId": "32c08a5f23d8819339f9dbb656ca8406758d0cc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
