@@ -26,6 +26,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b6229776_7a7a1ba2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-23T18:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c3906c5_1574dcbf",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "48cd650eada212d55f13bb229a7aa2e0923e35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c1fd51_26443616",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-23T18:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c3906c5_1574dcbf",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "48cd650eada212d55f13bb229a7aa2e0923e35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "87f97c1e_a8e3d430",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +102,30 @@
       "writtenOn": "2025-01-14T16:28:12Z",
       "side": 1,
       "message": "node",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "48cd650eada212d55f13bb229a7aa2e0923e35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9972a2c4_b0b78453",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-23T18:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e8a52dc_402455ee",
       "range": {
         "startLine": 77,
         "startChar": 16,
@@ -101,6 +173,30 @@
       "side": 1,
       "message": "Yes, didn\u0027t mean to push this script :)",
       "parentUuid": "3d90d929_487531dc",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "48cd650eada212d55f13bb229a7aa2e0923e35d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335fc1a7_b2ec7eb2",
+        "filename": "tools/sptool/test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-23T18:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc21bc3a_16167485",
       "range": {
         "startLine": 7,
         "startChar": 15,
