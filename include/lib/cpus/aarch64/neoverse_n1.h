@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2022, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -66,5 +66,9 @@
 #define CPUPCR_EL3					S3_6_C15_C8_1
 #define CPUPOR_EL3					S3_6_C15_C8_2
 #define CPUPMR_EL3					S3_6_C15_C8_3
+
+#define CPUCFR_EL1		S3_0_C15_C0_0
+/* SCU bit of CPU Configuration Register, EL1 */
+#define SCU_SHIFT		U(2)
 
 #endif /* NEOVERSE_N1_H */
