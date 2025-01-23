@@ -101,6 +101,10 @@
  */
 #define FW_HANDOFF_BASE         U(0x1000000)
 #define FW_HANDOFF_SIZE         U(0x600000)
+#else
+#ifndef XILINX_OF_BOARD_DTB_ADDR
+#define XILINX_OF_BOARD_DTB_ADDR U(0x1000000)
+#endif
 #endif
 
 #define IS_TFA_IN_OCM(x)	((x >= PLAT_OCM_BASE) && (x < PLAT_OCM_LIMIT))

@@ -153,7 +153,7 @@ $(eval $(call add_define, CORTEX_A78_AE_H_INC))
 endif
 
 # Enable Handoff protocol using transfer lists
-TRANSFER_LIST                   := 1
+TRANSFER_LIST                   ?= 0
 
 include lib/transfer_list/transfer_list.mk
 BL31_SOURCES           +=      plat/xilinx/common/plat_xfer_list.c
