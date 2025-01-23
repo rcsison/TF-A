@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f342eab_5fbab7c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2025-01-23T09:30:36Z",
+      "side": 1,
+      "message": "Tests are unrelated to the patch. They pass in the patches higher in the chain.",
+      "revId": "ba1faaf117158dc1f1272192f3d8131421e96458",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
