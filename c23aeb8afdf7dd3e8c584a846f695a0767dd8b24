@@ -22,6 +22,30 @@
       },
       "revId": "c23aeb8afdf7dd3e8c584a846f695a0767dd8b24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a8780c_7565f6cc",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-01-24T16:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dd276fa_f695f718",
+      "range": {
+        "startLine": 180,
+        "startChar": 12,
+        "endLine": 180,
+        "endChar": 13
+      },
+      "revId": "c23aeb8afdf7dd3e8c584a846f695a0767dd8b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
