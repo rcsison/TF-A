@@ -46,6 +46,29 @@
       },
       "revId": "c23aeb8afdf7dd3e8c584a846f695a0767dd8b24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad161a3_05208d28",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-24T21:02:17Z",
+      "side": 1,
+      "message": "Isnt poetry optional?  can the invocation of tlc command be parametrized depending on whether the developer\u0027s host machine supports poetry deployment?",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 16
+      },
+      "revId": "c23aeb8afdf7dd3e8c584a846f695a0767dd8b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
