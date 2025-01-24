@@ -141,6 +141,24 @@
       "parentUuid": "388382cb_caed7a4e",
       "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca877a0b_1b2d0680",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001526
+      },
+      "writtenOn": "2025-01-24T18:49:06Z",
+      "side": 1,
+      "message": "We would like to collect stats for the number of times powerdown abandon occurs.  These would be in addition to other power-related stats we collect to help characterize and debug the system.",
+      "parentUuid": "996f5b73_db79fb79",
+      "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
