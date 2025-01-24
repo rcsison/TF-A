@@ -34,6 +34,24 @@
       "parentUuid": "262bc1fc_b9463888",
       "revId": "d8382059515a1e0b9827b31fbb538765078b72d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6ac18c_0f0e1b59",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-24T08:49:56Z",
+      "side": 0,
+      "message": "in that case, the declarations of the checker functions should all be here and not scattered in the cpu-specific functions in the following patches\n\nBut I still think this is short enough that this is just adding a needless level of indirection",
+      "parentUuid": "df86b436_df893828",
+      "revId": "d8382059515a1e0b9827b31fbb538765078b72d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
