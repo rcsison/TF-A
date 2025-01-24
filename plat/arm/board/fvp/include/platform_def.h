@@ -56,7 +56,7 @@
 #define PLAT_ARM_RMM_SIZE		(RMM_LIMIT - RMM_BASE)
 
 /* Protected Physical Address Size */
-#define PLAT_ARM_PPS			GPCCR_PPS_64GB
+#define PLAT_ARM_PPS			PPS_64GB
 #endif
 
 /*
