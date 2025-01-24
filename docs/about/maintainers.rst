@@ -64,6 +64,15 @@ LTS Maintainers
 :|G|: `bytefire`_
 :|M|: Varun Wadekar <vwadekar@nvidia.com>
 :|G|: `vwadekar`_
+<<<<<<< HEAD   (1bb6ef Merge changes from topic "gr/lts-doc-2.8" into lts-v2.8)
+=======
+:|M|: Yann Gautier <yann.gautier@st.com>
+:|G|: `Yann-lms`_
+:|M|: Chris Palmer <palmer@google.com>
+:|G|: `noncombatant`_
+:|M|: Govindraj Raja <govindraj.raja@arm.com>
+:|G|: `govindraj-arm`_
+>>>>>>> CHANGE (52e5a3 docs(maintainers): update LTS maintainers)
 
 .. _code owners:
 
@@ -910,6 +919,11 @@ Conventional Changelog Extensions
 .. _mtk-rex-bc-chen: https://github.com/mtk-rex-bc-chen
 .. _leon-chen-mtk: https://github.com/leon-chen-mtk
 .. _niej: https://github.com/niej
+<<<<<<< HEAD   (1bb6ef Merge changes from topic "gr/lts-doc-2.8" into lts-v2.8)
+=======
+.. _noncombatant: https://github.com/noncombatant
+.. _nmenon: https://github.com/nmenon
+>>>>>>> CHANGE (52e5a3 docs(maintainers): update LTS maintainers)
 .. _npoushin: https://github.com/npoushin
 .. _prabhakarlad: https://github.com/prabhakarlad
 .. _quic_mkf: https://github.com/quicmkf
