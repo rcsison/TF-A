@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9c7564_52282214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-24T08:51:43Z",
+      "side": 1,
+      "message": "oops! Seems like while pushing the scmi related changes, all my dependent patches got pushed back to some old state :( \nFixing this... Please excuse the noise!",
+      "revId": "ca67e9b659697c6554ae807810fd3dcb3c67615b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
