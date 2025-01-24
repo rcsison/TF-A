@@ -1,0 +1,71 @@
+SMC interface
+=============
+
+This document purpose is to describe Odyssey-specific SMC runtime services, which
+creates runtime interface for non-secure firmware/OS. Describing standard ARM
+PSCI services is out of the scope of this paper. More information about these
+can be found at [PSCI]. To read more about SMCs, there is specification called
+[SMC Calling Convention][SMCCC].
+
+
+Version 1.0
+-----------
+As for version 1.0, following Marvell's Odyssey services are available:
+
+1. ODY_SVC_CALL_COUNT
+
+  * SMC_FID: 0xc200ff00
+  * Input registers values:
+    - x0: SMC_FID
+  * Return value (x0):
+    - Number of implemented Service Calls
+  * Description:
+    This call returns number of currently implemented Marvell's runtime services.
+  * Supported platforms: ody
+
+2. ODY_SVC_UID
+
+  * SMC FID: 0xc200ff01
+  * Input registers values:
+    - x0: SMC_FID
+  * Return value (x0):
+    - Marvell OEM Service UUID
+  * Description:
+    This call returns Marvell OEM Service UUID
+  * Supported platforms: ody
+
+3. ODY_SVC_VERSION
+
+  * SMC FID: 0xc200ff03
+  * Input registers values:
+    - x0: SMC_FID
+  * Return value:
+    - x0: SMC version 32-bit major number
+    - x1: SMC version 32-bit minor number
+  * Description:
+    This call returns major and minor version numbers of current Marvell runtime
+    services implementation. Different major revision values indicates possibly
+    incompatible SMC APIs. For two revisions, A and B, for which the major
+    revision values are identical, if the minor revision value of revision B is
+    greater than the minor revision value of revision A, then every SMC in the
+    affected range that works in revision A must also work in revision B.
+    Major revision number is incremented when:
+    * Any SMC call is removed
+    * Updates which aren't backward compatible are made
+    Minor revision number is incremented when:
+    * Any SMC call is added
+    * Backwards compatible changes are made to existing function arguments
+  * Supported platforms: ody
+
+4. ODY_DRAM_SIZE
+
+  * SMC FID: 0xc2000301
+  * Input registers values:
+    - x0: SMC_FID
+    - x1: Number of NUMA node to check size of DRAM
+  * Return value (x0):
+    - Return size of DRAM in bytes
+  * Description:
+    This call returns size of DRAM in bytes for specified by caller NUMA node.
+  * Supported platforms: ody
+

@@ -1,0 +1,103 @@
+/*
+ * Copyright (c) 2022 Marvell.
+ *
+ * SPDX-License-Identifier:     BSD-3-Clause
+ * https://spdx.org/licenses
+ */
+
+#ifndef __PLATFORM_DEF_H__
+#define __PLATFORM_DEF_H__
+
+#include <ody_def.h>
+
+#define PLATFORM_MAX_NODES	1
+#define PLATFORM_CORE_COUNT	80
+#define PLATFORM_CLUSTER_COUNT	1
+#define PLAT_NUM_PWR_DOMAINS	(PLATFORM_CORE_COUNT + \
+				 PLATFORM_CLUSTER_COUNT + U(1))
+
+#define PLAT_MAX_PWR_LVL	MPIDR_AFFLVL2
+#define PLATFORM_MAX_CPUS_PER_CLUSTER	PLATFORM_CORE_COUNT
+#define PLATFORM_MAX_CLUSTERS_PER_NODE	1
+
+#define ODYSSEY_PRIMARY_CPU	0
+
+/* PSCI power states */
+#define ODY_STATE_ON		0
+#define ODY_STATE_RET		1
+#define ODY_STATE_OFF		2
+#define PLAT_MAX_RET_STATE	ODY_STATE_RET
+#define PLAT_MAX_OFF_STATE	ODY_STATE_OFF
+
+#define PLATFORM_STACK_SIZE	0x2000
+
+#define TZRAM_RAM_BASE		0x00000000
+#define TZRAM_RAM_SIZE		0x02000000
+
+/*
+ * FDT			128KB @0x1FE0000
+ * Board Config		16KB @0x1FDC000
+ * Mailbox		4KB  @0x1FDB000
+ * WorkBuffer		512KB @0x1F5B000
+ * Heap			64KB  @0x1F4B000
+ * BL2			5.5MB @0x19cb000
+ * BL31			6.5MB @0x134b000
+ */
+
+#define FDT_MAX_SIZE			0x20000
+#define FDT_BASE			(TZRAM_RAM_BASE + TZRAM_RAM_SIZE - FDT_MAX_SIZE)
+
+#define BOARD_CFG_LIMIT			FDT_BASE
+#define BOARD_CFG_MAX_SIZE		0x4000
+#define BOARD_CFG_BASE			(BOARD_CFG_LIMIT - BOARD_CFG_MAX_SIZE)
+
+#define MAILBOX_LIMIT			BOARD_CFG_BASE
+#define MAILBOX_MAX_SIZE		0x1000
+#define MAILBOX_BASE			(MAILBOX_LIMIT - MAILBOX_MAX_SIZE)
+
+#define WORK_BUFFER_LIMIT		MAILBOX_BASE
+#define WORK_BUFFER_MAX_SIZE		0x80000
+#define WORK_BUFFER_BASE		(WORK_BUFFER_LIMIT - WORK_BUFFER_MAX_SIZE)
+
+#define HEAP_LIMIT			WORK_BUFFER_BASE
+#define HEAP_MAX_SIZE			0x10000
+#define HEAP_BASE			(HEAP_LIMIT - HEAP_MAX_SIZE)
+
+#define BL2_LIMIT			HEAP_BASE
+#define BL2_MAX_SIZE			(0x80000 + MAX_XLAT_TABLES * PAGE_SIZE)
+#define BL2_BASE			(BL2_LIMIT - BL2_MAX_SIZE)
+
+#define BL31_LIMIT			BL2_BASE
+#define BL31_MAX_SIZE			(0x600000 + MAX_XLAT_TABLES * PAGE_SIZE)
+#define BL31_BASE			(BL31_LIMIT - BL31_MAX_SIZE)
+
+/* 48MB @16M shared memory */
+#define NS_DRAM_DEFAULT_BASE		TZRAM_RAM_SIZE
+#define NS_DRAM_DEFAULT_SIZE		0x3f000000
+
+/* NS image */
+#define NS_IMAGE_ENTRY_POINT		0x04000000
+#define NS_IMAGE_BASE			NS_IMAGE_ENTRY_POINT
+#define NS_IMAGE_MAX_SIZE		(0x40000000 - NS_IMAGE_BASE)
+
+#define NS_DMA_MEMORY_SIZE		0x100000
+
+/* Priority levels for Odyssey platforms */
+#if SDEI_SUPPORT
+/* Non-interrupt SDEI explicit events are used by RAS for EL0-2 notification;
+ * they must be higher priority than RAS interrupts.
+ */
+#define PLAT_SDEI_CRITICAL_PRI		0x10
+#define PLAT_RAS_PRI			0x20
+#define PLAT_IRQ_PRI			0x30
+#define PLAT_SDEI_NORMAL_PRI		0x70
+#else
+#define PLAT_RAS_PRI			0x10
+#define PLAT_IRQ_PRI			0x30
+#endif // SDEI_SUPPORT
+
+#define ODY_PRI_BITS			3
+
+#define MCU_SHUTDOWN_SIGNAL		0x96
+
+#endif //__PLATFORM_DEF_H__

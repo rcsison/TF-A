@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 Marvell International Ltd.
+ * Copyright (c) 2022 Marvell.
  *
  * SPDX-License-Identifier:     BSD-3-Clause
  * https://spdx.org/licenses
@@ -1613,6 +1613,7 @@ int main(int argc, char *argv[])
 			break;
 		case 'b':
 			strncpy(opts.bin_ext_file, optarg, MAX_FILENAME);
+			opts.bin_ext_file[MAX_FILENAME] = 0;
 			ext_cnt++;
 			break;
 		case 'p':
@@ -1631,6 +1632,7 @@ int main(int argc, char *argv[])
 #ifdef CONFIG_MVEBU_SECURE_BOOT
 		case 'c': /* SEC extension */
 			strncpy(opts.sec_cfg_file, optarg, MAX_FILENAME);
+			opts.sec_cfg_file[MAX_FILENAME] = 0;
 			ext_cnt++;
 			break;
 		case 'k':
