@@ -22,6 +22,30 @@
       },
       "revId": "e0cbe9961e76f68e18ab7f06599c6e2f2fbd7300",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174b7e32_431805eb",
+        "filename": "lib/psci/psci_on.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-01-24T11:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "139a4b6a_42f52d77",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 10
+      },
+      "revId": "e0cbe9961e76f68e18ab7f06599c6e2f2fbd7300",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
