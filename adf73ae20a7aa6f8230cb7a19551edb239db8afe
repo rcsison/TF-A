@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b5fe3d_8d552f53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-24T11:37:20Z",
+      "side": 1,
+      "message": "mt8196 platform is alreaady built as part of coverity scan",
+      "revId": "adf73ae20a7aa6f8230cb7a19551edb239db8afe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
