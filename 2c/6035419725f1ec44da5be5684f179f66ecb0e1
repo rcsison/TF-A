@@ -1,0 +1,10 @@
+Code-Owner-Review+1: Chris Palmer <palmer@google.com>
+Verified+1: Bipin Ravi <bipin.ravi@arm.com>
+Maintainer-Review+1: Bipin Ravi <bipin.ravi@arm.com>
+Allow-CI+2: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-at: Fri, 24 Jan 2025 21:51:00 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34847
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.8
