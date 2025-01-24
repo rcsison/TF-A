@@ -510,7 +510,7 @@
 #define ARM_L0_GPT_LIMIT		(ARM_L0_GPT_BASE + ARM_L0_GPT_SIZE)
 
 /* Protected Physical Address Size */
-#define PLAT_ARM_PPS			GPCCR_PPS_256TB
+#define PLAT_ARM_PPS			PPS_256TB
 
 /*******************************************************************************
  * Arm shared RAM specifics
