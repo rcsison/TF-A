@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -11,6 +11,46 @@
 #include <lib/gpt_rme/gpt_rme.h>
 #include <lib/spinlock.h>
 #include <lib/utils_def.h>
+
+#include <plat/common/platform.h>
+
+#if (RME_GPT_BITLOCK_BLOCK != 0)
+#define LOCK_SIZE	sizeof(((bitlock_t *)NULL)->lock)
+#define LOCK_TYPE	typeof(((bitlock_t *)NULL)->lock)
+#define LOCK_BITS	(LOCK_SIZE * UL(8))
+
+CASSERT((UL(1) == LOCK_SIZE), assert_bitlock_type_not_uint8_t);
+
+/* Protected Physical Address Size in GB */
+#if (PLAT_ARM_PPS == PPS_4GB)
+#define PPS_SIZE		UL(4)	/* 4GB */
+#elif (PLAT_ARM_PPS == PPS_64GB)
+#define PPS_SIZE		UL(64)	/* 64GB */
+#elif (PLAT_ARM_PPS == PPS_1TB)
+#define PPS_SIZE		SZ_1K	/* 1TB */
+#elif (PLAT_ARM_PPS == PPS_4TB)
+#define PPS_SIZE		SZ_4K	/* 1TB */
+#elif (PLAT_ARM_PPS == PPS_16TB)
+#define PPS_SIZE		SZ_16K	/* 16TB */
+#elif (PLAT_ARM_PPS == PPS_256TB)
+#define PPS_SIZE		SZ_256K	/* 256TB */
+#elif (PLAT_ARM_PPS == PPS_4PB)
+#define PPS_SIZE		SZ_4M	/* 4PB */
+#else
+#pragma message "Invalid PLAT_ARM_PPS value " __XSTRING(PLAT_ARM_PPS)
+#endif
+
+/*
+ * Number of bitlock_t entries in bitlocks array for the protected address space
+ * with RME_GPT_BITLOCK_BLOCK * 512MB per bitlock.
+ */
+#if (((PPS_SIZE) * SZ_1G) > (RME_GPT_BITLOCK_BLOCK * SZ_512M * UL(8)))
+#define BITLOCKS_NUM	((PPS_SIZE) * SZ_1G) /	\
+			(RME_GPT_BITLOCK_BLOCK * SZ_512M * UL(8))
+#else
+#define BITLOCKS_NUM	U(1)
+#endif
+#endif /* RME_GPT_BITLOCK_BLOCK */
 
 /******************************************************************************/
 /* GPT descriptor definitions                                                 */
@@ -140,10 +180,6 @@ typedef enum {
 	PGS_16KB_P =	14U,
 	PGS_64KB_P =	16U
 } gpt_p_val_e;
-
-#define LOCK_SIZE	sizeof(((bitlock_t *)NULL)->lock)
-#define LOCK_TYPE	typeof(((bitlock_t *)NULL)->lock)
-#define LOCK_BITS	(LOCK_SIZE * 8U)
 
 /*
  * Internal structure to retrieve the values from get_gpi_params();
