@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02eb163b_fde3359f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2025-01-24T12:34:25Z",
+      "side": 1,
+      "message": "I haven\u0027t run checkpatch on this patch and files from these patch in subsequent patch, need ack that we are okay(license confirmation) to take this files, before I put clearout the checkpatch error and warnings.",
+      "revId": "f89ccec092d0dd45069a20e0970bc97bc3d476a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
