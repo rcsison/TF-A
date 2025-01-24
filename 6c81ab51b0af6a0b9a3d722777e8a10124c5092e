@@ -16,6 +16,23 @@
       "message": "RMM CI test results:\nhttps://jenkins.openci.aws.arm.com/view/RMM/job/rmm-ci-gateway-l2/8529/",
       "revId": "6c81ab51b0af6a0b9a3d722777e8a10124c5092e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b19fa0c_6d670e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-24T17:47:16Z",
+      "side": 1,
+      "message": "Config qemu-rme is failing in CI, which is expected.",
+      "revId": "6c81ab51b0af6a0b9a3d722777e8a10124c5092e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
