@@ -16,6 +16,23 @@
       "message": "Full daily ran and passed: https://ci.trustedfirmware.org/job/tf-a-main/1498/",
       "revId": "ddc900bba88f6b3b4d0e397f9f8649b662c33e10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1825bf40_d869847c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-24T12:08:11Z",
+      "side": 1,
+      "message": "CSS tests, which aren\u0027t in the daily, but would be affected by these patches also pass: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/95191",
+      "revId": "ddc900bba88f6b3b4d0e397f9f8649b662c33e10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
