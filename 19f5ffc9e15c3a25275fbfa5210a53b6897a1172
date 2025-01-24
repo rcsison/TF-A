@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfd594f_021bc76a",
+        "filename": "include/lib/cpus/errata_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-24T08:48:30Z",
+      "side": 1,
+      "message": "this macro is not needed. For example:\n\nerrata.h:\n`bool errata_ich_vmcr_el2_applies(void);`\nerrata.c:\n```\nbool errata_ich_vmcr_el2_applies(void) {\n  bool ret \u003d false;\n  switch(partnum)\n#if ERRATA_A\n    case CORE_A: ret \u003d check_a(); break;\n#endif\n#if ERRATA_B\n    case CORE_B: ret \u003d check_b(); break;\n#endif\n    default: break;\n} \n```\n\nwill work the same way as you intend without needing it.",
+      "revId": "19f5ffc9e15c3a25275fbfa5210a53b6897a1172",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
