@@ -123,6 +123,24 @@
       "parentUuid": "990dc9b5_6e1e19ee",
       "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996f5b73_db79fb79",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-24T09:05:22Z",
+      "side": 1,
+      "message": "If it\u0027s just for debugging, I could add a log in the abandon case?\n\nBesides debugging, why do you need to record it at the moment? Either a hook or an argument would do the job, but having some idea of the use case would advise better of which one.\n\nOtherwise, if it\u0027s for future proofness, I\u0027d prefer if we did nothing now and added the correct thing when the need arose.",
+      "parentUuid": "388382cb_caed7a4e",
+      "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
