@@ -197,6 +197,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66333176_472546d7",
+        "filename": "services/std_svc/sdei/sdei_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:48Z",
+      "side": 1,
+      "message": "Thanks a lot for the detailed doc comments! It helped to review the patch better.",
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d56d7e2_99167831",
         "filename": "services/std_svc/sdei/sdei_private.h",
         "patchSetId": 4
