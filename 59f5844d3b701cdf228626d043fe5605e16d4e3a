@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c61457_9accf218",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "nitpick: for better clarity\nEL3 firmware",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f5c251_f0b859ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "nitpick: feel free to ignore\nindependently outside",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "92fc110e_2bc73557",
@@ -31,6 +77,166 @@
       "writtenOn": "2025-01-24T16:54:24Z",
       "side": 1,
       "message": "SPM-L3-Boot-Tests tested here:\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/95080/",
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a1d4fd_e75cec53",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "nitpick:\nthe context_el1.h header inclusion is being done unconditionally now. Is the comment in line 15,16 accurate? However, I do see a value in the comment.",
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b561e73a_7b54f6f8",
+        "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "Would a more robust guard condition be:\n\n#if (SPM\u003d\u003dSPMD \u0026\u0026 SPMD_SPM_AT_SEL2\u003d\u003d1)",
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9206a6f2_5f81c21d",
+        "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "I am wondering why is the slightly exhaustive version of this i.e. `cm_el1_sysregs_context_save` is not being invoked here.",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 25
+      },
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bae1162_5f654e72",
+        "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "Please replace -\u003e with words for better understanding of other developers. Do you think the following sentence would be accurate?\nIf SPMD_SPM_AT_SEL2\u003d1 and SPD\u003dspmd, it implies SPMC is running at S-EL2.",
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bad760_dcadb0da",
+        "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "same as line 177",
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a93c4c6_0e463b7e",
+        "filename": "services/std_svc/sdei/sdei_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "I am wondering if SDEI_EL1_DATA_CONTEXT_NUM should be 1. SDEI dispatcher is additionally taking the responsibility to save incoming SECURE EL1 context only, as stated in comments in lines 96, 97.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d56d7e2_99167831",
+        "filename": "services/std_svc/sdei/sdei_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "I think the appropriate term would be `corner`",
+      "range": {
+        "startLine": 82,
+        "startChar": 63,
+        "endLine": 82,
+        "endChar": 74
+      },
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9750bab1_973ce8db",
+        "filename": "services/std_svc/sdei/sdei_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-25T14:05:10Z",
+      "side": 1,
+      "message": "is rather an exception to general case",
+      "range": {
+        "startLine": 85,
+        "startChar": 31,
+        "endLine": 85,
+        "endChar": 53
+      },
       "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
