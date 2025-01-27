@@ -224,6 +224,30 @@
       },
       "revId": "7f43da14ae0e4add91b99f93cf9e6aa0025a70cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e85b05_11b47c4e",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-27T16:57:24Z",
+      "side": 1,
+      "message": "In the current build options `ENABLE_FEAT_D128` is defined as a general flag for 128-bit behavior (`docs/getting_started/build-options.rst`):\n```\nENABLE_FEAT_D128: Numeric value to enable support for FEAT_D128\nat EL2 and below, setting the bit SCT_EL3.D128En in EL3 to allow access to\n128 bit version of system registers like PAR_EL1, TTBR0_EL1, TTBR1_EL1,\nTTBR0_EL2, TTBR1_EL2, TTBR0_EL12, TTBR1_EL12 , VTTBR_EL2, RCWMASK_EL1, and\nRCWSMASK_EL1. Its an optional architectural feature and is available from\n9.3 and upwards.```\n\nI would have to change this definition, however, that may be a good idea to do anyway.",
+      "parentUuid": "2d15390c_00d72789",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "7f43da14ae0e4add91b99f93cf9e6aa0025a70cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
