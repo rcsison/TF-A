@@ -81,6 +81,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf52410_ba258bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-01-27T07:56:39Z",
+      "side": 1,
+      "message": "Thanks for your review Madhukar.\nWill address them in the next patchset.",
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25a1d4fd_e75cec53",
