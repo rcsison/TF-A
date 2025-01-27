@@ -16,6 +16,23 @@
       "message": "Hi,\nFYI. Govindraj will be helping with reviews.",
       "revId": "d16d4a73b56509e4f1a5917d6453b2405f5fc5e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d644b8_47cfa81a",
+        "filename": "plat/ti/k3/board/am62l/scmi/scmi_clk_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T18:56:12Z",
+      "side": 1,
+      "message": "dont we need a license header?",
+      "revId": "d16d4a73b56509e4f1a5917d6453b2405f5fc5e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
