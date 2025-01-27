@@ -141,6 +141,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d707471_2aaaae79",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-27T17:14:26Z",
+      "side": 1,
+      "message": "DTS can get these definition from platform_def.h.",
+      "parentUuid": "338e5d5b_ea9b6beb",
+      "revId": "a1b3db68cc43e58fe280cf1ed585077357a495ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d99f8d01_9702d1b6",
