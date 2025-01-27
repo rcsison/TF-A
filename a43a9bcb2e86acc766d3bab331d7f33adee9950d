@@ -88,6 +88,24 @@
       "parentUuid": "5ca2d3cb_60e9d9d3",
       "revId": "a43a9bcb2e86acc766d3bab331d7f33adee9950d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1235b09c_2243d9a0",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1001337
+      },
+      "writtenOn": "2025-01-27T06:26:12Z",
+      "side": 1,
+      "message": "Apart from Gelas, all other cores have same extllc bit in CPUECTLR_EL1 so initially we choose to do it in common place for all cores to avoid duplicate code, also apart from this register, extllc needs to be enabled in MCN register also, so we created common function in assembly which takes care of both sysreg and mcn reg and called that function from platform reset handler.",
+      "parentUuid": "4b38b2db_5db6d50e",
+      "revId": "a43a9bcb2e86acc766d3bab331d7f33adee9950d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
