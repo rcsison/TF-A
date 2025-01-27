@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f8dcf1_526ff2b5",
+        "filename": "plat/arm/board/tc/tc_bl2_dpe.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-27T11:17:32Z",
+      "side": 1,
+      "message": "just a nit: braces around ``if``",
+      "revId": "a62ce089c27e72f9e847e1c82c81a206de8a67d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
