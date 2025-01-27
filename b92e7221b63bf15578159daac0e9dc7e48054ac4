@@ -22,6 +22,30 @@
       },
       "revId": "b92e7221b63bf15578159daac0e9dc7e48054ac4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa3c2a4_19c7be9c",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T20:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b55a43_df3b4231",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "b92e7221b63bf15578159daac0e9dc7e48054ac4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

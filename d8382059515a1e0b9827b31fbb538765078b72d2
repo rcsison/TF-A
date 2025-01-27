@@ -52,6 +52,24 @@
       "parentUuid": "df86b436_df893828",
       "revId": "d8382059515a1e0b9827b31fbb538765078b72d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba512fcc_3cad4707",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T20:30:29Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dc6ac18c_0f0e1b59",
+      "revId": "d8382059515a1e0b9827b31fbb538765078b72d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
