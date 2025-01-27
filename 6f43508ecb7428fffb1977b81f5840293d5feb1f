@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a038d84d_42194521",
+        "filename": "lib/cpus/aarch64/cortex_a710.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T20:34:58Z",
+      "side": 1,
+      "message": "Sorry bit confused, I thought we need both `workaround_reset_start` along with `check_erratum_ls` since `workaround_reset_start` expands to check_erratum...\n\nCould you please clarify?",
+      "parentUuid": "266a3a25_d6d911fe",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 61
+      },
+      "revId": "6f43508ecb7428fffb1977b81f5840293d5feb1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bea8edc_859889ea",
         "filename": "lib/cpus/errata_common.c",
         "patchSetId": 1
