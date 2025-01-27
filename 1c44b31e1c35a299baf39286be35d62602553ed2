@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df423b2_bd714ea3",
+        "filename": "plat/rpi/rpi3/rpi3_bl2_setup.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-27T16:40:10Z",
+      "side": 1,
+      "message": "nit: better to move these declarations to the top. Also better to make these variables static?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "1c44b31e1c35a299baf39286be35d62602553ed2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
