@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c829be_cf2d0832",
+        "filename": "include/lib/cpus/aarch64/cortex_a710.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T20:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733c9411_adac3281",
+      "revId": "6f43508ecb7428fffb1977b81f5840293d5feb1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d9ee97a_53b8e7da",
@@ -67,6 +85,24 @@
       "writtenOn": "2025-01-23T21:43:41Z",
       "side": 1,
       "message": "nit: extra line",
+      "revId": "6f43508ecb7428fffb1977b81f5840293d5feb1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3f9fbb_a431fab5",
+        "filename": "include/lib/cpus/errata_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T20:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d9ee97a_53b8e7da",
       "revId": "6f43508ecb7428fffb1977b81f5840293d5feb1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -171,6 +207,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca5f6e0_789d0714",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T20:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05232e5e_9dbf5a02",
+      "revId": "6f43508ecb7428fffb1977b81f5840293d5feb1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8fe61f9_d3c80974",
@@ -184,6 +238,24 @@
       "writtenOn": "2025-01-24T08:43:21Z",
       "side": 1,
       "message": "this check is not necessary. If we\u0027ve got to here then the security state can be assumed as valid",
+      "revId": "6f43508ecb7428fffb1977b81f5840293d5feb1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40984acf_b874c5b8",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T20:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8fe61f9_d3c80974",
       "revId": "6f43508ecb7428fffb1977b81f5840293d5feb1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -249,6 +321,30 @@
       "side": 1,
       "message": "sorry disregard the bit about root context, I\u0027m completely wrong.\n\nSCR should still be restored though",
       "parentUuid": "b0c4d4e3_fc9060c1",
+      "range": {
+        "startLine": 1314,
+        "startChar": 1,
+        "endLine": 1321,
+        "endChar": 8
+      },
+      "revId": "6f43508ecb7428fffb1977b81f5840293d5feb1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c043fab_e6393306",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-27T20:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b7aea65_ad6f908e",
       "range": {
         "startLine": 1314,
         "startChar": 1,
