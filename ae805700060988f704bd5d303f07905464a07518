@@ -22,6 +22,98 @@
       },
       "revId": "ae805700060988f704bd5d303f07905464a07518",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc666c0_a93188e0",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-27T16:28:00Z",
+      "side": 1,
+      "message": "nit: could we have the decoded assembly instruction with operands(if applicable) as comments to improve clarity? If you could do that could do it in all usages of \".inst\" directive.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "ae805700060988f704bd5d303f07905464a07518",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3342b13a_58ab0e5b",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 20
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-27T16:28:00Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "ae805700060988f704bd5d303f07905464a07518",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb404f2_68819344",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-27T16:28:00Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "ae805700060988f704bd5d303f07905464a07518",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af356ad_7f57e2c8",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 20
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-27T16:28:00Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "ae805700060988f704bd5d303f07905464a07518",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
