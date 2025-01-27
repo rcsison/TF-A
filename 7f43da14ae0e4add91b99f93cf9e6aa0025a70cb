@@ -83,6 +83,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab1410a_066fea93",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 18
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-27T14:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9839ea6_37f3b140",
+      "range": {
+        "startLine": 113,
+        "startChar": 14,
+        "endLine": 113,
+        "endChar": 17
+      },
+      "revId": "7f43da14ae0e4add91b99f93cf9e6aa0025a70cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8d1ff69_64e883f2",
