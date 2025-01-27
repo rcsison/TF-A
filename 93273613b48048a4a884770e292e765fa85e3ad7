@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f408b6_3bdfd0d8",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-27T11:29:15Z",
+      "side": 1,
+      "message": "Doesn\u0027t this introduce a dependency on defining the ``add_define_val`` function for the tool? Currently, the tool is invoked from the Makefile, so this definition gets resolved. However, if someone runs this script standalone, it would likely fail, right?",
+      "range": {
+        "startLine": 160,
+        "startChar": 39,
+        "endLine": 160,
+        "endChar": 53
+      },
+      "revId": "93273613b48048a4a884770e292e765fa85e3ad7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
