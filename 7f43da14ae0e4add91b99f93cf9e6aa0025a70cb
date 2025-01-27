@@ -200,6 +200,30 @@
       },
       "revId": "7f43da14ae0e4add91b99f93cf9e6aa0025a70cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d15390c_00d72789",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-27T16:49:49Z",
+      "side": 1,
+      "message": "I\u0027m not arguing against either check, I\u0027m saying that the compile time one isn\u0027t the right one. The compile time flag and ID registers checks must match, that\u0027s the rule in include/arch/aarch64/arch_features.h and is what we\u0027ve applied elsewhere (FEAT_DIT comes to mind). It would also make this more robust against wonky model parameters.",
+      "parentUuid": "8a8bf38c_443c6ed3",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "7f43da14ae0e4add91b99f93cf9e6aa0025a70cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
