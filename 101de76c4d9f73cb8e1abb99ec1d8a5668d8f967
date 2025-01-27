@@ -177,6 +177,24 @@
       "parentUuid": "ca877a0b_1b2d0680",
       "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dff07cd_c6acf5a4",
+        "filename": "lib/psci/psci_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-27T17:16:23Z",
+      "side": 1,
+      "message": "@Dwayne do you want to add it to following structure ? \n/* Following structure is used for PSCI STAT */\ntypedef struct psci_stat {\n        u_register_t residency;\n        u_register_t count;\n} psci_stat_t; \n\nAlso, do you want count of powerdown abandon to be available to lower ELs as well similar to stat count and stat residency?",
+      "parentUuid": "629a3964_3b2e0cf1",
+      "revId": "101de76c4d9f73cb8e1abb99ec1d8a5668d8f967",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
