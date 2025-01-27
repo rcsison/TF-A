@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5165b3_61bcd197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-27T15:35:49Z",
+      "side": 1,
+      "message": "qemu-rme configuration is failing in TF-A CI, which is expected.",
+      "revId": "9bf1cb66c0a2ac07fb4878604bb30141f0cf84fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
