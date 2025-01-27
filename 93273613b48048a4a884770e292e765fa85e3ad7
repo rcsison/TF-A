@@ -46,6 +46,30 @@
       },
       "revId": "93273613b48048a4a884770e292e765fa85e3ad7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83f5367_856c545a",
+        "filename": "tools/sptool/sp_mk_generator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-27T16:01:19Z",
+      "side": 1,
+      "message": "Yes, that makes sense! I didn\u0027t see any prior instances of ``add_define_val`` being used in the script, so I was curious. However, I still think adding a side comment to clarify this assumption would be helpful.",
+      "parentUuid": "7d0f30bc_2938d038",
+      "range": {
+        "startLine": 160,
+        "startChar": 39,
+        "endLine": 160,
+        "endChar": 53
+      },
+      "revId": "93273613b48048a4a884770e292e765fa85e3ad7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
