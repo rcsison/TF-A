@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64d43618_d58025e2",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 17
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-27T16:23:50Z",
+      "side": 1,
+      "message": "Let me check what I think is happening: you signal to `str_in_crash_buf_print` with x5\u003d0 that it needs to print 128 bit registers. Then that will in turn signal to `size_controlled_print` with x8\u003d-1. x5 usually has an address (fairly safe to assume !\u003d 0) so you don\u0027t explicitly signal the normal 64 bit print. Similarly, you rely on x8 not being -1 (all 1s) since it\u0027s going to be a register value (that\u0027s less safe as that\u0027s a perfectly permissible value). size_controlled_print will clobber x5 but it is otherwise unused. str_in_crash_buf_print doesn\u0027t interact with x5 in any way. x8 is an argument to str_in_crash_buf_print.\n\nSo with all this in mind, this is terribly complicated, I\u0027ve only just fully wrapped my head around it. So to simplify, why not use x5 as the argument and skip x8 entirely? This avoids the problem of some register accidentally reading all 1s and throwing this off.\n\nAnother thing that should be done is to explicitly signal to each call whether 64 or 128 bit is requested. You\u0027ve clearly thought about that but it\u0027s hard to wrap one\u0027s head around without spelling it out (with something like `mov x5, #PRINT_64`). So to both make it explicit and not get it clobbered, why not use x17 (or above) instead? That\u0027s immutable in this bit of code and a single mov at the start will be the same as now.\n\nAnd again, the constants (-1 or 0 or whatever values you settle on) should be something with a name. A #define is good enough but it can be an .equ or whatever.\n\nOr maybe a little bit of duplication wouldn\u0027t be the worst...",
+      "parentUuid": "84d15a32_4ccc4a70",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51764c5e_4a2dccac",
         "filename": "bl31/aarch64/crash_reporting.S",
         "patchSetId": 17

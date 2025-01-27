@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080ff882_ea60dfa6",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 20
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-27T16:23:50Z",
+      "side": 1,
+      "message": "nit: redundant comment, it\u0027s pretty obvious from the macro name. I think the fallback bit is good enough",
+      "range": {
+        "startLine": 453,
+        "startChar": 1,
+        "endLine": 453,
+        "endChar": 45
+      },
+      "revId": "ae805700060988f704bd5d303f07905464a07518",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
