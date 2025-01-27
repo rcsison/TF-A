@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de339037_ae17a71f",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 17
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-27T13:18:24Z",
+      "side": 1,
+      "message": "I wasn\u0027t really questioning the use of the -1, but rather the placement of this code sequence. I see 4 calls to `size_controlled_print`, 3 of which aren\u0027t by this function and `str_in_crash_buf_print`. So shouldn\u0027t this code sequence be in the caller to make it apparent what type of printing is being requested?\n\nNow you mention it, I do want to question the -1. I don\u0027t think unlikely is good enough, it certainly could happen and when it does it will be confusing. The fact we\u0027re here means there was buggy code so unexpected things should be the norm here. But I\u0027m more worried that this clobbers x8, which is very much in use to pass register values around (eg spsr_el1).",
+      "parentUuid": "25b48ae8_71763037",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51764c5e_4a2dccac",
         "filename": "bl31/aarch64/crash_reporting.S",
         "patchSetId": 17
@@ -238,6 +262,24 @@
       "side": 1,
       "message": "Sorry, but I don\u0027t see how the read helper functions inform of the size. As I can see, they either perform a read to x0 and x1 in case of 128-bit sysregs being enabled, or only to x0. Do you see another way I can find out whether to ignore the resulting x1 in this code block?",
       "parentUuid": "2affeae7_8d4e6909",
+      "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "decc415c_3155ad59",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 17
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-27T13:18:24Z",
+      "side": 1,
+      "message": "true, I thought the gaps would be okay but probably not.",
+      "parentUuid": "4b8a6b60_81911e34",
       "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -350,6 +392,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39616a6e_4cfda080",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-27T13:18:24Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the two instructions that are being dropped are needed in the `1` case. As this is, it still won\u0027t work when the flag is 1.",
+      "parentUuid": "7a31b203_9c9a351c",
+      "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "092165c8_3ba5de53",
         "filename": "lib/extensions/sysreg128/sysreg128.S",
         "patchSetId": 17
@@ -409,6 +469,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "479ea58f_64183cd5",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdccd136_ccae9699",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 17
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-27T13:18:24Z",
+      "side": 1,
+      "message": "could you do the spaces too please?",
+      "parentUuid": "e8bf2f13_a3241f2f",
       "range": {
         "startLine": 78,
         "startChar": 1,
