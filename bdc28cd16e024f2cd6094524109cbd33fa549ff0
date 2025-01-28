@@ -39,6 +39,23 @@
       "message": "Thanks a lot for your patch. This indeed will correct some issues!",
       "revId": "bdc28cd16e024f2cd6094524109cbd33fa549ff0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6844d250_fbbcc01e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-28T13:54:59Z",
+      "side": 1,
+      "message": "Apart from small commit message fix, Change LGTM!",
+      "revId": "bdc28cd16e024f2cd6094524109cbd33fa549ff0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
