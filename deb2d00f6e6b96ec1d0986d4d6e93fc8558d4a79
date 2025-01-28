@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87de3e5a_b3c649c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-01-28T09:52:50Z",
+      "side": 1,
+      "message": "Changes for Neoverse platforms looks good to me.",
+      "revId": "deb2d00f6e6b96ec1d0986d4d6e93fc8558d4a79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
