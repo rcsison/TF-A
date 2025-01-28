@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a37c6c6_83d681b2",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-01-28T18:16:04Z",
+      "side": 1,
+      "message": "For the records, summarising offline discussions:\nMaybe this function should become static, and the wrappers could be provided here, this would avoid most of the checks. \"rw\" could be a bool, maybe named rd_not_wr or is_read, that would obsolete the first check. Also I believe just one pointer is enough, since you never need both, that would eliminate another check.\nWhen the wrappers are the only users, you can make sure they use the function correctly.",
+      "revId": "246c27e752424ed52a9b0b7ed2e174498a13aafc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
