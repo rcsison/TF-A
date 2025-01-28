@@ -458,6 +458,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7041584e_03e94d3a",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-28T12:52:19Z",
+      "side": 1,
+      "message": "As far as I understand, `0` means \"disabled\", `1` means \"always enabled\" and `2` means \"enabled if runtime supported\", which seems to be slightly different than FVP\u0027s configuration flags.\n\nThe confirmation for this is, for example, in the file `lib/el3_runtime/aarch64/context.S` at lines `313-326`:\n```\n        /*\n         * If Data Independent Timing (DIT) functionality is implemented,\n         * always enable DIT in EL3\n         */\n#if ENABLE_FEAT_DIT\n#if ENABLE_FEAT_DIT \u003e\u003d 2\n        mrs     x8, id_aa64pfr0_el1\n        and     x8, x8, #(ID_AA64PFR0_DIT_MASK \u003c\u003c ID_AA64PFR0_DIT_SHIFT)\n        cbz     x8, 1f\n#endif\n        mov     x8, #DIT_BIT\n        msr     DIT, x8\n1:\n#endif /* ENABLE_FEAT_DIT */\n```",
+      "parentUuid": "39616a6e_4cfda080",
+      "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "092165c8_3ba5de53",
         "filename": "lib/extensions/sysreg128/sysreg128.S",
         "patchSetId": 17
