@@ -1,0 +1,13 @@
+Maintainer-Review+1: Julius Werner <jwerner@chromium.org>
+Maintainer-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Verified+1: jason-ch.chen <Jason-ch.Chen@mediatek.com>
+Code-Review+1: Yidi Lin <yidilin@chromium.org>
+Allow-CI+2: Govindraj Raja <govindraj.raja@arm.com>
+Code-Review+1: jason-ch.chen <Jason-ch.Chen@mediatek.com>
+Code-Owner-Review+1: jason-ch.chen <Jason-ch.Chen@mediatek.com>
+Submitted-by: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-at: Tue, 28 Jan 2025 22:08:10 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33965
+Comments-Total: 34
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
