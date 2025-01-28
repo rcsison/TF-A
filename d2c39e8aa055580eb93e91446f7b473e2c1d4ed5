@@ -34,6 +34,24 @@
       "parentUuid": "72ad3e0d_315fabb2",
       "revId": "d2c39e8aa055580eb93e91446f7b473e2c1d4ed5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d67784_f4bc65f6",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-28T17:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "393e16af_8ca7292f",
+      "revId": "d2c39e8aa055580eb93e91446f7b473e2c1d4ed5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
