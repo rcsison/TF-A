@@ -1,0 +1,10 @@
+Code-Owner-Review+1: Olivier Deprez <olivier.deprez@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Allow-CI+1: Yann Gautier <yann.gautier@st.com>
+Submitted-by: Olivier Deprez <olivier.deprez@arm.com>
+Submitted-at: Tue, 28 Jan 2025 08:23:12 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32957
+Comments-Total: 14
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
