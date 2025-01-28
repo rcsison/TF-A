@@ -494,6 +494,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac50580a_b7793abd",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-28T13:44:26Z",
+      "side": 1,
+      "message": "Currently with `ENABLE_FEAT_D128\u003d\u003d1`, mrrs/msrr is always used, so I believe the behavior is correct:\n```\n.macro _mrrs regins:req\n#if ENABLE_FEAT_D128 \u003d\u003d 2\n        is_feat_sysreg128_present_asm x0\n        bne     1f\n        /* If FEAT_SYSREG128 is not implemented then use mrs */\n        .inst   0xD5300000 | (\\regins)  /* mrs  x0, \\regins */\n        ret\n#endif\n1:\n        .inst   0xD5700000 | (\\regins)  /* mrrs x0, x1, \\regins */\n        ret\n.endm```",
+      "parentUuid": "87a972cc_23edf584",
+      "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "092165c8_3ba5de53",
         "filename": "lib/extensions/sysreg128/sysreg128.S",
         "patchSetId": 17
