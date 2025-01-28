@@ -127,6 +127,15 @@ cpu_reset_func_start cortex_x3
 	msr	SSBS, xzr
 cpu_reset_func_end cortex_x3
 
+func check_smccc_arch_workaround_4
+#if WORKAROUND_CVE_2024_7881
+	mov     x0, #ERRATA_APPLIES
+#else
+	mov	x0, #ERRATA_MISSING
+#endif
+       ret
+endfunc check_smccc_arch_workaround_4
+
 	/* ----------------------------------------------------
 	 * HW will do the cache maintenance while powering down
 	 * ----------------------------------------------------
@@ -162,6 +171,10 @@ func cortex_x3_cpu_reg_dump
 	ret
 endfunc cortex_x3_cpu_reg_dump
 
-declare_cpu_ops cortex_x3, CORTEX_X3_MIDR, \
+declare_cpu_ops_wa_4 cortex_x3, CORTEX_X3_MIDR, \
 	cortex_x3_reset_func, \
+	CPU_NO_EXTRA1_FUNC, \
+	CPU_NO_EXTRA2_FUNC, \
+	CPU_NO_EXTRA3_FUNC, \
+	check_smccc_arch_workaround_4, \
 	cortex_x3_core_pwr_dwn
