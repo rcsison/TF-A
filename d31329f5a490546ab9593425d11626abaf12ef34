@@ -528,6 +528,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb645e5_42504fb4",
+        "filename": "lib/extensions/sysreg128/sysreg128.S",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-28T13:51:35Z",
+      "side": 1,
+      "message": "I suppose I should have checked this myself. The code will not handle the 1 case however that is handled in arch_helpers.h.\n\nIt can stay as it is.",
+      "parentUuid": "c43bc534_0cc00ece",
+      "revId": "d31329f5a490546ab9593425d11626abaf12ef34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "092165c8_3ba5de53",
