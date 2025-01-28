@@ -218,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2062f401_69a2e4b4",
+        "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-28T16:46:33Z",
+      "side": 1,
+      "message": "Yes, please make the change for better clarity.",
+      "parentUuid": "75833b9b_3d2cf662",
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9206a6f2_5f81c21d",
         "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
         "patchSetId": 4
@@ -253,6 +271,30 @@
       "side": 1,
       "message": "The reason is here we are accessing sdei_ctx and in the generic case i.e,\ncm_el1_context_save( ), we work on cpu_ctx.\n\nSo at the top level, even though they appear same, internally we are referring to different entities. \nHere:\n * The struct entity is sdei_el1_ctx_regs, and in the other case its cpu_context_t.\n \n Hence I introduced this new api, and made it private to sdei alone.\n Further, under this sdei_el1_ctx_t , we are having a copy of el1_sysregs_t.\n Hence, I made the apis ( el1_sysregs_context_save and el1_sysregs_context_restore ) global.",
       "parentUuid": "9206a6f2_5f81c21d",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 25
+      },
+      "revId": "59f5844d3b701cdf228626d043fe5605e16d4e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdbd1d09_0faa376e",
+        "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-01-28T16:46:33Z",
+      "side": 1,
+      "message": "Thanks a lot for the clarication.",
+      "parentUuid": "bc4e9748_03b67d85",
       "range": {
         "startLine": 185,
         "startChar": 1,
