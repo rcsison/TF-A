@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36008009_f52d72e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-28T17:01:15Z",
+      "side": 1,
+      "message": "Considering Icen\u0027s previous CoR+1 vote, as there are no functional changes in the latest patch.",
+      "revId": "2e361319ac1907009b42da657f7c55a50a9ccca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
