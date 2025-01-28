@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0c6b79_53447aff",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "nitpick: \u0027a\u0027",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bf0834_51406a04",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "nitpick: move struct outside of highlighted text e.g.\n\n    ... takes a ``console_t`` struct pointer placed in x0 ...",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0113c690_00341cfc",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "\u0027console_t structure pointer\u0027 and other instances below",
+      "range": {
+        "startLine": 102,
+        "startChar": 56,
+        "endLine": 102,
+        "endChar": 83
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfed074_93c808c6",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "This doesn\u0027t read well. Afaiu finish_console_register isn\u0027t a function as stated but a macro to which driver, putc, getc, flush are macro arguments. Is it possible to reword it better?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 78
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35fe4de_07ff2cfa",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "use the same format everywhere e.g. ``console_t`` or **console_t**",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 20
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ccdec0b_5a307e08",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "nitpick: ``console_set_scope``",
+      "range": {
+        "startLine": 159,
+        "startChar": 28,
+        "endLine": 159,
+        "endChar": 47
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db00b7f6_9cae016e",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "why capital letters?",
+      "range": {
+        "startLine": 162,
+        "startChar": 11,
+        "endLine": 162,
+        "endChar": 19
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1fe2b6_25e9a5e8",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "This renders in italics, is this required?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 73
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e15320_fef4288f",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 194,
+        "startChar": 52,
+        "endLine": 194,
+        "endChar": 54
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fc717b_68db8360",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "switching",
+      "range": {
+        "startLine": 200,
+        "startChar": 59,
+        "endLine": 200,
+        "endChar": 67
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff95d69_d56e87a1",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 219,
+        "startChar": 5,
+        "endLine": 219,
+        "endChar": 13
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1d8493_321d6c7d",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "This doesn\u0027t render well in RTD, can you make it a bulleted list?",
+      "range": {
+        "startLine": 247,
+        "startChar": 61,
+        "endLine": 249,
+        "endChar": 79
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb39400_98c62c88",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "by invoking the",
+      "range": {
+        "startLine": 280,
+        "startChar": 32,
+        "endLine": 280,
+        "endChar": 38
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ed346c_0fb75fcc",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "In the PL011 implementation,",
+      "range": {
+        "startLine": 282,
+        "startChar": 61,
+        "endLine": 282,
+        "endChar": 69
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5a23d3_3ae91858",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "flushes?",
+      "range": {
+        "startLine": 316,
+        "startChar": 14,
+        "endLine": 316,
+        "endChar": 31
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69b5af5_c1e596fd",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "suggest rephrasing",
+      "range": {
+        "startLine": 319,
+        "startChar": 8,
+        "endLine": 320,
+        "endChar": 47
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c73d89_33675302",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-28T09:27:04Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 322,
+        "startChar": 21,
+        "endLine": 322,
+        "endChar": 31
+      },
+      "revId": "276c9c637cbb0dc862a29be3cdfe4d6f1194c3e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
