@@ -16,6 +16,24 @@
       "message": "nit: please wrap at 72 characters. With gerrit\u0027s wrapping the message is a bit hard to read",
       "revId": "cbb4e872022e520f7ec81228f8cb8e2de3f237ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b3852c_2369b2c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-28T06:26:37Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "eebfe8c1_ff131cd4",
+      "revId": "cbb4e872022e520f7ec81228f8cb8e2de3f237ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
