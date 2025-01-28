@@ -16,6 +16,46 @@
       "message": "Hi,\nFYI. Govindraj will be helping with reviews.",
       "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71dfb011_ff62cb9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-28T21:21:26Z",
+      "side": 1,
+      "message": "Please ensure correct license header across all files. rest LGTM.",
+      "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f9bbe3_45ec663e",
+        "filename": "plat/ti/k3/common/drivers/pm/include/build_assert.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-28T21:21:26Z",
+      "side": 1,
+      "message": "Hi Based on earlier question raised by Dhruva on discord, these license headers may not be allowed.\n\nhttps://discord.com/channels/1106321706588577904/1106322058662645890/1329148654627454976",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
