@@ -34,6 +34,29 @@
       "parentUuid": "87de3e5a_b3c649c9",
       "revId": "deb2d00f6e6b96ec1d0986d4d6e93fc8558d4a79",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdf0a6e_dc55c408",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-01-28T11:08:24Z",
+      "side": 1,
+      "message": "The bit lock array has to be allocated statically in the platform layer (of BL31) and passed to this function as an argument.\n\nFor ARM platform, it will be a static array , but other platforms could allocate this outside as a carveout if needed.",
+      "range": {
+        "startLine": 1258,
+        "startChar": 21,
+        "endLine": 1258,
+        "endChar": 25
+      },
+      "revId": "deb2d00f6e6b96ec1d0986d4d6e93fc8558d4a79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
