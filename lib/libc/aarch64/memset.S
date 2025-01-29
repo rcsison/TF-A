@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,17 +8,39 @@
 
 	.global	memset
 
+.macro memset_mops
+	mov	x3, x0
+	.inst   0x19c10443	/* setp    [x3]!, x2!, x1  */
+	.inst   0x19c14443	/* setm    [x3]!, x2!, x1  */
+	.inst   0x19c18443	/* sete    [x3]!, x2!, x1  */
+	ret
+.endm
+
 /* -----------------------------------------------------------------------
  * void *memset(void *dst, int val, size_t count)
  *
  * Copy the value of 'val' (converted to an unsigned char) into
  * each of the first 'count' characters of the object pointed to by 'dst'.
  *
+ * This function uses the more efficient FEAT_MOPS memset
+ * if available or uses manual method as fallback.
+ *
  * Returns the value of 'dst'.
  * -----------------------------------------------------------------------
  */
 func memset
 	cbz	x2, exit		/* exit if 'count' = 0 */
+
+#if ENABLE_FEAT_MOPS
+#if ENABLE_FEAT_MOPS == 2
+	is_feat_mops_present_asm x5
+	beq	no_mops
+#endif
+	memset_mops
+no_mops:
+#endif
+
+#if ENABLE_FEAT_MOPS != 1
 	mov	x3, x0			/* keep x0 */
 	tst	x0, #7
 	b.eq	aligned			/* 8-bytes aligned */
@@ -60,5 +82,5 @@ less_4:	tbz	w2, #1, less_2		/* < 2 bytes */
 less_2:	tbz	w2, #0, exit
 	strb	w1, [x3]		/* write 1 byte */
 exit:	ret
-
+#endif
 endfunc	memset

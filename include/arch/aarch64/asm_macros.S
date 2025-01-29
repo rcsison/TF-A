@@ -342,7 +342,7 @@
 	ands	\reg, \reg, #(ID_AA64ISAR2_SYSREG128_MASK << ID_AA64ISAR2_SYSREG128_SHIFT)
 	.endm
 
-.macro call_reset_handler
+	.macro call_reset_handler
 #if !(defined(IMAGE_BL2) && ENABLE_RME)
 	/* ---------------------------------------------------------------------
 	 * It is a cold boot.
@@ -362,5 +362,17 @@
 	/* The cpu_ops reset handler can clobber x0 - x19, x30 */
 	blr	x2
 #endif
-.endm
+	.endm
+
+	/*
+	 * is_feat_mops_present_asm - Checks if FEAT_MOPS is implemented
+	 *
+	 * Arguments:
+	 * reg: Register for temporary use.
+	 * Clobbers: reg
+	 */
+	.macro is_feat_mops_present_asm reg:req
+	mrs	\reg, ID_AA64ISAR2_EL1
+	tst	\reg, #(ID_AA64ISAR2_EL1_MOPS_MASK << ID_AA64ISAR2_EL1_MOPS_SHIFT)
+	.endm
 #endif /* ASM_MACROS_S */
