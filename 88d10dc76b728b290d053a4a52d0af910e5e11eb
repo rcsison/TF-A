@@ -104,6 +104,30 @@
       },
       "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94fc57e0_c2126072",
+        "filename": "plat/ti/k3/common/drivers/pm/include/build_assert.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-29T21:53:40Z",
+      "side": 1,
+      "message": "Also I see missing license headers in some parts of the patch -\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34815/2/plat/ti/k3/common/drivers/pm/include/lib/container_of.h",
+      "parentUuid": "893e316b_a23863e7",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
