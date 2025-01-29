@@ -57,6 +57,30 @@
       },
       "revId": "deb2d00f6e6b96ec1d0986d4d6e93fc8558d4a79",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d26842a_47b0025b",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-29T13:23:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cdf0a6e_dc55c408",
+      "range": {
+        "startLine": 1258,
+        "startChar": 21,
+        "endLine": 1258,
+        "endChar": 25
+      },
+      "revId": "deb2d00f6e6b96ec1d0986d4d6e93fc8558d4a79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
