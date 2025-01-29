@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6718d97a_8302a63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-01-29T22:48:39Z",
+      "side": 1,
+      "message": "Wait for the commit summary scope change and the CI results before merge.",
+      "revId": "46226fc3883aa902cc8fa1c11265c2be0497a68b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
