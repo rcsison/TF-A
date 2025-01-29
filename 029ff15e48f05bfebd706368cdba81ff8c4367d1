@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e45405_1b32da0e",
+        "filename": "include/lib/psa/rse_crypto_defs.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2025-01-29T15:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802894ab_5566fff1",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59ba3784_35c1df00",
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e73ace6a_2b6ebebf",
+        "filename": "plat/arm/board/tc/tc_trng.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2025-01-29T15:03:17Z",
+      "side": 1,
+      "message": "Last i recall if those weren\u0027t called we had build issues as one/either of the included packages weren\u0027t used. Leo said he will be testing it so we will update it when a conclusion is reached",
+      "parentUuid": "278c9fe2_9fd8d96e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3960da1d_2010dadc",
         "filename": "plat/arm/board/tc/tc_trng.c",
         "patchSetId": 14
@@ -83,6 +131,24 @@
       "writtenOn": "2025-01-29T09:01:25Z",
       "side": 1,
       "message": "Can you mention entropy instead, as it most likely returns the actual value by communicating with RSE?",
+      "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5125ea6_76700a82",
+        "filename": "plat/arm/board/tc/tc_trng.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2025-01-29T15:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3960da1d_2010dadc",
       "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -100,6 +166,30 @@
       "writtenOn": "2025-01-29T09:01:25Z",
       "side": 1,
       "message": "Why discard the output from this function? It\u0027s better to handle the error, possibly by panicking on failure.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fa7229_1fa91d65",
+        "filename": "plat/arm/board/tc/tc_trng.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2025-01-29T15:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9641e8b_7c94a0c3",
       "range": {
         "startLine": 54,
         "startChar": 1,
