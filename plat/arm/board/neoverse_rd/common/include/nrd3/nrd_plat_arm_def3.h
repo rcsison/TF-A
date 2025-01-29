@@ -30,6 +30,8 @@
 					NRD_MAX_CPUS_PER_CLUSTER *	\
 					NRD_MAX_PE_PER_CPU)
 
+#define PLATFORM_NODE_CORE_COUNT	(PLATFORM_CORE_COUNT/NRD_CHIP_COUNT)
+
 /*******************************************************************************
  * PA/VA config
  ******************************************************************************/
