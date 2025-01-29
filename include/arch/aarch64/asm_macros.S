@@ -326,4 +326,9 @@
 	adrp	\dst, \sym
 	add	\dst, \dst, :lo12:\sym
 	.endm
+
+	.macro is_feat_mops_present_asm reg:req
+	mrs	\reg, ID_AA64ISAR2_EL1
+	tst	\reg, #(ID_AA64ISAR2_EL1_MOPS_MASK << ID_AA64ISAR2_EL1_MOPS_SHIFT)
+	.endm
 #endif /* ASM_MACROS_S */
