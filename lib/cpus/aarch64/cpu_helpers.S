@@ -13,6 +13,7 @@
 #include <lib/cpus/cpu_ops.h>
 #include <lib/cpus/errata.h>
 #include <lib/el3_runtime/cpu_data.h>
+#include <lib/per_cpu/per_cpu_macros.S>
 
 	/*
 	 * Initializes the cpu_ops_ptr if not already initialized
@@ -22,7 +23,7 @@
 	 */
 	.globl	init_cpu_ops
 func init_cpu_ops
-	mrs	x6, tpidr_el3
+	base_this_cpu_ptr x6
 	ldr	x0, [x6, #CPU_DATA_CPU_OPS_PTR]
 	cbnz	x0, 1f
 	mov	x10, x30
