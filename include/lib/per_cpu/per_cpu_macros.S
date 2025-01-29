@@ -53,4 +53,17 @@
 	madd	x0, x3, x2, x1
 .endm
 
+/* -----------------------------------------------------------------
+ *	Populates tpidr_el3  with cpu specific per cpu section's
+ *	offset address.
+ *	Clobbers: x0 - x3
+ * -----------------------------------------------------------------
+ */
+.macro per_cpu_init
+	bl	plat_my_core_pos
+	per_cpu_pe_addr x0
+	/* Update tpidr_el3 with offset */
+	msr	tpidr_el3, x0
+.endm
+
 #endif
