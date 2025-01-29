@@ -16,6 +16,24 @@
       "message": "I\u0027m not familiar with SDEI, so maybe my thinking isn\u0027t correct, but why are we fully interrupting secure world? Wouldn\u0027t masking NS interrupts while secure is executing or informing the spmd to save its context more appropriate? Are the SDEI interrupts that urgent? I couldn\u0027t quickly get an answer from the spec.\n\ncode itself is LGTM otherwise",
       "revId": "e22c134577cca47139ada06392653629c34e4a37",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c7c5c3_cc47041e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-01-29T17:09:42Z",
+      "side": 1,
+      "message": "RAS errors are critical events and need to be addressed at the earliest at EL3.\nSo secure world interruption is necessary.\nException Handling Framework is the main component who works in conjunction with all other dispatchers (SDEI) at EL3 and deciding who will be serviced first/last.\n\nHere we are addressing this usecase wherein:\n\n\"https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/26082/5/plat/arm/board/fvp/aarch64/fvp_lsp_ras_sp.c\"\nKindly read the comments wherein SPMC at S-EL2 is not able to save/restore context in this case, hence EL3-SDEI dispatcher has to handle that part.",
+      "parentUuid": "c08f995b_6f59579e",
+      "revId": "e22c134577cca47139ada06392653629c34e4a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
