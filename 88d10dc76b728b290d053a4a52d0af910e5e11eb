@@ -80,6 +80,30 @@
       },
       "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893e316b_a23863e7",
+        "filename": "plat/ti/k3/common/drivers/pm/include/build_assert.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-29T21:51:36Z",
+      "side": 1,
+      "message": "Hi Kamlesh,\n\nCould you please clarify why this patch is posted using LGPLv2.1 versus other patches like mailbox is using SPDX\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33968/14/plat/ti/k3/common/drivers/mailbox/mailbox.c",
+      "parentUuid": "41efdc40_1e64ffb0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
