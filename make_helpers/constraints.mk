@@ -391,3 +391,10 @@ endif
 ifeq (${LFA_SUPPORT},1)
         $(warning LFA_SUPPORT is an experimental feature)
 endif #(LFA_SUPPORT)
+
+ifeq ($(NUMA_AWARE_PER_CPU),1)
+    ifneq ($(PER_CPU),1)
+        $(warning NUMA_AWARE_PER_CPU=1 requires PER_CPU=1. Overriding PER_CPU.)
+        override PER_CPU := 1
+    endif
+endif
