@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,14 +8,27 @@
 #include <drivers/arm/gic600_multichip.h>
 #include <drivers/arm/rse_comms.h>
 #include <drivers/arm/smmu_v3.h>
-
+#include <lib/per_cpu/per_cpu.h>
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
+
+#include <nrd_css_fw_def3.h>
 #include <nrd_plat.h>
 #include <nrd_variant.h>
 #include <rdv3_rse_comms.h>
 
 #define RT_OWNER 0
+
+#if NUMA_AWARE_PER_CPU
+/* Base address for different per CPU sections */
+const uintptr_t per_cpu_nodes_base[] = {
+	(uintptr_t)PER_CPU_START,
+	(uintptr_t)NRD_REMOTE_CHIP_MEM_OFFSET(1),
+	(uintptr_t)NRD_REMOTE_CHIP_MEM_OFFSET(2),
+	(uintptr_t)NRD_REMOTE_CHIP_MEM_OFFSET(3)
+
+};
+#endif
 
 /*
  * Base addr of the frame that allocated by the platform
@@ -131,6 +144,30 @@ static uintptr_t rdv3mc_multichip_gicr_frames[] = {
 	UL(0)	/* Zero Termination */
 };
 #endif /* NRD_PLATFORM_VARIANT == 2 */
+
+#if (NRD_PLATFORM_VARIANT == 2)
+void __init bl31_plat_arch_setup(void)
+{
+#if NUMA_AWARE_PER_CPU
+	int ret;
+#endif
+	arm_bl31_plat_arch_setup();
+#if NUMA_AWARE_PER_CPU
+	/* Add mmap for all remote chips */
+	for (int i = 1; i <= 3 ; i++) {
+		ret = mmap_add_dynamic_region(
+		NRD_REMOTE_CHIP_MEM_OFFSET(i),
+		NRD_REMOTE_CHIP_MEM_OFFSET(i),
+		NRD_CSS_PAGE_ALIGN((PER_CPU_END - PER_CPU_START)),
+		MT_MEMORY | MT_RW | EL3_PAS);
+		if (ret != 0) {
+			ERROR("Failed to add per-cpu mmap (ret=%d)", ret);
+			panic();
+		}
+	}
+#endif
+}
+#endif
 
 void bl31_platform_setup(void)
 {
