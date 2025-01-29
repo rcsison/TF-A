@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09f5573_67a9fa21",
+        "filename": "fdts/rdfremont-defs.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-01-29T13:46:13Z",
+      "side": 1,
+      "message": "This has been reduced to Macros only needed for RD-V3 and variants. Marking resolved, please re-open if required.",
+      "parentUuid": "a6d56179_ffd17a59",
+      "revId": "52ee2db44664739b9eecaf3a77835257f7dc49d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "840994e2_a6d33b2a",
