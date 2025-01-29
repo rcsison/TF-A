@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62ecd20_c5571181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-29T22:02:18Z",
+      "side": 1,
+      "message": "Hi Yong Wu,\n\nCould you please resolve merge conflicts? might need a rebase?",
+      "revId": "3051ccca5a12a154c595ac77ca12c9a2239744b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
