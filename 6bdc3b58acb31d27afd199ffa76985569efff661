@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d253c1e_53719a56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2025-01-29T08:32:43Z",
+      "side": 1,
+      "message": "Please upstream the patch for initialization RSE in earlier phase.  Otherwise, based on our test, it might cause booting failure issue.",
+      "revId": "6bdc3b58acb31d27afd199ffa76985569efff661",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19eb8c6c_f8ec9a81",
