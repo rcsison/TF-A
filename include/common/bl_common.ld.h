@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2022, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,6 +7,9 @@
 #ifndef BL_COMMON_LD_H
 #define BL_COMMON_LD_H
 
+#if defined(IMAGE_BL31) && PER_CPU
+#include <lib/per_cpu/per_cpu_defs.h>
+#endif /* defined(IMAGE_BL31) && PER_CPU */
 #include <platform_def.h>
 
 #ifdef __aarch64__

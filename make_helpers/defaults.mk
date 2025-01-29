@@ -451,3 +451,10 @@ USE_DSU_DRIVER			:= 0
 
 # Define the separation of BL2 flag, by default it is disabled.
 SEPARATE_BL2_FIP		:=	0
+
+# Disable per-cpu framework by default.
+PER_CPU				:= 0
+
+# Disable NUMA awareness for per-CPU framework by default. Platforms should
+# enable this feature if needed
+NUMA_AWARE_PER_CPU		:= 0

@@ -397,3 +397,9 @@ ifneq (${ENABLE_FEAT_MPAM_PE_BW_CTRL},0)
                 $(error "ENABLE_FEAT_MPAM_PW_BW_CTRL requires ENABLE_FEAT_MPAM")
         endif
 endif #(ENABLE_FEAT_MPAM_PE_BW_CTRL)
+
+ifeq ($(NUMA_AWARE_PER_CPU),1)
+    ifneq ($(PER_CPU),1)
+        $(error NUMA_AWARE_PER_CPU=1 requires PER_CPU=1.)
+    endif
+endif

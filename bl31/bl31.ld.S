@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -200,6 +200,23 @@ SECTIONS {
 
     STACK_SECTION >NOBITS
     BSS_SECTION >NOBITS
+
+#if PER_CPU
+    /* The .per_cpu section gets initialised to 0 at runtime. */
+    .per_cpu (NOLOAD) : ALIGN(CACHE_WRITEBACK_GRANULE) {
+        __PER_CPU_START__ = .;
+        __PER_CPU_START_UNIT__ = .;
+        *(SORT_BY_ALIGNMENT(.per_cpu*))
+        __PER_CPU_END_UNIT__ = .;
+        . = ALIGN(CACHE_WRITEBACK_GRANULE);
+        __PER_CPU_END_UNIT_CLA__ = .;
+        __PER_CPU_UNIT_SECTION_SIZE__ =
+        ABSOLUTE(__PER_CPU_END_UNIT_CLA__ - __PER_CPU_START_UNIT__);
+        . = . + (PER_CPU_NODE_CORE_COUNT - 1) * __PER_CPU_UNIT_SECTION_SIZE__;
+        __PER_CPU_END__ = .;
+    } >NOBITS
+#endif
+
     XLAT_TABLE_SECTION >NOBITS
 
 #if USE_COHERENT_MEM
