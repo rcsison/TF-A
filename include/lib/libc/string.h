@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /*
- * Portions copyright (c) 2018-2020, Arm Limited and Contributors.
+ * Portions copyright (c) 2018-2025, Arm Limited and Contributors.
  * Portions copyright (c) 2023, Intel Corporation. All rights reserved.
  * All rights reserved.
  */
@@ -15,6 +15,19 @@
 #include <stddef.h>
 
 void *memcpy(void *dst, const void *src, size_t len);
+#ifdef __aarch64__
+static inline void *memcpy_mops(void *dst, const void *src, size_t len) {
+    __asm__ volatile ("mov x3, %0" :: "r"(dst));
+    __asm__ volatile (".inst 0x19010443");
+    __asm__ volatile (".inst 0x19410443");
+    __asm__ volatile (".inst 0x19810443");
+    return dst;
+}
+#else
+static inline void *memcpy_mops(void *dst, const void *src, size_t len) {
+	return dst;
+}
+#endif
 int memcpy_s(void *dst, size_t dsize, void *src, size_t ssize);
 void *memmove(void *dst, const void *src, size_t len);
 int memcmp(const void *s1, const void *s2, size_t len);
