@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5f9bc7_3d149779",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-29T21:45:07Z",
+      "side": 1,
+      "message": "sizeof(msg-\u003ebuf[0]);",
+      "range": {
+        "startLine": 110,
+        "startChar": 31,
+        "endLine": 110,
+        "endChar": 38
+      },
+      "revId": "aae5f0cf5b4a6feb0fe79ef1bc04262b2615921e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92cc963c_76f4bd48",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-29T21:45:07Z",
+      "side": 1,
+      "message": "diito",
+      "range": {
+        "startLine": 115,
+        "startChar": 21,
+        "endLine": 115,
+        "endChar": 28
+      },
+      "revId": "aae5f0cf5b4a6feb0fe79ef1bc04262b2615921e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
