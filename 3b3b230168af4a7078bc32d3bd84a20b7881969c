@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f876159e_a3e77587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-01-29T13:07:32Z",
+      "side": 1,
+      "message": "Nishant Menon is maintainer of TI platforms, can he provide CoR votes? if not then some other person from TI need to be marked a maintainer of k3 platforms in docs/about/maintainers.rst",
+      "revId": "3b3b230168af4a7078bc32d3bd84a20b7881969c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
