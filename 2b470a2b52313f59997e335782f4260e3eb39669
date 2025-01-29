@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37ce37f_a4805040",
+        "filename": "include/lib/cpus/wa_cve_2024_7881.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-29T10:06:15Z",
+      "side": 1,
+      "message": "as with govind\u0027s patches, this should live in include/lib/cpus/errata.h. The headers for the other CVEs could also be moved there as that file didn\u0027t exist when they happened",
+      "revId": "2b470a2b52313f59997e335782f4260e3eb39669",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5348d0c4_90fb72ad",
+        "filename": "lib/cpus/aarch64/cpu_helpers.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-29T10:06:15Z",
+      "side": 1,
+      "message": "I appreciate sticking to the existing pattern, but do we need to burden the cpu ops structure with this? We have the errata framework exactly for these purposes. The list of errata can be searched by erratum/cve number and it\u0027s already populated. In fact, this is probably an opportunity to get rid of the EXTRAx fields entirely.\n\nIf this really does need to be like this, then why not not do it in C?  It\u0027s only to be called from C. Also, this family of functions is highly identical, can a macro not be used to deduplicate a bit?",
+      "revId": "2b470a2b52313f59997e335782f4260e3eb39669",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba3e8e0_7cff051d",
+        "filename": "lib/cpus/aarch64/neoverse_v3.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-29T10:06:15Z",
+      "side": 1,
+      "message": "why not use the function that `check_erratum_chosen neoverse_v3, CVE(2024, 7881), WORKAROUND_CVE_2024_7881` produced? It\u0027s entirely identical as far as I can tell",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "2b470a2b52313f59997e335782f4260e3eb39669",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
