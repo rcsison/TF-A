@@ -8,10 +8,8 @@
 
 #include <lib/cassert.h>
 #include <lib/el3_runtime/cpu_data.h>
+#include <lib/per_cpu/per_cpu.h>
 #include <plat/common/platform.h>
-
-/* The per_cpu_ptr_cache_t space allocation */
-cpu_data_t percpu_data[PLATFORM_CORE_COUNT];
 
 #ifndef __aarch64__
 cpu_data_t *_cpu_data(void)
@@ -19,3 +17,6 @@ cpu_data_t *_cpu_data(void)
 	return _cpu_data_by_index(plat_my_core_pos());
 }
 #endif
+
+/* percpu_data space allocation */
+DEFINE_PER_CPU_BASE(cpu_data_t, percpu_data);
