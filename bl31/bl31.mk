@@ -52,6 +52,11 @@ BL31_SOURCES		+=	bl31/bl31_main.c				\
 				${SPMC_SOURCES}					\
 				${SPM_SOURCES}
 
+ifeq (${PER_CPU},1)
+BL31_SOURCES		+=	lib/per_cpu/per_cpu_asm.S			\
+				lib/per_cpu/per_cpu.c
+endif
+
 VENDOR_EL3_SRCS		+=	services/el3/ven_el3_svc.c
 
 ifeq (${ENABLE_PMF}, 1)
