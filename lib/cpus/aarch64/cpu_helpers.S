@@ -13,6 +13,7 @@
 #include <lib/cpus/cpu_ops.h>
 #include <lib/cpus/errata.h>
 #include <lib/el3_runtime/cpu_data.h>
+#include <lib/per_cpu/per_cpu_macros.S>
 
 #if defined(IMAGE_BL31) && CRASH_REPORTING
 	/*

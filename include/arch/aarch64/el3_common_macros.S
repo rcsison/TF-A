@@ -11,6 +11,7 @@
 #include <asm_macros.S>
 #include <assert_macros.S>
 #include <context.h>
+#include <lib/el3_runtime/cpu_data.h>
 #include <lib/xlat_tables/xlat_tables_defs.h>
 
 	/*
