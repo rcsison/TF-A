@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff3d32d_267b0aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-01-29T08:32:49Z",
+      "side": 1,
+      "message": "Rebased on latest integration and pushed.\nAlso fixed a few issues that were caught while running internal tool to check for MISRA C related concerns.\n\nThanks for your review Govidraj,\nAddressed a couple of comments.\n\n\nOne thing I am still not able to understand is everytime I push the branch Madhukar gets added to CC automatically. Kindly let me know what needs to be changed on my end such that Madhukar doesn\u0027t get spammed?",
+      "revId": "aa656f88cd958881b7224a35779bff31cae7867d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
