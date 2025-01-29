@@ -34,6 +34,24 @@
       "parentUuid": "e8ecbb89_f4388516",
       "revId": "2c09bf93f0cfa0dae8a8829921e62e6093bbeacf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c50860_1c69ef7f",
+        "filename": "changelog.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-29T20:55:11Z",
+      "side": 0,
+      "message": "I have populated them as deprecated.\n\n\u003e But the commitlint script in CI should be updated to display an error if the scope used for a patch is deprecated.\n\nSorry this is something I am not sure about I need to check.",
+      "parentUuid": "99e83968_4a86e2e3",
+      "revId": "2c09bf93f0cfa0dae8a8829921e62e6093bbeacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
