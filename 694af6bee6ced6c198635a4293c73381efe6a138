@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3a09ef_993c075c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-29T22:49:27Z",
+      "side": 1,
+      "message": "thanks, I\u0027ll try it out",
+      "parentUuid": "51343198_0ea88112",
+      "revId": "694af6bee6ced6c198635a4293c73381efe6a138",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e062995_c5bc1737",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7efe1d2e_bf1539bc",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-29T22:49:27Z",
+      "side": 1,
+      "message": "I think the actual values are not that important, really it\u0027s that this group of values in this format identifies this HOB extended type.\n\nWhen written out in C, they are written as just one big list of numbers basically: https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/34356/5/include/lib/hob/hob_guid.h\n\nTo me, this is clearer as is but I\u0027ll run a formatter and see what it looks like",
+      "parentUuid": "6e062995_c5bc1737",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "694af6bee6ced6c198635a4293c73381efe6a138",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59a25ec4_1c2a6048",
         "filename": "tools/sptool/hob.py",
         "patchSetId": 11
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-29T10:28:58Z",
       "side": 1,
       "message": "`property` is a keyword in Python, you probably want to use a different name here.",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "694af6bee6ced6c198635a4293c73381efe6a138",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5e4c9c_b6663696",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-29T22:49:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59a25ec4_1c2a6048",
       "range": {
         "startLine": 77,
         "startChar": 8,
