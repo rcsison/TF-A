@@ -11,6 +11,8 @@
 #include <asm_macros.S>
 #include <assert_macros.S>
 #include <context.h>
+#include <lib/el3_runtime/cpu_data.h>
+#include <lib/per_cpu/per_cpu_macros.S>
 #include <lib/xlat_tables/xlat_tables_defs.h>
 
 	/*
@@ -57,13 +59,19 @@ feat_sctlr2_not_supported\@:
 
 #ifdef IMAGE_BL31
 	/* ---------------------------------------------------------------------
-	 * Initialise the per-cpu cache pointer to the CPU.
+	 * If PER_CPU is enabled : Initialise the per-cpu framework to utilize
+	 * tpidr_el3.
+	 * If PER_CPU is disabled : Initialise tpidr_el3 with the base address of
+	 * the current CPU's percpu_data structure.
 	 * This is done early to enable crash reporting to have access to crash
 	 * stack. Since crash reporting depends on cpu_data to report the
 	 * unhandled exception, not doing so can lead to recursive exceptions
 	 * due to a NULL TPIDR_EL3.
 	 * ---------------------------------------------------------------------
 	 */
+#if PER_CPU
+	per_cpu_init
+#else
 	bl	plat_my_core_pos
 	/* index into the cpu_data */
 	mov_imm	x1, CPU_DATA_SIZE
@@ -71,6 +79,8 @@ feat_sctlr2_not_supported\@:
 	adr_l	x1, percpu_data
 	add	x0, x0, x1
 	msr	tpidr_el3, x0
+
+#endif /* PER_CPU */
 #endif /* IMAGE_BL31 */
 
 	/* ---------------------------------------------------------------------
