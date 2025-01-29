@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d304b31_f52b96b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-29T09:54:18Z",
+      "side": 1,
+      "message": "I just modified the commit message so that the lines are less than 72 characters for gerrit.",
+      "revId": "1c12cd10fc4662141777f5b0fc0fbac2d00f50c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
