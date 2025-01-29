@@ -340,4 +340,17 @@
 	mrs	\reg, ID_AA64ISAR2_EL1
 	ands	\reg, \reg, #(ID_AA64ISAR2_SYSREG128_MASK << ID_AA64ISAR2_SYSREG128_SHIFT)
 	.endm
+
+	/*
+	 * is_feat_mops_present_asm - Checks if FEAT_MOPS is implemented
+	 *
+	 * Arguments:
+	 * reg: Register for temporary use.
+	 * Clobbers: reg
+	 */
+	.macro is_feat_mops_present_asm reg:req
+	#if ENABLE_FEAT_MOPS == 2
+	mrs	\reg, ID_AA64ISAR2_EL1
+	tst	\reg, #(ID_AA64ISAR2_EL1_MOPS_MASK << ID_AA64ISAR2_EL1_MOPS_SHIFT)
+	#endif /* ENABLE_FEAT_MOPS */
 #endif /* ASM_MACROS_S */
