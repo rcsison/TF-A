@@ -69,6 +69,8 @@ static inline bool errata_a75_764081_applies(void)
 unsigned int check_if_affected_core(void);
 #endif
 
+bool errata_ich_vmcr_el2_applies(void);
+
 #else
 
 /*
