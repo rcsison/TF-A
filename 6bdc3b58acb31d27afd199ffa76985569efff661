@@ -33,6 +33,24 @@
       "message": "Need change to : `write_ctx_reg(gpregs, rt, entropy);`",
       "revId": "6bdc3b58acb31d27afd199ffa76985569efff661",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5f27e3_a1fe9eec",
+        "filename": "plat/arm/board/tc/tc_rng_trap.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2025-01-29T08:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19eb8c6c_f8ec9a81",
+      "revId": "6bdc3b58acb31d27afd199ffa76985569efff661",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
