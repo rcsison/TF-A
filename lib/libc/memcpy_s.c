@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2023, Intel Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -8,6 +8,8 @@
 #include <errno.h>
 #include <stddef.h>
 #include <string.h>
+
+#include <arch_features.h>
 
 int memcpy_s(void *dst, size_t dsize, void *src, size_t ssize)
 {
@@ -56,9 +58,12 @@ int memcpy_s(void *dst, size_t dsize, void *src, size_t ssize)
 	/*
 	 * Start copy process when there is no error
 	 */
-	while (ssize--) {
-		d[ssize] = s[ssize];
+	if (is_feat_mops_supported()) {
+		memcpy_mops(dst, src, ssize);
+	} else {
+		while (ssize--) {
+			d[ssize] = s[ssize];
+		}
 	}
-
 	return 0;
 }
