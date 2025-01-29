@@ -95,6 +95,7 @@
 #include <stdint.h>
 
 #include <arch_helpers.h>
+#include <context.h>
 #include <lib/cassert.h>
 #include <lib/psci/psci.h>
 
@@ -109,14 +110,6 @@
 		(cpu_data_t, platform_cpu_data)
 #endif
 
-typedef enum context_pas {
-	CPU_CONTEXT_SECURE = 0,
-	CPU_CONTEXT_NS,
-#if ENABLE_RME
-	CPU_CONTEXT_REALM,
-#endif
-	CPU_CONTEXT_NUM
-} context_pas_t;
 
 /*******************************************************************************
  * Function & variable prototypes
@@ -210,31 +203,6 @@ static inline cpu_data_t *_cpu_data(void)
 #else
 cpu_data_t *_cpu_data(void);
 #endif
-
-/*
- * Returns the index of the cpu_context array for the given security state.
- * All accesses to cpu_context should be through this helper to make sure
- * an access is not out-of-bounds. The function assumes security_state is
- * valid.
- */
-static inline context_pas_t get_cpu_context_index(size_t security_state)
-{
-	if (security_state == SECURE) {
-		return CPU_CONTEXT_SECURE;
-	} else {
-#if ENABLE_RME
-		if (security_state == NON_SECURE) {
-			return CPU_CONTEXT_NS;
-		} else {
-			assert(security_state == REALM);
-			return CPU_CONTEXT_REALM;
-		}
-#else
-		assert(security_state == NON_SECURE);
-		return CPU_CONTEXT_NS;
-#endif
-	}
-}
 
 /**************************************************************************
  * APIs for initialising and accessing per-cpu data
