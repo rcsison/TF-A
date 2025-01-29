@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc073fe_db48eb80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-29T13:59:21Z",
+      "side": 1,
+      "message": "thank you, this is much better. Only a few small comments I hope",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9492ae7_08ec5e05",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-29T13:59:21Z",
+      "side": 1,
+      "message": "please see `sync_exception_handler` in `bl31/aarch64/runtime_exceptions.S` on a slightly better way to do this. Then the 128 bit part would be the same as `smc_handler32` which can be conditional on `ENABLE_FEAT_D128` and all of it will have a single func/endfunc combo.",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0179cc9_689d44f0",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-29T13:59:21Z",
+      "side": 1,
+      "message": "nit: there are a few extra lines like this scattered around",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe3771b_520b4bb7",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-29T13:59:21Z",
+      "side": 1,
+      "message": "can the swapping of registers be achieved by swapping the order the high and low parts are printed in size_controlled_print? Then the function can be re-used and the x20 part you\u0027ve added in size_controlled_print can come here. Should be the same result with less code, no?",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
