@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b672b5_f36fd004",
+        "filename": "include/lib/cpus/wa_cve_2024_7881.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-29T19:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37ce37f_a4805040",
+      "revId": "2b470a2b52313f59997e335782f4260e3eb39669",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5348d0c4_90fb72ad",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96704554_2adafa7b",
+        "filename": "lib/cpus/aarch64/cpu_helpers.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-29T19:02:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5348d0c4_90fb72ad",
+      "revId": "2b470a2b52313f59997e335782f4260e3eb39669",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba3e8e0_7cff051d",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-01-29T10:06:15Z",
       "side": 1,
       "message": "why not use the function that `check_erratum_chosen neoverse_v3, CVE(2024, 7881), WORKAROUND_CVE_2024_7881` produced? It\u0027s entirely identical as far as I can tell",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "2b470a2b52313f59997e335782f4260e3eb39669",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb497e62_a7393060",
+        "filename": "lib/cpus/aarch64/neoverse_v3.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-29T19:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba3e8e0_7cff051d",
       "range": {
         "startLine": 60,
         "startChar": 0,
