@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98db4b07_55f0f354",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-30T14:47:24Z",
+      "side": 1,
+      "message": "Similarly here also.",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 0
+      },
+      "revId": "e06c05ac9d016fadc44ffe5ea4634abe263ef755",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
