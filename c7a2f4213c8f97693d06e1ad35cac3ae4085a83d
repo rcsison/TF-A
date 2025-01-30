@@ -85,6 +85,24 @@
       "parentUuid": "3fe3771b_520b4bb7",
       "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501c52e3_477b886b",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-30T13:04:51Z",
+      "side": 1,
+      "message": "Also I do not see any way I can add the x20 part to `str_in_crash_buf_print` and make it a single function, since I need to select which version to call manually - `str_in_crash_buf_print` or `str_in_crash_buf_print_128`.",
+      "parentUuid": "49a17267_f89db476",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
