@@ -16,6 +16,24 @@
       "message": "those deprecated scopes should be just under `scope: cpufeat`. Else all those feature will appear in the DSU chapter. And `deprecated:` indentation should be aligned with `scope: cpufeat`.",
       "revId": "555b0c580141c98c62f7e16addfb8cc25a320fee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8a552b_bf83ce25",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-30T16:28:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3763aefa_50391b43",
+      "revId": "555b0c580141c98c62f7e16addfb8cc25a320fee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
