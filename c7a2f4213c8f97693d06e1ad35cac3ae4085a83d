@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2c88d2_edf40486",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-30T13:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9492ae7_08ec5e05",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0179cc9_689d44f0",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-29T13:59:21Z",
       "side": 1,
       "message": "nit: there are a few extra lines like this scattered around",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469733b3_6a11cb0e",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-30T13:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0179cc9_689d44f0",
       "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
