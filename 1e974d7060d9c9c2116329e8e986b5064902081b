@@ -171,6 +171,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c13ec2d_ec19c3af",
+        "filename": "plat/arm/board/neoverse_rd/common/nrd_image_load.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-01-30T10:39:37Z",
+      "side": 1,
+      "message": "Agree with gating RESET_TO_BL31 here.\n\nNot sure why RESET_TO_BL2 is being gated. If we RESET_BL2, entry arg1 for BL31 would still need to be setup right?",
+      "parentUuid": "10517592_47dff55d",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 17
+      },
+      "revId": "1e974d7060d9c9c2116329e8e986b5064902081b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89dd1ac0_81858307",
