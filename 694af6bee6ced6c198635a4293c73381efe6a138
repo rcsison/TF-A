@@ -220,6 +220,30 @@
       },
       "revId": "694af6bee6ced6c198635a4293c73381efe6a138",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56b9a97_e51f3f45",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-30T21:46:19Z",
+      "side": 1,
+      "message": "Actually, I think it should just be img_size, assuming img_size refers to the size of the SP binary not including boot info blob or manifest/hob",
+      "parentUuid": "e24c746d_9f957b28",
+      "range": {
+        "startLine": 224,
+        "startChar": 22,
+        "endLine": 224,
+        "endChar": 58
+      },
+      "revId": "694af6bee6ced6c198635a4293c73381efe6a138",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
