@@ -52,6 +52,24 @@
       "parentUuid": "58c7c5c3_cc47041e",
       "revId": "e22c134577cca47139ada06392653629c34e4a37",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e26696_8e884a98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-30T07:22:38Z",
+      "side": 1,
+      "message": "but that\u0027s my point, \"at EL3\", which is fair enough. But is the lower EL notification just as urgent?\n\nAnd I\u0027m not sure what you\u0027re referring to, the comment only talks about EL1 and doesn\u0027t say about saving.",
+      "parentUuid": "58c7c5c3_cc47041e",
+      "revId": "e22c134577cca47139ada06392653629c34e4a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
