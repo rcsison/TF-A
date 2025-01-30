@@ -334,6 +334,30 @@
       },
       "revId": "1e974d7060d9c9c2116329e8e986b5064902081b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72add7e3_430ec4a5",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdv3/platform.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-01-30T11:22:25Z",
+      "side": 1,
+      "message": "Manish, please see if the suggested filter is okay? Marking this as closed.",
+      "parentUuid": "0c0fc76c_294d2a19",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 53
+      },
+      "revId": "1e974d7060d9c9c2116329e8e986b5064902081b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
