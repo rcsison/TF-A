@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb0181ad_fc6e0c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-01-30T13:31:24Z",
+      "side": 1,
+      "message": "Hi this patch set has gone stale since Oct\u002724. Can you please make sure to resolve review comments, rebase and pass tests? Thanks.",
+      "revId": "bcc4ed027ffdbe41fda8ab75fb0f0278b535ce63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f27d526_85e36b55",
         "filename": "include/lib/extensions/ras_arch.h",
         "patchSetId": 8
