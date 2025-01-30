@@ -139,6 +139,24 @@
       "parentUuid": "49a17267_f89db476",
       "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b2274b_bf6f061f",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-30T13:25:51Z",
+      "side": 1,
+      "message": "What\u0027s wrong with something like:\n\n```\nfunc str_in_crash_buf_print_128\n        mov x20, #PRINT_128_BIT\n        b 1f\nstr_in_crash_buf_print:\n        mov x20, #PRINT_64_BIT\n1f:\n\t/* restore the crash buf address in x0 */\n\tmrs\tx0, tpidr_el3\n\tstp\tx8, x9, [x0]\n\tstp\tx10, x11, [x0, #REGSZ * 2]\n\tstp\tx12, x13, [x0, #REGSZ * 4]\n\tstp\tx14, x15, [x0, #REGSZ * 6]\n\tb\tsize_controlled_print\nendfunc str_in_crash_buf_print_128\n```\n\nAnd then call either str_in_crash_buf_print_128 or str_in_crash_buf_print. I\u0027ve skipped the relevant #ifs\n\n\u003e The code for printing the high and low parts is identical, it\u0027s just post-indexed by incrementing the pointer in x7, so I don\u0027t think this will work.\n\nWouldn\u0027t something like this work:\n```\n#if ENABLE_FEAT_D128\n\tcbz\tx20, 2f\n\t/* Print the low 64 bits in case of a 128-bit register */\n\tldr\tx4, [x7, #(REGSZ * 2)]\n\tbl\tasm_print_hex\n2:\n#endif\n        /* Print the high 64 bits (or whole 64-bit register) */\n\tldr\tx4, [x7, #REGSZ]\n\tbl\tasm_print_hex\n\n```",
+      "parentUuid": "501c52e3_477b886b",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
