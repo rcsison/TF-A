@@ -83,6 +83,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "741e82a1_d8c36f13",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-30T22:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7efe1d2e_bf1539bc",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "694af6bee6ced6c198635a4293c73381efe6a138",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59a25ec4_1c2a6048",
@@ -224,6 +248,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6552f73_39fbea67",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-30T22:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbdfff96_70af428e",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "694af6bee6ced6c198635a4293c73381efe6a138",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "558eed98_302cd0ab",
@@ -237,6 +285,30 @@
       "writtenOn": "2025-01-29T10:28:58Z",
       "side": 1,
       "message": "nit: split across multiple lines for readability e.g. \n\n\n    def pack(self):\n        return self.header.pack() + struct_pack_with_endianness(\n            self.format_str,\n            self.version,\n            self.boot_mode,\n            self.memory_top,\n            self.memory_bottom,\n            self.free_memory_top,\n            self.free_memory_bottom,\n            self.hob_end,\n        )",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 76
+      },
+      "revId": "694af6bee6ced6c198635a4293c73381efe6a138",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d6452e_e32ac7a2",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-01-30T22:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558eed98_302cd0ab",
       "range": {
         "startLine": 206,
         "startChar": 0,
