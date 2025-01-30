@@ -10,6 +10,7 @@
 #include <common/interrupt_props.h>
 #include <common/tbbr/tbbr_img_def.h>
 #include <drivers/arm/gic_common.h>
+#include <lib/cassert.h>
 #include <lib/utils_def.h>
 #include <lib/xlat_tables/xlat_tables_defs.h>
 #include <plat/arm/board/common/rotpk/rotpk_def.h>
@@ -61,7 +62,7 @@
 #endif /* PLAT_ARM_TRUSTED_SRAM_BASE */
 
 #if ENABLE_RME
-#define ARM_L0_GPT_SIZE			UL(0x00001000)	/* 4 KB */
+#define ARM_L0_GPT_SIZE			UL(0x00002000)	/* 8 KB */
 #ifndef __ASSEMBLER__
 /*
  * The level 0 GPT is aligned in memory to the greater of:
