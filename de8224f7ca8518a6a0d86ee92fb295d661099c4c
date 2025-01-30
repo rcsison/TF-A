@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55799234_0467f98a",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-30T14:26:02Z",
+      "side": 1,
+      "message": "This change also needs plat/qemu/common/qemu_common.c update, as it uses struct ns_dram_bank.",
+      "revId": "de8224f7ca8518a6a0d86ee92fb295d661099c4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
