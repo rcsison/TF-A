@@ -52,6 +52,24 @@
       "parentUuid": "99e83968_4a86e2e3",
       "revId": "2c09bf93f0cfa0dae8a8829921e62e6093bbeacf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d4978d_f6419f05",
+        "filename": "changelog.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-01-30T13:19:11Z",
+      "side": 0,
+      "message": "The commitlint already warns for deprecated scopes, sorry for the noise.\nMore exactly, the script .commitlintrc.js only list the `scope:` lines from changelog.yaml. So the patch is now OK for me, the deprecated lines will be use by the script that generates the changelog.",
+      "parentUuid": "12c50860_1c69ef7f",
+      "revId": "2c09bf93f0cfa0dae8a8829921e62e6093bbeacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
