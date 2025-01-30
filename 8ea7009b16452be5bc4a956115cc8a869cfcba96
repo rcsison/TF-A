@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67818c1c_b42c9ca4",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-30T12:03:46Z",
+      "side": 1,
+      "message": "The start of Trusted SRAM on FVP is PLAT_ARM_TRUSTED_SRAM_BASE.\nName ARM_TRUSTED_SRAM_BASE is used 4 times in .c files \u0026 17 in .h files.\nIts value is different for corstone700 \u0026 corstone1000 platforms:\n#define ARM_TRUSTED_SRAM_BASE\tUL(0x02000000)\nWould you provide a new macro name for it?\nWon\u0027t changing the name break corstone platforms which rely on ARM_TRUSTED_SRAM_BASE name in .c?",
+      "parentUuid": "b25c2633_55666dc5",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 29
+      },
+      "revId": "8ea7009b16452be5bc4a956115cc8a869cfcba96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "140e45d1_83e2392e",
         "filename": "plat/arm/board/fvp/include/platform_def.h",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-29T09:50:49Z",
       "side": 1,
       "message": "With an FVP SRAM size of 256KiB or 384KiB , this calculation results in as below:\n(0x60000 (384KiB) - 0x1000 (L0 GPT region))/2,  (0x40000 (256KiB) - 0x1000 (L0 GPT region))/2,  which are not aligned to the page size.\n\nI think we need to modify these formulas.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 33
+      },
+      "revId": "8ea7009b16452be5bc4a956115cc8a869cfcba96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8c3d9f_3e7b9bef",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-30T12:03:46Z",
+      "side": 1,
+      "message": "To support 1TB of PPS for FVP we are switching from 4KB to 8KB L0 GPT, which will give 4K aligned value.\nThe formulas can be changed to give values aligned to 4K.",
+      "parentUuid": "140e45d1_83e2392e",
       "range": {
         "startLine": 252,
         "startChar": 0,
