@@ -68,6 +68,60 @@
       "message": "Hi hvbjvb / Gavin,\n\nGIC driver is now merged - https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34130\n\nCould you please rebase this patch and test it again? to avoid compilation issues reported earlier.",
       "revId": "2bc26ae711e1b8e517aca61321bb6d3a4f968deb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559563bc_dd52d717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-01-30T15:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5ca95e4_d2c82d8d",
+      "revId": "2bc26ae711e1b8e517aca61321bb6d3a4f968deb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f848d47c_cc6212b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-01-30T15:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99514176_969bb054",
+      "revId": "2bc26ae711e1b8e517aca61321bb6d3a4f968deb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21e3c69_627d3a0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-01-30T15:44:32Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "7040faee_c96a422f",
+      "revId": "2bc26ae711e1b8e517aca61321bb6d3a4f968deb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
