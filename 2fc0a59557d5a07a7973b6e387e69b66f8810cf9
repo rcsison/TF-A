@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "568296c4_28ce3a45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-30T18:14:19Z",
+      "side": 1,
+      "message": "nit: maybe \"add FEGT2 and Debugv8v9 to realm state\"\n\nRest LGTM",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "2fc0a59557d5a07a7973b6e387e69b66f8810cf9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
