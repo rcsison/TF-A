@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aec4eaf_da741ac0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-30T07:53:38Z",
+      "side": 1,
+      "message": "could you add a line for why you chose these instruction variants? There are a lot and it would help if any problems came up.",
+      "revId": "3bb15aea81339d8a47d495cddec45e6abd591de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b79e2a6_fff35f53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-30T07:53:38Z",
+      "side": 1,
+      "message": "tried it locally and it works!",
+      "revId": "3bb15aea81339d8a47d495cddec45e6abd591de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fdc20a_748adac8",
+        "filename": "include/lib/cpus/cpu_ops.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-30T07:53:38Z",
+      "side": 1,
+      "message": "nit: artefact?",
+      "revId": "3bb15aea81339d8a47d495cddec45e6abd591de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32e838d_7bfd1c47",
+        "filename": "lib/libc/aarch64/memset.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-30T07:53:38Z",
+      "side": 1,
+      "message": "this should have an `#if ENABLE_FEAT_MOPS`. And in the 1 case the other part can be fully compiled out",
+      "revId": "3bb15aea81339d8a47d495cddec45e6abd591de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86a825b_29666183",
+        "filename": "lib/libc/memcpy_s.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-01-30T07:53:38Z",
+      "side": 1,
+      "message": "nit: the comment should be above the if",
+      "revId": "3bb15aea81339d8a47d495cddec45e6abd591de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
