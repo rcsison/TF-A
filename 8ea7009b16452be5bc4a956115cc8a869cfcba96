@@ -93,6 +93,30 @@
       },
       "revId": "8ea7009b16452be5bc4a956115cc8a869cfcba96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "569ac161_c5f2ad60",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-30T13:50:33Z",
+      "side": 1,
+      "message": "Alignment added.",
+      "parentUuid": "6a8c3d9f_3e7b9bef",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 33
+      },
+      "revId": "8ea7009b16452be5bc4a956115cc8a869cfcba96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
