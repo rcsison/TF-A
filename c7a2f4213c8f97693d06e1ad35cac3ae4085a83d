@@ -193,6 +193,24 @@
       "parentUuid": "ffdb0297_febe29fd",
       "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b247b3eb_b7fe36d3",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001423
+      },
+      "writtenOn": "2025-01-30T16:24:07Z",
+      "side": 1,
+      "message": "Sorry, maybe there is a misunderstanding, but I see this part in `do_crash_reporting`:\n\n```\n\t/* Print x0 to x7 from the crash buf */\n\tbl\tsize_controlled_print\n......\n\t/* Store the rest of gp regs and print */\n\tstp\tx16, x17, [x0]\n\tstp\tx18, x19, [x0, #REGSZ * 2]\n\tstp\tx20, x21, [x0, #REGSZ * 4]\n\tstp\tx22, x23, [x0, #REGSZ * 6]\n\tbl\tsize_controlled_print\n```\n\nIf I set x20 to a different value before this code, the wrong value will be read from the `stp` afterwards.",
+      "parentUuid": "71afbb86_e2227c69",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
