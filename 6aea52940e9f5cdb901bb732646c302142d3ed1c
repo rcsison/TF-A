@@ -39,6 +39,29 @@
       "message": "Hi Yong Wu,\n\nCould you please resolve merge conflicts? might need a rebase?",
       "revId": "6aea52940e9f5cdb901bb732646c302142d3ed1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00b6836_07e55122",
+        "filename": "plat/mediatek/mt8196/platform.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-01-30T15:49:41Z",
+      "side": 1,
+      "message": "nit 2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "6aea52940e9f5cdb901bb732646c302142d3ed1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
