@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4a59d2_08c9e99e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-31T20:44:52Z",
+      "side": 1,
+      "message": "nit: I understand that this is common for all cores but could we add one of the core\u0027s SDEN reference here since this is where the actual Errata implementation is being defined? \nOtherwise LGTM",
+      "revId": "894e44540f06f6be7591d13f81daf99289b2dc0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
