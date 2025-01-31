@@ -71,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4e1d17_f1d51699",
+        "filename": "include/lib/psa/rse_platform_api.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2025-01-31T10:39:18Z",
+      "side": 1,
+      "message": "Have updated API in the new patch for the doc.",
+      "parentUuid": "59ba3784_35c1df00",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "278c9fe2_9fd8d96e",
