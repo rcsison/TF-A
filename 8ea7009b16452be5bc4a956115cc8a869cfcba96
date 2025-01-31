@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b338f5f2_b5cd5913",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-01-31T12:52:06Z",
+      "side": 1,
+      "message": "Put L0 GPT at the top of SRAM.",
+      "parentUuid": "67818c1c_b42c9ca4",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 29
+      },
+      "revId": "8ea7009b16452be5bc4a956115cc8a869cfcba96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140e45d1_83e2392e",
