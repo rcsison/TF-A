@@ -16,6 +16,24 @@
       "message": "Errata documentation is missing in docs/design/cpu-specific-build-macros.rst.\nPlease add them for all erratas.",
       "revId": "509e555b4eeaa9b77ddf8a99604351115f46bdef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56ea2d7_10637863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-31T17:16:26Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "630af10b_392e8686",
+      "revId": "509e555b4eeaa9b77ddf8a99604351115f46bdef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
