@@ -168,6 +168,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93a9d79e_355ce5af",
+        "filename": "plat/arm/board/tc/tc_trng.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-31T11:50:05Z",
+      "side": 1,
+      "message": "Ah, I see your point—thanks! However, I still believe this isn\u0027t the right place to fix it. Instead of unconditionally including the PSA Crypto header in \u003clib/psa/rse_platform_api.h\u003e, could we guard that inclusion? There a top level macro available ``CRYPTO_SUPPORT`` we can use that instead?",
+      "parentUuid": "a4cd601c_16ab635e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc1727f_2792619e",
+        "filename": "plat/arm/board/tc/tc_trng.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-01-31T11:50:05Z",
+      "side": 1,
+      "message": "I still think this check is not needed. Is there any reason why this rse_platform_get_entropy depends upon mbedTLS Crypto?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3960da1d_2010dadc",
         "filename": "plat/arm/board/tc/tc_trng.c",
         "patchSetId": 14
