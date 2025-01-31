@@ -16,6 +16,24 @@
       "message": "Hi Karl-Li,\n\nWith some new files added some them may not be covered through CI+1 build or through coverity builds, Any plans to add at-least build checks for newly added files and features? Ci+1 failure seem to be complain not covering newly added file through coverity scan.",
       "revId": "5de1ace54a7088828dfaccd275ec2f1938ce7ee4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b571b0d_00778a0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-01-31T16:01:44Z",
+      "side": 1,
+      "message": "I have added this patch (https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/32913).\nI am not sure why CI also reports the failures.",
+      "parentUuid": "de6fb535_5fe91676",
+      "revId": "5de1ace54a7088828dfaccd275ec2f1938ce7ee4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
