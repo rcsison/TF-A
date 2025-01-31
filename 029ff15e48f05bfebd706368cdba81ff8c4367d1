@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1e99263_4ed6b4fb",
+        "filename": "plat/arm/board/tc/tc_trng.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000108
+      },
+      "writtenOn": "2025-01-31T12:26:26Z",
+      "side": 1,
+      "message": "Sorry I might cause confusion in my commit.  I tested again and found `rse_platform_get_entropy()` is not the first one introducing the dependency on mbedTLS.  The `rse_platform_key_read()` API relies on MbedTLS and must include the header `rse_crypto_defs.h`.",
+      "parentUuid": "0dc1727f_2792619e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "029ff15e48f05bfebd706368cdba81ff8c4367d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3960da1d_2010dadc",
         "filename": "plat/arm/board/tc/tc_trng.c",
         "patchSetId": 14
