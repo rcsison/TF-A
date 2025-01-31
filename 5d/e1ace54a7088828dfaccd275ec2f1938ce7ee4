@@ -1,0 +1,11 @@
+Maintainer-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Verified+1: Govindraj Raja <govindraj.raja@arm.com>
+Code-Owner-Review+1: Gavin Liu <gavin.liu@mediatek.com>
+Allow-CI+2: Yidi Lin <yidilin@chromium.org>
+Code-Review+1: Yidi Lin <yidilin@chromium.org>
+Submitted-by: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-at: Fri, 31 Jan 2025 17:15:42 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34555
+Comments-Total: 10
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
