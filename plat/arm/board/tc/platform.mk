@@ -245,6 +245,13 @@ BL1_SOURCES	+=	${RSE_COMMS_SOURCES}
 BL2_SOURCES	+=	${RSE_COMMS_SOURCES}
 BL31_SOURCES	+=	${RSE_COMMS_SOURCES}
 
+# PSA lib is dependent on measured boot or trusted boot for linking
+# mbedtls. See plat/arm/common/arm_common.mk for including
+# mbedtls_crypto.mk.
+ifneq ($(filter 1,${MEASURED_BOOT} ${TRUSTED_BOARD_BOOT}),)
+BL31_SOURCES	+=	lib/psa/rse_platform.c
+endif
+
 # Include Measured Boot makefile before any Crypto library makefile.
 # Crypto library makefile may need default definitions of Measured Boot build
 # flags present in Measured Boot makefile.
