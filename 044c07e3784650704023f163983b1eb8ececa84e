@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f05c283_d8b1ea4e",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-01-31T05:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1bf6dca_e026f693",
+      "revId": "044c07e3784650704023f163983b1eb8ececa84e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46152d4c_74b1d61a",
@@ -132,6 +150,30 @@
       "side": 1,
       "message": "Not an issue, i was curious  about why asm macro needed a scratch register as an argument, probably because it is being called from multiple places.",
       "parentUuid": "161547f0_4c66f272",
+      "range": {
+        "startLine": 98,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "044c07e3784650704023f163983b1eb8ececa84e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caeb1ee7_cd44ee7b",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-01-31T05:47:25Z",
+      "side": 1,
+      "message": "I don\u0027t entirely understand what you\u0027re asking. Do you want me to replace x9 with another register here?",
+      "parentUuid": "c574f6ee_753f5c3b",
       "range": {
         "startLine": 98,
         "startChar": 23,
