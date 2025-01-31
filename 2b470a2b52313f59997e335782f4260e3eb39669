@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc54da30_9091a6bd",
+        "filename": "lib/cpus/aarch64/cpu_helpers.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-01-31T14:44:02Z",
+      "side": 1,
+      "message": "I had an offline discussion and decided to handle this refactor in generic manner for all CVEs after merging this CVE Mitigation since this method has been used even for other CVEs and this CVE mitigation needs to be merged. I have a JIRA to track this refactor.",
+      "parentUuid": "e4750f58_416763aa",
+      "revId": "2b470a2b52313f59997e335782f4260e3eb39669",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dba3e8e0_7cff051d",
         "filename": "lib/cpus/aarch64/neoverse_v3.S",
         "patchSetId": 2
