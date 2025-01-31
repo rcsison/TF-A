@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "967664cb_829a2717",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-01-31T15:24:16Z",
+      "side": 1,
+      "message": "So carrying on with the conversation, are we suggesting to remove:\n1. The default action for INITRD_SIZE (meaning an initrd file via INITRD_PATH must be provided to determine its size).\n2. INITRD_UBOOT_HEADER (since users can offset the address on command-line)",
+      "parentUuid": "348e72f5_a4f99432",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
@@ -210,6 +228,24 @@
       "side": 1,
       "message": "I had trouble with arithmetic operations during fdt value injection. Also, make can\u0027t do arithmetic operations so had to rely on \"bc\" and \"printf\" functions.\n\nIf you know a way of doing this another way, please do share.",
       "parentUuid": "29c2e5e6_492cce07",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d3a86c_ac06bd0b",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-01-31T15:24:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "690497f4_5b29b1b9",
       "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
