@@ -558,7 +558,7 @@ MEASURED_BOOT
 
 /* Store level 0 GPT at the top of the Trusted SRAM */
 #if ENABLE_RME
-#define ARM_L0_GPT_SIZE			UL(0x00001000)	/* 4 KB */
+#define ARM_L0_GPT_SIZE			UL(0x00002000)	/* 8 KB */
 /*
  * L0 GPT is aligned in memory to the greater of:
  * - The size of the level 0 GPT in bytes.
