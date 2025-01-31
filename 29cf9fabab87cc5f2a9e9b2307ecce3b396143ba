@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbad488_1d0c17d5",
+        "filename": "Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-01-31T17:24:39Z",
+      "side": 1,
+      "message": "`bc` is not included in our dependencies documentation, and doesn\u0027t appear to come with Ubuntu 22.04. I would recommend using `expr`, which is a bit more widely available.",
+      "range": {
+        "startLine": 1643,
+        "startChar": 76,
+        "endLine": 1643,
+        "endChar": 78
+      },
+      "revId": "29cf9fabab87cc5f2a9e9b2307ecce3b396143ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b10d283_fbfb96a4",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-01-31T17:24:39Z",
+      "side": 1,
+      "message": "This rule should not be phony - it has explicit inputs and outputs, but it\u0027s a bit complicated because it\u0027s modifying an output already created by another rule. I would usually suggest using an append rule (`::` rather than `:`), but in this case `dtc` does not support generating append rules, and you cannot mix them (annoyingly).\n\nI\u0027ve thrown together a patch to resolve this, which integrates the initrd processing step directly into the rule which generates the HW_CONFIG DTB:\n\n```\ndiff --git a/Makefile b/Makefile\nindex 6d5cd1b07..604254cb9 100644\n--- a/Makefile\n+++ b/Makefile\n@@ -1135,6 +1135,37 @@ ifdef FDT_SOURCES\n        NEED_FDT :\u003d yes\n endif #(FDT_SOURCES)\n \n+# Expand build macros for the different images\n+ifeq (${NEED_FDT},yes)\n+    $(eval $(call MAKE_DTBS,$(BUILD_PLAT)/fdts,$(FDT_SOURCES)))\n+\n+    ifeq ($(INSERT_INITRD_TO_DTB),1)\n+        INITRD_SIZE ?\u003d 0x8000000\n+        INITRD_BASE ?\u003d 0x88000000\n+        $(eval initrd_start \u003d $(shell printf \"%d\\n\" $(INITRD_BASE)))\n+\n+        ifdef INITRD_PATH\n+            $(eval initrd_size \u003d $(shell stat -Lc %s $(INITRD_PATH)))\n+        else\n+            $(eval initrd_size \u003d $(shell printf \"%d\\n\" $(INITRD_SIZE)))\n+        endif\n+        $(eval initrd_end \u003d $(shell expr $(initrd_start) + $(initrd_size)))\n+\n+        ifdef INITRD_UBOOT_HEADER\n+            $(eval initrd_start \u003d $(shell expr $(initrd_start) + 64))\n+        endif\n+\n+        define $(HW_CONFIG)-after +\u003d\n+                $(eval initrd_start \u003d $(shell printf \"0x%x\\n\" $(1)))\n+                $(eval initrd_end \u003d $(shell printf \"0x%x\\n\" $(2)))\n+\n+                $(s)echo \"  INITRD  $(HW_CONFIG)\"\n+                $(q)fdtput -t x $@ /chosen linux,initrd-start $(initrd_start)\n+                $(q)fdtput -t x $@ /chosen linux,initrd-end $(initrd_end)\n+        endef\n+    endif\n+endif #(NEED_FDT)\n+\n ################################################################################\n # Include libraries\u0027 Makefile that are used in all BL\n ################################################################################\n@@ -1625,31 +1656,6 @@ $(if ${BL2U}, $(eval $(call TOOL_ADD_IMG,bl2u,--ap-fwu-cfg,FWU_)),\\\n        $(eval $(call MAKE_BL,bl2u,ap-fwu-cfg,FWU_)))\n endif #(NEED_BL2U)\n \n-# Expand build macros for the different images\n-ifeq (${NEED_FDT},yes)\n-    $(eval $(call MAKE_DTBS,$(BUILD_PLAT)/fdts,$(FDT_SOURCES)))\n-\n-    ifeq ($(INSERT_INITRD_TO_DTB),1)\n-        $(eval FIP_DEPS +\u003d insert_initrd_dtb)\n-        INITRD_SIZE ?\u003d 0x8000000\n-        INITRD_BASE ?\u003d 0x88000000\n-        $(eval initrd_start \u003d $(shell printf \"%d\\n\" $(INITRD_BASE)))\n-\n-        ifdef INITRD_PATH\n-            $(eval initrd_size \u003d $(shell stat -Lc %s $(INITRD_PATH)))\n-        else\n-            $(eval initrd_size \u003d $(shell printf \"%d\\n\" $(INITRD_SIZE)))\n-        endif\n-        $(eval initrd_end \u003d $(shell echo $(initrd_start) + $(initrd_size) | bc))\n-\n-        ifdef INITRD_UBOOT_HEADER\n-            $(eval initrd_start \u003d $(shell echo $(initrd_start) + 64 | bc))\n-        endif\n-\n-        $(eval $(call INSERT_INITRD,$(initrd_start),$(initrd_end)))\n-    endif\n-endif #(NEED_FDT)\n-\n # Add Secure Partition packages\n ifeq (${NEED_SP_PKG},yes)\n $(BUILD_PLAT)/sp_gen.mk: ${SP_MK_GEN} ${SP_LAYOUT_FILE} | $$(@D)/\ndiff --git a/make_helpers/build_macros.mk b/make_helpers/build_macros.mk\nindex 587df4aa2..aa1675193 100644\n--- a/make_helpers/build_macros.mk\n+++ b/make_helpers/build_macros.mk\n@@ -604,6 +604,7 @@ $(DPRE): $(2) | $$$$(@D)/\n $(DOBJ): $(DPRE) $(filter-out %.d,$(MAKEFILE_LIST)) | $$$$(@D)/\n        $$(s)echo \"  DTC     $$\u003c\"\n        $$(q)$($(ARCH)-dtc) $$(DTC_FLAGS) -d $(DTBDEP) -o $$@ $$\u003c\n+       $$($$@-after)\n \n -include $(DTBDEP)\n -include $(DTSDEP)\n@@ -622,17 +623,3 @@ define MAKE_DTBS\n dtbs: $(addprefix $(1)/,$(call SOURCES_TO_DTBS,$(2)))\n all: dtbs\n endef\n-\n-# Inserts the initrd start and end memory offsets into the Device tree blob\n-# $(1) \u003d initrd start in dec format\n-# $(2) \u003d initrd end address in dec format\n-define INSERT_INITRD\n-insert_initrd_dtb: dtbs\n-       $(eval initrd_start \u003d $(shell printf \"0x%x\\n\" $(1)))\n-       $(eval initrd_end \u003d $(shell printf \"0x%x\\n\" $(2)))\n-       $(s)echo \"  FDT     $(HW_CONFIG)\"\n-       $(q)fdtput -t x $(HW_CONFIG) /chosen linux,initrd-start $(initrd_start)\n-       $(q)fdtput -t x $(HW_CONFIG) /chosen linux,initrd-end $(initrd_end)\n-\n-all: insert_initrd_dtb\n-endef\n```",
+      "range": {
+        "startLine": 630,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 23
+      },
+      "revId": "29cf9fabab87cc5f2a9e9b2307ecce3b396143ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
