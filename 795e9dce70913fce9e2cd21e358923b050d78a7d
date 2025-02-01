@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d164241_3cf1f65e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-01T00:22:28Z",
+      "side": 1,
+      "message": "Based CI+1 http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l1/8631/\nfrom top most patch https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34775/8 under same topic",
+      "revId": "795e9dce70913fce9e2cd21e358923b050d78a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
