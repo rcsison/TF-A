@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0b75c7_21f68263",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-02-01T11:51:13Z",
+      "side": 1,
+      "message": "Change to 4KB to check if the failing to built configuration\n\"BL31 progbits has exceeded its limit. Consider disabling some features.\"\nhttps://ci.trustedfirmware.org/job/tf-a-builder/4856855/\ncan be built. This should fail to run.\nRevert back to 8KB.",
+      "revId": "8756b58a80e7e64db1b7480772966eb12cdffee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
