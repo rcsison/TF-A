@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c014628_51721bad",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-03T05:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5f9bc7_3d149779",
+      "range": {
+        "startLine": 110,
+        "startChar": 31,
+        "endLine": 110,
+        "endChar": 38
+      },
+      "revId": "aae5f0cf5b4a6feb0fe79ef1bc04262b2615921e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92cc963c_76f4bd48",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-29T21:45:07Z",
       "side": 1,
       "message": "diito",
+      "range": {
+        "startLine": 115,
+        "startChar": 21,
+        "endLine": 115,
+        "endChar": 28
+      },
+      "revId": "aae5f0cf5b4a6feb0fe79ef1bc04262b2615921e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af487e1_fab2a1d2",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-03T05:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92cc963c_76f4bd48",
       "range": {
         "startLine": 115,
         "startChar": 21,
