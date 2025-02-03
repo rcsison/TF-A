@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1278aea_aca73cfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-03T05:13:13Z",
+      "side": 1,
+      "message": "Again, Madhukar was added automatically to CC upon a respin.\nRemoving him.",
+      "revId": "534881711677e70c17e93750b2eba30622ecb768",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
