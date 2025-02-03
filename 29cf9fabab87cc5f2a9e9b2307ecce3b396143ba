@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "516e6f77_7eb10019",
+        "filename": "Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-03T11:44:31Z",
+      "side": 1,
+      "message": "Yes, I second this: expr is part of coreutils, so should be available everywhere. AFAIK people use it routinely in shell scripts.",
+      "parentUuid": "ffbad488_1d0c17d5",
+      "range": {
+        "startLine": 1643,
+        "startChar": 76,
+        "endLine": 1643,
+        "endChar": 78
+      },
+      "revId": "29cf9fabab87cc5f2a9e9b2307ecce3b396143ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b10d283_fbfb96a4",
         "filename": "make_helpers/build_macros.mk",
         "patchSetId": 3
