@@ -16,6 +16,24 @@
       "message": "please use the `fgt2_enable()` function from fgt2.c",
       "revId": "98db66c6f2e61dd859bc6e28d4e58adc51b7b582",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a6e161_6321d68b",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-02-03T19:19:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "499f599e_09524b9b",
+      "revId": "98db66c6f2e61dd859bc6e28d4e58adc51b7b582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
