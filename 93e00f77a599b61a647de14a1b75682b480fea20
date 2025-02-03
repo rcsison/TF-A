@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "012cdb1b_53355263",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-02-03T17:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0bd2abe_58f59760",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "93e00f77a599b61a647de14a1b75682b480fea20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07f5aac8_ea674e0f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-03T17:05:31Z",
       "side": 1,
       "message": "keep these unchanged as ARM_BL_RAM_SIZE  is already changed for LO_GPT_SIZE",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 0
+      },
+      "revId": "93e00f77a599b61a647de14a1b75682b480fea20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba80337a_80db504e",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-02-03T17:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f5aac8_ea674e0f",
       "range": {
         "startLine": 576,
         "startChar": 0,
