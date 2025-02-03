@@ -85,6 +85,8 @@ endfunc plat_is_my_cpu_primary
 func plat_panic_handler
 	bl	plat_set_my_stack
 	b	rockchip_soc_soft_reset
+	wfi
+	b	.
 endfunc plat_panic_handler
 
 	/* --------------------------------------------------------------------

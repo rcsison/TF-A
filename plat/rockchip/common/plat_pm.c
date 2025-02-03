@@ -114,19 +114,13 @@ void __dead2 rockchip_soc_system_off(void)
 		;
 }
 
-void __dead2 rockchip_soc_cores_pd_pwr_dn_wfi(
+void rockchip_soc_cores_pd_pwr_dn_wfi(
 				const psci_power_state_t *target_state)
 {
-	psci_power_down_wfi();
-	/* should never reach here */
-	panic();
 }
 
-void __dead2 rockchip_soc_sys_pd_pwr_dn_wfi(void)
+void rockchip_soc_sys_pd_pwr_dn_wfi(void)
 {
-	psci_power_down_wfi();
-	/* should never reach here */
-	panic();
 }
 
 /*******************************************************************************
@@ -361,7 +355,7 @@ comm_finish:
 /*******************************************************************************
  * RockChip handlers to reboot the system
  ******************************************************************************/
-static void __dead2 rockchip_system_reset(void)
+static void rockchip_system_reset(void)
 {
 	rockchip_soc_soft_reset();
 }
@@ -369,12 +363,12 @@ static void __dead2 rockchip_system_reset(void)
 /*******************************************************************************
  * RockChip handlers to power off the system
  ******************************************************************************/
-static void __dead2 rockchip_system_poweroff(void)
+static void rockchip_system_poweroff(void)
 {
 	rockchip_soc_system_off();
 }
 
-static void __dead2 rockchip_pd_pwr_down_wfi(
+static void rockchip_pd_pwr_down_wfi(
 		const psci_power_state_t *target_state)
 {
 	if (RK_SYSTEM_PWR_STATE(target_state) == PLAT_MAX_OFF_STATE)

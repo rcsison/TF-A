@@ -984,7 +984,7 @@ int rockchip_soc_sys_pwr_dm_resume(void)
 	return 0;
 }
 
-void __dead2 rockchip_soc_soft_reset(void)
+void rockchip_soc_soft_reset(void)
 {
 	pll_set_mode(GPLL_ID, SLOW_MODE);
 	pll_set_mode(CPLL_ID, SLOW_MODE);
@@ -999,12 +999,9 @@ void __dead2 rockchip_soc_soft_reset(void)
 	 * Maybe the HW needs some times to reset the system,
 	 * so we do not hope the core to execute valid codes.
 	 */
-	psci_power_down_wfi();
-	/* should never reach here */
-	panic();
 }
 
-void __dead2 rockchip_soc_system_off(void)
+void rockchip_soc_system_off(void)
 {
 	uint32_t val;
 
@@ -1021,14 +1018,6 @@ void __dead2 rockchip_soc_system_off(void)
 	val |= BIT(4);
 	mmio_write_32(GPIO0_BASE, val);
 	dsb();
-
-	/*
-	 * Maybe the HW needs some times to reset the system,
-	 * so we do not hope the core to execute valid codes.
-	 */
-	psci_power_down_wfi();
-	/* should never reach here */
-	panic();
 }
 
 void rockchip_plat_mmu_el3(void)

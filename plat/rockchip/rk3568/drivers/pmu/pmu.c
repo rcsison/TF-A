@@ -48,8 +48,8 @@ void __dead2 rockchip_soc_sys_pd_pwr_dn_wfi(void)
 	__asm__ volatile ("msr " __XSTRING(CORTEX_A55_CPUPWRCTLR_EL1) ", %0" : : "r" (ctrl));
 	isb();
 
-	while (1)
-		wfi();
+	/* let PSCI lib handle funnyness with power down */
+	psci_pwrdown_cpu_end_terminal();
 }
 
 static void pmu_pmic_sleep_mode_config(void)

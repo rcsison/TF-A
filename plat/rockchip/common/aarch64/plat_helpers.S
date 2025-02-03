@@ -104,6 +104,8 @@ func plat_panic_handler
 	msr	spsel, #0
 	bl	plat_set_my_stack
 	b	rockchip_soc_soft_reset
+	wfi
+	b	.
 endfunc plat_panic_handler
 
 	/* --------------------------------------------------------------------
