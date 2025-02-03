@@ -16,6 +16,185 @@
       "message": "```\n****** Order of includes on the patch series ******\n\nResult : FAILURE\n\nChecking files modified between patches fdbd18b56c3504b07f9c534a0d27d730e3049a66 and HEAD...\n\n74c31307c::plat/mediatek/drivers/smmu/smmu.c:\nInclude ordering error, order should be:\n\t#include \u003cassert.h\u003e\n\t#include \u003cerrno.h\u003e\n\n\t#include \u003ccommon/debug.h\u003e\n\t#include \u003clib/mmio.h\u003e\n\t#include \u003clib/spinlock.h\u003e\n\n\t#include \u003cdrivers/apusys_rv_public.h\u003e\n\t#include \u003cdrivers/mminfra_public.h\u003e\n\t#include \u003clib/mtk_init/mtk_init.h\u003e\n\t#include \u003cmtk_sip_svc.h\u003e\n```",
       "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0692a0ed_8811b286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-03T12:45:25Z",
+      "side": 1,
+      "message": "Please fix",
+      "parentUuid": "a96df17e_916ca3d3",
+      "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3f000f_aac4a24a",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-03T12:45:25Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74cb52f3_1f353632",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-03T12:45:25Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f327d1_fe3dba36",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-03T12:45:25Z",
+      "side": 1,
+      "message": "unused define ?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a630f8_ae8755b9",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-03T12:45:25Z",
+      "side": 1,
+      "message": "remove or use `/* SMMU CMD Definition From Rich OS */`",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 80
+      },
+      "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61071085_1407c311",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-03T12:45:25Z",
+      "side": 1,
+      "message": "if (ret \u003d\u003d SMMU_SUCCESS)",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 9
+      },
+      "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848fd432_48b8ce18",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-03T12:45:25Z",
+      "side": 1,
+      "message": "`ERROR(\"%s: failed\\n\", __func__);`",
+      "range": {
+        "startLine": 304,
+        "startChar": 9,
+        "endLine": 304,
+        "endChar": 28
+      },
+      "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7c9c27_832b0cab",
+        "filename": "plat/mediatek/drivers/smmu/smmu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-03T12:45:25Z",
+      "side": 1,
+      "message": "use `__func__`",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 20
+      },
+      "revId": "74c31307cec8d8eb3187f4c54a1737d95270877e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
