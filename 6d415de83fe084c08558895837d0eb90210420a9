@@ -16,6 +16,23 @@
       "message": "Aborted previous CI run due to missing MbedTLS alignement. This will be corrected after the rebase I\u0027ve done.",
       "revId": "6d415de83fe084c08558895837d0eb90210420a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f687d703_14f46a89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-02-04T10:33:47Z",
+      "side": 1,
+      "message": "Rhe single CI failure passed on rebuild\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/96598/",
+      "revId": "6d415de83fe084c08558895837d0eb90210420a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
