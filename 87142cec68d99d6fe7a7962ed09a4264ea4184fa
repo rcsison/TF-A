@@ -34,6 +34,23 @@
       "parentUuid": "f65d294e_4516c596",
       "revId": "87142cec68d99d6fe7a7962ed09a4264ea4184fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358c6095_41c4a5dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-02-04T10:14:40Z",
+      "side": 1,
+      "message": "Can we please advise on the validity of this change which has gone stale? Afaiu this requires a revisit so should we consider abandoning the change in the current form? Thanks.",
+      "revId": "87142cec68d99d6fe7a7962ed09a4264ea4184fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
