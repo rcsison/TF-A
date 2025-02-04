@@ -136,8 +136,10 @@ void plat_gic_cpuif_disable(unsigned int cpu_idx)
 void plat_gic_pcpu_init(unsigned int cpu_idx)
 {
 	int result;
+#if DEBUG
 	const uintptr_t *plat_gicr_frames = gicr_frames;
 
+	/* check that platform's configuration is correct */
 	do {
 		result = gicv3_rdistif_probe(*plat_gicr_frames);
 
@@ -152,6 +154,7 @@ void plat_gic_pcpu_init(unsigned int cpu_idx)
 		ERROR("No GICR base frame found for CPU 0x%lx\n", read_mpidr());
 		panic();
 	}
+#endif
 	gicv3_rdistif_init(cpu_idx);
 }
 
