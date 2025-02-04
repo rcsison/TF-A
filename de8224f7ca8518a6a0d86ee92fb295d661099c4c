@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63e0ef71_33b0f972",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 29
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-02-04T15:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c34022b4_5745bb61",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "de8224f7ca8518a6a0d86ee92fb295d661099c4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d777df95_a6708b31",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 29
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-30T17:16:20Z",
       "side": 1,
       "message": "1 other minor remark about the scope (linked to my previous comment about qemu compilation error).\nIdeally I would have preferred to have this patch split in 3:\n- 1 for fdt_wrapper changes\n- 1 for structure renaming\n- 1 for new fields added with v0.4\nBut I agree the second patch is a bit tight to the manifest version update, so feel free to ignore",
+      "revId": "de8224f7ca8518a6a0d86ee92fb295d661099c4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca7c91b_4377567d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-02-04T15:03:27Z",
+      "side": 1,
+      "message": "There are already 7 patches in the stack, so I\u0027d prefer to keep this patch unsplit.",
+      "parentUuid": "d777df95_a6708b31",
       "revId": "de8224f7ca8518a6a0d86ee92fb295d661099c4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
