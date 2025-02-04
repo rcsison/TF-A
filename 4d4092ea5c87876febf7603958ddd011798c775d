@@ -41,6 +41,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a838e02_c897080c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-04T10:18:03Z",
+      "side": 1,
+      "message": "Thanks for your review Olivier.",
+      "revId": "4d4092ea5c87876febf7603958ddd011798c775d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72e8a6b3_25cdf1f4",
@@ -54,6 +71,24 @@
       "writtenOn": "2025-02-04T10:01:20Z",
       "side": 1,
       "message": "miss header guards\n\n    #ifndef TI_SCI_TRANSPORT_H\n    #define TI_SCI_TRANSPORT_H\n\n    ...\n\n    #endif /* TI_SCI_TRANSPORT_H */",
+      "revId": "4d4092ea5c87876febf7603958ddd011798c775d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044bec29_1fa1a8fc",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci_transport.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-04T10:18:03Z",
+      "side": 1,
+      "message": "Olivier,\n\nThe later revision seems to be here:\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33998\n\nI have included the guards there.",
+      "parentUuid": "72e8a6b3_25cdf1f4",
       "revId": "4d4092ea5c87876febf7603958ddd011798c775d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
