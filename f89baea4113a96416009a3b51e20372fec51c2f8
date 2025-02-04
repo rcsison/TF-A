@@ -16,6 +16,24 @@
       "message": "minor nit: can we move this to line 129 to keep all BL31 sources together. If we feel that RESET_TO_BL2 is not needed, we can add the gating check Manish suggested without RESET_TO_BL2. Would that be okay?",
       "revId": "f89baea4113a96416009a3b51e20372fec51c2f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7c0f76_0f95439e",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdv3/platform.mk",
+        "patchSetId": 14
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001391
+      },
+      "writtenOn": "2025-02-04T12:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec6d03b_e804e94c",
+      "revId": "f89baea4113a96416009a3b51e20372fec51c2f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
