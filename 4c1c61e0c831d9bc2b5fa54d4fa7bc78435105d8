@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7678ff12_228c2e50",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-04T10:05:40Z",
+      "side": 1,
+      "message": "Should the PHIT hob be part of this intialisation? iirc a Hob list is only valid when this is present.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 32
+      },
+      "revId": "4c1c61e0c831d9bc2b5fa54d4fa7bc78435105d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7fd54d_d1619a99",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-04T10:05:40Z",
+      "side": 1,
+      "message": "Does this need a check to make sure we don\u0027t add more Hobs than we have space for?",
+      "revId": "4c1c61e0c831d9bc2b5fa54d4fa7bc78435105d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
