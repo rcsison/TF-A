@@ -106,6 +106,24 @@
       "parentUuid": "4b38b2db_5db6d50e",
       "revId": "a43a9bcb2e86acc766d3bab331d7f33adee9950d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34e8c01_2bdbf244",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1001436
+      },
+      "writtenOn": "2025-02-04T10:34:42Z",
+      "side": 1,
+      "message": "Resolving. Looks like everything was explained judging  by Boyan\u0027s LGTM",
+      "parentUuid": "1235b09c_2243d9a0",
+      "revId": "a43a9bcb2e86acc766d3bab331d7f33adee9950d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
