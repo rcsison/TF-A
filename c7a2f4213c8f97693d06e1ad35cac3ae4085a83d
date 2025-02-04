@@ -283,6 +283,24 @@
       "parentUuid": "9b20bfe3_083c239b",
       "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26fe8062_702ac130",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 22
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-04T10:08:21Z",
+      "side": 1,
+      "message": "I\u0027m not convinced the registers can\u0027t be rearranged, especially since a stack seems to be available. But anyway you can close this if you want, it\u0027s much better than before.",
+      "parentUuid": "03a302e5_354bc356",
+      "revId": "c7a2f4213c8f97693d06e1ad35cac3ae4085a83d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
