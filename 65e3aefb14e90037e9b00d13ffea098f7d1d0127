@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35feaa59_96290ca2",
+        "filename": "docs/components/granule-protection-tables-design.rst",
+        "patchSetId": 18
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-04T14:33:05Z",
+      "side": 1,
+      "message": "It is upto the platform to allocate the bitlock array. The rme gpt library will check that the bit lock array is atleast the amount of memory required from the PPS and the RME_GPT_BITLOCK_BLOCK value.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 69
+      },
+      "revId": "65e3aefb14e90037e9b00d13ffea098f7d1d0127",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b06ee8_ffa43573",
+        "filename": "include/lib/gpt_rme/gpt_rme.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-04T14:33:05Z",
+      "side": 1,
+      "message": "this allocation should be in platform layer.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "65e3aefb14e90037e9b00d13ffea098f7d1d0127",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491cfebd_5548698e",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-04T14:33:05Z",
+      "side": 1,
+      "message": "this macro to be defined in platform layer.",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "65e3aefb14e90037e9b00d13ffea098f7d1d0127",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
