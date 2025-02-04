@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420d61c2_f453949a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001039
+      },
+      "writtenOn": "2025-02-04T11:51:04Z",
+      "side": 1,
+      "message": "Looks good. I think this also needs an entry in docs/components/rmm-el3-comms-spec.rst?",
+      "revId": "3e480fec78a85d46edde2a91812a44b5ed41554e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
