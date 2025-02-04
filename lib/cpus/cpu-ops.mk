@@ -981,6 +981,10 @@ CPU_FLAG_LIST += ERRATA_V2_2779510
 # This erratum applies to revisions r0p0, r0p1. Fixed in r0p2.
 CPU_FLAG_LIST += ERRATA_V2_2801372
 
+# Flag to apply erratum 2813404 workaround during reset. This erratum applies
+# to revision r0p0 to r0p1 of the Neoverse V2 cpu and is fixed in r0p2.
+CPU_FLAG_LIST += ERRATA_V2_2813404
+
 # Flag to apply erratum 2855383 workaround during reset. This erratum applies
 # to revision r0p0 to r1p2 of the Neoverse V2 cpu and is still open.
 CPU_FLAG_LIST += ERRATA_V2_2855383
