@@ -99,16 +99,7 @@ void plat_arm_override_gicr_frames(const uintptr_t *plat_gicr_frames)
  *****************************************************************************/
 void __init plat_gic_init(unsigned int cpu_idx)
 {
-	/*
-	 * The GICv3 driver is initialized in EL3 and does not need
-	 * to be initialized again in SEL1. This is because the S-EL1
-	 * can use GIC system registers to manage interrupts and does
-	 * not need GIC interface base addresses to be configured.
-	 */
-#if (!defined(__aarch64__) && defined(IMAGE_BL32)) || \
-	(defined(__aarch64__) && defined(IMAGE_BL31))
 	gicv3_driver_init(&arm_gic_data);
-#endif
 	gicv3_distif_init();
 }
 
@@ -135,9 +126,11 @@ void plat_gic_cpuif_disable(unsigned int cpu_idx)
  *****************************************************************************/
 void plat_gic_pcpu_init(unsigned int cpu_idx)
 {
+#if DEBUG
 	int result;
 	const uintptr_t *plat_gicr_frames = gicr_frames;
 
+	/* check that platform's configuration is correct */
 	do {
 		result = gicv3_rdistif_probe(*plat_gicr_frames);
 
@@ -152,6 +145,7 @@ void plat_gic_pcpu_init(unsigned int cpu_idx)
 		ERROR("No GICR base frame found for CPU 0x%lx\n", read_mpidr());
 		panic();
 	}
+#endif
 	gicv3_rdistif_init(cpu_idx);
 }
 
