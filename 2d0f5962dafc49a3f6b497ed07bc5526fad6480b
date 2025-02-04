@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6e1032a_80bceb91",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-04T11:51:20Z",
+      "side": 1,
+      "message": "I tested the code after removing INITRD_UBOOT_HEADER and noticed the below issues when offsetting the initrd base address on the command line.\n\n1. When offsetting via make command line:\n    Offsetting initrd address here offsets both the start and the end initrd addresses. This means the kernel will always throw the non-breaking initrd unpacking failed message as it tries to look for additional initrd in the last 64 bytes of the initrd address space. The user will have no way of avoiding this error message apart from providing, for example a boolean, which would defeat the purpose of removing INITRD_UBOOT_HEADER.\n\n2. When offseting via the run command line:\n    The kernel fails to find a valid initrd as it complains of \"invalid magic number at start of compressed file\". Not offsetting the address will find the correct initrd but the kernel will not be able to mount the initramfs as it lies at a 64bit offset.\n\nRegarding INITRD_SIZE:\nI think providing \nINITRD_SIZE\u003d$(stat --printf\u003d\"%s\" ./path-to/initrd) or \nINITRD_SIZE\u003d`stat -Lc %s ./path-to/initrd`\nare more cryptic than simply\nINITRD_PATH\u003d./path-to/initrd\n\nAs a user I would prefer the later as it is simple and easier to do.",
+      "parentUuid": "c3d7d8ed_068ee680",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
