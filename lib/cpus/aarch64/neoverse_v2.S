@@ -127,6 +127,31 @@ workaround_reset_end neoverse_v2, ERRATUM(3099206)
 
 check_erratum_range neoverse_v2, ERRATUM(3099206), CPU_REV(0, 0), CPU_REV(0, 2)
 
+workaround_reset_start neoverse_v2, ERRATUM(2813404), ERRATA_V2_2813404
+        /*
+         * If erratum applies, set
+         * SCR_EL3.API = 1
+         * SCR_EL3.APK = 1
+         * MPAM3_EL3.TRAPLOWER = 0
+         * MDCR_EL3.NSPB = 0b11
+         */
+        mrs     x0, scr_el3
+        orr     x0, x0, #SCR_API_BIT
+        orr     x0, x0, #SCR_APK_BIT
+        msr     scr_el3, x0
+
+        mrs     x0, mpam3_el3
+        bfi     x0, xzr, #MPAM3_EL3_TRAPLOWER_SHIFT, #1
+        msr     mpam3_el3, x0
+
+        mrs     x0, mdcr_el3
+        orr     x0, x0, #MDCR_NSPB(MDCR_NSPB_EL1)
+        msr     mdcr_el3, x0
+        isb
+workaround_reset_end neoverse_v2, ERRATUM(2813404)
+
+check_erratum_ls neoverse_v2, ERRATUM(2813404), CPU_REV(0, 1)
+
 #if WORKAROUND_CVE_2022_23960
 	wa_cve_2022_23960_bhb_vector_table NEOVERSE_V2_BHB_LOOP_COUNT, neoverse_v2
 #endif /* WORKAROUND_CVE_2022_23960 */
