@@ -46,6 +46,11 @@ static spmd_spm_core_context_t spm_core_context[PLATFORM_CORE_COUNT];
 static spmc_manifest_attribute_t spmc_attrs;
 
 /*******************************************************************************
+ * FFA version used by nonsecure endpoint
+ ******************************************************************************/
+static uint32_t nonsecure_ffa_version;
+
+/*******************************************************************************
  * SPM Core entry point information. Discovered on the primary core and reused
  * on secondary cores.
  ******************************************************************************/
@@ -81,7 +86,8 @@ static uint64_t spmd_smc_forward(uint32_t smc_fid,
 				 uint64_t x4,
 				 void *cookie,
 				 void *handle,
-				 uint64_t flags);
+				 uint64_t flags,
+				 uint32_t secure_ffa_version);
 
 /******************************************************************************
  * Builds an SPMD to SPMC direct message request.
@@ -672,10 +678,13 @@ uint64_t spmd_smc_switch_state(uint32_t smc_fid,
 			       uint64_t x3,
 			       uint64_t x4,
 			       void *handle,
-			       uint64_t flags)
+			       uint64_t flags,
+			       uint32_t secure_ffa_version)
 {
 	unsigned int secure_state_in = (secure_origin) ? SECURE : NON_SECURE;
 	unsigned int secure_state_out = (!secure_origin) ? SECURE : NON_SECURE;
+	uint32_t version_in = (secure_origin) ? secure_ffa_version : nonsecure_ffa_version;
+	uint32_t version_out = (!secure_origin) ? secure_ffa_version : nonsecure_ffa_version;
 	void *ctx_out;
 
 #if SPMD_SPM_AT_SEL2
@@ -715,40 +724,39 @@ uint64_t spmd_smc_switch_state(uint32_t smc_fid,
 		SMC_RET0(ctx_out);
 	}
 
-#if SPMD_SPM_AT_SEL2
-	/*
-	 * If SPMC is at SEL2, save additional registers x8-x17, which may
-	 * be used in FF-A calls such as FFA_PARTITION_INFO_GET_REGS.
-	 * Note that technically, all SPMCs can support this, but this code is
-	 * under ifdef to minimize breakage in case other SPMCs do not save
-	 * and restore x8-x17.
-	 * We also need to pass through these registers since not all FF-A ABIs
-	 * modify x8-x17, in which case, SMCCC requires that these registers be
-	 * preserved, so the SPMD passes through these registers and expects the
-	 * SPMC to save and restore (potentially also modify) them.
-	 */
-	SMC_RET18(ctx_out, smc_fid, x1, x2, x3, x4,
-			SMC_GET_GP(handle, CTX_GPREG_X5),
-			SMC_GET_GP(handle, CTX_GPREG_X6),
-			SMC_GET_GP(handle, CTX_GPREG_X7),
-			SMC_GET_GP(handle, CTX_GPREG_X8),
-			SMC_GET_GP(handle, CTX_GPREG_X9),
-			SMC_GET_GP(handle, CTX_GPREG_X10),
-			SMC_GET_GP(handle, CTX_GPREG_X11),
-			SMC_GET_GP(handle, CTX_GPREG_X12),
-			SMC_GET_GP(handle, CTX_GPREG_X13),
-			SMC_GET_GP(handle, CTX_GPREG_X14),
-			SMC_GET_GP(handle, CTX_GPREG_X15),
-			SMC_GET_GP(handle, CTX_GPREG_X16),
-			SMC_GET_GP(handle, CTX_GPREG_X17)
-			);
-
-#else
-	SMC_RET8(ctx_out, smc_fid, x1, x2, x3, x4,
-			SMC_GET_GP(handle, CTX_GPREG_X5),
-			SMC_GET_GP(handle, CTX_GPREG_X6),
-			SMC_GET_GP(handle, CTX_GPREG_X7));
-#endif
+	if ((GET_SMC_CC(smc_fid) == SMC_64) && (version_out >= MAKE_FFA_VERSION(U(1), U(2)))) {
+		if (version_in < MAKE_FFA_VERSION(U(1), U(2))) {
+			/* FFA version mismatch, with dest >= 1.2 - set outgoing x8-x17 to zero */
+			SMC_RET18(ctx_out, smc_fid, x1, x2, x3, x4,
+				  SMC_GET_GP(handle, CTX_GPREG_X5),
+				  SMC_GET_GP(handle, CTX_GPREG_X6),
+				  SMC_GET_GP(handle, CTX_GPREG_X7),
+				  0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+		} else {
+			/* Both FFA versions >= 1.2 - pass incoming x8-x17 to dest */
+			SMC_RET18(ctx_out, smc_fid, x1, x2, x3, x4,
+				  SMC_GET_GP(handle, CTX_GPREG_X5),
+				  SMC_GET_GP(handle, CTX_GPREG_X6),
+				  SMC_GET_GP(handle, CTX_GPREG_X7),
+				  SMC_GET_GP(handle, CTX_GPREG_X8),
+				  SMC_GET_GP(handle, CTX_GPREG_X9),
+				  SMC_GET_GP(handle, CTX_GPREG_X10),
+				  SMC_GET_GP(handle, CTX_GPREG_X11),
+				  SMC_GET_GP(handle, CTX_GPREG_X12),
+				  SMC_GET_GP(handle, CTX_GPREG_X13),
+				  SMC_GET_GP(handle, CTX_GPREG_X14),
+				  SMC_GET_GP(handle, CTX_GPREG_X15),
+				  SMC_GET_GP(handle, CTX_GPREG_X16),
+				  SMC_GET_GP(handle, CTX_GPREG_X17)
+				);
+		}
+	} else {
+		/* 32 bit call or dest has FFA version < 1.2 or unknown */
+		SMC_RET8(ctx_out, smc_fid, x1, x2, x3, x4,
+			 SMC_GET_GP(handle, CTX_GPREG_X5),
+			 SMC_GET_GP(handle, CTX_GPREG_X6),
+			 SMC_GET_GP(handle, CTX_GPREG_X7));
+	}
 }
 
 /*******************************************************************************
@@ -762,7 +770,8 @@ static uint64_t spmd_smc_forward(uint32_t smc_fid,
 				 uint64_t x4,
 				 void *cookie,
 				 void *handle,
-				 uint64_t flags)
+				 uint64_t flags,
+				 uint32_t secure_ffa_version)
 {
 	if (is_spmc_at_el3() && !secure_origin) {
 		return spmc_smc_handler(smc_fid, secure_origin, x1, x2, x3, x4,
@@ -770,7 +779,7 @@ static uint64_t spmd_smc_forward(uint32_t smc_fid,
 	}
 
 	return spmd_smc_switch_state(smc_fid, secure_origin, x1, x2, x3, x4,
-				     handle, flags);
+				     handle, flags, secure_ffa_version);
 
 }
 
@@ -822,6 +831,9 @@ uint64_t spmd_ffa_smc_handler(uint32_t smc_fid,
 			      void *handle,
 			      uint64_t flags)
 {
+	uint32_t secure_ffa_version = MAKE_FFA_VERSION(spmc_attrs.major_version,
+						       spmc_attrs.minor_version);
+
 	if (is_spmc_at_el3()) {
 		/*
 		 * If we have an SPMC at EL3 allow handling of the SMC first.
@@ -835,7 +847,16 @@ uint64_t spmd_ffa_smc_handler(uint32_t smc_fid,
 		}
 	}
 	return spmd_smc_handler(smc_fid, x1, x2, x3, x4, cookie,
-				handle, flags);
+				handle, flags, secure_ffa_version);
+}
+
+static uint32_t get_common_ffa_version(uint32_t secure_ffa_version)
+{
+	if (secure_ffa_version <= nonsecure_ffa_version) {
+		return secure_ffa_version;
+	} else {
+		return nonsecure_ffa_version;
+	}
 }
 
 /*******************************************************************************
@@ -849,7 +870,8 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 			  uint64_t x4,
 			  void *cookie,
 			  void *handle,
-			  uint64_t flags)
+			  uint64_t flags,
+			  uint32_t secure_ffa_version)
 {
 	spmd_spm_core_context_t *ctx = spmd_get_context();
 	bool secure_origin;
@@ -903,7 +925,7 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 
 		return spmd_smc_forward(smc_fid, secure_origin,
 					x1, x2, x3, x4, cookie,
-					handle, flags);
+					handle, flags, secure_ffa_version);
 		break; /* not reached */
 
 	case FFA_VERSION:
@@ -930,11 +952,13 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 				 */
 				return spmd_smc_forward(smc_fid, secure_origin,
 							x1, x2, x3, x4, cookie,
-							handle, flags);
+							handle, flags, secure_ffa_version);
 			}
 
 			gp_regs_t *gpregs = get_gpregs_ctx(&ctx->cpu_ctx);
 			uint64_t rc;
+
+			nonsecure_ffa_version = input_version;
 
 			if (spmc_attrs.major_version == 1 &&
 			    spmc_attrs.minor_version == 0) {
@@ -1010,7 +1034,7 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 			return spmd_smc_forward(ret, true, FFA_PARAM_MBZ,
 						FFA_PARAM_MBZ, FFA_PARAM_MBZ,
 						FFA_PARAM_MBZ, cookie, gpregs,
-						flags);
+						flags, secure_ffa_version);
 		} else {
 			ret = MAKE_FFA_VERSION(FFA_VERSION_MAJOR,
 					       FFA_VERSION_MINOR);
@@ -1031,7 +1055,7 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 		if (!secure_origin) {
 			return spmd_smc_forward(smc_fid, secure_origin,
 						x1, x2, x3, x4, cookie,
-						handle, flags);
+						handle, flags, secure_ffa_version);
 		}
 
 		/*
@@ -1112,9 +1136,14 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 
 		break; /* not reached */
 
+	case FFA_MSG_SEND_DIRECT_REQ2_SMC64:
+		if (get_common_ffa_version(secure_ffa_version) < MAKE_FFA_VERSION(U(1), U(2))) {
+			/* Call not supported at this version */
+			return spmd_ffa_error_return(handle, FFA_ERROR_NOT_SUPPORTED);
+		}
+		/* fallthrough */
 	case FFA_MSG_SEND_DIRECT_REQ_SMC32:
 	case FFA_MSG_SEND_DIRECT_REQ_SMC64:
-	case FFA_MSG_SEND_DIRECT_REQ2_SMC64:
 		/*
 		 * Regardless of secure_origin, SPMD logical partitions cannot
 		 * handle direct messages. They can only initiate direct
@@ -1154,13 +1183,18 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 			/* Forward direct message to the other world */
 			return spmd_smc_forward(smc_fid, secure_origin,
 						x1, x2, x3, x4, cookie,
-						handle, flags);
+						handle, flags, secure_ffa_version);
 		}
 		break; /* Not reached */
 
+	case FFA_MSG_SEND_DIRECT_RESP2_SMC64:
+		if (get_common_ffa_version(secure_ffa_version) < MAKE_FFA_VERSION(U(1), U(2))) {
+			/* Call not supported at this version */
+			return spmd_ffa_error_return(handle, FFA_ERROR_NOT_SUPPORTED);
+		}
+		/* fallthrough */
 	case FFA_MSG_SEND_DIRECT_RESP_SMC32:
 	case FFA_MSG_SEND_DIRECT_RESP_SMC64:
-	case FFA_MSG_SEND_DIRECT_RESP2_SMC64:
 		if (secure_origin && (spmd_is_spmc_message(x1) ||
 		    is_spmd_logical_sp_dir_req_in_progress(ctx))) {
 			spmd_spm_core_sync_exit(0ULL);
@@ -1168,7 +1202,7 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 			/* Forward direct message to the other world */
 			return spmd_smc_forward(smc_fid, secure_origin,
 						x1, x2, x3, x4, cookie,
-						handle, flags);
+						handle, flags, secure_ffa_version);
 		}
 		break; /* Not reached */
 	case FFA_RX_RELEASE:
@@ -1228,7 +1262,7 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 
 		return spmd_smc_forward(smc_fid, secure_origin,
 					x1, x2, x3, x4, cookie,
-					handle, flags);
+					handle, flags, secure_ffa_version);
 		break; /* not reached */
 
 	case FFA_MSG_WAIT:
@@ -1259,7 +1293,7 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 
 		return spmd_smc_forward(smc_fid, secure_origin,
 					x1, x2, x3, x4, cookie,
-					handle, flags);
+					handle, flags, secure_ffa_version);
 		break; /* not reached */
 
 	case FFA_NORMAL_WORLD_RESUME:
@@ -1283,7 +1317,7 @@ uint64_t spmd_smc_handler(uint32_t smc_fid,
 
 		return spmd_smc_forward(smc_fid, secure_origin,
 					x1, x2, x3, x4, cookie,
-					handle, flags);
+					handle, flags, secure_ffa_version);
 		break; /* Not reached */
 #endif
 	case FFA_CONSOLE_LOG_SMC32:
