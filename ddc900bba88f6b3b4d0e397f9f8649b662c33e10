@@ -33,6 +33,23 @@
       "message": "CSS tests, which aren\u0027t in the daily, but would be affected by these patches also pass: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/95191",
       "revId": "ddc900bba88f6b3b4d0e397f9f8649b662c33e10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c93107e_46fa0758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-02-05T20:57:49Z",
+      "side": 1,
+      "message": "None of the files here are updated to copyright 2025...  please update...",
+      "revId": "ddc900bba88f6b3b4d0e397f9f8649b662c33e10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
