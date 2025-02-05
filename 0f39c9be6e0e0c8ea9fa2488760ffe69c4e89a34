@@ -16,6 +16,46 @@
       "message": "Based on https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l1/8674/\n\nErrata-all build -\nhttps://ci-builds.trustedfirmware.org/static-files/vl9DvCB6tzPyPjcGQwJWDjPsdTrgNUhkJfmqdu7gz3oxNzM4NzEyNTUwNTA1OjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci80ODg5ODI4L2FydGlmYWN0/artefacts/build.log",
       "revId": "0f39c9be6e0e0c8ea9fa2488760ffe69c4e89a34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ffe317_12f2fbae",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-05T08:32:51Z",
+      "side": 1,
+      "message": "nit: (and I appreciate I wrote this originally) there is no such thing as a \"`RELEASE`\" build, it would be just \"release\" or DEBUG\u003d0.\n\nAlso, you say that this is useful for testing twice, you can drop one of them",
+      "range": {
+        "startLine": 593,
+        "startChar": 67,
+        "endLine": 593,
+        "endChar": 74
+      },
+      "revId": "0f39c9be6e0e0c8ea9fa2488760ffe69c4e89a34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b392d6de_5ed5aa1b",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-05T08:32:51Z",
+      "side": 1,
+      "message": "it\u0027s probably better to use the new option to enable these. I\u0027m pretty sure models for these exist. It could also be used to build more cores that wouldn\u0027t necessarily be correct to build",
+      "revId": "0f39c9be6e0e0c8ea9fa2488760ffe69c4e89a34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
