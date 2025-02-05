@@ -1,0 +1,11 @@
+Maintainer-Review+1: Olivier Deprez <olivier.deprez@arm.com>
+Allow-CI+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Code-Review+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Code-Owner-Review+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: Manish V Badarkhe <manish.badarkhe@arm.com>
+Submitted-at: Wed, 05 Feb 2025 11:46:44 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35053
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
