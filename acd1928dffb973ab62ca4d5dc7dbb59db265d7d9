@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b3b7f1_249d8cc8",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-02-05T14:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1cfd556_7cea5add",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "acd1928dffb973ab62ca4d5dc7dbb59db265d7d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08d9bd07_45444189",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-05T13:57:30Z",
       "side": 1,
       "message": "this may result in build errors. prefer to remove.",
+      "revId": "acd1928dffb973ab62ca4d5dc7dbb59db265d7d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43ebabc_7493cc11",
+        "filename": "plat/arm/board/fvp/include/fconf_hw_config_getter.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-02-05T14:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d9bd07_45444189",
       "revId": "acd1928dffb973ab62ca4d5dc7dbb59db265d7d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
