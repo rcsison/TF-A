@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa1e03e_d542be1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-05T19:46:34Z",
+      "side": 1,
+      "message": "Un-related failure so giving Verified+1 manually.\nAlso, explicitly tested: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/96926/",
+      "revId": "9c44b2ff5b36cc0df0a4891dfffa6e6b87eebf50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
