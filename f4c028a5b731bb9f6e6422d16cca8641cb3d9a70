@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56399066_bdbddaca",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-05T12:29:40Z",
+      "side": 1,
+      "message": "Need to increase the SRAM size for FVP builds in platform.mk file",
+      "revId": "f4c028a5b731bb9f6e6422d16cca8641cb3d9a70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
