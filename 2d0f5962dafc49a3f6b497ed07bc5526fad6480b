@@ -200,6 +200,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6b60ecb_1892df81",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-05T16:32:52Z",
+      "side": 1,
+      "message": "This patch compliments the ARM_LINUX_KERNEL_AS_BL33 option. Specifically targeted for the ease of the user to load a Linux kernel using PRELOADED_BL33_BASE. This patch doesn\u0027t add anything to that functionality but only tries to remove some manual steps that were required as part of the pre-existing (pre-patch) ARM_LINUX_KERNEL_AS_BL33 functionality. \n\nSee the bash script in the documentation, link provided below, which tries to inject the initrd start and end address in to a dtb file that can then be PRELOADED to boot a Linux kernel.\nhttps://trustedfirmware-a.readthedocs.io/en/latest/plat/arm/fvp/fvp-specific-configs.html#booting-a-preloaded-kernel-image-base-fvp\n\nThis patch is just trying to remove the manual bash script run to inject initrd properties in to a dtb. And also easing the additional steps required after the injection as part of that manual process.\n\n1. As part of the existing function (pre-patch) the path to an initrd is provided to the model commandline to help boot a Linux kernel. The INITRD_PATH at make commandline that is being implemented in this patch only tries to figure out the size of the initrd so we can determine the initrd_end property (which is done by the bash script pre-patch, see the existing documentation).\n\n2. Yes, model commandline.\n\n3. This boils down to the existing functionality (pre-patch).",
+      "parentUuid": "05c12d1f_afcfb61c",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
