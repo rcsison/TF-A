@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e650a9_099e48cf",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-05T10:44:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3910132d_3e30c7d2",
+      "range": {
+        "startLine": 44,
+        "startChar": 75,
+        "endLine": 44,
+        "endChar": 76
+      },
+      "revId": "74876807f8a9df6bd92f1dfab9ee654b161090fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037a7e84_e17078ab",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-04T21:52:30Z",
       "side": 1,
       "message": "It\u0027s weird to describe these as `uintptr_t` for the bottom two functions and as `console_t *` for the top two. In assembly, of course that makes no difference, but logically they\u0027re all supposed to be `console_t *`.",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "74876807f8a9df6bd92f1dfab9ee654b161090fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b8a51d_169a321a",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-05T10:44:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037a7e84_e17078ab",
       "range": {
         "startLine": 118,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c98d4b_3c568547",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-05T10:44:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "77a622e4_e27bbbea",
+      "range": {
+        "startLine": 180,
+        "startChar": 34,
+        "endLine": 181,
+        "endChar": 16
+      },
+      "revId": "74876807f8a9df6bd92f1dfab9ee654b161090fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86a95319_219e5e39",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fac71f5_97b9aeaf",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-05T10:44:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "86a95319_219e5e39",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 78
+      },
+      "revId": "74876807f8a9df6bd92f1dfab9ee654b161090fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ded420_4699067b",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-02-04T21:52:30Z",
       "side": 1,
       "message": "This isn\u0027t really clear and would probably just unnecessarily worry people if written like this. If you want to explain the security concern with getc somewhere, you should clarify that it is disabled by default and can be enabled manually by passing `ENABLE_CONSOLE_GETC\u003d1` on the `make` command line, which should only be done by users who really need it and are willing to accept the extra attack surface.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 43
+      },
+      "revId": "74876807f8a9df6bd92f1dfab9ee654b161090fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f912bf4_4d6c60fe",
+        "filename": "docs/design/console-framework.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-05T10:44:36Z",
+      "side": 1,
+      "message": "This has been reworded to \"(this implementation is disabled by default amid\ndata leak but can be enabled if there is a need for it)\". The ENABLE_CONSOLE_GETC\u003d1 part is mentioned below where that function is documented.",
+      "parentUuid": "10ded420_4699067b",
       "range": {
         "startLine": 200,
         "startChar": 0,
