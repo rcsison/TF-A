@@ -98,6 +98,24 @@
       "message": "This change also needs plat/qemu/common/qemu_common.c update, as it uses struct ns_dram_bank.",
       "revId": "de8224f7ca8518a6a0d86ee92fb295d661099c4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558c39a1_18dfda4d",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-05T12:28:22Z",
+      "side": 1,
+      "message": "Yes, we need QEMU maintainers to provide the fix.",
+      "parentUuid": "55799234_0467f98a",
+      "revId": "de8224f7ca8518a6a0d86ee92fb295d661099c4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
