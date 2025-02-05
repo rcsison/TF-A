@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72831b4d_665888ac",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-05T11:49:57Z",
+      "side": 1,
+      "message": "It should be possible to enable MEC without RME while the vice versa may not be true .\n\nSuggest to have a FEAT_MEC \u003d\u003d 2 at line 613.",
+      "parentUuid": "4e6a7a40_5e0c97b6",
+      "range": {
+        "startLine": 651,
+        "startChar": 10,
+        "endLine": 651,
+        "endChar": 18
+      },
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c7b3b3_f3a88f05",
         "filename": "docs/getting_started/build-options.rst",
         "patchSetId": 1
@@ -175,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0aa80fb_105b9885",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-05T11:49:57Z",
+      "side": 1,
+      "message": "If this needs to be done for all worlds, can be done in common function.\n\nSCR_SCTLR2 should be enabled regardless of MEC.",
+      "parentUuid": "257a70ea_a06d50fa",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cca4084d_afd7df23",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 1
@@ -209,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95538566_a27555cd",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-05T11:49:57Z",
+      "side": 1,
+      "message": "Realm EL2 regs must be initialized by RMM",
+      "parentUuid": "20957cec_bfdd05c5",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bb42446_311aad38",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 1
@@ -226,6 +286,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96c33bf6_035d4c15",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-05T11:49:57Z",
+      "side": 1,
+      "message": "Should avoid accessing registers directly, everything should be via EL3 context for the world.",
+      "parentUuid": "8bb42446_311aad38",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e3b9151_761579c1",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 1
@@ -237,6 +315,23 @@
       "writtenOn": "2025-02-05T09:41:16Z",
       "side": 1,
       "message": "isb isn\u0027t necessary, there are many later on",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947ee1ab_f6514089",
+        "filename": "plat/arm/board/fvp/fvp_security.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-05T11:49:57Z",
+      "side": 1,
+      "message": "should be done in Context management feature enable part of TF-A. This is not platform specific.\n\nAvoid initializing EL2 registers.",
       "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
