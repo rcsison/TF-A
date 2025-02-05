@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef1a26b_5bb788c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-05T10:46:42Z",
+      "side": 1,
+      "message": "Upgrading Boyan\u0027s vote to CoR+1",
+      "revId": "db69d118294f08aae86378c98aa082ac73e15b73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
