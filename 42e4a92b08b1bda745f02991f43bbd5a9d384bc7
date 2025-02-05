@@ -22,6 +22,30 @@
       },
       "revId": "42e4a92b08b1bda745f02991f43bbd5a9d384bc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d0c0de_2fef9865",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv5_4/mt_cpu_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-02-05T11:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4172f74_78e287e7",
+      "range": {
+        "startLine": 783,
+        "startChar": 1,
+        "endLine": 783,
+        "endChar": 25
+      },
+      "revId": "42e4a92b08b1bda745f02991f43bbd5a9d384bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
