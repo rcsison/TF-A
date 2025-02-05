@@ -236,6 +236,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b7882c3_574b1fbc",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-05T20:15:41Z",
+      "side": 1,
+      "message": "Hi Boyan,\n\nmaybe something to clear this up:\nAn initrd is an (typically compressed) CPIO archive file. If a bootloader happens to load this, from a file system, or via TFTP, then it knows the size of it, and can put that size in. But sometimes an initrd just appears in memory (DRAM or flash), and we just know the load address. Since this was quite common back in the days, U-Boot created a simple image header, containing size and load addresses, and for a while this was actually *required* by U-Boot for using an initrd.\nNow time has passed, U-Boot learned to specify the size (booti $kernel_addr_r $rmadisk_addr_r:$filesize $fdtcontroladdr) and actually *loading* initrds has become much more common, so the practice of wrapping initrds became a bit obsolete. After all it\u0027s an extra step: calling mkimage on the .cpio archive.\nAlso please note that while U-Boot was quite ubiquitous on ARM systems back in the days (hence the proliferation of U-Boot images outside of U-Boot), this isn\u0027t necessarily the case anymore.\n\nSo I suggest we should just avoid all that extra complexity, and just drop support for that U-Boot header. \"Linaro provides them\" sounds like a 2016 answer, and you can easily convert a wrapped initrd into its raw form by \"dd bs\u003d64 skip\u003d1\", once, before you deploy the initrd.\n\nSo this leaves the two scenarios:\n1) You build the firmware image and know exactly what initrd you are going to use, for instance because you are a CI. Then the Makefile puts the exact size in, and you get a clean boot.\n2) *Someone* builds the firmware image, and deploys this image to someone *else* who provides the initrd and boots the system. Either the builder doesn\u0027t know anything about the initrd used, or the initrd changes, because you fix/update things. Requiring a firmware rebuild because you fix your userland sounds insane, and should get you grounded for at least five days ;-) So we provide an option to provide just a size (without needing to create a dummy file).\n\nOne could argue that 1) is a special case of 2), and you could always overestimate the size and drop the 1) case completely. But that has the bitter taste of the kernel still complaining, and in particular in a CI scenario you don\u0027t want to ignore any kind of errors or warnings.\n\nRequiring a *user* to manually patch the DT post-build is honestly insane, especially if that can be rather easily achieved by the Makefile.\n\nAs for PLAT\u003darm_fpga: Case 1) is virtually non-existent, the firmware image is supposed to be a universal one, used with different bitfiles, kernels, userlands. So it\u0027s not worthwhile supporting case 1) explicitly.\n\nDoes that make sense?",
+      "parentUuid": "f2557a64_6a8b315c",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
