@@ -218,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2557a64_6a8b315c",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-05T17:25:33Z",
+      "side": 1,
+      "message": "Thank you for the explanation, but by now I have gathered what your patch is trying to do. I do not object to the purpose of of it, in fact I would like to use a version of it myself.\n\nHowever, I do not find logical the way the patch goes about achieving this. I did pose some questions, but I haven\u0027t had an answer for any of them. So I\u0027ll try to reason them out myself:\n\n1. Q: Can you download u-boot formatted initrd and use it without u-boot? If yes, why is subtracting 64 not viable.\nA: yes, documentation says such are provided by Linaro. This is unfortunate, but understandable. Okay so to cater to this, we need to add 64 to the start and subtract 64 at the end (right?) to achieve the same result with this patch. We get `INITRD_BASE\u003d$(expr $(printf \"%d\\n\" base) + 64) INITRD_SIZE\u003d$(expr $(stat --printf\u003d\"%s ramdisk.img) - 64)` to pass to make. Does tf-a need to do it on our behalf? I don\u0027t think this is a lot of code so no. I\u0027d prefer to not have it, but we it can be considered.\n\n2. Q: why does using something like `--data cluster0.cpu0\u003dramdisk.img@$(expr 0x84000000 - 64)` not work to deal with the u-boot offset?\nA: I actually still don\u0027t know, but one guess can be that it overwrites some piece of memory we care about. Or it could go before the start of the device.\n\n3. Q: Why use a path to determine the initrd_size when the stated purpose of the patch is to not bind the user to a particular image?\nA: let\u0027s say we do. So we build with `INITRD_BASE\u003d0x8000 INITRD_PATH\u003dramdisk.img`. Let\u0027s say it\u0027s size is 64K. Then in the dtb we have `initrd-start\u003d0x8000, initrd_end\u003d0x18000`. Then the model receives `--data cluster0.cpu0\u003dramdisk.img@0x8000` and we\u0027re on our merry way. Then, as per the stated purpose of the patch, we get a different initrd, let\u0027s say it\u0027s size is 70K. The model commandline stays the same, but because we built targetting a particular image the kernel won\u0027t see the last 6K (and presumably panic). Alternatively, let\u0027s say the initrd is 50K. Well then, using the same logic, even though the model commandline doesn\u0027t need to change, we should also rebuild even though the kernel is perfectly capable of booting. However, there is an out of this: suppose we know that the memory available at 0x8000 is 128K. We can tell the kernel to scan the whole 128k and stick whatever we feel like in it and it will complain but carry on if some of is empty (which is what you\u0027ve told me). An added benefit is that we can now build tf-a without any initrd and even start booting the kernel (until the inevitable panic).\n\nTo get back to the bash script you\u0027re fighting against we have 2 use cases with my proposal:\na.1) no u-boot header: `make INITRD_BASE\u003d0x8000 INITRD_SIZE\u003d0x18000` and `FVP_Base_RevC -C --data cluster0.cpu0\u003dramdisk.img@0x8000`.\na.2) no u-boot header: `make INITRD_BASE\u003d0x8000 INITRD_SIZE\u003d$(shell stat -Lc %s ramdisk.img)` and `FVP_Base_RevC -C --data cluster0.cpu0\u003dramdisk.img@0x8000`.\nb.1) u-boot header: `make INITRD_BASE\u003d$(expr $(printf \"%d\\n\" 0x8000) + 64) INITRD_SIZE\u003d$(expr $(printf \"%d\\n\" 0x18000) - 64)` and `FVP_Base_RevC -C --data cluster0.cpu0\u003dramdisk.img@0x8000`.\nb.2) u-boot header: `make INITRD_BASE\u003d0x8000 INITRD_SIZE\u003d0x18000 INTRD_UBOOT\u003d1` and `FVP_Base_RevC -C --data cluster0.cpu0\u003dramdisk.img@0x8000`.\n\nRegardless of the choice for b), I do not see how this boils down to the functionality pre-patch. I think this is quite reasonably achieves what you want and makes it flexible for a lot of use cases.\n\nI strongly oppose the patch in its current state.",
+      "parentUuid": "c6b60ecb_1892df81",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
