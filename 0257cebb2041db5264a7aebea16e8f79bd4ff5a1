@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46b8a5c_c3bc83ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-02-05T15:54:16Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "0257cebb2041db5264a7aebea16e8f79bd4ff5a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c13813c_076a7f0d",
+        "filename": "plat/arm/common/arm_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-02-05T15:54:16Z",
+      "side": 1,
+      "message": "nit:\npsci_get_pstate_pwrlvl(power_state) macro could be used here.",
+      "range": {
+        "startLine": 60,
+        "startChar": 29,
+        "endLine": 60,
+        "endChar": 89
+      },
+      "revId": "0257cebb2041db5264a7aebea16e8f79bd4ff5a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
