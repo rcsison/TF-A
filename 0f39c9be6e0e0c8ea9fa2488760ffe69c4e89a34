@@ -116,6 +116,24 @@
       "parentUuid": "90cd5f6f_604882b3",
       "revId": "0f39c9be6e0e0c8ea9fa2488760ffe69c4e89a34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd5fa7a_7ca5a77c",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-05T15:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d05b50df_77b6cd34",
+      "revId": "0f39c9be6e0e0c8ea9fa2488760ffe69c4e89a34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
