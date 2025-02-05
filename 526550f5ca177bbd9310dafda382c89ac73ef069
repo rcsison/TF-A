@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98940ea_ab733338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-05T05:31:08Z",
+      "side": 1,
+      "message": "I see failures from https://ci.trustedfirmware.org/job/tf-a-static-checks/12800/console \nand\nhttps://ci.trustedfirmware.org/job/tf-a-commitlint/10219/console\n\nI will try to fix these and push again.",
+      "revId": "526550f5ca177bbd9310dafda382c89ac73ef069",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
