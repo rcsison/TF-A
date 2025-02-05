@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05c12d1f_afcfb61c",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-05T09:19:05Z",
+      "side": 1,
+      "message": "for 1: assuming for a second that the feature boils down to INITRD_BASE and INITRD_SIZE, why can\u0027t the size also be subtracted by 64? I suppose this is getting nontrivial and having an option would be justified. But I don\u0027t get why would one be using a u-boot initrd without having u-boot load it. Is it something that gets downloaded prebuilt and people just try to boot with?\n\nfor 2: I don\u0027t understand. I presume you mean the model commandline, but I don\u0027t get why it goes wrong\n\nfinally, I\u0027ll call it 3: the main problem I have with the path is that on your first reply you said that the goal of this is to not bind the user to any particular initrd and even let them have multiple loaded at the same time. So having a path contradicts this. If we have a path to an initrd, the logical thing to do is package it up in the FIP and let BL2 load it (which I agree that we don\u0027t want). We don\u0027t do it for the kernel, I don\u0027t see why we should be doing for this, especially when the use case is identical.\n\nIs the size argument cryptic? Sure. But it\u0027s only cryptic to be precise. But like you said, not being precise will result in a successful boot so a generous size can also work. This will happen anyway the moment you swap the binary, it\u0027s 37 bytes shorter, and you don\u0027t want to bother rebuilding tf-a.",
+      "parentUuid": "e6e1032a_80bceb91",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
