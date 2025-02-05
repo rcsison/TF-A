@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e139d3_bb2402d2",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-05T19:55:36Z",
+      "side": 0,
+      "message": "Changes LGTM, Just confirming, you have completely removed this, so it will not be used anywhere in the code, right?",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 61
+      },
+      "revId": "7b1388b726d436d164bd859a00d28804a1e54a5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
