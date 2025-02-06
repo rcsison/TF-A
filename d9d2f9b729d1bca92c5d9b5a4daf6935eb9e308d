@@ -67,6 +67,24 @@
       "message": "https://ci.trustedfirmware.org/job/tf-a-main/1537/",
       "revId": "d9d2f9b729d1bca92c5d9b5a4daf6935eb9e308d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccaeb081_47f0d3b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-02-06T10:35:27Z",
+      "side": 1,
+      "message": "Removing a redundant field, i am still testing it and change the commit msg to f",
+      "parentUuid": "13092790_7dc5ac8f",
+      "revId": "d9d2f9b729d1bca92c5d9b5a4daf6935eb9e308d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
