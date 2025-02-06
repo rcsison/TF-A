@@ -16,6 +16,29 @@
       "message": "CI passed on top patch",
       "revId": "d2f39995e4d9b91cb8084b6a30938ed61a92689c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334472a9_c1e3fc0b",
+        "filename": "lib/cpus/aarch64/cortex_x4.S",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-06T23:14:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a 1?",
+      "range": {
+        "startLine": 35,
+        "startChar": 57,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "d2f39995e4d9b91cb8084b6a30938ed61a92689c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
