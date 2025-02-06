@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d61cc04_6c493c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-06T17:29:27Z",
+      "side": 1,
+      "message": "Can be merged once QEMU changes are done.",
+      "revId": "4c85c6592c63e782c04d6dd8bb1dbff33f507d7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
