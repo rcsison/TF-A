@@ -82,6 +82,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0335a1f6_a59a583c",
+        "filename": "lib/libc/qsort.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-06T10:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8cdfa3_6780a4da",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "594c35e15761a50b8e159aad8d66b0f4ee544c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5ed5e80_b7beee1e",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "ditto.",
       "parentUuid": "e5ed5e80_b7beee1e",
+      "range": {
+        "startLine": 167,
+        "startChar": 15,
+        "endLine": 167,
+        "endChar": 17
+      },
+      "revId": "594c35e15761a50b8e159aad8d66b0f4ee544c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cad8ccb_6f177196",
+        "filename": "lib/libc/qsort.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-06T10:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ff58b_146f5e35",
       "range": {
         "startLine": 167,
         "startChar": 15,
