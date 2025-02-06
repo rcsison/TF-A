@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32fc4a36_66c0a9a0",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-06T08:38:09Z",
+      "side": 1,
+      "message": "I think the wfi instruction at the end of pwr_domain_off in this patch is the misleading part. That will go away too in the incremental patch\nWhat I am essentially suggesting is this:\nhttps://github.com/TexasInstruments/arm-trusted-firmware/pull/7/files\n\n```\nstatic void am62l_pwr_domain_off(const psci_power_state_t *target_state)\n{\n\t/* At very least the local core should be powering down */\n\tassert(CORE_PWR_STATE(target_state) \u003d\u003d PLAT_MAX_OFF_STATE);\n\n\t/* Prevent interrupts from spuriously waking up this cpu */\n\tk3_gic_cpuif_disable();\n\n}\n\nstatic void __dead2 am62l_pwr_domain_off_wfi(const psci_power_state_t *target_state)\n{\n\t[...]\n\t/* If our cluster is not going down we stop here */\n\tif (CLUSTER_PWR_STATE(target_state) !\u003d PLAT_MAX_OFF_STATE) {\n\t\tTODO in future patch: Call the pm_off handler for this core\n\t}\n\n\twhile (true)\n\t\twfi();\n}\n```",
+      "parentUuid": "6edfeea9_dc524df5",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da8e911d_f0d41f71",
         "filename": "plat/ti/k3/common/am62l_psci.c",
         "patchSetId": 5
