@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -238,12 +238,12 @@ static uint64_t spmd_secure_interrupt_handler(uint32_t id,
 	/* Mark current core as handling a secure interrupt. */
 	ctx->secure_interrupt_ongoing = true;
 
-#if CTX_INCLUDE_FPREGS || CTX_INCLUDE_SVE_REGS
+#if !SPMD_SPM_AT_SEL2 && (CTX_INCLUDE_FPREGS || CTX_INCLUDE_SVE_REGS)
 	simd_ctx_restore(SECURE);
 #endif
 	rc = spmd_spm_core_sync_entry(ctx);
 
-#if CTX_INCLUDE_FPREGS || CTX_INCLUDE_SVE_REGS
+#if !SPMD_SPM_AT_SEL2 && (CTX_INCLUDE_FPREGS || CTX_INCLUDE_SVE_REGS)
 	simd_ctx_save(SECURE, false);
 #endif
 	if (rc != 0ULL) {
