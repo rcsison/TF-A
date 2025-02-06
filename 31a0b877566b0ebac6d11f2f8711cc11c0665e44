@@ -1,4 +1,28 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1a569b_e7b037a3",
+        "filename": "plat/mediatek/drivers/apusys/mt8196/apusys_devapc_def.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-06T15:57:01Z",
+      "side": 1,
+      "message": "Can we turn off log ?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 16
+      },
+      "revId": "31a0b877566b0ebac6d11f2f8711cc11c0665e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
