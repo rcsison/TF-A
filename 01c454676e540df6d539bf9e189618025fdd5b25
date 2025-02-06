@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd0321d_a8aa96f1",
+        "filename": "lib/libc/aarch64/memset.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-06T07:25:11Z",
+      "side": 1,
+      "message": "this bit should further be checked with #if ENABLE_FEAT_MOPS \u003d\u003d 2, we want it unconditional on 1.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "01c454676e540df6d539bf9e189618025fdd5b25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899e436d_678b5870",
+        "filename": "lib/libc/aarch64/memset.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-06T07:25:11Z",
+      "side": 1,
+      "message": "nit: can have a single `ret` after both cases",
+      "revId": "01c454676e540df6d539bf9e189618025fdd5b25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbe0b65_f0a04e2d",
+        "filename": "lib/libc/aarch64/memset.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-06T07:25:11Z",
+      "side": 1,
+      "message": "nit: can just boil down to an #else",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "01c454676e540df6d539bf9e189618025fdd5b25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
