@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566a95e2_63b99c6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-06T13:17:56Z",
+      "side": 1,
+      "message": "The QEMU build is failing which is expected. \n\nThe other failure does not seem related to the changes",
+      "revId": "46115237e2cf3be508018adb6d8e1ab43c312348",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
