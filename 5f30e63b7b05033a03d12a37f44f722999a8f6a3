@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6edfeea9_dc524df5",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-06T08:32:45Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right because as of the time of submitting this patch, the pm turn off operation is still pending implementation. This is included as part of a later series introducing the pm/clk low level drivers for this device.\nOnce that part comes in, I will be sending an incremental patch replacing the TODO with the actual call.\n\nI was taking a look at ``psci/psci_off.c`` : ``psci_do_cpu_off``\n\nWhat it seems to me is that TF-A PSCI does a few other things after ``psci_plat_pm_ops-\u003epwr_domain_off`` like releasing locks, flush cpu data, etc.\n\nIf we follow the approach here and replace the \"TODO\" line with the actual pm operation as done [here](https://github.com/TexasInstruments/arm-trusted-firmware/blob/ti-master/plat/ti/k3/common/am62l_psci.c#L88) then we are prematurely initiating the core turn OFF in the HW digital logic.\n\nHowever, if we move the pm turn off operation in the ``pwr_domain_pwr_down_wfi`` then we have a guarantee that nothing further is expected to execute and so we can cleanly shutoff the core there.",
+      "parentUuid": "461e9aad_db5b0860",
+      "revId": "5f30e63b7b05033a03d12a37f44f722999a8f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da8e911d_f0d41f71",
         "filename": "plat/ti/k3/common/am62l_psci.c",
         "patchSetId": 5
