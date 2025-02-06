@@ -70,6 +70,30 @@
       },
       "revId": "5d1637ef57c4e1b74a7ca62b70e9210492112a17",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906dcdef_3ef3a392",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-06T16:09:25Z",
+      "side": 1,
+      "message": "The option would enable erratas which are build for the CPU\u0027s so if a platform builds 3 CPUs and uses this option then all erratas for those 3 cpus would be build.\n\nUsing FVP build we are enabling more CPUs and also want to cover all CPUs erratas thus we are using this option.",
+      "parentUuid": "eb018c31_95a66aa4",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 29
+      },
+      "revId": "5d1637ef57c4e1b74a7ca62b70e9210492112a17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
