@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba8cdfa3_6780a4da",
+        "filename": "lib/libc/qsort.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-06T10:00:15Z",
+      "side": 1,
+      "message": "Since it is an imported file, I initially didn\u0027t make any changes. However, I now believe it\u0027s better to perform a cleanup as long as the logic remains unchanged.",
+      "parentUuid": "505f3ccd_b5f59d9d",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "594c35e15761a50b8e159aad8d66b0f4ee544c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5ed5e80_b7beee1e",
         "filename": "lib/libc/qsort.c",
         "patchSetId": 6
@@ -71,6 +95,30 @@
       "writtenOn": "2025-02-06T09:49:31Z",
       "side": 1,
       "message": "nit: trailing whitespace",
+      "range": {
+        "startLine": 167,
+        "startChar": 15,
+        "endLine": 167,
+        "endChar": 17
+      },
+      "revId": "594c35e15761a50b8e159aad8d66b0f4ee544c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8ff58b_146f5e35",
+        "filename": "lib/libc/qsort.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-06T10:00:15Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "e5ed5e80_b7beee1e",
       "range": {
         "startLine": 167,
         "startChar": 15,
