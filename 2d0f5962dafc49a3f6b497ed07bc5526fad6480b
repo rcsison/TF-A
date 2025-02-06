@@ -326,6 +326,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b78c80fd_1b039a70",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-06T11:56:09Z",
+      "side": 1,
+      "message": "We currently have an initrd with a u-boot header in the CI. So, removing the information for u-boot means this patch will not work on the current state of the CI.\n\nI think until we fix the CI, I will just add the u-boot scenario at the end of the documentation for notification purposes. This can then be removed once the CI has been updated.",
+      "parentUuid": "0956cdef_6f040f20",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
