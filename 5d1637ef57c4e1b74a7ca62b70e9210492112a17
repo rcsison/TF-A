@@ -94,6 +94,30 @@
       },
       "revId": "5d1637ef57c4e1b74a7ca62b70e9210492112a17",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b443b512_40b4670a",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-06T16:20:38Z",
+      "side": 1,
+      "message": "Oh, I see that this change [1] enables errata for all CPUs on the corresponding platform, so it looks fine. I was initially confused about why we added this check in FVP makefile, but it’s just to ensure all CPUs are built so ignore my comment. It looks proper.\n\n[1]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/20208/9/lib/cpus/cpu-ops.mk",
+      "parentUuid": "906dcdef_3ef3a392",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 29
+      },
+      "revId": "5d1637ef57c4e1b74a7ca62b70e9210492112a17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
