@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8a7836_120eea2a",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-06T15:51:49Z",
+      "side": 1,
+      "message": "This option appears to be generic but is used exclusively for FVP (that is correct as it seems this option is not useful for production platform). Shouldn\u0027t it be named ``FVP_ENABLE_ERRATA_ALL`` and defined only for the FVP platform?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 29
+      },
+      "revId": "5d1637ef57c4e1b74a7ca62b70e9210492112a17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
