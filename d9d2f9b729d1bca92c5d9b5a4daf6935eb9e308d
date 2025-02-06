@@ -50,6 +50,23 @@
       "message": "https://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a.git/+/refs/heads/master/plat/arm/board/neoverse_rd/common/ras/nrd_ras_cpu.c#133\n\nThis file also needs cleanup.",
       "revId": "d9d2f9b729d1bca92c5d9b5a4daf6935eb9e308d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a5da0b_114a25ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-02-06T10:21:19Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/job/tf-a-main/1537/",
+      "revId": "d9d2f9b729d1bca92c5d9b5a4daf6935eb9e308d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
