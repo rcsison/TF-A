@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a549d1d_f4d77738",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-06T05:49:06Z",
+      "side": 1,
+      "message": "remove CPU_IDLE_SRAM_BASE etry from plat_mmap\n\nThis region is defined in LPM driver. Prefer managing this region in LPM driver and remove it from plat_mmap.",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "89aa4c1db2984eb2f35a38327e4ca5c3fc5605df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
