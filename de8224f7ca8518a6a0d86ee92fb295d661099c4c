@@ -116,6 +116,24 @@
       "parentUuid": "55799234_0467f98a",
       "revId": "de8224f7ca8518a6a0d86ee92fb295d661099c4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15254e5_e47f4002",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-06T17:50:13Z",
+      "side": 1,
+      "message": "If the patch is merged without changing QEMU (just renaming the struct name there), then you\u0027ll break the CI for everyone until QEMU patch is done. The change to be done is just:\n`sed -i \u0027s/struct ns_dram_bank/struct memory_bank/\u0027 plat/qemu/common/qemu_common.c`",
+      "parentUuid": "558c39a1_18dfda4d",
+      "revId": "de8224f7ca8518a6a0d86ee92fb295d661099c4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
