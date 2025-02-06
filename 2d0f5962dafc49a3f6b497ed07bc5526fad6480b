@@ -272,6 +272,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56840f6f_e2134e93",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-06T11:32:33Z",
+      "side": 1,
+      "message": "ok I have a patch ready but I need to update the documentation. Here are some things the user will need to do on the make commandline.\n\n1. The INITRD_BASE is a hex address, let\u0027s say in a non u-boot scenario we have\n```INITRD_BASE\u003d0x8800```\nthen in a u-boot scenario this will become\n```INITRD_BASE\u003d0x8840```.\n\n2. The INITRD_SIZE is also a hex address:\na) In a non u-boot scenario the size is let\u0027s say ```INITRD_SIZE\u003d0x800```\nThe size from a file would become\n```INITRD_SIZE\u003d`printf 0x%x\\n $(stat -Lc %s ./path-to/initrd)` ```\nb) In a u-boot scenario the size becomes\n```INITRD_SIZE\u003d`printf \"0x%x\\n\" $(expr $((0x800 - 0x40)))` ```\nThe size from a file would then become\n```INITRD_SIZE\u003d`printf \"0x%x\\n\" $(expr $(stat -Lc %s ./path-to/initrd) - 64)` ```\n\n\nIs that acceptable?",
+      "parentUuid": "75c46c4d_fe962c51",
+      "revId": "2d0f5962dafc49a3f6b497ed07bc5526fad6480b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f2c517_f18d55f5",
         "filename": "Makefile",
         "patchSetId": 1
