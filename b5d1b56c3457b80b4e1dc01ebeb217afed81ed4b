@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8885fa9d_cf1327be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-07T10:52:30Z",
+      "side": 1,
+      "message": "Need one more QEMU change to resolve build error.\n\n```\n\n10:19:10 plat/qemu/common/qemu_bl31_setup.c: In function \u0027bl31_plat_arch_setup\u0027:\n10:19:10 plat/qemu/common/qemu_bl31_setup.c:263:13: error: too few arguments to function \u0027gpt_runtime_init\u0027\n10:19:10   263 |         if (gpt_runtime_init() \u003c 0) {\n10:19:10       |             ^~~~~~~~~~~~~~~~\n\n```",
+      "revId": "b5d1b56c3457b80b4e1dc01ebeb217afed81ed4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
