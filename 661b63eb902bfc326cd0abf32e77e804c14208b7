@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ada0ed8_073af04c",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72831b4d_665888ac",
+      "range": {
+        "startLine": 651,
+        "startChar": 10,
+        "endLine": 651,
+        "endChar": 18
+      },
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c7b3b3_f3a88f05",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-02-04T22:34:15Z",
       "side": 1,
       "message": "nit: 2025",
+      "range": {
+        "startLine": 1483,
+        "startChar": 20,
+        "endLine": 1483,
+        "endChar": 24
+      },
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4035cc_df64a53f",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c7b3b3_f3a88f05",
       "range": {
         "startLine": 1483,
         "startChar": 20,
@@ -94,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce62b59_ace99b3b",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e45f8a0_b7528c2c",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b8aba73_450bb8b8",
@@ -107,6 +179,30 @@
       "writtenOn": "2025-02-04T22:34:15Z",
       "side": 1,
       "message": "Already defined in line 1537",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 34
+      },
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98eb52f8_a3ea05bb",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8aba73_450bb8b8",
       "range": {
         "startLine": 527,
         "startChar": 0,
@@ -140,6 +236,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec2db25_e6c23288",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6679331f_a5762b07",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 528,
+        "endChar": 34
+      },
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "524d6a9f_19c811d9",
@@ -157,6 +277,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12fbe87_ac32b402",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524d6a9f_19c811d9",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afa5c9f2_1c3d5e39",
@@ -170,6 +308,30 @@
       "writtenOn": "2025-02-05T09:41:16Z",
       "side": 1,
       "message": "did you mean to initialise these? If not, they aren\u0027t needed",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 57
+      },
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd3f5e4_71fa8920",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa5c9f2_1c3d5e39",
       "range": {
         "startLine": 727,
         "startChar": 0,
@@ -215,6 +377,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71ff880_667d49f3",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0aa80fb_105b9885",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca4084d_afd7df23",
@@ -228,6 +408,24 @@
       "writtenOn": "2025-02-05T09:41:16Z",
       "side": 1,
       "message": "I see this done fairly identically for S and RL, why not NS? And if you meant for all 3, this fits nicely towards the bottom in setup_context_common().",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d663da21_3aec1a23",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "I have moved it to setup_context_common().\n\nMy only doubt here is whether I should move the initialization of SCR_EL3.SCTLR2En to setup_context_common() too, as FEAT_MEC depends on the presence SCTLR2_ELx registers. Suggestions?",
+      "parentUuid": "cca4084d_afd7df23",
       "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -267,6 +465,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c3bcf6_77f024ee",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95538566_a27555cd",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bb42446_311aad38",
@@ -302,6 +518,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab0c96a_d42e2ac9",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c33bf6_035d4c15",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e3b9151_761579c1",
@@ -315,6 +549,24 @@
       "writtenOn": "2025-02-05T09:41:16Z",
       "side": 1,
       "message": "isb isn\u0027t necessary, there are many later on",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9423de5c_03202225",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e3b9151_761579c1",
       "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -336,6 +588,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4c1763_53265b68",
+        "filename": "plat/arm/board/fvp/fvp_security.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "947ee1ab_f6514089",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdec0ba5_1baf44a9",
@@ -349,6 +619,24 @@
       "writtenOn": "2025-02-05T09:41:16Z",
       "side": 1,
       "message": "this is not the right place to do this. But i think it\u0027s redundant anyway with  my other comments",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ffdb0d_0253bfa9",
+        "filename": "plat/arm/board/fvp/fvp_security.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-02-07T22:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdec0ba5_1baf44a9",
       "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
