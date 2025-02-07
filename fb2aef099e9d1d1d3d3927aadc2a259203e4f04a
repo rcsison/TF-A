@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74c30e4_a11f98ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-07T14:52:59Z",
+      "side": 1,
+      "message": "could you explain why someone would do this?\n\nalso the sentence is a bit convoluted, a short list/sequence of actions might clear it up",
+      "revId": "fb2aef099e9d1d1d3d3927aadc2a259203e4f04a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929c74b7_1ddac9fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-07T14:52:59Z",
+      "side": 1,
+      "message": "could you explain why this is the desired behaviour? The way I\u0027m reading this it\u0027s equally broken and I don\u0027t see a benefit of one versus the other",
+      "revId": "fb2aef099e9d1d1d3d3927aadc2a259203e4f04a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
