@@ -16,6 +16,23 @@
       "message": "The failing CI is because of new files. Those are always compiled for the TC platform. Overriding Verified+1 vote",
       "revId": "5a06b160aa25ae21e9d152bd48dd66cb6299b216",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19920dba_3c83078e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-07T15:58:49Z",
+      "side": 1,
+      "message": "Minor one- Can we separate the Arm platform changes into a different patch?",
+      "revId": "5a06b160aa25ae21e9d152bd48dd66cb6299b216",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
