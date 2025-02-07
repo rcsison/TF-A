@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9715529_fcd7330b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-02-07T06:54:14Z",
+      "side": 1,
+      "message": "Needed by https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/31696",
+      "revId": "9808c44c55aedd2a240fe4653bbda54a65a4efb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
