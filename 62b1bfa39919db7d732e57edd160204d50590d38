@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4e4863_9e6a0c5a",
+        "filename": "lib/cpus/aarch64/neoverse_v3.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-07T21:57:02Z",
+      "side": 1,
+      "message": "Do we need the isb here? cpu_reset_func_end of each cpu already has an isb.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "62b1bfa39919db7d732e57edd160204d50590d38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
