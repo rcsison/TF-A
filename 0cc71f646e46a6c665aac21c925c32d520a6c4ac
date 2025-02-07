@@ -87,6 +87,24 @@
       "parentUuid": "b3e31f04_ff9d9190",
       "revId": "0cc71f646e46a6c665aac21c925c32d520a6c4ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4add7bf3_ebef2769",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-07T14:41:11Z",
+      "side": 1,
+      "message": "sorry I don\u0027t understand what you mean by \"wrapped in Unix environment\".\n\nBut the only place I can find HW_CONFIG used is for the transfer list rule (Makefile:1773). In fact Juno for example uses HW_CONFIG directly to do this bit. So I think it\u0027s safe to keep this line and remove 404 (please align the whitespace though). And even a s/FVP_HW_CONFIG/HW_CONFIG is probably safe.",
+      "parentUuid": "31f51045_e9083736",
+      "revId": "0cc71f646e46a6c665aac21c925c32d520a6c4ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
