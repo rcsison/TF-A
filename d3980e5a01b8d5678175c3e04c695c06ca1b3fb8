@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6850f1_cbbd94b8",
+        "filename": "lib/cpus/aarch64/cortex_x4.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-07T21:57:29Z",
+      "side": 1,
+      "message": "Do we need the isb here? cpu_reset_func_end of each cpu already has an isb.",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 4
+      },
+      "revId": "d3980e5a01b8d5678175c3e04c695c06ca1b3fb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
