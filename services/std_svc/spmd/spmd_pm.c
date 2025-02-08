@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2022, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -117,6 +117,7 @@ static int32_t spmd_cpu_off_handler(u_register_t unused)
 	spmd_spm_core_context_t *ctx = spmd_get_context();
 	unsigned int linear_id = plat_my_core_pos();
 	int64_t rc;
+	bool cpu_off_operation_failed;
 
 	assert(ctx != NULL);
 	assert(ctx->state != SPMC_STATE_OFF);
@@ -145,10 +146,37 @@ static int32_t spmd_cpu_off_handler(u_register_t unused)
 	/* Expect a direct message response from the SPMC. */
 	u_register_t ffa_resp_func = read_ctx_reg(get_gpregs_ctx(&ctx->cpu_ctx),
 						  CTX_GPREG_X0);
+
+	/*
+	 * Retrieve flags indicating framework message and power management
+	 * response.
+	 */
+	u_register_t msg_flags = read_ctx_reg(get_gpregs_ctx(&ctx->cpu_ctx),
+						  CTX_GPREG_X2);
+
+	/* Retrieve error code indicating status of power management operation. */
+	u_register_t status = read_ctx_reg(get_gpregs_ctx(&ctx->cpu_ctx),
+						  CTX_GPREG_X3);
+
 	if (ffa_resp_func != FFA_MSG_SEND_DIRECT_RESP_SMC32) {
 		ERROR("%s invalid SPMC response (%lx).\n",
 			__func__, ffa_resp_func);
-		return -EINVAL;
+		cpu_off_operation_failed = true;
+	} else if (((msg_flags & FFA_FWK_MSG_BIT) == 0U) ||
+			 ((msg_flags & FFA_FWK_MSG_MASK) != FFA_PM_MSG_PM_RESP)) {
+		ERROR("SPMC failed to send framework message response for power"
+			" management operation, message flags = (%lx)\n",
+			 msg_flags);
+		cpu_off_operation_failed = true;
+	} else if (status != PSCI_E_SUCCESS) {
+		ERROR("SPMC denied CPU_OFF power management request\n");
+		cpu_off_operation_failed = true;
+	} else {
+		cpu_off_operation_failed = false;
+	}
+
+	if (cpu_off_operation_failed) {
+		panic();
 	}
 
 	ctx->state = SPMC_STATE_OFF;
