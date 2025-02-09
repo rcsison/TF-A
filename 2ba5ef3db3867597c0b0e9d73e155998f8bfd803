@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2c9774_97a76029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-09T02:28:16Z",
+      "side": 1,
+      "message": "Based https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/2971/ from CI+2 failure in there is a infra glitch works on re-run https://ci.trustedfirmware.org/job/tf-a-ci-gateway/97318/",
+      "revId": "2ba5ef3db3867597c0b0e9d73e155998f8bfd803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "507036d7_12c2896b",
