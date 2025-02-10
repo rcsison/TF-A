@@ -432,6 +432,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faf831e8_4fdbe931",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-10T08:02:12Z",
+      "side": 1,
+      "message": "If I understand the patch and FEAT_MEC correctly, you don\u0027t really need to worry about this. You\u0027re writing SCR_EL3.MECEn and SCTLR2_EL3. We always have SCR so this is safe even if you don\u0027t check it for anything. Then there are no access controls for SCTLR2_EL3. I don\u0027t see this register referenced at all so writing it once in cm_manage_extensions_el3() will achieve what you want.\n\nIf you need to assert that FEAT_MEC and FEAT_SCTLR2 are enabled simultaneously, best way is to add a Makefile rule and leave common code as-is.",
+      "parentUuid": "d663da21_3aec1a23",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20957cec_bfdd05c5",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 1
