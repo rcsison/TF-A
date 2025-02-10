@@ -70,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60f7d2c_70729685",
+        "filename": "plat/intel/soc/common/fdts/agilex5_fdt.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T07:37:01Z",
+      "side": 1,
+      "message": "ACK. However, there is a new patch. Will abandon this and resubmit a new merge. Changes shall be made in new merge.\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35297?usp\u003ddashboard",
+      "parentUuid": "3917ee80_b4965f4f",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ce5c416_6ca34c02",
@@ -83,6 +101,24 @@
       "writtenOn": "2024-12-05T09:51:30Z",
       "side": 1,
       "message": "to silence checkpatch warning, you could use:\n`__section(\".socfpga_populator\") __used`",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84afcf9a_460bfce2",
+        "filename": "plat/intel/soc/common/include/socfpga_dt.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T07:37:01Z",
+      "side": 1,
+      "message": "ACK. However, there is a new patch. Will abandon this and resubmit a new merge. Changes shall be made in new merge.\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35297?usp\u003ddashboard",
+      "parentUuid": "9ce5c416_6ca34c02",
       "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -104,6 +140,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9dc8f0_b4b09429",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T07:37:01Z",
+      "side": 1,
+      "message": "ACK. However, there is a new patch. Will abandon this and resubmit a new merge. Changes shall be made in new merge.\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35297?usp\u003ddashboard",
+      "parentUuid": "77e90c24_1b36dacb",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd27290f_d4765c49",
@@ -117,6 +171,24 @@
       "writtenOn": "2024-12-05T09:51:30Z",
       "side": 1,
       "message": "you should `return ret;` here. Or maybe better written:\n```\n\tif (ret !\u003d 0) {\n\t\tERROR(\"SOCFPGA: FDT Header invalid\\n\");\n\t\treturn ret;\n\t}\n\n\tfdt \u003d (void *)dt_addr;\n```",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5730bd8_ada72c3a",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T07:37:01Z",
+      "side": 1,
+      "message": "ACK. However, there is a new patch. Will abandon this and resubmit a new merge. Changes shall be made in new merge.\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35297?usp\u003ddashboard",
+      "parentUuid": "dd27290f_d4765c49",
       "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -144,6 +216,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3051f346_10db72ab",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T07:37:01Z",
+      "side": 1,
+      "message": "ACK. However, there is a new patch. Will abandon this and resubmit a new merge. Changes shall be made in new merge.\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35297?usp\u003ddashboard",
+      "parentUuid": "49c84d5c_80d8b770",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c96a683e_95a9f362",
@@ -161,6 +257,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb188b0_6eaee0e7",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T07:37:01Z",
+      "side": 1,
+      "message": "ACK. However, there is a new patch. Will abandon this and resubmit a new merge. Changes shall be made in new merge.\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35297?usp\u003ddashboard",
+      "parentUuid": "c96a683e_95a9f362",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fd6b3c6_b7c6a4c1",
@@ -174,6 +288,24 @@
       "writtenOn": "2024-12-05T09:51:30Z",
       "side": 1,
       "message": "this line should be removed",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e01ae6_edf53c94",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T07:37:01Z",
+      "side": 1,
+      "message": "ACK. However, there is a new patch. Will abandon this and resubmit a new merge. Changes shall be made in new merge.\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35297?usp\u003ddashboard",
+      "parentUuid": "4fd6b3c6_b7c6a4c1",
       "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
