@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f493e3a4_db107c9f",
+        "filename": "services/std_svc/drtm/drtm_res_address_map.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-10T15:51:20Z",
+      "side": 1,
+      "message": "I reverted to the previous implementation since simply subtracting a from b can lead to incorrect interpretations. For example, 0xffe00000 - 0x4000000 may be misinterpreted as a negative value instead of a positive one.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "7cf37848140d3ba29b5967b46acbc5464b0b04b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
