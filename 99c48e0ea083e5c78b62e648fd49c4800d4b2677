@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cd7a1b_3c0e27ba",
+        "filename": "plat/mediatek/mt8196/plat_config.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-02-10T02:57:44Z",
+      "side": 1,
+      "message": "check order",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "99c48e0ea083e5c78b62e648fd49c4800d4b2677",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
