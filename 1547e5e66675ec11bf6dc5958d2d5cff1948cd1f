@@ -69,6 +69,24 @@
       "parentUuid": "6281ee7d_c3472b2c",
       "revId": "1547e5e66675ec11bf6dc5958d2d5cff1948cd1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd9c24e_500e2828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-10T15:00:49Z",
+      "side": 1,
+      "message": "whoever is loading the images should initialize the GPT prior to loading the images.",
+      "parentUuid": "5e161322_cc673e89",
+      "revId": "1547e5e66675ec11bf6dc5958d2d5cff1948cd1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
