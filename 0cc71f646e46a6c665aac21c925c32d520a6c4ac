@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4099a1d3_ecd54d71",
+        "filename": "Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-10T17:02:27Z",
+      "side": 1,
+      "message": "Just my two cents on INITRD_PATH: As a user, this would be really helpful for quick prototyping. Manually typing out `INITRD_SIZE\u003d$(printf \"0x%x\\n\" $(stat -Lc %s ./path-to/initrd-img.bin))` works, but it would be much more convenient if the build system handled this automatically given a path to ramdisk.",
+      "parentUuid": "f061e24b_3d63a419",
+      "revId": "0cc71f646e46a6c665aac21c925c32d520a6c4ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3e31f04_ff9d9190",
         "filename": "plat/arm/board/fvp/platform.mk",
         "patchSetId": 5
