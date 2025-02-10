@@ -87,6 +87,24 @@
       "parentUuid": "5e161322_cc673e89",
       "revId": "1547e5e66675ec11bf6dc5958d2d5cff1948cd1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880978df_150aef95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-10T15:01:55Z",
+      "side": 1,
+      "message": "Or the platform should implement a flow wherein BL31 boot up, creates the GPT tables, transfer control to the agent loading the other BL images and then return executing back to BL31.",
+      "parentUuid": "efd9c24e_500e2828",
+      "revId": "1547e5e66675ec11bf6dc5958d2d5cff1948cd1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
