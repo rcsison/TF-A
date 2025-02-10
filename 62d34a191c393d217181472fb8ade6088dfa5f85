@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fe3a5d_66a319a4",
+        "filename": "lib/libc/libc_common.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T03:56:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7f2b854_f7ae9142",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "62d34a191c393d217181472fb8ade6088dfa5f85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "497e9777_65f1a07b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-05T19:52:31Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "62d34a191c393d217181472fb8ade6088dfa5f85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa461d61_a50e67c0",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T03:56:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "497e9777_65f1a07b",
       "range": {
         "startLine": 3,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb3bf1b_9df22b57",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T03:56:58Z",
+      "side": 1,
+      "message": "We would like to ensure when error occurred, the dest is pointer to NULL/empty",
+      "parentUuid": "2fc2b06e_80edfedc",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "62d34a191c393d217181472fb8ade6088dfa5f85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a78793_c3286dbd",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20036dd6_6a8bdc36",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T03:56:58Z",
+      "side": 1,
+      "message": "Shall update to \nwhile (--dest_size \u003e 0 \u0026\u0026 (*dest++ \u003d *src++) !\u003d \u0027\\0\u0027);",
+      "parentUuid": "38a78793_c3286dbd",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 35
+      },
+      "revId": "62d34a191c393d217181472fb8ade6088dfa5f85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a28b3e81_9e09a857",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-02-05T19:52:31Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "62d34a191c393d217181472fb8ade6088dfa5f85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa2e432_a6e1cb4e",
+        "filename": "lib/libc/strnlen_s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-10T03:56:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a28b3e81_9e09a857",
       "range": {
         "startLine": 2,
         "startChar": 17,
