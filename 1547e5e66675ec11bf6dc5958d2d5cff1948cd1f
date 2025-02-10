@@ -16,6 +16,23 @@
       "message": "V+1 from relation chain.",
       "revId": "1547e5e66675ec11bf6dc5958d2d5cff1948cd1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2184e57_5bc576be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-10T12:54:56Z",
+      "side": 1,
+      "message": "This is not correct to initialize BL31 after images have been loaded into DDR. This may not work",
+      "revId": "1547e5e66675ec11bf6dc5958d2d5cff1948cd1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
