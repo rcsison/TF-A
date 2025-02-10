@@ -51,6 +51,24 @@
       "parentUuid": "e2184e57_5bc576be",
       "revId": "1547e5e66675ec11bf6dc5958d2d5cff1948cd1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e161322_cc673e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001391
+      },
+      "writtenOn": "2025-02-10T14:08:43Z",
+      "side": 1,
+      "message": "Hi Soby,\nIn `RESET_TO_BL31` boot flow, the images are not loaded by TF-A at all.\nWhere should we init the GPT tables?",
+      "parentUuid": "6281ee7d_c3472b2c",
+      "revId": "1547e5e66675ec11bf6dc5958d2d5cff1948cd1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
