@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba18f7cc_dbe98a1a",
+        "filename": "lib/libc/aarch64/memset.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-10T16:54:45Z",
+      "side": 1,
+      "message": "I have made that change within the is_feat_mops_present_asm in this change.",
+      "parentUuid": "afd0321d_a8aa96f1",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "01c454676e540df6d539bf9e189618025fdd5b25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "899e436d_678b5870",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40347b71_ea8c91e0",
+        "filename": "lib/libc/aarch64/memset.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-10T16:54:45Z",
+      "side": 1,
+      "message": "I noticed there was an extra ret which I have removed in the new change but I feel like we have keep this ret rather than doing an unconditional branch to exit label and doing a ret. \nIf you assumed the bottom part would get compiled out when ENABLE_FEAT_MOPS\u003d2 and we have a common ret,  please refer the comment below.",
+      "parentUuid": "899e436d_678b5870",
+      "revId": "01c454676e540df6d539bf9e189618025fdd5b25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbe0b65_f0a04e2d",
         "filename": "lib/libc/aarch64/memset.S",
         "patchSetId": 4
@@ -54,6 +96,30 @@
       "writtenOn": "2025-02-06T07:25:11Z",
       "side": 1,
       "message": "nit: can just boil down to an #else",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "01c454676e540df6d539bf9e189618025fdd5b25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfccec35_ee51f48e",
+        "filename": "lib/libc/aarch64/memset.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-10T16:54:45Z",
+      "side": 1,
+      "message": "are you sure? When ENABLE_FEAT_MOPS \u003d 2 and when the platform doesn\u0027t support FEAT_MOPS, we would want the old implementation to be executed but if we have it as #else this part would get compiled out.",
+      "parentUuid": "6cbe0b65_f0a04e2d",
       "range": {
         "startLine": 40,
         "startChar": 0,
