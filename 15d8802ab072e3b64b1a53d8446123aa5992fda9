@@ -16,6 +16,24 @@
       "message": "I am wondering if this is actually needed. The build system reports an error already. Perhaps, I could be missing some background on this:\n\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/tags/v2.12/Makefile#452",
       "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b84ab3_ad13d55a",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001391
+      },
+      "writtenOn": "2025-02-10T06:58:54Z",
+      "side": 1,
+      "message": "\u003e The build system reports an error already\n\nThat was due to a [change](https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35180/2) ahead of this one. I triggered a build on this one, passed.\n\nRegarding the condition in the Makefile:\n\nYes, it prevents `CTX_INCLUDE_SVE_REGS` from being enabled when `SPMD_SPM_AT_SEL2 \u003d\u003d 1`. However, when the [platform Makefile is included](https://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/tags/v2.12/Makefile#564) later on, it can override certain flags, such as  `CTX_INCLUDE_SVE_REGS`, effectively bypassing the check you mentioned.\n\nAdding `!SPMD_SPM_AT_SEL2 \u0026\u0026 ...` in the code ensures that this condition is enforced regardless of platform-level overrides.",
+      "parentUuid": "334262a3_c504dfe6",
+      "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
