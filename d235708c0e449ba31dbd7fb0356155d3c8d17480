@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd81e489_d6420726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-10T17:18:27Z",
+      "side": 1,
+      "message": "Hi Chris,\n\nCould you clarify which tooling you\u0027re referring to here? I\u0027m specifically looking for details on what changes would be needed for us to revisit this effectively.",
+      "revId": "d235708c0e449ba31dbd7fb0356155d3c8d17480",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
