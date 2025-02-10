@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee01905_87463ed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001517
+      },
+      "writtenOn": "2025-02-10T03:11:39Z",
+      "side": 1,
+      "message": "hi sirs,\ncould you please help review this change for enable vcore dvfsrc feature?",
+      "revId": "1014fca8994ba54edb27ab35933a983d637d7189",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
