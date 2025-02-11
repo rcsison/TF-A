@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7fc013a_b2c08746",
+        "filename": "drivers/nxp/clk/s32cc/s32cc_clk_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-02-11T11:16:14Z",
+      "side": 1,
+      "message": "I know that breaking strings that go over the 80-column limit is not accepted in the Linux kernel [0], and I thought the same applied to TF-A. Do you have a recommendation on how to split it?\n\n[0] https://www.kernel.org/doc/html/v4.10/process/coding-style.html#breaking-long-lines-and-strings",
+      "parentUuid": "138366d0_1f37252a",
+      "revId": "aeecdf3be8d8920701e9164eb674064d10e7d6e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6b27f25_533e4eec",
         "filename": "drivers/nxp/clk/s32cc/s32cc_clk_drv.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-07T15:43:31Z",
       "side": 1,
       "message": "Wouldnt static check tools complain about precedence on order of computation for division? Which is correct?\n1. dc64 \u003d (pfreq * FP_PRECISION) / (cgm_div-\u003efreq / FP_PRECISION);\n2. dc64 \u003d ( (pfreq * FP_PRECISION) / cgm_div-\u003efreq) / FP_PRECISION;",
+      "revId": "aeecdf3be8d8920701e9164eb674064d10e7d6e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5975fee9_7239f6cc",
+        "filename": "drivers/nxp/clk/s32cc/s32cc_clk_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-02-11T11:16:14Z",
+      "side": 1,
+      "message": "I have run the static analysis on the code uploaded for review, and no issues were reported on this specific line. The second evaluation from your list is correct.",
+      "parentUuid": "b6b27f25_533e4eec",
       "revId": "aeecdf3be8d8920701e9164eb674064d10e7d6e7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
