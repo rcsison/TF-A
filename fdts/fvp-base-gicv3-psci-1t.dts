@@ -4,11 +4,8 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include "fvp-defs.dtsi"
-
-/dts-v1/;
-
-/memreserve/ 0x80000000 0x00010000;
-
-#include "fvp-base-gicv3.dtsi"
-#include "fvp-base-psci-common.dtsi"
+/*
+ * Do not use this file, rely on the platform.mk to do the right thing. It is
+ * kept for backwards compatibility only and will be removed.
+ */
+#include "fvp-base-gicv3-psci.dts"
