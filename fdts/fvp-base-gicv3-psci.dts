@@ -19,3 +19,4 @@
 
 #include "fvp-base-gicv3.dtsi"
 #include "fvp-base-psci-common.dtsi"
+#include "fvp-base-gicv23-interrupts.dtsi"
