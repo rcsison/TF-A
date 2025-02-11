@@ -1,12 +1,8 @@
 /*
- * Copyright (c) 2013-2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-
-/* Configuration: max 4 clusters with up to 4 CPUs */
-
-#define	AFF
 
 #include "fvp-defs.dtsi"
 
