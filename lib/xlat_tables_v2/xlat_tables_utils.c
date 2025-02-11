@@ -290,7 +290,7 @@ static uint64_t *find_xlat_table_entry(uintptr_t virtual_addr,
 
 	start_level = GET_XLAT_TABLE_LEVEL_BASE(virt_addr_space_size);
 
-	table = xlat_table_base;
+	table = (uint64_t *)xlat_table_base;
 	entries = xlat_table_base_entries;
 
 	for (unsigned int level = start_level;
