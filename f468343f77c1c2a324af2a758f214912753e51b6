@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69ce3a3_a5a3b62d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-11T12:17:25Z",
+      "side": 1,
+      "message": "There\u0027s a requirement to add these files to Coverity scan analysis by adding them to \"tf-cov-make\" build script. I will create a PR for that shortly as per the guidelines given here: https://github.com/ARM-software/arm-trusted-firmware/blob/master/docs/process/contributing.rst#add-ci-configurations\n\nWe want to ensure that the highest quality of coding standards is also practiced, and it has come to our attention that there are still a few MISRA C issues in the new files that are getting added.\n\nOnce we fix those we will mark the patches as ready for review.\n\nSorry for any inconvenience caused, and thanks alot for all the reviews so far!",
+      "revId": "f468343f77c1c2a324af2a758f214912753e51b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
