@@ -34,6 +34,24 @@
       "parentUuid": "334262a3_c504dfe6",
       "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba8148f_b7947df5",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-11T14:29:14Z",
+      "side": 1,
+      "message": "Okay, I see the risk of the check getting bypassed when platform override it later.\nA follow up question: If neoverse-rd platform wants to use hafnium SPMC, why does it need to set CTX_INCLUDE_SVE_REGS \u003d 1?\nIrrespective of CTX_INCLUDE_SVE_REGS, Hafnium does not allow SVE access to SPs.",
+      "parentUuid": "57b84ab3_ad13d55a",
+      "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
