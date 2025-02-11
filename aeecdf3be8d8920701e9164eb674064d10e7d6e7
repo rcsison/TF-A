@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c6fbea1_25296561",
+        "filename": "drivers/nxp/clk/s32cc/s32cc_clk_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-11T14:43:51Z",
+      "side": 1,
+      "message": "If I am not mistaken, it is accepted in TF-A. It helps with readability.\nYou can split it at your convenience, no hard and fast rule:\n\nERROR(\"Failed to enable the div due to unknown frequency of \"\n      \"the CGM MUX %\" PRIu8 \"(CGM\u003d%\" PRIxPTR \")\\n\",\n       mux-\u003eindex, cgm_addr);",
+      "parentUuid": "f7fc013a_b2c08746",
+      "revId": "aeecdf3be8d8920701e9164eb674064d10e7d6e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6b27f25_533e4eec",
         "filename": "drivers/nxp/clk/s32cc/s32cc_clk_drv.c",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I have run the static analysis on the code uploaded for review, and no issues were reported on this specific line. The second evaluation from your list is correct.",
       "parentUuid": "b6b27f25_533e4eec",
+      "revId": "aeecdf3be8d8920701e9164eb674064d10e7d6e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9da2f5_2ae44d04",
+        "filename": "drivers/nxp/clk/s32cc/s32cc_clk_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-11T14:43:51Z",
+      "side": 1,
+      "message": "I think its better to use braces explicitly. Feel free to ignore",
+      "parentUuid": "5975fee9_7239f6cc",
       "revId": "aeecdf3be8d8920701e9164eb674064d10e7d6e7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
