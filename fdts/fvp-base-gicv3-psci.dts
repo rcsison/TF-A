@@ -1,13 +1,13 @@
 /*
- * Copyright (c) 2013-2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/* Configuration: max 4 clusters with up to 4 CPUs */
-
-#define	AFF
-
+/* this implies DSU which implies that Aff0 is used for threading information */
+#if HW_ASSISTED_COHERENCY
+#define MPIDR_THREAD_AFF	1
+#endif
 #include "fvp-defs.dtsi"
 
 /dts-v1/;
