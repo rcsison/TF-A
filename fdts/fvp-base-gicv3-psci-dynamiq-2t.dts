@@ -1,19 +1,11 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/* DynamIQ configuration: 1 cluster with up to 8 CPUs with 2 threads per each */
-
-/* Set default value if not passed from platform's makefile */
-#ifdef	FVP_MAX_PE_PER_CPU
-#define	PE_PER_CPU		FVP_MAX_PE_PER_CPU
-#else
-#define	PE_PER_CPU		2
-#endif
-
-#include "fvp-defs-dynamiq.dtsi"
+#define MPIDR_THREAD_AFF	1
+#include "fvp-defs.dtsi"
 
 /dts-v1/;
 
