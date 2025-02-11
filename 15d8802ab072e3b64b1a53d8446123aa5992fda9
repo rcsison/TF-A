@@ -52,6 +52,24 @@
       "parentUuid": "57b84ab3_ad13d55a",
       "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2524cae2_0fe14f35",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001391
+      },
+      "writtenOn": "2025-02-11T16:17:02Z",
+      "side": 1,
+      "message": "\u003e If neoverse-rd platform wants to use hafnium SPMC, why does it need to set CTX_INCLUDE_SVE_REGS \u003d 1?\n\nThese two changes originate from separate patch series that were merged at different times. The first [patch](https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/155183432afffa8dad4260b0dc4eeef60a8385cd) introduced `CTX_INCLUDE_SVE_REGS`, and later, when [enabling](https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/37cc7fa539d9cfbbe1fefadb2346bc7415422fec) `SPMD_SPM_AT_SEL2`, I was unaware of the existing SVE dependency.\n\nInterestingly, the builds did not fail at that time, and we now understand the reason behind it. To prevent similar issues in the future, I have proposed this patch.\n\nAdditionally, I am considering adding a validation check in the Makefile to enforce the dependency constraint, similar to the following:\n```\nifeq (\"${CTX_INCLUDE_SVE_REGS}\", \"$SPMD_SPM_AT_SEL2\")\n    $(error ....)\nendif\n```\nbut need to figure out the appropriate place..\n\n\n\u003e Irrespective of CTX_INCLUDE_SVE_REGS, Hafnium does not allow SVE access to SPs.\n\nYes, but with the current state of things, NWD SVE regs get corrupted",
+      "parentUuid": "cba8148f_b7947df5",
+      "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
