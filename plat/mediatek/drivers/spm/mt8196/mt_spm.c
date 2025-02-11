@@ -50,7 +50,7 @@ spinlock_t spm_lock;
 #define plat_spm_lock_init()
 #endif
 
-uint32_t mt_spm_version;
+uint32_t mt_spm_version = MT_SPM_VERSION_CS;
 
 static uint32_t spm_irq_num;
 
@@ -431,6 +431,7 @@ void mt_spm_set_common_sodi_pcm_flags(void)
 
 static void spm_gpio_init(void)
 {
+	mmio_write_32(SET_ECPIN_MODE, SET_ECPIN_GPIO);
 	gpio_set_direction(EC_SUSPEND_PIN, GPIO_DIR_OUT);
 	gpio_set_value(EC_SUSPEND_PIN, GPIO_LEVEL_HIGH);
 }
