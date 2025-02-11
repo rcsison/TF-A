@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498714cf_2e47427f",
+        "filename": "plat/arm/board/common/board_common.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-11T17:03:01Z",
+      "side": 1,
+      "message": "Put PLAT dir dependency here too.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 36
+      },
+      "revId": "0b10eaaf08c76b35be5ae07c945703bcd43b51cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
