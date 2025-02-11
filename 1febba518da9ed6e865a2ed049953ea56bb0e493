@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6129e6bc_4adcf485",
+        "filename": "docs/design/index.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-11T20:45:40Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "1febba518da9ed6e865a2ed049953ea56bb0e493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
