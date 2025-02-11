@@ -133,6 +133,32 @@ add_erratum_entry cortex_a715, ERRATUM(3699560), ERRATA_A715_3699560, NO_APPLY_A
 
 check_erratum_ls cortex_a715, ERRATUM(3699560), CPU_REV(1, 3)
 
+workaround_reset_start cortex_a715, ERRATUM(2804830), ERRATA_A715_2804830
+	/* Workaround is different based on CORE_CACHE_PROTECTIONS field */
+	mrs x0, CORTEX_A715_CPUCFR_EL1
+	and x0, x0, #1
+	beq wa_2804830_core_cache_prot_false
+
+	/* CORE_CACHE_PROTECTIONS==true */
+	mrs x0, CORTEX_A715_CPUACTLR3_EL1
+	orr x0, x0, #1<<2
+	msr CORTEX_A715_CPUACTLR3_EL1, x0
+	mrs x0, CORTEX_A715_CPUECTLR_EL1
+	orr x0, x0, #1<<23
+	msr CORTEX_A715_CPUECTLR_EL1, x0
+	b wa_2804830_done
+
+	/* CORE_CACHE_PROTECTIONS==false */
+wa_2804830_core_cache_prot_false:
+	mrs x0, CORTEX_A715_CPUECTLR2_EL1
+	orr x0, x0, #1<<7
+	msr CORTEX_A715_CPUECTLR2_EL1, x0
+
+wa_2804830_done:
+workaround_reset_end cortex_a715, ERRATUM(2804830)
+
+check_erratum_ls cortex_a715, ERRATUM(2804830), CPU_REV(1, 2)
+
 cpu_reset_func_start cortex_a715
 	/* Disable speculative loads */
 	msr	SSBS, xzr
