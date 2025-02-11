@@ -7,7 +7,7 @@
  *
  * RTSM_VE_AEMv8A.lisa
  *
- * Copyright (c) 2017-2025, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  */
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
@@ -128,8 +128,6 @@
 				min-residency-us = <2500>;
 			};
 		};
-
-		CPUS
 
 		L2_0: l2-cache0 {
 			compatible = "cache";
