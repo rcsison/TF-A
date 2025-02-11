@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -8,10 +8,7 @@
 
 #define	AFF	00
 
-#include "fvp-defs.dtsi"
-#undef POST
-#define	POST \
-	};
+#include "fvp-defs-spmc.dtsi"
 
 / {
 	compatible = "arm,ffa-core-manifest-1.0";
