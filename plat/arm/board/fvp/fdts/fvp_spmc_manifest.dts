@@ -53,7 +53,7 @@
 			debug_name = "cactus-tertiary";
 			load_address = <0x7200000>;
 			vcpu_count = <1>;
-			mem_size = <0x100000>;
+			mem_size = <0x300000>;
 		};
 		vm4 {
 			is_ffa_partition;
@@ -61,13 +61,6 @@
 			load_address = <0x7600000>;
 			vcpu_count = <1>;
 			mem_size = <0x100000>;
-		};
-		vm5 {
-			is_ffa_partition;
-			debug_name = "cactus-stmm";
-			load_address = <0x7700000>;
-			vcpu_count = <1>;
-			mem_size = <0x300000>;
 		};
 	};
 
