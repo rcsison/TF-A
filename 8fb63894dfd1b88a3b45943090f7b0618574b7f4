@@ -87,6 +87,24 @@
       "parentUuid": "750374ae_6f42f705",
       "revId": "8fb63894dfd1b88a3b45943090f7b0618574b7f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30782c24_d497e60b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-12T17:27:53Z",
+      "side": 1,
+      "message": "Ahh ok, is CI+2 failure then a random infra glitch?",
+      "parentUuid": "43da025f_72609f98",
+      "revId": "8fb63894dfd1b88a3b45943090f7b0618574b7f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
