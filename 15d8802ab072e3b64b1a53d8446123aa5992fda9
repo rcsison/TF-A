@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df857fd3_a0118a31",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-02-12T22:12:18Z",
+      "side": 1,
+      "message": "This place is similar to the check at #241, is it not possible that bring all the save/restores routines together? the only thing happening between these lines are writing to GP ctx registers for SMC (which is orthogonal to this). Similarly the Secure save/NS restore can be moved to line #258 ?",
+      "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "334262a3_c504dfe6",
         "filename": "services/std_svc/spmd/spmd_main.c",
         "patchSetId": 5
