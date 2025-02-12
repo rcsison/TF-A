@@ -69,6 +69,24 @@
       "parentUuid": "65405589_d87d6f76",
       "revId": "e599764c00a7aecd1104d04ed7338250af012313",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905466e2_990a009b",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2025-02-12T13:04:59Z",
+      "side": 1,
+      "message": "\u003e Ah, I should have read up more about SMMUv3_R_PAGE. This is a realm world problem and not applicable to Linux.\n\nExactly.\n\n\u003e It seems the offset for the Realm Page 0 is discoverable from SMMU_ROOT_IDR0.BA_REALM\n\nI was thinking about this as well, and EL3 probably could use this to find the offset. However, RMM cannot: The specification states \"When an access is not Root, accesses to this register are RAZ/WI.\" for this register.\n\nAlso, using SMMU_ROOT_IDR0.BA_REALM to find the SMMUv3_R_PAGE base address requires knowing base addresses of both the root register page and SMMU_PAGE_0:\n\n* Root control page base address is implementation defined\n* SMMU_ROOT_IDR0.BA_REALM defines offset against SMMU_PAGE_0_BASE (not the root page itself).",
+      "parentUuid": "7d341bb1_50e56bf4",
+      "revId": "e599764c00a7aecd1104d04ed7338250af012313",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
