@@ -16,6 +16,24 @@
       "message": "Looks like you need to rebase this series.",
       "revId": "e4900e96bd39f4ae5c010f62d925974eaf3d7770",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1906f7_6c90a96d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-12T09:11:26Z",
+      "side": 1,
+      "message": "Right! I\u0027ll push a new version soon",
+      "parentUuid": "78a9028f_6205f422",
+      "revId": "e4900e96bd39f4ae5c010f62d925974eaf3d7770",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
