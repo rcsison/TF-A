@@ -67,6 +67,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f3fae6c_ff50027f",
+        "filename": "lib/cpus/aarch64/cortex_x925.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-12T15:30:45Z",
+      "side": 1,
+      "message": "using instruction as in SDEN",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "2ba5ef3db3867597c0b0e9d73e155998f8bfd803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "507036d7_12c2896b",
         "filename": "lib/cpus/aarch64/cortex_x925.S",
         "patchSetId": 1
