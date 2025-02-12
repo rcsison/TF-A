@@ -16,6 +16,24 @@
       "message": "This was probably set to 115200 because coreboot initializes the UART to that rate. However, with the later addition of coreboot table parsing support, BL31 builds for coreboot don\u0027t use this value anymore so it should be fine to change it to whatever fits better for you. (FWIW I don\u0027t recall ever seeing Boot ROM UART output from this platform despite working on it for years, maybe we should have tried to set our terminals to a higher rate! 😄)",
       "revId": "6d7f1d4945ad3b85e33fb85eb7374d0fef2e9b64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8c733e_4e15e860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-02-12T22:01:29Z",
+      "side": 1,
+      "message": "I\u0027ve assumed it was the boot ROM, but perhaps it\u0027s the USB loader.",
+      "parentUuid": "83de4838_3cdc0967",
+      "revId": "6d7f1d4945ad3b85e33fb85eb7374d0fef2e9b64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
