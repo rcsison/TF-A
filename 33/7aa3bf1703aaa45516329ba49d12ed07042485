@@ -1,0 +1,11 @@
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Code-Review+1: John Powell <john.powell@arm.com>
+Code-Owner-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Allow-CI+2: Arthur She <arthur.she@linaro.org>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-at: Wed, 12 Feb 2025 19:51:44 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35074
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.8
