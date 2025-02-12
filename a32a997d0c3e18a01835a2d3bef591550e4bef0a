@@ -70,6 +70,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af63645_08dd0ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2025-02-12T01:32:48Z",
+      "side": 1,
+      "message": "Will abondon this. refer to new patch.\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35297",
+      "revId": "a32a997d0c3e18a01835a2d3bef591550e4bef0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3917ee80_b4965f4f",
