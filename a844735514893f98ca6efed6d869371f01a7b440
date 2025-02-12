@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813272c1_c037e79a",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-12T23:51:11Z",
+      "side": 1,
+      "message": "I don\u0027t believe this check is needed. From https://developer.arm.com/documentation/109697/2024_12/Feature-descriptions/The-Armv9-3-architecture-extension?lang\u003den#md460-the-armv93-architecture-extension__feat_FEAT_MEC\n\n\"If FEAT_MEC is implemented, then FEAT_SCTLR2 is implemented.\"",
+      "range": {
+        "startLine": 675,
+        "startChar": 2,
+        "endLine": 675,
+        "endChar": 33
+      },
+      "revId": "a844735514893f98ca6efed6d869371f01a7b440",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
