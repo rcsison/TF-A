@@ -69,6 +69,24 @@
       "parentUuid": "3c403765_72aafc80",
       "revId": "8fb63894dfd1b88a3b45943090f7b0618574b7f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43da025f_72609f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-12T17:24:28Z",
+      "side": 1,
+      "message": "The patch was already in v2.10 tag, so it is in lts-v2.10.\nThe fvp-tspd-tbb-mbedtls:fvp-linux.rootfs-dtb-fip.uboot-cortexa57x4a53x4-tspd-debug test fail is about rootfs size (or uncompressing the zip containing it), so not linked to Trused SRAM size.",
+      "parentUuid": "750374ae_6f42f705",
+      "revId": "8fb63894dfd1b88a3b45943090f7b0618574b7f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
