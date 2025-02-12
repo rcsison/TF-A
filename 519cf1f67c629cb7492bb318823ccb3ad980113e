@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aae1a8a_91fa5923",
+        "filename": "Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-12T17:26:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a336dce_3d7b1938",
+      "range": {
+        "startLine": 1639,
+        "startChar": 55,
+        "endLine": 1639,
+        "endChar": 75
+      },
+      "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7989362_4f844674",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-12T15:28:04Z",
       "side": 1,
       "message": "can\u0027t these 2 be absorbed into the 2 lines above?",
+      "range": {
+        "startLine": 1652,
+        "startChar": 0,
+        "endLine": 1653,
+        "endChar": 71
+      },
+      "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6dd07b_65f40096",
+        "filename": "Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-12T17:26:46Z",
+      "side": 1,
+      "message": "I agree the first line isn\u0027t needed we could simply use INITRD_BASE as the start.\n\nRegarding absorbing the lines with either above or below, i was unable to make any combination work. \n1. These are different tools (printf and expr) and for whatever reason they don\u0027t mix.\n2. Using double brackets aren\u0027t allowed/supported by makefile either as it seems, for example ((0x80 + 0x40) won\u0027t work.\n\nI tried many different things to no avail. If you have any solution then please do share.",
+      "parentUuid": "a7989362_4f844674",
       "range": {
         "startLine": 1652,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdbe6dc_a5df043a",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-12T17:26:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f9707c24_746d4df8",
+      "range": {
+        "startLine": 365,
+        "startChar": 10,
+        "endLine": 365,
+        "endChar": 15
+      },
+      "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c3e8660_6d504a8d",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-02-12T15:28:04Z",
       "side": 1,
       "message": "might be good to also put the PRELOADED_BL33_BASE default here to make the memory map a little more apparent.",
+      "range": {
+        "startLine": 368,
+        "startChar": 15,
+        "endLine": 368,
+        "endChar": 25
+      },
+      "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97eafc3_8343cf74",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-12T17:26:46Z",
+      "side": 1,
+      "message": "Every platform has a BL33 base address referenced as ```.epinfo.pc``` from the looks of it. This address is changed to ```PRELOADED_BL33_BASE``` when the later is set (talking about platforms that support ```ARM_LINUX_KERNEL_AS_BL33```.\n\nWe could set a default for ```PRELOADED_BL33_BASE``` if ```ARM_LINUX_KERNEL_AS_BL33``` is used?\n\nWhile on the subject, we might as well set a default for ```ARM_PRELOADED_DTB_BASE``` when ```RESET_TO_BL33``` is used?",
+      "parentUuid": "0c3e8660_6d504a8d",
       "range": {
         "startLine": 368,
         "startChar": 15,
