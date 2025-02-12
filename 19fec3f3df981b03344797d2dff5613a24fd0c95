@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d31fb1d_b5f9e522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-12T08:40:46Z",
+      "side": 1,
+      "message": "@Maheedhar, could you rebase your series on top of integration branch? There have been some changes in PSCI stack recently, and gerrit warns about a possible merge conflict with this patch.",
+      "revId": "19fec3f3df981b03344797d2dff5613a24fd0c95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
