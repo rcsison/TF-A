@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4a2b693_76723e42",
+        "filename": "Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-12T10:47:16Z",
+      "side": 1,
+      "message": "@Boyan I don\u0027t see why an innocent *user* of TF-A (as in: someone who just wants to build it) should insert this rather complicated line, picked from the documentation (*if* they can find it there!), when we could just insert this into the Makefile and make it easily available for everyone? It should be less error-prone this way anyway.\nIs there any particular reason you don\u0027t want that in the Makefile?",
+      "parentUuid": "cfb1609a_5c9fd433",
+      "revId": "0cc71f646e46a6c665aac21c925c32d520a6c4ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3e31f04_ff9d9190",
         "filename": "plat/arm/board/fvp/platform.mk",
         "patchSetId": 5
