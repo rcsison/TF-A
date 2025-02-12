@@ -33,6 +33,24 @@
       "message": "I just started looking into the data that is required for SMMU, and I wonder if there should have two base addresses defined: One for SMMUv3_PAGE_0 and one for SMMUv3_R_PAGE_0.\n\nWhile the relevant control registers are located in the SMMUv3_R_PAGE_0 and SMMUv3_R_PAGE_1 pages (which are always adjacent), SMMU_IDR1 is located in SMMUv3_PAGE_0. The register contains SMMU configuration information (e.g., SID, SSID, command queue size, event queue size) which seems relevant for SMMU driver. This information is unavailable in the SMMUv3_R_PAGE_0 and SMMUv3_R_PAGE_1 pages.\n\nThe offset between SMMUv3_PAGE_0 and SMMUv3_R_PAGE_0 is implementation defined, and therefore knowing only the base address of SMMUv3_PAGE_0 or SMMUv3_R_PAGE_0 appears insufficient for the driver to access all the registers.\n\nI might be overlooking something in the SMMUv3 specification.. Feel free to ignore this comment if there is a way to manage with just one base address.",
       "revId": "e599764c00a7aecd1104d04ed7338250af012313",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65405589_d87d6f76",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-12T10:29:05Z",
+      "side": 1,
+      "message": "hmm, you seem to be right. I wonder how linux manages with one base address for SMMU ? This is the DT binding for SMMUv3:\n\nhttps://www.kernel.org/doc/Documentation/devicetree/bindings/iommu/arm%2Csmmu-v3.txt",
+      "parentUuid": "af836309_2989946a",
+      "revId": "e599764c00a7aecd1104d04ed7338250af012313",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

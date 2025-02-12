@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea258d8_f0811975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-12T10:29:05Z",
+      "side": 1,
+      "message": "(rmm)",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4cbb85_0f87a7fb",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-12T10:29:05Z",
+      "side": 1,
+      "message": "need to add the following feilds:\n\nuintptr_t dvsec;      // Pointer to RP DVSEC structure as mandated by RME System Arch.  \nuintptr_t ide_cap;    // pointer to PCIe IDE capability structure of RP",
+      "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
