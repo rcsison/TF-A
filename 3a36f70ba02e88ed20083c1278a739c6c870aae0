@@ -124,6 +124,41 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8774d4_a08642c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-12T08:26:22Z",
+      "side": 1,
+      "message": "Hello, I will merge the patch as it corrects issues. @Rudi, please get in touch with us if you still have errors when the patches are merged. We\u0027ll check how to correct them.",
+      "parentUuid": "b43c6e46_575e14d2",
+      "revId": "3a36f70ba02e88ed20083c1278a739c6c870aae0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "596cbc83_dc882738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-12T08:26:22Z",
+      "side": 1,
+      "message": "Apply Verified+1 from top patch",
+      "revId": "3a36f70ba02e88ed20083c1278a739c6c870aae0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47b5d039_ffa85138",
