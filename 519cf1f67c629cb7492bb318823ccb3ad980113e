@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68bf4979_9ae4ac8d",
+        "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-12T15:31:05Z",
+      "side": 0,
+      "message": "cluster1 is still there, no?",
+      "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
