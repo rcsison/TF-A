@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a30439c8_2093f2e4",
+        "filename": "Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-12T11:37:42Z",
+      "side": 1,
+      "message": "For one, the number of build options for this seems excessive to me. This gets better if INSERT_INITRD_TO_DTB goes away.\n\nThen, the premise that this is preloaded by the model and tf-a doesn\u0027t have to care much doesn\u0027t really mesh well with a path to me. This gets better if fvp/platform.mk has both INITRD_BASE and INITRD_SIZE defaulted to something usable. Then the only message I got was `Initramfs unpacking failed: invalid magic at start of compressed archive` which I could live with. This is the least error prone and most usable variant IMO. Then those could be hidden behind a INSERT_INITRD_TO_DTB if it\u0027s _that_ important this message isn\u0027t here.\n\nAnd finally, redundancy - why have two ways of doing the same thing when one will suffice. Anyone using this should be being able to come up with the size expressions in a couple of minutes without reading docs (although presumably they looked there to find this command in the first place...).\n\nI really don\u0027t see the need or the benefit of having this. If you\u0027re that set on having this, I have no power of stopping you. As long as the defaults are good I won\u0027t lose any sleep over it.",
+      "parentUuid": "e4a2b693_76723e42",
+      "revId": "0cc71f646e46a6c665aac21c925c32d520a6c4ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3e31f04_ff9d9190",
         "filename": "plat/arm/board/fvp/platform.mk",
         "patchSetId": 5
