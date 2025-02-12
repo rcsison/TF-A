@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "308a4ddf_42f9da11",
+        "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-12T17:37:31Z",
+      "side": 1,
+      "message": "If we go by that we have to remove tens of references to FVP within that single file alone (not to mention the many more in other FVP specific documentation files) 😊.\n\nThis is just to confirm that we are indeed talking about FVP 😊",
+      "parentUuid": "6e25cc38_08118b52",
+      "range": {
+        "startLine": 108,
+        "startChar": 91,
+        "endLine": 108,
+        "endChar": 97
+      },
+      "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26f4b717_657d4a9b",
         "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
         "patchSetId": 7
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-12T15:31:05Z",
       "side": 1,
       "message": "not needed and then the fvp can use the 0x90000000 default",
+      "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14a630f_76302126",
+        "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-12T17:37:31Z",
+      "side": 1,
+      "message": "I know it\u0027s not needed but the reason for the diversity in the documentation is to show the user that they are able to do so. i.e. they are able to override this value if need be.\n\nI tried to showcase every single option in the documentation, on their own or together wherever possible and as reasonable as I could 😊",
+      "parentUuid": "26f4b717_657d4a9b",
       "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
