@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992473ed_e48781a8",
+        "filename": "plat/amd/common/plat_fdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-02-12T06:42:44Z",
+      "side": 1,
+      "message": "I think this will give MISRA C warning for non-initialized variables.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06417495_acbc5740",
+        "filename": "plat/amd/common/plat_fdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-02-12T06:42:44Z",
+      "side": 1,
+      "message": "Could you please comment why this is empty",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dc50f4_4193cc24",
+        "filename": "plat/amd/common/plat_xfer_list.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-02-12T06:42:44Z",
+      "side": 1,
+      "message": "can be initialized as null",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf17368d_178cb644",
+        "filename": "plat/amd/versal2/bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-02-12T06:42:44Z",
+      "side": 1,
+      "message": "should be false by default",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b940943_2c0e177d",
+        "filename": "plat/amd/versal2/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-02-12T06:42:44Z",
+      "side": 1,
+      "message": "can be clubbed as one",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
