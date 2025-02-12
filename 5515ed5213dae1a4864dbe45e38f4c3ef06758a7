@@ -16,6 +16,24 @@
       "message": "Message from Pali Rohár:\n\"Hello, I have looked at your change. It looks good but has two minor issues which could be problematic. For unsigned type (like size_t) it is needed to use %u format string instead of %d (which is for signed types). And for size_t type for C99+ compiler is needed to use %z instead of %l. Or cast size_t type to unsigned long and use %lu.\nMaybe casting to unsigned long in fprintf() call is better as it would work also with pre-C99 runtimes (e.g. Windows msvcrt.dll which does not support %z in printf functions). As doimage is host tool, it is compiled by the host compiler and so it can be anything.\"",
       "revId": "5515ed5213dae1a4864dbe45e38f4c3ef06758a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76c9562_e867b47e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-12T08:34:57Z",
+      "side": 1,
+      "message": "@Jaiprakash, could you check Pali\u0027s message?",
+      "parentUuid": "b8524f6e_5c4288ab",
+      "revId": "5515ed5213dae1a4864dbe45e38f4c3ef06758a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
