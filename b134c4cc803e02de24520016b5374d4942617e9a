@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb2b8b86_b41a564e",
+        "filename": "plat/rockchip/rk3588/drivers/pmu/pmu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-02-12T12:25:26Z",
+      "side": 1,
+      "message": "I think you\u0027re right, yeah",
+      "parentUuid": "400c4a06_4a7225ac",
+      "revId": "b134c4cc803e02de24520016b5374d4942617e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b7863aa_d1dd7b10",
         "filename": "plat/rockchip/rk3588/drivers/pmu/pmu.c",
         "patchSetId": 9
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-06T13:33:25Z",
       "side": 1,
       "message": "Would we prefer using the standard psci_power_down_wfi ?",
+      "range": {
+        "startLine": 763,
+        "startChar": 1,
+        "endLine": 766,
+        "endChar": 2
+      },
+      "revId": "b134c4cc803e02de24520016b5374d4942617e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb3e188_6502ca2b",
+        "filename": "plat/rockchip/rk3588/drivers/pmu/pmu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-02-12T12:25:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b7863aa_d1dd7b10",
       "range": {
         "startLine": 763,
         "startChar": 1,
