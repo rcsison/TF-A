@@ -22,6 +22,30 @@
       },
       "revId": "dd2bdca9b7b0e35ba33cfb021396c5105af195c3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1396d12b_67eb7a41",
+        "filename": "plat/mediatek/drivers/spm/mt8196/mt_spm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-02-13T06:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a745874d_2dfbaf70",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "dd2bdca9b7b0e35ba33cfb021396c5105af195c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
