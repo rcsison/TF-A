@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38db6081_c5ccc573",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-13T16:34:58Z",
+      "side": 1,
+      "message": "This should be be32toh: you are reading from a BE encoded storage, and are going to use that value (local command_size variable), so the result must be \"host\".\nIt will result in the same bswap32() call, but we should use the correct version anyway.",
+      "revId": "01cbfcc92f26752082d6e70045108e897003b3b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97694641_7cb68882",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-13T16:34:58Z",
+      "side": 1,
+      "message": "Just for completeness: here it\u0027s correct: the source is a host variable, and you are going to store that in a BE encoded storage.",
+      "revId": "01cbfcc92f26752082d6e70045108e897003b3b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc60a264_90b8b0bd",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-13T16:34:58Z",
+      "side": 1,
+      "message": "Should be be32toh() here again.",
+      "revId": "01cbfcc92f26752082d6e70045108e897003b3b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de913f24_c2a80b34",
+        "filename": "drivers/tpm/tpm2_cmds.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-13T16:34:58Z",
+      "side": 1,
+      "message": "be32toh()",
+      "revId": "01cbfcc92f26752082d6e70045108e897003b3b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8aad7a4_5b476f59",
+        "filename": "drivers/tpm/tpm2_fifo.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-13T16:34:58Z",
+      "side": 1,
+      "message": "be32toh()",
+      "revId": "01cbfcc92f26752082d6e70045108e897003b3b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
