@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc1452e_c3486f6a",
+        "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-13T07:35:35Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "308a4ddf_42f9da11",
+      "range": {
+        "startLine": 108,
+        "startChar": 91,
+        "endLine": 108,
+        "endChar": 97
+      },
+      "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26f4b717_657d4a9b",
@@ -79,6 +103,42 @@
       "side": 1,
       "message": "I know it\u0027s not needed but the reason for the diversity in the documentation is to show the user that they are able to do so. i.e. they are able to override this value if need be.\n\nI tried to showcase every single option in the documentation, on their own or together wherever possible and as reasonable as I could 😊",
       "parentUuid": "26f4b717_657d4a9b",
+      "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f5d10f_938335a1",
+        "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-13T07:35:35Z",
+      "side": 1,
+      "message": "I mean there is plenty of other documentation to illustrate this... I\u0027d think being conciser here would be better",
+      "parentUuid": "a14a630f_76302126",
+      "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee14c40e_61112f28",
+        "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-13T07:35:35Z",
+      "side": 1,
+      "message": "in that case you should",
+      "parentUuid": "a14a630f_76302126",
       "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
