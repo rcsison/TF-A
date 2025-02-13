@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c67403_5126d7b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-13T15:56:56Z",
+      "side": 1,
+      "message": "Please follow the guidelines here for commit style:\nhttps://trustedfirmware-a.readthedocs.io/en/latest/process/commit-style.html",
+      "revId": "de9465f3a98ab4da4ba127d757601aa8acf17f44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
