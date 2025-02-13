@@ -154,6 +154,13 @@ DEFINE_GICV5_MMIO_READ_FUNC(IRS_SPI_STATUSR,		0x0118)
 		assert((val & reg##_V_BIT) != 0);				\
 	} while (0)
 
+#define WIRE_PROP_DESC(_id, _domain, _tm) \
+	{ \
+		.id = (_id), \
+		.domain = (_domain), \
+		.tm = (_tm), \
+	}
+
 struct gicv5_wire_props {
 	/* continuous wire ID as seen by the attached component */
 	uint32_t id;
