@@ -134,6 +134,24 @@
       "parentUuid": "0829d073_50538270",
       "revId": "a6d2d8eab55effe21587c534cbdd4d85ea8ab23a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d24e002_fd46be90",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-13T12:44:15Z",
+      "side": 1,
+      "message": "yes, keep this common. As a general rule, it is better to avoid bit flipping as part of world switch if it is not essential.",
+      "parentUuid": "a5480671_4a3ec2f8",
+      "revId": "a6d2d8eab55effe21587c534cbdd4d85ea8ab23a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
