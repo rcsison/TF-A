@@ -468,6 +468,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f527f2c5_9b3db134",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-13T07:27:53Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t concern ourselves with this case. An out of the box system will fulfil this requirement as it\u0027s mandated by the spec. And anyone clever enough to fiddle with the model parameters is probably clever enough to figure out the resulting unhandled exception. And the only time this is possible is when we pass `-C cluster0.mec_support_level\u003d1` and the core is using v8 (and even then won\u0027t that force sctlr2 on? if yes, then this is none issue)",
+      "parentUuid": "e1cd9d54_cbeabf03",
+      "revId": "661b63eb902bfc326cd0abf32e77e804c14208b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20957cec_bfdd05c5",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 1
