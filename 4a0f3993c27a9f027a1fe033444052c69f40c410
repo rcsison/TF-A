@@ -141,6 +141,24 @@
       "parentUuid": "a14a630f_76302126",
       "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d613c8_ea48037a",
+        "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-13T14:29:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ee14c40e_61112f28",
+      "revId": "4a0f3993c27a9f027a1fe033444052c69f40c410",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

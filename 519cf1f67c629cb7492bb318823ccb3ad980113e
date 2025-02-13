@@ -52,6 +52,24 @@
       "parentUuid": "ca8e9f9a_65ca28fe",
       "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e656ff06_ef32eb50",
+        "filename": "docs/plat/arm/fvp/fvp-specific-configs.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-13T14:29:18Z",
+      "side": 0,
+      "message": "This works fine, in fact I only see activity on the first two cores of cluster1 in the model (during run time).",
+      "parentUuid": "e317a220_393109f9",
+      "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
