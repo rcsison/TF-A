@@ -150,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34afcb41_f984917b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-13T16:25:27Z",
+      "side": 1,
+      "message": "that\u0027s fine when RMM enables BRBE and voluntarily sets off a trap to EL3. But it\u0027s entirely reasonable for it to trap to EL3 involuntarily, and maybe even trigger a world switch. In that case, I don\u0027t see what RMM could do to prevent anything leaking. And this is only one way, we still need to cater for the other direction (rmm reading ns stuff).\n\nAnd all of this assumes we trust the realm payload. A downstream could run something else or simply misconfigure the rmm.\n\nIf leaking is architecturally impossible, then this is a non-issue, but I couldn\u0027t get that impression from a quick read of the spec.",
+      "parentUuid": "f738896d_42d72840",
+      "revId": "7fe7d2ac94f98a56ab610158751bc884a98ecc31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f214ccd2_714bfd96",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 3
