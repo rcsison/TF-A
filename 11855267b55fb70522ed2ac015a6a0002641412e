@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f290c21_edccc9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-13T13:38:24Z",
+      "side": 1,
+      "message": "@Govindraj and @Olivier, the build failure is irrelevant to this patch. The patch chain is already rebased onto latest integration branch. Please review this patch.",
+      "revId": "11855267b55fb70522ed2ac015a6a0002641412e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
