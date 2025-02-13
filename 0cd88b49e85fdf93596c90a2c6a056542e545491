@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b95948_64189ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-13T17:02:14Z",
+      "side": 1,
+      "message": "There seems to be a build error : \nhttps://ci.trustedfirmware.org/job/tf-a-builder/4945593/console\n\n\n```\n16:53:07 lib/el3_runtime/aarch64/context_mgmt.c: In function \u0027cm_el2_sysregs_context_save\u0027:\n16:53:07 lib/el3_runtime/aarch64/context_mgmt.c:1519:17: error: implicit declaration of function \u0027write_el2_ctx_brbe\u0027; did you mean \u0027write_el2_ctx_brbr\u0027? [-Werror\u003dimplicit-function-declaration]\n16:53:07  1519 |                 write_el2_ctx_brbe(el2_sysregs_ctx, brbcr_el2, read_brbcr_el2());\n16:53:07       |                 ^~~~~~~~~~~~~~~~~~\n16:53:07       |                 write_el2_ctx_brbr\n16:53:07 lib/el3_runtime/aarch64/context_mgmt.c:1519:53: error: \u0027brbcr_el2\u0027 undeclared (first use in this function); did you mean \u0027read_brbcr_el2\u0027?\n16:53:07  1519 |                 write_el2_ctx_brbe(el2_sysregs_ctx, brbcr_el2, read_brbcr_el2());\n16:53:07       |                                                     ^~~~~~~~~\n16:53:07       |                                                     read_brbcr_el2\n16:53:07 lib/el3_runtime/aarch64/context_mgmt.c:1519:53: note: each undeclared identifier is reported only once for each function it appears in\n16:53:07 cc1: all warnings being treated as errors\n\n```",
+      "revId": "0cd88b49e85fdf93596c90a2c6a056542e545491",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
