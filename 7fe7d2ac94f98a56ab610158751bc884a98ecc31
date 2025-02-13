@@ -186,6 +186,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd56df47_4eebbe71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-13T16:48:38Z",
+      "side": 1,
+      "message": "I really don\u0027t see how this is resolved.\n\n\u003e If you need clarification, please check with Sona or me.\n\nyes please, this me doing that. I would prefer if this happened before merge please.\n\n\u003e Sorry, not sure what you are getting at\n\nwhat I\u0027m getting at is, why does EL3 have to trust that a lower EL, of any world, will do the right thing when it comes to context switching? We specifically drain SPE and TRBE\u0027s in-flight buffers, why does the same not apply for BRBE?\n\n\u003e There is a lot more things involved at Realm-EL2 which is a separate patch in RMM\n\nThis is another thing I\u0027m getting at: why does it matter what RMM does? It is a lower EL that we can\u0027t simply assume, no?",
+      "parentUuid": "6281c1c8_229f346f",
+      "revId": "7fe7d2ac94f98a56ab610158751bc884a98ecc31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f214ccd2_714bfd96",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 3
