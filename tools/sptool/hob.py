@@ -84,6 +84,7 @@ little-endian. See `struct` python module documentation if other endianness is
 needed."""
 ENDIANNESS = "<"
 
+
 def struct_pack_with_endianness(format_str, *args):
     return struct.pack((ENDIANNESS + format_str), *args)
 
@@ -320,6 +321,13 @@ def generate_mmram_desc(base_addr, page_count, granule, region_state):
     return ("4Q", (physical_start, cpu_start, physical_size, region_state))
 
 
+def generate_stmm_region_descriptor(base_addr, physical_size):
+    region_state = STMM_MMRAM_REGION_STATE_DEFAULT
+    physical_start = base_addr
+    cpu_start = base_addr
+    return ("4Q", (physical_start, cpu_start, physical_size, region_state))
+
+
 def generate_ns_buffer_guid(mmram_desc):
     return Hob_Guid(EFI_GUID(*MM_NS_BUFFER_GUID), *mmram_desc)
 
@@ -354,6 +362,12 @@ def generate_hob_from_fdt_node(sp_fdt, hob_offset, hob_size=None):
     if img_size is None:
         img_size = 0x0
 
+    regions = []
+
+    # StMM requires the first memory region described in the
+    # MM_PEI_MMRAM_MEMORY_RESERVE_GUID describe the full partition layout.
+    regions.append(generate_stmm_region_descriptor(load_address, img_size))
+
     if sp_fdt.exist_node("memory-regions"):
         if sp_fdt.exist_property("xlat-granule"):
             granule = int(sp_fdt.get_property("xlat-granule").value)
@@ -361,7 +375,6 @@ def generate_hob_from_fdt_node(sp_fdt, hob_offset, hob_size=None):
             # Default granule to 4K
             granule = 0
         memory_regions = sp_fdt.get_node("memory-regions")
-        regions = []
         for node in memory_regions.nodes:
             base_addr = get_memory_region_base_address(node, load_address)
             page_count = get_uint32_property_value(node, "pages-count")
