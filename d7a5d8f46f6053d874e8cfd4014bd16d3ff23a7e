@@ -34,6 +34,24 @@
       "parentUuid": "619d5234_515dc3dd",
       "revId": "d7a5d8f46f6053d874e8cfd4014bd16d3ff23a7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e15cc2_321aa2ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-13T15:44:10Z",
+      "side": 1,
+      "message": "Hi Rohit,\nNo, I\u0027m not suggesting to remove it from PSCI init, I\u0027m just wondering if setting it twice should not cause any issues.",
+      "parentUuid": "eb2a7101_242757b4",
+      "revId": "d7a5d8f46f6053d874e8cfd4014bd16d3ff23a7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
