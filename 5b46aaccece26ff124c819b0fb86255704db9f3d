@@ -16,6 +16,23 @@
       "message": "Applying Verified+1 vote from top patch",
       "revId": "5b46aaccece26ff124c819b0fb86255704db9f3d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a488fd35_d4a64df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-13T15:02:54Z",
+      "side": 1,
+      "message": "Upgrading Leo\u0027s vote to CoR+1.",
+      "revId": "5b46aaccece26ff124c819b0fb86255704db9f3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
