@@ -119,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07811f6a_d919501d",
+        "filename": "Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-13T14:28:36Z",
+      "side": 1,
+      "message": "I managed to do hexadecimal arithmetic operation. Since printf, expr, and double brackets are different tools I tried separating each tool operation with double dollar signs.\nExample: ```initrd_end \u003d $(shell printf \"0x%x\\n\" $$(expr $$(($(INITRD_BASE) + $(INITRD_SIZE)))))```\n\nDouble bracket operation isn\u0027t supported in some shells like tcsh but I have tested the above in tcsh and it works. It may mean our makefile is being forced to run in bash? I can\u0027t confirm that but it works when used within our makefile.",
+      "parentUuid": "8b6dd07b_65f40096",
+      "range": {
+        "startLine": 1652,
+        "startChar": 0,
+        "endLine": 1653,
+        "endChar": 71
+      },
+      "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9707c24_746d4df8",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "\u003e We could set a default for PRELOADED_BL33_BASE if ARM_LINUX_KERNEL_AS_BL33 is used?\n\ntrue, although I\u0027ve never understood that flow. This is safer\n\n\u003e While on the subject, we might as well set a default for ARM_PRELOADED_DTB_BASE when RESET_TO_BL33 is used?\n\nI\u0027d be down",
       "parentUuid": "e97eafc3_8343cf74",
+      "range": {
+        "startLine": 368,
+        "startChar": 15,
+        "endLine": 368,
+        "endChar": 25
+      },
+      "revId": "519cf1f67c629cb7492bb318823ccb3ad980113e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c2d254_52ff59ce",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-13T14:28:36Z",
+      "side": 1,
+      "message": "I have created a separate patch within this patch series. See here: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35455\n\nThis is done for separation of concern.",
+      "parentUuid": "ba45ca74_e953d1e9",
       "range": {
         "startLine": 368,
         "startChar": 15,
