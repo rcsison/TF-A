@@ -16,6 +16,23 @@
       "message": "Hi BenjaminLimJL, I\u0027ll remove your Verified+1 vote, this vote is usually reserved for CI. This can be overridden by maintainers (for example when adding new files that will always be compiled when there is a warning for Coverity Scan)",
       "revId": "67c34ce63de55fd0c031fafd5abb26c308608421",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2164e03_0d4aae12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-13T02:29:15Z",
+      "side": 1,
+      "message": "Hi Maintainers,\n\nThe CI build failure is due to new added file. It already covered in tf-cov-make script. Please help to review on this patch.\n\n\nplat/intel/soc/common/socfpga_dt.c\n\n\nThanks.",
+      "revId": "67c34ce63de55fd0c031fafd5abb26c308608421",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
