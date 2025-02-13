@@ -177,6 +177,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85276233_8fabc7d3",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-13T17:39:49Z",
+      "side": 1,
+      "message": "Providing the spec version, or section is not strictly mandatory. That said, it is up to the developer or code owner to decide whether to include these details for better clarity and maintainability. There is no mandate in the TF-A guidelines requiring this.\nfor now, I\u0027m resolving this comment",
+      "parentUuid": "ebe395b5_72d24fbf",
+      "revId": "a99a76023fac399aa78d320956ede62d15225ef9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c287e87_45d12e43",
