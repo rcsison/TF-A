@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c81adde_0f03b136",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-02-13T03:10:07Z",
+      "side": 1,
+      "message": "I think we need to separate this patch into two patches.\n\nOne is remove ES support. Another is moving AP_SLEEP_L pin init to coreboot.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "bd5f4cd0a26851c337352db4e794cffdb4018135",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
