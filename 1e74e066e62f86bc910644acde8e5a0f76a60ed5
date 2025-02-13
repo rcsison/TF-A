@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3a2055_1b69b520",
+        "filename": "include/arch/aarch64/el2_common_macros.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-13T16:45:50Z",
+      "side": 1,
+      "message": "should we update the docs? https://trustedfirmware-a.readthedocs.io/en/latest/design/firmware-design.html#guidelines-for-reset-handlers",
+      "range": {
+        "startLine": 296,
+        "startChar": 1,
+        "endLine": 296,
+        "endChar": 19
+      },
+      "revId": "1e74e066e62f86bc910644acde8e5a0f76a60ed5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
