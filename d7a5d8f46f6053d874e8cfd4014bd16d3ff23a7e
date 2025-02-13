@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619d5234_515dc3dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-13T13:40:05Z",
+      "side": 1,
+      "message": "Fix LGTM, \nJust curious - since PSCI setup usually sets CNTFRQ_EL0 [1] (This is mandatory though as per PSCI Spec), why is this needed again? Looks like SMMU initialization/setup is triggering early and requires CNTFRQ_EL0 to be set beforehand? At-least on primary core this looks redundant.\n\nProbably this fix is needed for FVP also.\n\n[1]: https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/lib/psci/psci_setup.c#291",
+      "revId": "d7a5d8f46f6053d874e8cfd4014bd16d3ff23a7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
