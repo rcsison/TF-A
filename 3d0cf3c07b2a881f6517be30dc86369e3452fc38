@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75e61ec_f4e51ade",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-02-13T08:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6524155f_0f37ca10",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "3d0cf3c07b2a881f6517be30dc86369e3452fc38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545f301f_898ee36e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-02-13T08:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69898214_16fec7a7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "3d0cf3c07b2a881f6517be30dc86369e3452fc38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce426788_3eccffa8",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-13T08:33:12Z",
       "side": 1,
       "message": "We no longer maintain the device equipped with ES chip. Remove SPM support for EC ship.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "3d0cf3c07b2a881f6517be30dc86369e3452fc38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c078c6f3_d89e78af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001503
+      },
+      "writtenOn": "2025-02-13T08:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce426788_3eccffa8",
       "range": {
         "startLine": 9,
         "startChar": 0,
