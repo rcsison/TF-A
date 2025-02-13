@@ -183,13 +183,6 @@ static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_inf
 		scr_el3 |= SCR_EnSCXT_BIT;
 	}
 
-	if (is_feat_sctlr2_supported()) {
-		/* Set the SCTLR2En bit in SCR_EL3 to enable access to
-		 * SCTLR2_ELx registers.
-		 */
-		scr_el3 |= SCR_SCTLR2En_BIT;
-	}
-
 	write_ctx_reg(state, CTX_SCR_EL3, scr_el3);
 
 	if (is_feat_fgt2_supported()) {
@@ -287,13 +280,6 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 		 * RCWMASK_EL1 and RCWSMASK_EL1 registers.
 		 */
 		scr_el3 |= SCR_RCWMASKEn_BIT;
-	}
-
-	if (is_feat_sctlr2_supported()) {
-		/* Set the SCTLR2En bit in SCR_EL3 to enable access to
-		 * SCTLR2_ELx registers.
-		 */
-		scr_el3 |= SCR_SCTLR2En_BIT;
 	}
 
 	if (is_feat_d128_supported()) {
@@ -547,6 +533,13 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 		scr_el3 |= SCR_EEL2_BIT;
 	}
 #endif /* (IMAGE_BL31 && defined(SPD_spmd) && SPMD_SPM_AT_SEL2) */
+
+	if (is_feat_sctlr2_supported()) {
+		/* Set the SCTLR2En bit in SCR_EL3 to enable access to
+		 * SCTLR2_ELx registers.
+		 */
+		scr_el3 |= SCR_SCTLR2En_BIT;
+	}
 
 	/*
 	 * Populate EL3 state so that we've the right context
