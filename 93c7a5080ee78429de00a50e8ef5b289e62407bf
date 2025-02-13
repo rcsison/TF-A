@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4527f19_18bf0cbb",
+        "filename": "lib/cpus/aarch64/travis.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-13T16:49:15Z",
+      "side": 1,
+      "message": "Just thinking, since its added to all cpu\u0027s cant it be wrapped around `declare_cpu_ops` ?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "93c7a5080ee78429de00a50e8ef5b289e62407bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
