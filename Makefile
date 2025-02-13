@@ -122,7 +122,7 @@ TLCTOOL 		?=	poetry run tlc
 ROMLIBPATH		?=	lib/romlib
 
 # Variable for use with Python
-PYTHON			?=	python3
+PYTHON			?=	poetry run python3
 
 # Variables for use with documentation build using Sphinx tool
 DOCS_PATH		?=	docs
