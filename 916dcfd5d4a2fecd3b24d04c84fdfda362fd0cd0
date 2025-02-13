@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5639386f_9b68a1e5",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-13T17:09:31Z",
+      "side": 1,
+      "message": "nit: just call this `smmu_r_base` to make the name symmetrical to the other field.",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "916dcfd5d4a2fecd3b24d04c84fdfda362fd0cd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
