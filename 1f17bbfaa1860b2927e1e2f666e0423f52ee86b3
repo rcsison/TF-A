@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "648d8ec5_09637d7d",
+        "filename": "plat/amd/common/plat_fdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-02-14T09:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992473ed_e48781a8",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06417495_acbc5740",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-12T06:42:44Z",
       "side": 1,
       "message": "Could you please comment why this is empty",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449b265e_74e99949",
+        "filename": "plat/amd/common/plat_fdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-02-14T09:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06417495_acbc5740",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "034aaada_c392de63",
+        "filename": "plat/amd/common/plat_xfer_list.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-02-14T09:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68dc50f4_4193cc24",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf17368d_178cb644",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ccbc3a_c2084cbe",
+        "filename": "plat/amd/versal2/bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-02-14T09:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf17368d_178cb644",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b940943_2c0e177d",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-02-12T06:42:44Z",
       "side": 1,
       "message": "can be clubbed as one",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "1f17bbfaa1860b2927e1e2f666e0423f52ee86b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053bd502_483087e3",
+        "filename": "plat/amd/versal2/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-02-14T09:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b940943_2c0e177d",
       "range": {
         "startLine": 132,
         "startChar": 0,
