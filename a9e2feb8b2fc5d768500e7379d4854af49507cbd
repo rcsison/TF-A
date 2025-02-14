@@ -22,6 +22,30 @@
       },
       "revId": "a9e2feb8b2fc5d768500e7379d4854af49507cbd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601db182_a2178137",
+        "filename": "plat/amd/versal2/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-02-14T09:18:23Z",
+      "side": 1,
+      "message": "Moved macro definition to platform.mk which is determined based on TL and XLNX_OF_BOARD_DTB_ADDR macros along with default value of XLNX_OF_BOARD_DTB_ADDR when TL is disabled.",
+      "parentUuid": "be46786c_9610292f",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 6
+      },
+      "revId": "a9e2feb8b2fc5d768500e7379d4854af49507cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
