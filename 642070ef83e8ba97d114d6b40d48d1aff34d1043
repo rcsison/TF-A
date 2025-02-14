@@ -57,6 +57,24 @@
       "parentUuid": "4d4cbb85_0f87a7fb",
       "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bcc03b_bdded8e6",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2025-02-14T10:59:34Z",
+      "side": 1,
+      "message": "Are these surely necessary? RMM should be able to go through the RP extended capabilities region in ECAM to identify the locations of RP DVSEC and IDE extcap.",
+      "parentUuid": "2a96cdd4_e2be2238",
+      "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
