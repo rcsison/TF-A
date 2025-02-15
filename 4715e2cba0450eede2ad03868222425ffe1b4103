@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43a8ded_83aecd37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-15T07:13:04Z",
+      "side": 1,
+      "message": "The ci script is commit at for rk3576 here:\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/35514",
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
