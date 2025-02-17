@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773e3ed0_b5370daa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-17T15:11:33Z",
+      "side": 1,
+      "message": "This aims to replace https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34068, and is my version of the patch to let TF-A run on RME enabled hardware, but without needing a full RMM.\nVarun, could you check whether this works for you?",
+      "revId": "c12d9787deb7e32c989e2239057c120f051e9442",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
