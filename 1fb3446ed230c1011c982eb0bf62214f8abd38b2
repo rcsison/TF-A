@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b447e334_e1f43d71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-02-17T07:09:54Z",
+      "side": 1,
+      "message": "Triggering once more as some patches in the series got an updated version",
+      "revId": "1fb3446ed230c1011c982eb0bf62214f8abd38b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
