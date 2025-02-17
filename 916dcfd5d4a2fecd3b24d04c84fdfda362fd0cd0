@@ -22,6 +22,30 @@
       },
       "revId": "916dcfd5d4a2fecd3b24d04c84fdfda362fd0cd0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37861e4f_543e68e4",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-02-17T12:52:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5639386f_9b68a1e5",
+      "range": {
+        "startLine": 104,
+        "startChar": 11,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "916dcfd5d4a2fecd3b24d04c84fdfda362fd0cd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
