@@ -16,6 +16,23 @@
       "message": "with clang-format?",
       "revId": "6f7df4da6eb5a1c97d10bbf2727859eb0c714e3b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649d07fd_51b12019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-17T18:12:17Z",
+      "side": 1,
+      "message": "Hi Chris\nJust wondering if you plan to work on these patches? Or can we abandon them? They show up in our dashboards",
+      "revId": "6f7df4da6eb5a1c97d10bbf2727859eb0c714e3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
