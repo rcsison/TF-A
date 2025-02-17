@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2149e182_f83ac9b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2025-02-17T11:18:10Z",
+      "side": 1,
+      "message": "plat/amd/common/plat_fdt.c is covered my .mk that\u0027s why verified +1 too.",
+      "revId": "c41edd807d6ce29745b98a430f0a555d0406d442",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
