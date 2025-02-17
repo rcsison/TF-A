@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c002e591_f21f68ce",
+        "filename": "plat/amd/versal2/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-02-17T05:57:29Z",
+      "side": 1,
+      "message": "update year",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "5767ed5f322fd72b5655849d2a86d4678dc98d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
