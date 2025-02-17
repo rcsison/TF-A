@@ -16,6 +16,24 @@
       "message": "I am a bit puzzled: is this some kind of hack? Can we fix this properly?\nIt looks like the \"Trusted\" SRAM (no such thing on RPi3?) is handed in by BL1. Don\u0027t we control this as well, and can increase the size there, if needed?\n\nOr maybe you explain *why* we cannot enlarge the SRAM size available to BL2.",
       "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fb53f1_e1422015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-17T16:11:32Z",
+      "side": 1,
+      "message": "I agree, it should be passed from BL1 to BL2. Take a look at this code [1]\nIs this approach not feasible? Could you remind me of the issue here? IIUC this change, the size is initially passed from BL1 but later overridden with an enlarged value, right? It looks like workaround, why in first place BL1 is not passing the correct size of SRAM.\n\n\n[1]: https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/plat/common/plat_bl1_common.c#103",
+      "parentUuid": "157e0265_ab9731ee",
+      "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
