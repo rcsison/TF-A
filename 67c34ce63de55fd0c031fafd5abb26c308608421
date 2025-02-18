@@ -33,6 +33,24 @@
       "message": "Hi Maintainers,\n\nThe CI build failure is due to new added file. It already covered in tf-cov-make script. Please help to review on this patch.\n\n\nplat/intel/soc/common/socfpga_dt.c\n\n\nThanks.",
       "revId": "67c34ce63de55fd0c031fafd5abb26c308608421",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6930e540_d35f00f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-02-18T23:40:47Z",
+      "side": 1,
+      "message": "hey Benjamin... can you point to the patch that has the updated to the tf-cov-make script?",
+      "parentUuid": "a2164e03_0d4aae12",
+      "revId": "67c34ce63de55fd0c031fafd5abb26c308608421",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
