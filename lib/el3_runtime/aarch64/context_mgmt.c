@@ -1430,7 +1430,7 @@ void cm_prepare_el3_exit_ns(void)
 	assert(trbe_ctx != NULL);
 	if (check_if_affected_core() == ERRATA_APPLIES) {
 		if (is_feat_trbe_supported()) {
-			trbe_disable(ctx);
+			trbe_disable(trbe_ctx);
 		}
 	}
 #endif
