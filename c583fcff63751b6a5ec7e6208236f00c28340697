@@ -16,6 +16,24 @@
       "message": "static inline struct ... ?",
       "revId": "c583fcff63751b6a5ec7e6208236f00c28340697",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e84d0da_0c3dacb4",
+        "filename": "drivers/nxp/clk/s32cc/s32cc_clk_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-02-18T08:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e2799d_bf396154",
+      "revId": "c583fcff63751b6a5ec7e6208236f00c28340697",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
