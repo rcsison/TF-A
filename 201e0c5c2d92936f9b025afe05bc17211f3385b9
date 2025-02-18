@@ -16,6 +16,23 @@
       "message": "Waiting for COR+1 from code owners",
       "revId": "201e0c5c2d92936f9b025afe05bc17211f3385b9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8ed413_d201c7d1",
+        "filename": "drivers/nxp/clk/s32cc/s32cc_early_clks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000493
+      },
+      "writtenOn": "2025-02-18T07:50:17Z",
+      "side": 1,
+      "message": "Would you please update CR to 2025? same for the other files updated.",
+      "revId": "201e0c5c2d92936f9b025afe05bc17211f3385b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
