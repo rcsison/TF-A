@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4c8cbf_d703319f",
+        "filename": "lib/cpus/aarch64/cortex_a715.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-18T20:13:10Z",
+      "side": 1,
+      "message": "nit: please check and try to use `sysreg_bit_set/clear\u0027 macros.\nalso could use BIT(2) macro\u0027s\n\nExample - https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35403/2/lib/cpus/aarch64/cortex_a715.S#82",
+      "range": {
+        "startLine": 144,
+        "startChar": 13,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "7047d4a6a541d7a5f1a2160f8fddfc874ea2e683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
