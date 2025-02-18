@@ -141,6 +141,24 @@
       "parentUuid": "229ed664_bd495644",
       "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1704ebec_017a9fcb",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-02-18T11:58:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "859cc0dc_3250660f",
+      "revId": "15d8802ab072e3b64b1a53d8446123aa5992fda9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
