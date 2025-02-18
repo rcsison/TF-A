@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717ca4f5_2669efa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-02-18T19:59:11Z",
+      "side": 1,
+      "message": "Just a headsup:\nThis patch is also related to MDCR_EL3 context switch.\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34511",
+      "revId": "f49d4c9e165b33745f480389311a924794ae8239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
