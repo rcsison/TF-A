@@ -34,6 +34,24 @@
       "parentUuid": "b258caee_350e36e6",
       "revId": "21888d78ddab61d4e432a6a18faaee8615e5b100",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5515476d_5cbc0735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-18T22:41:39Z",
+      "side": 1,
+      "message": "Hi Harrison, looking into this\n\nI think fdt module [1] is sufficient for our purposes as we are using it to scan dts file for property names (something that elsewhere in previous patches has been done by just scanning for strings). I think the fdt module we use is an improvement on that. \n\nHowever, it could be good to use the official one. Giving it a try locally",
+      "parentUuid": "eda5da0c_c0b5cb43",
+      "revId": "21888d78ddab61d4e432a6a18faaee8615e5b100",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
