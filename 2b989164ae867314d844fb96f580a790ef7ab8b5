@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe75e71_5ba71dad",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-18T04:19:27Z",
+      "side": 1,
+      "message": "nit: this write could be moved to line 192.",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 14
+      },
+      "revId": "2b989164ae867314d844fb96f580a790ef7ab8b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
