@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703e1b60_700f5f64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-18T22:02:32Z",
+      "side": 1,
+      "message": "Based on http://ci.trustedfirmware.org/job/tf-a-lts2.12-gerrit-tforg-l2/5/",
+      "revId": "bea64fd5272deaf53111135baf36abb47b73b93e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
