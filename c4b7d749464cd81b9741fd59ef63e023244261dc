@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc861a6f_b1a95ca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-19T08:51:25Z",
+      "side": 1,
+      "message": "although the policy is to not enable things for secure world unless it\u0027s necessary. I\u0027d check with Olivier on this, we might want to keep it separate, although it\u0027s context switched so i don\u0027t see what could go wrong.",
+      "revId": "c4b7d749464cd81b9741fd59ef63e023244261dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
