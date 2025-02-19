@@ -39,6 +39,30 @@
       },
       "revId": "f18a0a4d3e01708eae247f2452b05420db238701",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac70b94a_ace2862e",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-19T11:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a21a17e_f76780c9",
+      "range": {
+        "startLine": 591,
+        "startChar": 14,
+        "endLine": 591,
+        "endChar": 17
+      },
+      "revId": "f18a0a4d3e01708eae247f2452b05420db238701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
