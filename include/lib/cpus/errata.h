@@ -31,6 +31,7 @@
 
 #ifndef __ASSEMBLER__
 #include <lib/cassert.h>
+#include <stdbool.h>
 
 void print_errata_status(void);
 
@@ -65,9 +66,8 @@ static inline bool errata_a75_764081_applies(void)
 }
 #endif
 
-#if ERRATA_A520_2938996 || ERRATA_X4_2726228
-unsigned int check_if_affected_core(void);
-#endif
+// Function to check if an enabled errata workaround will disable TRBE
+bool check_if_trbe_disable_affected_core(void);
 
 int check_wa_cve_2024_7881(void);
 bool errata_ich_vmcr_el2_applies(void);

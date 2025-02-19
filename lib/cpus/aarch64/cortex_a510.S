@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -179,6 +179,10 @@ workaround_runtime_start cortex_a510, ERRATUM(2684597), ERRATA_A510_2684597, COR
 workaround_runtime_end cortex_a510, ERRATUM(2684597)
 
 check_erratum_ls cortex_a510, ERRATUM(2684597), CPU_REV(1, 2)
+
+.global check_erratum_cortex_a510_2971420
+add_erratum_entry cortex_a510, ERRATUM(2971420), ERRATA_A510_2971420, NO_APPLY_AT_RESET
+check_erratum_range cortex_a510, ERRATUM(2971420), CPU_REV(0, 1), CPU_REV(1, 3)
 
 /*
  * ERRATA_DSU_2313941 :
