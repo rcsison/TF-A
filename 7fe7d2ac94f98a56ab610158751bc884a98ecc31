@@ -222,6 +222,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5785021b_93118804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-19T09:49:53Z",
+      "side": 1,
+      "message": "\u003e Long story short, BRBE will be disabled for realm world\n\nin that case, why are we bothering to enable it from EL3?\n\nAnd if you really want it enabled from EL3 and we\u0027re going to pretend to be context switching the feature, then we should do it properly - saving the buffer, doing a brb iall, and everything. The way I understand it is that the only \"contract\" between EL3 and RMM that RMM will disable this feature is this comment here (and if not, I\u0027d be glad to read that document). RMM will eventually enable brbe properly, no? And then EL3\u0027s contexting is incorrect and has no way to find out/enforce usage.\n\n\u003e BRBE invalidate will nuke all the BRBE entries which is not what we want. The NS BRBE records need to be preserved. \n\nSo yeah, that\u0027s understood, and I mean to say that there should be code to preserve them, or keep the feature disabled so EL3 can ensure this.\n\n\u003e EL3 is not affected nor is EL3 security compromised\n\nI don\u0027t mean EL3 itself, I mean the context it presents to lower ELs and their security. For example, we take care to not expose PMU context between worlds.",
+      "parentUuid": "53693914_ef1702c9",
+      "revId": "7fe7d2ac94f98a56ab610158751bc884a98ecc31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f214ccd2_714bfd96",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 3
