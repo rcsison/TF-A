@@ -22,6 +22,30 @@
       },
       "revId": "654e9108f9cfbf780f32456041d2af0f516a8d44",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fff0c1c_d082b55e",
+        "filename": "poetry.lock",
+        "patchSetId": 14
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T17:09:43Z",
+      "side": 1,
+      "message": "Hi Madhu,\n\nNothing special, I searched pypi for the name `fdt` based on the pyproject.toml. First hit is https://github.com/molejar/pyFDT, if we wanted the second we\u0027d need to add `pylibfdt` instead: https://pypi.org/project/pylibfdt/.",
+      "parentUuid": "94a44e14_f01fe5e8",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 11
+      },
+      "revId": "654e9108f9cfbf780f32456041d2af0f516a8d44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
