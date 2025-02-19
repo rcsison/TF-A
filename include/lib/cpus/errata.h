@@ -65,8 +65,8 @@ static inline bool errata_a75_764081_applies(void)
 }
 #endif
 
-#if ERRATA_A520_2938996 || ERRATA_X4_2726228
-unsigned int check_if_affected_core(void);
+#if ERRATA_A520_2938996 || ERRATA_X4_2726228 || ERRATA_A510_2971420
+unsigned int check_if_trbe_corruption_affected_core(void);
 #endif
 
 int check_wa_cve_2024_7881(void);
