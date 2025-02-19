@@ -34,6 +34,24 @@
       "parentUuid": "0b96d8f2_1b14d1bd",
       "revId": "7e072559c158256a381fc54ac9e641fadda3eb5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f93012e_33fe9189",
+        "filename": "plat/arm/board/neoverse_rd/common/include/nrd_ras.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-02-19T17:47:47Z",
+      "side": 1,
+      "message": "@Omakar any updates on this?",
+      "parentUuid": "11bd8de5_a3a4f142",
+      "revId": "7e072559c158256a381fc54ac9e641fadda3eb5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
