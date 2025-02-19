@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4396e6f6_dc88d487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-19T09:09:36Z",
+      "side": 1,
+      "message": "2 minor comments.\nCould you also rebase your series? Some patches were merge that correct some CI failures.",
+      "revId": "e893074a577466679c77c12b6325d472f781915b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5d8052_c6dcb3ed",
+        "filename": "plat/common/aarch64/plat_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-19T09:09:36Z",
+      "side": 1,
+      "message": "nit: maybe you could change the variable name to mode instead of ret?\nAnd you should add a blank line after (strange that checkpatch doesn\u0027t complain here).",
+      "revId": "e893074a577466679c77c12b6325d472f781915b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603c4b17_39346402",
+        "filename": "plat/common/plat_gicv2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-19T09:09:36Z",
+      "side": 1,
+      "message": "minor: add a blank line here.",
+      "revId": "e893074a577466679c77c12b6325d472f781915b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
