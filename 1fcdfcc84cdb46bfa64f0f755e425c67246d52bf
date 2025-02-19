@@ -47,6 +47,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d7b52a_81b6e374",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-19T17:10:05Z",
+      "side": 1,
+      "message": "Hi Harrison, please see https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34190/21 which addresses endianness. Please reopen if you have further questions.",
+      "parentUuid": "7e5127fc_78aaeaa7",
+      "range": {
+        "startLine": 118,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "129b0fd8_a33f4ca7",
@@ -198,6 +222,30 @@
       "writtenOn": "2025-02-19T10:54:34Z",
       "side": 1,
       "message": "Just checking I\u0027ve understood this right, is the first element of the array supposed to be the length of regions?",
+      "range": {
+        "startLine": 315,
+        "startChar": 12,
+        "endLine": 315,
+        "endChar": 24
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9def1b65_437b40f0",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-19T17:10:05Z",
+      "side": 1,
+      "message": "Yes, first element refers to the uint32t `n_reserved_regions` variable\n\nData array !\u003d array of mmram descriptors\nData includes both n_reserved_regions followed by array of mmram descriptors\n\nOne contiguous array is used so that one format string can describe all the data as the GUID HOB does not care what the internal data structure is, only views the data as a chunk",
+      "parentUuid": "e317074a_704d8d18",
       "range": {
         "startLine": 315,
         "startChar": 12,
