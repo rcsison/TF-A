@@ -240,6 +240,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23f26e94_4190988a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-19T11:33:25Z",
+      "side": 1,
+      "message": "\u003e in that case, why are we bothering to enable it from EL3?\nAnd if you really want it enabled from EL3 and we\u0027re going to pretend to be context switching the feature, then we should do it properly - saving the buffer, doing a brb iall, and everything.\n\nAlready mentioned brb iall should not be done at EL3 (even if BRBE is being enabled for Realms by RMM).  Can discuss offline if you need more info on the EL3 architecture and design is for feature enablement in Secure and Realm worlds.\n\n\u003e and I mean to say that there should be code to preserve them, or keep the feature disabled so EL3 can ensure this.\n\nAs mentioned, EL3 relies on RMM and SPM for overall security. The feature mgmt across worlds is a topic which can be discussed.\n\n\u003e For example, we take care to not expose PMU context between worlds.\n\nThat is not correct. PMU is meant to be used within Realm world and it is only disabled for Secure world.",
+      "parentUuid": "5785021b_93118804",
+      "revId": "7fe7d2ac94f98a56ab610158751bc884a98ecc31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f214ccd2_714bfd96",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 3
