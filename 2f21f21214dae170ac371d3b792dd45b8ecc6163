@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f26cda7_c608189f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-19T23:50:23Z",
+      "side": 1,
+      "message": "Done, I\u0027ll avoid using oxford comma in the future.",
+      "parentUuid": "8cda1cd8_53e806a1",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "2f21f21214dae170ac371d3b792dd45b8ecc6163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7ffea85_8941a63b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-19T15:29:32Z",
       "side": 1,
       "message": "You may want to mention \" Since this workaround disables write streaming, it is expected to have a significant performance impact for code that is heavily reliant on write streaming, such as memcpy or memset.\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "2f21f21214dae170ac371d3b792dd45b8ecc6163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a145c441_3d082bbe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-19T23:50:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7ffea85_8941a63b",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -83,6 +131,30 @@
       "writtenOn": "2025-02-19T04:04:43Z",
       "side": 1,
       "message": "misplaced comments? errata is fixed in r1p3?",
+      "range": {
+        "startLine": 1034,
+        "startChar": 2,
+        "endLine": 1034,
+        "endChar": 42
+      },
+      "revId": "2f21f21214dae170ac371d3b792dd45b8ecc6163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797ce6a1_47fdfff9",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-19T23:50:23Z",
+      "side": 1,
+      "message": "Ahh yeah not sure what happened here, thanks for catching it, fixed.",
+      "parentUuid": "d075bfb6_c48830b0",
       "range": {
         "startLine": 1034,
         "startChar": 2,
