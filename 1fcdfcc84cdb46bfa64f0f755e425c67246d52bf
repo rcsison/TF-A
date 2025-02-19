@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5ffaee_9b2c00f6",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "Depending on the library you choose to use, this should be provided as an in-built function. pylibfdt at least provides `as_uint32()` for converting a retrieved property.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5127fc_78aaeaa7",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "Is byte ordering important here? This uses the machines byte order, which is fine (most of the time) if we\u0027re running this on a machine that uses little-endian ordering.",
+      "range": {
+        "startLine": 118,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129b0fd8_a33f4ca7",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "nit: missing hex format",
+      "range": {
+        "startLine": 131,
+        "startChar": 38,
+        "endLine": 131,
+        "endChar": 61
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca591353_c3070049",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "nit: class names normally follow CapWords convention.",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0e1779_24860088",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 2
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d710623d_3ae1b022",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 2
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161cf04f_cd6e600a",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 25
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9aa4023_1d9965b2",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 2
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e317074a_704d8d18",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "Just checking I\u0027ve understood this right, is the first element of the array supposed to be the length of regions?",
+      "range": {
+        "startLine": 315,
+        "startChar": 12,
+        "endLine": 315,
+        "endChar": 24
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8feffc_2394b647",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "Should this logic be handled automatically by the class? My understanding is that a Hob list is only valid if it contains both PHIT and End Hob. Should the class enforce this validation instead of relying on the end user to handle it manually?",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 29
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d113c019_411fd6d6",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-19T10:54:34Z",
+      "side": 1,
+      "message": "Same applies here, if we move the addition of the End hob into the HobList class, we can update the end address and free memory bottom internally as we add new blocks into the list. This means we don\u0027t need to track format_str as in line 260 to figure out the size of the Hob list.",
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
