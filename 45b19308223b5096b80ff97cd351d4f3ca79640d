@@ -123,6 +123,30 @@
       },
       "revId": "45b19308223b5096b80ff97cd351d4f3ca79640d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77626b54_5b8a2f25",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001235
+      },
+      "writtenOn": "2025-02-19T10:51:44Z",
+      "side": 1,
+      "message": "No, not at all 😊. I have just rebased the patch series.",
+      "parentUuid": "2091ff3f_5de4a235",
+      "range": {
+        "startLine": 368,
+        "startChar": 11,
+        "endLine": 368,
+        "endChar": 15
+      },
+      "revId": "45b19308223b5096b80ff97cd351d4f3ca79640d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
