@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "640ab85e_011aa87f",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-19T11:26:08Z",
+      "side": 1,
+      "message": "Hi Raghu,\n\n\n\u003e can we save restore in the RMM before entry/exit to EL3?\n\nThe current design I have in mind is for RMM to save the MEC*_EL2 as part of exit from Realm world.\n\nThe restore can happen as part of warm boot initialization of the PE in RMMD. This we get the optimal case of restore of MEC regs on context losing powerdown and avoiding the overhead of restoring it for every entry to RMM.\n\n\u003e the PSCI library doesn\u0027t save and restore registers when losing context\n\nThis happens implicitly as part of context mgmt at EL3.",
+      "parentUuid": "5b7ecba8_ce7cc75d",
+      "range": {
+        "startLine": 1587,
+        "startChar": 0,
+        "endLine": 1588,
+        "endChar": 36
+      },
+      "revId": "a844735514893f98ca6efed6d869371f01a7b440",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccac467f_27e5e1eb",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 3
