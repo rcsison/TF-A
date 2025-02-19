@@ -46,6 +46,30 @@
       },
       "revId": "654e9108f9cfbf780f32456041d2af0f516a8d44",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8b8c70_5d9aa6d1",
+        "filename": "poetry.lock",
+        "patchSetId": 14
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-19T21:33:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8fff0c1c_d082b55e",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 11
+      },
+      "revId": "654e9108f9cfbf780f32456041d2af0f516a8d44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
