@@ -16,6 +16,23 @@
       "message": "CI passed on top patch",
       "revId": "35e8078d49b45d517d19c8747a962ce170931d45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b4a40b_8256c67f",
+        "filename": "lib/cpus/aarch64/cortex_a510.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-02-20T14:24:29Z",
+      "side": 1,
+      "message": "Double check that nobody is calling `enable_mpmm` after the errata workarounds have executed",
+      "revId": "35e8078d49b45d517d19c8747a962ce170931d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
