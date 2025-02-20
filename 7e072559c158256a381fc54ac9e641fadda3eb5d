@@ -52,6 +52,24 @@
       "parentUuid": "11bd8de5_a3a4f142",
       "revId": "7e072559c158256a381fc54ac9e641fadda3eb5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa626a4_bef6ac66",
+        "filename": "plat/arm/board/neoverse_rd/common/include/nrd_ras.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000510
+      },
+      "writtenOn": "2025-02-20T04:53:21Z",
+      "side": 1,
+      "message": "Yes, this change looks fine.",
+      "parentUuid": "3f93012e_33fe9189",
+      "revId": "7e072559c158256a381fc54ac9e641fadda3eb5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
