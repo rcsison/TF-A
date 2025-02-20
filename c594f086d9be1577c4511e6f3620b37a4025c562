@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ec9bec_5ad18b3c",
+        "filename": "lib/cpus/aarch64/neoverse_n1.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-20T16:31:12Z",
+      "side": 1,
+      "message": "Please put this as a macro inside the dsu_helpers.S file, looks like it is a same code used by 3 cores.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "c594f086d9be1577c4511e6f3620b37a4025c562",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
