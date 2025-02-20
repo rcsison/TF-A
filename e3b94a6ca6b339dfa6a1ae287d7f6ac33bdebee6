@@ -16,6 +16,75 @@
       "message": "CI passed on top patch",
       "revId": "e3b94a6ca6b339dfa6a1ae287d7f6ac33bdebee6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb2f0d9_50e995a5",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-02-20T15:58:58Z",
+      "side": 1,
+      "message": "Can we revert/delete this?",
+      "range": {
+        "startLine": 1295,
+        "startChar": 37,
+        "endLine": 1295,
+        "endChar": 40
+      },
+      "revId": "e3b94a6ca6b339dfa6a1ae287d7f6ac33bdebee6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd33784e_66d502f5",
+        "filename": "include/lib/extensions/amu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-02-20T15:58:58Z",
+      "side": 1,
+      "message": "Do we need to context switch all of these? We may want to configure this through the build system, as most cores don\u0027t support any more than 4 group 1 counters, if even that.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "e3b94a6ca6b339dfa6a1ae287d7f6ac33bdebee6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f906694_1a5d5a96",
+        "filename": "lib/extensions/amu/aarch32/amu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-02-20T15:58:58Z",
+      "side": 1,
+      "message": "Keep within 80 chars",
+      "range": {
+        "startLine": 102,
+        "startChar": 58,
+        "endLine": 102,
+        "endChar": 72
+      },
+      "revId": "e3b94a6ca6b339dfa6a1ae287d7f6ac33bdebee6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
