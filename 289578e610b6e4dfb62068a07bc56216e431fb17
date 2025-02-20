@@ -22,6 +22,30 @@
       },
       "revId": "289578e610b6e4dfb62068a07bc56216e431fb17",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67921df_bacbc6c9",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdn2/rdn2_plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-20T16:17:25Z",
+      "side": 1,
+      "message": "As patch is created in 2024, it is fine not to change this year.",
+      "parentUuid": "898b1aa5_133c933e",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "289578e610b6e4dfb62068a07bc56216e431fb17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
