@@ -16,6 +16,24 @@
       "message": "minor: you could use `GENMASK(7, 0)`",
       "revId": "8c2b94bb8fc11c75ea5f1eb74bc2fb88c206acb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462cd955_ec75d9a2",
+        "filename": "include/drivers/console.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-20T23:21:17Z",
+      "side": 1,
+      "message": "would it be okay to specify the final value in hex for better clarity?\nUL(0xFF)",
+      "parentUuid": "36027b40_80410efa",
+      "revId": "8c2b94bb8fc11c75ea5f1eb74bc2fb88c206acb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
