@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bdb5e9_5b451890",
+        "filename": "lib/romlib/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-20T08:49:49Z",
+      "side": 1,
+      "message": "Just a nit, can we refactor this as below\n\n```\n# Determine if mbedtls is needed\nifneq ($(filter $(CRYPTO_SUPPORT),1 2 3),)\n    PROCESSED_JMPTBL \u003d $(BUILD_DIR)/jmptbl_processed.i\n    JMP_CRYPTO_FILES \u003d ../../$(PLAT_DIR)/jmptbl.i ../../$(PLAT_DIR)/jmptbl_mbedtls.i\n\n    ifeq (${PSA_CRYPTO},1)\n        JMP_CRYPTO_FILES +\u003d ../../$(PLAT_DIR)/jmptbl_mbedtls_psa.i\n    endif # ifeq (${PSA_CRYPTO},1)\n\n    $(shell mkdir -p $(BUILD_DIR) \u0026\u0026 cat $(JMP_FILES) \u003e $(PROCESSED_JMPTBL))\n\n    LIBS +\u003d $(LIB_DIR)/libmbedtls.a\nendif\n\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "b0c66e6798729194eb5fcaf7b31ae0ba9a021ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfdb1e9_ab9915b4",
+        "filename": "plat/arm/board/fvp/jmptbl_mbedtls_psa.i",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-20T08:49:49Z",
+      "side": 1,
+      "message": "Just confirming that relocating these functions to ROMLIB is sufficient to get things working, as I\u0027m curious whether the ECDSA-based test configuration functions correctly with this change or if additional relocations are needed.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "b0c66e6798729194eb5fcaf7b31ae0ba9a021ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
