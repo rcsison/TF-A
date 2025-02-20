@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67f1de1_ea0b655a",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T18:10:56Z",
+      "side": 1,
+      "message": "In the interest of moving the patches forward, I will keep the fdt module for now and the helper is needed as well in that case\n\nCan take up migrating to pylibfdt as a \"nice-to-have\" and at that time can use its builtin",
+      "parentUuid": "cc5ffaee_9b2c00f6",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e5127fc_78aaeaa7",
@@ -94,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d7675d_2ef74e48",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129b0fd8_a33f4ca7",
+      "range": {
+        "startLine": 131,
+        "startChar": 38,
+        "endLine": 131,
+        "endChar": 61
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca591353_c3070049",
@@ -107,6 +155,30 @@
       "writtenOn": "2025-02-19T10:54:34Z",
       "side": 1,
       "message": "nit: class names normally follow CapWords convention.",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231522e9_bbdcce3c",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca591353_c3070049",
       "range": {
         "startLine": 134,
         "startChar": 6,
@@ -140,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "093639c8_f7f09054",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0e1779_24860088",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 2
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d710623d_3ae1b022",
@@ -153,6 +249,30 @@
       "writtenOn": "2025-02-19T10:54:34Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 2
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5d2fac_f534c275",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d710623d_3ae1b022",
       "range": {
         "startLine": 185,
         "startChar": 0,
@@ -186,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af24104b_c2a981b3",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161cf04f_cd6e600a",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 25
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9aa4023_1d9965b2",
@@ -199,6 +343,30 @@
       "writtenOn": "2025-02-19T10:54:34Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 2
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f219bf52_a5004d79",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9aa4023_1d9965b2",
       "range": {
         "startLine": 251,
         "startChar": 0,
