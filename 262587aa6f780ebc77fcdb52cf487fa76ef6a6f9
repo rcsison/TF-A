@@ -22,6 +22,30 @@
       },
       "revId": "262587aa6f780ebc77fcdb52cf487fa76ef6a6f9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bb7eaf_bdfb6dda",
+        "filename": "drivers/arm/cci/cci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-20T23:16:32Z",
+      "side": 1,
+      "message": "isnt uint32_t good enough for the calculation of offset?",
+      "parentUuid": "0403f61a_833e63ff",
+      "range": {
+        "startLine": 146,
+        "startChar": 28,
+        "endLine": 146,
+        "endChar": 36
+      },
+      "revId": "262587aa6f780ebc77fcdb52cf487fa76ef6a6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
