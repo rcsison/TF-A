@@ -279,6 +279,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8bda58_566735b9",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T04:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8feffc_2394b647",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 29
+      },
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d113c019_411fd6d6",
@@ -292,6 +316,24 @@
       "writtenOn": "2025-02-19T10:54:34Z",
       "side": 1,
       "message": "Same applies here, if we move the addition of the End hob into the HobList class, we can update the end address and free memory bottom internally as we add new blocks into the list. This means we don\u0027t need to track format_str as in line 260 to figure out the size of the Hob list.",
+      "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e385bd_d1e62b3e",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T04:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d113c019_411fd6d6",
       "revId": "1fcdfcc84cdb46bfa64f0f755e425c67246d52bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
