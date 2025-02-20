@@ -88,6 +88,24 @@
       "parentUuid": "b6eea81b_79a9040c",
       "revId": "21888d78ddab61d4e432a6a18faaee8615e5b100",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c487d7_f8630c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-20T18:12:05Z",
+      "side": 1,
+      "message": "Sticking with fdt for time being, will consider taking migration to pylibfdt up as cleanup work",
+      "parentUuid": "56ab5d16_42e7b67f",
+      "revId": "21888d78ddab61d4e432a6a18faaee8615e5b100",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
