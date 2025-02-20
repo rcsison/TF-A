@@ -22,6 +22,30 @@
       },
       "revId": "154481fdf65267f54aeb87bca81e60c8c08bb59c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a96e34f_e791f031",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-20T23:23:25Z",
+      "side": 1,
+      "message": "you mean the variable declaration should be moved inside the for loop?",
+      "parentUuid": "3e4d9626_068085ac",
+      "range": {
+        "startLine": 564,
+        "startChar": 2,
+        "endLine": 564,
+        "endChar": 12
+      },
+      "revId": "154481fdf65267f54aeb87bca81e60c8c08bb59c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
