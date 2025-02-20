@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfd12de_49a62ea0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-20T17:15:27Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t exist as an option, might be better of stating this the other way round. That is, \"users can boot to the kernel in the normal flow and RESET_TO_BL31\".",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "e88aad8e7367e83381cf4a6ec80a8c7e3948613d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8cc2cb4_0336ee19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-20T17:15:27Z",
+      "side": 1,
+      "message": "nit: fullstop",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "e88aad8e7367e83381cf4a6ec80a8c7e3948613d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8b1047_711562fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-20T17:15:27Z",
+      "side": 1,
+      "message": "A couple of nits but otherwise LGTM.",
+      "revId": "e88aad8e7367e83381cf4a6ec80a8c7e3948613d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
