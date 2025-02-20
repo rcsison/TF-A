@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7794e730_03bbe8eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-20T16:13:30Z",
+      "side": 1,
+      "message": "Upgrading Vijayenthiran\u0027s vote to CoR+1.",
+      "revId": "c89438bcea49bf9d265e6e17f1ef13e6cfc9f62b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
