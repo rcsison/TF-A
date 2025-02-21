@@ -51,6 +51,23 @@
       "message": "need CoR from plat owners",
       "revId": "6d7f1d4945ad3b85e33fb85eb7374d0fef2e9b64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6e29c4_149a0baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000111
+      },
+      "writtenOn": "2025-02-21T22:35:35Z",
+      "side": 1,
+      "message": "1.5MBps is the default set by standard bootroms. There are some outlier boards using 115200 but they are a real minority and should be able to hand over a devicetree for their serial settings.",
+      "revId": "6d7f1d4945ad3b85e33fb85eb7374d0fef2e9b64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
