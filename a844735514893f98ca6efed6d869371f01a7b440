@@ -187,6 +187,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2fbdf2c_f027f95e",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2025-02-21T16:14:28Z",
+      "side": 1,
+      "message": "yep, that is what i expected, but then i was convinced there could be power management scenarios that could require EL3 to save restore :) but perhaps not.\nWe do need to initialize the RMM MECID registers though right? on exit from low power state or power up?",
+      "parentUuid": "cc6d9818_7ba12b46",
+      "range": {
+        "startLine": 1587,
+        "startChar": 0,
+        "endLine": 1588,
+        "endChar": 36
+      },
+      "revId": "a844735514893f98ca6efed6d869371f01a7b440",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccac467f_27e5e1eb",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 3
