@@ -258,6 +258,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6f91888_801016a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-21T09:43:31Z",
+      "side": 1,
+      "message": "\u003e Already mentioned brb iall should not be done at EL3\n\nUnderstood, but you never said why, which is what I\u0027m asking about. I\u0027ve spoken with Manish P and he somewhat agrees with me - either EL3 needs to context switch the feature fully OR there needs to be a formal document saying we rely on the RMM for these things. Seeing how you\u0027ve decided on the latter, but I\u0027m not aware of any document and you haven\u0027t pointed me to one, please document this somewhere around the context switching code so we don\u0027t forget when this assumption inevitably changes.",
+      "parentUuid": "23f26e94_4190988a",
+      "revId": "7fe7d2ac94f98a56ab610158751bc884a98ecc31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f214ccd2_714bfd96",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 3
