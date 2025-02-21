@@ -16,6 +16,24 @@
       "message": "just for my understanding: was it necessary to explicitly cast `\\n` to int32_t to fix the said misra violation",
       "revId": "b122b9a558e4a27e4c6c8e40f0c49551917306f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b42c42e_b1212148",
+        "filename": "common/tf_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-21T01:22:54Z",
+      "side": 1,
+      "message": "It looks like the C standard definition for putchar is \"int putchar(int)\" so this seems to make sense.",
+      "parentUuid": "41c810d1_e6c7731f",
+      "revId": "b122b9a558e4a27e4c6c8e40f0c49551917306f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
