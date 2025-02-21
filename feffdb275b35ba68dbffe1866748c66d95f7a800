@@ -46,6 +46,30 @@
       },
       "revId": "feffdb275b35ba68dbffe1866748c66d95f7a800",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c2dfe1_26e57315",
+        "filename": "drivers/arm/gic/v2/gicv2_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-21T09:05:06Z",
+      "side": 1,
+      "message": "Hi Madhukar,\nMISRA checkers use the minimal possible type for constant, so they see 1U as an uint8_t. So Boyan\u0027s remark was right it\u0027s 1u that should have been casted. But it is no more needed with the BIT_32 macro.",
+      "parentUuid": "22f3f211_f4f7a091",
+      "range": {
+        "startLine": 205,
+        "startChar": 22,
+        "endLine": 205,
+        "endChar": 35
+      },
+      "revId": "feffdb275b35ba68dbffe1866748c66d95f7a800",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
