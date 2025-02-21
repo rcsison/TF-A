@@ -460,6 +460,9 @@ ifneq ($(filter 1,${MEASURED_BOOT} ${DRTM_SUPPORT}),)
     ifeq (${MEASURED_BOOT},1)
          BL1_SOURCES		+= 	${EVENT_LOG_SOURCES}
          BL2_SOURCES		+= 	${EVENT_LOG_SOURCES}
+         ifeq ($(filter 1,${SPD_tspd} ${TRANSFER_LIST},),)
+             BL32_SOURCES		+= 	${EVENT_LOG_SOURCES} # TODO: should this only be for TSPD
+         endif
     endif
 
     ifeq (${DRTM_SUPPORT},1)
