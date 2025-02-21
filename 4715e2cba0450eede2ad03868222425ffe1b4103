@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cfc594_64d86336",
+        "filename": "plat/rockchip/common/aarch64/platform_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4f7e0f_9e65f82a",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7541891_38d48edb",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd341fca_9b96d202",
+        "filename": "plat/rockchip/common/include/plat_private.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7541891_38d48edb",
       "range": {
         "startLine": 2,
         "startChar": 22,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dac89b8_0d279fdb",
+        "filename": "plat/rockchip/common/scmi/rockchip_common_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a273b086_3ad48ea8",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d57990_b41ae8ff",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(p_clock-\u003eclk_ops !\u003d NULL) \u0026\u0026 (p_clock-\u003eclk_ops-\u003eget_rate !\u003d NULL)",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb4e3a1_4799cd73",
+        "filename": "plat/rockchip/common/scmi/rockchip_common_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5d57990_b41ae8ff",
       "range": {
         "startLine": 48,
         "startChar": 6,
@@ -133,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc7e517_15414540",
+        "filename": "plat/rockchip/common/scmi/rockchip_common_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09aa813_59984b46",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd1fa25_e458f3b0",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "clock-\u003einfo[DIV_WIDTH_INFO] \u003d\u003d 0",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e668b4_79f0d559",
+        "filename": "plat/rockchip/common/scmi/rockchip_common_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd1fa25_e458f3b0",
       "range": {
         "startLine": 78,
         "startChar": 8,
@@ -179,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737ed886_7820e5c4",
+        "filename": "plat/rockchip/common/scmi/rockchip_common_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36904de5_0d07bb33",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1a9ecb1_3c8f56c5",
@@ -192,6 +360,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "clock-\u003einfo[DIV_WIDTH_INFO] \u003d\u003d 0",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c1d364_e5a72edd",
+        "filename": "plat/rockchip/common/scmi/rockchip_common_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1a9ecb1_3c8f56c5",
       "range": {
         "startLine": 91,
         "startChar": 13,
@@ -225,6 +417,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab5fabe_784f76ea",
+        "filename": "plat/rockchip/common/scmi/rockchip_common_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381a80d7_32b501bd",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 16
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0761783f_998bb497",
@@ -238,6 +454,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "best_rate \u003d\u003d 0",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf054738_29cc6292",
+        "filename": "plat/rockchip/common/scmi/rockchip_common_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0761783f_998bb497",
       "range": {
         "startLine": 118,
         "startChar": 7,
@@ -271,6 +511,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e15f0a_bca4b376",
+        "filename": "plat/rockchip/common/scmi/scmi_clock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84845ab5_4c6fd96e",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff4d868_db8ec724",
@@ -284,6 +548,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "configs-\u003elow_power[ch].dfi_lp_mode_apb !\u003d 0",
+      "range": {
+        "startLine": 134,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dd6414_ef55fc08",
+        "filename": "plat/rockchip/rk3576/drivers/dmc/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ff4d868_db8ec724",
       "range": {
         "startLine": 134,
         "startChar": 5,
@@ -317,6 +605,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50742af6_3d533272",
+        "filename": "plat/rockchip/rk3576/drivers/dmc/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b171f695_64bb617a",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdf4956b_02ead2df",
@@ -330,6 +642,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "mmio_read_32(pll_base + CRU_PLL_CON(1)) \u0026 CRU_PLLCON1_PWRDOWN !\u003d 0",
+      "range": {
+        "startLine": 166,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 66
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d983a7bd_bf86a2a8",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf4956b_02ead2df",
       "range": {
         "startLine": 166,
         "startChar": 5,
@@ -363,6 +699,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce23288_16d01bcb",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8225b2_f2659ddc",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92447d12_ba7e8d04",
@@ -376,6 +736,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_sd_gmac)) \u003d\u003d 0",
+      "range": {
+        "startLine": 189,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 39
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c964181a_dac87f2d",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92447d12_ba7e8d04",
       "range": {
         "startLine": 189,
         "startChar": 6,
@@ -409,6 +793,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9902dfbc_a678b99c",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b276be1e_ea9dcbf3",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5630acd2_4667643e",
@@ -422,6 +830,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vop)) \u003d\u003d 0",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 203,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc56325_176f8191",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5630acd2_4667643e",
       "range": {
         "startLine": 203,
         "startChar": 6,
@@ -455,6 +887,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2814e390_8afe90f2",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86b0a70d_05d17127",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 208,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6271a5_7a1e29b1",
@@ -468,6 +924,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vo0)) \u003d\u003d 0",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953e1e0e_7b9ee288",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c6271a5_7a1e29b1",
       "range": {
         "startLine": 211,
         "startChar": 6,
@@ -501,6 +981,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29db72c5_ef386b3d",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad7b9a9_f39ffd30",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2c4a4ba_a895d60d",
@@ -514,6 +1018,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vi)) \u003d\u003d 0",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 34
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e14e688_126cde0f",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c4a4ba_a895d60d",
       "range": {
         "startLine": 219,
         "startChar": 6,
@@ -547,6 +1075,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c195bc_61f5662a",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3510ab6a_19984bed",
+      "range": {
+        "startLine": 227,
+        "startChar": 6,
+        "endLine": 227,
+        "endChar": 37
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93fe8b78_963d5b20",
@@ -560,6 +1112,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vepu1)) \u003d\u003d 0",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 37
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7d4b92_d1b0dd10",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93fe8b78_963d5b20",
       "range": {
         "startLine": 230,
         "startChar": 6,
@@ -593,6 +1169,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "902a9573_fa5cc87c",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d1438e_ba71a69c",
+      "range": {
+        "startLine": 233,
+        "startChar": 6,
+        "endLine": 233,
+        "endChar": 36
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a2bc39b_be5154c0",
@@ -606,6 +1206,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vpu)) \u003d\u003d 0",
+      "range": {
+        "startLine": 236,
+        "startChar": 6,
+        "endLine": 236,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714c094e_74ccb1ae",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2bc39b_be5154c0",
       "range": {
         "startLine": 236,
         "startChar": 6,
@@ -639,6 +1263,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c64ca0_fffe754d",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a0cd3b_2d1e9906",
+      "range": {
+        "startLine": 244,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d56d1958_90d4c71e",
@@ -652,6 +1300,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_npu0)) \u003d\u003d 0",
+      "range": {
+        "startLine": 252,
+        "startChar": 6,
+        "endLine": 252,
+        "endChar": 36
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b47844c_063ed0cc",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d56d1958_90d4c71e",
       "range": {
         "startLine": 252,
         "startChar": 6,
@@ -685,6 +1357,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e3df45_efcd4e51",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69dc34c8_36c9d021",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 36
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7696ff0_9fa418ce",
@@ -698,6 +1394,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_gpu)) \u003d\u003d 0",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd4f83b_97d4831a",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7696ff0_9fa418ce",
       "range": {
         "startLine": 258,
         "startChar": 6,
@@ -731,6 +1451,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75b78a0_61b815a6",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1e3d186_4b5dbdd3",
+      "range": {
+        "startLine": 266,
+        "startChar": 6,
+        "endLine": 266,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59d741c1_65b22ee2",
@@ -744,6 +1488,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_sd_gmac)) \u003d\u003d 0",
+      "range": {
+        "startLine": 271,
+        "startChar": 6,
+        "endLine": 271,
+        "endChar": 39
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fba936_17582a12",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d741c1_65b22ee2",
       "range": {
         "startLine": 271,
         "startChar": 6,
@@ -777,6 +1545,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "313f63f2_81966dad",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aaa2a93_30d00d35",
+      "range": {
+        "startLine": 280,
+        "startChar": 6,
+        "endLine": 280,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d0b80c_acb03f26",
@@ -790,6 +1582,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "pmu_pd_st \u0026 BIT(pmu_pd_vop)) \u003d\u003d 0",
+      "range": {
+        "startLine": 285,
+        "startChar": 7,
+        "endLine": 285,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6fa9b0_20c6adee",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d0b80c_acb03f26",
       "range": {
         "startLine": 285,
         "startChar": 7,
@@ -823,6 +1639,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6147f659_8285dd49",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ad40370_01ec6bd0",
+      "range": {
+        "startLine": 290,
+        "startChar": 6,
+        "endLine": 290,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b0575a6_9262fbdd",
@@ -836,6 +1676,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vo0)) \u003d\u003d 0",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1abb4856_a1851a71",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b0575a6_9262fbdd",
       "range": {
         "startLine": 293,
         "startChar": 6,
@@ -869,6 +1733,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c427b04_bc980e66",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c139759a_2124c155",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ebd503d_ed7606ae",
@@ -882,6 +1770,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vi)) \u003d\u003d 0",
+      "range": {
+        "startLine": 301,
+        "startChar": 6,
+        "endLine": 301,
+        "endChar": 34
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08577a7_a691596e",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ebd503d_ed7606ae",
       "range": {
         "startLine": 301,
         "startChar": 6,
@@ -915,6 +1827,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a81eb2e_3eb1acb4",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c4edba_4f21f325",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 37
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74693e4d_d001a11e",
@@ -928,6 +1864,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vepu1)) \u003d\u003d 0",
+      "range": {
+        "startLine": 312,
+        "startChar": 6,
+        "endLine": 312,
+        "endChar": 37
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ddbcd6_f3319710",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74693e4d_d001a11e",
       "range": {
         "startLine": 312,
         "startChar": 6,
@@ -961,6 +1921,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf66b2c_28394f9c",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53fbcd27_5ffb15e6",
+      "range": {
+        "startLine": 315,
+        "startChar": 6,
+        "endLine": 315,
+        "endChar": 36
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b1d204a_3b34a304",
@@ -974,6 +1958,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_vpu)) \u003d\u003d 0",
+      "range": {
+        "startLine": 318,
+        "startChar": 6,
+        "endLine": 318,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4497aab_5b3d9c4b",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b1d204a_3b34a304",
       "range": {
         "startLine": 318,
         "startChar": 6,
@@ -1007,6 +2015,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b225548_a727c007",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c293da5f_d2fabc35",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 38
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7c4b1ed_ac9fa6d4",
@@ -1020,6 +2052,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_npu0)) \u003d\u003d 0",
+      "range": {
+        "startLine": 334,
+        "startChar": 6,
+        "endLine": 334,
+        "endChar": 36
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96fa5978_b42d0424",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c4b1ed_ac9fa6d4",
       "range": {
         "startLine": 334,
         "startChar": 6,
@@ -1053,6 +2109,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d3b803_e3ca768c",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979c3bec_c1f84fdd",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0216587e_40d47717",
@@ -1066,6 +2146,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(pmu_pd_st \u0026 BIT(pmu_pd_gpu)) \u003d\u003d 0",
+      "range": {
+        "startLine": 340,
+        "startChar": 6,
+        "endLine": 340,
+        "endChar": 35
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc8163a_a5a24e94",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pm_pd_regs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0216587e_40d47717",
       "range": {
         "startLine": 340,
         "startChar": 6,
@@ -1099,6 +2203,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf0359e_8d22b1c4",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1f1d11_b8388032",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 69
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3da07a7b_23c293b4",
@@ -1112,6 +2240,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(mmio_read_32(PMU_BASE + PMU2_CLUSTER_PWR_ST) \u0026 BIT(cpu) \u003d\u003d 0",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 65
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d52ff3_4986e113",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da07a7b_23c293b4",
       "range": {
         "startLine": 67,
         "startChar": 9,
@@ -1147,6 +2299,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b1e4d0e_def97bf5",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "To constrain the return value to 0 or 1.",
+      "parentUuid": "bcc36b94_05060b49",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1416e05_ef2ecce2",
         "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
         "patchSetId": 1
@@ -1158,6 +2334,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(cpu_power_domain_st(cpu) !\u003d pd_state) \u0026\u0026 (loop \u003c PD_CTR_LOOP) !\u003d 0",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 70
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33443e7f_3fe3a2a7",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Modify \"(loop \u003c PD_CTR_LOOP)\" to  \"(loop \u003c PD_CTR_LOOP) !\u003d 0\"? \nI don\u0027t think it\u0027s necessary.",
+      "parentUuid": "d1416e05_ef2ecce2",
       "range": {
         "startLine": 98,
         "startChar": 8,
@@ -1191,6 +2391,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647943d3_9389184e",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca3e325_dd0a82b5",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 66
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "321e2716_7ec9f3bb",
@@ -1204,6 +2428,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "val \u0026 BIT(pmu_cpu_pm_en) !\u003d 0",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e51d83_983aeaf8",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321e2716_7ec9f3bb",
       "range": {
         "startLine": 119,
         "startChar": 5,
@@ -1237,6 +2485,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7916f5_df7a92cb",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b5c4d4_d32fa399",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 33
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e39c130_7263e778",
@@ -1250,6 +2522,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "val \u0026 BIT(pmu_cpu_pm_sft_wakeup_en) !\u003d 0",
+      "range": {
+        "startLine": 122,
+        "startChar": 11,
+        "endLine": 122,
+        "endChar": 46
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2dfa2dc_60925c37",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e39c130_7263e778",
       "range": {
         "startLine": 122,
         "startChar": 11,
@@ -1283,6 +2579,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95369eb0_7bdfa07d",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "916bb23f_90afc0c4",
+      "range": {
+        "startLine": 549,
+        "startChar": 6,
+        "endLine": 549,
+        "endChar": 44
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6519152_6fccdbca",
@@ -1296,6 +2616,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(ddr_data.pmu_pd_st \u0026 BIT(pmu_pd_php) \u003d\u003d 0",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 572,
+        "endChar": 43
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb1ce09_028c700f",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6519152_6fccdbca",
       "range": {
         "startLine": 572,
         "startChar": 6,
@@ -1329,6 +2673,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79fdba7c_5ddb2c38",
+        "filename": "plat/rockchip/rk3576/drivers/pmu/pmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d55ec6_d404acb6",
+      "range": {
+        "startLine": 970,
+        "startChar": 5,
+        "endLine": 970,
+        "endChar": 31
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79064b2a_610372d2",
@@ -1342,6 +2710,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "warm_boot !\u003d 0",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc7afdd_99cc04ab",
+        "filename": "plat/rockchip/rk3576/drivers/soc/soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79064b2a_610372d2",
       "range": {
         "startLine": 79,
         "startChar": 5,
@@ -1375,6 +2767,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c896cbf_8ce28e4a",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2eba12_90c597df",
+      "range": {
+        "startLine": 405,
+        "startChar": 6,
+        "endLine": 405,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f06b4c_22ee4bcb",
@@ -1388,6 +2804,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "rate \u003d\u003d 0",
+      "range": {
+        "startLine": 475,
+        "startChar": 6,
+        "endLine": 475,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47335a4_8cdc40f1",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f06b4c_22ee4bcb",
       "range": {
         "startLine": 475,
         "startChar": 6,
@@ -1421,6 +2861,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e33622_67459b04",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5029de82_4cfc14dc",
+      "range": {
+        "startLine": 479,
+        "startChar": 6,
+        "endLine": 479,
+        "endChar": 9
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e27b8ce9_367056f0",
@@ -1434,6 +2898,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "k !\u003d 0",
+      "range": {
+        "startLine": 515,
+        "startChar": 5,
+        "endLine": 515,
+        "endChar": 6
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5098d3_89f14934",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27b8ce9_367056f0",
       "range": {
         "startLine": 515,
         "startChar": 5,
@@ -1467,6 +2955,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae64042b_e09bb560",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e98b19_27f7088d",
+      "range": {
+        "startLine": 567,
+        "startChar": 6,
+        "endLine": 567,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33814a23_448649ff",
@@ -1480,6 +2992,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "rate \u003d\u003d 0",
+      "range": {
+        "startLine": 639,
+        "startChar": 6,
+        "endLine": 639,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5444b0b6_6bb03f3e",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33814a23_448649ff",
       "range": {
         "startLine": 639,
         "startChar": 6,
@@ -1513,6 +3049,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c78250_c046c237",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ae524b8_a463effa",
+      "range": {
+        "startLine": 642,
+        "startChar": 5,
+        "endLine": 642,
+        "endChar": 27
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a5875a_1ef9f267",
@@ -1526,6 +3086,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "ret \u003d\u003d 0",
+      "range": {
+        "startLine": 649,
+        "startChar": 6,
+        "endLine": 649,
+        "endChar": 9
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dffd223_123b221a",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a5875a_1ef9f267",
       "range": {
         "startLine": 649,
         "startChar": 6,
@@ -1559,6 +3143,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2ddbc7_475505f5",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f875a0_81be2ef7",
+      "range": {
+        "startLine": 683,
+        "startChar": 5,
+        "endLine": 683,
+        "endChar": 6
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6427725e_099ee862",
@@ -1572,6 +3180,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "cpub_suspended !\u003d 0",
+      "range": {
+        "startLine": 700,
+        "startChar": 5,
+        "endLine": 700,
+        "endChar": 19
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe66c4d5_5807e089",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6427725e_099ee862",
       "range": {
         "startLine": 700,
         "startChar": 5,
@@ -1605,6 +3237,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e787cd39_6e5befc1",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e85749d_6668f8f7",
+      "range": {
+        "startLine": 716,
+        "startChar": 6,
+        "endLine": 716,
+        "endChar": 28
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2271ee31_c7b83444",
@@ -1618,6 +3274,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "rate \u003d\u003d 0",
+      "range": {
+        "startLine": 762,
+        "startChar": 6,
+        "endLine": 762,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe41390_e210dfb4",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2271ee31_c7b83444",
       "range": {
         "startLine": 762,
         "startChar": 6,
@@ -1651,6 +3331,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9571796_2a5df1c2",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "559cd614_5e347622",
+      "range": {
+        "startLine": 808,
+        "startChar": 6,
+        "endLine": 808,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9abb79_970e9f99",
@@ -1664,6 +3368,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "mmio_read_32(CRU_BASE + CRU_CLKSEL_CON(165)) \u0026 0x100) !\u003d 0",
+      "range": {
+        "startLine": 823,
+        "startChar": 5,
+        "endLine": 823,
+        "endChar": 58
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611f7b1d_eb40f359",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9abb79_970e9f99",
       "range": {
         "startLine": 823,
         "startChar": 5,
@@ -1697,6 +3425,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d498aaf4_3f010bda",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c7ec005_40e23ebc",
+      "range": {
+        "startLine": 897,
+        "startChar": 6,
+        "endLine": 897,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b955780_448da86f",
@@ -1710,6 +3462,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "rate \u0026 OPP_LENGTH_LOW !\u003d 0",
+      "range": {
+        "startLine": 900,
+        "startChar": 5,
+        "endLine": 900,
+        "endChar": 26
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914b6361_844c7114",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b955780_448da86f",
       "range": {
         "startLine": 900,
         "startChar": 5,
@@ -1743,6 +3519,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5682470c_a38b9052",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8cc7324_c028ac04",
+      "range": {
+        "startLine": 907,
+        "startChar": 6,
+        "endLine": 907,
+        "endChar": 9
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfbe0c40_abff10fe",
@@ -1756,6 +3556,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "rate \u003d\u003d 0",
+      "range": {
+        "startLine": 1001,
+        "startChar": 6,
+        "endLine": 1001,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "899b6c3f_61a0bd8a",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfbe0c40_abff10fe",
       "range": {
         "startLine": 1001,
         "startChar": 6,
@@ -1789,6 +3613,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ab4ad3_fd5d21d0",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be0d683_533e090f",
+      "range": {
+        "startLine": 1004,
+        "startChar": 5,
+        "endLine": 1004,
+        "endChar": 26
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b737b50_7f0da1ee",
@@ -1802,6 +3650,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "ret \u003d\u003d 0",
+      "range": {
+        "startLine": 1011,
+        "startChar": 6,
+        "endLine": 1011,
+        "endChar": 9
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bcc38a2_abe7ee65",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b737b50_7f0da1ee",
       "range": {
         "startLine": 1011,
         "startChar": 6,
@@ -1835,6 +3707,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbcfc2f_a5069d57",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb6d2b8_93b3eb44",
+      "range": {
+        "startLine": 1031,
+        "startChar": 5,
+        "endLine": 1031,
+        "endChar": 45
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "425de78c_266e764e",
@@ -1848,6 +3744,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "(table !\u003d NULL) \u0026\u0026 (table-\u003eis_security \u003d\u003d 0)",
+      "range": {
+        "startLine": 1177,
+        "startChar": 5,
+        "endLine": 1177,
+        "endChar": 33
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e072cc_7d6ebe65",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "425de78c_266e764e",
       "range": {
         "startLine": 1177,
         "startChar": 5,
@@ -1881,6 +3801,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1ffa58_1bcb3d8a",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d20aa7e_48e2d2b0",
+      "range": {
+        "startLine": 1230,
+        "startChar": 5,
+        "endLine": 1230,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d806df2c_5dad5141",
@@ -1894,6 +3838,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "table !\u003d NULL",
+      "range": {
+        "startLine": 1246,
+        "startChar": 5,
+        "endLine": 1246,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad0eeeb_34b09886",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d806df2c_5dad5141",
       "range": {
         "startLine": 1246,
         "startChar": 5,
@@ -1927,6 +3895,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "198859e9_7143036e",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "626fcb68_c6b0f25f",
+      "range": {
+        "startLine": 1261,
+        "startChar": 5,
+        "endLine": 1261,
+        "endChar": 10
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db39215e_25065fee",
@@ -1940,6 +3932,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "enable !\u003d 0",
+      "range": {
+        "startLine": 1262,
+        "startChar": 6,
+        "endLine": 1262,
+        "endChar": 12
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4641421_a16eb0be",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db39215e_25065fee",
       "range": {
         "startLine": 1262,
         "startChar": 6,
@@ -1973,6 +3989,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60bbf2c_42f7fd2b",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea3d3a8_85027466",
+      "range": {
+        "startLine": 1325,
+        "startChar": 5,
+        "endLine": 1325,
+        "endChar": 23
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c91c386_9b47f99b",
@@ -1986,6 +4026,30 @@
       "writtenOn": "2025-02-18T21:27:37Z",
       "side": 1,
       "message": "table[i].volt_sel_thr \u003d\u003d 0",
+      "range": {
+        "startLine": 1342,
+        "startChar": 7,
+        "endLine": 1342,
+        "endChar": 28
+      },
+      "revId": "4715e2cba0450eede2ad03868222425ffe1b4103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46777f22_cff9e545",
+        "filename": "plat/rockchip/rk3576/scmi/rk3576_clk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1000177
+      },
+      "writtenOn": "2025-02-21T10:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c91c386_9b47f99b",
       "range": {
         "startLine": 1342,
         "startChar": 7,
