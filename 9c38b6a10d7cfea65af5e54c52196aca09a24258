@@ -16,6 +16,29 @@
       "message": "docs job passed, the failures are unrelated",
       "revId": "9c38b6a10d7cfea65af5e54c52196aca09a24258",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe33106_799721c4",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 3439,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-21T16:26:08Z",
+      "side": 1,
+      "message": "nit: it might be good to expand a bit on what exactly \"powerdown abandon\" means, I was not able to find any useful information about it when searching.",
+      "range": {
+        "startLine": 3439,
+        "startChar": 33,
+        "endLine": 3439,
+        "endChar": 50
+      },
+      "revId": "9c38b6a10d7cfea65af5e54c52196aca09a24258",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
