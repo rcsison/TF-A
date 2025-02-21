@@ -16,6 +16,23 @@
       "message": "at line 783 we have a whole section for cross referencing these things. Please put these there",
       "revId": "3168bacfdc30a311cf937718c38407ce697a78a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9453a09_839e5081",
+        "filename": "Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-21T15:05:39Z",
+      "side": 1,
+      "message": "I too agree with Boyan\u0027s comment. Several checks related to SVE/SME/FP functionality (and context management) are done later in lines 988 through 1050",
+      "revId": "3168bacfdc30a311cf937718c38407ce697a78a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
