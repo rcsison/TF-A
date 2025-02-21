@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56b6644_34c5b5d3",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-21T02:07:10Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "0d1fc43797dd6d6d1924dee9087c8271fc2e2c65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5017c9d_d4caac50",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-21T02:07:10Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what this is doing? Shifting by 32 or more when using a 32 bit value is kind of confusing.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "0d1fc43797dd6d6d1924dee9087c8271fc2e2c65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1c59f2_1ae287a3",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-21T02:07:10Z",
+      "side": 1,
+      "message": "Since this is only called once I don\u0027t know if this needs to be a separate function. The logic here is pretty simple and handling the case where there is no base address field would be easier to follow if it were in the calling code.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "0d1fc43797dd6d6d1924dee9087c8271fc2e2c65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a297d2d_901a71fa",
+        "filename": "tools/sptool/hob.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-21T02:07:10Z",
+      "side": 1,
+      "message": "nit: Something like this might be easier to read.\n\nif hob_size:\n    max_table_size \u003d hob_size\nelse:\n    max_table_size \u003d (1 \u003c\u003c PAGE_SIZE_SHIFT)",
+      "range": {
+        "startLine": 380,
+        "startChar": 4,
+        "endLine": 380,
+        "endChar": 81
+      },
+      "revId": "0d1fc43797dd6d6d1924dee9087c8271fc2e2c65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
