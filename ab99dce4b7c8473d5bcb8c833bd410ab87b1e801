@@ -16,6 +16,23 @@
       "message": "While U-Boot for Rockchip-based devices currently does NOT use a kernel DTB for itself (by default), AND we build U-Boot DTB without symbols, the DTB that U-Boot passes to TF-A currently fits in those 256KB, but any of the above assumptions may change so giving ourselves a little bit of wiggle room ahead of time is nice especially since we don\u0027t know how big the Device Tree for complex SoCs may become (looking at you RK3588 (still incomplete) and RK3688).",
       "revId": "ab99dce4b7c8473d5bcb8c833bd410ab87b1e801",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843dd35b_df99801b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000111
+      },
+      "writtenOn": "2025-02-21T22:37:31Z",
+      "side": 1,
+      "message": "This makes a lot of sense. Although right now not many boards hand a DT over to TF-A in the future this might come in very handy.",
+      "revId": "ab99dce4b7c8473d5bcb8c833bd410ab87b1e801",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
