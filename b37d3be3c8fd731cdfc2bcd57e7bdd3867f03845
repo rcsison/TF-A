@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb83db8_4a5b8e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-02-21T06:42:15Z",
+      "side": 1,
+      "message": "Fixed most MISRA C issues in the driver.\nTracking remaining issues here: https://gist.github.com/DhruvaG2000/9322e623f83d69f20dbffa182d1dc779\nFew are accepted deviations in TFA and optionally checked.\nFew may need to file deviations for this driver.",
+      "revId": "b37d3be3c8fd731cdfc2bcd57e7bdd3867f03845",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
