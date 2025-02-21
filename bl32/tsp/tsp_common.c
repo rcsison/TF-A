@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -64,6 +64,28 @@ smc_args_t *set_smc_args(uint64_t arg0,
 /*******************************************************************************
  * Setup function for TSP.
  ******************************************************************************/
+#if TRANSFER_LIST
+void tsp_setup(u_register_t arg0, u_register_t arg1, u_register_t arg2,
+	       u_register_t arg3)
+{
+	/* Enable early console if EARLY_CONSOLE flag is enabled */
+	plat_setup_early_console();
+
+	/* Perform early platform-specific setup. */
+	tsp_early_platform_setup(arg0, arg1, arg2, arg3);
+
+	/* Perform late platform-specific setup. */
+	tsp_plat_arch_setup();
+
+#if ENABLE_PAUTH
+	/*
+	 * Assert that the ARMv8.3-PAuth registers are present or an access
+	 * fault will be triggered when they are being saved or restored.
+	 */
+	assert(is_armv8_3_pauth_present());
+#endif /* ENABLE_PAUTH */
+}
+#else
 void tsp_setup(void)
 {
 	/* Enable early console if EARLY_CONSOLE flag is enabled */
@@ -83,6 +105,7 @@ void tsp_setup(void)
 	assert(is_armv8_3_pauth_present());
 #endif /* ENABLE_PAUTH */
 }
+#endif /* TRANSFER_LIST */
 
 /*******************************************************************************
  * This function performs any remaining bookkeeping in the test secure payload
