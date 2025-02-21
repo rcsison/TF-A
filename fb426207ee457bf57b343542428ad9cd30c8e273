@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5eb6150_cf3137f5",
+        "filename": "drivers/console/multi_console.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-02-21T04:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3514d2f6_fc91e8e0",
+      "revId": "fb426207ee457bf57b343542428ad9cd30c8e273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d4895bb_3b27a7df",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-20T22:54:43Z",
       "side": 1,
       "message": "ditto",
+      "revId": "fb426207ee457bf57b343542428ad9cd30c8e273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749f7df3_6a866f21",
+        "filename": "drivers/console/multi_console.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-02-21T04:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4895bb_3b27a7df",
       "revId": "fb426207ee457bf57b343542428ad9cd30c8e273",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
