@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6290ccca_bd9cf1f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2025-02-21T07:35:02Z",
+      "side": 1,
+      "message": "WARNING: Copyright is out of date in plat/amd/versal2/plat_psci_pm.c: \u0027 * Copyright (c) 2022, Xilinx, Inc. All rights reserved.\u0027\nWARNING: Copyright is out of date in plat/amd/versal2/pm_service/pm_client.c: \u0027 * Copyright (c) 2022, Xilinx, Inc. All rights reserved.\u0027\n\nThese warnings are expected. There is AMD copyright below them.",
+      "revId": "414cf08b76bcf7e8fdb841c3663716d151b133a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
