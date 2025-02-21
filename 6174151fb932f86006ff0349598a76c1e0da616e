@@ -16,6 +16,29 @@
       "message": "CI passed on top patch",
       "revId": "6174151fb932f86006ff0349598a76c1e0da616e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79244ac_21eedf88",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 14
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-21T19:13:44Z",
+      "side": 1,
+      "message": "reset",
+      "range": {
+        "startLine": 624,
+        "startChar": 16,
+        "endLine": 624,
+        "endChar": 22
+      },
+      "revId": "6174151fb932f86006ff0349598a76c1e0da616e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
