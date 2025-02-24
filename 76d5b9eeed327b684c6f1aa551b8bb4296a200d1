@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae395542_433f2683",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-02-24T11:44:40Z",
+      "side": 1,
+      "message": "Can we highlight this portion as part of commit message ?\nBecause we are removing ZCR_EL3 from per_world context. So stating/emphasizing this in the main commit header would be good.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "76d5b9eeed327b684c6f1aa551b8bb4296a200d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "145676d4_9b73233e",
@@ -49,6 +72,46 @@
       "side": 1,
       "message": "Sure Manish. I will take a look.",
       "parentUuid": "8dbdef10_49536840",
+      "revId": "76d5b9eeed327b684c6f1aa551b8bb4296a200d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf206089_b9865285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-02-24T11:44:40Z",
+      "side": 1,
+      "message": "Overall LGTM.\nSome generic comments.\n\nAlso kindly test these changes on the tf-a-main or explicitly on l3 tests, which include ras and other test_configs which aren\u0027t covered in CI+2.",
+      "revId": "76d5b9eeed327b684c6f1aa551b8bb4296a200d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217aee77_bd5fd695",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-02-24T11:44:40Z",
+      "side": 1,
+      "message": "Personally I believe, cm_manage_extensions_el3() api should stick to its old style without having an arg.\nBecause the original purpose of that func was to be invoked for CPUs once during boot phase.\nSo mentioning cpu_index will somewhat mislead/confuse readers as whether we run am_init_el3 for specific cpus alone.\n\nBut looking at your amu refactoring patch, I think in order to reduce plat_core_pos api invocation you are doing this.\n\nI might be wrong, just wanted to convey my thoughts. Feel free to overide and make changes here.\n* I think amu_init_el3( plat_core_pos() ) might be one option so that we wont tweak the cm_manage_extensions_el3( )\n* In case option 1 is not feasible, then add a bit of comment on the input arguement as why  we need it only for amu and not for other features inside this func (cm_manage_extensions_el3() ). \n\nCheers!",
+      "range": {
+        "startLine": 664,
+        "startChar": 43,
+        "endLine": 664,
+        "endChar": 50
+      },
       "revId": "76d5b9eeed327b684c6f1aa551b8bb4296a200d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
