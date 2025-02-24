@@ -16,6 +16,52 @@
       "message": "Change is superficial",
       "revId": "5a871a8b003f8b5ab4325a87b4f695404af21523",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6efde872_8ae3cb9a",
+        "filename": "plat/common/plat_psci_common.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-24T16:59:44Z",
+      "side": 1,
+      "message": "typo: capture",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 40
+      },
+      "revId": "5a871a8b003f8b5ab4325a87b4f695404af21523",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd25767d_a7dbc222",
+        "filename": "plat/common/plat_psci_common.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-02-24T16:59:44Z",
+      "side": 1,
+      "message": "nit: Could we swap this order for readability? For one, the negated preprocessor directive is a little confusing. Might make more sense to have the default case (i.e., `#ifdef HW_ASSISTED_COHERENCY`) before the non-standard case.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "5a871a8b003f8b5ab4325a87b4f695404af21523",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
