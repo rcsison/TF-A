@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d5e917a_f78bd165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-02-24T19:01:37Z",
+      "side": 1,
+      "message": "Which case do you think we are missing? On our platform, this change works well. Cannot speak for FVP, though. It will help our platform and SW development efforts if we introduce these two checks I propose in this patch. It reduces a lot of development and testing time.",
+      "parentUuid": "b1e9c777_5b671aee",
+      "revId": "ddb199958b2643008bfe73a1baed01a878061776",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cfad0b3_1e08e51f",
         "filename": "bl31/aarch64/bl31_entrypoint.S",
         "patchSetId": 1
