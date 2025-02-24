@@ -282,8 +282,13 @@
  *
  * _wa clobbers: x0-x8 (PCS compliant)
  */
-.macro workaround_reset_start _cpu:req, _cve:req, _id:req, _chosen:req
-	add_erratum_entry \_cpu, \_cve, \_id, \_chosen
+.macro workaround_reset_start _cpu:req, _cve:req, _id:req, _chosen:req, _split_wa
+
+	.ifnb \_split_wa
+		add_erratum_entry \_cpu, \_cve, \_id, (\_chosen << 1 | \_chosen)
+	.else
+		add_erratum_entry \_cpu, \_cve, \_id, \_chosen
+	.endif
 
 	.if \_chosen
 		/* put errata directly into the reset function */
