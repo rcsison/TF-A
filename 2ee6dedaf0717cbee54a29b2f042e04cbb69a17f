@@ -16,6 +16,23 @@
       "message": "Have added suggested changes to get this working for RSA, but ECDSA needs some rework to work for ROMLIB enabled for psa crypto and legacy. Will want to add those configs to CI as well.",
       "revId": "2ee6dedaf0717cbee54a29b2f042e04cbb69a17f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11a1927_45f72949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-24T08:22:20Z",
+      "side": 1,
+      "message": "There are a few failures that you need to look into.",
+      "revId": "2ee6dedaf0717cbee54a29b2f042e04cbb69a17f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
