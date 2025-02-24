@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4a2cb5_8d57232b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-24T16:09:43Z",
+      "side": 1,
+      "message": "This is compiled unconditionally on Agilex5 platform:\nhttps://ci.trustedfirmware.org/job/tf-a-builder/4996165/",
+      "parentUuid": "97af2ace_f3746150",
+      "revId": "67c34ce63de55fd0c031fafd5abb26c308608421",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0543bf_6828b711",
