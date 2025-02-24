@@ -1,0 +1,12 @@
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Review+1: Heiko Stübner <heiko@sntech.de>
+Maintainer-Review+1: Manish Pandey <manish.pandey2@arm.com>
+Code-Owner-Review+1: Heiko Stübner <heiko@sntech.de>
+Allow-CI+1: Manish Pandey <manish.pandey2@arm.com>
+Code-Review+1: Quentin Schulz <quentin.schulz@theobroma-systems.com>
+Submitted-by: Yann Gautier <yann.gautier@st.com>
+Submitted-at: Mon, 24 Feb 2025 09:18:49 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34997
+Comments-Total: 9
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
