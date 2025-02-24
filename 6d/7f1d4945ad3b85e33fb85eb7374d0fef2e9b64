@@ -1,0 +1,12 @@
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Review+1: Heiko Stübner <heiko@sntech.de>
+Allow-CI+1: Jens Wiklander <jens.wiklander@linaro.org>
+Code-Owner-Review+1: Heiko Stübner <heiko@sntech.de>
+Code-Review+1: Julius Werner <jwerner@chromium.org>
+Submitted-by: Yann Gautier <yann.gautier@st.com>
+Submitted-at: Mon, 24 Feb 2025 09:18:28 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35415
+Comments-Total: 6
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
