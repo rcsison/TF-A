@@ -285,7 +285,7 @@
 .macro workaround_reset_start _cpu:req, _cve:req, _id:req, _chosen:req
 	add_erratum_entry \_cpu, \_cve, \_id, \_chosen
 
-	.if \_chosen
+	.if (\_chosen & BIT(0))
 		/* put errata directly into the reset function */
 		.pushsection .text.asm.\_cpu\()_reset_func, "ax"
 	.else
