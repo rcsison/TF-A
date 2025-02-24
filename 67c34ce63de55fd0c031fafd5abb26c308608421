@@ -86,6 +86,24 @@
       "message": "this one should go after platform_def.h",
       "revId": "67c34ce63de55fd0c031fafd5abb26c308608421",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919beef9_be9f08f5",
+        "filename": "plat/intel/soc/common/socfpga_dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-02-24T14:51:20Z",
+      "side": 1,
+      "message": "Updated with patch set 2.",
+      "parentUuid": "ed0543bf_6828b711",
+      "revId": "67c34ce63de55fd0c031fafd5abb26c308608421",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
