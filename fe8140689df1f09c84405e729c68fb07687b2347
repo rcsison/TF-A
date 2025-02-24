@@ -16,6 +16,23 @@
       "message": "full daily passed with this: https://ci.trustedfirmware.org/job/tf-a-main/1558/",
       "revId": "fe8140689df1f09c84405e729c68fb07687b2347",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ba3c21_0960d3f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-24T09:27:35Z",
+      "side": 1,
+      "message": "@Chris Please re-apply your vote. Thanks!",
+      "revId": "fe8140689df1f09c84405e729c68fb07687b2347",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
