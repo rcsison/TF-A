@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25daa94_de4c49ed",
+        "filename": "bl31/aarch64/ea_delegate.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-24T23:36:21Z",
+      "side": 1,
+      "message": "nit: a few comment lines over 80 chars",
+      "range": {
+        "startLine": 250,
+        "startChar": 73,
+        "endLine": 250,
+        "endChar": 74
+      },
+      "revId": "35c078e80cb59bcfcdca98b61cf3a02ff5d3bc6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
