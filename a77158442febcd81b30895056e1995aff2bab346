@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fda29dc1_c6982122",
+        "filename": "include/lib/libc/string.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-24T09:33:29Z",
+      "side": 1,
+      "message": "would something like this not work: https://developer.arm.com/documentation/109443/6-22-1LTS/armclang-Reference/armclang-inline-assembler/Forcing-inline-assembly-operands-into-specific-registers?lang\u003den? Presumably, the compiler will then figure out what needs moving and maybe save on a mov or two.\n\nAlso, I still don\u0027t think the constraints are correct. For a start, why not put all 3 instructions in the same assembly block? The arm arm tells us to not split them up, and doing that makes the constraints we need to tell the compiler simpler. And I still don\u0027t think the constraints are correct - some of these registers will be written to and I think we need to also say these are addresses. Please check the instruction documentation for specifics.",
+      "parentUuid": "993c246b_a93234b4",
+      "revId": "a77158442febcd81b30895056e1995aff2bab346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b76a9d50_2956e8ce",
         "filename": "include/lib/libc/string.h",
         "patchSetId": 12
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "No this is how it is generated in assembly. This is objdump of memset_mops\n\n 4005b28:       aa0003e3        mov     x3, x0                                  \n 4005b2c:       19c10443        setp    [x3]!, x2!, x1                          \n 4005b30:       19c14443        setm    [x3]!, x2!, x1                          \n 4005b34:       19c18443        sete    [x3]!, x2!, x1                          \n 4005b38:       d65f03c0        ret",
       "parentUuid": "2b530773_0571462c",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "a77158442febcd81b30895056e1995aff2bab346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28d306f_ef4899d4",
+        "filename": "lib/libc/aarch64/memset.S",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-24T09:33:29Z",
+      "side": 1,
+      "message": "right, I hadn\u0027t spotted the generic variant, apologies",
+      "parentUuid": "ceae8bbc_f9fd8d67",
       "range": {
         "startLine": 13,
         "startChar": 23,
