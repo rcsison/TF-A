@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7560bc_9439e2ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-24T09:36:09Z",
+      "side": 1,
+      "message": "I\u0027m just curious - could you remind me which model version this issue was fixed in?",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "0d6d157d75e2805a8424ab23935497c7e783b395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
