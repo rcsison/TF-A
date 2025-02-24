@@ -26,6 +26,11 @@
 #define EM_INVALID_PARAMETERS		(-2)
 #define EM_UNKNOWN_ERRATUM		(-3)
 
+
+/* chosen bitfield entries */
+#define WA_ENABLED_MASK			BIT(0)
+#define SPLIT_WA_MASK			BIT(1)
+
 #if ERRATA_ABI_SUPPORT
 bool is_errata_fid(uint32_t smc_fid);
 #else

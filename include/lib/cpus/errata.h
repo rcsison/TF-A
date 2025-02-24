@@ -42,6 +42,10 @@ struct erratum_entry {
 	uint32_t id;
 	/* Denote CVEs with their year or errata with 0 */
 	uint16_t cve;
+	/* A bit field who's bit 0 determines if erratum is enabled in build.
+	 * Bit 1 denotes if this erratum is a split workaround ie. workaround
+	 * implemented in EL3 and lower EL.
+	 */
 	uint8_t chosen;
 	uint8_t _alignment;
 } __packed;
@@ -95,5 +99,11 @@ bool errata_ich_vmcr_el2_applies(void);
 
 /* Macro to get CPU revision code for checking errata version compatibility. */
 #define CPU_REV(r, p)		((r << 4) | p)
+
+/*
+ * Errata with split workaround should have the second bit of chosen field
+ * set to 1.
+ */
+#define SPLIT_WA(wa)           wa | (ULL(1)<<1)
 
 #endif /* ERRATA_H */
