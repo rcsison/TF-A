@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "369b6a82_80a2bea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-24T22:15:13Z",
+      "side": 1,
+      "message": "Failure in L2 test did not seem related to this patch, rebasing and trying again...",
+      "revId": "ff285655f27d43b3671bf02e5a0f6059b01af13d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
