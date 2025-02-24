@@ -93,6 +93,30 @@
       },
       "revId": "b0c66e6798729194eb5fcaf7b31ae0ba9a021ceb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f144dc7_59dfc704",
+        "filename": "plat/arm/board/fvp/jmptbl_mbedtls_psa.i",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-24T08:19:56Z",
+      "side": 1,
+      "message": "Okay, let\u0027s consider this as a separate change. Let\u0027s move forward with this for now. Thanks!",
+      "parentUuid": "60a3574c_92a13fa7",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "b0c66e6798729194eb5fcaf7b31ae0ba9a021ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
