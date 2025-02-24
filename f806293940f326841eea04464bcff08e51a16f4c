@@ -33,6 +33,24 @@
       "message": "Have you verified the issue after updating the bootloader from the latest L4T release package for your board? The bootloader has the corresponding change AFAIR, this TF-A change wont be necessary.",
       "revId": "f806293940f326841eea04464bcff08e51a16f4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe5cb1a_e11ce6f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000202
+      },
+      "writtenOn": "2025-02-24T17:22:49Z",
+      "side": 1,
+      "message": "I\u0027m using prebuilts from L4T r32.7.6 for my t186 devices, the latest available to the public. Per a lkml comment, the Nvidia mainline kernel regression testing setup is using prebuilts from r35 for t186, which is not available to the public as support for t186 was dropped in r34. Not sure if that affects internal testing versus what I\u0027m seeing. Then I\u0027m using source built atf and cboot, latter also being based on r32 source releases. With that setup, I see mmu faults on atf v2.6 and v2.12. With this revert, I do not see the faults. I\u0027ve also tested with prebuilt cboot from r32.7.6 to verify my source changes were not causing problems, and saw no difference. Related, I do not see this issue on t194 using an r35 baseline, but I\u0027m not sure if edk2 is handling that.",
+      "parentUuid": "e6263c94_2fe2f892",
+      "revId": "f806293940f326841eea04464bcff08e51a16f4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
