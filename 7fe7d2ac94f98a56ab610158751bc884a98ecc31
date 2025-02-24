@@ -274,6 +274,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a88b306_72842858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-02-24T14:13:28Z",
+      "side": 1,
+      "message": "I have already mentioned the reason why it should not be done above:\n\n\"BRBE invalidate will nuke all the BRBE entries which is not what we want. The NS BRBE records need to be preserved.\"\n\nThe reliance on RMM for saving and restoring the BRBE records is not really something new. This is already the case for most of the features (FPU, SVE, SME, PMU ... .) and this is the underlying assumption for context mgmt design in EL3.",
+      "parentUuid": "d6f91888_801016a0",
+      "revId": "7fe7d2ac94f98a56ab610158751bc884a98ecc31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f214ccd2_714bfd96",
