@@ -70,6 +70,24 @@
       "parentUuid": "c0b86048_382d3d03",
       "revId": "8c2b94bb8fc11c75ea5f1eb74bc2fb88c206acb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6301e7_ce7228df",
+        "filename": "include/drivers/console.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-24T14:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18688be1_753ccf8d",
+      "revId": "8c2b94bb8fc11c75ea5f1eb74bc2fb88c206acb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
