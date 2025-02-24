@@ -33,6 +33,24 @@
       "message": "There are a few failures that you need to look into.",
       "revId": "2ee6dedaf0717cbee54a29b2f042e04cbb69a17f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b74b99_22e4e0df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-02-24T18:23:05Z",
+      "side": 1,
+      "message": "Rebased and rerunning - not thinking they are valid failures for the patch",
+      "parentUuid": "d11a1927_45f72949",
+      "revId": "2ee6dedaf0717cbee54a29b2f042e04cbb69a17f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
