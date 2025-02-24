@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "956517ac_426b61ab",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-24T15:52:01Z",
+      "side": 1,
+      "message": "ERRATA_X4_2726228 is not related to trbe corruption so I don\u0027t think this name change would be appropriate.",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 39
+      },
+      "revId": "6da0a886cba88e72b1f2578c304685f1c19d6269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "037f77b8_bc1a8360",
         "filename": "include/lib/cpus/errata.h",
         "patchSetId": 2
@@ -42,6 +65,29 @@
         "startChar": 0,
         "endLine": 70,
         "endChar": 6
+      },
+      "revId": "6da0a886cba88e72b1f2578c304685f1c19d6269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483ebe9d_46ecf0ba",
+        "filename": "lib/cpus/aarch64/cortex_a510.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-24T15:52:01Z",
+      "side": 1,
+      "message": "There\u0027s a patch by Boyan (https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34780). It changes how this macro behaves so be on the lookout for it\u0027s status and if it get\u0027s merged before this patch you might have to change this.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
       },
       "revId": "6da0a886cba88e72b1f2578c304685f1c19d6269",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
