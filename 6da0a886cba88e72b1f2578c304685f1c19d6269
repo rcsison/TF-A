@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8650951c_3f953288",
+        "filename": "include/lib/cpus/aarch64/cortex_a510.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-24T19:29:24Z",
+      "side": 1,
+      "message": "We can remove this, but it creates an (unlikely) combination of flags that could break the build. I agree it would be a rare situation.",
+      "parentUuid": "60695997_fc61a7ab",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "6da0a886cba88e72b1f2578c304685f1c19d6269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "956517ac_426b61ab",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "331d8573_480e08df",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-24T19:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956517ac_426b61ab",
+      "range": {
+        "startLine": 69,
+        "startChar": 22,
+        "endLine": 69,
+        "endChar": 39
+      },
+      "revId": "6da0a886cba88e72b1f2578c304685f1c19d6269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037f77b8_bc1a8360",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-21T22:48:25Z",
       "side": 1,
       "message": "nit: maybe we could get rid of #if stuff similar to `errata_ich_vmcr_el2_applies` ?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "6da0a886cba88e72b1f2578c304685f1c19d6269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1efc61c_009d838e",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-24T19:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037f77b8_bc1a8360",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -116,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39657d6d_8aa9a55d",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-24T19:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc110f0_a64cad09",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "6da0a886cba88e72b1f2578c304685f1c19d6269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bfb1bef_1569dd52",
@@ -129,6 +225,30 @@
       "writtenOn": "2025-02-21T22:50:36Z",
       "side": 1,
       "message": "nit: maybe we could change `check_if_trbe_corruption_affected_core` to return bool and just do `if (check_if_trbe_corruption_affected_core()` similar to other funcs in erratta common ?",
+      "range": {
+        "startLine": 1647,
+        "startChar": 49,
+        "endLine": 1647,
+        "endChar": 63
+      },
+      "revId": "6da0a886cba88e72b1f2578c304685f1c19d6269",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbc35c9_30754e52",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-02-24T19:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bfb1bef_1569dd52",
       "range": {
         "startLine": 1647,
         "startChar": 49,
