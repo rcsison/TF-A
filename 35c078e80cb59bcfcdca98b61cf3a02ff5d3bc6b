@@ -39,6 +39,63 @@
       },
       "revId": "35c078e80cb59bcfcdca98b61cf3a02ff5d3bc6b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f149df0_6820fac1",
+        "filename": "bl31/aarch64/ea_delegate.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-25T10:09:15Z",
+      "side": 1,
+      "message": "We\u0027re trying to catch a doublefault within a doublefault right? Couldn\u0027t we colloquially call this a triple fault to make it simpler to reason with?",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 27
+      },
+      "revId": "35c078e80cb59bcfcdca98b61cf3a02ff5d3bc6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837dcacf_580836be",
+        "filename": "bl31/aarch64/ea_delegate.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-25T10:09:15Z",
+      "side": 1,
+      "message": "shouldn\u0027t this happen as close to line 257 as possible? Otherwise there\u0027s a (very) small window where we might not spot this",
+      "revId": "35c078e80cb59bcfcdca98b61cf3a02ff5d3bc6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae8f818_9171d2e1",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-25T10:09:15Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we can\u0027t use this. Do we need both?",
+      "revId": "35c078e80cb59bcfcdca98b61cf3a02ff5d3bc6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
