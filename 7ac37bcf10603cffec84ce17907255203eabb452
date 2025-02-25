@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f227f2f6_cc9ebe94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-25T19:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59f49055_4aca3eff",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "7ac37bcf10603cffec84ce17907255203eabb452",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8737aba3_ef37e85b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-25T19:43:05Z",
       "side": 1,
       "message": "btw, do we need a test in TFTF to check this?",
+      "revId": "7ac37bcf10603cffec84ce17907255203eabb452",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303fe27c_65ef6b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-25T19:51:57Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "8737aba3_ef37e85b",
       "revId": "7ac37bcf10603cffec84ce17907255203eabb452",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2025-02-25T19:43:05Z",
       "side": 1,
       "message": "nit - use BIT(0)",
+      "range": {
+        "startLine": 288,
+        "startChar": 17,
+        "endLine": 288,
+        "endChar": 18
+      },
+      "revId": "7ac37bcf10603cffec84ce17907255203eabb452",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba2545b_fd648fd9",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-25T19:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc3d0b2_509306df",
       "range": {
         "startLine": 288,
         "startChar": 17,
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09481e50_f2d580d1",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-25T19:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a18bfa9a_d96173ed",
+      "range": {
+        "startLine": 107,
+        "startChar": 36,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "7ac37bcf10603cffec84ce17907255203eabb452",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ae7589_b8d717c0",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-02-25T18:20:02Z",
       "side": 1,
       "message": "nit: structured",
+      "range": {
+        "startLine": 201,
+        "startChar": 26,
+        "endLine": 201,
+        "endChar": 36
+      },
+      "revId": "7ac37bcf10603cffec84ce17907255203eabb452",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d2dbab_362cac6b",
+        "filename": "services/std_svc/errata_abi/errata_abi_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-25T19:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ae7589_b8d717c0",
       "range": {
         "startLine": 201,
         "startChar": 26,
