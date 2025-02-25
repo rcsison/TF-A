@@ -1,0 +1,290 @@
+/*
+ * Copyright (c) 2025, MediaTek Inc. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+#include <stdbool.h>
+
+#include <common/debug.h>
+#include <drivers/delay_timer.h>
+#include <lib/mmio.h>
+#include <lib/spinlock.h>
+#include <mtk_mmap_pool.h>
+
+#include "pmic_wrap_v3.h"
+#include "pmic_wrap_init.h"
+
+static spinlock_t wrp_lock;
+
+static inline uint32_t wait_for_fsm_idle(uint32_t x)
+{
+	return GET_SWINF_FSM(x) != WACS_FSM_IDLE;
+}
+
+static inline uint32_t wait_for_fsm_vldclr(uint32_t x)
+{
+	return GET_SWINF_FSM(x) != WACS_FSM_WFVLDCLR;
+}
+
+static inline int32_t wait_for_state_idle(loop_condition_fp fp,
+	uint32_t timeout_us, uintptr_t wacs_register,
+	uintptr_t wacs_vldclr_register, uint32_t *read_reg,
+	uint32_t pmifid)
+{
+	int time_count = 0;
+	uint32_t reg_rdata;
+
+	time_count = timeout_us / PWRAP_POLL_STEP_US;
+
+	if (time_count == 0)
+		time_count = 1;
+
+	do {
+		if (time_count <= 0) {
+			ERROR("[PWRAP] state_idle timeout\n");
+			return -E_PWR_WAIT_IDLE_TIMEOUT;
+		}
+		udelay(PWRAP_POLL_STEP_US);
+		time_count -= 1;
+		reg_rdata = mmio_read_32(wacs_register);
+		if (GET_SWINF_INIT_DONE(reg_rdata) != WACS_INIT_DONE) {
+			ERROR("[PWRAP] init isn't finished\n");
+			return -E_PWR_NOT_INIT_DONE;
+		}
+		switch (GET_SWINF_FSM(reg_rdata)) {
+		case WACS_FSM_WFVLDCLR:
+			mmio_write_32(wacs_vldclr_register, 1);
+			break;
+		case WACS_FSM_WFDLE:
+			break;
+		case WACS_FSM_REQ:
+			break;
+		default:
+			break;
+		}
+	} while (fp(reg_rdata));
+
+	if (read_reg)
+		*read_reg = reg_rdata;
+
+	return 0;
+}
+
+static inline int32_t wait_for_state_ready(loop_condition_fp fp,
+	uint32_t timeout_us, uintptr_t wacs_register,
+	uint32_t *read_reg, uint32_t pmifid)
+{
+	int time_count = 0;
+	uint32_t reg_rdata;
+
+	time_count = timeout_us / PWRAP_POLL_STEP_US;
+
+	if (time_count == 0)
+		time_count = 1;
+
+	do {
+		if (time_count <= 0) {
+			ERROR("[PWRAP] state_idle timeout\n");
+			return -E_PWR_WAIT_IDLE_TIMEOUT;
+		}
+		udelay(PWRAP_POLL_STEP_US);
+		time_count -= 1;
+		reg_rdata = mmio_read_32(wacs_register);
+		if (GET_SWINF_INIT_DONE(reg_rdata) != WACS_INIT_DONE) {
+			ERROR("[PWRAP] init isn't finished\n");
+			return -E_PWR_NOT_INIT_DONE;
+		}
+	} while (fp(reg_rdata));
+
+	if (read_reg)
+		*read_reg = reg_rdata;
+
+	return 0;
+}
+
+
+static int32_t pwrap_swinf_acc(uint32_t swinf_no, uint32_t cmd,
+	uint32_t write, uint32_t pmifid, uint32_t slvid, uint32_t addr, uint32_t bytecnt,
+	uint32_t wdata, uint32_t *rdata)
+{
+	uint32_t reg_rdata = 0x0;
+	int32_t ret = 0x0;
+
+	/* Check argument validation */
+	if ((swinf_no & ~(0x3)) != 0)
+		return -E_PWR_INVALID_SWINF;
+	if ((cmd & ~(0x3)) != 0)
+		return -E_PWR_INVALID_CMD;
+	if ((write & ~(0x1)) != 0)
+		return -E_PWR_INVALID_RW;
+	if ((pmifid & ~(0x1)) != 0)
+		return -E_PWR_INVALID_PMIFID;
+	if ((slvid & ~(0xf)) != 0)
+		return -E_PWR_INVALID_SLVID;
+	if ((addr & ~(0xffff)) != 0)
+		return -E_PWR_INVALID_ADDR;
+	if ((bytecnt & ~(0x1)) != 0)
+		return -E_PWR_INVALID_BYTECNT;
+	if ((wdata & ~(0xffff)) != 0)
+		return -E_PWR_INVALID_WDAT;
+
+	spin_lock(&wrp_lock);
+	/* Check whether INIT_DONE is set */
+	if (pmifid == 0)
+		reg_rdata = mmio_read_32(PMIF_SPI_PMIF_SWINF_0_STA + 0x40 * swinf_no);
+
+	if (GET_SWINF_INIT_DONE(reg_rdata) != 0x1) {
+		ERROR("[PWRAP] init not finish\n");
+		ret = -E_PWR_NOT_INIT_DONE;
+		goto end;
+	}
+
+	/* Wait for Software Interface FSM state to be IDLE */
+	ret = wait_for_state_idle(wait_for_fsm_idle, TIMEOUT_WAIT_IDLE,
+			(uint32_t)(PMIF_SPI_PMIF_SWINF_0_STA + 0x40 * swinf_no),
+			(uint32_t)(PMIF_SPI_PMIF_SWINF_0_VLD_CLR + 0x40 * swinf_no), 0, pmifid);
+	if (ret != 0) {
+		ERROR("[PWRAP] fsm_idle fail\n");
+		goto end;
+	}
+
+	/* Set the write data */
+	if (write == 1) {
+		if (pmifid == 0)
+			mmio_write_32(PMIF_SPI_PMIF_SWINF_0_WDATA_31_0 + 0x40 * swinf_no, wdata);
+	}
+
+	/* Send the command */
+	if (pmifid == 0)
+		mmio_write_32(PMIF_SPI_PMIF_SWINF_0_ACC + 0x40 * swinf_no,
+			  (cmd << 30) | (write << 29) | (slvid << 24) | (bytecnt << 16) | addr);
+
+	if (write == 0) {
+		if (rdata == NULL) {
+			ERROR("[PWRAP] rdata null\n");
+			ret = -E_PWR_INVALID_ARG;
+			goto end;
+		}
+
+		/* Wait for Software Interface FSM to be WFVLDCLR */
+		/* read the data and clear the valid flag         */
+		ret = wait_for_state_ready(wait_for_fsm_vldclr, TIMEOUT_READ,
+					PMIF_SPI_PMIF_SWINF_0_STA + 0x40 * swinf_no,
+					&reg_rdata, pmifid);
+		if (ret != 0) {
+			ERROR("[PWRAP] fsm_vldclr fail\n");
+			goto end;
+		}
+
+		if (pmifid == 0) {
+			*rdata = mmio_read_32(PMIF_SPI_PMIF_SWINF_0_RDATA_31_0 + 0x40 * swinf_no);
+			mmio_write_32(PMIF_SPI_PMIF_SWINF_0_VLD_CLR + 0x40 * swinf_no, 0x1);
+		}
+	}
+
+end:
+	spin_unlock(&wrp_lock);
+	if (ret < 0)
+		ERROR("%s fail, ret=%d\n", __func__, ret);
+	return ret;
+}
+
+/* external API for pmic_wrap user */
+
+int32_t pwrap_read(uint32_t adr, uint32_t *rdata)
+{
+	return pwrap_swinf_acc(PMIF_SPI_SWINF_NO, DEFAULT_CMD, 0, PMIF_SPI_PMIFID,
+		DEFAULT_SLVID, adr, DEFAULT_BYTECNT, 0x0, rdata);
+}
+
+int32_t pwrap_write(uint32_t adr, uint32_t wdata)
+{
+	return pwrap_swinf_acc(PMIF_SPI_SWINF_NO, DEFAULT_CMD, 1, PMIF_SPI_PMIFID,
+		DEFAULT_SLVID, adr, DEFAULT_BYTECNT, wdata, 0x0);
+}
+
+int32_t pwrap_read_field(uint32_t reg, uint32_t *val, uint32_t mask, uint32_t shift)
+{
+	uint32_t rdata;
+	int32_t ret;
+
+	if (!val)
+		return -E_PWR_INVALID_ARG;
+	ret = pwrap_read(reg, &rdata);
+	if (ret == 0x0)
+		*val = (rdata >> shift) & mask;
+
+	return ret;
+}
+
+int32_t pwrap_write_field(uint32_t reg, uint32_t val, uint32_t mask, uint32_t shift)
+{
+	uint32_t data;
+	int32_t ret;
+
+	ret = pwrap_read(reg, &data);
+	if (ret != 0)
+		return ret;
+
+	data = data & ~(mask << shift);
+	data |= (val << shift);
+	ret = pwrap_write(reg, data);
+
+	return ret;
+}
+
+#if PWRAP_DEBUG
+int32_t pwrap_read_test(void)
+{
+	uint32_t rdata = 0;
+	int32_t ret;
+
+	ret = pwrap_read(DEW_READ_TEST, &rdata);
+	if (rdata != DEFAULT_VALUE_READ_TEST) {
+		ERROR("[PWRAP] Read fail,rdata=0x%x,exp=0x5aa5,ret=0x%x\n", rdata, ret);
+		return -E_PWR_READ_TEST_FAIL;
+	}
+	INFO("[PWRAP] Read Test pass,ret=%x\n", ret);
+	return 0;
+}
+
+int32_t pwrap_write_test(void)
+{
+	uint32_t rdata = 0;
+	int32_t ret;
+	int32_t ret1;
+
+	ret = pwrap_write(DEW_WRITE_TEST, PWRAP_WRITE_TEST_VALUE);
+	ret1 = pwrap_read(DEW_WRITE_TEST, &rdata);
+	if ((rdata != PWRAP_WRITE_TEST_VALUE) || (ret != 0) || (ret1 != 0)) {
+		ERROR("[PWRAP] Write fail,rdata=0x%x,exp=0xa55a,ret=0x%x,ret1=0x%x\n",
+			rdata, ret, ret1);
+		return -E_PWR_WRITE_TEST_FAIL;
+	}
+	INFO("[PWRAP] Write Test pass\n");
+	return 0;
+}
+
+int32_t pmic_wrap_test(void)
+{
+	int32_t ret;
+
+	INFO("[PWRAP] Read/Write Test start\n");
+
+	ret = pwrap_read_test();
+	if (ret != 0) {
+		ERROR("[PWRAP] Read Test fail, ret %d\n", ret);
+		return ret;
+	}
+
+	ret = pwrap_write_test();
+	if (ret != 0) {
+		ERROR("[PWRAP] Write Test fail, ret %d\n", ret);
+		return ret;
+	}
+	INFO("[PWRAP] Read/Write Test done\n");
+
+	return 0;
+}
+#endif
