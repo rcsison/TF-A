@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68587e0_43a83405",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-25T22:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58961b4b_9a0d2408",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "de6d363e696c8d8a53712f416fc6a2e8ec8fea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19b0b706_03f0a5e6",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-25T17:46:17Z",
       "side": 1,
       "message": "could this be dropped.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "de6d363e696c8d8a53712f416fc6a2e8ec8fea5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a21f231_6d67754f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000619
+      },
+      "writtenOn": "2025-02-25T22:37:10Z",
+      "side": 1,
+      "message": "Squashed this change into https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35385 \n\nLimited change to fvp only. Please reopen if you see benefit that adding to TC would have.",
+      "parentUuid": "19b0b706_03f0a5e6",
       "range": {
         "startLine": 11,
         "startChar": 0,
