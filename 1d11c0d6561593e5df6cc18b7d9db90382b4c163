@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72cf207_215e8bf3",
+        "filename": "lib/transfer_list/transfer_list.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-02-25T14:23:18Z",
+      "side": 1,
+      "message": "If we change all above to VERBOSE, why we keep this?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 46
+      },
+      "revId": "1d11c0d6561593e5df6cc18b7d9db90382b4c163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
