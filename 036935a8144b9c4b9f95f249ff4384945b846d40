@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa023cc8_47181f41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-25T20:51:55Z",
+      "side": 1,
+      "message": "V+1 based on https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l1/8857/\nWe see the l1 job been run and based on patch https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/35514\ncoverity run is run.",
+      "revId": "036935a8144b9c4b9f95f249ff4384945b846d40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
