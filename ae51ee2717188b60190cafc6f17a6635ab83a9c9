@@ -22,6 +22,30 @@
       },
       "revId": "ae51ee2717188b60190cafc6f17a6635ab83a9c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa08f257_b9248391",
+        "filename": "plat/st/stm32mp2/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-26T21:58:43Z",
+      "side": 1,
+      "message": "Yes I can change that. I\u0027ll push a new version.",
+      "parentUuid": "d6a22aac_3c01ff71",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "ae51ee2717188b60190cafc6f17a6635ab83a9c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
