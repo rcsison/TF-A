@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "886e49ba_a0299e5f",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-26T17:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87cd84c2_b65073a1",
+      "range": {
+        "startLine": 288,
+        "startChar": 15,
+        "endLine": 288,
+        "endChar": 24
+      },
+      "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f53c4a6_62fc865e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-26T07:50:11Z",
       "side": 1,
       "message": "this belongs in errata.h",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e3cff8_682708ff",
+        "filename": "include/services/errata_abi_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-26T17:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f53c4a6_62fc865e",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9efaa7c_790cdc1d",
+        "filename": "lib/cpus/aarch64/neoverse_n1.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-26T17:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78627e8d_7059aafc",
+      "range": {
+        "startLine": 119,
+        "startChar": 54,
+        "endLine": 119,
+        "endChar": 81
+      },
+      "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "603be507_b87643bb",
@@ -83,6 +155,24 @@
       "writtenOn": "2025-02-26T07:50:11Z",
       "side": 1,
       "message": "nit: personally I don\u0027t think this comment is necessary. Up to you though.",
+      "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9dc252d_397aeb18",
+        "filename": "services/std_svc/errata_abi/errata_abi_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-26T17:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603be507_b87643bb",
       "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
