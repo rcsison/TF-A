@@ -242,10 +242,10 @@ ifeq (${BUILD_CPUS_WITH_NO_FVP_MODEL},1)
 	FEAT_PABANDON	:=	1
 	ERRATA_SME_POWER_DOWN := 1
 	FVP_CPU_LIBS    +=	lib/cpus/aarch64/neoverse_n3.S		\
+				lib/cpus/aarch64/cortex_a320.S		\
 				lib/cpus/aarch64/cortex_gelas.S		\
 				lib/cpus/aarch64/nevis.S		\
 				lib/cpus/aarch64/travis.S		\
-				lib/cpus/aarch64/cortex_arcadia.S	\
 				lib/cpus/aarch64/cortex_alto.S
 endif
 
