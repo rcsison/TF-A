@@ -50,6 +50,24 @@
       "message": "LGTM.\n\nI had posted this earlier. Just checking again so that its already considered under implementation.\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a.git/+/refs/heads/master/plat/arm/board/neoverse_rd/common/ras/nrd_ras_cpu.c#133\n\nI guess, we dont CI test_config to notify this.\nShould we handle this bit as part of this patch  or the platform shud take care of it?",
       "revId": "6420749a74f48855c60d1a183b5ea616d1ba3d65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721c9f06_0510b6db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-02-26T19:21:21Z",
+      "side": 1,
+      "message": "Done, Thanks for pointing out.\nWe should have a build configuration to catch this in build CI.",
+      "parentUuid": "c9228d14_98458c9c",
+      "revId": "6420749a74f48855c60d1a183b5ea616d1ba3d65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
