@@ -46,6 +46,30 @@
       },
       "revId": "6e64af62c0d0c2237c6c74b8a9889f91debf6405",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cb8108_05c3defb",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-02-26T22:04:52Z",
+      "side": 1,
+      "message": "Good point, we could check the major version matches and then if the minor is \u003e\u003d 1.",
+      "parentUuid": "e70ebcf8_45f651bd",
+      "range": {
+        "startLine": 694,
+        "startChar": 24,
+        "endLine": 694,
+        "endChar": 26
+      },
+      "revId": "6e64af62c0d0c2237c6c74b8a9889f91debf6405",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
