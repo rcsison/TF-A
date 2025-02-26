@@ -16,6 +16,23 @@
       "message": "thanks for clarifying",
       "revId": "6420749a74f48855c60d1a183b5ea616d1ba3d65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d48f7c_f77cf5d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-02-26T11:32:04Z",
+      "side": 1,
+      "message": "tf-main CI passed here https://ci.trustedfirmware.org/job/tf-a-main/1571/",
+      "revId": "6420749a74f48855c60d1a183b5ea616d1ba3d65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
