@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27772af6_e7e2a8bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-26T19:45:14Z",
+      "side": 1,
+      "message": "Job run for STM32MP1 platform boot: https://ci.trustedfirmware.org/job/tf-a-builder/5015740/",
+      "revId": "20544d66ccd53f8524d9d616fdab98dab88df37a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
