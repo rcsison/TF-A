@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b28116f_8f5b7be6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-26T04:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919a2783_bf413811",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "39c524ea75914d84ed24e1bc661345058dc6fd28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c75ad49c_a00a3259",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-25T17:13:15Z",
       "side": 1,
       "message": "Is this actually allowed by the spec, or a workaround to the OP-TEE test config isuse?",
+      "range": {
+        "startLine": 899,
+        "startChar": 3,
+        "endLine": 900,
+        "endChar": 43
+      },
+      "revId": "39c524ea75914d84ed24e1bc661345058dc6fd28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0117f8e3_3e580865",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-26T04:16:11Z",
+      "side": 1,
+      "message": "Yes, this came up in our internal slack discussions and moreover I too believe is a robust way to deal with the scenario where SPMC sent FFA_ERROR. Rather than panic, I feel it would be better to ignore it and continue with psci operation. Though the spec does not explicitly describe this scenario, FFA_ERROR is a valid response to a direct request message, which forms the basis of my above assumption.\n\nPlease let me know your thoughts on this.",
+      "parentUuid": "c75ad49c_a00a3259",
       "range": {
         "startLine": 899,
         "startChar": 3,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be9403a5_f3b7b78f",
+        "filename": "services/std_svc/spmd/spmd_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-26T04:16:11Z",
+      "side": 1,
+      "message": "Spec allows only two values in status: either SUCCESS or DENIED. If its not success, then I feel any other value can be considered as DENIED. Please let me know if you disagree.",
+      "parentUuid": "4664f1d8_11113c53",
+      "range": {
+        "startLine": 185,
+        "startChar": 14,
+        "endLine": 185,
+        "endChar": 20
+      },
+      "revId": "39c524ea75914d84ed24e1bc661345058dc6fd28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32f7fa65_c7499d32",
         "filename": "services/std_svc/spmd/spmd_pm.c",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2025-02-25T17:13:15Z",
       "side": 1,
       "message": "imo it would be more readable to directly call panic at lines 177, 183, 186",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 8
+      },
+      "revId": "39c524ea75914d84ed24e1bc661345058dc6fd28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69949d7e_427cf51c",
+        "filename": "services/std_svc/spmd/spmd_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-02-26T04:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f7fa65_c7499d32",
       "range": {
         "startLine": 192,
         "startChar": 2,
