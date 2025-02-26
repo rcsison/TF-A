@@ -51,6 +51,24 @@
       "parentUuid": "e6263c94_2fe2f892",
       "revId": "f806293940f326841eea04464bcff08e51a16f4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7852dbc_b41e5d3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000202
+      },
+      "writtenOn": "2025-02-26T05:51:39Z",
+      "side": 1,
+      "message": "I did a few more experiments to narrow down the simplest reproduction case.\n1) Pure L4T 32.7.6, prebuilt atf v1.3. Set up and flashed from cli, no changes. Kernel log is short with no errors.\n2) L4T 32.7.6 with source built atf v2.12, only replacing tos.img. Iommu errors are seen in the kernel log, like:\n[    0.399508] arm-smmu 12000000.iommu: Unexpected {global,context} fault, this could be serious\n[    0.399527] arm-smmu 12000000.iommu:         GFSR 0x80000002, GFSYNR0 0x00000000, GFSYNR1 0x00000c00, GFSYNR2 0x00000000\n3) L4T 32.7.6 with source built atf v2.12 plus this change, again only replacing tos.img. Iommu errors are not seen in the kernel log, though other smc and ari errors still exist that don\u0027t happen with the prebuilt v1.3.",
+      "parentUuid": "fbe5cb1a_e11ce6f2",
+      "revId": "f806293940f326841eea04464bcff08e51a16f4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
