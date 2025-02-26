@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87cd84c2_b65073a1",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-26T07:50:11Z",
+      "side": 1,
+      "message": "you could skip this, no? Zero maintains its meaning and nonzero means the erratum will be present, right? 0b10 can\u0027t be valid, right?",
+      "range": {
+        "startLine": 288,
+        "startChar": 15,
+        "endLine": 288,
+        "endChar": 24
+      },
+      "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f53c4a6_62fc865e",
+        "filename": "include/services/errata_abi_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-26T07:50:11Z",
+      "side": 1,
+      "message": "this belongs in errata.h",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78627e8d_7059aafc",
+        "filename": "lib/cpus/aarch64/neoverse_n1.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-26T07:50:11Z",
+      "side": 1,
+      "message": "When ERRATA_N1_1542419\u003d0, the chosen field will be 0b10 which I don\u0027t think makes sense and doesn\u0027t have any meaning for you right (you only care about 0b11)? I\u0027d prefer another optional argument of this macro that can do the logic and offsetting of the bit.",
+      "range": {
+        "startLine": 119,
+        "startChar": 54,
+        "endLine": 119,
+        "endChar": 81
+      },
+      "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603be507_b87643bb",
+        "filename": "services/std_svc/errata_abi/errata_abi_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-26T07:50:11Z",
+      "side": 1,
+      "message": "nit: personally I don\u0027t think this comment is necessary. Up to you though.",
+      "revId": "3707e08e2e424a6b4f3b0014c7853329c7a32adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
