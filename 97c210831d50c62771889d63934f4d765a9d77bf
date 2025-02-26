@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f6fc19_2144b70f",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-26T09:05:35Z",
+      "side": 1,
+      "message": "This will conflict with following value. The saved values will be overwritten by ELR_EL3 values. So next offsets should be shifted.",
+      "revId": "97c210831d50c62771889d63934f4d765a9d77bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
