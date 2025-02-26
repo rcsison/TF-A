@@ -69,6 +69,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f9b40b_8a5a3cb3",
+        "filename": "plat/rockchip/rk3568/drivers/otp/otp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000879
+      },
+      "writtenOn": "2025-02-26T11:02:34Z",
+      "side": 1,
+      "message": "Frequency related information can be stored in OTP and adjusted based on the current chip. The default may be without information.",
+      "parentUuid": "3d94be04_11b4f2c4",
+      "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb55fdf3_6afc5f28",
@@ -82,6 +100,24 @@
       "writtenOn": "2024-10-28T15:49:31Z",
       "side": 1,
       "message": "Is it really necessary to wait *THAT* long? 10ms are quite a while for firmware, I guess Linux might be getting really impatient at this point if the core spends that much here.\nWhat is it waiting for here, exactly? How long does it typically take to pass, and what was the worst case observed? Why would it time out?",
+      "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f13fa9_201470f9",
+        "filename": "plat/rockchip/rk3568/drivers/otp/otp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000879
+      },
+      "writtenOn": "2025-02-26T11:02:34Z",
+      "side": 1,
+      "message": "It\u0027s not necessary to wait for 10mS every time. Usually, it can be completed in microseconds.",
+      "parentUuid": "bb55fdf3_6afc5f28",
       "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
