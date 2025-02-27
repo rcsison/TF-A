@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a33d4d_98f01ed9",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-27T15:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdeeabb4_ecda408d",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "15816dfeeac2335857dd3cb06da167791f82224a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c686da3b_c86bceb5",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-25T01:25:48Z",
       "side": 1,
       "message": "nit - in cases when all erratas are disabled, I am not sure if compiler will complain about unused `rev_var` ?\n\nIIRC, we had to use them like in line 70. getting rid of the variable itself.\n\nJust self reflecting all three erratas enabled for a platform is unlikely, max we could see 2 of them used in one platform so should still be ok to use them like in line 70.",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "15816dfeeac2335857dd3cb06da167791f82224a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c1f3c5_a0904218",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-27T15:25:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c686da3b_c86bceb5",
       "range": {
         "startLine": 33,
         "startChar": 6,

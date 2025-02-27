@@ -16,6 +16,29 @@
       "message": "this repeats the #ifs below so it\u0027s entirely redundant. Both the header and its users can be unconditional, then if no errata are enabled it will always hit the default case.",
       "revId": "79d78d8336a0f2ca69235ce0627a774280186438",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c848de2_d7f11c89",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-27T15:25:15Z",
+      "side": 1,
+      "message": "based on Boyan\u0027s comments this may not be needed as well, refer to `errata_ich_vmcr_el2_applies`",
+      "range": {
+        "startLine": 1656,
+        "startChar": 0,
+        "endLine": 1656,
+        "endChar": 67
+      },
+      "revId": "79d78d8336a0f2ca69235ce0627a774280186438",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
