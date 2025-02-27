@@ -10,8 +10,8 @@
 #include <lib/spinlock.h>
 
 #include <mtk_mmap_pool.h>
-#include "pmic_wrap_v3.h"
 #include "pmic_wrap_init.h"
+#include "pmic_wrap_v3.h"
 
 static spinlock_t wrp_lock;
 
