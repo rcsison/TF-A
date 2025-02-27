@@ -122,6 +122,30 @@
       },
       "revId": "b134c4cc803e02de24520016b5374d4942617e9a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c535ef36_ab671a0f",
+        "filename": "plat/rockchip/rk3588/drivers/pmu/pmu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-02-27T16:53:45Z",
+      "side": 1,
+      "message": "Hiya, I\u0027m handing this one over to Boyan as he\u0027s recently merged some changes that impact this set of changes",
+      "parentUuid": "ecbe2b53_00ba1668",
+      "range": {
+        "startLine": 763,
+        "startChar": 1,
+        "endLine": 766,
+        "endChar": 2
+      },
+      "revId": "b134c4cc803e02de24520016b5374d4942617e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
