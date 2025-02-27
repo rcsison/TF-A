@@ -1,0 +1,10 @@
+Maintainer-Review+1: Chris Palmer <palmer@google.com>
+Code-Owner-Review+1: Bálint Dobszay <balint.dobszay@arm.com>
+Code-Review+1: Olivier Deprez <olivier.deprez@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: Andrew Walbran <qwandor@google.com>
+Submitted-at: Thu, 27 Feb 2025 13:25:40 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34534
+Comments-Total: 14
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/tfa-next
