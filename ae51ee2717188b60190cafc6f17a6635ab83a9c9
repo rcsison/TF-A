@@ -46,6 +46,30 @@
       },
       "revId": "ae51ee2717188b60190cafc6f17a6635ab83a9c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8c5dd5_ca24f3de",
+        "filename": "plat/st/stm32mp2/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-27T09:10:25Z",
+      "side": 1,
+      "message": "I\u0027ve preferred commenting the line. The flag is set at 0 in make_helpers/defaults.mk, so the flag is already set here, the `?\u003d` may have no effect.",
+      "parentUuid": "aa08f257_b9248391",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "ae51ee2717188b60190cafc6f17a6635ab83a9c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
