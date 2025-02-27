@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00797a67_5e8c7b78",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-27T08:01:57Z",
+      "side": 1,
+      "message": "this repeats the #ifs below so it\u0027s entirely redundant. Both the header and its users can be unconditional, then if no errata are enabled it will always hit the default case.",
+      "revId": "79d78d8336a0f2ca69235ce0627a774280186438",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
