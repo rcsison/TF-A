@@ -16,6 +16,23 @@
       "message": "Can you also state which build fails without this fix?",
       "revId": "5c7a3b8541fef51ca091de6cdb8a4278eeddd144",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33ef522_d7e10db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-02-27T15:07:23Z",
+      "side": 1,
+      "message": "We\u0027ve run into issues with expecting people to have Poetry before, mostly because of Yocto (which prefers to manage its Python dependencies and blocks network access). Rather, Poetry is now integrated as a tool in the build system, so anything Python-related should now use, e.g.:\n\n```\ntl: ${BUILD_PLAT}/tl.bin\n${BUILD_PLAT}/tl.bin: ${HW_CONFIG}\n\t$(if $(host-poetry),$(q)poetry -q install)\n\t$(q)$(if $(host-poetry),poetry run )tlc create --fdt $\u003c -s ${FW_HANDOFF_SIZE} $@\n```",
+      "revId": "5c7a3b8541fef51ca091de6cdb8a4278eeddd144",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
