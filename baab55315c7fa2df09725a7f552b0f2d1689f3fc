@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafa14a8_1f8b10c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-27T20:48:23Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/job/tf-a-lts2.12-ci-gateway/257/",
+      "revId": "baab55315c7fa2df09725a7f552b0f2d1689f3fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
