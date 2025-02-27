@@ -22,6 +22,30 @@
       },
       "revId": "b9e5308154d96219766af3003b0a39f9a90fb419",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f275fc_036dca68",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdv3/platform.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-02-27T15:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d10e5c8_bd2f91e1",
+      "range": {
+        "startLine": 177,
+        "startChar": 9,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "b9e5308154d96219766af3003b0a39f9a90fb419",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
