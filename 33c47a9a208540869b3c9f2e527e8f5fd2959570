@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d9544a_fec3f1ab",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-27T22:31:57Z",
+      "side": 1,
+      "message": "Made the change in add_erratum_entry",
+      "parentUuid": "b02ed930_8df7a686",
+      "range": {
+        "startLine": 285,
+        "startChar": 72,
+        "endLine": 285,
+        "endChar": 81
+      },
+      "revId": "33c47a9a208540869b3c9f2e527e8f5fd2959570",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "845c653c_0f0af7aa",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f294569_8dc129a6",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-27T22:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "845c653c_0f0af7aa",
+      "revId": "33c47a9a208540869b3c9f2e527e8f5fd2959570",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a65bd13_599a678e",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-02-27T15:34:55Z",
       "side": 1,
       "message": "this could be formatted a bit better. Something like:\n\n```\na bitfield:\nbit 0 - denotes if the erratum is enabled in build\nbit 1 - dentotes if the erratum workaround is split and also needs to be \n        implemented at a lower EL\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "33c47a9a208540869b3c9f2e527e8f5fd2959570",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4709fd6c_a4c38e02",
+        "filename": "include/lib/cpus/errata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-02-27T22:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a65bd13_599a678e",
       "range": {
         "startLine": 45,
         "startChar": 0,
