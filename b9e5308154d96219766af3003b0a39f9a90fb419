@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d10e5c8_bd2f91e1",
+        "filename": "plat/arm/board/neoverse_rd/platform/rdv3/platform.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001567
+      },
+      "writtenOn": "2025-02-27T13:44:12Z",
+      "side": 1,
+      "message": "IMO, it should be the other way around. \nForce this flag to zero if spmd and spmc_at_el2 are enabled; otherwise, use whatever platform has been set. Here you are forcefully enabling it\n\nI understand this is invalid because it is SPMC\u0027s responsibility to save these registers if correct. Please add it to the comment.",
+      "range": {
+        "startLine": 177,
+        "startChar": 9,
+        "endLine": 177,
+        "endChar": 29
+      },
+      "revId": "b9e5308154d96219766af3003b0a39f9a90fb419",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
