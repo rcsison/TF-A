@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbc4be8e_d29c0633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-02-27T14:23:02Z",
+      "side": 1,
+      "message": "So I think it boils down to the question whether we want to support such a \"dynamic RME\" feature. My understanding is that this build time decision for RME or not is deliberate. If you build TF-A with ENABLE_RME\u003d1, then booting on a machine without FEAT_RME is expected to fail. So I am not sure if papering over the failures is acceptable right now.\n\nWe could make efforts to support ENABLE_RME\u003d2, which would then officially allow a runtime decision, and then those bits could be merged.",
+      "parentUuid": "0d5e917a_f78bd165",
+      "revId": "ddb199958b2643008bfe73a1baed01a878061776",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cfad0b3_1e08e51f",
         "filename": "bl31/aarch64/bl31_entrypoint.S",
         "patchSetId": 1
