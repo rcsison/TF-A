@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b93418f_fbc93b41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-28T09:54:21Z",
+      "side": 1,
+      "message": "LGTM!\n\nIf possible, can you apply similar fix to xlat_mpu also [1]?\n\n[1]: https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/lib/xlat_mpu/xlat_mpu_core.c#341",
+      "revId": "03fb067cb393f60043e7cddc756db5ab739cf8c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
