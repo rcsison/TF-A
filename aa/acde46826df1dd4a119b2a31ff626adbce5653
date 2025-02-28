@@ -1,0 +1,10 @@
+Code-Owner-Review+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Allow-CI+2: Varun Wadekar <vwadekar@nvidia.com>
+Verified+1: Varun Wadekar <vwadekar@nvidia.com>
+Maintainer-Review+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Submitted-by: Manish V Badarkhe <manish.badarkhe@arm.com>
+Submitted-at: Fri, 28 Feb 2025 18:38:33 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35844
+Comments-Total: 9
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
