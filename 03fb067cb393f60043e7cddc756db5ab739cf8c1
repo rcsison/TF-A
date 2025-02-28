@@ -52,6 +52,24 @@
       "parentUuid": "8de66ced_07d5368d",
       "revId": "03fb067cb393f60043e7cddc756db5ab739cf8c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef59b1d8_cd1f7721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-02-28T12:36:48Z",
+      "side": 1,
+      "message": "I will try. Can you please restore the score? I had to modify the patch to fix CI failure.",
+      "parentUuid": "5add6558_8e587599",
+      "revId": "03fb067cb393f60043e7cddc756db5ab739cf8c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
