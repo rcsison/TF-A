@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77e61fc2_d64eaa9b",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-02-28T09:36:35Z",
+      "side": 1,
+      "message": "that\u0027s fair enough, but I\u0027d rather achieve this with an empty static inline function in the header that the compiler optimises away like we do in lib/extensions. I wouldn\u0027t mind either, as long as the caller can be unconditional.",
+      "parentUuid": "69c66436_5a77dde3",
+      "revId": "79d78d8336a0f2ca69235ce0627a774280186438",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c848de2_d7f11c89",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 5
