@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d8e252_f20fec5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-02-28T14:00:20Z",
+      "side": 1,
+      "message": "Hi Sumit,\nTo comply with conventional commits (https://trustedfirmware-a.readthedocs.io/en/latest/process/commit-style.html), the headline should be:\n`docs(maintainers): update Sumit Garg\u0027s email address`\nI can update it.",
+      "revId": "7ee4c4dbdf2ec332814d62d5b2ef2fa975a4c891",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
