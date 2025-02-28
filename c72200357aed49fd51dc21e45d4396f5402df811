@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30bf1a1_8a972bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-02-28T11:52:20Z",
+      "side": 1,
+      "message": "Diff between path version #12 \u0026 #13 is only commit msg update",
+      "revId": "c72200357aed49fd51dc21e45d4396f5402df811",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
