@@ -16,6 +16,23 @@
       "message": "Diff between path version #12 \u0026 #13 is only commit msg update",
       "revId": "c72200357aed49fd51dc21e45d4396f5402df811",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfaceaec_1ddd1749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-02-28T11:52:23Z",
+      "side": 1,
+      "message": "Replaying CoR+1 as just commit message got updated.",
+      "revId": "c72200357aed49fd51dc21e45d4396f5402df811",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
