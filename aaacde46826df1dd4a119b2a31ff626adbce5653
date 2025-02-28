@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e51ca91_48ff78d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-02-28T14:23:16Z",
+      "side": 1,
+      "message": "Juno tests in the CI are failing. Any idea why?",
+      "revId": "aaacde46826df1dd4a119b2a31ff626adbce5653",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
