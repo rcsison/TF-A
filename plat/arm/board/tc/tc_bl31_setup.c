@@ -155,6 +155,8 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 				u_register_t arg2, u_register_t arg3)
 {
 #if TRANSFER_LIST
+	/* Initialize the console to provide early debug support */
+	arm_console_boot_init();
 	arm_bl31_early_platform_setup(arg0, arg1, arg2, arg3);
 #else
 	arm_bl31_early_platform_setup((void *)arg0, arg1, arg2, (void *)arg3);
@@ -202,6 +204,7 @@ const plat_psci_ops_t *plat_arm_psci_override_pm_ops(plat_psci_ops_t *ops)
 	return css_scmi_override_pm_ops(ops);
 }
 
+#if !TRANSFER_LIST
 void __init bl31_plat_arch_setup(void)
 {
 	arm_bl31_plat_arch_setup();
@@ -214,6 +217,7 @@ void __init bl31_plat_arch_setup(void)
 
 	fconf_populate("HW_CONFIG", hw_config_info->config_addr);
 }
+#endif
 
 #if defined(SPD_spmd) && (SPMC_AT_EL3 == 0)
 void tc_bl31_plat_runtime_setup(void)
