@@ -249,7 +249,11 @@ void arm_bl1_platform_setup(void);
 void arm_bl1_plat_arch_setup(void);
 
 /* BL2 utility functions */
+#if TRANSFER_LIST
+void arm_bl2_early_platform_setup(uintptr_t tl);
+#else
 void arm_bl2_early_platform_setup(uintptr_t fw_config, struct meminfo *mem_layout);
+#endif
 void arm_bl2_platform_setup(void);
 void arm_bl2_plat_arch_setup(void);
 uint32_t arm_get_spsr_for_bl32_entry(void);
