@@ -28,6 +28,12 @@
 	MAP_REGION_FLAT(PLAT_ARM_EL3_FW_HANDOFF_BASE, \
 			PLAT_ARM_FW_HANDOFF_SIZE, MT_MEMORY | MT_RW | EL3_PAS)
 #endif
+
+#ifdef FW_NS_HANDOFF_BASE
+#define MAP_FW_NS_HANDOFF                                             \
+	MAP_REGION_FLAT(FW_NS_HANDOFF_BASE, PLAT_ARM_FW_HANDOFF_SIZE, \
+			MT_MEMORY | MT_RW | MT_NS)
+#endif
 #endif /* TRANSFER_LIST */
 /*
  * Table of regions for different BL stages to map using the MMU.
@@ -84,6 +90,12 @@ const mmap_region_t plat_arm_mmap[] = {
 	PLAT_DTB_DRAM_NS,
 #if SPM_MM
 	ARM_SPM_BUF_EL3_MMAP,
+#endif
+#ifdef MAP_FW_NS_HANDOFF
+	MAP_FW_NS_HANDOFF,
+#endif
+#ifdef MAP_EL3_FW_HANDOFF
+	MAP_EL3_FW_HANDOFF,
 #endif
 	{0}
 };
