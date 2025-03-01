@@ -203,6 +203,9 @@ const plat_psci_ops_t *plat_arm_psci_override_pm_ops(plat_psci_ops_t *ops)
 	return css_scmi_override_pm_ops(ops);
 }
 
+#if !TRANSFER_LIST
+/* (With TRANSFER_LIST: HW_CONFIG is included as Transfer List Entry: TL_TAG_FDT
+ and covered under arm_bl31_platform_setup()) */
 void __init bl31_plat_arch_setup(void)
 {
 	arm_bl31_plat_arch_setup();
@@ -215,6 +218,7 @@ void __init bl31_plat_arch_setup(void)
 
 	fconf_populate("HW_CONFIG", hw_config_info->config_addr);
 }
+#endif
 
 #if defined(SPD_spmd) && (SPMC_AT_EL3 == 0)
 void tc_bl31_plat_runtime_setup(void)
