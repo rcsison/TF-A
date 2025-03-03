@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5927f14d_106eedf8",
+        "filename": "Makefile",
+        "patchSetId": 12
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-03-03T15:28:32Z",
+      "side": 1,
+      "message": "Installing poetry here seems weird. It seems to be done multiple places across the makefile (such as line 1766). Can it be performed once and detached from any specific action(such as invocation of sp_gen.mk script here)?",
+      "revId": "71c017e4942a6b261b0d0eef1bd610044c9c7712",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
