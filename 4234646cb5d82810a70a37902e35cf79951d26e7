@@ -93,6 +93,30 @@
       },
       "revId": "4234646cb5d82810a70a37902e35cf79951d26e7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1c1776_afaead54",
+        "filename": "plat/rpi/rpi3/rpi3_bl1_mboot.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-03-03T15:29:22Z",
+      "side": 1,
+      "message": "Ack, thanks then leave as it is. I thought this is a standard way.",
+      "parentUuid": "ac8dcb1c_75387d73",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "4234646cb5d82810a70a37902e35cf79951d26e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
