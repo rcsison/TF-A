@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aea85b6_aa157b0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-03T10:38:09Z",
+      "side": 1,
+      "message": "Hi Salman,\nCould you please rebase and run Allow-CI+2 on this series?",
+      "revId": "b369128feb267cf4af978758c64c6b1a4247078f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
