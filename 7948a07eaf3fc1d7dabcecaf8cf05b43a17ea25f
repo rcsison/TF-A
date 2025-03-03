@@ -22,6 +22,30 @@
       },
       "revId": "7948a07eaf3fc1d7dabcecaf8cf05b43a17ea25f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a33507f_200de011",
+        "filename": "lib/cpus/aarch64/cortex_a510.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-03T19:45:07Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t realize you had merged your errata refactoring patch yet. Done.",
+      "parentUuid": "a60c7174_d867444e",
+      "range": {
+        "startLine": 182,
+        "startChar": 70,
+        "endLine": 182,
+        "endChar": 87
+      },
+      "revId": "7948a07eaf3fc1d7dabcecaf8cf05b43a17ea25f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
