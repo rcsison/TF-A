@@ -34,6 +34,24 @@
       "parentUuid": "5927f14d_106eedf8",
       "revId": "71c017e4942a6b261b0d0eef1bd610044c9c7712",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fb3089_fe0991ed",
+        "filename": "Makefile",
+        "patchSetId": 12
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-04T14:40:30Z",
+      "side": 1,
+      "message": "@Madhukar We\u0027re not installing Poetry in this case, we\u0027re installing our Poetry scripts and their dependencies so that the scripts can be run - we can\u0027t run our scripts without `poetry install` so somebody has to run it, and it\u0027s harmless to run it ourselves (it doesn\u0027t impact anything outside of the project\u0027s Poetry environment).",
+      "parentUuid": "cdb4a8db_3e587867",
+      "revId": "71c017e4942a6b261b0d0eef1bd610044c9c7712",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
