@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89315277_26a6aeaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-03-04T16:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "249d1cd9_8b998f08",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "ef88320e91365320c291a9221d6fb08c532d0d04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "217a977c_728b9807",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I will make necessary change. Thanks!",
       "parentUuid": "217a977c_728b9807",
+      "range": {
+        "startLine": 169,
+        "startChar": 24,
+        "endLine": 169,
+        "endChar": 50
+      },
+      "revId": "ef88320e91365320c291a9221d6fb08c532d0d04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e32966_3551b72d",
+        "filename": "services/std_svc/spmd/spmd_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-03-04T16:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffeb87ba_267514ce",
       "range": {
         "startLine": 169,
         "startChar": 24,
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "it\u0027s for readability which imo is important for maintenance, although I agree this might biased based on my personal preference, so feel free to fix or ignore and resolve.",
       "parentUuid": "64874aaa_a8a0cf66",
+      "range": {
+        "startLine": 173,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 10
+      },
+      "revId": "ef88320e91365320c291a9221d6fb08c532d0d04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f55790_23c258a5",
+        "filename": "services/std_svc/spmd/spmd_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-03-04T16:21:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9cc9372b_f2e177ab",
       "range": {
         "startLine": 173,
         "startChar": 1,
