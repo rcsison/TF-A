@@ -89,6 +89,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5b0def_c30fe05a",
+        "filename": "include/lib/cpus/aarch64/cortex_a715.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-04T17:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b17c3ce_e7ea7442",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "9a8435d87b901e76564a232d2c1e3b48b196be33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f4459f0_207d8d7d",
