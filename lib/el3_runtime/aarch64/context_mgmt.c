@@ -133,7 +133,10 @@ static void setup_secure_context(cpu_context_t *ctx, const struct entry_point_in
 	scr_el3 |= get_scr_el3_from_routing_model(SECURE);
 #endif
 
-	/* Allow access to Allocation Tags when FEAT_MTE2 is implemented and enabled. */
+	/*
+	 * Allow access to Allocation Tags when FEAT_MTE2 is implemented and
+	 * enabled.
+	 */
 	if (is_feat_mte2_supported()) {
 		scr_el3 |= SCR_ATA_BIT;
 	}
@@ -184,7 +187,8 @@ static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_inf
 	}
 
 	if (is_feat_sctlr2_supported()) {
-		/* Set the SCTLR2En bit in SCR_EL3 to enable access to
+		/*
+		 * Set the SCTLR2En bit in SCR_EL3 to enable access to
 		 * SCTLR2_ELx registers.
 		 */
 		scr_el3 |= SCR_SCTLR2En_BIT;
@@ -283,33 +287,39 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 #endif
 
 	if (is_feat_the_supported()) {
-		/* Set the RCWMASKEn bit in SCR_EL3 to enable access to
+		/*
+		 * Set the RCWMASKEn bit in SCR_EL3 to enable access to
 		 * RCWMASK_EL1 and RCWSMASK_EL1 registers.
 		 */
 		scr_el3 |= SCR_RCWMASKEn_BIT;
 	}
 
 	if (is_feat_sctlr2_supported()) {
-		/* Set the SCTLR2En bit in SCR_EL3 to enable access to
+		/*
+		 * Set the SCTLR2En bit in SCR_EL3 to enable access to
 		 * SCTLR2_ELx registers.
 		 */
 		scr_el3 |= SCR_SCTLR2En_BIT;
 	}
 
 	if (is_feat_d128_supported()) {
-		/* Set the D128En bit in SCR_EL3 to enable access to 128-bit
+		/*
+		 * Set the D128En bit in SCR_EL3 to enable access to 128-bit
 		 * versions of TTBR0_EL1, TTBR1_EL1, RCWMASK_EL1, RCWSMASK_EL1,
 		 * PAR_EL1 and TTBR1_EL2, TTBR0_EL2 and VTTBR_EL2 registers.
 		 */
 		scr_el3 |= SCR_D128En_BIT;
 	}
 
+#if !CTX_INCLUDE_FPREGS
+	/*
+	 * If we are are not saving/restoring FP registers, enable FPMR access
+	 * only for NS world.
+	 */
 	if (is_feat_fpmr_supported()) {
-		/* Set the EnFPM bit in SCR_EL3 to enable access to FPMR
-		 * register.
-		 */
 		scr_el3 |= SCR_EnFPM_BIT;
 	}
+#endif /* CTX_INCLUDE_FPREGS */
 
 	write_ctx_reg(state, CTX_SCR_EL3, scr_el3);
 
@@ -548,6 +558,16 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 	}
 #endif /* (IMAGE_BL31 && defined(SPD_spmd) && SPMD_SPM_AT_SEL2) */
 
+#if CTX_INCLUDE_FPREGS
+	/*
+	 * If we are saving/restoring FP registers, enable FPMR access
+	 * for all worlds.
+	 */
+	if (is_feat_fpmr_supported()) {
+		scr_el3 |= SCR_EnFPM_BIT;
+	}
+#endif /* CTX_INCLUDE_FPREGS */
+
 	/*
 	 * Populate EL3 state so that we've the right context
 	 * before doing ERET
@@ -761,34 +781,47 @@ static void manage_extensions_secure_per_world(void)
 	cm_el3_arch_init_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 
 	if (is_feat_sme_supported()) {
-
 		if (ENABLE_SME_FOR_SWD) {
-		/*
-		 * Enable SME, SVE, FPU/SIMD in secure context, SPM must ensure
-		 * SME, SVE, and FPU/SIMD context properly managed.
-		 */
+			/*
+			 * Enable SME, SVE, FPU/SIMD in secure context, SPM must
+			 * ensure SME, SVE, and FPU/SIMD context properly
+			 * managed.
+			 */
 			sme_enable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 		} else {
-		/*
-		 * Disable SME, SVE, FPU/SIMD in secure context so non-secure
-		 * world can safely use the associated registers.
-		 */
+			/*
+			 * Disable SME, SVE, FPU/SIMD in secure context so non-
+			 * secure world can safely use the associated registers.
+			 */
 			sme_disable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 		}
 	}
+
 	if (is_feat_sve_supported()) {
 		if (ENABLE_SVE_FOR_SWD) {
-		/*
-		 * Enable SVE and FPU in secure context, SPM must ensure
-		 * that the SVE and FPU register contexts are properly managed.
-		 */
+			/*
+			 * Enable SVE and FPU in secure context, SPM must ensure
+			 * that the SVE and FPU register contexts are properly
+			 * managed.
+			 */
 			sve_enable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 		} else {
-		/*
-		 * Disable SVE and FPU in secure context so non-secure world
-		 * can safely use them.
-		 */
+			/*
+			 * Disable SVE and FPU in secure context so non-secure
+			 * world can safely use them.
+			 */
 			sve_disable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
+		}
+	}
+
+	if (is_feat_fpmr_supported()) {
+		if (CTX_INCLUDE_FPREGS) {
+			/*
+			 * If we save/restore the floating point registers,
+			 * enable FPMR for all contexts. SPM must manage this
+			 * register like FPSR/FPCR.
+			 */
+			fpmr_enable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 		}
 	}
 
