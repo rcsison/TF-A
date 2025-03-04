@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25c77204_a48fd2da",
+        "filename": "include/lib/cpus/aarch64/cortex_a715.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-04T17:06:54Z",
+      "side": 1,
+      "message": "These are currently in numerical order based on the register mapping which seems to be the most often used ordering based on a quick look through the codebase for definitions like these. I can change it if you\u0027d like though, do we have a coding standard guideline for this?",
+      "parentUuid": "a77dfdab_0a39db82",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "9a8435d87b901e76564a232d2c1e3b48b196be33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f4459f0_207d8d7d",
         "filename": "lib/cpus/aarch64/cortex_a715.S",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-04T09:43:11Z",
       "side": 1,
       "message": "The macro provides a label `erratum_cortex_a715_2804830_skip_reset` by default. Can we use that instead? I think this get\u0027s optimized out in favor of that anyway.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "9a8435d87b901e76564a232d2c1e3b48b196be33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80bc7d3_b9b684c5",
+        "filename": "lib/cpus/aarch64/cortex_a715.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-04T17:06:54Z",
+      "side": 1,
+      "message": "We could, but that label is intended to be used when a workaround is skipped and would just make the code here more confusing. Branching to a label defined elsewhere that can\u0027t be easily greped for called \"skip reset\" when we aren\u0027t skipping the workaround just seems like bad practice.",
+      "parentUuid": "0f4459f0_207d8d7d",
       "range": {
         "startLine": 136,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2025-03-04T09:43:11Z",
       "side": 1,
       "message": "nit: did these get moved by accident?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "9a8435d87b901e76564a232d2c1e3b48b196be33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88020057_aee0cb12",
+        "filename": "lib/cpus/aarch64/cortex_a715.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-04T17:06:54Z",
+      "side": 1,
+      "message": "No, these were moved intentionally so the errata workarounds in this file are in numerical order.",
+      "parentUuid": "76636d62_f49ec709",
       "range": {
         "startLine": 141,
         "startChar": 0,
