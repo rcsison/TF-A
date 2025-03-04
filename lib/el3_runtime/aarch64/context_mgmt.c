@@ -40,6 +40,7 @@
 #include <lib/extensions/trbe.h>
 #include <lib/extensions/trf.h>
 #include <lib/utils.h>
+#include "../../../services/std_svc/rmmd/rmmd_initial_context.h"
 
 #if ENABLE_FEAT_TWED
 /* Make sure delay value fits within the range(0-15) */
@@ -164,6 +165,8 @@ static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_inf
 
 	scr_el3 |= SCR_NS_BIT | SCR_NSE_BIT;
 
+	write_el2_ctx_common(regs, spsr_el2, REALM_SPSR_EL2);
+
 	/* CSV2 version 2 and above */
 	if (is_feat_csv2_2_supported()) {
 		/* Enable access to the SCXTNUM_ELx registers. */
@@ -191,6 +194,12 @@ static void setup_realm_context(cpu_context_t *ctx, const struct entry_point_inf
 		brbe_enable(ctx);
 	}
 
+	/*
+	 * Enable access to TPIDR2_EL0 if SME/SME2 is enabled for Non Secure world.
+	 */
+	if (is_feat_sme_supported()) {
+		sme_enable(ctx);
+	}
 }
 #endif /* ENABLE_RME */
 
@@ -302,12 +311,6 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 
 	/* Initialize EL2 context registers */
 #if (CTX_INCLUDE_EL2_REGS && IMAGE_BL31)
-
-	/*
-	 * Initialize SCTLR_EL2 context register with reset value.
-	 */
-	write_el2_ctx_common(get_el2_sysregs_ctx(ctx), sctlr_el2, SCTLR_EL2_RES1);
-
 	if (is_feat_hcx_supported()) {
 		/*
 		 * Initialize register HCRX_EL2 with its init value.
@@ -576,6 +579,13 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 	}
 
 	pmuv3_enable(ctx);
+
+#if CTX_INCLUDE_EL2_REGS
+	/*
+	 * Initialize SCTLR_EL2 context register with reset value.
+	 */
+	write_el2_ctx_common(get_el2_sysregs_ctx(ctx), sctlr_el2, SCTLR_EL2_RES1);
+#endif /* CTX_INCLUDE_EL2_REGS */
 #endif /* IMAGE_BL31 */
 
 	/*
