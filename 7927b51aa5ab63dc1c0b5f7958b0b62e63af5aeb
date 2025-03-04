@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83777f2d_00b05bd2",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-03-04T16:39:14Z",
+      "side": 1,
+      "message": "Would be good to provide a comment here for what these invocations are doing",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "7927b51aa5ab63dc1c0b5f7958b0b62e63af5aeb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
