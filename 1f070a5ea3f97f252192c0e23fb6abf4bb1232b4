@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c2ca11_eee498f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-04T06:50:34Z",
+      "side": 1,
+      "message": "Looks like the behavior of the callback is still preserved mostly, so with this minor change the CPU hotplug still works:\n```\ndiff --git a/plat/ti/k3/common/am62l_psci.c b/plat/ti/k3/common/am62l_psci.c\nindex 70f2aecdde4e..5832b6faec43 100644\n--- a/plat/ti/k3/common/am62l_psci.c\n+++ b/plat/ti/k3/common/am62l_psci.c\n@@ -190,7 +190,7 @@ static void am62l_get_sys_suspend_power_state(psci_power_state_t *req_state)\n static plat_psci_ops_t am62l_plat_psci_ops \u003d {\n        .pwr_domain_on \u003d am62l_pwr_domain_on,\n        .pwr_domain_off \u003d am62l_pwr_domain_off,\n-       .pwr_domain_pwr_down_wfi \u003d am62l_pwr_domain_off_wfi,\n+       .pwr_domain_pwr_down \u003d am62l_pwr_domain_off_wfi,\n        .pwr_domain_on_finish \u003d am62l_pwr_domain_on_finish,\n #ifdef K3_AM62L_LPM\n        .pwr_domain_suspend \u003d am62l_pwr_domain_suspend,\n```\n\nSo marking this comment as resolved.\n\nI still believe mentioning that there existed a `.pwr_domain_pwr_down_wfi` in documentation but has now been updated to just `.pwr_domain_pwr_down` helps those who\u0027re not actively tracking gerrit reviews/ list updates :)",
+      "parentUuid": "4a0b0cc7_0d79e1a2",
+      "revId": "1f070a5ea3f97f252192c0e23fb6abf4bb1232b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62ce1ed_8b552bd4",
