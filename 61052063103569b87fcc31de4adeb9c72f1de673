@@ -16,6 +16,24 @@
       "message": "Should this be part of first commit?",
       "revId": "61052063103569b87fcc31de4adeb9c72f1de673",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1e7630_f2d751b2",
+        "filename": "plat/ti/k3/common/k3_bl31_setup.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-04T11:06:37Z",
+      "side": 1,
+      "message": "true.",
+      "parentUuid": "06308fdd_291683e0",
+      "revId": "61052063103569b87fcc31de4adeb9c72f1de673",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
