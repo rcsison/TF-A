@@ -33,6 +33,24 @@
       "message": "I think the new erratum should be ordered before this one, not sure why the CVE is above this one too",
       "revId": "58c2ce3cf46972edb2043718cc71502d7634912b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0d4113_e2a046ae",
+        "filename": "lib/cpus/aarch64/cortex_a715.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-04T05:01:12Z",
+      "side": 1,
+      "message": "Somehow missed that nit! Fixed now.",
+      "parentUuid": "15bd5dfc_77d81cc0",
+      "revId": "58c2ce3cf46972edb2043718cc71502d7634912b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
