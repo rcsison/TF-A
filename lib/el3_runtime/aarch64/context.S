@@ -38,6 +38,17 @@
 	mrs	\hold, fpcr
 	str	\hold, [\base, #CTX_SIMD_FPCR]
 
+#if ENABLE_FEAT_FPMR
+#if ENABLE_FEAT_FPMR == FEAT_STATE_CHECK
+	mrs	\hold, ID_AA64PFR2_EL1
+	and	\hold, \hold, #(ID_AA64PFR2_EL1_FPMR_MASK << ID_AA64PFR2_EL1_FPMR_SHIFT)
+	cbz	\hold, fpmrs_done\@
+#endif
+	mrs \hold, FPMR
+	str \hold, [\base, #CTX_SIMD_FPMR]
+fpmrs_done\@:
+#endif /* ENABLE_FEAT_FPMR */
+
 #if CTX_INCLUDE_AARCH32_REGS && CTX_INCLUDE_FPREGS
 	mrs	\hold, fpexc32_el2
 	str	\hold, [\base, #CTX_SIMD_FPEXC32]
@@ -50,6 +61,17 @@
 
 	ldr	\hold, [\base, #CTX_SIMD_FPCR]
 	msr	fpcr, \hold
+
+#if ENABLE_FEAT_FPMR
+#if ENABLE_FEAT_FPMR == FEAT_STATE_CHECK
+	mrs	\hold, ID_AA64PFR2_EL1
+	and	\hold, \hold, #(ID_AA64PFR2_EL1_FPMR_MASK << ID_AA64PFR2_EL1_FPMR_SHIFT)
+	cbz	\hold, fpmrl_done\@
+#endif
+	ldr	\hold, [\base, #CTX_SIMD_FPMR]
+	msr	FPMR, \hold
+fpmrl_done\@:
+#endif /* ENABLE_FEAT_FPMR */
 
 #if CTX_INCLUDE_AARCH32_REGS && CTX_INCLUDE_FPREGS
 	ldr	\hold, [\base, #CTX_SIMD_FPEXC32]
@@ -226,7 +248,7 @@ func sve_context_save
 	sve_vectors_op  str, x9
 .arch_extension nosve
 
-	/* Save FPSR, FPCR and FPEXC32 */
+	/* Save FPSR, FPCR, FPMR and FPEXC32 */
 	fpregs_state_save x0, x9
 
 	ret
@@ -259,7 +281,7 @@ func sve_context_restore
 	sve_vectors_op	ldr, x9
 .arch_extension nosve
 
-	/* Restore FPSR, FPCR and FPEXC32 */
+	/* Restore FPSR, FPCR, FPMR and FPEXC32 */
 	fpregs_state_restore x0, x9
 	ret
 endfunc sve_context_restore

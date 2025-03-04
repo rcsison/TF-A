@@ -169,6 +169,13 @@ static void manage_extensions_realm_per_world(void)
 	if (is_feat_sme_supported()) {
 		sme_enable_per_world(&per_world_context[CPU_CONTEXT_REALM]);
 	}
+
+	/*
+	 * FPMR only enabled for realm when CTX_INCLUDE_FPREGS is set.
+	 */
+	if (CTX_INCLUDE_FPREGS && is_feat_fpmr_supported()) {
+		fpmr_enable_per_world(&per_world_context[CPU_CONTEXT_REALM]);
+	}
 }
 
 /*******************************************************************************

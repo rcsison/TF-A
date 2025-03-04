@@ -304,10 +304,11 @@ static void setup_ns_context(cpu_context_t *ctx, const struct entry_point_info *
 		scr_el3 |= SCR_D128En_BIT;
 	}
 
-	if (is_feat_fpmr_supported()) {
-		/* Set the EnFPM bit in SCR_EL3 to enable access to FPMR
-		 * register.
-		 */
+	/*
+	 * If we are are not saving/restoring FP registers, enable FPMR access
+	 * only for NS world.
+	 */
+	if (!CTX_INCLUDE_FPREGS && is_feat_fpmr_supported()) {
 		scr_el3 |= SCR_EnFPM_BIT;
 	}
 
@@ -548,6 +549,16 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 	}
 #endif /* (IMAGE_BL31 && defined(SPD_spmd) && SPMD_SPM_AT_SEL2) */
 
+#if CTX_INCLUDE_FPREGS
+	/*
+	 * If we are saving/restoring FP registers, enable FPMR access
+	 * for all worlds.
+	 */
+	if (is_feat_fpmr_supported()) {
+		scr_el3 |= SCR_EnFPM_BIT;
+	}
+#endif /* CTX_INCLUDE_FPREGS */
+
 	/*
 	 * Populate EL3 state so that we've the right context
 	 * before doing ERET
@@ -761,7 +772,6 @@ static void manage_extensions_secure_per_world(void)
 	cm_el3_arch_init_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 
 	if (is_feat_sme_supported()) {
-
 		if (ENABLE_SME_FOR_SWD) {
 		/*
 		 * Enable SME, SVE, FPU/SIMD in secure context, SPM must ensure
@@ -790,6 +800,14 @@ static void manage_extensions_secure_per_world(void)
 		 */
 			sve_disable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 		}
+	}
+
+	if (CTX_INCLUDE_FPREGS && is_feat_fpmr_supported()) {
+		/*
+		* If we save/restore the floating point registers, enable FPMR
+		* for all contexts. SPM must handle this like FPSR/FPCR.
+		*/
+		fpmr_enable_per_world(&per_world_context[CPU_CONTEXT_SECURE]);
 	}
 
 	/* NS can access this but Secure shouldn't */
