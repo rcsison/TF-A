@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2a483d_c7d86c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-04T09:43:11Z",
+      "side": 1,
+      "message": "Sorry I missed these in my earlier review.",
+      "revId": "9a8435d87b901e76564a232d2c1e3b48b196be33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77dfdab_0a39db82",
+        "filename": "include/lib/cpus/aarch64/cortex_a715.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-04T09:43:11Z",
+      "side": 1,
+      "message": "nit: alphabetical order?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "9a8435d87b901e76564a232d2c1e3b48b196be33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4459f0_207d8d7d",
+        "filename": "lib/cpus/aarch64/cortex_a715.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-04T09:43:11Z",
+      "side": 1,
+      "message": "The macro provides a label `erratum_cortex_a715_2804830_skip_reset` by default. Can we use that instead? I think this get\u0027s optimized out in favor of that anyway.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "9a8435d87b901e76564a232d2c1e3b48b196be33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76636d62_f49ec709",
+        "filename": "lib/cpus/aarch64/cortex_a715.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-04T09:43:11Z",
+      "side": 1,
+      "message": "nit: did these get moved by accident?",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "9a8435d87b901e76564a232d2c1e3b48b196be33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
