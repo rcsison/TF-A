@@ -123,6 +123,30 @@
       },
       "revId": "1f070a5ea3f97f252192c0e23fb6abf4bb1232b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc39f17b_b6ca78e0",
+        "filename": "plat/rockchip/common/aarch64/plat_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-04T09:49:41Z",
+      "side": 1,
+      "message": "\u003e I was just wondering if I should move away from using this \n\nnot at this time. You can use things as they are and I will refactor this as appropriate later if/when this moves ahead\n\n\u003e changes the way this function can be used at the end of non returning functions\n\u003e So while(1) with a wfi is the right way to go in vendor psci drivers?\n\nIdeally, pwr_domain_pwr_down() just does the non-standard part and returns, letting common code do the wfi() along with errata mitigations and anything new we find in the future. But you can do a `while(1) wfi()` as well and it will work just as well. It\u0027s just less future proof",
+      "parentUuid": "caf44237_946387b3",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "1f070a5ea3f97f252192c0e23fb6abf4bb1232b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
