@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0b0cc7_0d79e1a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-04T06:36:10Z",
+      "side": 1,
+      "message": "Minor comment on this patch, but a question now that the rest of the series is merged,\nWe were having a discussion on this here: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33626/comment/83d879f5_7a82a44a/\n\nWhere I have tried to explain why we absolutely _need_ to use the `pwr_domain_pwr_down_wfi` callback and why turning off in `pwr_domain_off` won\u0027t work on my platform.\n\nNow, what am I expected to do? I tried rebasing my changes on this series and tried the combining of `am62l_pwr_domain_off` and `am62l_pwr_domain_off_wfi` into `am62l_pwr_domain_off` but the CPU hot plug doesn\u0027t turn off cleanly anymore.\n\n```\nroot@am62lxx-evm:~# echo 0 \u003e /sys/bus/cpu/devices/cpu1/online\n[   27.112094] psci: CPU1 may not have shut down cleanly (AFFINITY_INFO reports 0)\n[   27.119435] CPU1 may not have shut down cleanly: -110\n\n```\n\nKindly advise on how I am supposed to fix this now that this series is merged.",
+      "revId": "1f070a5ea3f97f252192c0e23fb6abf4bb1232b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62ce1ed_8b552bd4",
+        "filename": "plat/rockchip/common/aarch64/plat_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-04T06:36:10Z",
+      "side": 1,
+      "message": "Is there no mention of these plat helper.S changes in the commit message?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "1f070a5ea3f97f252192c0e23fb6abf4bb1232b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
