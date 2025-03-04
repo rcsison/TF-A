@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef0806a_66bdb93b",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-04T05:27:18Z",
+      "side": 1,
+      "message": "this needs to be in context register. EL3 should then save and restore it as part of world switch.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4dfdb23_674ca0b4",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-04T05:27:18Z",
+      "side": 1,
+      "message": "same comment as above. Can be done in common ctx mgmt init.",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22f9f34_021231cc",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-04T05:27:18Z",
+      "side": 1,
+      "message": "Line 16 and these 2 lines will the only ones remaining once the review comment is addressed. \n\nThere are 3 choices :\n\n1. these can be done as part of every entry to Realm world, \n2. can register a new callback in RMMD for suspend wake callpath and do this init in that callback and the cpu_on callback\n3. The current implementation.\n\nPrefer 1 or 2 vs this one as the change is contained in RMMD. 1 maybe easier to implement and 3 sysreg writes are not going to change anything much.",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
