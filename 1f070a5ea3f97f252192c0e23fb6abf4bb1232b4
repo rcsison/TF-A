@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29c603e_766702b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-04T09:01:18Z",
+      "side": 1,
+      "message": "The diff you\u0027ve posted is the entire change. The patch provisions for the current/old implementations to still work with no rework (well besides the name), although the preference has changed in light of newer cores.\n\n\u003e mentioning that there existed a .pwr_domain_pwr_down_wfi\n\nI did put a little snippet mentioning the old behaviour. I didn\u0027t name the old name, I could post a patch to add it, but I didn\u0027t feel it was necessary at the time.",
+      "parentUuid": "15c2ca11_eee498f8",
+      "revId": "1f070a5ea3f97f252192c0e23fb6abf4bb1232b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62ce1ed_8b552bd4",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-03-04T06:36:10Z",
       "side": 1,
       "message": "Is there no mention of these plat helper.S changes in the commit message?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "1f070a5ea3f97f252192c0e23fb6abf4bb1232b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda8fe3a_b214db52",
+        "filename": "plat/rockchip/common/aarch64/plat_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-04T09:01:18Z",
+      "side": 1,
+      "message": "this patch is marked as WIP and none of what you\u0027re seeing is final. It is something I am looking into but it sill has a lot of stuff outstanding (including what you mention)",
+      "parentUuid": "d62ce1ed_8b552bd4",
       "range": {
         "startLine": 108,
         "startChar": 0,
