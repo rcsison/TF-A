@@ -16,6 +16,24 @@
       "message": "nit: this could be a for loop and the variable can fit within",
       "revId": "d9b1081b0b919ee920dc0abff885b0c20dc48ddc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28400c52_56898451",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-03-04T08:19:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9837216_c566bc0c",
+      "revId": "d9b1081b0b919ee920dc0abff885b0c20dc48ddc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
