@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2022, Google LLC. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -25,11 +25,18 @@
 #define CTX_SIMD_FPSR		(CTX_SIMD_VECTORS + (32 * SIMD_VECTOR_LEN_BYTES))
 #define CTX_SIMD_FPCR		(CTX_SIMD_FPSR + 8)
 
+#if ENABLE_FEAT_FPMR
+#define CTX_SIMD_FPMR		(CTX_SIMD_FPCR + 8)
+#else
+/* Define this to just CTX_SIMD_FPCR+0 so no space is allocated for FPMR. */
+#define CTX_SIMD_FPMR		(CTX_SIMD_FPCR)
+#endif /* ENABLE_FEAT_FPMR */
+
 #if CTX_INCLUDE_FPREGS && CTX_INCLUDE_AARCH32_REGS
-#define CTX_SIMD_FPEXC32	(CTX_SIMD_FPCR + 8)
+#define CTX_SIMD_FPEXC32	(CTX_SIMD_FPMR + 8)
 #define CTX_SIMD_PREDICATES	(CTX_SIMD_FPEXC32 + 16)
 #else
-#define CTX_SIMD_PREDICATES      (CTX_SIMD_FPCR + 8)
+#define CTX_SIMD_PREDICATES      (CTX_SIMD_FPMR + 8)
 #endif /* CTX_INCLUDE_FPREGS && CTX_INCLUDE_AARCH32_REGS */
 
 /*
@@ -52,6 +59,9 @@ typedef struct {
 	uint8_t vectors[32][SIMD_VECTOR_LEN_BYTES];
 	uint8_t fpsr[8];
 	uint8_t fpcr[8];
+#if ENABLE_FEAT_FPMR
+	uint8_t fpmr[8];
+#endif /* ENABLE_FEAT_FPMR */
 #if CTX_INCLUDE_FPREGS && CTX_INCLUDE_AARCH32_REGS
 	/* 16 bytes to align to next 16 byte boundary when CTX_INCLUDE_SVE_REGS is 0 */
 	uint8_t fpexc32_el2[16];
@@ -73,6 +83,11 @@ CASSERT(CTX_SIMD_FPSR == __builtin_offsetof(simd_regs_t, fpsr),
 
 CASSERT(CTX_SIMD_FPCR == __builtin_offsetof(simd_regs_t, fpcr),
 		assert_fpcr_mismatch);
+
+#if ENABLE_FEAT_FPMR
+CASSERT(CTX_SIMD_FPMR == __builtin_offsetof(simd_regs_t, fpmr),
+		assert_fpmr_mismatch);
+#endif /* ENABLE_FEAT_FPMR */
 
 #if CTX_INCLUDE_FPREGS && CTX_INCLUDE_AARCH32_REGS
 CASSERT(CTX_SIMD_FPEXC32 == __builtin_offsetof(simd_regs_t, fpexc32_el2),
