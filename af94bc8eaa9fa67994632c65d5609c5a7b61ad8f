@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf61cedc_d7860d28",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-05T22:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a40a03_bdc3370f",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ef0806a_66bdb93b",
@@ -89,6 +107,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63c2710_6f2c7f30",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-05T22:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e69c54_c50f65d0",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4dfdb23_674ca0b4",
@@ -142,6 +184,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c199cce8_e7ff582c",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-05T22:58:53Z",
+      "side": 1,
+      "message": "My 2 cents here: \nBy changing MECID_P1_EL2 in RMM, we risk making the whole RMM code unreadable and therefore it would trigger a panic.\nI have discussed this with Tushar and he suggested we could trap accesses to MECID_P1_EL2 to EL3 and let EL3 take care to prevent this. \nWe can keep it as it is for now until we decide what to do with this MECID register.",
+      "parentUuid": "de1df0e8_f0dcd9d3",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b22f9f34_021231cc",
@@ -191,6 +251,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "dfc297b2_96014f4a",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a8eeb9_87d00884",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-05T22:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e884ed2b_3157ec78",
       "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
