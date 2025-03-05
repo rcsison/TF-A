@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfdbbc25_ddff8d3c",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2025-03-05T03:21:03Z",
+      "side": 1,
+      "message": "actually both of these are not required. By default, without EMEC you dont enable the MECID_RL_A_EL3 register, and it defaults to 0. Might as well get rid of this",
+      "parentUuid": "6ef0806a_66bdb93b",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4dfdb23_674ca0b4",
         "filename": "lib/extensions/mec/mec.c",
         "patchSetId": 7
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92c97a20_31a98ffa",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2025-03-05T03:21:03Z",
+      "side": 1,
+      "message": "This should be enabled by RMM during init. Dont think it is required for EL3 to do so, even though it is allowed. This reduces coupling between RMM and EL3.\nOf course RMM can turn it off, but would like to keep EL3 mec involvement minimal if possible.",
+      "parentUuid": "b4dfdb23_674ca0b4",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b22f9f34_021231cc",
         "filename": "lib/extensions/mec/mec.c",
         "patchSetId": 7
@@ -54,6 +96,24 @@
       "writtenOn": "2025-03-04T05:27:18Z",
       "side": 1,
       "message": "Line 16 and these 2 lines will the only ones remaining once the review comment is addressed. \n\nThere are 3 choices :\n\n1. these can be done as part of every entry to Realm world, \n2. can register a new callback in RMMD for suspend wake callpath and do this init in that callback and the cpu_on callback\n3. The current implementation.\n\nPrefer 1 or 2 vs this one as the change is contained in RMMD. 1 maybe easier to implement and 3 sysreg writes are not going to change anything much.",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc297b2_96014f4a",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000114
+      },
+      "writtenOn": "2025-03-05T03:21:03Z",
+      "side": 1,
+      "message": "same, wouldnt bother initializing it. RMM can initialize these registers BEFORE setting SCTLR2_EL2.EMEC bit. \nMEC enable in EL3 should just be SCR_EL3.TCR2En and SCR_EL3.MECEn. Rest can be done by RMM.",
+      "parentUuid": "b22f9f34_021231cc",
       "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
