@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0a40a03_bdc3370f",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-05T16:46:52Z",
+      "side": 1,
+      "message": "can you ensure TCR2 access is also enabled when FEAT_MEC is enabled for TF-A build ?",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ef0806a_66bdb93b",
         "filename": "lib/extensions/mec/mec.c",
         "patchSetId": 7
@@ -50,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46e69c54_c50f65d0",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-05T16:46:52Z",
+      "side": 1,
+      "message": "Yes, indeed, this was new info to me!\n\nRule RFMLTL says For EL3 stage 1 translated addresses, if SCTLR2_EL3.EMEC is 0, then accesses to the Realm PA space use the default MECID of zero.\n\nThis is very convenient in that case. Would need to document that assumption somewhere in code. Perhaps rmmd_main() can have a comment to this regard.\n\nWhich means there is no programming to be done at El3 as long as RMM uses MECID of zero.",
+      "parentUuid": "cfdbbc25_ddff8d3c",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4dfdb23_674ca0b4",
         "filename": "lib/extensions/mec/mec.c",
         "patchSetId": 7
@@ -85,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de1df0e8_f0dcd9d3",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-05T16:46:52Z",
+      "side": 1,
+      "message": "Yes, that follows the general convention of EL2 doing its own initialization. This bit needs to be enabled and MECID regs need to be programmed before the MMU is enabled in RMM I think. Just need to ensure that.",
+      "parentUuid": "92c97a20_31a98ffa",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b22f9f34_021231cc",
         "filename": "lib/extensions/mec/mec.c",
         "patchSetId": 7
@@ -114,6 +173,24 @@
       "side": 1,
       "message": "same, wouldnt bother initializing it. RMM can initialize these registers BEFORE setting SCTLR2_EL2.EMEC bit. \nMEC enable in EL3 should just be SCR_EL3.TCR2En and SCR_EL3.MECEn. Rest can be done by RMM.",
       "parentUuid": "b22f9f34_021231cc",
+      "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e884ed2b_3157ec78",
+        "filename": "lib/extensions/mec/mec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-05T16:46:52Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "dfc297b2_96014f4a",
       "revId": "af94bc8eaa9fa67994632c65d5609c5a7b61ad8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
