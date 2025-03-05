@@ -52,6 +52,24 @@
       "parentUuid": "75fb53f1_e1422015",
       "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3c20c6_6db6697f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-03-05T17:24:13Z",
+      "side": 1,
+      "message": "Currently debugging this so that the hardcoded value is not needed. I am retracing logs and comparing them. The hang presents itself in BL2 during the phase where images are loaded into memory.\n\nNOTICE:  BL2: v2.11.0(release):v2.10.0-1170-g3fd54de47-dirty\nNOTICE:  BL2: Built : 16:16:02, Jun 26 2024\nINFO:    Using crypto library \u0027mbed TLS\u0027\nNOTICE:  TPM Chip: vendor-id 0xd1, device-id 0x0, revision-id: 0x16\nINFO:    BL2: Doing platform setup\nINFO:    BL2: Loading image id 3\nVERBOSE: Using Memmap\nVERBOSE: FIP header looks OK.\nVERBOSE: Using FIP\nINFO:    Loading image id\u003d3 at address 0x100f2000\nINFO:    Image id\u003d3 loaded: 0x100f2000 - 0x100fa06b\n\n\nimage id 3 loads fine, but after this the loop hangs. When the loop is loading Image 5, which I presume is BL33.",
+      "parentUuid": "8a7d2760_41d37138",
+      "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
