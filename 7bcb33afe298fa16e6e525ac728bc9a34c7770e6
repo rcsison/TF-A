@@ -70,6 +70,24 @@
       "parentUuid": "8a7d2760_41d37138",
       "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8110cc97_3bef1b0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-03-05T17:25:15Z",
+      "side": 1,
+      "message": "When the hardcoded value of 0xFF000 is used for the BL2 size, this hang never occurs.",
+      "parentUuid": "0e3c20c6_6db6697f",
+      "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
