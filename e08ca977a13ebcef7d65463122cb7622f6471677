@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9af534c_db1a9417",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-03-05T16:08:35Z",
+      "side": 1,
+      "message": "nit: static check failure needs a space in here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "e08ca977a13ebcef7d65463122cb7622f6471677",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
