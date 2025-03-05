@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9b2319_ed159b84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-05T03:44:49Z",
+      "side": 1,
+      "message": "This patch has dependency with \n34449: feat(lib): implement strnlen secure and strcpy secure function | https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34449\n\nas it used the strcpy_s and strnlen_s function from the previous patch.",
+      "revId": "4d95e44f908e3f7a8fe64f3e831adcc3e11f8421",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
