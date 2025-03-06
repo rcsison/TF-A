@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad25c41f_f4feb12b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-06T11:13:04Z",
+      "side": 1,
+      "message": "There are Linux kernel patches on the list that require this feature:\nhttps://lore.kernel.org/all/20250203050828.1049370-1-anshuman.khandual@arm.com/T/#u\nThe need for a TF-A change is mentioned in the discussion thread there.\n\nPlease note that MDCR_EL3.EnPM2 controls access to more registers, associated with other new architecture features (like FEAT_EBEP). Do we need to context-switch them as well, even though we currently do not claim to support those features?",
+      "revId": "baebe1111e3e746098483381b9aadc1bfcf5ed89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
