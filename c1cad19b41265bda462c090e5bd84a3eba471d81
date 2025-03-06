@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee9dbf0a_bfc9eb1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-06T09:18:36Z",
+      "side": 1,
+      "message": "sorry, forgot to ask, is there a CI patch to add this to the all feature config?",
+      "revId": "c1cad19b41265bda462c090e5bd84a3eba471d81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45bd234f_ddf147b7",
         "filename": "docs/getting_started/build-options.rst",
         "patchSetId": 8
