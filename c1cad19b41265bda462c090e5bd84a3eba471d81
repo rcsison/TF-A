@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c69de6d1_c12712d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-06T22:35:13Z",
+      "side": 1,
+      "message": "I just pushed it. It\u0027s under the same topic:\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/36006?usp\u003dsubmitted-together",
+      "parentUuid": "ee9dbf0a_bfc9eb1b",
+      "revId": "c1cad19b41265bda462c090e5bd84a3eba471d81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45bd234f_ddf147b7",
         "filename": "docs/getting_started/build-options.rst",
         "patchSetId": 8
