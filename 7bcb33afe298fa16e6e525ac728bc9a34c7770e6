@@ -88,6 +88,24 @@
       "parentUuid": "0e3c20c6_6db6697f",
       "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3249e55_53d7df8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-03-06T10:32:00Z",
+      "side": 1,
+      "message": "Just confirming, what size value (instead of ENLARGED_BL2_SIZE) are you passing to the ``rpi3_setup_page_tables`` function that leads to the crash? The existing one is ``bl2_tzram_layout.total_size``.\n\nIt looks like the calculated value(bl2_tzram_layout.total_size) is not the same as 0xff000. I just went through the code, and it seems to be smaller than this size.\n\n```\nbl2_tzram_layout.total_size \u003d (0x100000 - 0x10000)[BL SRAM size] - 0x12000 [BL1 RW size]\u003d 0xED000, \n```\nI\u0027m not sure why the RW size of BL1 should be this much higher. Do you know?\n\n\u003e image id 3 loads fine, but after this the loop hangs. When the loop is loading Image 5, which I presume is BL33.\n\nYes, Image 5 is BL33, In which function specifically did you see the hang?",
+      "parentUuid": "8110cc97_3bef1b0a",
+      "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
