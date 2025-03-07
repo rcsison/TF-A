@@ -52,6 +52,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22386dab_e4367b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-03-07T16:42:39Z",
+      "side": 1,
+      "message": "The changes proposed in this patch are for IMPDEF register fields and also does not being used in any platform meaning it is dead code. I will abandon this patch",
+      "revId": "bcc4ed027ffdbe41fda8ab75fb0f0278b535ce63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f27d526_85e36b55",
