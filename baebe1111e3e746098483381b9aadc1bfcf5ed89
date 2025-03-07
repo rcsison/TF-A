@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78f47322_bdb74060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-07T13:51:47Z",
+      "side": 1,
+      "message": "annoyingly, not part of allow ci +2. The config is this: tf-l2-boot-tests-misc/fvp-aarch64-feats,fvp-cpu-extensions:fvp-tftf-fip.tftf-aemv8a.all",
+      "parentUuid": "0ef7db14_b66befdb",
+      "revId": "baebe1111e3e746098483381b9aadc1bfcf5ed89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c7e1c7a_482795b4",
         "filename": "include/arch/aarch64/arch_helpers.h",
         "patchSetId": 1
