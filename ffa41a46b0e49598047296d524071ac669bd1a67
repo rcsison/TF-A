@@ -34,6 +34,24 @@
       "parentUuid": "5394e050_df9bef62",
       "revId": "ffa41a46b0e49598047296d524071ac669bd1a67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d61615_d93ff6e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-07T08:44:16Z",
+      "side": 1,
+      "message": "well from what i can gather, this code is used at boot and the PSCI CPU_SUSPEND, so a Linux boot should be sufficient. I don\u0027t think this is relevant in suspending the system.",
+      "parentUuid": "6c0acb19_f3c7b353",
+      "revId": "ffa41a46b0e49598047296d524071ac669bd1a67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
