@@ -70,6 +70,24 @@
       "parentUuid": "e1d61615_d93ff6e7",
       "revId": "ffa41a46b0e49598047296d524071ac669bd1a67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba9553b_a5fbfb6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-07T13:59:44Z",
+      "side": 1,
+      "message": "okay that\u0027s annoying. I spotted that I had dropped the write to dbgprcr_el1 in the power on sequence. I\u0027ve updated the patch to put it back. Could you try again please?",
+      "parentUuid": "521796b4_76b80c6b",
+      "revId": "ffa41a46b0e49598047296d524071ac669bd1a67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
