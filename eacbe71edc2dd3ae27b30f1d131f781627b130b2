@@ -16,6 +16,24 @@
       "message": "Sorry to be pedantic, Sami, but the entire subject line needs to be lower case, otherwise the CI will complain again.",
       "revId": "eacbe71edc2dd3ae27b30f1d131f781627b130b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d8e20b_0e3f9b22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000150
+      },
+      "writtenOn": "2025-03-07T08:03:26Z",
+      "side": 1,
+      "message": "I have updated the subject line now. Hope this is ok now.",
+      "parentUuid": "b37ed9d9_2aec67b7",
+      "revId": "eacbe71edc2dd3ae27b30f1d131f781627b130b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
