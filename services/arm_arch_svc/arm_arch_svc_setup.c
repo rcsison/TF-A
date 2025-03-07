@@ -169,8 +169,8 @@ static uintptr_t smccc_arch_feature_availability(u_register_t reg,
 		check    = bitmask & ~SCR_EL3_FEATS;
 		bitmask &= SCR_EL3_FEATS;
 		bitmask ^= SCR_EL3_FLIPPED;
-		/* will only report 0 if neither is implemented */
-		if (is_feat_rng_trap_supported() || is_feat_rng_present())
+		/* trap is optional, only if explicitly enabled at build time */
+		if (is_feat_rng_trap_supported())
 			bitmask |= SCR_TRNDR_BIT;
 		break;
 	case CPTR_EL3_OPCODE:
