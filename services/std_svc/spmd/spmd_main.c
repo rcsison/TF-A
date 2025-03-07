@@ -715,9 +715,9 @@ uint64_t spmd_smc_switch_state(uint32_t smc_fid,
 		SMC_RET0(ctx_out);
 	}
 
-#if SPMD_SPM_AT_SEL2
+#if SPMD_SPM_AT_SEL2 || SPMC_AT_EL3
 	/*
-	 * If SPMC is at SEL2, save additional registers x8-x17, which may
+	 * If SPMC is at SEL2 or EL3, save additional registers x8-x17, which may
 	 * be used in FF-A calls such as FFA_PARTITION_INFO_GET_REGS.
 	 * Note that technically, all SPMCs can support this, but this code is
 	 * under ifdef to minimize breakage in case other SPMCs do not save
