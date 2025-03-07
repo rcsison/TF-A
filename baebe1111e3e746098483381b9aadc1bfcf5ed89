@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6181b52b_a4a2d28f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-07T14:02:38Z",
+      "side": 1,
+      "message": "Well, I have the fix, but was curious to see it really tested. I ran TFTF\u0027s SMCCC_ARCH_FEATURE_AVAILABILITY test and triggered an assert about SCR_EL3, I guess ARMv9.4 is not regularly tested?\nERROR:   Unexpected bits 0x20000000 were set in register 1e1100!\nASSERT: services/arm_arch_svc/arm_arch_svc_setup.c:210\nHaving a look now ...",
+      "parentUuid": "78f47322_bdb74060",
+      "revId": "baebe1111e3e746098483381b9aadc1bfcf5ed89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c7e1c7a_482795b4",
         "filename": "include/arch/aarch64/arch_helpers.h",
         "patchSetId": 1
