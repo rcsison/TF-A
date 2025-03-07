@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d4fb12_4b775b34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-03-07T16:37:25Z",
+      "side": 1,
+      "message": "nitpick: could you slightly rephrase:\nWhen tspd is chosen as the SPD target, it builds `tsp` as well. This S-EL1 payload, used for testing, inadvertently uses mrrs/msrr read/write implementation in `modify_el1_common_regs` helper function. This eventually leads to a panic.",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 16,
+        "endChar": 55
+      },
+      "revId": "f52c2ea06b4bf3e80165566616de8cf489f696fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
