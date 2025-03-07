@@ -52,6 +52,24 @@
       "parentUuid": "6c0acb19_f3c7b353",
       "revId": "ffa41a46b0e49598047296d524071ac669bd1a67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521796b4_76b80c6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000931
+      },
+      "writtenOn": "2025-03-07T10:46:22Z",
+      "side": 1,
+      "message": "issue: panics\n\n```\nNOTICE:  BL31: v2.12.0(release):v2.12.0-632-g7c3754107\nNOTICE:  BL31: Built : 11:34:10, Mar  7 2025\nERROR:   nonboot cpus status(0) error!\nERROR:   alloc_region_mem The buffer remain length:1024 is too small for region:0xfdf40508, at least 510830529\nPANIC at PC : 0x0000000000054c18\n```\n\nBuilt from up-to-date Fedora 41\n\n```\n$ aarch64-linux-gnu-gcc --version\naarch64-linux-gnu-gcc (GCC) 14.2.1 20240912 (Red Hat Cross 14.2.1-2)\n```\n\nThe commit before this one at least goes to U-Boot CLI (I haven\u0027t tested if it reaches Linux userspace).",
+      "parentUuid": "e1d61615_d93ff6e7",
+      "revId": "ffa41a46b0e49598047296d524071ac669bd1a67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
