@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37ed9d9_2aec67b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-07T07:44:21Z",
+      "side": 1,
+      "message": "Sorry to be pedantic, Sami, but the entire subject line needs to be lower case, otherwise the CI will complain again.",
+      "revId": "eacbe71edc2dd3ae27b30f1d131f781627b130b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
