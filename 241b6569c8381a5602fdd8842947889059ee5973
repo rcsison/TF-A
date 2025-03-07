@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61529fa_ab7c648b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-07T16:02:51Z",
+      "side": 1,
+      "message": "will hold on to this patch till we understand why sctlr2 access is needed in Secure world.",
+      "revId": "241b6569c8381a5602fdd8842947889059ee5973",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
