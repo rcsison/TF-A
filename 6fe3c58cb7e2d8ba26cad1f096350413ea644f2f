@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee114f6_fb89c895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-07T09:03:45Z",
+      "side": 1,
+      "message": "Built document: https://ci-builds.trustedfirmware.org/static-files/E9La5qRDk1Jc5_5Gpv9A8HLDnzCnNSSfMRUemgCX-E0xNzQxMzM4MTYyNDM3OjE3OmhhcnJpc29ubXV0YWktYXJtOmpvYi90Zi1hLWJ1aWxkZXIvNTA2MzMyNy9hcnRpZmFjdA\u003d\u003d/artefacts/release/build/html/components/ffa-manifest-binding.html.",
+      "revId": "6fe3c58cb7e2d8ba26cad1f096350413ea644f2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
