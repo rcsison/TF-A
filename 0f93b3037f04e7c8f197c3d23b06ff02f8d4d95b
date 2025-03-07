@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d36f34b4_0543ca4d",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-03-07T15:28:43Z",
+      "side": 1,
+      "message": "As  this new check is just to cater for u-boot as BL33, see if we can come up with a cleaner solution.\n\nBecause u-boot does not need arg1-arg3, but we are updating them un-necessarily",
+      "revId": "0f93b3037f04e7c8f197c3d23b06ff02f8d4d95b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bee24539_8690bb4d",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 11
