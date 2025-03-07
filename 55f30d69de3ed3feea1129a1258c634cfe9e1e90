@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07af47f3_ff08c167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-03-07T17:07:59Z",
+      "side": 1,
+      "message": "nit: should the scope be cpus? wouldnt cpufeat be more appropriate?",
+      "revId": "55f30d69de3ed3feea1129a1258c634cfe9e1e90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
