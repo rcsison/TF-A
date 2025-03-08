@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf34c0bd_aa3961ea",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-08T06:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb273da5_f94d0804",
+      "revId": "aed3c72a1f031f92d94d3a43d6558767a246f11c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29fb5600_0614cbdd",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-13T15:25:41Z",
       "side": 1,
       "message": "15:0",
+      "range": {
+        "startLine": 694,
+        "startChar": 13,
+        "endLine": 694,
+        "endChar": 17
+      },
+      "revId": "aed3c72a1f031f92d94d3a43d6558767a246f11c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed21e20_79a44d6d",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-08T06:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29fb5600_0614cbdd",
       "range": {
         "startLine": 694,
         "startChar": 13,
@@ -81,6 +123,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1007be_ef2fc576",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-08T06:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce7e9ef_873e7695",
+      "range": {
+        "startLine": 522,
+        "startChar": 6,
+        "endLine": 522,
+        "endChar": 28
+      },
+      "revId": "aed3c72a1f031f92d94d3a43d6558767a246f11c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2be38d34_156c8150",
@@ -94,6 +160,24 @@
       "writtenOn": "2025-02-13T15:25:41Z",
       "side": 1,
       "message": "Need a plat call here to update the MECID\n\nalso could do some generic input validation here.",
+      "revId": "aed3c72a1f031f92d94d3a43d6558767a246f11c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e73ef80_52d1fa41",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-08T06:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be38d34_156c8150",
       "revId": "aed3c72a1f031f92d94d3a43d6558767a246f11c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
