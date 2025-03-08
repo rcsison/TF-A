@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c53ed7_7ea2fa20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-08T04:59:50Z",
+      "side": 1,
+      "message": "One of the customer requires the support to query the ATF branch / version. This is so that they can remotely read out the version and deploy software upgrades accordingly, without the need for a re-boot.",
+      "parentUuid": "2451655c_00619471",
+      "revId": "562d437f1c0bebe579c0e083bce211f1d7ce79c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeff4690_8f00fa5d",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-07T16:10:32Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 4,
+        "startChar": 16,
+        "endLine": 4,
+        "endChar": 20
+      },
+      "revId": "562d437f1c0bebe579c0e083bce211f1d7ce79c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cd3e1d_ddf1eb1b",
+        "filename": "plat/intel/soc/agilex/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-08T04:59:50Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "eeff4690_8f00fa5d",
       "range": {
         "startLine": 4,
         "startChar": 16,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d33de30_2178f90b",
+        "filename": "plat/intel/soc/common/include/socfpga_sip_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-08T04:59:50Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "a5b423c2_b33c721c",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "562d437f1c0bebe579c0e083bce211f1d7ce79c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62d76a43_1f105763",
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1854ddc_0d186b10",
+        "filename": "plat/intel/soc/n5x/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-08T04:59:50Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "62d76a43_1f105763",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "562d437f1c0bebe579c0e083bce211f1d7ce79c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0053e2bb_d1b02eb2",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-03-07T16:10:32Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 4,
+        "startChar": 16,
+        "endLine": 4,
+        "endChar": 20
+      },
+      "revId": "562d437f1c0bebe579c0e083bce211f1d7ce79c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01853ceb_25fe3265",
+        "filename": "plat/intel/soc/stratix10/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-08T04:59:50Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "0053e2bb_d1b02eb2",
       "range": {
         "startLine": 4,
         "startChar": 16,
