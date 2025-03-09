@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c77e81_d8742268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-09T15:34:54Z",
+      "side": 1,
+      "message": "Intermittent CI failure: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/100303/.",
+      "revId": "cedb9aa1b50c95ec35a9c9eb21026015bd6725b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
