@@ -51,7 +51,7 @@ struct dcc_console {
 
 static inline uint32_t __dcc_getstatus(void)
 {
-	return read_mdccsr_el0();
+	return (uint32_t)read_mdccsr_el0();
 }
 
 #if ENABLE_CONSOLE_GETC
