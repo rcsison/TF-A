@@ -34,6 +34,24 @@
       "parentUuid": "a2d54072_dbf63505",
       "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62000e9c_19ac451b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2025-03-10T19:23:41Z",
+      "side": 1,
+      "message": "You probably also want:\nhttps://android.googlesource.com/trusty/external/trusted-firmware-a/+/71d7b056bab4f868768740a283648f4a39188df4",
+      "parentUuid": "33cdb380_f6544020",
+      "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
