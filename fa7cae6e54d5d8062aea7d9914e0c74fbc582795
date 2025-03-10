@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b8dcee_6b7b6321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-10T13:03:24Z",
+      "side": 1,
+      "message": "Failure was flakiness - passed on rerun: https://ci.trustedfirmware.org/job/tf-a-builder/5079245/\n\nStatic checks are from files that will be build in a variety of platoforms.",
+      "revId": "fa7cae6e54d5d8062aea7d9914e0c74fbc582795",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
