@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708a0257_b1b18adc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-10T07:52:07Z",
+      "side": 1,
+      "message": "I agree the feature is an exception but that\u0027s not how I read the spec.\n\nSpec says \"Accesses to registers listed in SCR_EL3.TRNDR are emulated by firmware or access directly the physical register\". And the registers guarded by this bit depend on FEAT_RNG_TRAP but even if that\u0027s not present, the meaning is preserved - the registers will work as long as FEAT_RNG is present. So I don\u0027t think we can drop the check fully.\n\nThe only case where lower ELs shouldn\u0027t expect this to work is in the FEAT_RNG_TRAP present, SCR_EL3.TRNDR\u003d0, and FEAT_RNG not present case.",
+      "revId": "603e5652b3bc5353d04b15fbe8c5c73c310b5cae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
