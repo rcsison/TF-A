@@ -16,6 +16,23 @@
       "message": "Propagating Verified+1 from the top patch.",
       "revId": "af1dd6e1a58957dc04747b9c87f482166022265c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245700e9_e042bfe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-10T14:25:20Z",
+      "side": 1,
+      "message": "hmm, I did the same thing :D https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35697\n\nMy patch is a direct copy from tftf, would it be useful to use instead?",
+      "revId": "af1dd6e1a58957dc04747b9c87f482166022265c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
