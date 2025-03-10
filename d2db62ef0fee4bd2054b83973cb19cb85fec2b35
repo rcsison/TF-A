@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6bba5ac_56d8aaff",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-03-10T05:18:15Z",
+      "side": 1,
+      "message": "Does this requires to be alphabetical?",
+      "revId": "d2db62ef0fee4bd2054b83973cb19cb85fec2b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78259c8d_d7141a1c",
         "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci_transport.h",
         "patchSetId": 13
