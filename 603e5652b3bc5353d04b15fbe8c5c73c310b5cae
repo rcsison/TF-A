@@ -16,6 +16,24 @@
       "message": "I agree the feature is an exception but that\u0027s not how I read the spec.\n\nSpec says \"Accesses to registers listed in SCR_EL3.TRNDR are emulated by firmware or access directly the physical register\". And the registers guarded by this bit depend on FEAT_RNG_TRAP but even if that\u0027s not present, the meaning is preserved - the registers will work as long as FEAT_RNG is present. So I don\u0027t think we can drop the check fully.\n\nThe only case where lower ELs shouldn\u0027t expect this to work is in the FEAT_RNG_TRAP present, SCR_EL3.TRNDR\u003d0, and FEAT_RNG not present case.",
       "revId": "603e5652b3bc5353d04b15fbe8c5c73c310b5cae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b4af47_423bef9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-10T11:11:09Z",
+      "side": 1,
+      "message": "OK, reading the SMCCC spec again, I\u0027d say we should drop this bit entirely from the bitmask. The SMCCC spec says bits reported by the SMCCC_ARCH_FEATURE_AVAILABILITY interface describe availability of the corresponding feature to lower ELs. FEAT_RNG_TRAP (in contrast to FEAT_RNG) is a pure EL3 feature, which lower ELs don\u0027t have any use for.\nIf ID_AA64ISAR0_EL1.RNDR is \u003e0, accesses to the RNDR and RNDRRS system registers always work. As SCR_EL3.TRNDR resets to 0, EL3 firmware does not need to be aware of TRNDR. If TRNDR stays at 0, RNDR accesses work. If firmware knows about TRNDR and sets it deliberately to 1, it would only do so to handle the trap, so RNDR access would still work. So this is fine and should not be reported by this call, as mentioned in DEN0028 7.8 SMCCC_ARCH_FEATURE_AVAILABILITY:\n\".... Callers to this function can use\nthis information to avoid using a feature which may lead to an unhandled trap at EL3.\"\n\nOne could argue that there might be some interest in lower ELs to know whether RNDR accesses are intercepted by EL3, but the idea of TRNDR is to make this transparent to the users, and the RNDR feature remains usable, and is clearly not an unhandled trap.\n\nDoes that make sense?",
+      "parentUuid": "708a0257_b1b18adc",
+      "revId": "603e5652b3bc5353d04b15fbe8c5c73c310b5cae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
