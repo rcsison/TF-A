@@ -16,6 +16,23 @@
       "message": "Ci failure is unrelated to change",
       "revId": "6ee5ace167fc146a6a408d73a1395cb877b7d5d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affd739b_5a2892ca",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-10T07:27:11Z",
+      "side": 1,
+      "message": "apologies, but I\u0027ve only just remembered: this needs to be added to include/services/arm_arch_svc.h. The spec doesn\u0027t list this bit so at a minimum it needs to be ignored, but because it guards registers I think it would need to be in the _feats list.",
+      "revId": "6ee5ace167fc146a6a408d73a1395cb877b7d5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
