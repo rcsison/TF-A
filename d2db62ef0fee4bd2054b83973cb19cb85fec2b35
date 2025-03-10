@@ -87,6 +87,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e048c6_0d0ab92d",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-10T12:53:57Z",
+      "side": 1,
+      "message": "Since the CI didn\u0027t complaint I don\u0027t think this needs to be changed\nhttps://gist.github.com/DhruvaG2000/2aba6238cac3afd05ac3e12efd2f1f64",
+      "parentUuid": "e6bba5ac_56d8aaff",
+      "revId": "d2db62ef0fee4bd2054b83973cb19cb85fec2b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78259c8d_d7141a1c",
