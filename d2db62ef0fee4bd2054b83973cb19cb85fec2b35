@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3938dbf9_85f23391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-10T12:47:57Z",
+      "side": 1,
+      "message": "Thanks for the review Sebin,\nI will address this in next few revisions.\nI am also fixing the CI issues for now",
+      "revId": "d2db62ef0fee4bd2054b83973cb19cb85fec2b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b7875d5_5e16cef1",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-03-10T05:12:44Z",
       "side": 1,
       "message": "Since we have removed the secure header fully to ti_sci.c it is better to remove skipping of secure header in ti_sci.c itself",
+      "revId": "d2db62ef0fee4bd2054b83973cb19cb85fec2b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d150adf0_ef93ecdb",
+        "filename": "plat/ti/k3/common/drivers/sec_proxy/sec_proxy.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-10T12:47:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b7875d5_5e16cef1",
       "revId": "d2db62ef0fee4bd2054b83973cb19cb85fec2b35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -69,6 +104,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d1ba03_f7c6abf8",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci_transport.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-10T12:47:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "78259c8d_d7141a1c",
+      "revId": "d2db62ef0fee4bd2054b83973cb19cb85fec2b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a589b63d_efcc9172",
@@ -82,6 +135,24 @@
       "writtenOn": "2025-03-10T05:12:44Z",
       "side": 1,
       "message": "Is this structure good to be in tisci_protocl.h ? \nAlso for all the TISCI message structure secure header is not part of the message, why is it added here?",
+      "revId": "d2db62ef0fee4bd2054b83973cb19cb85fec2b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee2681d_518e800c",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci_transport.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-10T12:47:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a589b63d_efcc9172",
       "revId": "d2db62ef0fee4bd2054b83973cb19cb85fec2b35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
