@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d54072_dbf63505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-03-10T12:53:34Z",
+      "side": 1,
+      "message": "Can you please check if there can be a common resolution compared to https://android.googlesource.com/trusty/external/trusted-firmware-a/+/4735252168b0dd923c934d05ecfab16c4465d8cd ? Thanks.",
+      "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
