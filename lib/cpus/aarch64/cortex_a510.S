@@ -168,7 +168,7 @@ workaround_reset_end cortex_a510, ERRATUM(2666669)
 check_erratum_ls cortex_a510, ERRATUM(2666669), CPU_REV(1, 1)
 
 .global erratum_cortex_a510_2684597_wa
-workaround_runtime_start cortex_a510, ERRATUM(2684597), ERRATA_A510_2684597, CORTEX_A510_MIDR
+workaround_runtime_start cortex_a510, ERRATUM(2684597), ERRATA_A510_2684597
 	/*
 	 * Many assemblers do not yet understand the "tsb csync" mnemonic,
 	 * so use the equivalent hint instruction.
@@ -187,6 +187,7 @@ check_erratum_range cortex_a510, ERRATUM(2971420), CPU_REV(0, 1), CPU_REV(1, 3)
 	 * ----------------------------------------------------
 	 */
 func cortex_a510_core_pwr_dwn
+	apply_erratum cortex_a510, ERRATUM(2684597), ERRATA_A510_2684597, NO_GET_CPU_REV
 	/* ---------------------------------------------------
 	 * Enable CPU power down bit in power control register
 	 * ---------------------------------------------------
