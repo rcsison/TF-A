@@ -160,6 +160,11 @@ ENABLE_FEAT_RAS			?=	0
 # direct setting. Use BRANCH_PROTECTION to enable PAUTH.
 ENABLE_PAUTH			?=	0
 
+# Flag to enable Pointer Authentication with link register. Since this flag
+# needs the FEAT_PAUTH_LR optional extension it must be enabled in addition to
+# the BRANCH_PROTECTION flag.
+ENABLE_FEAT_PAUTH_LR		?=	0
+
 # Include pointer authentication (ARMv8.3-PAuth) registers in cpu context. This
 # must be set to 1 if the platform wants to use this feature in the Secure
 # world. It is not necessary for use in the Non-secure world.
