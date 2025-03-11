@@ -102,7 +102,6 @@ static u_register_t get_elr_el3(u_register_t spsr_el3, u_register_t vbar, unsign
  * impacts generation of SPSR, since these features are not implemented in TF-A
  * at the time of release, just log the feature names here to be taken up when
  * feature support is introduced.
- *  - FEAT_PAuth_LR (2023 extension)
  *  - FEAT_UINJ (2024 extension)
  */
 u_register_t create_spsr(u_register_t old_spsr, unsigned int target_el)
@@ -202,6 +201,12 @@ u_register_t create_spsr(u_register_t old_spsr, unsigned int target_el)
 			gcscr = read_gcscr_el1();
 		}
 		new_spsr |= (gcscr & GCSCR_EXLOCK_EN_BIT) ? SPSR_EXLOCK_BIT_AARCH64 : 0;
+	}
+
+	/* If FEAT_PAUTH_LR present then zero the PACM bit. */
+	new_spsr |= old_spsr & SPSR_PACM_BIT_AARCH64;
+	if (is_feat_pauth_lr_present()) {
+		new_spsr &= ~SPSR_PACM_BIT_AARCH64;
 	}
 
 	return new_spsr;
