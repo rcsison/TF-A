@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -14,6 +14,35 @@
 	.global	pauth_disable_el3
 	.globl	pauth_load_bl31_apiakey
 	.globl	pauth_load_bl1_apiakey_enable
+
+/* -------------------------------------------------------------
+ * Helper function to detect whether FEAT_PAUTH_LR is supported
+ * Returns x0, 0 for not supported, and 1 for supported
+ * Clobbers x0 and x1
+ * -------------------------------------------------------------
+ */
+func is_feat_pauth_lr_present
+	/* First check id_aa64isar1_el1.api == 0b0110 */
+	mrs	x0, id_aa64isar1_el1
+	and	x1, x0, #(ID_AA64ISAR1_API_MASK << ID_AA64ISAR1_API_SHIFT)
+	cmp	x1, #(0b0110 << ID_AA64ISAR1_API_SHIFT)
+	beq	pauth_lr_supported
+	/* Next check id_aa64isar1_el1.apa == 0b0110 */
+	and	x1, x0, #(ID_AA64ISAR1_APA_MASK << ID_AA64ISAR1_APA_SHIFT)
+	cmp	x1, #(0b0110 << ID_AA64ISAR1_APA_SHIFT)
+	beq	pauth_lr_supported
+	/* Last, check id_aa64isar2_el1.apa3 == 0b0110 */
+	mrs	x0, id_aa64isar2_el1
+	and	x1, x0, #(ID_AA64ISAR2_APA3_MASK << ID_AA64ISAR2_APA3_SHIFT)
+	cmp	x1, #(0b0110 << ID_AA64ISAR2_APA3_SHIFT)
+	beq	pauth_lr_supported
+	mov	x0, #0
+	ret
+
+pauth_lr_supported:
+	mov	x0, #1
+	ret
+endfunc is_feat_pauth_lr_present
 
 /* -------------------------------------------------------------
  * Program APIAKey_EL1 and enable pointer authentication in EL1
@@ -79,6 +108,21 @@ func pauth_init_enable_el3
 	bic	x0, x0, #SCTLR_BT_BIT
 #endif
 	msr	sctlr_el3, x0
+
+/*
+ * TODO FEAT_PAUTH_LR is optional from v9.4 so need to figure out how to tell
+ * the compiler that the instructions are available.
+ */
+#if ARM_ARCH_AT_LEAST(9, 4)
+	/* Check if PAUTH_LR can be enabled, and if so enable for EL3 */
+	bl	is_feat_pauth_lr_present
+	cbz	x0, skip_pauth_lr_init_el3
+	mrs	x0, sctlr2_el3
+	orr	x0, x0, #SCTLR2_EnPACM_BIT
+	msr	sctlr2_el3, x0
+skip_pauth_lr_init_el3:
+#endif
+
 	isb
 
 	ldp	x29, x30, [sp], #16
