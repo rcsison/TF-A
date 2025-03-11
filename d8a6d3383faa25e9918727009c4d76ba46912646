@@ -87,6 +87,24 @@
       "parentUuid": "0da27ee5_de97da21",
       "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab51c3b_bda1b3c6",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-03-11T15:40:06Z",
+      "side": 1,
+      "message": "\u003e Given this, I\u0027m unsure whether the downstream version is technically speaking compliant for the FF-A \u003c 1.2 case. I tend to feel that part of the SMCCC is misguided, and maybe could be addressed on the FF-A side if not relaxed outright?\n\nOn FF-A \u003c1.2: all calls use only the first 8 registers: x0-x7 or w0-w7, the rest are preserved. Our downstream patch should be compliant with that, if not then we need to fix it.\n\nOn FF-A 1.2+: right now some 32-bit calls (e.g. `FFA_MSG_WAIT`) use a combination of w0-w7 and x0-x17. Pinging @achin.gupta@arm.com, I think the spec will be amended for SMC32 to use x0-x7 (and preserve the rest), while SMC64 will use the full set of registers (as implemented in the Trusty patch).",
+      "parentUuid": "777be09d_68746742",
+      "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
