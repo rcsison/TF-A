@@ -33,6 +33,24 @@
       "message": "apologies, but I\u0027ve only just remembered: this needs to be added to include/services/arm_arch_svc.h. The spec doesn\u0027t list this bit so at a minimum it needs to be ignored, but because it guards registers I think it would need to be in the _feats list.",
       "revId": "6ee5ace167fc146a6a408d73a1395cb877b7d5d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6f7a98_cd622684",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-11T02:37:29Z",
+      "side": 1,
+      "message": "Yes, good point. Can be in the ignored list since the MEC registers are not accessible in NS world and should not be modified by NS software ?",
+      "parentUuid": "affd739b_5a2892ca",
+      "revId": "6ee5ace167fc146a6a408d73a1395cb877b7d5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
