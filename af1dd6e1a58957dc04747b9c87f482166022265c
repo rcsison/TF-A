@@ -122,6 +122,24 @@
       "parentUuid": "683a560c_a5dc9957",
       "revId": "af1dd6e1a58957dc04747b9c87f482166022265c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c150182_c3209051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-03-11T11:14:40Z",
+      "side": 1,
+      "message": "for (1) any benefits as such using EXTRACT over EXTRACT_FIELD?\nAgreeing for (2) after reviewing the macro, as mask is precomputed.\n\nStill I think some advantages of EXTRACT_FIELD -\n\nEXTRACT_FIELD isn’t tied to predefined regfield_WIDTH and regfield_SHIFT,making it more versatile for cases beyond structured register definitions. If a field isn’t already defined, EXTRACT_FIELD can be used immediately without needing additional macro definitions.\n\nEXTRACT_FIELD(val, mask, shift) shows exactly what’s happening at the call site, avoiding an extra layer of indirection.\nWhile compilers optimize both, having explicit masks and shifts can help with quick verification and debugging.\n\nIf extraction is needed for both registers and other bitfield-based values, EXTRACT_FIELD provides a uniform approach without requiring separate macros for structured fields.\n\nThat said, I see the benefit of EXTRACT(regfield, reg) for structured register accesses, but I’d argue EXTRACT_FIELD provides more flexibility and explicit control, making it easier to apply beyond predefined register fields.",
+      "parentUuid": "0746f2de_a69890e2",
+      "revId": "af1dd6e1a58957dc04747b9c87f482166022265c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
