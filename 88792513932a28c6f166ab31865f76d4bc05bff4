@@ -16,6 +16,24 @@
       "message": "Seems right but I don\u0027t get why this flag is separate to begin with...",
       "revId": "88792513932a28c6f166ab31865f76d4bc05bff4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aebf226_842b936a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-11T13:46:44Z",
+      "side": 1,
+      "message": "Is it used downstream, maybe? But I agree, I don\u0027t see any user of this option, and there would need to be code actually handling the exception, just setting the TERR bit in itself is quite pointless.\n\nThe CI build fails because of TFTF failing one test, a fix for which has already been posted: https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/35889\n\u003e Executing \u0027SMCCC_ARCH_FEATURE_AVAILABILITY test\u0027\n  TEST COMPLETE                                                 Failed\nMDCR_EL3 still has values set: 0x80. Test needs to be updated",
+      "parentUuid": "ef8361a4_c098bb09",
+      "revId": "88792513932a28c6f166ab31865f76d4bc05bff4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
