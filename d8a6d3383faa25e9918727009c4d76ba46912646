@@ -105,6 +105,24 @@
       "parentUuid": "777be09d_68746742",
       "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8ceb07_a0b1f18c",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1000541
+      },
+      "writtenOn": "2025-03-11T16:13:16Z",
+      "side": 1,
+      "message": "Some FF-A 1.0 functions define that unused x0-x7/w0-w7 registers MBZ. But some leave certain registers IMPLEMENTATION DEFINED. If FF-A said all these registers should always be considered as results then there would be no discrepancy. But I can\u0027t see that it does.",
+      "parentUuid": "4ab51c3b_bda1b3c6",
+      "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
