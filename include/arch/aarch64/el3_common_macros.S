@@ -45,6 +45,17 @@
 	msr	sctlr_el3, x0
 	isb
 
+#if ENABLE_FEAT_SCTLR2
+#if ENABLE_FEAT_SCTLR2 > 1
+	mrs	x1, ID_AA64MMFR3_EL1
+	ubfx	x1, x1, ID_AA64MMFR3_EL1_SCTLR2_SHIFT, ID_AA64MMFR3_EL1_SCTLR2_LENGTH
+	cbz	x1, feat_sctlr2_not_supportedf:
+#endif
+	mov	x1, #SCTLR2_RESET_VAL
+	msr	SCTLR2_EL3, x1
+feat_sctlr2_not_supported:
+#endif
+
 #ifdef IMAGE_BL31
 	/* ---------------------------------------------------------------------
 	 * Initialise the per-cpu cache pointer to the CPU.
