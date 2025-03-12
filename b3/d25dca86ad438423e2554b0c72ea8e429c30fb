@@ -1,0 +1,10 @@
+Allow-CI+1: Akshay Belsare <Akshay.Belsare@amd.com>
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Owner-Review+1: Michal Šimek <michal.simek@amd.com>
+Code-Review+1: Senthil Nathan Thangaraj <senthilnathan.thangaraj@amd.com>
+Submitted-by: Yann Gautier <yann.gautier@st.com>
+Submitted-at: Wed, 12 Mar 2025 09:14:22 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35885
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
