@@ -33,6 +33,183 @@
       "message": "Hi Maintainers,\n\nThe CI build failure is due to new added files. It already covered in tf-cov-make script. Please help to review on this patch.\n\nlib/libc/strcpy_s.c\nlib/libc/strnlen_s.c",
       "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3cb25bf_0af410d9",
+        "filename": "include/lib/libc/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "These names both collide with the functions of the same name from C11, but behave quite differently - can we give these alternative names?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 60
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd457b0_3cd85101",
+        "filename": "include/lib/libc/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "`dest` and `src` should both be `restrict` - the implementation does not take overlapping buffers into account (and shouldn\u0027t, in accordance with C11)",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96cbf977_2002f86d",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "Enclose block in braces",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c39c59_ce96a90d",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "This can never be true",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d564aa24_26906037",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "Enclose block in braces",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c12fbe_17119e14",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "This loop neglects to copy the null terminator.\n\nGiven a `dest_size` of 4 and a `src` of \"abc\" (`[\u0027a\u0027, \u0027b\u0027, \u0027c\u0027, 0 ]`):\n\n- `((--dest_size \u003d\u003d 3) \u003e 0 \u003d\u003d true)`, `dest \u003d\u003d [\u0027a\u0027, ?, ?, ?]`\n- `((--dest_size \u003d\u003d 2) \u003e 0 \u003d\u003d true)`, `dest \u003d\u003d [\u0027a\u0027, \u0027b\u0027, ?, ?]`\n- `((--dest_size \u003d\u003d 1) \u003e 0 \u003d\u003d true)`, `dest \u003d\u003d [\u0027a\u0027, \u0027b\u0027, \u0027c\u0027, ?]`\n- `((--dest_size \u003d\u003d 0) \u003e 0 \u003d\u003d false)`\n\nAddirionally, to comply with MISRA, side-effects should not be hidden: https://pvs-studio.com/en/docs/warnings/v2554/\n\nInstead, perhaps try something like:\n\n```\nfor (dest[src_len] \u003d \u0027\\0\u0027; src_len \u003e 0; src_len--) {\n    dest[src_len - 1] \u003d src[src_len - 1];\n}\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946df802_18a350a0",
+        "filename": "lib/libc/strnlen_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "Enclose block in braces",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7041df_5061ff67",
+        "filename": "lib/libc/strnlen_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "Sub-expressions should be wrapped in parentheses",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca974b7_7b242a1f",
+        "filename": "lib/libc/strnlen_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-12T16:45:14Z",
+      "side": 1,
+      "message": "Enclose block in braces",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
