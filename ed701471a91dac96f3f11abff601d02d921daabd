@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fdca3c_80d2f081",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db666cf2_70b2d086",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "293da9c9_d5c0034b",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "bl_params !\u003d NULL",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafec978_61b68b3c",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293da9c9_d5c0034b",
       "range": {
         "startLine": 112,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1291e70a_0bd18e6c",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e811d533_9c14bacc",
+      "range": {
+        "startLine": 200,
+        "startChar": 69,
+        "endLine": 200,
+        "endChar": 71
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f826219_02afd8a3",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "define?",
+      "range": {
+        "startLine": 227,
+        "startChar": 24,
+        "endLine": 227,
+        "endChar": 25
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a0225f_70ac652d",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f826219_02afd8a3",
       "range": {
         "startLine": 227,
         "startChar": 24,
@@ -133,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2249f36_6151eb9e",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fe13a12_7d760171",
+      "range": {
+        "startLine": 249,
+        "startChar": 58,
+        "endLine": 249,
+        "endChar": 63
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffdd7fb5_98a887cf",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "define?",
+      "range": {
+        "startLine": 256,
+        "startChar": 46,
+        "endLine": 256,
+        "endChar": 47
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5aaaf95_d5a0bd53",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffdd7fb5_98a887cf",
       "range": {
         "startLine": 256,
         "startChar": 46,
@@ -179,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0a4fc6_97cc889c",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a7345c_8cc78130",
+      "range": {
+        "startLine": 260,
+        "startChar": 46,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf51e7f_1911e65f",
@@ -192,6 +360,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "same...",
+      "range": {
+        "startLine": 264,
+        "startChar": 90,
+        "endLine": 264,
+        "endChar": 91
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9156022c_c368cdc7",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf51e7f_1911e65f",
       "range": {
         "startLine": 264,
         "startChar": 90,
@@ -225,6 +417,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c492cfdf_5ba2b91b",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09720682_736c8b17",
+      "range": {
+        "startLine": 265,
+        "startChar": 91,
+        "endLine": 265,
+        "endChar": 92
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a98dd20_e5623a29",
@@ -238,6 +454,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "same...",
+      "range": {
+        "startLine": 286,
+        "startChar": 38,
+        "endLine": 286,
+        "endChar": 39
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a02b4fc_0fe22701",
+        "filename": "plat/altera/soc/agilex3/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a98dd20_e5623a29",
       "range": {
         "startLine": 286,
         "startChar": 38,
@@ -271,6 +511,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf4bec7_128d0a03",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_cache.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0ff3f4_781285f1",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99236378_eee62860",
@@ -284,6 +548,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "define?",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7749a2fe_5ee4fa24",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_clock_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99236378_eee62860",
       "range": {
         "startLine": 75,
         "startChar": 15,
@@ -317,6 +605,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be7c17d_1856c3fb",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_iossm_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b745c8a_7818a339",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "029eb3c0_0b1c8b2c",
@@ -330,6 +642,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a574f8_0866399e",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_memory_controller.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "029eb3c0_0b1c8b2c",
       "range": {
         "startLine": 2,
         "startChar": 22,
@@ -363,6 +699,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa8a8ea_c195a3a4",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_memory_controller.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d52eebf_7fd65080",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1159229d_262c84b1",
@@ -376,6 +736,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "status !\u003d 0",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 11
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f3a66f_9165ff03",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_memory_controller.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1159229d_262c84b1",
       "range": {
         "startLine": 158,
         "startChar": 5,
@@ -409,6 +793,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2cce52_60192a85",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_memory_controller.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1dcd1b7_1742e707",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 11
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b5b4643_41fb8b8c",
@@ -422,6 +830,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "ddr_conf !\u003d 0",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 13
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9426bf92_b7dd3872",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_memory_controller.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b5b4643_41fb8b8c",
       "range": {
         "startLine": 197,
         "startChar": 5,
@@ -455,6 +887,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67ddec0_0ea770ff",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_memory_controller.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d505b56_7abb0466",
+      "range": {
+        "startLine": 346,
+        "startChar": 34,
+        "endLine": 346,
+        "endChar": 38
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca640c0b_0b2b73c3",
@@ -468,6 +924,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "define?",
+      "range": {
+        "startLine": 365,
+        "startChar": 59,
+        "endLine": 365,
+        "endChar": 63
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da722639_cc4e486c",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_memory_controller.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca640c0b_0b2b73c3",
       "range": {
         "startLine": 365,
         "startChar": 59,
@@ -501,6 +981,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1bef4bd_8d48c7e7",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd71525_31812049",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c182a946_a447c025",
@@ -514,6 +1018,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baff2520_566b2b62",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_pinmux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c182a946_a447c025",
       "range": {
         "startLine": 3,
         "startChar": 17,
@@ -547,6 +1075,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "186214c8_20b841b6",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_power_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d8e568_7d7c63cf",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee2723e_7722c7b7",
@@ -560,6 +1112,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "reg \u0026 SOCFPGA_SYSMGR_BOOT_SCRATCH_POR_0_MASK !\u003d 0",
+      "range": {
+        "startLine": 294,
+        "startChar": 5,
+        "endLine": 294,
+        "endChar": 49
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b02283d_518b84bf",
+        "filename": "plat/altera/soc/common/drivers/ddr/ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee2723e_7722c7b7",
       "range": {
         "startLine": 294,
         "startChar": 5,
@@ -593,6 +1169,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5538146_82df0adb",
+        "filename": "plat/altera/soc/common/drivers/ddr/ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b84535d_6f6ef187",
+      "range": {
+        "startLine": 380,
+        "startChar": 5,
+        "endLine": 380,
+        "endChar": 8
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ce46e7_9846e72d",
@@ -606,6 +1206,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "ret !\u003d 0",
+      "range": {
+        "startLine": 404,
+        "startChar": 5,
+        "endLine": 404,
+        "endChar": 8
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac77947_884dcaf1",
+        "filename": "plat/altera/soc/common/drivers/ddr/ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ce46e7_9846e72d",
       "range": {
         "startLine": 404,
         "startChar": 5,
@@ -639,6 +1263,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffe0d9c_8cf2f44f",
+        "filename": "plat/altera/soc/common/drivers/ddr/ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c33ee4_7465d794",
+      "range": {
+        "startLine": 411,
+        "startChar": 5,
+        "endLine": 411,
+        "endChar": 8
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2c30eda_9c41ef15",
@@ -652,6 +1300,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "(mmio_read_32(umctl2_base + DDR4_SBRCTL_OFFSET) \u0026 DDR4_SBRCTL_SCRUB_WRITE) \u003d\u003d 0",
+      "range": {
+        "startLine": 434,
+        "startChar": 6,
+        "endLine": 434,
+        "endChar": 80
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae46a1b_ab65fcf7",
+        "filename": "plat/altera/soc/common/drivers/ddr/ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c30eda_9c41ef15",
       "range": {
         "startLine": 434,
         "startChar": 6,
@@ -685,6 +1357,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2744f0_151d9f7f",
+        "filename": "plat/altera/soc/common/drivers/ddr/ddr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba12ada_aa6c444b",
+      "range": {
+        "startLine": 463,
+        "startChar": 5,
+        "endLine": 463,
+        "endChar": 8
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54214ba2_346f8800",
@@ -698,6 +1394,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "cad_qspi_stig_cmd_helper(cad_qspi_cs, cmd !\u003d 0",
+      "range": {
+        "startLine": 166,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 46
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3c4efc_95acf071",
+        "filename": "plat/altera/soc/common/drivers/qspi/cadence_qspi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "54214ba2_346f8800",
       "range": {
         "startLine": 166,
         "startChar": 5,
@@ -731,6 +1451,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71d75a6_a4fe00e4",
+        "filename": "plat/altera/soc/common/drivers/qspi/cadence_qspi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "488efa36_b286ca57",
+      "range": {
+        "startLine": 291,
+        "startChar": 5,
+        "endLine": 294,
+        "endChar": 44
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d4e464_a54ed4ca",
@@ -744,6 +1488,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "same here...",
+      "range": {
+        "startLine": 301,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 47
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597073c4_5cec8300",
+        "filename": "plat/altera/soc/common/drivers/qspi/cadence_qspi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "40d4e464_a54ed4ca",
       "range": {
         "startLine": 301,
         "startChar": 2,
@@ -777,6 +1545,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8a7e76_3c9f5135",
+        "filename": "plat/altera/soc/common/include/socfpga_system_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c49e135a_c4388de3",
+      "range": {
+        "startLine": 3,
+        "startChar": 22,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b7919f6_b361a3ab",
@@ -790,6 +1582,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "(i \u0026 8) \u003d\u003d 0",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 14
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0f1b51_0a914829",
+        "filename": "plat/altera/soc/common/lib/sha/sha.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b7919f6_b361a3ab",
       "range": {
         "startLine": 149,
         "startChar": 8,
@@ -823,6 +1639,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7930aef_6294cf11",
+        "filename": "plat/altera/soc/common/lib/sha/sha.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72eac6ca_92fccbea",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "682883fe_ceb8eca2",
@@ -836,6 +1676,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "blocks !\u003d 0",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 12
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9106d2_036f7195",
+        "filename": "plat/altera/soc/common/lib/sha/sha.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "682883fe_ceb8eca2",
       "range": {
         "startLine": 245,
         "startChar": 6,
@@ -869,6 +1733,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dc5f87_0f003023",
+        "filename": "plat/altera/soc/common/lib/sha/sha.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dd9f20b_d245c5a7",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 8
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4cb4e5b_cc3ee35e",
@@ -882,6 +1770,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "((crypto_header \u003e\u003e FCS_CS_FIELD_FLAG_OFFSET) \u0026\n\t\tFCS_CS_FIELD_FLAG_INIT) !\u003d 0)",
+      "range": {
+        "startLine": 1144,
+        "startChar": 5,
+        "endLine": 1145,
+        "endChar": 24
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc077e2_a956ca42",
+        "filename": "plat/altera/soc/common/sip/socfpga_sip_fcs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cb4e5b_cc3ee35e",
       "range": {
         "startLine": 1144,
         "startChar": 5,
@@ -915,6 +1827,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a9ddc0_6e6ed9c0",
+        "filename": "plat/altera/soc/common/sip/socfpga_sip_fcs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a7eb63_16ce57d9",
+      "range": {
+        "startLine": 1161,
+        "startChar": 5,
+        "endLine": 1162,
+        "endChar": 29
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9a2c5a6_ac59b5d7",
@@ -928,6 +1864,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "Same here...",
+      "range": {
+        "startLine": 1603,
+        "startChar": 5,
+        "endLine": 1604,
+        "endChar": 25
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f7d448_135745d0",
+        "filename": "plat/altera/soc/common/sip/socfpga_sip_fcs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a2c5a6_ac59b5d7",
       "range": {
         "startLine": 1603,
         "startChar": 5,
@@ -961,6 +1921,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d35348d_91012e21",
+        "filename": "plat/altera/soc/common/sip/socfpga_sip_fcs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7f730c_321a65e7",
+      "range": {
+        "startLine": 1696,
+        "startChar": 5,
+        "endLine": 1697,
+        "endChar": 24
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3837ccf_839337eb",
@@ -974,6 +1958,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "Same here...",
+      "range": {
+        "startLine": 1820,
+        "startChar": 5,
+        "endLine": 1821,
+        "endChar": 24
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b435be_6e95d273",
+        "filename": "plat/altera/soc/common/sip/socfpga_sip_fcs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3837ccf_839337eb",
       "range": {
         "startLine": 1820,
         "startChar": 5,
@@ -1007,6 +2015,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d577dc_75e2110c",
+        "filename": "plat/altera/soc/common/sip/socfpga_sip_fcs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7817dd80_5a9a9375",
+      "range": {
+        "startLine": 1836,
+        "startChar": 5,
+        "endLine": 1837,
+        "endChar": 29
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79f23b98_686cbf3d",
@@ -1020,6 +2052,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "Same here...",
+      "range": {
+        "startLine": 1949,
+        "startChar": 5,
+        "endLine": 1950,
+        "endChar": 25
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6208a6d0_b588ac4c",
+        "filename": "plat/altera/soc/common/sip/socfpga_sip_fcs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f23b98_686cbf3d",
       "range": {
         "startLine": 1949,
         "startChar": 5,
@@ -1053,6 +2109,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2489213e_a48cb271",
+        "filename": "plat/altera/soc/common/sip/socfpga_sip_fcs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2cc496_652946b8",
+      "range": {
+        "startLine": 1965,
+        "startChar": 5,
+        "endLine": 1966,
+        "endChar": 29
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4938d302_9548a950",
@@ -1066,6 +2146,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "!\u003d 0?",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 25
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeec98ba_c3164660",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4938d302_9548a950",
       "range": {
         "startLine": 198,
         "startChar": 5,
@@ -1099,6 +2203,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdfd1d5_4a4105db",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eadd2d73_98dc2bab",
+      "range": {
+        "startLine": 206,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 25
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d75ca5_b2dc01a0",
@@ -1112,6 +2240,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "same here...",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 25
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cc3fd9_078acc15",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d75ca5_b2dc01a0",
       "range": {
         "startLine": 214,
         "startChar": 5,
@@ -1145,6 +2297,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb155dd_687d9790",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c4b4982_406eb595",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 222,
+        "endChar": 25
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf0fa684_00f5a045",
@@ -1158,6 +2334,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "brg_mask !\u003d 0",
+      "range": {
+        "startLine": 258,
+        "startChar": 5,
+        "endLine": 258,
+        "endChar": 13
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97d42f2_425f76fe",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0fa684_00f5a045",
       "range": {
         "startLine": 258,
         "startChar": 5,
@@ -1191,6 +2391,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95aff603_c51f4c09",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3aee66_1bffb835",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 26
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579d0c7d_00070886",
@@ -1204,6 +2428,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "same here...",
+      "range": {
+        "startLine": 270,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 28
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af08f2c_851b2b6e",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "579d0c7d_00070886",
       "range": {
         "startLine": 270,
         "startChar": 6,
@@ -1237,6 +2485,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d980351_aa8dc21d",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "809606fb_0101d698",
+      "range": {
+        "startLine": 291,
+        "startChar": 6,
+        "endLine": 291,
+        "endChar": 26
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca6b11b_e88dce72",
@@ -1250,6 +2522,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "same here...",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 28
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd873944_ccd108ec",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca6b11b_e88dce72",
       "range": {
         "startLine": 296,
         "startChar": 6,
@@ -1283,6 +2579,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa58f56_12853efd",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa2e2f8_e8aa55d1",
+      "range": {
+        "startLine": 311,
+        "startChar": 5,
+        "endLine": 311,
+        "endChar": 13
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0c36677_892700a1",
@@ -1296,6 +2616,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "brg_mask \u0026 RSTMGR_BRGMODRSTMASK_SOC2FPGA !\u003d 0",
+      "range": {
+        "startLine": 907,
+        "startChar": 5,
+        "endLine": 907,
+        "endChar": 45
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db0e5cd_7c76a548",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0c36677_892700a1",
       "range": {
         "startLine": 907,
         "startChar": 5,
@@ -1329,6 +2673,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad36c78_a4a0273f",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c51e17b4_f62c5c92",
+      "range": {
+        "startLine": 947,
+        "startChar": 5,
+        "endLine": 947,
+        "endChar": 47
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5126b1b_4a0905b2",
@@ -1342,6 +2710,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "same here...",
+      "range": {
+        "startLine": 1018,
+        "startChar": 5,
+        "endLine": 1018,
+        "endChar": 45
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382c61b6_0570d8df",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5126b1b_4a0905b2",
       "range": {
         "startLine": 1018,
         "startChar": 5,
@@ -1375,6 +2767,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d90357_38750cf6",
+        "filename": "plat/altera/soc/common/soc/socfpga_reset_manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d67625c8_2a1a8f55",
+      "range": {
+        "startLine": 1106,
+        "startChar": 5,
+        "endLine": 1106,
+        "endChar": 45
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df61e9aa_9613d2e4",
@@ -1388,6 +2804,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "intel_rsu_update_address !\u003d 0",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ae2d2f_3b6f673d",
+        "filename": "plat/altera/soc/common/socfpga_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "df61e9aa_9613d2e4",
       "range": {
         "startLine": 195,
         "startChar": 5,
@@ -1421,6 +2861,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "864697db_5704ea5d",
+        "filename": "plat/altera/soc/common/socfpga_ros.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "518ac3ca_9d6c9389",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87522bf1_506a911c",
@@ -1434,6 +2898,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "!\u003d 0",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6803a60_b918f640",
+        "filename": "plat/altera/soc/common/socfpga_sip_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "87522bf1_506a911c",
       "range": {
         "startLine": 89,
         "startChar": 6,
@@ -1467,6 +2955,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "911acf5b_d416952a",
+        "filename": "plat/altera/soc/common/socfpga_sip_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "bf80c90f_2e439f60",
+      "range": {
+        "startLine": 311,
+        "startChar": 5,
+        "endLine": 311,
+        "endChar": 20
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06f5bf4f_b4bff0d9",
@@ -1480,6 +2992,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "\u003d\u003d 0",
+      "range": {
+        "startLine": 345,
+        "startChar": 7,
+        "endLine": 345,
+        "endChar": 45
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527d941f_3d15b58a",
+        "filename": "plat/altera/soc/common/socfpga_sip_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "06f5bf4f_b4bff0d9",
       "range": {
         "startLine": 345,
         "startChar": 7,
@@ -1513,6 +3049,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc783e34_dfb8fe15",
+        "filename": "plat/altera/soc/common/socfpga_sip_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "8f601564_eb41b893",
+      "range": {
+        "startLine": 511,
+        "startChar": 6,
+        "endLine": 511,
+        "endChar": 45
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca5f9fa_f4ebacaa",
@@ -1526,6 +3086,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "\u003d\u003d 0",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 12
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af48ffc9_5d047fd5",
+        "filename": "plat/altera/soc/common/socfpga_vab.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "dca5f9fa_f4ebacaa",
       "range": {
         "startLine": 86,
         "startChar": 6,
@@ -1559,6 +3143,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48641431_56ee5ace",
+        "filename": "plat/altera/soc/common/socfpga_vab.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "77a0f978_8132d859",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 8
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b5e718c_146d305a",
@@ -1572,6 +3180,30 @@
       "writtenOn": "2025-03-11T22:51:00Z",
       "side": 1,
       "message": "!\u003d 0",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 164,
+        "endChar": 10
+      },
+      "revId": "ed701471a91dac96f3f11abff601d02d921daabd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99a6f6a_ef2b7de9",
+        "filename": "plat/altera/soc/common/socfpga_vab.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T07:29:20Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "9b5e718c_146d305a",
       "range": {
         "startLine": 164,
         "startChar": 6,
