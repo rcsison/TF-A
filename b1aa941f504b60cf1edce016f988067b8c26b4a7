@@ -16,6 +16,23 @@
       "message": "Hi Maintainers,\n\nThe CI build failure is due to new added files. It already covered in tf-cov-make script. Please help to review on this patch.\n\nlib/libc/strcpy_s.c\nlib/libc/strnlen_s.c",
       "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517cee82_aa6bf0d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-12T03:14:44Z",
+      "side": 1,
+      "message": "Hi Maintainers,\n\nThe CI build failure is due to new added files. It already covered in tf-cov-make script. Please help to review on this patch.\n\nlib/libc/strcpy_s.c\nlib/libc/strnlen_s.c",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
