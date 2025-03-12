@@ -16,6 +16,24 @@
       "message": "Thanks @Yann, do you know which version of Husky introduced the deprecation?",
       "revId": "b47dddd061e92054c3b2096fc8aa9688bfef68d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b8a28d_fad6517f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-03-12T14:36:59Z",
+      "side": 1,
+      "message": "Hi Chris,\nIt seems it has been added in 9.1.0 through this commit: https://github.com/typicode/husky/commit/e0994a4f600c3caf9e9a3561c231d048610784db\nFile index.d.ts\nThe script .husky/_/husky.sh is no more empty and writes the message I\u0027ve copied in the commit message.",
+      "parentUuid": "aa01c046_b87032eb",
+      "revId": "b47dddd061e92054c3b2096fc8aa9688bfef68d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
