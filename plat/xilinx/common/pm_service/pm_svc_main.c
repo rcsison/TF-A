@@ -326,8 +326,11 @@ static uintptr_t eemi_for_compatibility(uint32_t api_id, uint32_t *pm_arg,
 	}
 
 	default:
-		return (uintptr_t)0;
+		ret = PM_RET_SUCCESS;
+		break;
 	}
+
+	return (uintptr_t)ret;
 }
 
 /**
@@ -377,8 +380,11 @@ static uintptr_t eemi_psci_debugfs_handler(uint32_t api_id, uint32_t *pm_arg,
 		SMC_RET1(handle, (u_register_t)ret);
 
 	default:
-		return (uintptr_t)0;
+		ret = PM_RET_SUCCESS;
+		break;
 	}
+
+	return (uintptr_t)ret;
 }
 
 /**
@@ -441,8 +447,10 @@ static uintptr_t TF_A_specific_handler(uint32_t api_id, uint32_t *pm_arg,
 			 ((uint64_t)TZ_VERSION << 32U));
 
 	default:
-		return (uintptr_t)0;
+		break;
 	}
+
+	return (uintptr_t)PM_RET_SUCCESS;
 }
 
 /**
