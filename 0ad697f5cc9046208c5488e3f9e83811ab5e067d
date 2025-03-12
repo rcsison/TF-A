@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39905a5e_e555cee1",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-12T10:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee8387fa_366e7b19",
+      "revId": "0ad697f5cc9046208c5488e3f9e83811ab5e067d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07dc4b77_cc22da56",
