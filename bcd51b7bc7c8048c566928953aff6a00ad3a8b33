@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ebec999_57516c36",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-03-12T16:10:19Z",
+      "side": 1,
+      "message": "A better solution here would be to change the type of the function parameter to u_register_t instead of uint32_t:\n`u_register_t get_scr_el3_from_routing_model(u_register_t security_state);`\nIt also reduces the size of the function by 4 bytes, as this removes one instruction.\n\nI guess you could also change the same way the functions prototypes of cm_get_context_by_index(), cm_get_context() and cm_prepare_el3_exit().",
+      "revId": "bcd51b7bc7c8048c566928953aff6a00ad3a8b33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
