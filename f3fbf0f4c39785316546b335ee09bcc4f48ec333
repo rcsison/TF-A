@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7839dd59_c078efd1",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "this version needs to be bumped up to 0.5",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20dfc66c_29cace7c",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "suggested name change",
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb7f9cc_9677eca8",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "\"This command updates the tweak for the encryption key/programs a new encryption key associated with a given MECID.\"",
+      "range": {
+        "startLine": 677,
+        "startChar": 13,
+        "endLine": 677,
+        "endChar": 107
+      },
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c30ddc_2c0b25d1",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "\"After the execution of this command, all memory accesses associated with the MECID are encrypted/decrypted using the new key.\"",
+      "range": {
+        "startLine": 678,
+        "startChar": 0,
+        "endLine": 679,
+        "endChar": 18
+      },
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68712fa_5ac85c2d",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "wrong comment",
+      "range": {
+        "startLine": 1588,
+        "startChar": 0,
+        "endLine": 1590,
+        "endChar": 80
+      },
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993727be_821198a2",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "need to update platform porting guide.",
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51d3dce_530ac8df",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "add comment\n/* Starting RMM-EL3 interface version 0.5 */",
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f60da4_0bcfa5c6",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "document the args and return codes.",
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77947862_1de857f9",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "_MECID_KEY_UPDATE seems a more suitable name for this functionality",
+      "range": {
+        "startLine": 167,
+        "startChar": 15,
+        "endLine": 167,
+        "endChar": 17
+      },
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ec3744_bbbaa271",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "this validation can be done in rmmd_main.c",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 0
+      },
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa397df_12ca13e5",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "add a comment, \n\nFVP does not provide an interface to change the encryption key associated with MECID. Hence always return success.",
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5251c2ae_fafe19a6",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-12T18:02:31Z",
+      "side": 1,
+      "message": "call rmmd_mecid_update() function and do the generic parameter validation\n\nThen call the plat_ func. Need to ensure the platform function returns expected returns before returning back to RMM.",
+      "range": {
+        "startLine": 523,
+        "startChar": 8,
+        "endLine": 523,
+        "endChar": 30
+      },
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
