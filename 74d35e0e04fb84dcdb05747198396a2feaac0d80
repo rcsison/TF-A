@@ -22,6 +22,30 @@
       },
       "revId": "74d35e0e04fb84dcdb05747198396a2feaac0d80",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee24ff92_f8d4168f",
+        "filename": "plat/intel/soc/agilex/bl31_plat_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000724
+      },
+      "writtenOn": "2025-03-12T00:47:34Z",
+      "side": 1,
+      "message": "updated.",
+      "parentUuid": "d6f56547_dfdfbf64",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "74d35e0e04fb84dcdb05747198396a2feaac0d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
