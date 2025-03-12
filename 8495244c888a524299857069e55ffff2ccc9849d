@@ -22,6 +22,30 @@
       },
       "revId": "8495244c888a524299857069e55ffff2ccc9849d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa0257f_be50ace9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-03-12T15:36:11Z",
+      "side": 1,
+      "message": "Acknowledged, looks like as per this https://github.com/conventional-changelog/commitlint/#what-is-commitlint chore does not need a scope?",
+      "parentUuid": "e533ecd3_6f057958",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "8495244c888a524299857069e55ffff2ccc9849d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
