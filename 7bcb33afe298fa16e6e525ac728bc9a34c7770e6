@@ -124,6 +124,24 @@
       "parentUuid": "a3249e55_53d7df8b",
       "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4ef11c_8da9ebbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-03-13T22:33:22Z",
+      "side": 1,
+      "message": "After debugging this issue, the reason this code is hanging in BL2 is because of the event_log.c source code that contains a log_ptr which is the running Event Log Pointer. This is is static pointer which contains the address of the stored log in BL1\u0027s memory region. This region is not accessible during the BL2 runtime, since BL2\u0027s Trusted SRAM is: 0x10001000 - 0x100ee000\n\nBL1\u0027s Trusted SRAM is: 0x10001000 - 0x10100000.\n\nThe log_ptr\u0027s holds the address: 0x100f47d3, which cannot be accessed by BL2.\n\nWhen we manually define BL2 size as 0xFF000, this then makes the BL2\u0027s Trusted SRAM region the same as BL1. Below if you add up the base to the manually defined size, then you can see that it is the same as the end address of BL1.\n\n0x10001000 + 0x000FF000 \u003d 0x10100000",
+      "parentUuid": "64c4a0c1_e214cb92",
+      "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
