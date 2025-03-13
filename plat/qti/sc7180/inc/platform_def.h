@@ -142,6 +142,11 @@
 /*----------------------------------------------------------------------------*/
 /* UART related constants. */
 /*----------------------------------------------------------------------------*/
+#if COREBOOT == 1
+#define CONSOLE_UART_BASE	(coreboot_serial.baseaddr)
+#else
+#define CONSOLE_UART_BASE	0x994000
+#endif
 /* BASE ADDRESS OF DIFFERENT REGISTER SPACES IN HW */
 #define GENI4_CFG				0x0
 #define GENI4_IMAGE_REGS			0x100
