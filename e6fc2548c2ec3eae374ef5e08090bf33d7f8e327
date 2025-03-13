@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e067fb_ad69578a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001582
+      },
+      "writtenOn": "2025-03-13T00:41:08Z",
+      "side": 1,
+      "message": "This update is needed in order to fix the NPX build of the ATF with Buildroot. Same patch, but only for NXP here:\n  https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36148",
+      "revId": "e6fc2548c2ec3eae374ef5e08090bf33d7f8e327",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
