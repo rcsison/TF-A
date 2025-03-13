@@ -10,6 +10,8 @@
 QTI_PLAT_PATH		:=	plat/qti
 CHIPSET			:=	${PLAT}
 
+BL31_IN_PMEM			:=	0
+
 # Turn On Separate code & data.
 SEPARATE_CODE_AND_RODATA	:=	1
 USE_COHERENT_MEM		:=	0
@@ -43,6 +45,8 @@ $(eval $(call assert_boolean,QTI_SDI_BUILD))
 $(eval $(call add_define,QTI_SDI_BUILD))
 ifeq ($(QTI_RUNTIME_UART),1)
 $(eval $(call add_define,QTI_RUNTIME_UART))
+endif
+$(eval $(call add_define,BL31_IN_PMEM))
 
 #disable CTX_INCLUDE_AARCH32_REGS to support sc7280 gold cores
 override CTX_INCLUDE_AARCH32_REGS	:=	0
