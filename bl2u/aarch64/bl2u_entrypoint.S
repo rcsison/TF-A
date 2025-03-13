@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -105,14 +105,7 @@ func bl2u_entrypoint
 	bl	bl2u_early_platform_setup
 	bl	bl2u_plat_arch_setup
 
-#if ENABLE_PAUTH
-	/* ---------------------------------------------
-	 * Program APIAKey_EL1
-	 * and enable pointer authentication.
-	 * ---------------------------------------------
-	 */
-	bl	pauth_init_enable_el1
-#endif
+	pauth_init_enable_el1
 
 	/* ---------------------------------------------
 	 * Jump to bl2u_main function.

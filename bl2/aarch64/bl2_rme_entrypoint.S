@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -45,13 +45,7 @@ func bl2_entrypoint
 	 */
 	bl	bl2_setup
 
-#if ENABLE_PAUTH
-	/* ---------------------------------------------
-	 * Program APIAKey_EL1 and enable pointer authentication.
-	 * ---------------------------------------------
-	 */
-	bl	pauth_init_enable_el3
-#endif /* ENABLE_PAUTH */
+	pauth_init_enable_el3
 
 	/* ---------------------------------------------
 	 * Jump to main function.
