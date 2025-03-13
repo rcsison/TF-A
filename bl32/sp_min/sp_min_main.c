@@ -19,6 +19,7 @@
 #include <common/runtime_svc.h>
 #include <context.h>
 #include <drivers/console.h>
+#include <lib/cpus/errata.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/pmf/pmf.h>
 #include <lib/psci/psci.h>
@@ -194,6 +195,9 @@ void sp_min_main(void)
 	NOTICE("SP_MIN: %s\n", build_message);
 
 	init_cpu_ops();
+
+	/* Having initialized cpu_ops, we can now print errata status */
+	print_errata_status();
 
 	/* Perform the SP_MIN platform setup */
 	sp_min_platform_setup();
