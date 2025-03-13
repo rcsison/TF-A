@@ -306,6 +306,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fa24be_0023acfb",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-13T05:52:31Z",
+      "side": 1,
+      "message": "Any one generic error can be defined, like -1 or EFAULT. To the caller RMMD will return E_RMM_UNK if this function does not return SUCCESS , so just one error code from here will do.",
+      "parentUuid": "b6ffdb01_482064ac",
+      "revId": "f3fbf0f4c39785316546b335ee09bcc4f48ec333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d51d3dce_530ac8df",
