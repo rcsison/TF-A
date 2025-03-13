@@ -22,6 +22,8 @@
 #include <qti_secure_io_cfg.h>
 #include <qtiseclib_interface.h>
 
+#include <services/opteed_svc.h>
+
 /*
  * SIP service - SMC function IDs for SiP Service queries
  *
@@ -55,6 +57,8 @@
 #define QTI_VM_LAST				U(44)
 #define SIZE4K					U(0x1000)
 #define QTI_VM_MAX_LIST_SIZE			U(0x20)
+
+#define SMC_SVC_PIL 0x02
 
 #define	FUNCID_OEN_NUM_MASK	((FUNCID_OEN_MASK << FUNCID_OEN_SHIFT)\
 				|(FUNCID_NUM_MASK << FUNCID_NUM_SHIFT))
@@ -314,6 +318,19 @@ static uintptr_t qti_sip_handler(uint32_t smc_fid,
 		x3 = (uint32_t) x3;
 		x4 = (uint32_t) x4;
 	}
+
+#if defined(SPD_opteed)
+	switch ((smc_fid >> 8) & 0xff) {
+	case SMC_SVC_PIL:
+		/*
+		 * Make sure it's a "fast" call since we can only
+		 * override the fast handler on the op-tee side.
+		 * FIXME: this is a bit of a hack...
+		 */
+		smc_fid = smc_fid | (1U << 31);
+		return opteed_smc_handler(smc_fid, x1, x2, x3, x4, cookie, handle, flags);
+	}
+#endif
 
 	switch (l_smc_fid) {
 	case QTI_SIP_SVC_CALL_COUNT_ID:
