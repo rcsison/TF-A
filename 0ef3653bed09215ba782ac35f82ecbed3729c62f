@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e1041b_903f88ae",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fd86b9e_bf3d0ba8",
+      "range": {
+        "startLine": 694,
+        "startChar": 45,
+        "endLine": 694,
+        "endChar": 72
+      },
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab08fa4f_39d25bc6",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-13T05:44:09Z",
       "side": 1,
       "message": "also add that bits [63:16] MBZ",
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f522e754_731cab59",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab08fa4f_39d25bc6",
       "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f267752_c5e58691",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6223baeb_0143d8e8",
+      "range": {
+        "startLine": 717,
+        "startChar": 18,
+        "endLine": 717,
+        "endChar": 73
+      },
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47659a9_9fa13401",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-03-13T05:44:09Z",
       "side": 1,
       "message": "add the new function here.",
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08889772_e062238c",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47659a9_9fa13401",
       "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -98,6 +182,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34df6cad_825e228c",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 3634,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1feb31_107afe2f",
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "429d40ca_6a515232",
@@ -111,6 +213,30 @@
       "writtenOn": "2025-03-13T05:44:09Z",
       "side": 1,
       "message": "nit: remove white space",
+      "range": {
+        "startLine": 168,
+        "startChar": 33,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa05f6bc_26a0f4fc",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "429d40ca_6a515232",
       "range": {
         "startLine": 168,
         "startChar": 33,
@@ -144,6 +270,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f188deb_a842e774",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd12b0a7_43a189c2",
+      "range": {
+        "startLine": 476,
+        "startChar": 33,
+        "endLine": 476,
+        "endChar": 47
+      },
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9120b5f2_7fce742b",
@@ -157,6 +307,30 @@
       "writtenOn": "2025-03-13T05:44:09Z",
       "side": 1,
       "message": "return rmmd success code E_RMM_OK",
+      "range": {
+        "startLine": 489,
+        "startChar": 9,
+        "endLine": 489,
+        "endChar": 34
+      },
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e3b661_a38a6fe9",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "I think that, for this line in particular, it should be E_RMM_INVAL instead.",
+      "parentUuid": "9120b5f2_7fce742b",
       "range": {
         "startLine": 489,
         "startChar": 9,
@@ -190,6 +364,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34598917_3711be53",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704c7494_b91691e8",
+      "range": {
+        "startLine": 495,
+        "startChar": 9,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66935e9c_8430069e",
@@ -203,6 +401,30 @@
       "writtenOn": "2025-03-13T05:44:09Z",
       "side": 1,
       "message": "E_RMM_OK",
+      "range": {
+        "startLine": 497,
+        "startChar": 8,
+        "endLine": 497,
+        "endChar": 29
+      },
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d304e211_24e4d4fd",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66935e9c_8430069e",
       "range": {
         "startLine": 497,
         "startChar": 8,
@@ -230,6 +452,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93628078_ab9db307",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b03b38d3_212292cd",
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aad7ecb6_28ef53e1",
@@ -243,6 +483,30 @@
       "writtenOn": "2025-03-13T05:44:09Z",
       "side": 1,
       "message": "pass the 64 bit value",
+      "range": {
+        "startLine": 551,
+        "startChar": 31,
+        "endLine": 551,
+        "endChar": 42
+      },
+      "revId": "0ef3653bed09215ba782ac35f82ecbed3729c62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46676158_17b92ea2",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-13T20:31:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad7ecb6_28ef53e1",
       "range": {
         "startLine": 551,
         "startChar": 31,
