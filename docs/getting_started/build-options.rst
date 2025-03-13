@@ -114,11 +114,13 @@ Common build options
    and ARMv8.5 Branch Target Identification support for TF-A BL images themselves.
    If enabled, it is needed to use a compiler that supports the option
    ``-mbranch-protection``. Selects the branch protection features to use:
--  0: Default value turns off all types of branch protection
+-  0: Default value turns off all types of branch protection (FEAT_STATE_ENABLED)
 -  1: Enables all types of branch protection features
 -  2: Return address signing to its standard level
 -  3: Extend the signing to include leaf functions
 -  4: Turn on branch target identification mechanism
+-  5: Enables all types of branch protection features, only if present in hardware
+   (FEAT_STATE_CHECK).
 
    The table below summarizes ``BRANCH_PROTECTION`` values, GCC compilation options
    and resulting PAuth/BTI features.
@@ -135,6 +137,8 @@ Common build options
    |   3   | pac-ret+leaf |   Y   |  N  |
    +-------+--------------+-------+-----+
    |   4   |     bti      |   N   |  Y  |
+   +-------+--------------+-------+-----+
+   |   5   |   dynamic    |   Y   |  Y  |
    +-------+--------------+-------+-----+
 
    This option defaults to 0.
