@@ -145,6 +145,8 @@ entry_point_info_t *bl31_plat_get_next_image_ep_info(uint32_t type)
  ******************************************************************************/
 unsigned int plat_get_syscnt_freq2(void)
 {
-	assert(g_qti_cpu_cntfrq != 0);
+	/* This may not be set when launched from non-coreboot */
+	if (g_qti_cpu_cntfrq == 0)
+		g_qti_cpu_cntfrq = 19200000;
 	return g_qti_cpu_cntfrq;
 }
