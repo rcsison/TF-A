@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e93eff2_5f1421ce",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-03-13T08:05:50Z",
+      "side": 1,
+      "message": "Can you see if you can do the same as sec_proxy driver",
+      "revId": "eda91d79521d5e78117ce796b97ad05f96bcba62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
