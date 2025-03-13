@@ -53,6 +53,7 @@ void bl31_early_platform_setup(u_register_t from_bl2,
 			       u_register_t plat_params_from_bl2)
 {
 	static console_t g_qti_console_uart;
+	unsigned int console_scope = CONSOLE_FLAG_BOOT | CONSOLE_FLAG_CRASH;
 	g_qti_cpu_cntfrq = read_cntfrq_el0();
 	if (!g_qti_cpu_cntfrq) {
 		write_cntfrq_el0(19200000);
@@ -66,6 +67,11 @@ void bl31_early_platform_setup(u_register_t from_bl2,
 		qti_console_uart_register(&g_qti_console_uart,
 					  CONSOLE_UART_BASE);
 #endif
+
+	if (QTI_RUNTIME_UART)
+		console_scope |= CONSOLE_FLAG_RUNTIME;
+
+	console_set_scope(&g_qti_console_uart, console_scope);
 
 	/*
 	 * Tell BL31 where the non-trusted software image
