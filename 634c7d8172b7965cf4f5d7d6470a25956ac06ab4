@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "063270a5_15d66490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001582
+      },
+      "writtenOn": "2025-03-13T00:44:02Z",
+      "side": 1,
+      "message": "Before submitting this patch, I did not notice that another one had already been submitted with a broader scope: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/29252?usp\u003dmerge-conflict \n\nEither we fix them one by one or all at once, but it is needed for many corner cases and to have a stable compilation flow with Buildroot.",
+      "revId": "634c7d8172b7965cf4f5d7d6470a25956ac06ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
