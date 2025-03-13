@@ -20,6 +20,7 @@
 #include <drivers/arm/gic.h>
 #include <drivers/console.h>
 #include <lib/bootmarker_capture.h>
+#include <lib/cpus/errata.h>
 #include <lib/el3_runtime/context_debug.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/pmf/pmf.h>
@@ -133,6 +134,9 @@ void bl31_main(unsigned int core_pos)
 	/* Detect if features enabled during compilation are supported by PE. */
 	detect_arch_features();
 #endif /* FEATURE_DETECTION */
+
+	/* Having initialized cpu_ops, we can now print errata status */
+	print_errata_status();
 
 #if ENABLE_RUNTIME_INSTRUMENTATION
 	PMF_CAPTURE_TIMESTAMP(bl_svc, BL31_ENTRY, PMF_CACHE_MAINT);

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -67,9 +67,8 @@ void print_errata_status(void) {}
  * save space. This functionality is only useful on development and platform
  * bringup builds, when FEATURE_DETECTION should be used anyway
  */
-void generic_errata_report(void)
+static void generic_errata_report(struct cpu_ops *cpu_ops)
 {
-	struct cpu_ops *cpu_ops = get_cpu_ops_ptr();
 	struct erratum_entry *entry = cpu_ops->errata_list_start;
 	struct erratum_entry *end = cpu_ops->errata_list_end;
 	long rev_var = cpu_get_rev_var();
@@ -127,48 +126,21 @@ void generic_errata_report(void)
 }
 
 /*
- * Returns whether errata needs to be reported. Passed arguments are private to
- * a CPU type.
- */
-static __unused int errata_needs_reporting(spinlock_t *lock, uint32_t *reported)
-{
-	bool report_now;
-
-	/* If already reported, return false. */
-	if (*reported != 0U)
-		return 0;
-
-	/*
-	 * Acquire lock. Determine whether status needs reporting, and then mark
-	 * report status to true.
-	 */
-	spin_lock(lock);
-	report_now = (*reported == 0U);
-	if (report_now)
-		*reported = 1;
-	spin_unlock(lock);
-
-	return report_now;
-}
-
-/*
  * Function to print errata status for the calling CPU (and others of the same
  * type). Must be called only:
  *   - when MMU and data caches are enabled;
- *   - after cpu_ops have been initialized in per-CPU data.
  */
 void print_errata_status(void)
 {
-#ifdef IMAGE_BL1
-	generic_errata_report();
-#else /* IMAGE_BL1 */
-	struct cpu_ops *cpu_ops = (void *) get_cpu_data(cpu_ops_ptr);
-
+	struct cpu_ops *cpu_ops;
+	/* if we have cpu_ops, use them */
+#ifdef IMAGE_BL31
+	cpu_ops = (struct cpu_ops *) get_cpu_data(cpu_ops_ptr);
+#else
+	cpu_ops = get_cpu_ops_ptr();
+#endif
 	assert(cpu_ops != NULL);
 
-	if (errata_needs_reporting(cpu_ops->errata_lock, cpu_ops->errata_reported)) {
-		generic_errata_report();
-	}
-#endif /* IMAGE_BL1 */
+	generic_errata_report(cpu_ops);
 }
 #endif /* !REPORT_ERRATA */

@@ -120,16 +120,6 @@
 
 #if REPORT_ERRATA
 	.ifndef \_name\()_cpu_str
-	  /*
-	   * Place errata reported flag, and the spinlock to arbitrate access to
-	   * it in the data section.
-	   */
-	  .pushsection .data
-	  define_asm_spinlock \_name\()_errata_lock
-	  \_name\()_errata_reported:
-	  .word	0
-	  .popsection
-
 	  /* Place CPU string in rodata */
 	  .pushsection .rodata
 	  \_name\()_cpu_str:
@@ -138,12 +128,6 @@
 	.endif
 
 	.quad \_name\()_cpu_str
-
-#ifdef IMAGE_BL31
-	/* Pointers to errata lock and reported flag */
-	.quad \_name\()_errata_lock
-	.quad \_name\()_errata_reported
-#endif /* IMAGE_BL31 */
 #endif /* REPORT_ERRATA */
 
 #if defined(IMAGE_BL31) && CRASH_REPORTING

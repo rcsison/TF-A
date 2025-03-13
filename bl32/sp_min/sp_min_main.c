@@ -195,6 +195,9 @@ void sp_min_main(void)
 
 	init_cpu_ops();
 
+	/* Having initialized cpu_ops, we can now print errata status */
+	print_errata_status();
+
 	/* Perform the SP_MIN platform setup */
 	sp_min_platform_setup();
 
