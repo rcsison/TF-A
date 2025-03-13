@@ -54,6 +54,8 @@ void bl31_early_platform_setup(u_register_t from_bl2,
 {
 
 	g_qti_cpu_cntfrq = read_cntfrq_el0();
+	if (!g_qti_cpu_cntfrq)
+		g_qti_cpu_cntfrq = 19200000;
 
 	bl_aux_params_parse(plat_params_from_bl2, NULL);
 
