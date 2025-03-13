@@ -11,7 +11,6 @@
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <context.h>
-#include <lib/cpus/errata.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <plat/common/platform.h>
 
@@ -311,8 +310,6 @@ void psci_arch_setup(void)
 	/* Program the counter frequency */
 	write_cntfrq_el0(plat_get_syscnt_freq2());
 #endif
-	/* Having initialized cpu_ops, we can now print errata status */
-	print_errata_status();
 }
 
 /******************************************************************************
