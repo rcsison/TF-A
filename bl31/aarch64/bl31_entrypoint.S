@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -78,13 +78,7 @@ func bl31_entrypoint
 	mov	x3, x23
 	bl	bl31_setup
 
-#if ENABLE_PAUTH
-	/* --------------------------------------------------------------------
-	 * Program APIAKey_EL1 and enable pointer authentication
-	 * --------------------------------------------------------------------
-	 */
-	bl	pauth_init_enable_el3
-#endif /* ENABLE_PAUTH */
+	pauth_init_enable_el3
 
 	/* --------------------------------------------------------------------
 	 * Jump to main function
@@ -197,13 +191,7 @@ func bl31_warm_entrypoint
 1:
 #endif
 
-#if ENABLE_PAUTH
-	/* --------------------------------------------------------------------
-	 * Program APIAKey_EL1 and enable pointer authentication
-	 * --------------------------------------------------------------------
-	 */
-	bl	pauth_init_enable_el3
-#endif /* ENABLE_PAUTH */
+	pauth_init_enable_el3
 
 	bl	psci_warmboot_entrypoint
 
