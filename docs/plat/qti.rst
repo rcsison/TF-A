@@ -33,10 +33,15 @@ The build command looks like
 Update value of CROSS_COMPILE argument with your cross-compilation toolchain.
 Update the value of PLAT to be either of sc7180, sc7280 or qcs615
 
-Additional QTISECLIB_PATH=<path to qtiseclib> can be added in build command.
-if QTISECLIB_PATH is not added in build command stub implementation of qtiseclib
-is picked. qtiseclib with stub implementation doesn't boot device. This was
-added to satisfy compilation.
+Build options
+-------------
+
+* ``QTISECLIB_PATH`` should point to libqtisec.a. This option is required for booting.
+    Without it a stub implementation will be used which compiles but will not boot.
+* ``QTI_RUNTIME_UART``: By default (``0``) the UART is only used for the boot
+   process and critical crashes. If set to ``1`` it is also used for runtime
+   messages. Note that this option can only be used if the UART is reserved in
+   the normal world and the necessary clocks remain enabled.
 
 QTISELIB for SC7180 is available at
 `link <https://github.com/coreboot/qc_blobs/blob/master/sc7180/qtiseclib/libqtisec.a?raw=true>`__
