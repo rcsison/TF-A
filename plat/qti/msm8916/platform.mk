@@ -40,6 +40,9 @@ endif
 RESET_TO_BL31			:= 1
 COLD_BOOT_SINGLE_CPU		:= 1
 
+# Enable runtime UART
+QTI_RUNTIME_UART		:=	0
+
 # Have different sections for code and rodata
 SEPARATE_CODE_AND_RODATA	:= 1
 
