@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a79155_4d06e2c3",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000060
+      },
+      "writtenOn": "2025-03-13T22:20:49Z",
+      "side": 1,
+      "message": "This would need to move to the other files if you move the references to `coreboot_serial` there. But I think it would be better to keep it all in this file anyway.",
+      "revId": "fa988810fa163371df97bc6baaa7e8a039fbed64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b78840_6599af41",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000060
+      },
+      "writtenOn": "2025-03-13T22:20:49Z",
+      "side": 1,
+      "message": "The `if (baseaddr !\u003d 0)` is important, you can\u0027t remove it. coreboot does not always configure the serial console.\n\nI would recommend to write this\n```\n#if COREBOOT\n...old code...\n#else\n...your version...\n#endif\n```",
+      "revId": "fa988810fa163371df97bc6baaa7e8a039fbed64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
