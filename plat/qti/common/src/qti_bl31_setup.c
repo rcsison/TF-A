@@ -52,7 +52,7 @@ uint32_t g_qti_bl31_cold_booted;
 void bl31_early_platform_setup(u_register_t from_bl2,
 			       u_register_t plat_params_from_bl2)
 {
-
+	static console_t g_qti_console_uart;
 	g_qti_cpu_cntfrq = read_cntfrq_el0();
 	if (!g_qti_cpu_cntfrq) {
 		write_cntfrq_el0(19200000);
@@ -61,13 +61,10 @@ void bl31_early_platform_setup(u_register_t from_bl2,
 
 	bl_aux_params_parse(plat_params_from_bl2, NULL);
 
-#if COREBOOT
-	if (coreboot_serial.baseaddr != 0) {
-		static console_t g_qti_console_uart;
-
+#ifdef CONSOLE_UART_BASE
+	if (CONSOLE_UART_BASE != 0)
 		qti_console_uart_register(&g_qti_console_uart,
-					  coreboot_serial.baseaddr);
-	}
+					  CONSOLE_UART_BASE);
 #endif
 
 	/*
