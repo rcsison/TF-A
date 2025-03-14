@@ -178,6 +178,24 @@
       "parentUuid": "ab80c10f_0d7fe49c",
       "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfe8801_c4df538b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-03-14T14:24:10Z",
+      "side": 1,
+      "message": "After mapping BL1_RW to BL2 Image, the boot no longer hangs.\n\nHere is the BL2 mmap, which contains the BL1_RW region 0x100ee000 - 0x10100000\n\nVERBOSE: BL1: BL2 memory layout address \u003d 0x10001000\nNOTICE:  BL1: Booting BL2\nINFO:    Entry point address \u003d 0x100b4000\nINFO:    SPSR \u003d 0x3c5\nVERBOSE: Argument #0 \u003d 0x0\nVERBOSE: Argument #1 \u003d 0x10001000\nVERBOSE: Argument #2 \u003d 0x100f4718\nVERBOSE: Argument #3 \u003d 0xbb\nVERBOSE: Argument #4 \u003d 0x0\nVERBOSE: Argument #5 \u003d 0x0\nVERBOSE: Argument #6 \u003d 0x0\nVERBOSE: Argument #7 \u003d 0x0\nVERBOSE: Generic delay timer configured with mult\u003d10 and div\u003d192\nVERBOSE: rpi3_sdhost: Original GPIO state 48: 7\nVERBOSE: rpi3_sdhost: Original GPIO state 49: 7\nVERBOSE: rpi3_sdhost: Original GPIO state 50: 7\nVERBOSE: rpi3_sdhost: Original GPIO state 51: 7\nVERBOSE: rpi3_sdhost: Original GPIO state 52: 7\nVERBOSE: rpi3_sdhost: Original GPIO state 53: 7\nVERBOSE: rpi3_sdhost: Changing clock to 122129Hz for data mode\nVERBOSE: rpi3_sdhost: Changing clock to 50000000Hz for data mode\nVERBOSE: Trusted SRAM seen by this BL image: 0x10001000 - 0x100ee000\nVERBOSE: Code region: 0x100b4000 - 0x100bf000\nVERBOSE: Read-only data region: 0x100bf000 - 0x100c2000\nVERBOSE: Coherent region: 0x100cd000 - 0x100cd000\nmmap:\n VA:0x20000  PA:0x20000  size:0x1e0000  attr:0x12  granularity:0x40000000\n VA:0x10000000  PA:0x10000000  size:0x1000  attr:0x8  granularity:0x40000000\n VA:0x100b4000  PA:0x100b4000  size:0xb000  attr:0x2  granularity:0x40000000\n VA:0x100bf000  PA:0x100bf000  size:0x3000  attr:0x42  granularity:0x40000000\n VA:0x10001000  PA:0x10001000  size:0xed000  attr:0xa  granularity:0x40000000\n VA:0x100ee000  PA:0x100ee000  size:0x12000  attr:0xa  granularity:0x40000000\n VA:0x11000000  PA:0x11000000  size:0x1000000  attr:0x1a  granularity:0x40000000\n VA:0x3f000000  PA:0x3f000000  size:0x1000000  attr:0x8  granularity:0x40000000",
+      "parentUuid": "ec7cf7d5_cdc5e7b3",
+      "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
