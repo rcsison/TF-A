@@ -399,6 +399,22 @@ int plat_rmmd_el3_token_sign_pull_resp(struct el3_token_sign_response *resp);
 size_t plat_rmmd_get_el3_rmm_shared_mem(uintptr_t *shared);
 int plat_rmmd_load_manifest(struct rmm_manifest *manifest);
 int plat_rmmd_mecid_key_update(uint16_t mecid);
+
+/* The following 4 functions are to be implemented if
+ * RMMD_ENABLE_IDE_KEY_PROG=1.
+ * The following functions are expected to return E_RMM_* error codes.
+ */
+int plat_rmmd_el3_ide_key_program(uintptr_t ecam_address, bool root_port_id,
+				  uintptr_t ide_stream_info,
+				  rp_ide_key_info_t *ide_key_info_ptr,
+				  uintptr_t request_id, uintptr_t cookie);
+int plat_rmmd_el3_ide_key_set_go(uintptr_t ecam_address, bool root_port_id,
+				 uintptr_t ide_stream_info, uintptr_t request_id,
+				 uintptr_t cookie);
+int plat_rmmd_el3_ide_key_set_stop(uintptr_t ecam_address, bool root_port_id,
+				   uintptr_t ide_stream_info, uintptr_t request_id,
+				   uintptr_t cookie);
+int plat_rmmd_el3_ide_km_pull_response(uintptr_t ecam_address, bool root_port_id);
 #endif
 
 /*******************************************************************************
