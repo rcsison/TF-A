@@ -116,6 +116,7 @@ BL31_SOURCES	+=	${NRD_CPU_SOURCES}				\
 			${RDV3_BASE}/rdv3_topology.c		\
 			${RDV3_BASE}/rdv3_plat_attest_token.c	\
 			${RDV3_BASE}/rdv3_realm_attest_key.c	\
+			${RDV3_BASE}/rdv3_ide_keymgmt.c		\
 			drivers/arm/smmu/smmu_v3.c			\
 			drivers/cfi/v2m/v2m_flash.c			\
 			lib/psa/cca_attestation.c			\
