@@ -33,6 +33,24 @@
       "message": "The `if (baseaddr !\u003d 0)` is important, you can\u0027t remove it. coreboot does not always configure the serial console.\n\nI would recommend to write this\n```\n#if COREBOOT\n...old code...\n#else\n...your version...\n#endif\n```",
       "revId": "fa988810fa163371df97bc6baaa7e8a039fbed64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe96e044_aaa5c0d2",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-14T13:21:01Z",
+      "side": 1,
+      "message": "oops, good point. What about just adding an `if (CONSOLE_UART_BASE !\u003d 0)` ?",
+      "parentUuid": "25b78840_6599af41",
+      "revId": "fa988810fa163371df97bc6baaa7e8a039fbed64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
