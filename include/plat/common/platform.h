@@ -399,6 +399,16 @@ int plat_rmmd_el3_token_sign_pull_resp(struct el3_token_sign_response *resp);
 size_t plat_rmmd_get_el3_rmm_shared_mem(uintptr_t *shared);
 int plat_rmmd_load_manifest(struct rmm_manifest *manifest);
 int plat_rmmd_mecid_key_update(uint16_t mecid);
+int plat_rmmd_el3_ide_key_program(uintptr_t ecam_address, bool root_port_id,
+				  uintptr_t ide_stream_info,
+				  rp_ide_key_info_t *ide_key_info_ptr);
+int plat_rmmd_el3_ide_key_set_go(uintptr_t ecam_address, bool root_port_id,
+				  uintptr_t ide_stream_info);
+int plat_rmmd_el3_ide_key_set_stop(uintptr_t ecam_address, bool root_port_id,
+				   uintptr_t ide_stream_info);
+
+int plat_rmmd_el3_ide_km_poll(uintptr_t ecam_address, bool root_port_id,
+				   uintptr_t ide_stream_info);
 #endif
 
 /*******************************************************************************
