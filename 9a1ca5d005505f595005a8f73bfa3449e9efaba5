@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58dba68_b01da19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-14T11:25:45Z",
+      "side": 1,
+      "message": "CI instability looks unrelated, both failing tests pass on rebuild.",
+      "revId": "9a1ca5d005505f595005a8f73bfa3449e9efaba5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
