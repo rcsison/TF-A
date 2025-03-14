@@ -51,6 +51,24 @@
       "parentUuid": "25b78840_6599af41",
       "revId": "fa988810fa163371df97bc6baaa7e8a039fbed64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67aaf003_8d9b7d25",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000060
+      },
+      "writtenOn": "2025-03-14T22:04:44Z",
+      "side": 1,
+      "message": "I mean, you can do that, I just find hiding the access to `coreboot_serial` in a header a little weird (and like I said you\u0027d have to move the corresponding include to be consistent, then). But up to you.",
+      "parentUuid": "fe96e044_aaa5c0d2",
+      "revId": "fa988810fa163371df97bc6baaa7e8a039fbed64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
