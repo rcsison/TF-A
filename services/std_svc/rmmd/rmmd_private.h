@@ -54,6 +54,14 @@ int rmmd_attest_get_signing_key(uint64_t buf_pa, uint64_t *buf_size,
 uint64_t rmmd_el3_token_sign(void *handle, uint64_t x1, uint64_t x2,
 				    uint64_t x3, uint64_t x4);
 
+/* Functions implementing IDE key management */
+int rmmd_el3_ide_key_program(uintptr_t ecam_address, uintptr_t rp_id,
+			     uintptr_t ide_stream_info, rp_ide_key_info_t *ide_key_info_ptr);
+int rmmd_el3_ide_key_set_go(uintptr_t ecam_address, uintptr_t rp_id,
+			    uintptr_t ide_stream_info);
+int rmmd_el3_ide_key_set_stop(uintptr_t ecam_address, uintptr_t rp_id,
+			      uintptr_t ide_stream_info);
+
 /* Assembly helpers */
 uint64_t rmmd_rmm_enter(uint64_t *c_rt_ctx);
 void __dead2 rmmd_rmm_exit(uint64_t c_rt_ctx, uint64_t ret);
