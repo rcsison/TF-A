@@ -212,6 +212,24 @@
       "parentUuid": "2ba54591_88f1180c",
       "revId": "e599764c00a7aecd1104d04ed7338250af012313",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4625dac_53a69a8f",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-14T17:12:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d7eb023_f3583809",
+      "revId": "e599764c00a7aecd1104d04ed7338250af012313",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
