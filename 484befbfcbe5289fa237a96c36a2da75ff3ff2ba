@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1636ebb_6ca14586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-03-14T19:14:45Z",
+      "side": 1,
+      "message": "Unrelated failure also present in daily(https://ci.trustedfirmware.org/job/tf-a-ci-gateway/100778/). Manually setting verified+1",
+      "revId": "484befbfcbe5289fa237a96c36a2da75ff3ff2ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
