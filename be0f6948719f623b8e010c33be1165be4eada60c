@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391f4c18_0c035440",
+        "filename": "make_helpers/toolchains/aarch64.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-14T10:07:53Z",
+      "side": 1,
+      "message": "can this be combined with host.mk?",
+      "revId": "be0f6948719f623b8e010c33be1165be4eada60c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05a69f0_2b374afd",
+        "filename": "make_helpers/toolchains/aarch64.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-14T10:07:53Z",
+      "side": 1,
+      "message": "does this not apply here too?",
+      "revId": "be0f6948719f623b8e010c33be1165be4eada60c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
