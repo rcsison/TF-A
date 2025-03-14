@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -31,6 +31,7 @@ const event_log_metadata_t fvp_event_log_metadata[] = {
 void bl1_plat_mboot_init(void)
 {
 	size_t event_log_max_size;
+	int rc;
 
 #if TRANSFER_LIST
 	event_log_max_size = PLAT_ARM_BL1_EVENT_LOG_MAX_SIZE;
@@ -42,8 +43,16 @@ void bl1_plat_mboot_init(void)
 	event_log_max_size = PLAT_ARM_EVENT_LOG_MAX_SIZE;
 #endif
 
-	event_log_init(event_log, event_log + event_log_max_size);
-	event_log_write_header();
+	rc = event_log_init(event_log, event_log + event_log_max_size);
+	if (rc < 0) {
+		ERROR("Failed to initialize event log (%d).\n", rc);
+		panic();
+	}
+
+	rc = event_log_write_header();
+	if (rc < 0) {
+		panic();
+	}
 }
 
 void bl1_plat_mboot_finish(void)
