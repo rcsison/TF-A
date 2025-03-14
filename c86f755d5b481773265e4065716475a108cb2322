@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d6c5c0_4ceaf623",
+        "filename": "plat/rpi/rpi3/platform.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-03-14T14:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a66830d_05c3f014",
+      "revId": "c86f755d5b481773265e4065716475a108cb2322",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "505f4378_b9b7e415",
