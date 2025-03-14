@@ -1,0 +1,10 @@
+Allow-CI+1: <jit.loon.lim@altera.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Maintainer-Review+1: Mark Dykes <mark.dykes@arm.com>
+Code-Owner-Review+1: <jit.loon.lim@altera.com>
+Submitted-by: Mark Dykes <mark.dykes@arm.com>
+Submitted-at: Fri, 14 Mar 2025 16:35:03 +0100
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35879
+Comments-Total: 10
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
