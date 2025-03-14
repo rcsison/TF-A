@@ -104,6 +104,30 @@
       },
       "revId": "0f93b3037f04e7c8f197c3d23b06ff02f8d4d95b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517848e3_52f7ee2f",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-14T14:07:22Z",
+      "side": 1,
+      "message": "It is possible, and the `ARM_FW_CONFIG_LOAD_ENABLE` option enables this behaviour in BL2. This is disabled by default, I believe we would have to check with other platform owners if we wanted to change the default behaviour here. Otherwise, we do probably need to account for this in the platform makefile: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35645/13/plat/arm/board/fvp/platform.mk#43.",
+      "parentUuid": "96daf09c_7967f8a8",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 17
+      },
+      "revId": "0f93b3037f04e7c8f197c3d23b06ff02f8d4d95b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
