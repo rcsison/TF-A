@@ -160,6 +160,24 @@
       "parentUuid": "3d4ef11c_8da9ebbc",
       "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7cf7d5_cdc5e7b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-03-14T13:36:23Z",
+      "side": 1,
+      "message": "Thanks for the suggestions Manish, I will attempt to map BL1_RW to the BL2 map, will report back.",
+      "parentUuid": "ab80c10f_0d7fe49c",
+      "revId": "7bcb33afe298fa16e6e525ac728bc9a34c7770e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
