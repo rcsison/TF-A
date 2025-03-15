@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8276b4f_2704744a",
+        "filename": "drivers/tpm/tpm2_fifo_spi.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-03-15T14:05:20Z",
+      "side": 1,
+      "message": "nit: remove blank line.",
+      "revId": "acd90c940157e6d96d1112d60e63d4a3ad15c234",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
