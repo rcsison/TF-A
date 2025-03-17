@@ -69,6 +69,24 @@
       "parentUuid": "fe96e044_aaa5c0d2",
       "revId": "fa988810fa163371df97bc6baaa7e8a039fbed64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e42d49_f3f5abd1",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-17T12:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67aaf003_8d9b7d25",
+      "revId": "fa988810fa163371df97bc6baaa7e8a039fbed64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
