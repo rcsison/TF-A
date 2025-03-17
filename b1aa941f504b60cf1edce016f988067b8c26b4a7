@@ -199,6 +199,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f71603_f0645662",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-17T11:52:26Z",
+      "side": 1,
+      "message": "Unfortunately this violates MISRA rule 14.4 (controlling expressions shall not be invariant), so it will not pass static analysis",
+      "parentUuid": "a7d407fd_0f4beb31",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d564aa24_26906037",
