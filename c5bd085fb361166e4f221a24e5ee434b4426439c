@@ -34,6 +34,24 @@
       "parentUuid": "eb117cb2_fdbeb2bb",
       "revId": "c5bd085fb361166e4f221a24e5ee434b4426439c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ac9355_fedbc349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-17T13:50:43Z",
+      "side": 1,
+      "message": "Ah, I suspect that\u0027s because Alpine uses musl, rather than glibc. Do you have `aarch64-alpine-linux-musl-gcc`, by any chance?",
+      "parentUuid": "80828185_9817cfef",
+      "revId": "c5bd085fb361166e4f221a24e5ee434b4426439c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
