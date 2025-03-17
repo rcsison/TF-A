@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "944d8af2_cf63afa7",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-17T17:24:59Z",
+      "side": 1,
+      "message": "For adding the sys memory ranges for a given root port, we could add the below structures :\n\n\n```\nstruct sys_mmio_range {\n    struct memory_bank sys_mmio_range[2]; /* 32 and 64 bit MMIO Base Address (BAR0/1) ranges  */\n    bool   sys_mmio_valid;\n};\n\nstruct root_port_info {\n\t....\n    struct sys_mmio_range sys_range;   /* Optional 32-bit and 64-bit MMIO Address Ranges for the Root Port */\n};\n```\n\nRMM would  validate PDEV with the  MMIO ranges for a specified Root port (if `sys_mmio_valid` is true). The optionality of the field is added because offchip PCIE IDE connected devices does not need this information to be passed from El3. RMM can directly inspect the IDE address association registers in the IDE capabilities. \n\n@Raghu, \nWould that suffice the requirement ?\n\nI think this structure will evolve and hence the local versioning to this structure so we can keep modifying this as required in future.",
+      "revId": "a778e9c059941330493d46c6b4133e4fe9536ff6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bba518b_23c827d1",
         "filename": "include/services/rmm_core_manifest.h",
         "patchSetId": 25
