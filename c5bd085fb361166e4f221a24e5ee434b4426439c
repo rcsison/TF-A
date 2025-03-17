@@ -70,6 +70,24 @@
       "parentUuid": "81ac9355_fedbc349",
       "revId": "c5bd085fb361166e4f221a24e5ee434b4426439c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a1f016_54a8d743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-17T14:05:27Z",
+      "side": 1,
+      "message": "I\u0027ve just given it a shot with an additional fallback and that seems to do the trick.\n\nThe problem with using `gcc` directly is that we don\u0027t have a mechanism for answering \"is `gcc` capable of building bare-metal AArch64 binaries?\", where answers can include everything from \"no, because it targets x86\" to \"no, because `gcc` is actually a symlink to `clang`\" (aka \"I\u0027m a Mac\").",
+      "parentUuid": "a0fc3898_1f31c118",
+      "revId": "c5bd085fb361166e4f221a24e5ee434b4426439c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
