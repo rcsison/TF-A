@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9397e4_2cd4b264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T09:54:28Z",
+      "side": 1,
+      "message": "Hi Maintainers,\n\nThe CI build failure is due to new added files. It already covered in tf-cov-make script. Please help to review on this patch.\n\nlib/libc/strcpy_secure.c\nlib/libc/strnlen_secure.c",
+      "revId": "4066866420d28bf9b4bb7c020413b5db8fe63466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
