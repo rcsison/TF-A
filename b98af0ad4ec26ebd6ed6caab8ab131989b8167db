@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ddb6ea6_cd3613f5",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-17T22:04:48Z",
+      "side": 1,
+      "message": "For other features that are not asymmetric we have similar checks (ENABLE_FEAT_DIT for example) that use \u003e\u003d 2 notation for runtime checks in context switch functions. Would \u003d\u003d 2 be better you think?",
+      "parentUuid": "410d78f7_47668c8d",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58a5997a_527711ed",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-17T14:36:47Z",
       "side": 1,
       "message": "nit: I don\u0027t think this is the patch to fix all the whitespace in the file. It\u0027s a lot of diff for not a lot of change. having the git blame be correct is also nice",
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fceb75_982c02ff",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-17T22:04:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58a5997a_527711ed",
       "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4347a6d0_ffce53f1",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-17T22:04:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47c7b6c4_2b0130c3",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 32
+      },
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d00e5ca_6d66e20c",
@@ -81,6 +147,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f3238b_ecb9ecbc",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-17T22:04:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d00e5ca_6d66e20c",
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb7599a_93393c5a",
@@ -94,6 +178,24 @@
       "writtenOn": "2025-03-17T14:36:47Z",
       "side": 1,
       "message": "what about realm?",
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "652ed7bf_48d2d74c",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-17T22:04:48Z",
+      "side": 1,
+      "message": "This is handled in the function manage_extensions_realm_per_world in rmmd_main.c.",
+      "parentUuid": "4eb7599a_93393c5a",
       "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
