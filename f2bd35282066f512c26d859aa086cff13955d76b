@@ -16,6 +16,23 @@
       "message": "Failing tests have been passing in reruns, so re-triggering.",
       "revId": "f2bd35282066f512c26d859aa086cff13955d76b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c025d694_1ca0382c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-17T21:29:23Z",
+      "side": 1,
+      "message": "The failed case passes on re-run. https://ci.trustedfirmware.org/job/tf-a-ci-gateway/100920/",
+      "revId": "f2bd35282066f512c26d859aa086cff13955d76b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
