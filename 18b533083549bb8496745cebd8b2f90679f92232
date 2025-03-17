@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64daa760_8da666af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-17T05:21:15Z",
+      "side": 1,
+      "message": "FVP failures are not related to the change.\n\nhttps://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3117/\nOther static checks look good.",
+      "revId": "18b533083549bb8496745cebd8b2f90679f92232",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
