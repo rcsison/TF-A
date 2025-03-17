@@ -75,6 +75,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "777128cd_0c67803a",
+        "filename": "include/lib/libc/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Agreed. \nShall change to \nstrnlen_secure\nstrcpy_secure",
+      "parentUuid": "a3cb25bf_0af410d9",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 60
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b58993_211ab38c",
+        "filename": "include/lib/libc/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Agreed. \nShall change to \nint strcpy_s(char *restrict dest, size_t dest_size, const char *restrict src);",
+      "parentUuid": "9dd457b0_3cd85101",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96cbf977_2002f86d",
@@ -88,6 +130,24 @@
       "writtenOn": "2025-03-12T16:45:14Z",
       "side": 1,
       "message": "Enclose block in braces",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf1626b_dd8ca839",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "96cbf977_2002f86d",
       "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -115,6 +175,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d407fd_0f4beb31",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Yes. But is it ok for us to keep this?",
+      "parentUuid": "94c39c59_ce96a90d",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d564aa24_26906037",
@@ -128,6 +212,24 @@
       "writtenOn": "2025-03-12T16:45:14Z",
       "side": 1,
       "message": "Enclose block in braces",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e39a61_2d6be7c8",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d564aa24_26906037",
       "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -155,6 +257,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0207ed2_78cc273d",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Agreed to change",
+      "parentUuid": "a2c12fbe_17119e14",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946df802_18a350a0",
@@ -168,6 +294,24 @@
       "writtenOn": "2025-03-12T16:45:14Z",
       "side": 1,
       "message": "Enclose block in braces",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ed94c2_3ddb9745",
+        "filename": "lib/libc/strnlen_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "946df802_18a350a0",
       "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -195,6 +339,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f80c65e_d22fc97d",
+        "filename": "lib/libc/strnlen_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bc7041df_5061ff67",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca974b7_7b242a1f",
@@ -208,6 +376,24 @@
       "writtenOn": "2025-03-12T16:45:14Z",
       "side": 1,
       "message": "Enclose block in braces",
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622cc37d_caf552e1",
+        "filename": "lib/libc/strnlen_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aca974b7_7b242a1f",
       "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
