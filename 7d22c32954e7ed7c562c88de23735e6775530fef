@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2753a6_80aa9157",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-17T16:30:02Z",
+      "side": 1,
+      "message": "Failures are known CI issue, manually overriding -1 vote.",
+      "revId": "7d22c32954e7ed7c562c88de23735e6775530fef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
