@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5e9b22_6fa5d4ff",
+        "filename": "plat/qti/sc7280/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000736
+      },
+      "writtenOn": "2025-03-17T20:38:02Z",
+      "side": 1,
+      "message": "Rename to QTI_XPU_BYPASS for consistency?\n\nThis might also be cleaner with the unconditional add_define, and then using \"if (XPU_BYPASS)\". Main advantage would be that you get at least basic compile checks without having to enable the option.",
+      "revId": "e43e552ec5ab8c6f84c4f93a82d6419ddb007a31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
