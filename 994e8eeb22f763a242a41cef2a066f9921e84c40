@@ -16,6 +16,24 @@
       "message": "This patch depends on https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34449. Could you send them together?",
       "revId": "994e8eeb22f763a242a41cef2a066f9921e84c40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229bbf03_8d623f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-17T08:42:49Z",
+      "side": 1,
+      "message": "Updated with Chainlink",
+      "parentUuid": "bc1bb99e_aeaa170c",
+      "revId": "994e8eeb22f763a242a41cef2a066f9921e84c40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
