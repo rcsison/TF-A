@@ -88,6 +88,24 @@
       "parentUuid": "a0fc3898_1f31c118",
       "revId": "c5bd085fb361166e4f221a24e5ee434b4426439c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db4dc63_11b4055e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-03-17T14:06:51Z",
+      "side": 1,
+      "message": "Well, that and the fact that we do want to encourage downstream users to use the proper toolchain. :-)",
+      "parentUuid": "d5a1f016_54a8d743",
+      "revId": "c5bd085fb361166e4f221a24e5ee434b4426439c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
