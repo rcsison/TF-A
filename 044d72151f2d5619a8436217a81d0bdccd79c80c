@@ -16,6 +16,23 @@
       "message": "Trying this one more time. The failing tests are passing when run manually.",
       "revId": "044d72151f2d5619a8436217a81d0bdccd79c80c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3ae145_34835e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-17T17:18:23Z",
+      "side": 1,
+      "message": "Failed tests passed in manual reruns:\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/100770/\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/100782/\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/100783/",
+      "revId": "044d72151f2d5619a8436217a81d0bdccd79c80c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
