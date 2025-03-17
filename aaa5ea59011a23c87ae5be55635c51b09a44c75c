@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa3f0ae_c6ce483c",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-17T07:32:30Z",
+      "side": 1,
+      "message": "if you don\u0027t intend to do anything special, it\u0027s better to drop this and let PSCI do it. The main benefit is that we can apply any errata we find in the future without needing to touch the platform.\n\nSame for system_suspend/reset",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "aaa5ea59011a23c87ae5be55635c51b09a44c75c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
