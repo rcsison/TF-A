@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257e42fb_92b06c01",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-17T14:17:47Z",
+      "side": 1,
+      "message": "I think you meant to write the EL2 register, but I don\u0027t see a reason to do this - this is Linux/Hafnium\u0027s job and anything we do will be overwritten by them later.",
+      "revId": "76ac9ac21256a89cbd343f4bc972b6c354f58809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a398c431_df814d34",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-17T14:17:47Z",
+      "side": 1,
+      "message": "This only affects execution at EL3. We currently don\u0027t use PAUTH_LR at EL3 so I don\u0027t see a reason to do this. Is there another patch coming?",
+      "revId": "76ac9ac21256a89cbd343f4bc972b6c354f58809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
