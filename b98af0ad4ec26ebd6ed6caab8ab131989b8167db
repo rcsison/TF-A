@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410d78f7_47668c8d",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-17T14:36:47Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d. There\u0027s patch to get rid of 3 (https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/29718) and FPMR isn\u0027t asymmetric anyway.",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a5997a_527711ed",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-17T14:36:47Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this is the patch to fix all the whitespace in the file. It\u0027s a lot of diff for not a lot of change. having the git blame be correct is also nice",
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c7b6c4_2b0130c3",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-17T14:36:47Z",
+      "side": 1,
+      "message": "IMO this can stay as it is. It\u0027s a single bit that the compiler is pretty good at combining with all the other single bits above. I think this whole thing ends up as 1 or 2 instructions. And in the \u003d\u003d 2 case, we have lots of checks so this shouldn\u0027t matter.\n\nbenefit is it\u0027s a bit easier to understand",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 32
+      },
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d00e5ca_6d66e20c",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-17T14:36:47Z",
+      "side": 1,
+      "message": "nit: `if (is_feat_fpmr_supported() || CTX_INCLUDE_FPREGS)` would be a bit better",
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb7599a_93393c5a",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-17T14:36:47Z",
+      "side": 1,
+      "message": "what about realm?",
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
