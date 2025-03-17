@@ -16,6 +16,24 @@
       "message": "Hi Caleb, what problems are you currently having with building natively on AArch64? If I boot up a clean Ubuntu 22.04 AArch64 Docker container I can clone and build with the system-provided toolchain no problem:\n\n```\n$ docker run --rm -ti ubuntu:22.04\n$ apt update \u0026\u0026 apt install -y build-essential device-tree-compiler git\n$ git clone https://github.com/TrustedFirmware-A/trusted-firmware-a.git\n$ cd trusted-firmware-a \u0026\u0026 make \u0026\u0026 echo $?\n0\n```\n\nTo touch on why things are the way they are, we make a *best- effort* attempt to support `aarch64-linux-gnu` (including any distro-specific configurations), but the `aarch64-none-elf` target is the canonical AArch64 bare-metal target.\n\nIt\u0027s a quirk of the fact that we compile our own libc and compiler runtime that we support Linux (and probably Windows) user-space AArch64 toolchains at all, but it\u0027s not compatible with all firmware projects and we don\u0027t make any guarantees about the level of support an arbitrary user-space toolchain receives.",
       "revId": "c5bd085fb361166e4f221a24e5ee434b4426439c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80828185_9817cfef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-17T12:22:06Z",
+      "side": 1,
+      "message": "Hi Chris, I\u0027m learning for the first time that Debian-derivatives ship \"aarch64-linux-gnu-gcc\" as the native toolchain on aarch64 hosts. My distro (alpine Linux/postmarketOS) doesn\u0027t do this, there is no aarch64-linux-gnu-gcc binary, just normal gcc (as would be the case on x86).",
+      "parentUuid": "eb117cb2_fdbeb2bb",
+      "revId": "c5bd085fb361166e4f221a24e5ee434b4426439c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
