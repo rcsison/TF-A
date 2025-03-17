@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ddb3c1_b8aed01a",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 2365,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-17T20:57:05Z",
+      "side": 1,
+      "message": "nit: encryption",
+      "range": {
+        "startLine": 2365,
+        "startChar": 0,
+        "endLine": 2365,
+        "endChar": 11
+      },
+      "revId": "d18f16629037015a5d42d35348494553de5812d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
