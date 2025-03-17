@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -38,6 +38,18 @@
  *
  *     SignatureValue ::= BIT STRING
  */
+
+const char *current_pk_oid;
+
+const char *get_current_pk_oid(void)
+{
+	return current_pk_oid;
+}
+
+void set_current_pk_oid(const char *pk_oid)
+{
+	current_pk_oid = pk_oid;
+}
 
 /*
  * Perform some static checking and call the library initialization function
@@ -187,3 +199,14 @@ int crypto_mod_auth_decrypt(enum crypto_dec_algo dec_algo, void *data_ptr,
 					    key_len, key_flags, iv, iv_len, tag,
 					    tag_len);
 }
+
+#if PSA_CRYPTO
+/* Perform end of psa crypto usage calls to finish */
+void crypto_mod_finish(void)
+{
+	if (crypto_lib_desc.finish != NULL) {
+		crypto_lib_desc.finish();
+		INFO("Finished using crypto library '%s'\n", crypto_lib_desc.name);
+	}
+}
+#endif
