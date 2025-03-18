@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e439efc2_0ca51b9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-18T20:40:36Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "98e74dc996e4649a7ffb7ad3a48a1b131cd64cb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b35e0c3_df9301b3",
+        "filename": "plat/arm/common/arm_bl1_setup.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-18T20:40:36Z",
+      "side": 1,
+      "message": "nit:\ncan\u0027t we remove this bit if we are not using it?\nif it was getting used based on some conditions but not at all times, unused would be useful.",
+      "revId": "98e74dc996e4649a7ffb7ad3a48a1b131cd64cb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
