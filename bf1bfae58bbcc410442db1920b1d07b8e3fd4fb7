@@ -33,6 +33,24 @@
       "message": "Need the rdv3 changes as well. Could you contact RDV3 maintainers ?",
       "revId": "bf1bfae58bbcc410442db1920b1d07b8e3fd4fb7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf6bd9a_7d99b34d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-18T22:19:13Z",
+      "side": 1,
+      "message": "Added interface implementation as discussed online. Will ask RDV3 maintainers.",
+      "parentUuid": "58dcaffb_3ac46929",
+      "revId": "bf1bfae58bbcc410442db1920b1d07b8e3fd4fb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
