@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a7f898_489e1c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-18T14:51:55Z",
+      "side": 1,
+      "message": "Once QEMU plat changes are in, this can be merged.",
+      "revId": "bf1bfae58bbcc410442db1920b1d07b8e3fd4fb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
