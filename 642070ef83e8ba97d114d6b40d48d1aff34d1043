@@ -117,6 +117,24 @@
       "parentUuid": "a3bcc03b_bdded8e6",
       "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddff979_bc7b7572",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-18T13:53:55Z",
+      "side": 1,
+      "message": "OK, it seems if RMM receives the pointer to Type 1 config space header  of  Root port, then RMM could potentially extract the required data from this. This requires RMM to implement a parser which can walk the different capabilities structure and retrieve the required one. Since this needs additional implementation in RMM, this could come at a later stage and for now RMM could directly receive the DVSEC and IDE caps address.",
+      "parentUuid": "ecedb0bd_d20b9cc5",
+      "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
