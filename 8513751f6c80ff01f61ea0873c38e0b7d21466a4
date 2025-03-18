@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac92382_e3414628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-18T12:01:30Z",
+      "side": 1,
+      "message": "Please split this into four patches:\n-\u003e introduce ti_sci refactor by splitting functions out into ti_sci.c folder\n\t-\u003e No functional changes.\n\t\n-\u003e For readability, rename of functions which have been moved out. Rename the sec_proxy as transport_ functions.\n\n-\u003e introduce ti_sci_secure_msg_hdr merge with ti_sci_msg_hdr\n\t-\u003e Explicitly keep the secure_header.checksum \u003d 0 and the cross check for secure_header.checksum on rcv (empty checks)\n\n-\u003e Introduce TI_K3_ENABLE_BOOT_NOTIFICATION next.",
+      "revId": "8513751f6c80ff01f61ea0873c38e0b7d21466a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
