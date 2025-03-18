@@ -14,6 +14,19 @@
 #include <lib/xlat_tables/xlat_tables_defs.h>
 
 	/*
+	 * Get a cpus's cpu_data pointer.
+	 * Arguments: _core_pos - the index of the core in question
+	 * Out: _out - the cpu_data pointer
+	 * Clobber: _clobber
+	 */
+	.macro get_cpu_data _out:req, _core_pos:req, _clobber:req
+	mov_imm	\_clobber, CPU_DATA_SIZE
+	mul	\_out, \_core_pos, \_clobber
+	adr_l	\_clobber, percpu_data
+	add	\_out, \_out, \_clobber
+	.endm
+
+	/*
 	 * Helper macro to initialise EL3 registers we care about.
 	 */
 	.macro el3_arch_init_common
@@ -50,7 +63,7 @@
 	 * ---------------------------------------------------------------------
 	 */
 	bl	plat_my_core_pos
-	bl	_cpu_data_by_index
+	get_cpu_data x0, x0, x1
 	msr	tpidr_el3, x0
 #endif /* IMAGE_BL31 */
 
