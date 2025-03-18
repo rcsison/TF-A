@@ -16,10 +16,10 @@
 
 func bl2_entrypoint
 	/* Save arguments x0-x3 from previous Boot loader */
-	mov	x20, x0
-	mov	x21, x1
-	mov	x22, x2
-	mov	x23, x3
+	mov	x25, x0
+	mov	x26, x1
+	mov	x27, x2
+	mov	x28, x3
 
 	el3_entrypoint_common                                   \
 		_init_sctlr=0                                   \
@@ -34,10 +34,10 @@ func bl2_entrypoint
 	 * Restore parameters of boot rom
 	 * ---------------------------------------------
 	 */
-	mov	x0, x20
-	mov	x1, x21
-	mov	x2, x22
-	mov	x3, x23
+	mov	x0, x25
+	mov	x1, x26
+	mov	x2, x27
+	mov	x3, x28
 
 	/* ---------------------------------------------
 	 * Perform BL2 setup

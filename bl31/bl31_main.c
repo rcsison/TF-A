@@ -117,10 +117,8 @@ void bl31_setup(u_register_t arg0, u_register_t arg1, u_register_t arg2,
  * switch to the next exception level. When this function returns, the core will
  * switch to the programmed exception level via an ERET.
  ******************************************************************************/
-void bl31_main(void)
+void bl31_main(unsigned int core_pos)
 {
-	unsigned int core_pos = plat_my_core_pos();
-
 	/* Init registers that never change for the lifetime of TF-A */
 	cm_manage_extensions_el3(core_pos);
 	cm_manage_extensions_per_world();
