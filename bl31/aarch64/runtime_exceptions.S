@@ -603,7 +603,8 @@ func imp_def_el3_handler
 	stp	x4, x5, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X4]
 
 	/* Get the cpu_ops pointer */
-	bl	get_cpu_ops_ptr
+	mrs	x0, tpidr_el3
+	ldr	x0, [x0, #CPU_DATA_CPU_OPS_PTR]
 
 	/* Get the cpu_ops exception handler */
 	ldr	x0, [x0, #CPU_E_HANDLER_FUNC]
