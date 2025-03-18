@@ -16,6 +16,24 @@
       "message": "Hm, do we also need to forward these to OP-TEE for SMC_SVC_PIL? Consider e.g. qcom_scm_pas_supported() in Linux, that one will call __qcom_scm_is_call_available() for QCOM_SCM_PIL_PAS_IS_SUPPORTED first.",
       "revId": "fe079169495dbcb83469e9282050159d762ba80d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73bdd67_63d25e7a",
+        "filename": "plat/qti/common/src/qti_syscall.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-18T10:19:52Z",
+      "side": 1,
+      "message": "hmm good point, yeah I think this makes sense so that OP-TEE can be updated and new SMC\u0027s added without adjusting TF-A",
+      "parentUuid": "0b5404b9_c953e967",
+      "revId": "fe079169495dbcb83469e9282050159d762ba80d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
