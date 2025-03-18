@@ -16,6 +16,24 @@
       "message": "psci_arch_setup() should already do write_cntfrq_el0(plat_get_syscnt_freq2()) during the boot sequence (and whenever booting cores later). plat_get_syscnt_freq2() returns g_qti_cpu_cntfrq, so maybe\n\n    g_qti_cpu_cntfrq \u003d 19200000;\n\nwould be enough?",
       "revId": "4175b7580a3ff14ec9e2d1bc56a8af98e1f2e739",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "949c7b1a_c928a607",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-03-18T17:31:38Z",
+      "side": 1,
+      "message": "+1, this can be better handled in the function [1]. Why do you need to program it earlier for any specific reason?\n\n[1]: https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/plat/qti/common/src/qti_bl31_setup.c#146",
+      "parentUuid": "a9ceac7a_53add47e",
+      "revId": "4175b7580a3ff14ec9e2d1bc56a8af98e1f2e739",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
