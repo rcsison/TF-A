@@ -112,12 +112,15 @@ static void set_gicd_chipr_n(uintptr_t base,
 	}
 
 	/*
-	 * spi_id_min and spi_id_max of value 0 is used to intidicate that the
+	 * spi_id_min and spi_id_max of value 0 is used to indicate that the
 	 * chip doesn't own any SPI block. Re-assign min and max values as SPI
 	 * id starts from 32.
 	 */
-	if (spi_id_min == 0 && spi_id_max == 0) {
+	if (spi_id_min == 0) {
 		spi_id_min = GIC600_SPI_ID_MIN;
+	}
+
+	if (spi_id_max == 0) {
 		spi_id_max = GIC600_SPI_ID_MIN;
 	}
 
