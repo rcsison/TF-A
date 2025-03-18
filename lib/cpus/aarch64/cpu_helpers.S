@@ -26,7 +26,9 @@ func do_cpu_reg_dump
 	mov	x16, x30
 
 	/* Get the matching cpu_ops pointer */
-	bl	get_cpu_ops_ptr
+	mrs	x0, tpidr_el3
+	ldr	x0, [x0, #CPU_DATA_CPU_OPS_PTR]
+
 	cbz	x0, 1f
 
 	/* Get the cpu_ops cpu_reg_dump */

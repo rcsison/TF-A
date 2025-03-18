@@ -401,7 +401,7 @@
 	/* on cold boot, we may only cache the cpu_ops ptr after we've set up
 	 * memory. On warm boot it doesn't matter. */
 #if IMAGE_BL31
-	 /* if the pointer was saved, we can skip this as it's quite slow */
+	 /* we've done this before. Skip. */
 	 cmp x24, #0x0
 	 b.eq 1f
 	/* make sure there isn't something stale in the cache that may be read
