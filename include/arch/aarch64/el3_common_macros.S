@@ -58,20 +58,6 @@
 	msr	sctlr_el3, x0
 	isb
 
-#ifdef IMAGE_BL31
-	/* ---------------------------------------------------------------------
-	 * Initialise the per-cpu cache pointer to the CPU.
-	 * This is done early to enable crash reporting to have access to crash
-	 * stack. Since crash reporting depends on cpu_data to report the
-	 * unhandled exception, not doing so can lead to recursive exceptions
-	 * due to a NULL TPIDR_EL3.
-	 * ---------------------------------------------------------------------
-	 */
-	bl	plat_my_core_pos
-	get_cpu_data x0, x0, x1
-	msr	tpidr_el3, x0
-#endif /* IMAGE_BL31 */
-
 	/* ---------------------------------------------------------------------
 	 * Initialise SCR_EL3, setting all fields rather than relying on hw.
 	 * All fields are architecturally UNKNOWN on reset. The following fields
@@ -155,6 +141,10 @@
  *
  *	A non-zero value is expected when firmware needs GDT to be fixed-up.
  *
+ * clobbers:
+ *   x0-x24
+ * output:
+ *   x20 - a saved copy of my_core_pos. BL31 only
  * -----------------------------------------------------------------------------
  */
 	.macro el3_entrypoint_common					\
@@ -244,7 +234,44 @@
 	isb
 #endif
 
-	call_reset_handler
+	/* The plat_reset_handler can clobber x0 - x18, x30 */
+	bl	plat_reset_handler
+
+	/* ---------------------------------------------------------------------
+	 * Initialise the per-cpu cache pointer to the CPU.
+	 * This is done early to enable crash reporting to have access to crash
+	 * stack. Since crash reporting depends on cpu_data to report the
+	 * unhandled exception, not doing so can lead to recursive exceptions
+	 * due to a NULL TPIDR_EL3.
+	 * ---------------------------------------------------------------------
+	 */
+#if IMAGE_BL31
+	bl	plat_my_core_pos
+	mov	x20, x0 /* preserve for use later */
+
+	get_cpu_data x22, x0, x1
+	msr	tpidr_el3, x22
+#endif
+
+#if !(defined(IMAGE_BL2) && ENABLE_RME)
+	/* memory is still gibberish on cold boot- but we need the ptr now */
+	.if (!\_init_c_runtime) /* only true in BL31 => cpu_data is available */
+		/* check if the cpu_ops_ptr has been initialised */
+		ldr	x23, [x22, #CPU_DATA_CPU_OPS_PTR]
+		mov	x24, #0x0 /* don't bother saving if we branch */
+		cbnz	x23, 1f /* skip getting cpu_ops ptr */
+	.endif /* !\_init_c_runtime */
+
+	/* Not initialised (or we never checked). Find it. */
+	bl	get_cpu_ops_ptr
+	mov	x23, x0 /* save the cpu_ops ptr so we can put it in memory later */
+	mov	x24, #0x1 /* note down that storing is required */
+	1: /* get_cpu_ops_ptr skipped */
+
+	/* Get the cpu_ops reset handler and cal it. Can clobber x0 - x19, x30 */
+	ldr	x2, [x23, #CPU_RESET_FUNC]
+	blr	x2
+#endif /* !(defined(IMAGE_BL2) && ENABLE_RME) */
 
 	el3_arch_init_common
 
@@ -370,6 +397,22 @@
 		bl	memcpy16
 #endif
 	.endif /* _init_c_runtime */
+
+	/* on cold boot, we may only cache the cpu_ops ptr after we've set up
+	 * memory. On warm boot it doesn't matter. */
+#if IMAGE_BL31
+	 /* if the pointer was saved, we can skip this as it's quite slow */
+	 cmp x24, #0x0
+	 b.eq 1f
+	/* make sure there isn't something stale in the cache that may be read
+	 * when the MMU is turned on */
+	mov	x0, x22
+	mov	x1, #CPU_DATA_SIZE
+	bl	inv_dcache_range
+	/* MMU is off so this will make it to memory without cache flushing. */
+	str	x23, [x22, #CPU_DATA_CPU_OPS_PTR]
+	1: /* already done */
+#endif
 
 	/* ---------------------------------------------------------------------
 	 * Use SP_EL0 for the C runtime stack.

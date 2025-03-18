@@ -27,10 +27,10 @@ func bl31_entrypoint
 	 * Stash the previous bootloader arguments x0 - x3 for later use.
 	 * ---------------------------------------------------------------
 	 */
-	mov	x20, x0
-	mov	x21, x1
-	mov	x22, x2
-	mov	x23, x3
+	mov	x25, x0
+	mov	x26, x1
+	mov	x27, x2
+	mov	x28, x3
 
 #if !RESET_TO_BL31
 	/* ---------------------------------------------------------------------
@@ -72,13 +72,16 @@ func bl31_entrypoint
 	 * Perform BL31 setup
 	 * --------------------------------------------------------------------
 	 */
-	mov	x0, x20
-	mov	x1, x21
-	mov	x2, x22
-	mov	x3, x23
+	mov	x0, x25
+	mov	x1, x26
+	mov	x2, x27
+	mov	x3, x28
 	bl	bl31_setup
 
 	pauth_init_enable_el3
+
+	/* el3_entrypoint_common sets x20 = plat_my_core_pos() */
+	mov	x0, x20
 
 	/* --------------------------------------------------------------------
 	 * Jump to main function
@@ -193,6 +196,8 @@ func bl31_warm_entrypoint
 
 	pauth_init_enable_el3
 
+	/* el3_entrypoint_common sets x20 = plat_my_core_pos() */
+	mov	x0, x20
 	bl	psci_warmboot_entrypoint
 
 #if ENABLE_RUNTIME_INSTRUMENTATION

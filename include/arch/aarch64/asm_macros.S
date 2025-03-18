@@ -352,28 +352,6 @@
 	tst	\reg, \clobber
 	.endm
 
-.macro call_reset_handler
-#if !(defined(IMAGE_BL2) && ENABLE_RME)
-	/* ---------------------------------------------------------------------
-	 * It is a cold boot.
-	 * Perform any processor specific actions upon reset e.g. cache, TLB
-	 * invalidations etc.
-	 * ---------------------------------------------------------------------
-	 */
-	/* The plat_reset_handler can clobber x0 - x18, x30 */
-	bl	plat_reset_handler
-
-	/* Get the matching cpu_ops pointer */
-	bl	get_cpu_ops_ptr
-
-	/* Get the cpu_ops reset handler */
-	ldr	x2, [x0, #CPU_RESET_FUNC]
-
-	/* The cpu_ops reset handler can clobber x0 - x19, x30 */
-	blr	x2
-#endif
-.endm
-
 	/*
 	 * Initialise pauth registers and enable it at ELx. Must be called after
 	 * MMU on, since it tepends on TCR_ELx.TySZ

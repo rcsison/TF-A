@@ -311,13 +311,8 @@ void psci_arch_setup(void)
 	/* Program the counter frequency */
 	write_cntfrq_el0(plat_get_syscnt_freq2());
 #endif
-
-	/* Initialize the cpu_ops pointer. */
-	init_cpu_ops();
-
 	/* Having initialized cpu_ops, we can now print errata status */
 	print_errata_status();
-
 }
 
 /******************************************************************************

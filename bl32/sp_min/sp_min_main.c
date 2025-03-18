@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -193,6 +193,8 @@ void sp_min_main(void)
 	NOTICE("SP_MIN: %s\n", build_version_string);
 	NOTICE("SP_MIN: %s\n", build_message);
 
+	init_cpu_ops();
+
 	/* Perform the SP_MIN platform setup */
 	sp_min_platform_setup();
 
@@ -228,7 +230,7 @@ void sp_min_warm_boot(void)
 	cpu_context_t *ctx = cm_get_context(NON_SECURE);
 	u_register_t ns_sctlr;
 
-	psci_warmboot_entrypoint();
+	psci_warmboot_entrypoint(plat_my_core_pos());
 
 	smc_set_next_ctx(NON_SECURE);
 
