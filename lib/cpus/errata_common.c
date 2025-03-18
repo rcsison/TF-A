@@ -24,6 +24,7 @@
 #include <cortex_x925.h>
 #include <lib/cpus/cpu_ops.h>
 #include <lib/cpus/errata.h>
+#include <lib/el3_runtime/cpu_data.h>
 #include <neoverse_n2.h>
 #include <neoverse_n3.h>
 #include <neoverse_v3.h>
@@ -33,7 +34,7 @@ struct erratum_entry *find_erratum_entry(uint32_t errata_id)
 	struct cpu_ops *cpu_ops;
 	struct erratum_entry *entry, *end;
 
-	cpu_ops = get_cpu_ops_ptr();
+	cpu_ops = get_cpu_data(cpu_ops_ptr);
 	assert(cpu_ops != NULL);
 
 	entry = cpu_ops->errata_list_start;
