@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f07dc6c0_2231b0ef",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-19T10:22:04Z",
+      "side": 1,
+      "message": "forgot about that. I suppose it doesn\u0027t matter, \u003d\u003d is a bit more common in my mind",
+      "parentUuid": "8ddb6ea6_cd3613f5",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58a5997a_527711ed",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 1
@@ -196,6 +220,24 @@
       "side": 1,
       "message": "This is handled in the function manage_extensions_realm_per_world in rmmd_main.c.",
       "parentUuid": "4eb7599a_93393c5a",
+      "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618630e6_2005ca5c",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-19T10:22:04Z",
+      "side": 1,
+      "message": "I think the more actively maintained function is setup_realm_context() in context_mgmt.c, so I think it should be there",
+      "parentUuid": "652ed7bf_48d2d74c",
       "revId": "b98af0ad4ec26ebd6ed6caab8ab131989b8167db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
