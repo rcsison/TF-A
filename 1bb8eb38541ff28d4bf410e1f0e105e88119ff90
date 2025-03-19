@@ -39,6 +39,24 @@
       "message": "Just for my information, with which compiler (or compiler version) did you see the issue? Or maybe with an extra compiler option?",
       "revId": "1bb8eb38541ff28d4bf410e1f0e105e88119ff90",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "228ab8fa_3c6917f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-19T15:49:18Z",
+      "side": 1,
+      "message": "this was in the CI, although I saw it locally with gcc 14.2. It happened because of this patch: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36312\n\nI did have a look to check if it was a legitimate concern, but it all reads correct to me - it either returns early on error or is memcpy-ed. Hence this patch 😊",
+      "parentUuid": "e4b70fd9_ec9d9818",
+      "revId": "1bb8eb38541ff28d4bf410e1f0e105e88119ff90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
