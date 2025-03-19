@@ -223,6 +223,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f725db1_b81feebf",
+        "filename": "lib/libc/strcpy_s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-19T04:59:09Z",
+      "side": 1,
+      "message": "Ok. Got it. Since the condition will not be TRUE. \nShall remove this",
+      "parentUuid": "33f71603_f0645662",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "b1aa941f504b60cf1edce016f988067b8c26b4a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d564aa24_26906037",
