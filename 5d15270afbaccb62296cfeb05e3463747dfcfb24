@@ -16,6 +16,46 @@
       "message": "CI+2: https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3140/\nL3 tests : https://ci.trustedfirmware.org/job/tf-a-ci-gateway/101018/",
       "revId": "5d15270afbaccb62296cfeb05e3463747dfcfb24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ee70dc_50b9367d",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-19T09:36:32Z",
+      "side": 1,
+      "message": "TODO implies there\u0027s a pending action here, I\u0027d exclude that to just note that this allocations should be sufficient to encapsulate all transfer entries + tl header size.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "5d15270afbaccb62296cfeb05e3463747dfcfb24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8287fd_515e81ab",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-19T09:36:32Z",
+      "side": 1,
+      "message": "Can we seperate this cleanup into a seperate patch similar to what we did for sp-min [1]? We can reconcile it into a single function so we don\u0027t end up with two seperate implementations. \n\n[1] https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36183/3",
+      "revId": "5d15270afbaccb62296cfeb05e3463747dfcfb24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
