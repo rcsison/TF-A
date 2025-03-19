@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314fb467_b18fedbe",
+        "filename": "include/arch/aarch64/asm_macros.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-19T20:39:43Z",
+      "side": 1,
+      "message": "I think these pauth-specific macros might be better off in their own file with the other pauth code. This asm macros file is fairly generic and these macros are extremely specific.",
+      "range": {
+        "startLine": 346,
+        "startChar": 8,
+        "endLine": 346,
+        "endChar": 33
+      },
+      "revId": "f0762ffe2fc0a037d3a46e80703a37dec98650df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
