@@ -153,6 +153,24 @@
       "parentUuid": "eddff979_bc7b7572",
       "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca71256_86c2f6d0",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-19T13:33:10Z",
+      "side": 1,
+      "message": "\u003e Hmm. If NS is able to modify the configuration after boot-up, wouldn\u0027t this be a problem also if EL3 provided the data?\n\nYes, I have come to realize this is indeed the case. I checked further with Architecture team and it seems there would restrictions that Type 1 header of Root port cannot be modified by NS host. \n\nSo effectively this means if RMM knows the BDF of Root port and ECAM , it can access the Type 1 header directly and read the required information.\n\nIn light of this, do we take the additional complexity of RMM parsing the Type 1 header vs describing this in RMM-EL3 interface and burden the EL3 platform maintainers to get all of these right ?\n\nI am now tending towards the former as it also keeps the EL3-RMM interface less complex and hence less problems with compatibility.",
+      "parentUuid": "18094231_4e742ba5",
+      "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
