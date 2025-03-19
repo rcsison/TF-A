@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fcd76b_797e1f51",
+        "filename": "lib/libc/strcpy_secure.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-19T23:10:36Z",
+      "side": 1,
+      "message": "The check if (src_len \u003e\u003d dest_size) is intended as a safety measure to prevent buffer overflows. We should verify that no edge cases exist where src_len might exceed dest_size, especially if dest_size is dynamically set or comes from an external input.",
+      "parentUuid": "c8a5024a_8b97bbcf",
+      "revId": "eb088894dc9fb08eb3da82b86ebdabe82ae45940",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "989d9c93_d30cb687",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-19T16:07:12Z",
       "side": 1,
       "message": "if the source exactly fits, why to set destination to an empty string? Is it because dest will not be able to accommodate the extra null termination character?",
+      "revId": "eb088894dc9fb08eb3da82b86ebdabe82ae45940",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb43a08_5750c7f3",
+        "filename": "lib/libc/strcpy_secure.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-19T23:10:36Z",
+      "side": 1,
+      "message": "Yes, if the source string exactly fits (src_len \u003d\u003d dest_size), the destination buffer will not have space for the null-terminator. Since C strings require null-termination for safe usage in most string-handling functions, setting dest to an empty string (dest[0] \u003d \u0027\\0\u0027) ensures that it remains a valid string.\n\nThis approach prevents potential issues like reading past the buffer boundary or undefined behavior when using functions that expect a null-terminated string",
+      "parentUuid": "989d9c93_d30cb687",
       "revId": "eb088894dc9fb08eb3da82b86ebdabe82ae45940",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
