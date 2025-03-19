@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe94524_acf4a2a9",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "static function - internal usage - also should this be \"rx_poll_status\"?",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7236f607_24aea9ea",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "rename i as num_messages_pending",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d58dad5_c9560139",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "rename TIFS_MAILBOX_BASE1 as TIFS_MAILBOX_RX_BASE",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0ebfd7_bb924ae5",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "can you see if we can use drivers/delay_timer.h -\u003e mdelay or udelay ?\n-\u003e it might make sense to refactor sec_proxy.c as a separate patch to replace the manual delay count with this.",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289ee317_0f053b50",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "MSG_STATUS tells us how many pending registers. you could initialize try_count with that + 1 😊",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c706e04_2b82e946",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "assert (msg \u003d\u003d NULL)?",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf009083_d5d851b2",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "msg-\u003elen is already in bytes. this doesn\u0027t make sense.",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c002d204_530c5a73",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "should you not check for FIFO_STATUS before transmitting? per TRM:\nCheck for MAILBOX_FIFO_STATUS_y[0] FULL",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d736eeb_fdadc240",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "rename TIFS_MAILBOX_BASE0 as TIFS_MAILBOX_TX_BASE",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63e004e_cee66df0",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "assert (msg \u003d\u003d NULL)?",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d04e822_68a41076",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "This is a response from a remote firmware - this could in reality be bad address. so use an if condition there.",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372e6a67_8e826aab",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "just do memmove",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352fd262_fbd48a9d",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-19T12:08:55Z",
+      "side": 1,
+      "message": "move the defines to mailbox.c and include ti_sci_transport.h. Drop the header.",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
