@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d71db4_21ee19fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-19T17:36:47Z",
+      "side": 1,
+      "message": "CI was only complaining about missing code coverage, which should be fixed by the patches already queued for the CI. The rest of the tests passed, so giving Verified+1 manually.",
+      "revId": "3c54570afca013e050db3d01a4c948ae938d908a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
