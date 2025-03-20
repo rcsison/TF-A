@@ -123,6 +123,24 @@
       "parentUuid": "4ab51c3b_bda1b3c6",
       "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af66dfa1_7d3efbb0",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-03-20T17:36:58Z",
+      "side": 1,
+      "message": "We\u0027re working to get the expected behaviour clarified in the spec, however just to provide some background to the original guidance. \n\nThe guidance referring to registers x7-x17 being reserved for 32 bit calls was intended to only apply for a 64 bit caller that is using the 32-bit ABI from v1.2+.\n\nAs Andrei mentioned, pre v1.2, registers above x7 would to be assume as preserved by the caller as per the SMCCC, as no FF-A ABI required use of the extended registers and therefore did not contain any results.\n \nFrom v1.2 onwards, in order to enable use of these registers in FF-A ABIs, it was no longer possible for a 64-bit caller to rely on these registers to be preserved and therefore we updated all the ABI definitions to mark these registers as reserved from FF-A\u0027s perspective.\n\nFor example if we consider the following scenario.\nA v1.2 64-bit endpoint calls the 32-bit `MSG_WAIT` ABI, and that call then completes with a 64-bit `Direct_Req2` ABI that uses all x0-x17 registers. \nIn this case it is not possible for the upper registers to be preserved from the callers perspective as they contain results, and therefore the caller must no longer rely on this assumption being true, any time it invokes this ABI. \n\nWith a v1.2 32-bit caller of the 32-bit `MSG_WAIT` ABI we do not have such an issue, as it is not possible for it to receive a 64-bit ABI that uses the extended register set, and therefore this guidance about the extended registers being reserved should not apply and this needs to be called out in the spec.\n\nThe requirement for the SMC handling to be backwards compatible with \u003c v1.2 endpoints means that we also need to take into account the FF-A version of the caller when determining how to handle this save/restore preservation behaviour correctly. \n\nDoes this make sense?",
+      "parentUuid": "5c8ceb07_a0b1f18c",
+      "revId": "d8a6d3383faa25e9918727009c4d76ba46912646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
