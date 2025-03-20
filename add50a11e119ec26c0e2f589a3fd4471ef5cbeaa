@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c76e2c_c3724ff0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-20T08:53:15Z",
+      "side": 1,
+      "message": "This patch stack admits that 2 things are true:\na) we want errata to be in order (by fixing the order where it\u0027s wrong)\nb) we don\u0027t care if errata are out of order (by not having any fatal messages)\n\nI hope it\u0027s obvious how this is a contradiction. It doesn\u0027t really matter to me how we handle this (I\u0027d prefer for them to be ordered but I wouldn\u0027t fight for it), but we should straighten this out.\n\nFrom memory, the reason they are in order in the first place is because the errata ABI wanted to use a binary search on the list. Since we were doing the errata framework conversions, we took the time to put them in order so that could work. I understand the binary search was dropped, so if my memory is correct, we no longer have a reason to keep errata in order.\n\nIf this is the case, then putting the errata in order is pointless (i.e. drop the patches above) and we should drop this check completely and let disorder reign supreme.\n\nIf this is not the case, then we need some way to ensure the order doesn\u0027t drift away again. By removing this assert we\u0027re signing up for this being a problem again in the future when the order is wrong again and it\u0027s a problem for whatever reason. So this is not an option. The reason we\u0027re here, is because CI doesn\u0027t do this check. So a better option would be to turn FEATURE_DETECTION on in CI. Then this will never happen again.\n\nI\u0027m perfectly happy with dropping ordering requirements altogether, but we should not spam error messages because we couldn\u0027t be bothered to do it right.",
+      "revId": "add50a11e119ec26c0e2f589a3fd4471ef5cbeaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
