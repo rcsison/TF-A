@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbe0bdf_adb68b2b",
+        "filename": "services/std_svc/spmd/spmd_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-20T08:37:12Z",
+      "side": 1,
+      "message": "i\u0027m a bit confused by this panic. If secure world denies the CPU_OFF request, we return to the kernel informing it so and not turning the core off. Is the dispatcher not prepared to do this? The PSCI library and Linux are both equipped to deal with this",
+      "revId": "e5bdfcb51ecae48b7ccadb663047a2e784398194",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
