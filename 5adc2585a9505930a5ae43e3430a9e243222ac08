@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a54f8f_583cd0cc",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-20T18:04:33Z",
+      "side": 1,
+      "message": "Yes, this is needed as console init happens under arm_bl31_early_plat_setup API.\nWith the introdcution of Transfer_list its commented out. Hence explicitly added.\nI will clean this bit as part of the same early_setup API so that it gets covered for all cases.",
+      "parentUuid": "9635acbe_7ed9ad52",
+      "revId": "5adc2585a9505930a5ae43e3430a9e243222ac08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fec4b998_e547f8d2",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-19T09:39:34Z",
       "side": 1,
       "message": "Why are you compiling this out? Won\u0027t this break platforms that don\u0027t have their own implementation of `bl31_plat_arch_setup`?",
+      "revId": "5adc2585a9505930a5ae43e3430a9e243222ac08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27fe461_9c41c3bc",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-20T18:04:33Z",
+      "side": 1,
+      "message": "No. This is required for default setup without Transfer_List Support.",
+      "parentUuid": "fec4b998_e547f8d2",
       "revId": "5adc2585a9505930a5ae43e3430a9e243222ac08",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
