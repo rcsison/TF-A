@@ -16,6 +16,23 @@
       "message": "CI was only complaining about missing code coverage checks, which should be fixed by the patches already queued for the CI. The rest of the tests passed, so giving Verified+1 manually.",
       "revId": "36e3d877cd6caf51155a74936f15b461cc9b814c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bcb804_c5425398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-03-20T15:57:10Z",
+      "side": 1,
+      "message": "Thank you @ManishBadarke and @André Przywara for your reviews and feedback.",
+      "revId": "36e3d877cd6caf51155a74936f15b461cc9b814c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
