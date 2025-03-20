@@ -45,6 +45,30 @@
       },
       "revId": "f0762ffe2fc0a037d3a46e80703a37dec98650df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e59942_e49ec6af",
+        "filename": "include/arch/aarch64/asm_macros.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-20T07:43:11Z",
+      "side": 1,
+      "message": "BL2 doesn\u0027t store its keys neither before nor after this patch. It doesn\u0027t have exception handling or a lower EL that would require this.",
+      "parentUuid": "f1d30b1c_9333cd14",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 22
+      },
+      "revId": "f0762ffe2fc0a037d3a46e80703a37dec98650df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
