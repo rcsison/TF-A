@@ -189,6 +189,24 @@
       "parentUuid": "0ca71256_86c2f6d0",
       "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b63232_f9d7495a",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2025-03-20T16:35:59Z",
+      "side": 1,
+      "message": "\u003e In light of this, do we take the additional complexity of RMM parsing the Type 1 header vs describing this in RMM-EL3 interface and burden the EL3 platform maintainers to get all of these right ?\n\u003e\n\u003e I am now tending towards the former as it also keeps the EL3-RMM interface less complex and hence less problems with compatibility.\n\nI\u0027d be also inclined to keep the interface simple and put complexity of parsing to RMM. If the parser is not implemented in RMM, EL3 needs to implement it, and I\u0027m not sure if there are other use-cases where EL3 needs access to these capabilities (i.e., EL3 would parse the config space just for RMM).\n\nFurther, in the worst case RMM needs access to yet another capability in future, and we end up having parsers both in EL3 and RMM...",
+      "parentUuid": "66fd1d6d_19208a40",
+      "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
