@@ -34,6 +34,24 @@
       "parentUuid": "d4c76e2c_c3724ff0",
       "revId": "add50a11e119ec26c0e2f589a3fd4471ef5cbeaa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6c9c71_accb931c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-03-20T19:37:19Z",
+      "side": 1,
+      "message": "Yes, based on the discussion earlier this week, it made sense not to have this as a dynamic check. We are aware of the reasons why we did the assert and tied it to the feature detect than a separate check. Since we don\u0027t have the memory size issues now, it felt logical to have the static check implemented in CI to cover the ordering. We will have that targeted before the release in May. Meanwhile, this shouldn\u0027t block the progress runtime for anyone while enabling the configs that lead to the assert. The same could happen in the LTS branches too or other downstream which have the previous code. In the interim, the current ordering fixes, checking ordering while reviewing the patches should help minimize the chances of flooding with warnings. I hope the concern is addressed.",
+      "parentUuid": "2ab92fc7_f3491277",
+      "revId": "add50a11e119ec26c0e2f589a3fd4471ef5cbeaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
