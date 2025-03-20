@@ -16,6 +16,24 @@
       "message": "This patch stack admits that 2 things are true:\na) we want errata to be in order (by fixing the order where it\u0027s wrong)\nb) we don\u0027t care if errata are out of order (by not having any fatal messages)\n\nI hope it\u0027s obvious how this is a contradiction. It doesn\u0027t really matter to me how we handle this (I\u0027d prefer for them to be ordered but I wouldn\u0027t fight for it), but we should straighten this out.\n\nFrom memory, the reason they are in order in the first place is because the errata ABI wanted to use a binary search on the list. Since we were doing the errata framework conversions, we took the time to put them in order so that could work. I understand the binary search was dropped, so if my memory is correct, we no longer have a reason to keep errata in order.\n\nIf this is the case, then putting the errata in order is pointless (i.e. drop the patches above) and we should drop this check completely and let disorder reign supreme.\n\nIf this is not the case, then we need some way to ensure the order doesn\u0027t drift away again. By removing this assert we\u0027re signing up for this being a problem again in the future when the order is wrong again and it\u0027s a problem for whatever reason. So this is not an option. The reason we\u0027re here, is because CI doesn\u0027t do this check. So a better option would be to turn FEATURE_DETECTION on in CI. Then this will never happen again.\n\nI\u0027m perfectly happy with dropping ordering requirements altogether, but we should not spam error messages because we couldn\u0027t be bothered to do it right.",
       "revId": "add50a11e119ec26c0e2f589a3fd4471ef5cbeaa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab92fc7_f3491277",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-03-20T16:04:22Z",
+      "side": 1,
+      "message": "I think I was going in the direction of \"errata being out of order\" shouldn\u0027t blow things up but also putting things in order only because it\u0027s aesthetic not because it\u0027s mandated which is why I put those patches as a chore.\n\n\u003e we need some way to ensure the order doesn\u0027t drift away again\n\nGovind suggested adding an order check to static-checks so that should help us to avoid such errors during development.\n\n\u003e  a better option would be to turn FEATURE_DETECTION on in CI\n\nYes, I\u0027ll push a patch to add this to fvp-errata-all-abi tf_config fragment soon.\n\n\u003e  we should not spam error messages because we couldn\u0027t be bothered to do it right.\n\nYes, the static checks would prevent incorrect order but since you mentioned this. I feel we could just remove the order check in errata_report.c if we have a static-analysis for it. \n\nWe started looking into this as a response to https://github.com/TrustedFirmware-A/trusted-firmware-a/issues/110#issuecomment-2729031346. So the idea was to push a code that would help resolve this request. For now i think it makes sense to remove the assert and have just a warning but in a later patchset, we could remove the runtime order checking and just stick to static-check when that patch comes out.",
+      "parentUuid": "d4c76e2c_c3724ff0",
+      "revId": "add50a11e119ec26c0e2f589a3fd4471ef5cbeaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
