@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba0fe16_ccd16807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-03-20T19:41:35Z",
+      "side": 1,
+      "message": "Apply the comment about the commit message to all the patches \"Remove newline and club into one line if possible\"",
+      "revId": "c821be9c1a40fb4faa8f2e9a1566744fd0698a2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
