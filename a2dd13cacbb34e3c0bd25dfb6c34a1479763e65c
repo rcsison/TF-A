@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a857a436_b570fe03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-03-20T08:26:00Z",
+      "side": 1,
+      "message": "Providing Verified+1 manually as code coverage failure already taken care by this patch: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/31589.",
+      "revId": "a2dd13cacbb34e3c0bd25dfb6c34a1479763e65c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
