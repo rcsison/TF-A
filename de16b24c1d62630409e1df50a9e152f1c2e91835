@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71d4cdc_c697ca8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-20T11:59:10Z",
+      "side": 1,
+      "message": "More I think of it, I am starting to think it may be better for the drivers to move to drivers/ti/ folder now.\n\ndrivers/ti/ipc -\u003e mailbox.c sec_proxy.c\ndrivers/ti/firmware -\u003e ti_sci.c\n\nand we get rid of plat/ti/k3/common/drivers/",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fe94524_acf4a2a9",
@@ -184,6 +201,23 @@
       "writtenOn": "2025-03-19T12:08:55Z",
       "side": 1,
       "message": "This is a response from a remote firmware - this could in reality be bad address. so use an if condition there.",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e867234_bc687463",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-20T11:59:10Z",
+      "side": 1,
+      "message": "I suggest the following: Make the macros independent of the communication protocol\nCurrently, we use:\n\nMAILBOX_TX_START_REGION                UL(0x70814000)\nMAILBOX_TX_REGION_SIZE         UL(0x0000013F)\n\nTIFS_MESSAGE_RESP_START_REGION         (0x70814000)\nTIFS_MESSAGE_RESP_END_REGION           (0x7081513F)\n\nI suggest:\nMAILBOX_TX_START_REGION                UL(0x70814000)\nMAILBOX_TX_REGION_SIZE         UL(0x0000013F)\n\nMAILBOX_RX_START_REGION         (0x70814000)\nMAILBOX_RX_REGION_SIZE         UL(0x0000113F)\n\nAdditionally:\nAny reason why the size is non multiple of 4? I see checks \u003c size. Is\u0027nt it better to be 4k granule (firewalling rationale)?",
       "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
