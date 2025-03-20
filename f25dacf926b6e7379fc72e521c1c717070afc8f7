@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee33d051_bd466749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-20T12:25:00Z",
+      "side": 1,
+      "message": "Main change I recommend here is to introduce this as another platform under TI folder - Given that this platform does not have a device manager, I anticipate additional code changes that are largely incompatible with existing k3 platforms, but will be needed for future platforms in this generation.\nThere is very minimal overlap of driver functionality between the two generations (*if* any, it might be good to introduce plat/ti/common folder and refactor common code there)",
+      "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e90fcc_dac1af94",
+        "filename": "plat/ti/k3/board/am62l/board.mk",
+        "patchSetId": 26
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-20T12:25:00Z",
+      "side": 1,
+      "message": "is there a reason why these have changed from k3 defaults?",
+      "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55da11aa_2ac6b973",
+        "filename": "plat/ti/k3/board/am62l/include/board_def.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-20T12:25:00Z",
+      "side": 1,
+      "message": "add an EOL before to separate the address ranges for buffers from register base.",
+      "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb38250_2309e272",
+        "filename": "plat/ti/k3/board/am62l/include/board_def.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-03-20T12:25:00Z",
+      "side": 1,
+      "message": "the mailbox driver change should straighten this out.\nFurther:\nTX and RX share the same start address - is that intentional?",
+      "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
