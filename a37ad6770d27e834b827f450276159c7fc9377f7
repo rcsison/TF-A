@@ -16,6 +16,24 @@
       "message": "Since PMEM is QC-specific (I\u0027m guessing), it would be clearer to prefix this with QTI_ like the other QTI-specific options.\n\nAlso: Can you add a comment here (or preferably in doc/plat/qti.rst) what this option does and why/in which cases someone building BL31 should specify it?",
       "revId": "a37ad6770d27e834b827f450276159c7fc9377f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea88496_3cf99f41",
+        "filename": "plat/qti/sc7280/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-20T12:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29fd1d37_e43668af",
+      "revId": "a37ad6770d27e834b827f450276159c7fc9377f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
