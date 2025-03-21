@@ -22,6 +22,30 @@
       },
       "revId": "85982108f8c3516dbbaf6c721a799ce4432d06c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7b4dab_bd5e93db",
+        "filename": "plat/arm/board/fvp/sp_min/fvp_sp_min_setup.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-21T07:46:03Z",
+      "side": 1,
+      "message": "It\u0027s unlikely `arg2` will ever be re-purposed in firmware handoff. Similar to `x0` in AArch64 it is used to pass the FDT address to avoid breaking compatibility with the Linux kernel. Stashing the value here saves us searching the transfer list, but if you feel that\u0027s a little too brittle I\u0027m happy to change this so we explicitly search the list.",
+      "parentUuid": "3afcbeb0_ed8b5da8",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "85982108f8c3516dbbaf6c721a799ce4432d06c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
