@@ -207,6 +207,24 @@
       "parentUuid": "66fd1d6d_19208a40",
       "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af4d5eb_3055ba53",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T16:25:41Z",
+      "side": 1,
+      "message": "Ack, thanks for the feedback, we will remove these fields then.",
+      "parentUuid": "e5b63232_f9d7495a",
+      "revId": "642070ef83e8ba97d114d6b40d48d1aff34d1043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

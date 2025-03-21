@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5eea31_1f0b1d8d",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T16:25:41Z",
+      "side": 1,
+      "message": "RMM can parse the header the header to retrieve these fields and RME-SA will include statement that values for memory ranges and BDFs across RPs and RCiEPs cannot be changed by NS.\n\nresolving this comment.",
+      "parentUuid": "58d62eb6_e975c363",
+      "revId": "a778e9c059941330493d46c6b4133e4fe9536ff6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bba518b_23c827d1",
