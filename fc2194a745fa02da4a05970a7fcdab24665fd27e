@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf5e418_60d99aca",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 26
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T18:05:02Z",
+      "side": 1,
+      "message": "\"The below table describe the members of this structure as per v0.1\"",
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b3c593_0f28b9a5",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 26
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T18:05:02Z",
+      "side": 1,
+      "message": "need to add version to this table.",
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bcdb59_5cd23128",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 26
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T18:05:02Z",
+      "side": 1,
+      "message": "can mentioned that checksum includes all the child data structures {list} of this structure.",
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9012ec87_fc9dfaaa",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T18:05:02Z",
+      "side": 1,
+      "message": "should be v0.1",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0ad764_2a76538b",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T18:05:02Z",
+      "side": 1,
+      "message": "nit: although initially this does not make much of a difference (no backward compatibility), eventually it would be useful to have MAJOR and MINOR representation. This can follow a similar scheme to other versions.",
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc03dba_c6077812",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T18:05:02Z",
+      "side": 1,
+      "message": "... v0.1 */",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 38
+      },
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
