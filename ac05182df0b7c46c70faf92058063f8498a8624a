@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a81da0_378f0a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-03-21T09:13:43Z",
+      "side": 1,
+      "message": "Failure is unrelated to this patch, as the patch is not rebased on top of integration branch so manually giving Verified+1.",
+      "revId": "ac05182df0b7c46c70faf92058063f8498a8624a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
