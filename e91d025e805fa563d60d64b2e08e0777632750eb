@@ -16,6 +16,24 @@
       "message": "CI is complaining that: \"ERROR: Missing Signed-off-by: line by nominal patch author \u0027Per Larsen\u0027\"\n\nThe failed build config has been failing everywhere so it\u0027s not related to this patch, I\u0027d be happy overriding it",
       "revId": "e91d025e805fa563d60d64b2e08e0777632750eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143ba39f_487782f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-03-21T19:17:54Z",
+      "side": 1,
+      "message": "I added the Signed-off-by line.",
+      "parentUuid": "481493bf_f35ef820",
+      "revId": "e91d025e805fa563d60d64b2e08e0777632750eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
