@@ -33,6 +33,23 @@
       "message": "Review comment is resolved in new patchset",
       "revId": "71a7bfd49db0a1257511082ce6538124f250dfef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3766d67_01292d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001493
+      },
+      "writtenOn": "2025-03-21T03:35:44Z",
+      "side": 1,
+      "message": "Can someone approve and help to merge this patch?",
+      "revId": "71a7bfd49db0a1257511082ce6538124f250dfef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
