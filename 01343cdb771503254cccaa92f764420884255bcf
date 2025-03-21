@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e95ca8_a2d7b9b7",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-21T14:07:42Z",
+      "side": 1,
+      "message": "why is this made a function pointer ?\n\nJust thinking aloud, we would need a new build flag RMMD_ENABLE_RP_KM and these platform hooks is only needed when the build flag is enabled.\n\nThe FVP platform can set this flag to one in its makefile",
+      "range": {
+        "startLine": 403,
+        "startChar": 11,
+        "endLine": 403,
+        "endChar": 13
+      },
+      "revId": "01343cdb771503254cccaa92f764420884255bcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
