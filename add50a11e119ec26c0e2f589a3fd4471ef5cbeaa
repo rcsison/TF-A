@@ -52,6 +52,24 @@
       "parentUuid": "2ab92fc7_f3491277",
       "revId": "add50a11e119ec26c0e2f589a3fd4471ef5cbeaa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f42250_2a0a7917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-21T09:27:38Z",
+      "side": 1,
+      "message": "I was not privy to your discussion so I\u0027m not aware what your intentions are.\n\nIn that case, I think it would be okay to completely drop the check from here - you\u0027re working on a replacement elsewhere and this bit is still not built anywhere. Saves a patch later at no loss of function.",
+      "parentUuid": "db6c9c71_accb931c",
+      "revId": "add50a11e119ec26c0e2f589a3fd4471ef5cbeaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
