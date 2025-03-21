@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6cb637_9f3af1ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-21T05:41:50Z",
+      "side": 1,
+      "message": "The failure is due to rpi3. \n\nThere is no failure for intel/altera products.",
+      "revId": "a514041eda84f8a5fe5fabfacc9d873ca2b11a87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
