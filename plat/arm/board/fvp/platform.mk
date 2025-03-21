@@ -95,6 +95,7 @@ ENABLE_FEAT_LS64_ACCDATA	:= 2
 
 ifeq (${ENABLE_RME},1)
     ENABLE_FEAT_MEC		:= 2
+    CTX_INCLUDE_MPAM_REGS	:= 1
 endif
 
 # The FVP platform depends on this macro to build with correct GIC driver.
