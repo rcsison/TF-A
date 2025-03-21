@@ -405,6 +405,14 @@ endif
 # Flag to enable Realm Management Extension (FEAT_RME).
 ENABLE_RME				?=	0
 
+ifneq ($(or $(ENABLE_RME),0),0)
+        ifneq ($(or $(ENABLE_FEAT_MPAM),0),0)
+                ifeq ($(or $(CTX_INCLUDE_MPAM_REGS),0),0)
+		        $(error CTX_INCLUDE_MPAM_REGS must be enabled)
+                endif
+        endif
+endif
+
 # Scalable Matrix Extension version 2 for non-secure world.
 ENABLE_SME2_FOR_NS			?=	0
 
