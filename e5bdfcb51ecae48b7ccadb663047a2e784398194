@@ -34,6 +34,24 @@
       "parentUuid": "5dbe0bdf_adb68b2b",
       "revId": "e5bdfcb51ecae48b7ccadb663047a2e784398194",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097356ff_9f5323d9",
+        "filename": "services/std_svc/spmd/spmd_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-21T08:18:45Z",
+      "side": 1,
+      "message": "Okay, I wasn\u0027t aware of this. I\u0027d like to understand this better though. If I understand correctly, in both cases secure world as a whole will become unavailable. The only thing I don\u0027t understand is, why bring all worlds down? Could we not allow NS/Rl to continue, accepting a degraded system?\n\nI suppose that would be higher complexity which you\u0027re trying to avoid. I\u0027m curious when this might happen.\n\nSorry, I don\u0027t mean to block this, I\u0027m just interested in what happens.",
+      "parentUuid": "a24911f7_56286c2b",
+      "revId": "e5bdfcb51ecae48b7ccadb663047a2e784398194",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
