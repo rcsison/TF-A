@@ -37,12 +37,35 @@
 
 #define CPC_PWR_MASK_MCUSYS_MP0		(0xC001)
 
+#ifdef CPU_PM_SPM_CORE_POWERON
+#define SPM_VLP_MCUSYS_PWR_CON		(SPM_BASE + 0x260)
+#define SPM_VLP_MP0_CPUTOP_PWR_CON	(SPM_BASE + 0x264)
+#define SPM_VLP_CPU0_PWR_CON		(SPM_BASE + 0x268)
+#define SPM_VLP_CPU1_PWR_CON		(SPM_BASE + 0x26C)
+#define SPM_VLP_CPU2_PWR_CON		(SPM_BASE + 0x270)
+#define SPM_VLP_CPU3_PWR_CON		(SPM_BASE + 0x274)
+#define SPM_VLP_CPU4_PWR_CON		(SPM_BASE + 0x278)
+#define SPM_VLP_CPU5_PWR_CON		(SPM_BASE + 0x27C)
+#define SPM_VLP_CPU6_PWR_CON		(SPM_BASE + 0x280)
+#define SPM_VLP_CPU7_PWR_CON		(SPM_BASE + 0x284)
+#endif
+
+#ifdef CPU_PM_SPM_CORE_POWERON
+#define PER_CPU_PWR_DATA(ctrl, cluster, core) \
+	do { \
+		ctrl.rvbaraddr_l = CORE_RVBRADDR_##cluster##_##core##_L; \
+		ctrl.arch_addr = MCUCFG_MP0_CLUSTER_CFG5; \
+		ctrl.pwpr = SPM_MP##cluster##_CPU##core##_PWR_CON; \
+		ctrl.pwpr_intermediate = SPM_VLP_CPU##core##_PWR_CON; \
+	} while (0)
+#else
 #define PER_CPU_PWR_DATA(ctrl, cluster, core) \
 	do { \
 		ctrl.rvbaraddr_l = CORE_RVBRADDR_##cluster##_##core##_L; \
 		ctrl.arch_addr = MCUCFG_MP0_CLUSTER_CFG5; \
 		ctrl.pwpr = SPM_MP##cluster##_CPU##core##_PWR_CON; \
 	} while (0)
+#endif
 
 #define PER_CPU_PWR_CTRL(ctrl, cpu) ({ \
 	switch (cpu) { \
@@ -94,6 +117,9 @@ struct cpu_pwr_ctrl {
 	unsigned int rvbaraddr_l;
 	unsigned int arch_addr;
 	unsigned int pwpr;
+#ifdef CPU_PM_SPM_CORE_POWERON
+	unsigned int pwpr_intermediate;
+#endif
 };
 
 #define MCUSYS_STATUS_PDN		BIT(0)
