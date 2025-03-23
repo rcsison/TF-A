@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4885e3ad_408da57a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-23T18:05:55Z",
+      "side": 1,
+      "message": "CI results:\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nhttps://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3162/\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/101439/\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/101439/",
+      "revId": "c6b73918216f0d2859b58b75d96fb18008599851",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
