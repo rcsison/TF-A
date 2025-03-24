@@ -22,6 +22,30 @@
       },
       "revId": "9ebacc8e897ea03edcfcaf7a9a8fcfecacfa284e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945ebb41_9204e99e",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-24T13:53:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2866aae8_a2e85b23",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "9ebacc8e897ea03edcfcaf7a9a8fcfecacfa284e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
