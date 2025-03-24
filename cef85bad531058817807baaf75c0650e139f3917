@@ -22,6 +22,30 @@
       },
       "revId": "cef85bad531058817807baaf75c0650e139f3917",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca21cb8a_97843faa",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-24T12:20:50Z",
+      "side": 1,
+      "message": "Yes, this is true. \n\nI guess this depends on whether we want this macro to be user/platform facing or an internal macro for build. \n\nIf internal, then TF-A makefile should set this. If user/platform facing, then can be set by platform and here this can be checked.",
+      "parentUuid": "902c3dbc_50917ef2",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 1
+      },
+      "revId": "cef85bad531058817807baaf75c0650e139f3917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
