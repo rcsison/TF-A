@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9cf3e0_e110b507",
+        "filename": "services/std_svc/spmd/spmd_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-03-24T18:50:51Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35396/5/services/std_svc/spmd/spmd_main.c#899",
+      "parentUuid": "557f268e_a04a0aee",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "e5bdfcb51ecae48b7ccadb663047a2e784398194",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dbe0bdf_adb68b2b",
