@@ -34,6 +34,24 @@
       "parentUuid": "98e1b1d2_27ac9992",
       "revId": "ce085d1f2ab1eca922fed7ac1ee69b1c16507c48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26e8192_5fa09188",
+        "filename": "plat/qti/sc7280/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000736
+      },
+      "writtenOn": "2025-03-24T17:30:05Z",
+      "side": 1,
+      "message": "Can you also add the option to docs/plat/qti.rst?",
+      "parentUuid": "067fe90a_2acecd75",
+      "revId": "ce085d1f2ab1eca922fed7ac1ee69b1c16507c48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
