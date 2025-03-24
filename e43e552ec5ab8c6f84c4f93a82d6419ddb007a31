@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfecdf7a_7121553b",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-24T13:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9ba7ee8_e7ad012e",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 26
+      },
+      "revId": "e43e552ec5ab8c6f84c4f93a82d6419ddb007a31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb5e9b22_6fa5d4ff",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-17T20:38:02Z",
       "side": 1,
       "message": "Rename to QTI_XPU_BYPASS for consistency?\n\nThis might also be cleaner with the unconditional add_define, and then using \"if (XPU_BYPASS)\". Main advantage would be that you get at least basic compile checks without having to enable the option.",
+      "revId": "e43e552ec5ab8c6f84c4f93a82d6419ddb007a31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b487e2dc_17af872f",
+        "filename": "plat/qti/sc7280/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-24T13:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb5e9b22_6fa5d4ff",
       "revId": "e43e552ec5ab8c6f84c4f93a82d6419ddb007a31",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
