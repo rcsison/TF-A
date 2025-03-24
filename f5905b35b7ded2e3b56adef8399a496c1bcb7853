@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c178c11_05bf3c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000736
+      },
+      "writtenOn": "2025-03-24T17:42:24Z",
+      "side": 1,
+      "message": "It feels a bit odd to me to make a breaking refactoring and then submit separate changes to \"fix\" all existing platforms. Personally, I think it would be cleaner to put this all into single commit. This would also ensure that each of the individual commits can be built correctly (e.g. for git bisecting).\n\nAnyway, the change itself looks good of course, so I\u0027ll still provide the COR+1 and leave this up to the maintainers to decide.",
+      "revId": "f5905b35b7ded2e3b56adef8399a496c1bcb7853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
