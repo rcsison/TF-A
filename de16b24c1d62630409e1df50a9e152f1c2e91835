@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c77a15_763a8e7c",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8fe94524_acf4a2a9",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7236f607_24aea9ea",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-03-19T12:08:55Z",
       "side": 1,
       "message": "rename i as num_messages_pending",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a4adfd_b3d296ae",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7236f607_24aea9ea",
       "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -87,6 +123,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca51753_654a5d85",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3d58dad5_c9560139",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c0ebfd7_bb924ae5",
@@ -100,6 +154,24 @@
       "writtenOn": "2025-03-19T12:08:55Z",
       "side": 1,
       "message": "can you see if we can use drivers/delay_timer.h -\u003e mdelay or udelay ?\n-\u003e it might make sense to refactor sec_proxy.c as a separate patch to replace the manual delay count with this.",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd12361e_a7166973",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4c0ebfd7_bb924ae5",
       "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -121,6 +193,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca48f7a1_dc34285b",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "great suggestion!",
+      "parentUuid": "289ee317_0f053b50",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c706e04_2b82e946",
@@ -134,6 +224,24 @@
       "writtenOn": "2025-03-19T12:08:55Z",
       "side": 1,
       "message": "assert (msg \u003d\u003d NULL)?",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af26ae78_e01369d0",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "assert (msg !\u003d NULL) would be good, agreed.",
+      "parentUuid": "0c706e04_2b82e946",
       "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -155,6 +263,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e2e793_cd65e351",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf009083_d5d851b2",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c002d204_530c5a73",
@@ -168,6 +294,24 @@
       "writtenOn": "2025-03-19T12:08:55Z",
       "side": 1,
       "message": "should you not check for FIFO_STATUS before transmitting? per TRM:\nCheck for MAILBOX_FIFO_STATUS_y[0] FULL",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1043a97c_021b7ac7",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c002d204_530c5a73",
       "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -189,6 +333,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e73df89_74439572",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3d736eeb_fdadc240",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d63e004e_cee66df0",
@@ -206,6 +368,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4289add_bea264d6",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d63e004e_cee66df0",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d04e822_68a41076",
@@ -219,6 +399,24 @@
       "writtenOn": "2025-03-19T12:08:55Z",
       "side": 1,
       "message": "This is a response from a remote firmware - this could in reality be bad address. so use an if condition there.",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90a0a9e_ca2c800e",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1d04e822_68a41076",
       "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -257,6 +455,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a1584c_09a00df2",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "372e6a67_8e826aab",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "352fd262_fbd48a9d",
@@ -270,6 +486,24 @@
       "writtenOn": "2025-03-19T12:08:55Z",
       "side": 1,
       "message": "move the defines to mailbox.c and include ti_sci_transport.h. Drop the header.",
+      "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f879c2_148d1933",
+        "filename": "plat/ti/k3/common/drivers/mailbox/mailbox.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-24T11:20:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "352fd262_fbd48a9d",
       "revId": "de16b24c1d62630409e1df50a9e152f1c2e91835",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
