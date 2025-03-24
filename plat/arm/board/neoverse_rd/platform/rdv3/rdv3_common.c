@@ -187,16 +187,20 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	return 0;
 }
 
+#if ENABLE_FEAT_MEC
 /*
  * Update encryption key associated with @mecid.
  */
 int plat_rmmd_mecid_key_update(uint16_t mecid)
 {
 	/*
-	 * TODO
+	 * RDV3 does not support FEAT_MEC.
+	 * This empty hook is only for feature detection purposes during
+	 * runtime.
 	 */
 	return 0;
 }
+#endif /* ENABLE_FEAT_MEC */
 
 int plat_rse_comms_init(void)
 {

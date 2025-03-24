@@ -398,8 +398,10 @@ int plat_rmmd_el3_token_sign_push_req(
 int plat_rmmd_el3_token_sign_pull_resp(struct el3_token_sign_response *resp);
 size_t plat_rmmd_get_el3_rmm_shared_mem(uintptr_t *shared);
 int plat_rmmd_load_manifest(struct rmm_manifest *manifest);
+#if ENABLE_FEAT_MEC
 int plat_rmmd_mecid_key_update(uint16_t mecid);
-#endif
+#endif /* ENABLE_FEAT_MEC */
+#endif /* ENABLE_RME */
 
 /*******************************************************************************
  * Optional BL31 functions (may be overridden)

@@ -475,8 +475,17 @@ static int rmm_el3_ifc_get_feat_register(uint64_t feat_reg_idx,
  */
 static int rmmd_mecid_key_update(uint64_t mecid)
 {
+#if ENABLE_FEAT_MEC
 	uint64_t mecid_width, mecid_width_mask;
 	int ret;
+
+	/*
+	 * Check whether FEAT_MEC is supported by the hardware. If not, return
+	 * success.
+	 */
+	if (is_feat_mec_supported() == false) {
+		return E_RMM_OK;
+	}
 
 	/*
 	 * Check whether the mecid parameter is at most MECIDR_EL2.MECIDWidthm1 + 1
@@ -495,6 +504,9 @@ static int rmmd_mecid_key_update(uint64_t mecid)
 		return E_RMM_UNK;
 	}
 	return E_RMM_OK;
+#else
+	return E_RMM_OK;
+#endif /* ENABLE_FEAT_MEC */
 }
 
 /*******************************************************************************
