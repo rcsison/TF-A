@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce5f0be_a82e4336",
+        "filename": "plat/qti/sc7280/platform.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000736
+      },
+      "writtenOn": "2025-03-24T17:31:09Z",
+      "side": 1,
+      "message": "This should be in the patch that adds BL31_IN_PMEM.",
+      "revId": "1694ef608904c8fe125064f7fc430262270bcb83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd75680_c1c1950a",
+        "filename": "plat/qti/sc7280/platform.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000736
+      },
+      "writtenOn": "2025-03-24T17:31:09Z",
+      "side": 1,
+      "message": "I\u0027m assuming this one is needed to boot successfully on RB3gen2, so should also document this one in docs/plat/qti.rst",
+      "revId": "1694ef608904c8fe125064f7fc430262270bcb83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
