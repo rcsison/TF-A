@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de134e9c_25eae398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001597
+      },
+      "writtenOn": "2025-03-24T12:07:24Z",
+      "side": 1,
+      "message": "This has been in meta-arm yocto layer for quite some time:\nhttps://git.yoctoproject.org/meta-arm/tree/meta-arm/recipes-bsp/trusted-firmware-a/files/0001-qemu_measured_boot.c-ignore-TPM-error-and-continue-w.patch",
+      "revId": "08b3f9b740571ae4a1be9f4ce2629b267bcc40b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
