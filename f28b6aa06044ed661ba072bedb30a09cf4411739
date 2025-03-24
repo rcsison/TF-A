@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32539436_ac416be1",
+        "filename": "docs/plat/qti.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000736
+      },
+      "writtenOn": "2025-03-24T17:30:59Z",
+      "side": 1,
+      "message": "Protected by whom? Firmware? What would happen if someone would enable this for Chrome platforms? Does enabling this option increase security, or what is the motivation for this? Would be good to be more precise on the effect of this option, if possible.",
+      "revId": "f28b6aa06044ed661ba072bedb30a09cf4411739",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
