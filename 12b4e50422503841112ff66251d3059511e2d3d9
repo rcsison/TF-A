@@ -34,6 +34,24 @@
       "parentUuid": "c53d3640_b47a6f54",
       "revId": "12b4e50422503841112ff66251d3059511e2d3d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0f747d_f6a7e6fe",
+        "filename": "plat/qti/msm8916/platform.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-24T13:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c843bd5_f4e965ed",
+      "revId": "12b4e50422503841112ff66251d3059511e2d3d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

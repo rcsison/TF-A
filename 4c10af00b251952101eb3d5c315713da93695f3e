@@ -16,6 +16,24 @@
       "message": "`add_define` constants must be checked with `#if`, not `#ifdef`\n\nAlternatively I think you could also just do\n```\nif (QTI_RUNTIME_UART) {\n  ...\n}\n```\nbut that doesn\u0027t seem to be common in the code base.",
       "revId": "4c10af00b251952101eb3d5c315713da93695f3e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b654c0e_7042c996",
+        "filename": "plat/qti/common/src/qti_bl31_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-03-24T13:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7add24d9_a846237f",
+      "revId": "4c10af00b251952101eb3d5c315713da93695f3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
