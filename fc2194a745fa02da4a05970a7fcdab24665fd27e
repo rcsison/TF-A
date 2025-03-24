@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd146e41_4b1fd78d",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 26
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-24T15:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf5e418_60d99aca",
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b3c593_0f28b9a5",
@@ -52,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0f1e88_171a408b",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 26
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-24T15:55:36Z",
+      "side": 1,
+      "message": "no that one, but the one below it \"Root Complex Info structure\"",
+      "parentUuid": "f6b3c593_0f28b9a5",
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58bcdb59_5cd23128",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-03-21T18:05:02Z",
       "side": 1,
       "message": "can mentioned that checksum includes all the child data structures {list} of this structure.",
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811dda48_4084097b",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 26
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-24T15:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58bcdb59_5cd23128",
       "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -109,6 +163,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d283a9_a38b9e65",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-24T15:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d0ad764_2a76538b",
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d1b621_b870f23d",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-24T15:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9012ec87_fc9dfaaa",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abc03dba_c6077812",
@@ -122,6 +218,30 @@
       "writtenOn": "2025-03-21T18:05:02Z",
       "side": 1,
       "message": "... v0.1 */",
+      "range": {
+        "startLine": 162,
+        "startChar": 36,
+        "endLine": 162,
+        "endChar": 38
+      },
+      "revId": "fc2194a745fa02da4a05970a7fcdab24665fd27e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b76be18_a599ebb7",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-24T15:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abc03dba_c6077812",
       "range": {
         "startLine": 162,
         "startChar": 36,
