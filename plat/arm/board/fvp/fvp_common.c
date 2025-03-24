@@ -778,6 +778,7 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 	return 0;
 }
 
+#if ENABLE_FEAT_MEC
 /*
  * Update encryption key associated with @mecid.
  */
@@ -789,4 +790,5 @@ int plat_rmmd_mecid_key_update(uint16_t mecid)
 	 */
 	return 0;
 }
+#endif  /* ENABLE_FEAT_MEC */
 #endif	/* ENABLE_RME */

@@ -193,7 +193,9 @@ int plat_rmmd_load_manifest(struct rmm_manifest *manifest)
 int plat_rmmd_mecid_key_update(uint16_t mecid)
 {
 	/*
-	 * TODO
+	 * RDV3 does not support FEAT_MEC.
+	 * This empty hook is only for feature detection purposes during
+	 * runtime.
 	 */
 	return 0;
 }
