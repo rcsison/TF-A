@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23835dbf_4d9179d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000750
+      },
+      "writtenOn": "2025-03-25T21:08:39Z",
+      "side": 1,
+      "message": "An alternative approach to this would be to define `plat_rmmd_mecid_key_update()` as a weak function and let platforms that implement FEAT_MEC override it.",
+      "revId": "3b4f4bf4faa94e969ccf398c24e735d12840215d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
