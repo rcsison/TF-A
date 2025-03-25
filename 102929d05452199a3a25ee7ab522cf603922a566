@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc8d30a_c9980767",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-25T09:34:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "25df0f39_43930a26",
+      "range": {
+        "startLine": 464,
+        "startChar": 54,
+        "endLine": 464,
+        "endChar": 88
+      },
+      "revId": "102929d05452199a3a25ee7ab522cf603922a566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ecc591b_9ffc554b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-17T14:14:12Z",
       "side": 1,
       "message": "nit: few more tabs to align with previous.",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "102929d05452199a3a25ee7ab522cf603922a566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c0e9e3_87b6fd9e",
+        "filename": "plat/arm/common/tsp/arm_tsp_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-25T09:34:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8ecc591b_9ffc554b",
       "range": {
         "startLine": 29,
         "startChar": 22,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cad91ae_1c7559bf",
+        "filename": "plat/arm/common/tsp/arm_tsp_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-25T09:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7a87ae5_4d745764",
+      "revId": "102929d05452199a3a25ee7ab522cf603922a566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63e68d2c_cef3bfd7",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-03-17T14:14:12Z",
       "side": 1,
       "message": "braces around ``if``.",
+      "revId": "102929d05452199a3a25ee7ab522cf603922a566",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81431866_550bfaae",
+        "filename": "plat/arm/common/tsp/arm_tsp_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-25T09:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e68d2c_cef3bfd7",
       "revId": "102929d05452199a3a25ee7ab522cf603922a566",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
