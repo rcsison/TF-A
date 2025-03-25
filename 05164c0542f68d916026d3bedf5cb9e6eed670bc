@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cd204b_4b2040a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-03-25T14:55:31Z",
+      "side": 1,
+      "message": "Removing Code owner vote as it should be provided by the owner of that module",
+      "revId": "05164c0542f68d916026d3bedf5cb9e6eed670bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
