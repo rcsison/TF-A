@@ -1196,7 +1196,7 @@ int psci_secondaries_brought_up(void)
 	return (n_valid > 1U) ? 1 : 0;
 }
 
-static void call_cpu_pwr_dwn(unsigned int power_level)
+static u_register_t call_cpu_pwr_dwn(unsigned int power_level, bool abandon)
 {
 	struct cpu_ops *ops = get_cpu_data(cpu_ops_ptr);
 
@@ -1208,12 +1208,31 @@ static void call_cpu_pwr_dwn(unsigned int power_level)
 	assert(ops != NULL);
 	assert(ops->pwr_dwn_ops[power_level] != NULL);
 
-	return ops->pwr_dwn_ops[power_level]();
+	return ops->pwr_dwn_ops[power_level](abandon);
 }
 
 static void prepare_cpu_pwr_dwn(unsigned int power_level)
 {
-	call_cpu_pwr_dwn(power_level);
+	/* ignore the return, all cpus should behave the same */
+	(void)call_cpu_pwr_dwn(power_level, false);
+}
+
+static void prepare_cpu_pwr_up(unsigned int power_level)
+{
+	/*
+	 * Call the pwr_dwn cpu hook again, indicating that an abandon happened.
+	 * The cpu driver is expected to clean up. We ask it to return 0 to
+	 * indicate that it has handled this. This is a heuristic: the first
+	 * argument, which we pass 1 in, is also the return value. If the cpu
+	 * doesn't deliberately zero it it means it's unaware of pabandon. If it
+	 * clobbers it instead, then 0 is the least likely - turning a cpu off
+	 * usually requires setting bits in registers, not clearing them.
+	 */
+	u_register_t ret = call_cpu_pwr_dwn(power_level, true);
+
+	if (ret != 0) {
+		panic();
+	}
 }
 
 /*******************************************************************************
@@ -1321,10 +1340,9 @@ void psci_pwrdown_cpu_end_wakeup(unsigned int power_level)
 	/*
 	 * Begin unwinding. Everything can be shared with CPU_ON and co later,
 	 * except the CPU specific bit. Cores that have hardware-assisted
-	 * coherency don't have much to do so just calling the hook again is
-	 * the simplest way to achieve this
+	 * coherency should be able to handle this.
 	 */
-	prepare_cpu_pwr_dwn(power_level);
+	prepare_cpu_pwr_up(power_level);
 }
 
 /*******************************************************************************
