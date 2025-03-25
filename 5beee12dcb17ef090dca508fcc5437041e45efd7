@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872553b4_9e352e34",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 27
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-25T10:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe55fd8_fefaca5b",
+      "range": {
+        "startLine": 794,
+        "startChar": 82,
+        "endLine": 794,
+        "endChar": 85
+      },
+      "revId": "5beee12dcb17ef090dca508fcc5437041e45efd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d296704_a30130fe",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-24T16:46:23Z",
       "side": 1,
       "message": "nit: could add comment \"(from Boot Manifest v0.5)\"",
+      "range": {
+        "startLine": 796,
+        "startChar": 96,
+        "endLine": 796,
+        "endChar": 97
+      },
+      "revId": "5beee12dcb17ef090dca508fcc5437041e45efd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcf2899_a1723229",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 27
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-25T10:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d296704_a30130fe",
       "range": {
         "startLine": 796,
         "startChar": 96,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1057d833_7b825f1a",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 27
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-25T10:44:01Z",
+      "side": 1,
+      "message": "It is not Root Complex list version, but Root Complex Info version.\nRoot Complex list has \u0027rc_info_version\u0027 field which specifies Root Complex Info version.",
+      "parentUuid": "b5df6883_7ae8c2c6",
+      "range": {
+        "startLine": 939,
+        "startChar": 63,
+        "endLine": 939,
+        "endChar": 67
+      },
+      "revId": "5beee12dcb17ef090dca508fcc5437041e45efd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d93ae255_b63ccbd6",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-24T16:46:23Z",
       "side": 1,
       "message": "sorry. this is my mistake, the version should be on the parent structure `root_complex_list` rather than this one.",
+      "range": {
+        "startLine": 170,
+        "startChar": 10,
+        "endLine": 170,
+        "endChar": 25
+      },
+      "revId": "5beee12dcb17ef090dca508fcc5437041e45efd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2c4b10_d5a8ece6",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-25T10:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d93ae255_b63ccbd6",
       "range": {
         "startLine": 170,
         "startChar": 10,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d4b3de_6a6848df",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-25T10:44:01Z",
+      "side": 1,
+      "message": "Should be in\n\"PCIe Root Complex info structure v0.1\"",
+      "parentUuid": "8c761b4e_6dd47e7a",
+      "range": {
+        "startLine": 190,
+        "startChar": 36,
+        "endLine": 190,
+        "endChar": 38
+      },
+      "revId": "5beee12dcb17ef090dca508fcc5437041e45efd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c528c8da_76a9749b",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-03-24T16:46:23Z",
       "side": 1,
       "message": "v0.5",
+      "range": {
+        "startLine": 204,
+        "startChar": 39,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "5beee12dcb17ef090dca508fcc5437041e45efd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b1fc11_638a01d0",
+        "filename": "include/services/rmm_core_manifest.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-03-25T10:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c528c8da_76a9749b",
       "range": {
         "startLine": 204,
         "startChar": 39,
