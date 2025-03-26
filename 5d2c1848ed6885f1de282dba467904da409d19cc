@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd02e42a_432088e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000374
+      },
+      "writtenOn": "2025-03-26T15:33:16Z",
+      "side": 1,
+      "message": "I just built this on top of the patch Sami already had clarifying what 4 32-bit words mean in the context of UUID.",
+      "revId": "5d2c1848ed6885f1de282dba467904da409d19cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
