@@ -17,6 +17,12 @@
 	 */
 	.macro pauth_init_enable_el3
 #if ENABLE_PAUTH
+#if ENABLE_PAUTH == 2
+	/* skip if not present in hardware */
+	is_feat_pauth_present_asm x0, x1
+	beq 1f
+#endif
+
 	bl	plat_init_apkey
 
 	/* Program instruction key A used by the Trusted Firmware */
@@ -61,6 +67,11 @@
 
 	.macro pauth_init_enable_el1
 #if ENABLE_PAUTH
+#if ENABLE_PAUTH == 2
+	/* skip if not present in hardware */
+	is_feat_pauth_present_asm x0, x1
+	beq 1f
+#endif
 	bl	plat_init_apkey
 
 	/* Program instruction key A used by the Trusted Firmware */
