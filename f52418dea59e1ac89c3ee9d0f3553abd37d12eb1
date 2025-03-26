@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6d8b79_42b2f81d",
+        "filename": "Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T13:27:46Z",
+      "side": 1,
+      "message": "can check:\n\nif ENABLE_FEAT_MPAM, then enable the CTX_MPAM_REGS",
+      "revId": "f52418dea59e1ac89c3ee9d0f3553abd37d12eb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
