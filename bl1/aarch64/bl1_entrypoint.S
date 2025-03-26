@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2021, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -7,6 +7,7 @@
 #include <arch.h>
 #include <common/bl_common.h>
 #include <el3_common_macros.S>
+#include <lib/extensions/pauth_macros.S>
 
 	.globl	bl1_entrypoint
 	.globl	bl1_run_bl2_in_root
@@ -41,13 +42,7 @@ func bl1_entrypoint
 	 */
 	bl	bl1_setup
 
-#if ENABLE_PAUTH
-	/* --------------------------------------------------------------------
-	 * Program APIAKey_EL1 and enable pointer authentication.
-	 * --------------------------------------------------------------------
-	 */
-	bl	pauth_init_enable_el3
-#endif /* ENABLE_PAUTH */
+	pauth_init_enable_el3
 
 	/* --------------------------------------------------------------------
 	 * Initialize platform and jump to our c-entry point

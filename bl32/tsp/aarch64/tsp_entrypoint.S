@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2022, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -9,8 +9,9 @@
 #include <arch.h>
 #include <asm_macros.S>
 #include <bl32/tsp/tsp.h>
-#include <lib/xlat_tables/xlat_tables_defs.h>
 #include <smccc_helpers.h>
+#include <lib/extensions/pauth_macros.S>
+#include <lib/xlat_tables/xlat_tables_defs.h>
 
 #include "../tsp_private.h"
 
@@ -179,14 +180,7 @@ func tsp_entrypoint _align=3
 	 */
 	bl	tsp_setup
 
-#if ENABLE_PAUTH
-	/* ---------------------------------------------
-	 * Program APIAKey_EL1
-	 * and enable pointer authentication
-	 * ---------------------------------------------
-	 */
-	bl	pauth_init_enable_el1
-#endif /* ENABLE_PAUTH */
+	pauth_init_enable_el1
 
 	/* ---------------------------------------------
 	 * Jump to main function.
@@ -312,14 +306,7 @@ func tsp_cpu_on_entry
 	mov	x0, #0
 	bl	bl32_plat_enable_mmu
 
-#if ENABLE_PAUTH
-	/* ---------------------------------------------
-	 * Program APIAKey_EL1
-	 * and enable pointer authentication
-	 * ---------------------------------------------
-	 */
-	bl	pauth_init_enable_el1
-#endif /* ENABLE_PAUTH */
+	pauth_init_enable_el1
 
 	/* ---------------------------------------------
 	 * Enter C runtime to perform any remaining
