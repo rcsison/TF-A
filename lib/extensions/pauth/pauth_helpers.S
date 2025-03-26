@@ -10,9 +10,10 @@
 	.global	pauth_disable_el1
 	.global	pauth_disable_el3
 
-/* -------------------------------------------------------------
- * Disable pointer authentication in EL1
- * -------------------------------------------------------------
+/*
+ * Functions to disable PAuth before exiting a BL. Cannot be written in C as
+ * the compiler will insert PAC authentication instructions which will corrupt
+ * the LR but will not clear it on return as PAuth is disabled.
  */
 func pauth_disable_el1
 	mrs	x0, sctlr_el1
@@ -22,10 +23,6 @@ func pauth_disable_el1
 	ret
 endfunc pauth_disable_el1
 
-/* -------------------------------------------------------------
- * Disable pointer authentication in EL3
- * -------------------------------------------------------------
- */
 func pauth_disable_el3
 	mrs	x0, sctlr_el3
 	bic	x0, x0, #SCTLR_EnIA_BIT
