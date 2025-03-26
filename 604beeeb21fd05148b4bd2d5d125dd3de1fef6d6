@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acbfa9f_c17628b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-26T15:36:54Z",
+      "side": 1,
+      "message": "Will consider these nit changes it there are any other comments altogether on this stack. At few places, added extra lines intentionally to keep it clean.\nThanks!",
+      "revId": "604beeeb21fd05148b4bd2d5d125dd3de1fef6d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d7cadf4_f5534f47",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-03-26T09:25:33Z",
       "side": 1,
       "message": "nit: if !(TRANSFER_LIST || RESET_TO_BL31 || RESET_TO_BL2)",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "604beeeb21fd05148b4bd2d5d125dd3de1fef6d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73cef13_2bfc0d4b",
+        "filename": "plat/arm/board/fvp/fvp_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-26T15:36:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d7cadf4_f5534f47",
       "range": {
         "startLine": 31,
         "startChar": 1,
@@ -58,6 +99,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ce3815_b64e0adb",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-26T15:36:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c090f121_dc21eb55",
+      "revId": "604beeeb21fd05148b4bd2d5d125dd3de1fef6d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8623839b_17aca59d",
@@ -71,6 +130,24 @@
       "writtenOn": "2025-03-26T09:25:33Z",
       "side": 1,
       "message": "ditto",
+      "revId": "604beeeb21fd05148b4bd2d5d125dd3de1fef6d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06198da2_375107be",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-26T15:36:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8623839b_17aca59d",
       "revId": "604beeeb21fd05148b4bd2d5d125dd3de1fef6d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -98,6 +175,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14771c9d_dd7e7071",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-26T15:36:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf4e038d_0b4dfc91",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 27
+      },
+      "revId": "604beeeb21fd05148b4bd2d5d125dd3de1fef6d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e953a6b8_db6231d1",
@@ -111,6 +212,30 @@
       "writtenOn": "2025-03-26T09:25:33Z",
       "side": 1,
       "message": "nit: remove extra line",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 1
+      },
+      "revId": "604beeeb21fd05148b4bd2d5d125dd3de1fef6d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5c8479_a1a13130",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-26T15:36:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e953a6b8_db6231d1",
       "range": {
         "startLine": 343,
         "startChar": 0,
