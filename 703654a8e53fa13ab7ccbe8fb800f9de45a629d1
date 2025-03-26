@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8faa0410_556ff7ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-03-26T02:14:44Z",
+      "side": 1,
+      "message": "Failure due to new files added and causing coverity scan fail. \nBuild failure due to rpi3",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
