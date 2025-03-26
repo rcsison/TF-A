@@ -193,6 +193,7 @@ func bl31_warm_entrypoint
 #endif
 
 	pauth_init_enable_el3
+	pauth_inv_cpu_data
 
 	bl	psci_warmboot_entrypoint
 
