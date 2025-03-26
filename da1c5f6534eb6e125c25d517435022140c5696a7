@@ -338,6 +338,24 @@
       "parentUuid": "63c05bc4_7341b435",
       "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea5ba05_65673206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000917
+      },
+      "writtenOn": "2025-03-26T21:33:32Z",
+      "side": 1,
+      "message": "I want to confirm that with the patch series posted by Pavel and reconfigured to also apply to the RK3568 I am able to successfully suspend and resume, and the device works otherwise as expected. I still receive a kernel error due to an unbalanced regulator disable, but that\u0027s likely some sort of issue on the Linux side and nothing to do with this patch series.\n\nI\u0027m changing this issue to resolved because with the rk3588 fixes also applied to the rk3568 series the device appears to behave as expected.",
+      "parentUuid": "ba613672_e31dfd6e",
+      "revId": "da1c5f6534eb6e125c25d517435022140c5696a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
