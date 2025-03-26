@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd60f65_5f20aac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2025-03-26T07:19:28Z",
+      "side": 1,
+      "message": "Fine for me. At the end of a day message can be shown unconditionally too but let\u0027s wait if someone requires it.",
+      "revId": "d186c82ccc6e0e1d177362e184dc8c232afda6f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
