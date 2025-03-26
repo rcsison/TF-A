@@ -534,6 +534,7 @@ endif #(BRANCH_PROTECTION)
 
 ifneq ($(ENABLE_PAUTH),0)
 	CTX_INCLUDE_PAUTH_REGS	:= ${ENABLE_PAUTH}
+	arch-features		:= ${arch-features}+pauth
 endif
 ifneq (${BP_OPTION},none)
 	TF_CFLAGS_aarch64	+=	-mbranch-protection=${BP_OPTION}

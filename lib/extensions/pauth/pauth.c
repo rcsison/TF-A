@@ -7,6 +7,17 @@
 #include <arch_helpers.h>
 #include <lib/extensions/pauth.h>
 
+/*
+ * GCC 14.2 and older have a bug where
+ * `-march=armv8-a+pauth -mbranch-protection=standard` will produce code that
+ * cannot run. The workaround is to pass at least -march=armv8.3-a+pauth.
+ */
+#if __GNUC__ <= 14
+#if __GNUC_MINOR__ <= 2 && ARM_ARCH_MAJOR == 8 && ARM_ARCH_MINOR < 3
+#error "Please set ARM_ARCH_MINOR to 3 or greater"
+#endif
+#endif
+
 void enable_pauth_el2(void)
 {
 	u_register_t hcr_el2 = read_hcr_el2();
