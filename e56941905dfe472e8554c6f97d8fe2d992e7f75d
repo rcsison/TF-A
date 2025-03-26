@@ -51,6 +51,24 @@
       "parentUuid": "f35bf992_ebf2e931",
       "revId": "e56941905dfe472e8554c6f97d8fe2d992e7f75d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946c396a_e123eb22",
+        "filename": "Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-26T16:55:07Z",
+      "side": 1,
+      "message": "yes, but like I said in the other comment, this is not what we do in the vast majority of cases. This has come up a few times now and the general agreement has been that it would be better to remain consistent for now, i.e. add a check, and not an implicit setting.",
+      "parentUuid": "49ee5ef7_b3d7f805",
+      "revId": "e56941905dfe472e8554c6f97d8fe2d992e7f75d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
