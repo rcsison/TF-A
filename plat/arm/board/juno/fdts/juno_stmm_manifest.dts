@@ -72,6 +72,12 @@
 			pages-count = <0x4000>;
 			attributes = <SECURE_RW>;
 		};
+
+		tpm_crb {
+			base-address = <0x0 0xffbfb000>;
+			pages-count = <0x5>;
+			attributes = <NON_SECURE_RW>;
+		};
 	};
 
 	memory-regions {
@@ -125,7 +131,7 @@
 			 */
 			description = "heap";
 			base-address = <0x0 0xFF610000>;
-			pages-count = <0x7F0>;
+			pages-count = <0x5EB>;
 			attributes = <SECURE_RW>;
 		};
 	};
