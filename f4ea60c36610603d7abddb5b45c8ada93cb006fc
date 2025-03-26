@@ -39,6 +39,30 @@
       },
       "revId": "f4ea60c36610603d7abddb5b45c8ada93cb006fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74965e9_f9c1a1cf",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-26T16:45:50Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I\u0027ve implemented this in a follow up patch 😊",
+      "parentUuid": "8c2aa712_ca3d6190",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "f4ea60c36610603d7abddb5b45c8ada93cb006fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
