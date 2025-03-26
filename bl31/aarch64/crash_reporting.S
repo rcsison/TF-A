@@ -397,8 +397,16 @@ do_crash_reporting:
 	ldr	x4, [x0, #REGSZ * 7]
 
 #if ENABLE_PAUTH
+#if ENABLE_PAUTH == 2
+	/* Skip if not present in hardware */
+	is_feat_pauth_present_asm x0, x1
+	beq	1f
+#endif
 	/* Demangle address */
+	.arch_extension pauth
 	xpaci	x4
+	.arch_extension nopauth
+1:
 #endif
 	bl	asm_print_hex
 	bl	asm_print_newline
