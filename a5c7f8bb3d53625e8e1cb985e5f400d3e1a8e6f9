@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226d0760_f3f8391b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "need to add porting guide documentation as well.",
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250909dc_079d7443",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "can be just uint64_t\n\nsame comemnts for below",
+      "range": {
+        "startLine": 410,
+        "startChar": 6,
+        "endLine": 410,
+        "endChar": 16
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24482227_118a8473",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "same comment here.",
+      "range": {
+        "startLine": 410,
+        "startChar": 28,
+        "endLine": 410,
+        "endChar": 38
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f35b6b_0208ceb8",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "need to add 2 more args:\n\n`uint64_t *request_id, unint64_t *cookie`",
+      "range": {
+        "startLine": 417,
+        "startChar": 80,
+        "endLine": 417,
+        "endChar": 82
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf6d77d_301c45bc",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "could enable the new build flag for FVP here.",
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cea7398_f92e7d2e",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "nit: remove this macros.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e700b808_c0277557",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "start macro name with MAX_ \n\nto avoid confusing with names above.\nsame comment for below.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ccf93c6_45ee90b1",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "uint64_t for request id and cookie.",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bcec8a_dfd7f400",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "can make a small helper to extract this info , print and return back to caller. reuse the same .",
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3ad627_1fa11fe6",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "MAX_STREAM_ID\n\nsame comments below.",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb8e01c_7ad9ea34",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "this may not be needed if the plat_ funcs are directly returning E_RMM_* errors.\n\njust add an assert to check error is one of the mandated error codes. same comments below.",
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86588f1_f5c1fbcd",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "need to take 2 uint64_t pointers as input.",
+      "range": {
+        "startLine": 195,
+        "startChar": 73,
+        "endLine": 195,
+        "endChar": 74
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a7d5c8_70b3b53b",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-26T10:40:41Z",
+      "side": 1,
+      "message": "```\n\tcase RMM_IDE_KM_PULL_RESPONSE:\n\t    uint64_t x3, x4;\n\t\tret \u003d rmmd_el3_ide_km_pull_response(x1, x2, \u0026x3, \u0026x4);\n\t\tSMC_RET3(handle, ret, x3, x4);\n\n```",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 32
+      },
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
