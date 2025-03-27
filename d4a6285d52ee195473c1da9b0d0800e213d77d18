@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3219571_caac64a2",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291cdbc3_dfa082b2",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87fd894c_20a1cdad",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "use tab",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0cf331_4d2a845e",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87fd894c_20a1cdad",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -69,6 +105,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "695dd8b3_d923d568",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf8f194_37d619e1",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deda6d98_81187bff",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "add empty line",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c6201a_622f6f1f",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deda6d98_81187bff",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -103,6 +175,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562ced2b_e8629a31",
+        "filename": "include/lib/extensions/pauth_macros.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0294318_87304fa8",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc390c0b_7f2a17e4",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-03-25T17:13:35Z",
       "side": 1,
       "message": "depends",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1066cb_ce50bbb8",
+        "filename": "include/lib/extensions/pauth_macros.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc390c0b_7f2a17e4",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -137,6 +245,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50883522_9bd6e6b3",
+        "filename": "include/lib/extensions/pauth_macros.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b9691d_3e8e73af",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1902645f_923d4a52",
@@ -150,6 +276,24 @@
       "writtenOn": "2025-03-25T17:13:35Z",
       "side": 1,
       "message": "use tab after beq",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ae60b8_2e19ae48",
+        "filename": "include/lib/extensions/pauth_macros.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1902645f_923d4a52",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -171,6 +315,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03ff3ab_6dd69f23",
+        "filename": "include/lib/extensions/pauth_macros.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f3ae65_d898b037",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e1f376_039a3634",
@@ -188,6 +350,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb8f128_978fe18d",
+        "filename": "include/lib/extensions/pauth_macros.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e1f376_039a3634",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3a56b28_0e083be8",
@@ -201,6 +381,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "Skip",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "249109d3_9029de42",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a56b28_0e083be8",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -256,6 +454,60 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5158b7f8_e9d60d83",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f780e65_fc5752f4",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "215bcf1d_a750fb15",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c19d95_bb960cca",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f501a9f9_da8d2c82",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f1dd252_6f197ee3",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5b24e6_9d8ca4fb",
@@ -269,6 +521,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "APIAKey",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac96b28_4db91a63",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5b24e6_9d8ca4fb",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -290,6 +560,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2982ddf6_55b54bdd",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31601f02_cfc1ce87",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df3bf0e8_bc5dd793",
@@ -303,6 +591,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "tab",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6dd6843_63a93a6c",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df3bf0e8_bc5dd793",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -324,6 +630,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50d404b_e68b61e2",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adaffd7d_89d0a7bb",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c0f30d_64f2364d",
@@ -341,6 +665,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faebfde7_b8186733",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c0f30d_64f2364d",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b0e4f1_6baa15a9",
@@ -354,6 +696,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "remove space",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3882900_afc1807b",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b0e4f1_6baa15a9",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -377,6 +737,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10c4324c_47214c71",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "no, we put the isb in el3_exit",
+      "parentUuid": "37872476_bd3c3bd5",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef1dc7fb_01dd87a8",
         "filename": "lib/extensions/pauth/pauth_helpers.S",
         "patchSetId": 8
@@ -388,6 +766,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "PAuth",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1e0063_40710fed",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1dc7fb_01dd87a8",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -409,6 +805,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1996eb22_114478b7",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "196598d5_e19a1113",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77ba14cd_779fd4b5",
@@ -422,6 +836,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "PAuth",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54c2a74_c244ec76",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ba14cd_779fd4b5",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -445,6 +877,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c7253eb_cc431606",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "not needed as that\u0027s BTI only. It wasn\u0027t there even before the patch",
+      "parentUuid": "64662c8b_53f99b6e",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87e05642_0688de4d",
         "filename": "plat/qemu/common/common.mk",
         "patchSetId": 8
@@ -456,6 +906,24 @@
       "writtenOn": "2025-03-25T17:30:54Z",
       "side": 1,
       "message": "4?",
+      "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2887bd89_e4a0afc2",
+        "filename": "plat/qemu/common/common.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T08:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e05642_0688de4d",
       "revId": "d4a6285d52ee195473c1da9b0d0800e213d77d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
