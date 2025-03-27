@@ -472,6 +472,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6614786c_4a1e9ba6",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-27T09:39:29Z",
+      "side": 1,
+      "message": "So it is part of platform porting guide. If the plat_ fns are specified to return E_RMM_ error codes, then it must do so. \n\nThe assert will make sure of the same. \n\nassert(err \u003d\u003d E_RMM_OK ||  err \u003d\u003d E_RMM_AGAIN || err \u003d E_RMM_INVAL || err \u003d\u003d E_RMM_IN_PROGRESS || err \u003d\u003d E_RMM_UNK || err \u003d\u003d E_RMM_FAULT);\n\nI think originally we wanted to decouple plat_ fns from rmmd error codes and hence we did it that way. But it seems a bit futile and plat_ fns might as well return E_RMM error code directly.\n\nAlso need the platform porting guide update for these functions. Can refer to the github wiki URL for the design and error code details.\n\n\nThere is a way to validate the ecam_address and root_port_id , that way we may be able to avoid E_RMM_INVAL error code from being returned by platform.\nsee here how to get root_port_id and ecam : https://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/docs/components/rmm-el3-comms-spec.rst#797\n\nrefer to `plat_root_complex`.",
+      "parentUuid": "0e354b38_190eb6d7",
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c86588f1_f5c1fbcd",
         "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
         "patchSetId": 13
