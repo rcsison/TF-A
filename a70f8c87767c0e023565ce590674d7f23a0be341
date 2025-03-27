@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead026f0_2f6068cc",
+        "filename": "Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T09:50:59Z",
+      "side": 1,
+      "message": "could `pauth-lr` be added in to `-march` in make_helpers/arch_features.mk only if we have v9.5? My understanding is that PAUTH_LR was added with 9.5, but is allowed in 9.4 systems. Since gcc and regular clang don\u0027t support 9.5 (right?) this would be the safest option without having to guard it per compiler. Perhaps a TODO to drop it to 9.4 alter as well?\n\nAlternatively, we really need a thing to check if a compiler supports certain options so maybe this would be the right time to put it in",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 1
+      },
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb67e7f_1483adba",
+        "filename": "bl31/bl31_traps.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T09:50:59Z",
+      "side": 1,
+      "message": "maybe hide behind is_feat_pauth_supported()?",
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45041385_5e0422b6",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T09:50:59Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this is necessary, it\u0027s still spaceless above",
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8916b6_f6156adf",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T09:50:59Z",
+      "side": 1,
+      "message": "nit: unused",
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d8601a_4d13c88e",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T09:50:59Z",
+      "side": 1,
+      "message": "we don\u0027t use ARM_ARCH_{MAJOR, MINOR} in code anymore. Instead we have the FEAT_STATE framework. Like my other comment says, I think this should be hidden behind ENABLE_PAUTH. Then the write needs to be checked against FEAT_SCTLR2 (with something like the is_feat_sysreg128_present_asm helper) and there\u0027s no extra work necessary.",
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0c0262_ee352562",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T09:50:59Z",
+      "side": 1,
+      "message": "do we need a flag for PAUTH_LR? I don\u0027t think so. The way I\u0027m reading the spec, all this extension does, is to add the `pacm` instruction. If the feature is present (and turned on) then this modifies subsequent pauth instructions (so we shouldn\u0027t observe any difference). If it\u0027s not, then it\u0027s a NOP. The control is bit is in SCTLR2_EL3, but is otherwise RES0. So it can be written to the register without any side effects even when PAUTH_LR isn\u0027t \"enabled\"",
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
