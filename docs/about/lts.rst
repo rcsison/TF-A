@@ -27,6 +27,8 @@ LTS - Long-Term Support
   +-------------+--------------------+-------------------------------------------------------+
   | 2025-01-07  | Govindraj Raja     | Updates based on learnings and suggestions.           |
   +-------------+--------------------+-------------------------------------------------------+
+  | 2025-03-27  | Chris Palmer       | Playbook for making a new release.                    |
+  +-------------+--------------------+-------------------------------------------------------+
 
 This document proposes a plan for long-term support (LTS) of the |TF-A| project.
 
@@ -262,6 +264,37 @@ or candidate patch selection.
    CI results.
 #. Monitor the mailing list for any LTS related issues
 #. Propose or solicit patches to the main branch and tag them as candidates for LTS
+
+Playbook for new releases
+-------------------------
+To make a new point-release (e.g. 2.x.y → 2.x.y+1), follow these steps.
+
+#. Every Friday, we receive a triage report email (subject: “TF-A LTS Triage
+   report”) that contains attached CSV files, 1 per currently-supported LTS
+   version (e.g. 2.8, 2.10, 2.12). It contains a list of patches to be
+   cherry-picked into a new point-release of each supported version.
+#. Run ``git checkout origin/master``.
+#. Run ``get checkout -b origin/lts-v2.x``.
+#. Run ``git checkout -b 2.x.y+1``.
+#. Run ``git branch --set-upstream-to=origin/lts-v2.x``.
+#. Run ``git log`` and verify that the most recent commit is the changelog for
+   the v2.x.y release.
+#. For the version 2.x for which you want to create a new release, open its CSV
+   file. For each patch listed, **from the bottom to the top**, run ``git
+    cherry-pick -x sha1-hash``.
+#. Some of the patches of this list may not be taken, mainly due to false
+   positive. If in doubt, that can be discussed either on Discord or during the
+   LTS meeting. There could also be patches to be taken in tf-a-ci-scripts or
+   tf-a-tests.
+#. Push the stack of changes: ``git push origin
+   HEAD:refs/for/lts-v2.x%topic=for-lts-v2.x.y+1``. You might need the
+   ``--no-verify`` option: ``git push origin --no-verify
+   HEAD:refs/for/lts-v2.x%topic=for-lts-v2.x.y+1``.
+#. The CI jobs automatically run on LTS branches. The other maintainers will
+   then provide MR+1 and COR+1 votes. If the CI is OK and votes Verified+1, and
+   MR+1 and COR+1 are present, Gerrit will automatically merge the patch. Then
+   Jenkins will run a job that will take care of the release (tag, mail, and
+   readthedocs update).
 
 Execution Plan
 **************
