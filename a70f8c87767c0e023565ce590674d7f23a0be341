@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2455853d_e908e4f2",
+        "filename": "bl31/bl31_traps.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-03-27T13:12:09Z",
+      "side": 1,
+      "message": "I would recommend to write this bit only if feature is present, Writing to RES0 may be UNPREDICTABLE or CONSTRAINED UNPREDICTABLE .\nSince this is not a hot path, it is safe to put few extra instructions for checking feature support",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 46
+      },
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45041385_5e0422b6",
         "filename": "include/arch/aarch64/arch.h",
         "patchSetId": 6
