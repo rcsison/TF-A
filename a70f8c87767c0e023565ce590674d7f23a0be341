@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b27b979_7a1a70e0",
+        "filename": "Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-27T17:07:14Z",
+      "side": 1,
+      "message": "FEAT_PAUTH_LR is optional from 9.4 but not mandatory for any arch version, so we can\u0027t depend on arch version for this.",
+      "parentUuid": "ead026f0_2f6068cc",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 1
+      },
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acb67e7f_1483adba",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-27T13:12:09Z",
       "side": 1,
       "message": "I would recommend to write this bit only if feature is present, Writing to RES0 may be UNPREDICTABLE or CONSTRAINED UNPREDICTABLE .\nSince this is not a hot path, it is safe to put few extra instructions for checking feature support",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 46
+      },
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7023bf66_7ed5edae",
+        "filename": "bl31/bl31_traps.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-27T17:07:14Z",
+      "side": 1,
+      "message": "I will add a check in the next patch.\n\n(As a side note, wouldn\u0027t old_spsr always have the bit set to 0 if unimplemented, resulting in this always being 0, and no 1 write to RES0 in SPSR?)",
+      "parentUuid": "2455853d_e908e4f2",
       "range": {
         "startLine": 206,
         "startChar": 0,
@@ -117,6 +165,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e30993fb_89a3fc69",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-27T17:07:14Z",
+      "side": 1,
+      "message": "Will fix in next patch.\n\nFEAT_SCTLR2 does not need to be checked since we check FEAT_PAUTH_LR, and if it is present then FEAT_SCTLR2 is mandatory.",
+      "parentUuid": "c6d8601a_4d13c88e",
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee0c0262_ee352562",
         "filename": "make_helpers/arch_features.mk",
         "patchSetId": 6
@@ -128,6 +194,24 @@
       "writtenOn": "2025-03-27T09:50:59Z",
       "side": 1,
       "message": "do we need a flag for PAUTH_LR? I don\u0027t think so. The way I\u0027m reading the spec, all this extension does, is to add the `pacm` instruction. If the feature is present (and turned on) then this modifies subsequent pauth instructions (so we shouldn\u0027t observe any difference). If it\u0027s not, then it\u0027s a NOP. The control is bit is in SCTLR2_EL3, but is otherwise RES0. So it can be written to the register without any side effects even when PAUTH_LR isn\u0027t \"enabled\"",
+      "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d588e992_9e84aea3",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-03-27T17:07:14Z",
+      "side": 1,
+      "message": "The compiler will not generate pauth_lr specific instructions (there\u0027s a few more besides pacm) without being told to, so we need this flag for that.",
+      "parentUuid": "ee0c0262_ee352562",
       "revId": "a70f8c87767c0e023565ce590674d7f23a0be341",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
