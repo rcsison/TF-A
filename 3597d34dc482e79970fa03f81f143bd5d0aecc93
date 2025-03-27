@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036e3b6d_36623c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-27T10:51:02Z",
+      "side": 1,
+      "message": "Ci is unstable, failures pass on rerun:\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5167755/\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5167754/\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5167618/\nLast failure is not related as it also failed in the daily",
+      "revId": "3597d34dc482e79970fa03f81f143bd5d0aecc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
