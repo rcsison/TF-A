@@ -35,6 +35,59 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16c8b3e_1cd3a44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-27T09:22:58Z",
+      "side": 1,
+      "message": "Will split up into multiple smaller commits and refactor everything in next rev",
+      "revId": "8513751f6c80ff01f61ea0873c38e0b7d21466a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17cfdd3_0cda3b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-27T09:22:58Z",
+      "side": 1,
+      "message": "makes sense.",
+      "parentUuid": "33f4594b_dd3ac758",
+      "revId": "8513751f6c80ff01f61ea0873c38e0b7d21466a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f5173e_73b1dc80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-27T09:22:58Z",
+      "side": 1,
+      "message": "Thanks for the detailed review!\nI will shortly push out changes with the following:\n\n-\u003e Moved out TISCI and sec proxy drv to drivers/ti as per discussions we had later on in the psci patch.\n-\u003e introduced ti_sci refactor by splitting functions out into ti_sci folder.\n-\u003e Then renamed sec proxy transport funcs\n-\u003e introduced ti_sci_secure_msg_hdr merge with ti_sci_msg_hdr\n-\u003e hdr-\u003esec_hdr.checksum \u003d 0; in ti sci.c since it\u0027s not clean to do so in transport layer.\n-\u003e I will then introduce the BOOT NOTIF along with the AM62L later on then since we will anyway be splitting it out into a new am62l/ folder bl31 setup FWIU?",
+      "parentUuid": "6ac92382_e3414628",
+      "revId": "8513751f6c80ff01f61ea0873c38e0b7d21466a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30452ad3_54072589",
@@ -48,6 +101,24 @@
       "writtenOn": "2025-03-26T00:44:54Z",
       "side": 1,
       "message": "secure proxy thread ID wont make sense in a transport abstraction layer, may be we can simplify this with just TX_SECURE_TRANSPORT_CHANNEL_ID and RX_SECURE_TRANSPORT_CHANNEL_ID and drop k3_sec_proxy_chan_id?",
+      "revId": "8513751f6c80ff01f61ea0873c38e0b7d21466a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11b2676_aac4cfbc",
+        "filename": "plat/ti/k3/common/drivers/ti_sci/ti_sci_transport.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-03-27T09:22:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "30452ad3_54072589",
       "revId": "8513751f6c80ff01f61ea0873c38e0b7d21466a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
