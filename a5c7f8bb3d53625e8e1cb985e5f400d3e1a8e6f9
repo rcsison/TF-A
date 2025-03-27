@@ -490,6 +490,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a944445_e40a9eaa",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-27T16:59:29Z",
+      "side": 1,
+      "message": "\u003e There is a way to validate the ecam_address and root_port_id , that way we may be able to avoid E_RMM_INVAL error code from being returned by platform.\nsee here how to get root_port_id and ecam : https://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/docs/components/rmm-el3-comms-spec.rst#797\n\nIgnore this, I realized that there could be other reasons for INVALID args so could leave it to platform to do it fully\n\nas a second patch maybe the FVP platform hooks can validate ECAM and root port id",
+      "parentUuid": "6614786c_4a1e9ba6",
+      "revId": "a5c7f8bb3d53625e8e1cb985e5f400d3e1a8e6f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c86588f1_f5c1fbcd",
         "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
         "patchSetId": 13
