@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2827dbc_6a0c560d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-28T18:35:49Z",
+      "side": 1,
+      "message": "That\u0027s not entirely true, is it? There are PAuth instructions in the hint space, that indeed work on older hardware, but there are also new instructions (like retaa) that are not backwards compatible. And more importantly the system registers UNDEF unless FEAT_PAUTH is enabled.\nWhich is something that this patch takes care of, but then I think it should be mentioned in the commit message. At the moment it reads as if we would not need to do anything special.",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80189968_26d835b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-28T18:35:49Z",
+      "side": 1,
+      "message": "Something not in this patch, but it should be:\ncommon/backtrace/backtrace.c:extract_address() contains to call to xpaci, which is only available with FEAT_PAUTH enabled. And it\u0027s only protected by #if ENABLE_PAUTH, so also in the \u003d2 case.\nSo we should change the implementation of xpaci() to take the feature availability into account.\nAnd also we should encode xpaci using .inst, otherwise we need -march\u003darmv8.3-a again, to avoid an assembler error:\n Error: selected processor does not support `xpaci x0\u0027",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3a356169_325a896a",
@@ -31,6 +65,57 @@
       "writtenOn": "2025-03-27T10:49:59Z",
       "side": 1,
       "message": "CI ran on top patch",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93b0e19_84556a7f",
+        "filename": "include/arch/aarch64/arch_features.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-28T18:35:49Z",
+      "side": 1,
+      "message": "So is there actually any difference now between the two?\nI see a logical difference, between saving/restoring registers, and controlling SCR_EL3, but don\u0027t we always force CTX_INCLUDE_PAUTH_REGS to the value of ENABLE_PAUTH, which would make them be the same? At least after this series.",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca27a9f5_593d0251",
+        "filename": "include/arch/aarch64/asm_macros.S",
+        "patchSetId": 9
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-28T18:35:49Z",
+      "side": 1,
+      "message": "is that some editing or copy/paste artefact?",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6313400_7d52bb1f",
+        "filename": "include/lib/extensions/pauth.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-28T18:35:49Z",
+      "side": 1,
+      "message": "Is there any reason this is not pauth_enable_el2(), or the others disable_pauth_el3()?",
       "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
