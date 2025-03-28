@@ -16,6 +16,24 @@
       "message": "Are there plans to add this new feature in RMM_EL3_FEAT_REG_0? If so I can use it in RMM or if RMM_IDE_KEY mgmt SMCs are not implemented by EL3 then I hope error code unknown_SMC will be returned by EL3 which can be used to fail the PDEV communicate command in RMM.",
       "revId": "287251d1b8cca2fefe9052d5243ae4243449e154",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc7096c_a1cff929",
+        "filename": "include/services/rmmd_svc.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-28T13:48:33Z",
+      "side": 1,
+      "message": "The feature reg is for optional SMCs. This will be mandatory when finally merged. Yes, if the SMC is not present, then TF-A will return SMC_UNK (E_RMM_UNK) back to RMM. RMM can then fail IDE based on this.",
+      "parentUuid": "70438fdb_71826d08",
+      "revId": "287251d1b8cca2fefe9052d5243ae4243449e154",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
