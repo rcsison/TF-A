@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ddb5485_35ec628f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-28T06:15:59Z",
+      "side": 1,
+      "message": "\u003e As a general rule, features should only be enabled for NS world at EL3\n\nSecure and Realm world will need coordination with RMM and SPM and should be separate patches.",
+      "parentUuid": "97532cad_97f2788f",
+      "revId": "81e83ecf2c44bdd587da3f21cce2b6609a3fa12a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee7bb6f5_79532f6d",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 3
