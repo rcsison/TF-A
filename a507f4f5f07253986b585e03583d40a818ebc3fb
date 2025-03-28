@@ -63,6 +63,30 @@
       },
       "revId": "a507f4f5f07253986b585e03583d40a818ebc3fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27c3eca_3dc6dec9",
+        "filename": "fdts/fvp-base-psci-common.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-03-28T15:31:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b5c039f4_198187f7",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "a507f4f5f07253986b585e03583d40a818ebc3fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
