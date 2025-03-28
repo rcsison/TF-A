@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e58f5766_ef25db5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-28T06:31:36Z",
+      "side": 1,
+      "message": "also include a link to the github wiki.",
+      "revId": "0e482fb374b7c3aac7c9d9a845d6835e7d7079c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36e7ade8_dcfc83fe",
         "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
         "patchSetId": 17
