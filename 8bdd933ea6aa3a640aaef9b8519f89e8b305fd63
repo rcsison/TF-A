@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c628a7_cba7c1f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-03-28T18:26:12Z",
+      "side": 1,
+      "message": "Searching in gerrit, A78C might be missing in the list? https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/15887",
+      "revId": "8bdd933ea6aa3a640aaef9b8519f89e8b305fd63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
