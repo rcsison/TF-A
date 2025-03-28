@@ -16,6 +16,29 @@
       "message": "some CI instability. All pass on rerun:\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5138231/\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5138833/\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5138834/\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5138835/\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5138836/\nhttps://ci.trustedfirmware.org/job/tf-a-builder/5138837/\n\nOne build failure is due to a recently added rpi3 config. I\u0027ve tried it on integration and it also fails there, so not rleated.",
       "revId": "a507f4f5f07253986b585e03583d40a818ebc3fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488d0549_075f7c82",
+        "filename": "fdts/fvp-base-psci-common.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-03-28T14:41:06Z",
+      "side": 1,
+      "message": "Just trying to understand, any idea why SPM_MM doesn\u0027t like this?\nI thought this is generic to Linux kernel only should not have impact from any f/w images.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "a507f4f5f07253986b585e03583d40a818ebc3fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
