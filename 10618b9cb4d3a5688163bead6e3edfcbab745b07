@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7455cad2_0b4789bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-03-28T14:12:19Z",
+      "side": 1,
+      "message": "Unrelated TFTF failure. Configuration has been added to the coverage set.",
+      "revId": "10618b9cb4d3a5688163bead6e3edfcbab745b07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
