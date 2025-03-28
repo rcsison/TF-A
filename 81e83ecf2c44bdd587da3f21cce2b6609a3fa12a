@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97532cad_97f2788f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-28T06:10:16Z",
+      "side": 1,
+      "message": "As a general rule, features should only be enabled for NS world at EL3. Any context save and restore should be only for _EL2 sysregs. If any other regs state need saving, this is typically done at SPMC/RMM. The secure and Realm world enablement should be separate patches typically.",
+      "revId": "81e83ecf2c44bdd587da3f21cce2b6609a3fa12a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7bb6f5_79532f6d",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-28T06:10:16Z",
+      "side": 1,
+      "message": "Only EL3 SPMC and some SPDs will save and restore SIMD at EL3. SPMC at EL2 and RMM does not need FP to be saved at EL3.\n\nHence NS enablement should be just be based of FEAT_FPMR.",
+      "range": {
+        "startLine": 311,
+        "startChar": 5,
+        "endLine": 311,
+        "endChar": 25
+      },
+      "revId": "81e83ecf2c44bdd587da3f21cce2b6609a3fa12a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b241ccb7_9435b5e8",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-28T06:10:16Z",
+      "side": 1,
+      "message": "see comments above. This is not needed and is independent of feature enablement in Secure and Realm world. \n\nThis patch should only enable for NS. Secure enablement will need coordination with SPM team. Realm enablement should also be another patch and separate.",
+      "range": {
+        "startLine": 556,
+        "startChar": 5,
+        "endLine": 556,
+        "endChar": 23
+      },
+      "revId": "81e83ecf2c44bdd587da3f21cce2b6609a3fa12a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308eec35_453e8665",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-28T06:10:16Z",
+      "side": 1,
+      "message": "should not be done in this patch. Need SPMC enablement to happen simultaneously with this and can be separate patch.",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 0
+      },
+      "revId": "81e83ecf2c44bdd587da3f21cce2b6609a3fa12a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bcdee70_31a23675",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-28T06:10:16Z",
+      "side": 1,
+      "message": "should not save FP context at EL3. Should be a separate patch.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "81e83ecf2c44bdd587da3f21cce2b6609a3fa12a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
