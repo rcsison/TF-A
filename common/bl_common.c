@@ -71,12 +71,12 @@ uintptr_t page_align(uintptr_t value, unsigned dir)
  ******************************************************************************/
 static int load_image(unsigned int image_id, image_info_t *image_data)
 {
-	uintptr_t dev_handle;
-	uintptr_t image_handle;
-	uintptr_t image_spec;
+	uintptr_t dev_handle = (uintptr_t)0;
+	uintptr_t image_handle = (uintptr_t)0;
+	uintptr_t image_spec = (uintptr_t)0;
 	uintptr_t image_base;
-	size_t image_size;
-	size_t bytes_read;
+	size_t image_size = (size_t)0;
+	size_t bytes_read = (size_t)0;
 	int io_result;
 
 	assert(image_data != NULL);
