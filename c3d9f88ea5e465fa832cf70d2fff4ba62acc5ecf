@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc48971_53022df3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-03-31T16:52:39Z",
+      "side": 1,
+      "message": "You are missing the update of:\nbl1/aarch64/bl1_context_mgmt.c:22:void *cm_get_context(uint32_t security_state)\nIt then doesn\u0027t compile (see CI failures on top patch)",
+      "revId": "c3d9f88ea5e465fa832cf70d2fff4ba62acc5ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
