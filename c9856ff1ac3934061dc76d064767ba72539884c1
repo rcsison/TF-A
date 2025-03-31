@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7abd21f3_1b2eb6d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-31T10:05:04Z",
+      "side": 1,
+      "message": "true, I\u0027ve tried to clarify. I\u0027ve also added a bit in the docs to explain that to have fully checked support, -march must be low enough.",
+      "parentUuid": "a2827dbc_6a0c560d",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80189968_26d835b8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-28T18:35:49Z",
       "side": 1,
       "message": "Something not in this patch, but it should be:\ncommon/backtrace/backtrace.c:extract_address() contains to call to xpaci, which is only available with FEAT_PAUTH enabled. And it\u0027s only protected by #if ENABLE_PAUTH, so also in the \u003d2 case.\nSo we should change the implementation of xpaci() to take the feature availability into account.\nAnd also we should encode xpaci using .inst, otherwise we need -march\u003darmv8.3-a again, to avoid an assembler error:\n Error: selected processor does not support `xpaci x0\u0027",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43ae465_25b7f13f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-31T10:05:04Z",
+      "side": 1,
+      "message": "I\u0027ve changed the `#if FEAT_PAUTH` to an `if (is_feat_pauth_supported())`, I forgot to do it. I did notice the xpaci assembler error and I thought the right approach was the top patch, which it isn\u0027t.\n\nBut I was hoping to avoid `.inst`ing xpaci, as that\u0027s not very flexible for operands. I\u0027ve surrounded them with `.arch_extension pauth`, would that be acceptable? Or did you have even further backwards compatibility in mind?",
+      "parentUuid": "80189968_26d835b8",
       "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "733d96f7_2cf0e8c2",
+        "filename": "include/arch/aarch64/arch_features.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-31T10:05:04Z",
+      "side": 1,
+      "message": "sadly, there is a difference, and they are not strictly related. EL3 will enable PAath for NS (by setting SCR_EL3.{APK, API}) even when ENABLE_PAUTH and CTX_INCLUDE_PAUTH_REGS are both 0. That means I expect there to be systems with ENABLE_PAUTH\u003d0 (BRANCH_PROTECTION\u003d0 or 4) but CTX_INCLUDE_PAUTH_REGS\u003d1 that I don\u0027t want to break. So this felt like the cleanest way to do this separation.\n\nIn a sense ENABLE_PAUTH is more accurately ENABLE_PAUTH_EL3 and we have an implicit ENABLE_PAUTH_NS that is always set, contrary to the convention we\u0027ve established after this was written.",
+      "parentUuid": "a93b0e19_84556a7f",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca27a9f5_593d0251",
         "filename": "include/arch/aarch64/asm_macros.S",
         "patchSetId": 9
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ffd3e80_07f4bbec",
+        "filename": "include/arch/aarch64/asm_macros.S",
+        "patchSetId": 9
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-31T10:05:04Z",
+      "side": 1,
+      "message": "no, my intention was to combine the comments of this type of macro into one to reduce verbosity.",
+      "parentUuid": "ca27a9f5_593d0251",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6313400_7d52bb1f",
         "filename": "include/lib/extensions/pauth.h",
         "patchSetId": 9
@@ -116,6 +188,24 @@
       "writtenOn": "2025-03-28T18:35:49Z",
       "side": 1,
       "message": "Is there any reason this is not pauth_enable_el2(), or the others disable_pauth_el3()?",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3418baf7_9533aabe",
+        "filename": "include/lib/extensions/pauth.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-03-31T10:05:04Z",
+      "side": 1,
+      "message": "no, I was just copying the names. Done",
+      "parentUuid": "e6313400_7d52bb1f",
       "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
