@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ee5a9a_0b6558eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-31T18:08:37Z",
+      "side": 1,
+      "message": "Failure unrelated.\nA CI patch which has been introduced along with same topic, had it run, but that gets passed when the top three patches get merged.\nIt has no impact for these bottom three patches.",
+      "revId": "b6e6e2e610e5a720aa7755f61f62d38921d95603",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
