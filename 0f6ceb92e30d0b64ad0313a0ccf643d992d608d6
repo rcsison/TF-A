@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b1339c0_49fac6e7",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-31T14:50:39Z",
+      "side": 1,
+      "message": "Mmh, good point about the code size. So I was thinking that there are three distinct cases for PAuth:\n1) Let TF-A itself use it for its own code: -mbranch-protection\u003dstandard.\n2) Enable PAuth for NS world (SCR_APK_BIT and SCR_API_BIT), this is mandatory whenever the hardware implements FEAT_PAUTH.\n3) Enable PAuth for secure and realm worlds.\n\nI think we have BRANCH_PROTECTION for 1), and CTX_INCLUDE_PAUTH_REGS for 3), but we don\u0027t have anything just for 2)? Though this is actually very important, as we would need to set the SCR_EL3 bits, to avoid the kernel trapping, for instance.\n\nSo shall we introduce something for 2), and enable this for the FVP by default?\n\nAnd yes, I think we don\u0027t need this patch.",
+      "parentUuid": "edb9a260_fc96db56",
+      "revId": "0f6ceb92e30d0b64ad0313a0ccf643d992d608d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebe6e451_fb3feb49",
         "filename": "lib/extensions/pauth/pauth.c",
         "patchSetId": 1
