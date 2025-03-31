@@ -51,12 +51,18 @@ int rmmd_el3_ide_key_program(uint64_t ecam_address, uint64_t rp_id,
 
 	/* TODO: Do validation of params */
 
-	VERBOSE("ecam address = %ld and rootport_id = %ld\n", ecam_address, rp_id);
+	VERBOSE("IDE_KEY_PROG: ecam address = %ld, rp_id = %ld\n", ecam_address, rp_id);
 
 	if (!extract_ide_stream_info(ide_stream_info)) {
 		err = E_RMM_INVAL;
 		goto exit_fn;
 	}
+
+	VERBOSE("Key = 0x%lx, 0x%lx, 0x%lx, 0x%lx\n", ide_key_info_ptr->keyqw0,
+				ide_key_info_ptr->keyqw1, ide_key_info_ptr->keyqw2,
+				ide_key_info_ptr->keyqw3);
+
+	VERBOSE("IV = 0x%lx, 0x%lx\n", ide_key_info_ptr->ifvqw0, ide_key_info_ptr->ifvqw1);
 
 	err = plat_rmmd_el3_ide_key_program(ecam_address, rp_id, ide_stream_info,
 					    ide_key_info_ptr, request_id, cookie);
@@ -76,7 +82,7 @@ int rmmd_el3_ide_key_set_go(uint64_t ecam_address, uint64_t rp_id,
 
 	/* TODO: Do validation of params */
 
-	VERBOSE("ecam address = %ld and rootport_id = %ld\n", ecam_address, rp_id);
+	VERBOSE("IDE_KEY_SET_GO: ecam address = %ld, rp_id = %ld\n", ecam_address, rp_id);
 
 	if (!extract_ide_stream_info(ide_stream_info)) {
 		err = E_RMM_INVAL;
@@ -101,7 +107,7 @@ int rmmd_el3_ide_key_set_stop(uint64_t ecam_address, uint64_t rp_id,
 
 	/* TODO: Do validation of params */
 
-	VERBOSE("ecam address = %ld and rootport_id = %ld\n", ecam_address, rp_id);
+	VERBOSE("IDE_KEY_SET_STOP: ecam address = %ld, rp_id = %ld\n", ecam_address, rp_id);
 
 	if (!extract_ide_stream_info(ide_stream_info)) {
 		err = E_RMM_INVAL;
@@ -126,7 +132,7 @@ int rmmd_el3_ide_km_pull_response(uint64_t ecam_address, uint64_t rp_id,
 
 	/* TODO: Do validation of params */
 
-	VERBOSE("ecam address = %ld, rootport_id = %ld\n", ecam_address, rp_id);
+	VERBOSE("IDE_KM_PULL: ecam address = %ld, rp_id = %ld\n", ecam_address, rp_id);
 
 	err = plat_rmmd_el3_ide_km_pull_response(ecam_address, rp_id, req_resp, request_id, cookie);
 
