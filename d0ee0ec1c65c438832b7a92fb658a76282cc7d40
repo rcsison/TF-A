@@ -16,6 +16,23 @@
       "message": "https://ci.trustedfirmware.org/job/tf-a-ci-gateway/102004/",
       "revId": "d0ee0ec1c65c438832b7a92fb658a76282cc7d40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a02bdf5_46f9feac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-03-31T13:34:23Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/job/tf-a-tftf-gerrit-tforg-l2/854/",
+      "revId": "d0ee0ec1c65c438832b7a92fb658a76282cc7d40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
