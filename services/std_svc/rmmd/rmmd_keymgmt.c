@@ -49,6 +49,20 @@ int rmmd_el3_ide_key_program(uint64_t ecam_address, uint64_t rp_id,
 {
 	int err;
 
+	VERBOSE("RMM_IDE_KEY_PROG: \n");
+	VERBOSE("ecam_address = 0x%lx\n", ecam_address);
+	VERBOSE("rootport_id = 0x%lx\n", rp_id);
+	VERBOSE("stream_info = 0x%lx\n", ide_stream_info);
+
+	VERBOSE("keyqw0 = 0x%lx\n", ide_key_info_ptr->keyqw0);
+	VERBOSE("keyqw1 = 0x%lx\n", ide_key_info_ptr->keyqw1);
+	VERBOSE("keyqw2 = 0x%lx\n", ide_key_info_ptr->keyqw2);
+	VERBOSE("keyqw3 = 0x%lx\n", ide_key_info_ptr->keyqw3);
+
+	VERBOSE("ifvqw0 = 0x%lx\n", ide_key_info_ptr->ifvqw0);
+	VERBOSE("ifvqw1 = 0x%lx\n", ide_key_info_ptr->ifvqw1);
+	printf("\n");
+
 	/* TODO: Do validation of params */
 
 	VERBOSE("ecam address = %ld and rootport_id = %ld\n", ecam_address, rp_id);
@@ -73,6 +87,11 @@ int rmmd_el3_ide_key_set_go(uint64_t ecam_address, uint64_t rp_id,
 			    uint64_t cookie)
 {
 	int err;
+
+	VERBOSE("RMM_IDE_KEY_SET_GO: \n");
+	VERBOSE("ecam_address = 0x%lx\n", ecam_address);
+	VERBOSE("rootport_id = 0x%lx\n", rp_id);
+	VERBOSE("stream_info = 0x%lx\n", ide_stream_info);
 
 	/* TODO: Do validation of params */
 
@@ -101,6 +120,11 @@ int rmmd_el3_ide_key_set_stop(uint64_t ecam_address, uint64_t rp_id,
 
 	/* TODO: Do validation of params */
 
+	VERBOSE("RMM_IDE_KEY_SET_STOP: \n");
+	VERBOSE("ecam_address = 0x%lx\n", ecam_address);
+	VERBOSE("rootport_id = 0x%lx\n", rp_id);
+	VERBOSE("stream_info = 0x%lx\n", ide_stream_info);
+
 	VERBOSE("ecam address = %ld and rootport_id = %ld\n", ecam_address, rp_id);
 
 	if (!extract_ide_stream_info(ide_stream_info)) {
@@ -123,6 +147,9 @@ int rmmd_el3_ide_km_pull_response(uint64_t ecam_address, uint64_t rp_id,
 				  uint64_t *cookie)
 {
 	int err;
+
+	VERBOSE("RMM_IDE_KEY_SET_STOP: \n");
+	VERBOSE("ecam_address = 0x%lx\n", ecam_address);
 
 	/* TODO: Do validation of params */
 

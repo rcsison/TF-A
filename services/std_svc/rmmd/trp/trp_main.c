@@ -102,6 +102,7 @@ void trp_main(void)
 	INFO("TRP: RMM-EL3 Interface ABI reported by EL3: v.%u.%u\n",
 		TRP_RMM_EL3_VERSION_GET_MAJOR(trp_boot_abi_version),
 		TRP_RMM_EL3_VERSION_GET_MINOR(trp_boot_abi_version));
+
 }
 
 /*******************************************************************************
@@ -129,7 +130,7 @@ static void trp_asc_mark_realm(unsigned long long x1,
 {
 	VERBOSE("Delegating granule 0x%llx\n", x1);
 	smc_ret->x[0] = trp_smc(set_smc_args(RMM_GTSI_DELEGATE, x1,
-						0UL, 0UL, 0UL, 0UL, 0UL, 0UL));
+				0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL));
 
 	if (smc_ret->x[0] != 0ULL) {
 		ERROR("Granule transition from NON-SECURE type to REALM type "
@@ -145,13 +146,75 @@ static void trp_asc_mark_nonsecure(unsigned long long x1,
 {
 	VERBOSE("Undelegating granule 0x%llx\n", x1);
 	smc_ret->x[0] = trp_smc(set_smc_args(RMM_GTSI_UNDELEGATE, x1,
-						0UL, 0UL, 0UL, 0UL, 0UL, 0UL));
+				0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL));
 
 	if (smc_ret->x[0] != 0ULL) {
 		ERROR("Granule transition from REALM type to NON-SECURE type "
 			"failed 0x%llx\n", smc_ret->x[0]);
 	}
 }
+
+/*******************************************************************************
+ * Test the IDE Key management interface
+ ******************************************************************************/
+unsigned long long smc_result;
+
+static void trp_ide_keymgmt_interface_fn(unsigned long long x1, unsigned long long x2,
+                                  struct trp_smc_result *smc_ret)
+{
+	uint64_t ecam_address, rp_id, ide_stream_info;
+	uint64_t keyqw0, keyqw1, keyqw2, keyqw3;
+	uint64_t ifvqw0, ifvqw1;
+	int smc_return_val;
+
+	trp_get_test_rootport(&ecam_address, &rp_id);
+
+	ide_stream_info = 0x0000000000001A1F;
+	keyqw0 = 0xA1B2C3D4E5F60708;
+	keyqw1 = 0x1122334455667788;
+	keyqw2 = 0xDEADBEEFCAFEBABE;
+	keyqw3 = 0x1234567890ABCDEF;
+	ifvqw0 = 0xABCDEF0123456789;
+	ifvqw1 = 0x9876543210FEDCBA;
+
+	smc_ret->x[0] = trp_smc(set_smc_args(RMM_IDE_KEY_PROG, ecam_address, rp_id,
+				ide_stream_info, keyqw0, keyqw1, keyqw2, keyqw3, ifvqw0,
+				ifvqw1, 0UL, 0UL));
+
+	INFO("1. rmm_ide_key_program ret_val = %lld\n", smc_ret->x[0]);
+
+	smc_ret->x[1] = trp_smc(set_smc_args(RMM_IDE_KEY_SET_GO, ecam_address, rp_id,
+				ide_stream_info, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL));
+
+	INFO("2. rmm_ide_key_set_go ret_val = %lld\n", smc_ret->x[1]);
+
+	smc_ret->x[2] = trp_smc(set_smc_args(RMM_IDE_KEY_SET_STOP, ecam_address, rp_id,
+				ide_stream_info, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL));
+
+	INFO("3. rmm_ide_key_set_stop ret_val = %lld\n", smc_ret->x[2]);
+
+	smc_return_val = trp_smc(set_smc_args(RMM_IDE_KM_PULL_RESPONSE, ecam_address, rp_id,
+				0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL));
+
+	INFO("4. rmm_ide_km_pull_response ret_val = %d\n", smc_return_val);
+
+	if ((smc_ret->x[0] != 0ULL) && (smc_ret->x[1] != 0ULL) && (smc_ret->x[2] != 0ULL)) {
+               ERROR("Granule transition from REALM type to NON-SECURE type "
+			"failed x[0] = 0x%llx, x[1] = 0x%llx, x[2] = 0x%llx\n", smc_ret->x[0],
+			smc_ret->x[1], smc_ret->x[2]);
+       }
+}
+
+static void trp_pdev_get_state_fn(unsigned long long x1, struct trp_smc_result *smc_ret)
+{
+	/*
+	 * This is a dummy implementation for testing
+	 * PDEV_create for IDE_KM interface
+	 */
+	smc_ret->x[0] = 0ULL;
+
+}
+
 
 /*******************************************************************************
  * Main RMI SMC handler function
@@ -178,6 +241,12 @@ void trp_rmi_handler(unsigned long fid,
 		break;
 	case RMI_RMM_GRANULE_UNDELEGATE:
 		trp_asc_mark_nonsecure(x1, smc_ret);
+		break;
+	case RMI_RMM_PDEV_CREATE:
+		trp_ide_keymgmt_interface_fn(x1, x2, smc_ret);
+		break;
+	case RMI_RMM_PDEV_GET_STATE:
+		trp_pdev_get_state_fn(x1, smc_ret);
 		break;
 	default:
 		ERROR("Invalid SMC code to %s, FID %lx\n", __func__, fid);

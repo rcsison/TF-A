@@ -16,4 +16,10 @@ struct rmm_manifest;
  ******************************************************************************/
 void trp_early_platform_setup(struct rmm_manifest *manifest);
 
+#if RMMD_ENABLE_IDE_KEY_PROG
+
+void trp_get_test_rootport(uint64_t *ecam, uint64_t *rootport);
+
+#endif /* RMMD_ENABLE_IDE_KEY_PROG */
+
 #endif /* PLATFORM_TRP_H */
