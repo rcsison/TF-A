@@ -206,9 +206,6 @@
  ******************************************************************************/
 #ifndef __ASSEMBLER__
 typedef struct rp_ide_key_info {
-	uint64_t ecam_address;
-	uint64_t rp_id;
-	uint64_t stream_info;
 	uint64_t keyqw0;
 	uint64_t keyqw1;
 	uint64_t keyqw2;
