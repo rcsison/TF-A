@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75b4ccc_314cc9ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-31T16:05:05Z",
+      "side": 1,
+      "message": "The only problem is that the \"pauth\" feature flag is only available with GCC 11 or later.",
+      "parentUuid": "e43ae465_25b7f13f",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3a356169_325a896a",

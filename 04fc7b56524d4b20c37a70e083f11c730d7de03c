@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec54f11_4e0271d2",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-31T16:05:05Z",
+      "side": 1,
+      "message": "The \"pauth\" extension was only introduced in GCC 11, so not sure we are limiting ourselves here too much. We could use .inst 0xdac143e4 in this case easily.",
+      "revId": "04fc7b56524d4b20c37a70e083f11c730d7de03c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b496e6_cad722e5",
+        "filename": "bl31/aarch64/crash_reporting.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-31T16:05:05Z",
+      "side": 1,
+      "message": "can we do this? Wouldn\u0027t this turn off the feature for the rest of the file even if it was turned on at the command line before.",
+      "revId": "04fc7b56524d4b20c37a70e083f11c730d7de03c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867a9d9d_ec5d48dc",
+        "filename": "common/backtrace/backtrace.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-31T16:05:05Z",
+      "side": 1,
+      "message": "That\u0027s a good catch, as the code was slightly wrong before: xpaci() did not return any value. Worked in practise, because of the inline assembly somewhat silently changing the same register that the compiler used for the return value, but sketchy anyways.",
+      "revId": "04fc7b56524d4b20c37a70e083f11c730d7de03c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66b3f18_579fea2b",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-31T16:05:05Z",
+      "side": 1,
+      "message": "So to avoid the not very widely compatible arch_extension, we could do this:\n\n    register u_register_t x0 asm(\"x0\") \u003d arg;\n    \n    __asm__ (\".inst 0xdac143e0\\n\" : \"+r\" (x0));\n    \n    return x0;\n    \nThe generated code seems to be not larger, despite forcing the compiler\u0027s hand here.",
+      "revId": "04fc7b56524d4b20c37a70e083f11c730d7de03c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
