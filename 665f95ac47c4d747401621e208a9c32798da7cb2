@@ -16,6 +16,23 @@
       "message": "This is internal to TF-A and not exposed to users of EL3-RMM interface. hence does not need to be documented here.\n\n\nWhat needs to be documented though is the new SMC calls in this doc. This can be a separate patch.",
       "revId": "665f95ac47c4d747401621e208a9c32798da7cb2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3660d4da_d9de8f6e",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 22
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-31T09:29:08Z",
+      "side": 1,
+      "message": "keep documentation as a separate patch.",
+      "revId": "665f95ac47c4d747401621e208a9c32798da7cb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
