@@ -16,6 +16,29 @@
       "message": "Tested here: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/101534/",
       "revId": "d90fcc8ac6139f74acbd3ed65424b7943f0511bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a81ad50_42213a6c",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-03-31T15:59:42Z",
+      "side": 1,
+      "message": "nit - maybe should we consider calling only `arm_bl31_plat_arch_setup` from init and not call `bl31_plat_arch_setup` when transfer list is enabled?\n\nOr not sure should that piece of code go to func `*_fconf_setup` and not be called when we have transfer list?",
+      "range": {
+        "startLine": 206,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 32
+      },
+      "revId": "d90fcc8ac6139f74acbd3ed65424b7943f0511bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
