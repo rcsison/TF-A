@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dca91d5_e4786903",
+        "filename": "plat/arm/board/fvp/fvp_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-31T16:22:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "46f97761_f1814bbd",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "3c7af26610565fc869a1d5075282b49a40246227",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42e264c1_66eedc54",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-03-31T16:14:22Z",
       "side": 1,
       "message": "Nit - nothing todo with this patch, but should we consider a future cleanup to separate them all out if there aren\u0027t too much inter-dependency for transfer_list, reset to bl31 etc?",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "3c7af26610565fc869a1d5075282b49a40246227",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca52b0e_16a905ce",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-31T16:22:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "42e264c1_66eedc54",
       "range": {
         "startLine": 158,
         "startChar": 3,
