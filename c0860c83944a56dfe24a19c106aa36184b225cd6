@@ -87,6 +87,23 @@
       "message": "Hi, can you please help progressing this change? It has unresolved comments since last Oct\u002724. Thanks.",
       "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51957b8b_dc2e1676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000917
+      },
+      "writtenOn": "2025-03-31T16:51:39Z",
+      "side": 1,
+      "message": "I did want to add on to this that while I have A-TF now mostly working (if need be I can try to shepherd the regulator power domain fixes for the RK3568 which closely mirror those for the RK3588) I am still getting one bug that for now isn\u0027t exactly a showstopper. rkbin A-TF allows me to add a CPU_SLEEP arm,idle-state which results in an idle power savings of approximately 0.5W (not an insubstantial amount on a mobile device). Unfortunately this flag causes the device to fail to boot if present on the mainline A-TF. Is there anything missing for CPU_SLEEP on mainline relative to the rkbin version?\n\nThank you.",
+      "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
