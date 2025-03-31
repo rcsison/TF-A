@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde36bc6_b3607e5c",
+        "filename": "plat/arm/board/tc/tc_plat.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-03-31T15:55:27Z",
+      "side": 1,
+      "message": "nit `#endif /* TRANSFER_LIST */`",
+      "revId": "e77fd8c981aa6302b991aed59b98fe9b6da7f19b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
