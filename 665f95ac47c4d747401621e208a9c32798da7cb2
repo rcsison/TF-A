@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8183dfe_1a5ea2a6",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 22
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-03-31T09:03:37Z",
+      "side": 1,
+      "message": "This is internal to TF-A and not exposed to users of EL3-RMM interface. hence does not need to be documented here.\n\n\nWhat needs to be documented though is the new SMC calls in this doc. This can be a separate patch.",
+      "revId": "665f95ac47c4d747401621e208a9c32798da7cb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
