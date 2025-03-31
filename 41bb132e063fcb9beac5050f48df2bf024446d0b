@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "512da8df_bbb064a2",
+        "filename": "plat/mediatek/mt8189/include/plat_macros.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-03-31T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3c4072_e87eac85",
+      "revId": "41bb132e063fcb9beac5050f48df2bf024446d0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4433ef71_b3b26f73",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-31T06:20:34Z",
       "side": 1,
       "message": "This file should be removed.",
+      "revId": "41bb132e063fcb9beac5050f48df2bf024446d0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950752ef_66cadeb1",
+        "filename": "plat/mediatek/mt8189/include/plat_private.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-03-31T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4433ef71_b3b26f73",
       "revId": "41bb132e063fcb9beac5050f48df2bf024446d0b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
