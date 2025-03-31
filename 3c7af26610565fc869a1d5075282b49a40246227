@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46f97761_f1814bbd",
+        "filename": "plat/arm/board/fvp/fvp_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-03-31T16:21:16Z",
+      "side": 1,
+      "message": "#if (!TRANSFER_LIST \u0026\u0026 !RESET_TO_BL31 \u0026\u0026 !RESET_TO_BL2)\nI hope this should be fine ?",
+      "parentUuid": "fbc1e9dc_969d1334",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "3c7af26610565fc869a1d5075282b49a40246227",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42e264c1_66eedc54",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 5
