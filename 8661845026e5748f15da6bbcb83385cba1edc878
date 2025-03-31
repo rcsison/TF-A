@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53562c6_2ab9a2c0",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-03-31T12:49:57Z",
+      "side": 0,
+      "message": "Can we really drop this? IIUC, this is to enable BTI in BL2 when running in S-EL1, as it\u0027s touching SCTLR_EL1. But the new code in el3_arch_init_common above is only for SCTLR_EL3, so it\u0027s not covered?",
+      "revId": "8661845026e5748f15da6bbcb83385cba1edc878",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
