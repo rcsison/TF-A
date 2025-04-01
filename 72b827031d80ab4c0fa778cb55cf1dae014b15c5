@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcb70459_0da0e539",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T08:45:37Z",
+      "side": 1,
+      "message": "well since PSCI is largely unaware of this topology, I have left this particular bit out of the refactor. My thinking is that to do this fully, we\u0027d need to refactor PSCI a whole lot more, with more intrusive changes to a large set of platforms. I see no need to do this so I\u0027ve left it out of this refactor and still the purview of the platform. The operations I did change are largely platform agnostic and so I think are candidates for unifying.",
+      "parentUuid": "e1ca173a_24361c4b",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21c8a074_5f25e422",
         "filename": "include/drivers/arm/gic.h",
         "patchSetId": 16
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-01T01:27:44Z",
       "side": 1,
       "message": "need a pcpu gic save and global save\nsimilarly for resume.\n\nNot sure whether all versions of GIC will have the save power heirarchy for save and restore.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d4d6b7_7e39b7f6",
+        "filename": "include/drivers/arm/gic.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T08:45:37Z",
+      "side": 1,
+      "message": "like I say in the other comment, that is something I\u0027ve left to still be done by the platform. Is there something missing?",
+      "parentUuid": "21c8a074_5f25e422",
       "range": {
         "startLine": 15,
         "startChar": 0,
