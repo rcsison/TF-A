@@ -70,6 +70,30 @@
       },
       "revId": "aaa5ea59011a23c87ae5be55635c51b09a44c75c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d493f577_e34d49d4",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-01T08:38:04Z",
+      "side": 1,
+      "message": "yes, sorry I went too much into \"read only the code\" zone... Documentation is indeed very clear. Thanks for the review :)\nI have updated the PR accordingly.",
+      "parentUuid": "7f412dbe_50e16741",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "aaa5ea59011a23c87ae5be55635c51b09a44c75c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
