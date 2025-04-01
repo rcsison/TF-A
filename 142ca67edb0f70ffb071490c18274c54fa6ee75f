@@ -16,6 +16,29 @@
       "message": "CI passed on top patch",
       "revId": "142ca67edb0f70ffb071490c18274c54fa6ee75f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4521d3c_350cdb04",
+        "filename": "plat/arm/common/arm_pm.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-01T01:38:10Z",
+      "side": 1,
+      "message": "These are global power domains and is attached to system power domain in this case. \nSo in a way, it seems arm platforms are not turning off GICRs independent of GICD and may not be possible for GICv3.\n\nNot sure if this true for all platforms and GIC variants. In which case, the platform hooks will need to have save and restore of GIC corresponding to power domain which may not work well with refactor of this patch stack.",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 14
+      },
+      "revId": "142ca67edb0f70ffb071490c18274c54fa6ee75f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
