@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca59e65_66e36c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001535
+      },
+      "writtenOn": "2025-04-01T13:59:40Z",
+      "side": 1,
+      "message": "Thanks for the quick review!",
+      "revId": "8c3c7c427171d33fa3063c4e49fa38c24bbac48d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e24509ff_4ad00198",
@@ -20,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f6f3161_7ad88337",
+        "filename": "fdts/stm32mp257d-ultra-fly-sbc-ca35tdcid-fw-config.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001535
+      },
+      "writtenOn": "2025-04-01T13:59:40Z",
+      "side": 1,
+      "message": "Thanks! I didn\u0027t even realize I had copied the ev1 instead of the dk. I will change that. As long as I intend to stick to the memory layout of the dk board, should I duplicate this file, or should I include the dk one directly?",
+      "parentUuid": "e24509ff_4ad00198",
+      "revId": "8c3c7c427171d33fa3063c4e49fa38c24bbac48d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "063227d9_a66e66f6",
         "filename": "fdts/stm32mp257d-ultra-fly-sbc.dts",
         "patchSetId": 1
@@ -31,6 +66,30 @@
       "writtenOn": "2025-04-01T13:25:38Z",
       "side": 1,
       "message": "This may not be needed. This board_id OTP is used on STMicroelectronics boards to display the board ID and revision, for example:\n`NOTICE:  Board: MB1936 Var1.0 Rev.D-01`\nBut if you don\u0027t program this OTP (and with the same format), then the node can just be dropped here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "8c3c7c427171d33fa3063c4e49fa38c24bbac48d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a78412e_60b93e47",
+        "filename": "fdts/stm32mp257d-ultra-fly-sbc.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001535
+      },
+      "writtenOn": "2025-04-01T13:59:40Z",
+      "side": 1,
+      "message": "I was wondering what this node was for, but didn\u0027t have time to look into this. Thanks for letting me know. \nI will drop this for the time being, but might bring it back at a later point, if we decided whether we want to write the board id into the otp like on the st reference boards or be consistent to our old boards, and put it on the eeprom which we have on the board.",
+      "parentUuid": "063227d9_a66e66f6",
       "range": {
         "startLine": 35,
         "startChar": 0,
