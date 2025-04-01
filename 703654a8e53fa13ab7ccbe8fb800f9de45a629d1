@@ -16,6 +16,23 @@
       "message": "Failure due to new files added and causing coverity scan fail. \nBuild failure due to rpi3",
       "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5a44a3_d38aee2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-01T17:05:32Z",
+      "side": 1,
+      "message": "Maybe there is some legal stuff on-going here, but I don\u0027t understand this huge copy/paste from plat/intel folder. IIIUC the companies have somehow split, but this doesn\u0027t prevent to share code here, as the BSD-3 licence should permit it. Please try to make things common. This will be a lot easier to review. And a lot easier for you to maintain both platforms.",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
