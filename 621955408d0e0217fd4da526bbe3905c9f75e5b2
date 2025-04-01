@@ -22,6 +22,30 @@
       },
       "revId": "621955408d0e0217fd4da526bbe3905c9f75e5b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5dc6d21_a187faf6",
+        "filename": "plat/arm/board/fvp/sp_min/fvp_sp_min_setup.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-01T08:33:18Z",
+      "side": 1,
+      "message": "Lines 40 to 47 use the legacy FCONF handoff mechanism to locate the load address of TOS_FW_CONFIG. This is now embedded in the secure transfer list, so FW_CONFIG is no longer needed to retrieve its address.",
+      "parentUuid": "1e554b06_5786ea3b",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "621955408d0e0217fd4da526bbe3905c9f75e5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
