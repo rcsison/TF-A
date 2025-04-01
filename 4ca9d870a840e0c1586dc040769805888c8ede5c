@@ -212,6 +212,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d9173a_f5b4f1f6",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-01T06:32:59Z",
+      "side": 1,
+      "message": "leaving as is",
+      "parentUuid": "0afd8860_29aa4861",
+      "revId": "4ca9d870a840e0c1586dc040769805888c8ede5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8d19ea8_952e2f6a",
