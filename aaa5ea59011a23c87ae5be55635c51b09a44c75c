@@ -46,6 +46,30 @@
       },
       "revId": "aaa5ea59011a23c87ae5be55635c51b09a44c75c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f412dbe_50e16741",
+        "filename": "plat/ti/k3/common/am62l_psci.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T08:11:34Z",
+      "side": 1,
+      "message": "\u003e Do we want to remove that comment if we want to promote users to rather let that func return?\n\nsure, but my intention with the comment was to highlight that that is a possibility in this code path that has been considered. I thought \"users\" of this would be reading docs for details so I don\u0027t see it as problematic.\n\n\u003e The \"ARM-recommended\" way should be then to proceed into psci_pwrdown_cpu_end_terminal()\n\nyes, and I believe this is reflected in documentation, no?",
+      "parentUuid": "c12325bb_ebe06f57",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "aaa5ea59011a23c87ae5be55635c51b09a44c75c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
