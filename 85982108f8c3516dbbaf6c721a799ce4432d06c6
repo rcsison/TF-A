@@ -46,6 +46,30 @@
       },
       "revId": "85982108f8c3516dbbaf6c721a799ce4432d06c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91521e78_4e54388c",
+        "filename": "plat/arm/board/fvp/sp_min/fvp_sp_min_setup.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-01T13:38:05Z",
+      "side": 1,
+      "message": "I agree with your explanation.\nHowever, I\u0027m wondering why we have reserved ``arg2`` for the device tree when its address can be retrieved from the TL. Doesn\u0027t this create a potential policy violation where someone could bypass the TL mechanism and directly pass the DT address via ``arg2`` to sp_min? Are we okay with allowing this? For instance, supporting both TL-based options and the standard device tree via ``arg2``? There may be a reason to use ``arg2`` that I\u0027m not aware of.",
+      "parentUuid": "1c7b4dab_bd5e93db",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "85982108f8c3516dbbaf6c721a799ce4432d06c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
