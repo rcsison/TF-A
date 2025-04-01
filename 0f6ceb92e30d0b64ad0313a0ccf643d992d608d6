@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c768cd23_3bf67a72",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T08:24:38Z",
+      "side": 1,
+      "message": "Yeah I\u0027m working with the same understanding, but we have implicit, unguarded, behaviour for 2). It\u0027s the `#if CTX_INCLUDE_PAUTH_REGS \u003d\u003d 0` case in `setup_ns_context()` in this patch stack. I could add a flag, but it\u0027ll have to be defaulted on for all platforms for compatibility and there isn\u0027t really a drawback to the code as it is - the scr write will be absorbed into the adjacent ones by the compiler\u0027s optimisation. So I\u0027d rather leave it as it is for simplicity.",
+      "parentUuid": "6b1339c0_49fac6e7",
+      "revId": "0f6ceb92e30d0b64ad0313a0ccf643d992d608d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebe6e451_fb3feb49",
         "filename": "lib/extensions/pauth/pauth.c",
         "patchSetId": 1
