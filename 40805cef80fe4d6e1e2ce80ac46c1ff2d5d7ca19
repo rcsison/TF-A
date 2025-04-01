@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b7d192_131774de",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-01T21:39:59Z",
+      "side": 1,
+      "message": "nit- extra space",
+      "range": {
+        "startLine": 283,
+        "startChar": 3,
+        "endLine": 283,
+        "endChar": 4
+      },
+      "revId": "40805cef80fe4d6e1e2ce80ac46c1ff2d5d7ca19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
