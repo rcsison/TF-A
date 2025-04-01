@@ -9,6 +9,7 @@
 from pathlib import Path
 
 import click
+
 from memory.buildparser import TfaBuildParser
 from memory.printer import TfaPrettyPrinter
 
