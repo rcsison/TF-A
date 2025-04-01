@@ -16,6 +16,24 @@
       "message": "Hi Boerge, thanks for your patch. This file is not used by ST boards, and should not have been sent upstream at the first place. But it seems it is now used, and so it should be updated. Just for my information, on which board do you use it? I\u0027ll also check internally if we can update the file with the latest settings (as well as another one for DDR4 which is also missing those defines)",
       "revId": "fc4a581b82506656f1aa729e45cfc6955a0fc7b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3588064a_b5e70c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001535
+      },
+      "writtenOn": "2025-04-01T12:53:49Z",
+      "side": 1,
+      "message": "Hi Yann,\nthanks for your quick response. I’m not actually using this RAM—I only used this config while debugging our RAM setup for the Ultra-Fly-SBC (there is another review open for that). Initially, I assumed we were using the single-rank RAM from the DK board, but I later realized it was actually a dual-rank module with the same name in the schematic. While debugging the resulting memory mirroring and attempting to use only the lower 16 GiBit, I noticed the missing values and added them.\nIf you intend to delete this file anyway, feel free to ignore this patch.\nKind Regards,\nBoerge",
+      "parentUuid": "c8d807f5_b3c56268",
+      "revId": "fc4a581b82506656f1aa729e45cfc6955a0fc7b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
