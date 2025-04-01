@@ -16,6 +16,23 @@
       "message": "CI ran on top patch",
       "revId": "26731196626667243208f7ae8aaa25eafe7583b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62db96aa_8f576e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-01T00:44:15Z",
+      "side": 1,
+      "message": "not all platforms can enable FEATURE_DETECTION  due to memory constraints. Not sure removing this is the right approach",
+      "revId": "26731196626667243208f7ae8aaa25eafe7583b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
