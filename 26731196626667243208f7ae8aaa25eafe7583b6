@@ -33,6 +33,24 @@
       "message": "not all platforms can enable FEATURE_DETECTION  due to memory constraints. Not sure removing this is the right approach",
       "revId": "26731196626667243208f7ae8aaa25eafe7583b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2618b17_734fdb63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T08:20:02Z",
+      "side": 1,
+      "message": "sure, but all platforms should have been configured correctly. If they are misconfigured, then they _will_ experience failures sooner or later, so these asserts serve only as a quality of life improvement. Feature detection is the standard QoL we provide, so I see the asserts as duplicate to that.",
+      "parentUuid": "62db96aa_8f576e5e",
+      "revId": "26731196626667243208f7ae8aaa25eafe7583b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
