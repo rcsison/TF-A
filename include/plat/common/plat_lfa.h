@@ -7,6 +7,7 @@
 #ifndef PLAT_LFA_H
 #define PLAT_LFA_H
 
+#include <common/ep_info.h>
 #include <tools_share/uuid.h>
 
 typedef struct plat_lfa_component_info {
@@ -20,5 +21,6 @@ int plat_lfa_get_components(plat_lfa_component_info_t **components);
 bool is_plat_fw_update_available(uint32_t lfa_component_id);
 int plat_lfa_cancel(uint32_t lfa_component_id);
 int plat_lfa_load_auth_image(uint32_t lfa_component_id);
+struct entry_point_info *bl31_plat_get_next_update_image_ep_info(uint32_t type);
 
 #endif /* PLAT_LFA_H */
