@@ -10,6 +10,9 @@
 
 #include "mt_cpu_pm_mbox.h"
 #include <platform_def.h>
+#ifdef CPU_PM_SPM_CORE_POWERON
+#include <mcupm_cfg.h>
+#endif
 
 #ifdef __GNUC__
 #define MCDI_LIKELY(x)		__builtin_expect(!!(x), 1)
