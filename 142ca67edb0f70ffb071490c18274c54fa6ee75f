@@ -39,6 +39,30 @@
       },
       "revId": "142ca67edb0f70ffb071490c18274c54fa6ee75f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a18f87d_9085321a",
+        "filename": "plat/arm/common/arm_pm.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T08:35:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the concern. This particular bit of code remains unchanged and in the platform\u0027s purview. Are you saying there are latent changes that need to happen?",
+      "parentUuid": "a4521d3c_350cdb04",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 14
+      },
+      "revId": "142ca67edb0f70ffb071490c18274c54fa6ee75f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
