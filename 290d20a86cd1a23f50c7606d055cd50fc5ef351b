@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97ab53bc_3b8813ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T09:46:38Z",
+      "side": 1,
+      "message": "hmm, I didn\u0027t know about this, I\u0027ll give it a shot and get back to this. I might not use it though, if I can\u0027t get it to perform well.",
+      "parentUuid": "9465047b_55be2bb8",
+      "range": {
+        "startLine": 9,
+        "startChar": 62,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "290d20a86cd1a23f50c7606d055cd50fc5ef351b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53b2c9a7_a1b0159c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-01T00:49:52Z",
       "side": 1,
       "message": "not sure we want to make micro optimizations. The ICache is enabled quite early so a bl to a function should have the code cached in Icache.\n\nThere might be other good reasons to optimize.",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "290d20a86cd1a23f50c7606d055cd50fc5ef351b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907e4846_a604f21e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T09:46:38Z",
+      "side": 1,
+      "message": "same comment as on the other patch and I\u0027d like to give the same reply.",
+      "parentUuid": "53b2c9a7_a1b0159c",
       "range": {
         "startLine": 11,
         "startChar": 16,
