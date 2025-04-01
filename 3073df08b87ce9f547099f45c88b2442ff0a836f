@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "220f7077_d290e993",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-01T21:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "611a76e8_10bcacbc",
+      "range": {
+        "startLine": 272,
+        "startChar": 17,
+        "endLine": 272,
+        "endChar": 19
+      },
+      "revId": "3073df08b87ce9f547099f45c88b2442ff0a836f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30bb8707_2c2d9939",
@@ -59,6 +83,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91711f0b_56c54568",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-01T21:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70411b67_f8d86697",
+      "revId": "3073df08b87ce9f547099f45c88b2442ff0a836f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5f47c0a_d535622b",
@@ -72,6 +114,30 @@
       "writtenOn": "2025-04-01T07:25:40Z",
       "side": 1,
       "message": "those 3 steps can be done in one line:\n`git checkout -b lts-v2.x.y+1 --track origin/lts-v2.x`",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 56
+      },
+      "revId": "3073df08b87ce9f547099f45c88b2442ff0a836f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7d77c8_1750063f",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-01T21:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f47c0a_d535622b",
       "range": {
         "startLine": 277,
         "startChar": 0,
@@ -99,6 +165,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379f0636_c79238da",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-01T21:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3160e61_d971c69c",
+      "revId": "3073df08b87ce9f547099f45c88b2442ff0a836f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5262941_8377c408",
@@ -122,6 +206,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1870f8f6_99c30da8",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-01T21:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5262941_8377c408",
+      "range": {
+        "startLine": 293,
+        "startChar": 60,
+        "endLine": 293,
+        "endChar": 71
+      },
+      "revId": "3073df08b87ce9f547099f45c88b2442ff0a836f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b05c37f5_700f9019",
@@ -135,6 +243,30 @@
       "writtenOn": "2025-04-01T07:25:40Z",
       "side": 1,
       "message": "This job is manually triggered by LTS maintainers. The sentence could then be:\nLTS maintainers will then trigger a Jenkins job that will take care of the release (tag, mail, and readthedocs update).",
+      "range": {
+        "startLine": 295,
+        "startChar": 74,
+        "endLine": 297,
+        "endChar": 23
+      },
+      "revId": "3073df08b87ce9f547099f45c88b2442ff0a836f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19d77a6_8c910cc8",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-01T21:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b05c37f5_700f9019",
       "range": {
         "startLine": 295,
         "startChar": 74,
