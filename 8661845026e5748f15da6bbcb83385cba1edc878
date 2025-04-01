@@ -39,6 +39,48 @@
       },
       "revId": "8661845026e5748f15da6bbcb83385cba1edc878",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97aefa51_b8be3a11",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T10:00:26Z",
+      "side": 0,
+      "message": "I did add it to the bl2 entrypoint as well. I had missed it in some of the other entrypoints, as John pointed out, so I\u0027ve added that too. So this should be fine now I hope?",
+      "parentUuid": "d53562c6_2ab9a2c0",
+      "revId": "8661845026e5748f15da6bbcb83385cba1edc878",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95d8845_e3951957",
+        "filename": "lib/extensions/pauth/pauth_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T10:00:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9bb84cdd_9f0ba28f",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "8661845026e5748f15da6bbcb83385cba1edc878",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
