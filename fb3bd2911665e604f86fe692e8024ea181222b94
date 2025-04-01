@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952a2266_77b10cf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-01T09:14:09Z",
+      "side": 1,
+      "message": "only failure passed on rebuild: https://ci.trustedfirmware.org/job/tf-a-builder/5180971/",
+      "revId": "fb3bd2911665e604f86fe692e8024ea181222b94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
