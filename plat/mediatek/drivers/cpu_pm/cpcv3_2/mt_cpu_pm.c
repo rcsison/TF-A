@@ -411,7 +411,7 @@ static int cpupm_pwr_state_valid(unsigned int afflv, unsigned int state)
 		plat_cpu_pm_unlock();
 	}
 
-	if (!IS_PLAT_SYSTEM_SUSPEND(afflv) && (cpu_pm_status & CPU_PM_PLAT_READY) == 0) {
+	if (cpu_pm_status != CPU_PM_LP_READY) {
 		return MTK_CPUPM_E_FAIL;
 	}
 
