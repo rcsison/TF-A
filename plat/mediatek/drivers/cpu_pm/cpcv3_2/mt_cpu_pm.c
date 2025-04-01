@@ -136,7 +136,7 @@ static struct mtk_cpu_smp_ops cpcv3_2_cpu_smp = {
 #endif /* CONFIG_MTK_SMP_EN */
 
 #if CONFIG_MTK_CPU_SUSPEND_EN
-#define CPUPM_READY_MS		(40000)
+#define CPUPM_READY_MS		(60000)
 #define CPUPM_ARCH_TIME_MS(ms)	(ms * 1000 * SYS_COUNTER_FREQ_IN_MHZ)
 #define CPUPM_BOOTUP_TIME_THR	CPUPM_ARCH_TIME_MS(CPUPM_READY_MS)
 
@@ -411,7 +411,7 @@ static int cpupm_pwr_state_valid(unsigned int afflv, unsigned int state)
 		plat_cpu_pm_unlock();
 	}
 
-	if (!IS_PLAT_SYSTEM_SUSPEND(afflv) && (cpu_pm_status & CPU_PM_PLAT_READY) == 0) {
+	if (cpu_pm_status != CPU_PM_LP_READY) {
 		return MTK_CPUPM_E_FAIL;
 	}
 

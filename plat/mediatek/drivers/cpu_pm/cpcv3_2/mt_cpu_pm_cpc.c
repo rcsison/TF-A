@@ -241,13 +241,14 @@ void mtk_cpc_init(void)
 #endif
 	mmio_setbits_32(CPC_MCUSYS_CPC_DBG_SETTING, (CPC_DBG_EN | CPC_CALC_EN));
 
-	cpc.auto_off = 1;
+	cpc.auto_off = 0;
 	mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG, (CPC_OFF_PRE_EN |
 						      ((cpc.auto_off > 0) ? CPC_AUTO_OFF_EN : 0)));
 
 	mtk_cpc_config(CPC_SMC_CONFIG_AUTO_OFF_THRES, 8000);
 
+	mmio_write_32(MCSIC_DCM0, mmio_read_32(MCSIC_DCM0) | 0xFFFF);
+
 	/* enable CPC */
 	mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG, CPC_CTRL_ENABLE);
-	mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG, SSPM_CORE_PWR_ON_EN);
 }
