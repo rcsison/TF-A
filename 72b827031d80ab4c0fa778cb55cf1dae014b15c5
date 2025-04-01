@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ca173a_24361c4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-01T01:27:44Z",
+      "side": 1,
+      "message": "There is another reason why it was called to platform hook. The step at which GIC could depend on the power controller and there were likely to be platform specific fixes for power down issues related to this area.\n\nNow since power mgmt of platforms have stabilizes a lot, it may be possible to standardize the GIC operations from the generic code.\n\nOne problem still remains. Only the platform is aware of the power down heirarchy so it is not clear how and when GIC save /restore will be called. Also whether global assets of GIC are saved or local assets depends on power topology. \n\nNeed to see how this is solved before this can proceed.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c8a074_5f25e422",
+        "filename": "include/drivers/arm/gic.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-01T01:27:44Z",
+      "side": 1,
+      "message": "need a pcpu gic save and global save\nsimilarly for resume.\n\nNot sure whether all versions of GIC will have the save power heirarchy for save and restore.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
