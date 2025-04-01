@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7552dafe_db4cdf18",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-04-01T19:50:42Z",
+      "side": 1,
+      "message": "comment is unclear. Could you reword it especially the \"Since this flag needs the FEAT_PAUTH_LR optional extension\" portion.",
+      "range": {
+        "startLine": 163,
+        "startChar": 60,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "4d57428fe53fdc7007694e9f302ec36215d8a09f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
