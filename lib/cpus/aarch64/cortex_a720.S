@@ -22,8 +22,6 @@
 #error "Cortex A720 supports only AArch64. Compile with CTX_INCLUDE_AARCH32_REGS=0"
 #endif
 
-cpu_reset_prologue cortex_a720
-
 .global check_erratum_cortex_a720_3699561
 
 #if WORKAROUND_CVE_2022_23960

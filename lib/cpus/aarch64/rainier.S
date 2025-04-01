@@ -21,8 +21,6 @@
 #error "Rainier CPU supports only AArch64. Compile with CTX_INCLUDE_AARCH32_REGS=0"
 #endif
 
-cpu_reset_prologue rainier
-
 /* --------------------------------------------------
  * Disable speculative loads if Rainier supports
  * SSBS.

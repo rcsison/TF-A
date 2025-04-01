@@ -22,8 +22,6 @@
 #error "Cortex X4 supports only AArch64. Compile with CTX_INCLUDE_AARCH32_REGS=0"
 #endif
 
-cpu_reset_prologue cortex_x4
-
 .global check_erratum_cortex_x4_2726228
 .global check_erratum_cortex_x4_3701758
 

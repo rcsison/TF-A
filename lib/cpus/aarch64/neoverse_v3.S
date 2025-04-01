@@ -22,8 +22,6 @@
 #error "Neoverse V3 supports only AArch64. Compile with CTX_INCLUDE_AARCH32_REGS=0"
 #endif
 
-cpu_reset_prologue neoverse_v3
-
 .global check_erratum_neoverse_v3_3701767
 
 workaround_reset_start neoverse_v3, ERRATUM(2970647), ERRATA_V3_2970647

@@ -12,8 +12,6 @@
 #include <plat_macros.S>
 #include <lib/cpus/errata.h>
 
-cpu_reset_prologue cortex_a53
-
 	/* ---------------------------------------------
 	 * Disable L1 data cache and unified L2 cache
 	 * ---------------------------------------------

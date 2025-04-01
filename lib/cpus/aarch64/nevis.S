@@ -21,8 +21,6 @@
 #error "Nevis supports only AArch64. Compile with CTX_INCLUDE_AARCH32_REGS=0"
 #endif
 
-cpu_reset_prologue nevis
-
 cpu_reset_func_start nevis
 	/* ----------------------------------------------------
 	 * Disable speculative loads

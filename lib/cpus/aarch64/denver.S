@@ -13,8 +13,6 @@
 #include <cpu_macros.S>
 #include <plat_macros.S>
 
-cpu_reset_prologue denver
-
 	/* -------------------------------------------------
 	 * CVE-2017-5715 mitigation
 	 *

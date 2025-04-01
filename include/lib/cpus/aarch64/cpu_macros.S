@@ -598,24 +598,6 @@
 	endfunc check_erratum_\_cpu\()_\_id
 .endm
 
-
-/*******************************************************************************
- * CPU reset function wrapper
- ******************************************************************************/
-
-/*
- * Helper to register a cpu with the errata framework. Begins the definition of
- * the reset function.
- *
- * _cpu:
- *	Name of cpu as given to declare_cpu_ops
- */
-.macro cpu_reset_prologue _cpu:req
-	func \_cpu\()_reset_func
-		mov	x15, x30
-		get_rev_var x14, x0
-.endm
-
 /*
  * Wrapper of the reset function to automatically apply all reset-time errata.
  * Will end with an isb.
@@ -631,6 +613,9 @@
 	/* the func/endfunc macros will change sections. So change the section
 	 * back to the reset function's */
 	.section .text.asm.\_cpu\()_reset_func, "ax"
+	func \_cpu\()_reset_func
+	mov	x15, x30
+	get_rev_var x14, x0
 .endm
 
 .macro cpu_reset_func_end _cpu:req

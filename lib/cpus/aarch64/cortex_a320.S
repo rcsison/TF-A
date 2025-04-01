@@ -21,8 +21,6 @@
 #error "Cortex-A320 supports only AArch64. Compile with CTX_INCLUDE_AARCH32_REGS=0"
 #endif
 
-cpu_reset_prologue cortex_a320
-
 cpu_reset_func_start cortex_a320
 	/* Disable speculative loads */
 	msr	SSBS, xzr
