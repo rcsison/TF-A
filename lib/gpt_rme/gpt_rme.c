@@ -353,10 +353,19 @@ static int validate_pas_mappings(pas_region_t *pas_regions,
 	unsigned int pas_l1_cnt;
 	uint64_t *l0_desc = (uint64_t *)gpt_config.plat_gpt_l0_base;
 
-	assert(pas_regions != NULL);
-	assert(pas_region_cnt != 0U);
+	if (pas_regions == NULL) {
+		return -EINVAL;
+	}
+
+	if (pas_region_cnt == 0UL) {
+		return -EINVAL;
+	}
 
 	for (idx = 0U; idx < pas_region_cnt; idx++) {
+		if (pas_regions[idx].size == 0UL) {
+			continue;
+		}
+
 		/* Check for arithmetic overflow in region */
 		if ((ULONG_MAX - pas_regions[idx].base_pa) <
 		    pas_regions[idx].size) {
@@ -468,10 +477,12 @@ static int validate_pas_mappings(pas_region_t *pas_regions,
 				}
 			}
 
-			if (does_previous_pas_exist_here(
-			    GPT_L0_IDX(pas_regions[idx].base_pa),
-			    pas_regions, idx)) {
-				pas_l1_cnt--;
+			if (pas_l1_cnt > 0UL) {
+				if (does_previous_pas_exist_here(
+				    GPT_L0_IDX(pas_regions[idx].base_pa),
+				    pas_regions, idx)) {
+					pas_l1_cnt--;
+				}
 			}
 
 			l1_cnt += pas_l1_cnt;
