@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1309a6c4_d69bd03a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-02T08:03:47Z",
+      "side": 1,
+      "message": "Running initial round of CI checks on the new series revision.",
+      "revId": "d3f59ec7f03b4b0b57b98d4fe61a29af436f13d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
