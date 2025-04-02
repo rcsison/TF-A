@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b86dbc4_c95b9e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-02T13:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee33d051_bd466749",
+      "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60e90fcc_dac1af94",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-20T12:25:00Z",
       "side": 1,
       "message": "is there a reason why these have changed from k3 defaults?",
+      "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a761d87c_22a0916f",
+        "filename": "plat/ti/k3/board/am62l/board.mk",
+        "patchSetId": 26
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-02T13:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e90fcc_dac1af94",
       "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2417a0af_68acd76f",
+        "filename": "plat/ti/k3/board/am62l/include/board_def.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-02T13:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55da11aa_2ac6b973",
+      "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eb38250_2309e272",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-03-20T12:25:00Z",
       "side": 1,
       "message": "the mailbox driver change should straighten this out.\nFurther:\nTX and RX share the same start address - is that intentional?",
+      "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8ce290_42256380",
+        "filename": "plat/ti/k3/board/am62l/include/board_def.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-02T13:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb38250_2309e272",
       "revId": "f25dacf926b6e7379fc72e521c1c717070afc8f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
