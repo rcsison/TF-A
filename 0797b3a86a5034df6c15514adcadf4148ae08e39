@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a782eea_edb64b60",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-04-02T16:45:32Z",
+      "side": 1,
+      "message": "assert(pas_regions[idx].size !\u003d 0UL);\nor\nif (pas_regions[idx].size \u003d\u003d 0UL) {\n    continue;\n}",
+      "revId": "0797b3a86a5034df6c15514adcadf4148ae08e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
