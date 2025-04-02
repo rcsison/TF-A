@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5d6b36_7ce668f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-02T07:52:02Z",
+      "side": 1,
+      "message": "Failure looks like not related to this patch so manually giving Verified+1.",
+      "revId": "77be21303b9469873462751a3d50851fcb30b7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
