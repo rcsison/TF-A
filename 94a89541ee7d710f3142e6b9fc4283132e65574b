@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de310539_ebd5b44b",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-02T20:09:02Z",
+      "side": 1,
+      "message": "Its the summation of all the transfer entries, which are so far added in the transfer_list.\nAs of now we have: these four transfer_entries.\n1) TL_TAG_MBEDTLS_HEAP_INFO - Sizeof(sizeof(struct crypto_heap_info) ~0x10\n2) TL_TAG_SRAM_LAYOUT64 - Sizeof(sizeof(meminfo_t) ~0x10\n3) TL_TAG_EXEC_EP_INFO64,-Sizeof(entry_point_info_t) 0x58\n4) TL_FDT_ENTRY -Size of HW_CONFIG (PLAT_ARM_HW_CONFIG_SIZE \u003d (0x8000)\nSumming all these would be above 0x8000,  plus in order to keep start and end address to be page aligned, have specified 0x9000 to be on safer side.",
+      "parentUuid": "26f706bd_02d432b8",
+      "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "532235ed_e755511b",
         "filename": "plat/arm/board/tc/include/platform_def.h",
         "patchSetId": 11
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-01T16:45:58Z",
       "side": 1,
       "message": "That looks like not necessary. If `TRANSFER_LIST` is not defined we are not using that `PLAT_ARM_FW_HANDOFF_SIZE` macro.",
+      "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29434f07_f37ee734",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-02T20:09:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "532235ed_e755511b",
       "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86ba0ebe_d2609ad2",
+        "filename": "plat/arm/board/tc/tc_plat.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-02T20:09:02Z",
+      "side": 1,
+      "message": "Agree, functionally that would be sufficient.\nJust that we are using ``PLAT_ARM_EL3_FW_HANDOFF_BASE`` macro inside MAP_REGION_FLAT( ), additionally added this check for more clarity.\nHope that should be fine.\nPlease do let me know if you still prefer to remove it. Will do accordingly.",
+      "parentUuid": "eac4509f_9710c5c4",
+      "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2ae63f1_46cbefb9",
         "filename": "plat/arm/board/tc/tc_plat.c",
         "patchSetId": 11
@@ -65,6 +119,24 @@
       "writtenOn": "2025-04-01T16:45:58Z",
       "side": 1,
       "message": "Please, move this definition to `platform_def.h` as we already have similar ones there.\n\nAnd also, please prefix it by the `TC_`, i.e. `TC_MAP_EL3_FW_HANDOFF`, so to be somewhat consistent with the other our names.",
+      "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cffaa3_ce80aae0",
+        "filename": "plat/arm/board/tc/tc_plat.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-02T20:09:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2ae63f1_46cbefb9",
       "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f1f7418_2003e273",
+        "filename": "plat/arm/board/tc/tc_plat.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-02T20:09:02Z",
+      "side": 1,
+      "message": "I am afraid that might be an issue as TRANSFER_LIST is a boolean build flag and gets evaluated to (0 or 1) depending on enablement.\n#ifdef condition would always be true in that case.\nSo checking against the defined macro here would be better.\nWe could either leave this as it is or\nif you still prefer to have check with respect to TRANSFER_LIST, will modify it as: \n```\n#if TRANSFER_LIST\n MAP_EL3_FW_HANDOFF,\n#endif\n```",
+      "parentUuid": "babd2857_1ad5eab7",
+      "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "326963af_4407f6ea",
         "filename": "plat/arm/board/tc/tc_plat.c",
         "patchSetId": 11
@@ -99,6 +189,24 @@
       "writtenOn": "2025-04-01T16:45:58Z",
       "side": 1,
       "message": "Let\u0027s use `#ifdef TRANSFER_LIST` here, so to be consistent with the nearby code, i.e. checking on build config option.",
+      "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d0b886_0cdce1eb",
+        "filename": "plat/arm/board/tc/tc_plat.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-02T20:09:02Z",
+      "side": 1,
+      "message": "replied above.",
+      "parentUuid": "326963af_4407f6ea",
       "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
