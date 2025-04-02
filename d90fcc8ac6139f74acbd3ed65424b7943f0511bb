@@ -39,6 +39,30 @@
       },
       "revId": "d90fcc8ac6139f74acbd3ed65424b7943f0511bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c156541_e7c9020e",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-02T20:23:35Z",
+      "side": 1,
+      "message": "To add a bit more details:\n``bl31_plat_arch_setup()`` this a common plat specific API. Every platform defines this according to their usecase. Apart from this we even have a weak implementation of it for plat\u0027s which dont define them.\n\nFor fvp, its pretty much done the way you have mentioned, i.e commenting ``bl31_plat_arch_setup`` defined in fvp_bl31_setup.c, but to keep the code flow consistent, wherein from bl31_main.c the api\u0027s whichever we invoke and have implementation under platform specific files, its good to call them at top level and bring the changes under that API, so that we have consistent invocation of func calls across all platforms.\n\nHarrison rasied this comment in previous version of patches and after offline discussion we agree to this approach of tweaking inside the platform provided API.\nEven for FVP he will be refactoring/cleaning up this bit.\nHope this gives more clarity.",
+      "parentUuid": "0a81ad50_42213a6c",
+      "range": {
+        "startLine": 206,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 32
+      },
+      "revId": "d90fcc8ac6139f74acbd3ed65424b7943f0511bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
