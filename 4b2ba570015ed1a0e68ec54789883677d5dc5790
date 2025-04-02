@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1668c89_ee20cfa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-04-02T16:31:47Z",
+      "side": 1,
+      "message": "Vijay, can you check if this fix is acceptable, this is a defect spotted by coverity we ought to fix.",
+      "revId": "4b2ba570015ed1a0e68ec54789883677d5dc5790",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
