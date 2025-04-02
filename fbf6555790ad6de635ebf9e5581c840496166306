@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acf53a1_609c5502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-02T07:30:20Z",
+      "side": 1,
+      "message": "CI issue due to a network error when running commitlint. It is OK when done locally.",
+      "revId": "fbf6555790ad6de635ebf9e5581c840496166306",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
