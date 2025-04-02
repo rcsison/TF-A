@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b57fa9_120969ed",
+        "filename": "plat/mediatek/lib/pm/armv8_2/pwr_ctrl.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-02T22:42:32Z",
+      "side": 1,
+      "message": "nit: please add 2025",
+      "revId": "f65f6254ce92c5151a9563584ede9e792da0e932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
