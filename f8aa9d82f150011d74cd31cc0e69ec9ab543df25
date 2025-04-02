@@ -16,6 +16,24 @@
       "message": "I believe `__maybe_unused` should be used. Check the same on the following two lines.",
       "revId": "f8aa9d82f150011d74cd31cc0e69ec9ab543df25",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0250fc05_e304427a",
+        "filename": "plat/arm/board/tc/tc_bl2_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-02T20:09:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "29534e39_608f35db",
+      "revId": "f8aa9d82f150011d74cd31cc0e69ec9ab543df25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
