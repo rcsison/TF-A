@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c950c9b9_68263a85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-02T22:56:28Z",
+      "side": 1,
+      "message": "nit: this is just docs, we don\u0027t have scope lts under docs\nreason for ci+1 failure - https://ci.trustedfirmware.org/job/tf-a-commitlint/10791/console",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1e06eb73_ec606777",
