@@ -22,6 +22,30 @@
       },
       "revId": "40805cef80fe4d6e1e2ce80ac46c1ff2d5d7ca19",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfad6f4d_4eb8545d",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-02T00:13:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b7d192_131774de",
+      "range": {
+        "startLine": 283,
+        "startChar": 3,
+        "endLine": 283,
+        "endChar": 4
+      },
+      "revId": "40805cef80fe4d6e1e2ce80ac46c1ff2d5d7ca19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
