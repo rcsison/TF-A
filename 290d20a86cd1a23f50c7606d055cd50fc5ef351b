@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98d8fb93_5014fa3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-02T10:47:50Z",
+      "side": 1,
+      "message": "i\u0027ve put everything into C: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36841/1\n\nI\u0027m going to hold off on this patch for the time being, as I think there is a better approach",
+      "parentUuid": "97ab53bc_3b8813ef",
+      "range": {
+        "startLine": 9,
+        "startChar": 62,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "290d20a86cd1a23f50c7606d055cd50fc5ef351b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53b2c9a7_a1b0159c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -125,6 +149,30 @@
       "writtenOn": "2025-04-01T00:49:52Z",
       "side": 1,
       "message": "if there is a call to a C function, the macro cannot claim this clobberreg list any more as the compiler is free to choose regs as per PCC.",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "290d20a86cd1a23f50c7606d055cd50fc5ef351b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad2b5af_9528f58b",
+        "filename": "include/lib/extensions/pauth_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-02T10:47:50Z",
+      "side": 1,
+      "message": "true, I\u0027ve refactored it",
+      "parentUuid": "307df263_611d15f2",
       "range": {
         "startLine": 15,
         "startChar": 14,
