@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394b6feb_db49751b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-03T18:23:58Z",
+      "side": 1,
+      "message": "I am not a licensing expert, but renaming or relocating files should not result in license re-assignment, IMHO. I would suggest to leave the license alone and worry about it for brand new drivers etc.",
+      "revId": "29a316f88523d5f4538a72e8d3cfbcfed380ab34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac01da5d_292f46e9",
+        "filename": "plat/ti/common/include/ti_platform_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-03T18:23:58Z",
+      "side": 1,
+      "message": "Since this code comes from plat/ti/k3/include/platform_def.h\n\nplease retain Copyright (c) 2017-2025, ARM Limited and Contributors. All rights reserved.",
+      "revId": "29a316f88523d5f4538a72e8d3cfbcfed380ab34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
