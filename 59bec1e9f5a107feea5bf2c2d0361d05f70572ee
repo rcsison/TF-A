@@ -16,6 +16,41 @@
       "message": "I don\u0027t think this change is a good idea. In situations like pauth, it\u0027s safer, easier, and more generic to just keep the initialization code as assembly rather than causing issues and then trying to fix them with attributes.",
       "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa48ab25_b127753e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-03T08:35:42Z",
+      "side": 1,
+      "message": "which is presumably why it was originally implemented in assembly. However, that has a couple of problems:\na) it calls into C anyway (via the platform hook) so initialisation already is not pure assembly.\nb) it\u0027s disproportionately slow - we force this code path to have 3 branches in very early entrypoint code that cannot be cached/predicted and cannot be optimised away. First one is the call to blx_setup() that this requires, second one is the call to the enable function, and third one is the call to the platform hook. This patch allows the compiler to at least inline the platform hook and it opens the door to bringing blx_setup() and blx_main() together, which can get rid of 2 more slow branches. Even if this turns out to be infeasible, we\u0027re still better off than with assembly.\n\nI wouldn\u0027t call this code as the one causing issues, it\u0027s PAuth itself that\u0027s the problem - there\u0027s just no clean way to flip it on. And since this is a constraint we can\u0027t do away with, I\u0027d like to drop extra constraints on surrounding code and let the compiler do it\u0027s thing with everything visible.",
+      "parentUuid": "73ec602a_896e9943",
+      "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fd409f_b0d860ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-03T08:35:42Z",
+      "side": 1,
+      "message": "CI ran on top patch",
+      "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
