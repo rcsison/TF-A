@@ -52,6 +52,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ed0c16_1cfae26b",
+        "filename": "services/std_svc/drtm/drtm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-03T16:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3659690_190522c5",
+      "revId": "77be21303b9469873462751a3d50851fcb30b7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a893ec_e651f4fa",
+        "filename": "services/std_svc/drtm/drtm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-03T16:34:59Z",
+      "side": 1,
+      "message": "As discussed offline, this is necessary because this value is used in calculating the total minimum size of DLME data.",
+      "parentUuid": "fcad1517_846d1695",
+      "revId": "77be21303b9469873462751a3d50851fcb30b7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9803eae_6e96eaab",
@@ -82,6 +118,42 @@
       "writtenOn": "2025-04-03T16:00:38Z",
       "side": 1,
       "message": "This doesn\u0027t look right to me.\n\nIn the DLME data, the data immediately following the event log is the ACPI tables (or TCB hash).\n\nA client will determine the location of the ACPI tables by using dlme_data_hdr-\u003edlme_tpm_log_size.  And so I think the cursor update should use this.\n\ndlme_data_cursor +\u003d dlme_data_hdr-\u003edlme_tpm_log_size;",
+      "revId": "77be21303b9469873462751a3d50851fcb30b7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ae794e_6e9dcb9c",
+        "filename": "services/std_svc/drtm/drtm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-03T16:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b6a608f_950d319c",
+      "revId": "77be21303b9469873462751a3d50851fcb30b7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e87004b_0603046e",
+        "filename": "services/std_svc/drtm/drtm_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-03T16:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9803eae_6e96eaab",
       "revId": "77be21303b9469873462751a3d50851fcb30b7bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
