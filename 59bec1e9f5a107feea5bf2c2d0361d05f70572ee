@@ -51,6 +51,24 @@
       "message": "CI ran on top patch",
       "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41c09d9_88ef5a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-04-03T17:22:30Z",
+      "side": 1,
+      "message": "Saving 3 branches in the entrypoint is essentially nothing, even without caches enabled.\n\nThe existing code using assembly to guarantee no pauth instructions were used before initialization combined with a C platform hook is a better way to do this.\n\nIf anything, we can add the target(\"branch-protection\u003dnone\") attribute to the platform hook and leave the assembly code as-is.",
+      "parentUuid": "fa48ab25_b127753e",
+      "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
