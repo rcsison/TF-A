@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaaa5005_19eda02b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-03T17:49:57Z",
+      "side": 1,
+      "message": "please do not use drv to indicate driver. please fix everywhere you have used this.",
+      "revId": "a73dfd73cbf9f9c84b0ca15e07584694c0011c0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfc03ca_40b3dffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-03T17:49:57Z",
+      "side": 1,
+      "message": "In general this architecture (TFA always talking to secure entity) is not set in stone. But, it is definitely true for current generation of devices.\nEither way, this cleanup is necessary in any case to maintain clear abstraction between the protocol and transport.",
+      "revId": "a73dfd73cbf9f9c84b0ca15e07584694c0011c0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
