@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "796d547e_0d7aa1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-04-03T02:06:08Z",
+      "side": 1,
+      "message": "This is an attempt to upstream Trusty\u0027s support for the extra registers, based on discussions with Bertrand Marquis.",
+      "revId": "fa9f308cb8b8045304490ae4699d630510ae13bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
