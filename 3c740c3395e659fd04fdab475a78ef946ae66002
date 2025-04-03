@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056ae73a_4fdb0be9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-03T17:13:37Z",
+      "side": 1,
+      "message": "minor comment - s/drvs/drivers/",
+      "revId": "3c740c3395e659fd04fdab475a78ef946ae66002",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6890e4_4bfb32ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-03T17:13:37Z",
+      "side": 1,
+      "message": "Minor comment on commit message, otherwise OK with me. (assuming TFA maintainers do not have an issue with the approach)",
+      "revId": "3c740c3395e659fd04fdab475a78ef946ae66002",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
