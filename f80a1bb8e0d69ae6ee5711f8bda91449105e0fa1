@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af2e7c5_36d1d00a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 32
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-03T18:28:55Z",
+      "side": 1,
+      "message": "not sure about the word \"may\" - it does use, actually.",
+      "revId": "f80a1bb8e0d69ae6ee5711f8bda91449105e0fa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "633a0604_5a01f54c",
@@ -31,6 +48,23 @@
       "writtenOn": "2025-04-03T16:24:28Z",
       "side": 1,
       "message": "check if CI is happy now",
+      "revId": "f80a1bb8e0d69ae6ee5711f8bda91449105e0fa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c2b918_fc67572b",
+        "filename": "drivers/ti/ipc/mailbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-03T18:28:55Z",
+      "side": 1,
+      "message": "Once upon a time, when we introduced TFA, we used to use ARM and contributors as license assignment. but recently with DCO, I suppose individual corporate licenses are permitted. I see quite a few examples, So, I don\u0027t suppose this is a problem now a days.\n\nAgain, not a licensing expert, so if anyone has a concern, please pipe up.",
       "revId": "f80a1bb8e0d69ae6ee5711f8bda91449105e0fa1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
