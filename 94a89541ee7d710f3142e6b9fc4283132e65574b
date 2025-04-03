@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65abb1a6_0a94ca71",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001610
+      },
+      "writtenOn": "2025-04-03T14:24:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "de310539_ebd5b44b",
+      "revId": "94a89541ee7d710f3142e6b9fc4283132e65574b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "532235ed_e755511b",
