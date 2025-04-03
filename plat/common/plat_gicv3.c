@@ -183,7 +183,10 @@ uint32_t plat_interrupt_type_to_line(uint32_t type,
 		} else {
 			scr_bit = SCR_FIQ_BIT;
 		}
+<<<<<<< PATCH SET (c85676 fix(platforms): fix misra violation 10.1)
+=======
 		break;
+>>>>>>> BASE      (f57380 fix(platforms): add essential bool type)
 	case INTR_TYPE_NS:
 		/*
 		 * The Non secure interrupts will be signaled as FIQ in S-EL0/1
@@ -194,7 +197,10 @@ uint32_t plat_interrupt_type_to_line(uint32_t type,
 		} else {
 			scr_bit = SCR_IRQ_BIT;
 		}
+<<<<<<< PATCH SET (c85676 fix(platforms): fix misra violation 10.1)
+=======
 		break;
+>>>>>>> BASE      (f57380 fix(platforms): add essential bool type)
 	case INTR_TYPE_EL3:
 		/*
 		 * The EL3 interrupts are signaled as FIQ in both S-EL0/1 and
