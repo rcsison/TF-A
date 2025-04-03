@@ -39,6 +39,253 @@
       "message": "RUN_CI",
       "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9dee97_7c65a753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "Thanks for putting this up Chris.",
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2a29f6_fc91a09b",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "\"minor \"",
+      "range": {
+        "startLine": 270,
+        "startChar": 14,
+        "endLine": 270,
+        "endChar": 20
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "366ef9f7_898b6d8a",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "LTS major release branch (e.g. lts-v2.8, lts-v2.10, lts-v2.12 etc.)",
+      "range": {
+        "startLine": 274,
+        "startChar": 23,
+        "endLine": 274,
+        "endChar": 34
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e04fb9_b38eb17c",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "minor release for each supported LTS branch.",
+      "range": {
+        "startLine": 275,
+        "startChar": 42,
+        "endLine": 276,
+        "endChar": 10
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fec993_a35263b4",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "in the \"tf-a-lts\" channel on Discord",
+      "range": {
+        "startLine": 285,
+        "startChar": 55,
+        "endLine": 285,
+        "endChar": 65
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4579df8_26db4238",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "LTS weekly meeting",
+      "range": {
+        "startLine": 286,
+        "startChar": 3,
+        "endLine": 286,
+        "endChar": 14
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa912a9_c9464288",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "The AllowCI+2 job runs automatically on each LTS branch once a new cherry picked patch/patch-stack is pushed to the corresponding branch. If this CI run passes, it automatically applies the Verified+1(V+1) to the patch/all patches in the stack.",
+      "range": {
+        "startLine": 292,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 48
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f31f12_02f8e6e9",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "remove \"then\". There is no dependency for the COR/MR votes to wait on the CI run results.",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 7
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9467102_6e8f39c4",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "Maintainer-Review+1(MR+1)",
+      "range": {
+        "startLine": 293,
+        "startChar": 16,
+        "endLine": 293,
+        "endChar": 18
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94572b4_b34f6f90",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "Code-Owner-Review+1(COR+1)",
+      "range": {
+        "startLine": 293,
+        "startChar": 25,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c45a9c_fc203e2b",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-04-03T21:27:25Z",
+      "side": 1,
+      "message": "If the COR+1, MR+1 and V+1 votes",
+      "range": {
+        "startLine": 293,
+        "startChar": 38,
+        "endLine": 294,
+        "endChar": 17
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
