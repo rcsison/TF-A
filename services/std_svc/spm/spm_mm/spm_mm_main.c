@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -36,7 +36,6 @@ static sp_context_t sp_ctx;
  ******************************************************************************/
 void sp_state_set(sp_context_t *sp_ptr, sp_state_t state)
 {
-	spin_lock(&(sp_ptr->state_lock));
 	sp_ptr->state = state;
 	spin_unlock(&(sp_ptr->state_lock));
 }
@@ -47,19 +46,10 @@ void sp_state_set(sp_context_t *sp_ptr, sp_state_t state)
  ******************************************************************************/
 void sp_state_wait_switch(sp_context_t *sp_ptr, sp_state_t from, sp_state_t to)
 {
-	int success = 0;
-
-	while (success == 0) {
-		spin_lock(&(sp_ptr->state_lock));
-
-		if (sp_ptr->state == from) {
-			sp_ptr->state = to;
-
-			success = 1;
-		}
-
-		spin_unlock(&(sp_ptr->state_lock));
-	}
+	spin_lock(&(sp_ptr->state_lock));
+	/* whoever came before should have cleaned up */
+	assert(sp_ptr->state == from);
+	sp_ptr->state = to;
 }
 
 /*******************************************************************************
