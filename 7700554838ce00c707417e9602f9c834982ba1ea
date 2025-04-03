@@ -16,6 +16,23 @@
       "message": "CI ran on top patch",
       "revId": "7700554838ce00c707417e9602f9c834982ba1ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2aae146_b0881ad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-03T10:54:32Z",
+      "side": 1,
+      "message": "The commit message would benefit from a sentence or two, since this patch does multiple things, for instance moving the branch type compatibility settings into different functions, on top of the pure enablement for ENABLE_BTI\u003d2.",
+      "revId": "7700554838ce00c707417e9602f9c834982ba1ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
