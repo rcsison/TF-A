@@ -51,6 +51,24 @@
       "parentUuid": "c842420b_b0c38475",
       "revId": "e957b16a4faa84f7630916eff3465537d76666a6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03563e9e_ea8b66b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-04T15:11:48Z",
+      "side": 1,
+      "message": "Yes correct we could try getting this series merged and them submit a coverity check with CI patches to see if it gets covered.",
+      "parentUuid": "c8fb2f18_7126cd03",
+      "revId": "e957b16a4faa84f7630916eff3465537d76666a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
