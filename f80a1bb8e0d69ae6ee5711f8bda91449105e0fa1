@@ -54,6 +54,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3005ad17_efca3008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-04T09:34:08Z",
+      "side": 1,
+      "message": "is https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/35420 not being merged the reason for fail?",
+      "revId": "f80a1bb8e0d69ae6ee5711f8bda91449105e0fa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37c2b918_fc67572b",
         "filename": "drivers/ti/ipc/mailbox.c",
         "patchSetId": 32
