@@ -52,6 +52,24 @@
       "parentUuid": "ea4750fd_dc7975db",
       "revId": "08f8c0a503b5c61d32f07edc8dae1a8179a174cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26358abf_f6d3b52e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-04T15:03:08Z",
+      "side": 1,
+      "message": "@Lauren, if you\u0027ve tested this locally with a few configurations, we can proceed with the merge. \nHowever, having a successful CI run would still be nice to avoid any potential reverts later — just a precaution, even though I don\u0027t expect issues. Better to catch something early, right? \nI will leave it to Lauren!",
+      "parentUuid": "7b0c5eab_4a33c851",
+      "revId": "08f8c0a503b5c61d32f07edc8dae1a8179a174cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
