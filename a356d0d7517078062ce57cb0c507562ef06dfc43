@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3f01a341_c467ccf1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c950c9b9_68263a85",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e06eb73_ec606777",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -81,6 +105,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "198b1df4_b01f9201",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d2a29f6_fc91a09b",
+      "range": {
+        "startLine": 270,
+        "startChar": 14,
+        "endLine": 270,
+        "endChar": 20
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "366ef9f7_898b6d8a",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-04-03T21:27:25Z",
       "side": 1,
       "message": "LTS major release branch (e.g. lts-v2.8, lts-v2.10, lts-v2.12 etc.)",
+      "range": {
+        "startLine": 274,
+        "startChar": 23,
+        "endLine": 274,
+        "endChar": 34
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9aa4ca_39f1ab70",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "366ef9f7_898b6d8a",
       "range": {
         "startLine": 274,
         "startChar": 23,
@@ -127,6 +199,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc46bbbc_0dfee8dc",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e04fb9_b38eb17c",
+      "range": {
+        "startLine": 275,
+        "startChar": 42,
+        "endLine": 276,
+        "endChar": 10
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24fec993_a35263b4",
@@ -140,6 +236,30 @@
       "writtenOn": "2025-04-03T21:27:25Z",
       "side": 1,
       "message": "in the \"tf-a-lts\" channel on Discord",
+      "range": {
+        "startLine": 285,
+        "startChar": 55,
+        "endLine": 285,
+        "endChar": 65
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "740e469b_2ba79a21",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24fec993_a35263b4",
       "range": {
         "startLine": 285,
         "startChar": 55,
@@ -173,6 +293,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3812a1b8_b84d59b7",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4579df8_26db4238",
+      "range": {
+        "startLine": 286,
+        "startChar": 3,
+        "endLine": 286,
+        "endChar": 14
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa912a9_c9464288",
@@ -186,6 +330,30 @@
       "writtenOn": "2025-04-03T21:27:25Z",
       "side": 1,
       "message": "The AllowCI+2 job runs automatically on each LTS branch once a new cherry picked patch/patch-stack is pushed to the corresponding branch. If this CI run passes, it automatically applies the Verified+1(V+1) to the patch/all patches in the stack.",
+      "range": {
+        "startLine": 292,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 48
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c767c67d_b7d6854d",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa912a9_c9464288",
       "range": {
         "startLine": 292,
         "startChar": 3,
@@ -265,6 +433,78 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71bb477_641dbfea",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f31f12_02f8e6e9",
+      "range": {
+        "startLine": 293,
+        "startChar": 3,
+        "endLine": 293,
+        "endChar": 7
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e3b1f9_39987e99",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9467102_6e8f39c4",
+      "range": {
+        "startLine": 293,
+        "startChar": 16,
+        "endLine": 293,
+        "endChar": 18
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1a58b1_48385924",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f94572b4_b34f6f90",
+      "range": {
+        "startLine": 293,
+        "startChar": 25,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c45a9c_fc203e2b",
@@ -278,6 +518,30 @@
       "writtenOn": "2025-04-03T21:27:25Z",
       "side": 1,
       "message": "If the COR+1, MR+1 and V+1 votes",
+      "range": {
+        "startLine": 293,
+        "startChar": 38,
+        "endLine": 294,
+        "endChar": 17
+      },
+      "revId": "a356d0d7517078062ce57cb0c507562ef06dfc43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ec4e37_9128a3e2",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-04-04T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c45a9c_fc203e2b",
       "range": {
         "startLine": 293,
         "startChar": 38,
