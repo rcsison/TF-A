@@ -6,10 +6,8 @@
 
 #include <common/debug.h>
 #include <common/runtime_svc.h>
+#include <lib/cpus/cpu_errata_info.h>
 #include <lib/cpus/errata.h>
-#include <lib/cpus/wa_cve_2017_5715.h>
-#include <lib/cpus/wa_cve_2018_3639.h>
-#include <lib/cpus/wa_cve_2022_23960.h>
 #include <lib/smccc.h>
 #include <services/arm_arch_svc.h>
 #include <smccc_helpers.h>
@@ -35,7 +33,7 @@ static int32_t smccc_arch_features(u_register_t arg1)
 	/* Workaround checks are currently only implemented for aarch64 */
 #if WORKAROUND_CVE_2017_5715
 	case SMCCC_ARCH_WORKAROUND_1:
-		if (check_wa_cve_2017_5715() == ERRATA_NOT_APPLIES)
+		if (check_arm_erratum_status(5715) != EM_HIGHER_EL_MITIGATION)
 			return 1;
 		return 0; /* ERRATA_APPLIES || ERRATA_MISSING */
 #endif
@@ -66,8 +64,9 @@ static int32_t smccc_arch_features(u_register_t arg1)
 		 * or permanently mitigated, report the latter as not
 		 * needing dynamic mitigation.
 		 */
-		if (wa_cve_2018_3639_get_disable_ptr() == NULL)
+		if (check_arm_erratum_status(ARCH_WORKAROUND_2) == EM_UNKNOWN_ERRATUM)
 			return 1;
+
 		/*
 		 * If we get here, this CPU requires dynamic mitigation
 		 * so report it as such.
@@ -87,11 +86,12 @@ static int32_t smccc_arch_features(u_register_t arg1)
 		 * CVE-2017-5715 since this SMC can be used instead of
 		 * SMCCC_ARCH_WORKAROUND_1.
 		 */
-		if ((check_smccc_arch_wa3_applies() == ERRATA_NOT_APPLIES) &&
-		    (check_wa_cve_2017_5715() == ERRATA_NOT_APPLIES)) {
-			return 1;
+		if ((check_arm_erratum_status(5715) != EM_UNKNOWN_ERRATUM) &&
+		    (check_arm_erratum_status(ARCH_WORKAROUND_3) != EM_UNKNOWN_ERRATUM)) {
+			return 0; /* ERRATA_APPLIES */
 		}
-		return 0; /* ERRATA_APPLIES || ERRATA_MISSING */
+
+		return 1;
 #endif
 
 #if ARCH_FEATURE_AVAILABILITY
@@ -101,7 +101,7 @@ static int32_t smccc_arch_features(u_register_t arg1)
 
 #if WORKAROUND_CVE_2024_7881
 	case SMCCC_ARCH_WORKAROUND_4:
-		if (check_wa_cve_2024_7881() != ERRATA_APPLIES) {
+		if (check_arm_erratum_status(7881) == EM_UNKNOWN_ERRATUM) {
 			return SMC_ARCH_CALL_NOT_SUPPORTED;
 		}
 		return 0;
