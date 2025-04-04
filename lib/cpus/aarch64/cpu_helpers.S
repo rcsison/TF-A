@@ -190,80 +190,6 @@ func cpu_get_rev_var
 endfunc cpu_get_rev_var
 
 /*
- * int check_wa_cve_2017_5715(void);
- *
- * This function returns:
- *  - ERRATA_APPLIES when firmware mitigation is required.
- *  - ERRATA_NOT_APPLIES when firmware mitigation is _not_ required.
- *  - ERRATA_MISSING when firmware mitigation would be required but
- *    is not compiled in.
- *
- * NOTE: Must be called only after cpu_ops have been initialized
- *       in per-CPU data.
- */
-	.globl	check_wa_cve_2017_5715
-func check_wa_cve_2017_5715
-	mrs	x0, tpidr_el3
-#if ENABLE_ASSERTIONS
-	cmp	x0, #0
-	ASM_ASSERT(ne)
-#endif
-	ldr	x0, [x0, #CPU_DATA_CPU_OPS_PTR]
-#if ENABLE_ASSERTIONS
-	cmp	x0, #0
-	ASM_ASSERT(ne)
-#endif
-	ldr	x0, [x0, #CPU_EXTRA1_FUNC]
-	/*
-	 * If the reserved function pointer is NULL, this CPU
-	 * is unaffected by CVE-2017-5715 so bail out.
-	 */
-	cmp	x0, #CPU_NO_EXTRA1_FUNC
-	beq	1f
-	br	x0
-1:
-	mov	x0, #ERRATA_NOT_APPLIES
-	ret
-endfunc check_wa_cve_2017_5715
-
-/*
- * int check_wa_cve_2024_7881(void);
- *
- * This function returns:
- *  - ERRATA_APPLIES when firmware mitigation is required.
- *  - ERRATA_NOT_APPLIES when firmware mitigation is _not_ required.
- *  - ERRATA_MISSING when firmware mitigation would be required but
- *    is not compiled in.
- *
- * NOTE: Must be called only after cpu_ops have been initialized
- *       in per-CPU data.
- */
-.globl	check_wa_cve_2024_7881
-func check_wa_cve_2024_7881
-	mrs	x0, tpidr_el3
-#if ENABLE_ASSERTIONS
-	cmp	x0, #0
-	ASM_ASSERT(ne)
-#endif
-	ldr	x0, [x0, #CPU_DATA_CPU_OPS_PTR]
-#if ENABLE_ASSERTIONS
-	cmp	x0, #0
-	ASM_ASSERT(ne)
-#endif
-	ldr	x0, [x0, #CPU_EXTRA4_FUNC]
-	/*
-	 * If the reserved function pointer is NULL, this CPU
-	 * is unaffected by CVE-2024-7881 so bail out.
-	 */
-	cmp	x0, #CPU_NO_EXTRA4_FUNC
-	beq	1f
-	br	x0
-1:
-	mov	x0, #ERRATA_NOT_APPLIES
-	ret
-endfunc check_wa_cve_2024_7881
-
-/*
  * void *wa_cve_2018_3639_get_disable_ptr(void);
  *
  * Returns a function pointer which is used to disable mitigation
@@ -287,7 +213,7 @@ func wa_cve_2018_3639_get_disable_ptr
 	cmp	x0, #0
 	ASM_ASSERT(ne)
 #endif
-	ldr	x0, [x0, #CPU_EXTRA2_FUNC]
+	ldr	x0, [x0, #CPU_EXTRA1_FUNC]
 	ret
 endfunc wa_cve_2018_3639_get_disable_ptr
 
@@ -304,27 +230,27 @@ endfunc wa_cve_2018_3639_get_disable_ptr
  * NOTE: Must be called only after cpu_ops have been initialized
  *       in per-CPU data.
  */
-	.globl	check_smccc_arch_wa3_applies
+       .globl  check_smccc_arch_wa3_applies
 func check_smccc_arch_wa3_applies
-	mrs	x0, tpidr_el3
+       mrs     x0, tpidr_el3
 #if ENABLE_ASSERTIONS
-	cmp	x0, #0
-	ASM_ASSERT(ne)
+       cmp     x0, #0
+       ASM_ASSERT(ne)
 #endif
-	ldr	x0, [x0, #CPU_DATA_CPU_OPS_PTR]
+       ldr     x0, [x0, #CPU_DATA_CPU_OPS_PTR]
 #if ENABLE_ASSERTIONS
-	cmp	x0, #0
-	ASM_ASSERT(ne)
+       cmp     x0, #0
+       ASM_ASSERT(ne)
 #endif
-	ldr	x0, [x0, #CPU_EXTRA3_FUNC]
-	/*
-	 * If the reserved function pointer is NULL, this CPU
-	 * is unaffected by CVE-2022-23960 so bail out.
-	 */
-	cmp	x0, #CPU_NO_EXTRA3_FUNC
-	beq	1f
-	br	x0
+       ldr     x0, [x0, #CPU_EXTRA2_FUNC]
+       /*
+        * If the reserved function pointer is NULL, this CPU
+        * is unaffected by CVE-2022-23960 so bail out.
+        */
+       cmp     x0, #CPU_NO_EXTRA2_FUNC
+       beq     1f
+       br      x0
 1:
-	mov	x0, #ERRATA_NOT_APPLIES
-	ret
+       mov     x0, #ERRATA_NOT_APPLIES
+       ret
 endfunc check_smccc_arch_wa3_applies
