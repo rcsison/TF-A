@@ -33,6 +33,24 @@
       "message": "you should retain Copyright (c) 2017-2024, Arm Limited and Contributors. All rights reserved. since this is a refactor",
       "revId": "f348265389156e715098f335624b1bd79a62d229",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac254aa_74cb337d",
+        "filename": "plat/ti/k3/common/ti_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-04T10:49:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d195129_fef6034a",
+      "revId": "f348265389156e715098f335624b1bd79a62d229",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
