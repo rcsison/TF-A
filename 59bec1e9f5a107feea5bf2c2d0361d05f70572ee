@@ -69,6 +69,24 @@
       "parentUuid": "fa48ab25_b127753e",
       "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea43a54_8f90b465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-04T08:21:22Z",
+      "side": 1,
+      "message": "\u003e Saving 3 branches in the entrypoint is essentially nothing\n\nI have data to prove this is not the case. Caching is irrelevant here. On a CPU_SUSPEND cycle, especially in the bit after the core wakes up (i.e. this patch), an outsized portion of the runtime is spent waiting for branches. Branches that must be fetched all the way from memory (or EL3 cache, but still far) because the very act of powerdown requires that caches are flushed. The more \"far\" (I use this to mean outside of the current execution sequence) branches we have, the longer CPU_SUSPEND takes. It\u0027s almost as simple as that.\n\nThere are lots of approaches to try to reduce this in C code. I\u0027ve got patches and/or am working on several of those. And once those are exhausted, these 3 branches start looking more and more significant.\n\n\u003e The existing code using assembly to guarantee no pauth instructions were used\n\nThe attribute provides the same guarantee, no?\n\n\u003e is a better way to do this\n\nBetter in what way? Readable? C code is almost always easier. Performant? I can prove that it is not. Safe? The compiler can\u0027t do any kind of type or bounds checking for us. I really don\u0027t see the argument here.",
+      "parentUuid": "c41c09d9_88ef5a2c",
+      "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
