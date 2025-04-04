@@ -16,6 +16,23 @@
       "message": "only comment here (and in the psci driver) will be to put the new k3low files under plat/ti/k3low/common to follow the conventions of plat/ti/k3/common.",
       "revId": "e957b16a4faa84f7630916eff3465537d76666a6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c842420b_b0c38475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-04T09:34:41Z",
+      "side": 1,
+      "message": "is https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/35420 not being merged the reason for fail?",
+      "revId": "e957b16a4faa84f7630916eff3465537d76666a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
