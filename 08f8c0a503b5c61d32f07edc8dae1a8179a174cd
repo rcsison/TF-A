@@ -34,6 +34,24 @@
       "parentUuid": "cc068fd6_29eb41a6",
       "revId": "08f8c0a503b5c61d32f07edc8dae1a8179a174cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0c5eab_4a33c851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-04-04T14:37:22Z",
+      "side": 1,
+      "message": "I feel its a relatively harmless patch because we did a similar upgrade in the past. Rather than testing in sandbox, perhaps we can merge all patches together now. If something breaks, it should be straight forward to fix the issue.",
+      "parentUuid": "ea4750fd_dc7975db",
+      "revId": "08f8c0a503b5c61d32f07edc8dae1a8179a174cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
