@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f0f36e_7f422eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-04T18:10:10Z",
+      "side": 1,
+      "message": "Adding VR+1 from self-launched tf-a-main",
+      "revId": "247ce406f41e91ad0990ae5ae883b8dc6906c3a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
