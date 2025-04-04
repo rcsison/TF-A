@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73048b52_c1c4989c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-04T15:00:45Z",
+      "side": 1,
+      "message": "The newly added files will get covered once we merge - http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3212/\n\nSetting V+1 based on http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3212/",
+      "revId": "c68e1b94b49ed94c9d9c8a8023e506fa77e5d8e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
