@@ -87,6 +87,24 @@
       "parentUuid": "c41c09d9_88ef5a2c",
       "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6acc19_0fa5bac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-04-04T20:54:01Z",
+      "side": 1,
+      "message": "Better in that we aren\u0027t placing undue faith in a compiler that can and will change in the future. Any time things have to happen in a very specific sequence like this, we\u0027re better off making it explicit even if it is marginally slower or less convenient. We don\u0027t want the compiler to try to optimize this. The sorts of issues that can result are rare but extremely painful to debug.",
+      "parentUuid": "2ea43a54_8f90b465",
+      "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
