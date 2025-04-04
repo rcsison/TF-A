@@ -88,6 +88,41 @@
       "parentUuid": "26358abf_f6d3b52e",
       "revId": "08f8c0a503b5c61d32f07edc8dae1a8179a174cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1f443b_3c87a8f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-04T18:09:52Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/job/tf-a-main/1615/ looks good!",
+      "parentUuid": "23c40040_64cd939b",
+      "revId": "08f8c0a503b5c61d32f07edc8dae1a8179a174cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4a17c2_08d6521c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-04T18:09:52Z",
+      "side": 1,
+      "message": "Adding VR+1 from self-launched tf-a-main",
+      "revId": "08f8c0a503b5c61d32f07edc8dae1a8179a174cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
