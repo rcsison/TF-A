@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c3f1e6_fc35a259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-05T17:23:17Z",
+      "side": 1,
+      "message": "build failure from ci+1 not related to the change",
+      "revId": "2d8c2870d8b80f5ece56ff9cdcc03713820e4226",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
