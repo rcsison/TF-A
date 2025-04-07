@@ -33,6 +33,41 @@
       "message": "Put the am62l_psci in the correct place in https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33626 patch rather than moving it again",
       "revId": "04b60c1737bf6410a80e560c3216199870a5a8b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d9aa6a_8cc7e10c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-07T15:34:21Z",
+      "side": 1,
+      "message": "will move the psci file into prev patch",
+      "revId": "04b60c1737bf6410a80e560c3216199870a5a8b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2a25f7_1a59c207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-07T15:34:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6cf47120_b73675ef",
+      "revId": "04b60c1737bf6410a80e560c3216199870a5a8b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
