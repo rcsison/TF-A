@@ -50,6 +50,24 @@
       "message": "https://www.ti.com please",
       "revId": "ea45a19f12814370c2e793c9e1f8689a8b90e415",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0098d849_9f236b5f",
+        "filename": "plat/ti/k3/common/k3_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-07T15:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df9f5637_f2c8ba29",
+      "revId": "ea45a19f12814370c2e793c9e1f8689a8b90e415",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
