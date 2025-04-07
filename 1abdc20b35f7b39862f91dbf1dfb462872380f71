@@ -16,6 +16,29 @@
       "message": "All CI failures in here are due to mbedtls migration issues and not related to the patch\n\nThe build k3low-am62lx-default looks good so setting V+1 based on that from run -\nhttps://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3216/",
       "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b292607_c5e03796",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-07T19:43:03Z",
+      "side": 1,
+      "message": "Oops sorry missed this as per https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html\n\nIts marked as `required` to follow so can we please explore what would be safe options?\n\nCame across this example not sure of its usefullness in thsi context\n\n```\nvoid foo(int32_t x);\n    typedef void (*fp)(int16_t x);\n    void bar(void) {\n        fp fp1 \u003d (fp)\u0026foo; // Violation: Conversion from function pointer to another function pointer with incompatible arguments\n    }\n```\n\n```\n    void foo(int32_t x);\n    typedef void (*fp)(int32_t x);\n    void bar(void) {\n        fp fp1 \u003d \u0026foo; // Correct: Function pointer assigned to a function\n    }\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
