@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ebb8d0e_214e9b4c",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-04-07T21:55:40Z",
+      "side": 1,
+      "message": "Why not just return from here? All the ret !\u003d PSCI_E_INTERN_FAIL statements seem unnecessary.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b292607_c5e03796",
         "filename": "plat/ti/k3low/common/am62l_psci.c",
         "patchSetId": 34
