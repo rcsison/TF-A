@@ -127,37 +127,6 @@ PYTHON			?=	python3
 # Variables for use with documentation build using Sphinx tool
 DOCS_PATH		?=	docs
 
-################################################################################
-# Compiler Configuration based on ARCH_MAJOR and ARCH_MINOR flags
-################################################################################
-ifeq (${ARM_ARCH_MAJOR},7)
-	target32-directive	= 	-target arm-none-eabi
-# Will set march-directive from platform configuration
-else
-	target32-directive	= 	-target armv8a-none-eabi
-endif #(ARM_ARCH_MAJOR)
-
-################################################################################
-# Get Architecture Feature Modifiers
-################################################################################
-arch-features		=	${ARM_ARCH_FEATURE}
-
-ifneq ($(filter %-clang,$($(ARCH)-cc-id)),)
-	ifeq ($($(ARCH)-cc-id),arm-clang)
-		TF_CFLAGS_aarch32	:=	-target arm-arm-none-eabi
-		TF_CFLAGS_aarch64	:=	-target aarch64-arm-none-eabi
-	else
-		TF_CFLAGS_aarch32	=	$(target32-directive)
-		TF_CFLAGS_aarch64	:=	-target aarch64-elf
-	endif
-
-else ifeq ($($(ARCH)-cc-id),gnu-gcc)
-	# Enable LTO only for aarch64
-	ifeq (${ARCH},aarch64)
-		LTO_CFLAGS	=	$(if $(filter-out 0,$(ENABLE_LTO)),-flto)
-	endif
-endif #(clang)
-
 # Process Debug flag
 $(eval $(call add_define,DEBUG))
 ifneq (${DEBUG}, 0)
@@ -276,87 +245,6 @@ endif #(Clang Warning)
 ifneq (${E},0)
 	ERRORS := -Werror
 endif #(E)
-
-################################################################################
-# Compiler and Linker Directives
-################################################################################
-CPPFLAGS		=	${DEFINES} ${INCLUDES} ${MBEDTLS_INC} -nostdinc	\
-				$(ERRORS) $(WARNINGS)
-ASFLAGS			+=	$(CPPFLAGS)                 			\
-				-ffreestanding -Wa,--fatal-warnings
-TF_CFLAGS		+=	$(CPPFLAGS) $(TF_CFLAGS_$(ARCH))		\
-				-ffunction-sections -fdata-sections		\
-				-ffreestanding -fno-common			\
-				-Os -std=gnu99
-
-ifeq (${SANITIZE_UB},on)
-	TF_CFLAGS	+=	-fsanitize=undefined -fno-sanitize-recover
-endif #(${SANITIZE_UB},on)
-
-ifeq (${SANITIZE_UB},trap)
-	TF_CFLAGS	+=	-fsanitize=undefined -fno-sanitize-recover	\
-				-fsanitize-undefined-trap-on-error
-endif #(${SANITIZE_UB},trap)
-
-GCC_V_OUTPUT		:=	$(if $($(ARCH)-cc),$(shell $($(ARCH)-cc) -v 2>&1))
-
-TF_LDFLAGS		+=	-z noexecstack
-
-# LD = armlink
-ifeq ($($(ARCH)-ld-id),arm-link)
-	TF_LDFLAGS		+=	--diag_error=warning --lto_level=O1
-	TF_LDFLAGS		+=	--remove --info=unused,unusedsymbols
-	TF_LDFLAGS		+=	$(TF_LDFLAGS_$(ARCH))
-
-# LD = gcc (used when GCC LTO is enabled)
-else ifeq ($($(ARCH)-ld-id),gnu-gcc)
-	# Pass ld options with Wl or Xlinker switches
-	TF_LDFLAGS		+=	$(call ld_option,-Xlinker --no-warn-rwx-segments)
-	TF_LDFLAGS		+=	-Wl,--fatal-warnings -O1
-	TF_LDFLAGS		+=	-Wl,--gc-sections
-
-	TF_LDFLAGS		+=	-Wl,-z,common-page-size=4096 #Configure page size constants
-	TF_LDFLAGS		+=	-Wl,-z,max-page-size=4096
-	TF_LDFLAGS		+=	-Wl,--build-id=none
-
-	ifeq ($(ENABLE_LTO),1)
-		ifeq (${ARCH},aarch64)
-			TF_LDFLAGS	+=	-flto -fuse-linker-plugin
-			TF_LDFLAGS      +=	-flto-partition=one
-		endif
-	endif #(ENABLE_LTO)
-
-# GCC automatically adds fix-cortex-a53-843419 flag when used to link
-# which breaks some builds, so disable if errata fix is not explicitly enabled
-	ifeq (${ARCH},aarch64)
-		ifneq (${ERRATA_A53_843419},1)
-			TF_LDFLAGS	+= 	-mno-fix-cortex-a53-843419
-		endif
-	endif
-	TF_LDFLAGS		+= 	-nostdlib
-	TF_LDFLAGS		+=	$(subst --,-Xlinker --,$(TF_LDFLAGS_$(ARCH)))
-
-# LD = gcc-ld (ld) or llvm-ld (ld.lld) or other
-else
-# With ld.bfd version 2.39 and newer new warnings are added. Skip those since we
-# are not loaded by a elf loader.
-	TF_LDFLAGS		+=	$(call ld_option, --no-warn-rwx-segments)
-	TF_LDFLAGS		+=	-O1
-	TF_LDFLAGS		+=	--gc-sections
-
-	TF_LDFLAGS		+=	-z common-page-size=4096 # Configure page size constants
-	TF_LDFLAGS		+=	-z max-page-size=4096
-	TF_LDFLAGS		+=	--build-id=none
-
-# ld.lld doesn't recognize the errata flags,
-# therefore don't add those in that case.
-# ld.lld reports section type mismatch warnings,
-# therefore don't add --fatal-warnings to it.
-	ifneq ($($(ARCH)-ld-id),llvm-lld)
-		TF_LDFLAGS	+=	$(TF_LDFLAGS_$(ARCH)) --fatal-warnings
-	endif
-
-endif #(LD = armlink)
 
 ################################################################################
 # Setup ARCH_MAJOR/MINOR before parsing arch_features.
@@ -490,6 +378,116 @@ endif #(SPD=none)
 # makefile may use all previous definitions in this file)
 ################################################################################
 include ${PLAT_MAKEFILE_FULL}
+
+################################################################################
+# Compiler and Linker Directives
+################################################################################
+ifeq (${ARM_ARCH_MAJOR},7)
+	target32-directive	= 	-target arm-none-eabi
+# Will set march-directive from platform configuration
+else
+	target32-directive	= 	-target armv8a-none-eabi
+endif #(ARM_ARCH_MAJOR)
+
+################################################################################
+# Get Architecture Feature Modifiers
+################################################################################
+arch-features		=	${ARM_ARCH_FEATURE}
+
+ifneq ($(filter %-clang,$($(ARCH)-cc-id)),)
+	ifeq ($($(ARCH)-cc-id),arm-clang)
+		TF_CFLAGS_aarch32	:=	-target arm-arm-none-eabi
+		TF_CFLAGS_aarch64	:=	-target aarch64-arm-none-eabi
+	else
+		TF_CFLAGS_aarch32	=	$(target32-directive)
+		TF_CFLAGS_aarch64	:=	-target aarch64-elf
+	endif
+
+else ifeq ($($(ARCH)-cc-id),gnu-gcc)
+	# Enable LTO only for aarch64
+	ifeq (${ARCH},aarch64)
+		LTO_CFLAGS	=	$(if $(filter-out 0,$(ENABLE_LTO)),-flto)
+	endif
+endif #(clang)
+
+CPPFLAGS		=	${DEFINES} ${INCLUDES} ${MBEDTLS_INC} -nostdinc	\
+				$(ERRORS) $(WARNINGS)
+ASFLAGS			+=	$(CPPFLAGS)                 			\
+				-ffreestanding -Wa,--fatal-warnings
+TF_CFLAGS		+=	$(CPPFLAGS) $(TF_CFLAGS_$(ARCH))		\
+				-ffunction-sections -fdata-sections		\
+				-ffreestanding -fno-common			\
+				-Os -std=gnu99
+
+ifeq (${SANITIZE_UB},on)
+	TF_CFLAGS	+=	-fsanitize=undefined -fno-sanitize-recover
+endif #(${SANITIZE_UB},on)
+
+ifeq (${SANITIZE_UB},trap)
+	TF_CFLAGS	+=	-fsanitize=undefined -fno-sanitize-recover	\
+				-fsanitize-undefined-trap-on-error
+endif #(${SANITIZE_UB},trap)
+
+GCC_V_OUTPUT		:=	$(if $($(ARCH)-cc),$(shell $($(ARCH)-cc) -v 2>&1))
+
+TF_LDFLAGS		+=	-z noexecstack
+
+# LD = armlink
+ifeq ($($(ARCH)-ld-id),arm-link)
+	TF_LDFLAGS		+=	--diag_error=warning --lto_level=O1
+	TF_LDFLAGS		+=	--remove --info=unused,unusedsymbols
+	TF_LDFLAGS		+=	$(TF_LDFLAGS_$(ARCH))
+
+# LD = gcc (used when GCC LTO is enabled)
+else ifeq ($($(ARCH)-ld-id),gnu-gcc)
+	# Pass ld options with Wl or Xlinker switches
+	TF_LDFLAGS		+=	$(call ld_option,-Xlinker --no-warn-rwx-segments)
+	TF_LDFLAGS		+=	-Wl,--fatal-warnings -O1
+	TF_LDFLAGS		+=	-Wl,--gc-sections
+
+	TF_LDFLAGS		+=	-Wl,-z,common-page-size=4096 #Configure page size constants
+	TF_LDFLAGS		+=	-Wl,-z,max-page-size=4096
+	TF_LDFLAGS		+=	-Wl,--build-id=none
+
+	ifeq ($(ENABLE_LTO),1)
+		ifeq (${ARCH},aarch64)
+			TF_LDFLAGS	+=	-flto -fuse-linker-plugin
+			TF_LDFLAGS      +=	-flto-partition=one
+		endif
+	endif #(ENABLE_LTO)
+
+# GCC automatically adds fix-cortex-a53-843419 flag when used to link
+# which breaks some builds, so disable if errata fix is not explicitly enabled
+	ifeq (${ARCH},aarch64)
+		ifneq (${ERRATA_A53_843419},1)
+			TF_LDFLAGS	+= 	-mno-fix-cortex-a53-843419
+		endif
+	endif
+	TF_LDFLAGS		+= 	-nostdlib
+	TF_LDFLAGS		+=	$(subst --,-Xlinker --,$(TF_LDFLAGS_$(ARCH)))
+
+# LD = gcc-ld (ld) or llvm-ld (ld.lld) or other
+else
+# With ld.bfd version 2.39 and newer new warnings are added. Skip those since we
+# are not loaded by a elf loader.
+	TF_LDFLAGS		+=	$(call ld_option, --no-warn-rwx-segments)
+	TF_LDFLAGS		+=	-O1
+	TF_LDFLAGS		+=	--gc-sections
+
+	TF_LDFLAGS		+=	-z common-page-size=4096 # Configure page size constants
+	TF_LDFLAGS		+=	-z max-page-size=4096
+	TF_LDFLAGS		+=	--build-id=none
+
+# ld.lld doesn't recognize the errata flags,
+# therefore don't add those in that case.
+# ld.lld reports section type mismatch warnings,
+# therefore don't add --fatal-warnings to it.
+	ifneq ($($(ARCH)-ld-id),llvm-lld)
+		TF_LDFLAGS	+=	$(TF_LDFLAGS_$(ARCH)) --fatal-warnings
+	endif
+
+endif #(LD = armlink)
+
 
 ################################################################################
 # Process BRANCH_PROTECTION value and set
