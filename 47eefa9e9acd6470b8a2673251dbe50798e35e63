@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450aa814_9dd13492",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-07T17:06:37Z",
+      "side": 1,
+      "message": "spaces instead of tabs to avoid compilation issues",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 956,
+        "endChar": 2
+      },
+      "revId": "47eefa9e9acd6470b8a2673251dbe50798e35e63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
