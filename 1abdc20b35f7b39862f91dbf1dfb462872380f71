@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf027489_450b0e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-07T19:16:19Z",
+      "side": 1,
+      "message": "All CI failures in here are due to mbedtls migration issues and not related to the patch\n\nThe build k3low-am62lx-default looks good so setting V+1 based on that from run -\nhttps://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3216/",
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
