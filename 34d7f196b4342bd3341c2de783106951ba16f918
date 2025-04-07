@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9140e80d_86d1c599",
+        "filename": "include/lib/libc/string_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-04-07T15:11:54Z",
+      "side": 1,
+      "message": "If it\u0027s the case that the only way these functions should now be callable is via the compiler, do we still need this header?",
+      "revId": "34d7f196b4342bd3341c2de783106951ba16f918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
