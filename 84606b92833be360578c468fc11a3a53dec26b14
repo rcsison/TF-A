@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf10918_1093563c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000874
+      },
+      "writtenOn": "2025-04-07T13:06:42Z",
+      "side": 1,
+      "message": "The CI failure wasn\u0027t triggered by this change.",
+      "revId": "84606b92833be360578c468fc11a3a53dec26b14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
