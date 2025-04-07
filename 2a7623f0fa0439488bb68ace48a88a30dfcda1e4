@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96365ecd_6c43a77e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-04-07T04:06:06Z",
+      "side": 1,
+      "message": "Do you verify the GIC function on `MT8188` ?",
+      "revId": "2a7623f0fa0439488bb68ace48a88a30dfcda1e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
