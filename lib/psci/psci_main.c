@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -64,7 +64,7 @@ int psci_cpu_suspend(unsigned int power_state,
 	plat_local_state_t cpu_pd_state;
 	unsigned int cpu_idx = plat_my_core_pos();
 #if PSCI_OS_INIT_MODE
-	plat_local_state_t prev[PLAT_MAX_PWR_LVL];
+	plat_local_state_t prev[PLAT_MAX_PWR_LVL] = { PSCI_LOCAL_STATE_RUN };
 #endif
 
 #if ERRATA_SME_POWER_DOWN
