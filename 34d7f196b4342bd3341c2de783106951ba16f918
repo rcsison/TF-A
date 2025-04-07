@@ -16,6 +16,24 @@
       "message": "If it\u0027s the case that the only way these functions should now be callable is via the compiler, do we still need this header?",
       "revId": "34d7f196b4342bd3341c2de783106951ba16f918",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab13c521_2fb769be",
+        "filename": "include/lib/libc/string_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-07T16:50:01Z",
+      "side": 1,
+      "message": "well I also don\u0027t think we need it, but I thought of keeping it for 2 reasons: a) with OVERRIDE_LIBC there will be more definitions of those functions so a header to catch typos seemed appropriate and b) I thought there was a misra rule saying all non-static functions should have a declaration. Maybe I\u0027m wrong on b) though.",
+      "parentUuid": "9140e80d_86d1c599",
+      "revId": "34d7f196b4342bd3341c2de783106951ba16f918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
