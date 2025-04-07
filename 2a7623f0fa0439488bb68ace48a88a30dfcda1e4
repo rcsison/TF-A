@@ -33,6 +33,42 @@
       "message": "BTW ./lib/pm/armv8_2/pwr_ctrl.c in PS6 is identical to ./lib/pm/armv9_0/pwr_ctrl.c . Please consider refactoring the driver.",
       "revId": "2a7623f0fa0439488bb68ace48a88a30dfcda1e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1b0a2b_7e1d451e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-04-07T05:45:04Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll ask owner to check it after this patch merge.",
+      "parentUuid": "7567fe90_5a5eff36",
+      "revId": "2a7623f0fa0439488bb68ace48a88a30dfcda1e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a951d2_17714a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-04-07T05:45:04Z",
+      "side": 1,
+      "message": "Not yet, I am verifying.",
+      "parentUuid": "96365ecd_6c43a77e",
+      "revId": "2a7623f0fa0439488bb68ace48a88a30dfcda1e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
