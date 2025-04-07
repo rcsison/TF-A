@@ -96,9 +96,10 @@
 /* Base MTK_platform compatible GIC memory map */
 #define BASE_GICD_BASE		(MT_GIC_BASE)
 #define MT_GIC_RDIST_BASE	(MT_GIC_BASE + 0x40000)
+#define SGI_MASK		0xffff
 #define DEV_IRQ_ID		580
 
-#define PLAT_MTK_G1S_IRQ_PROPS(grp) \
+#define PLATFORM_G1S_PROPS(grp) \
 	INTR_PROP_DESC(DEV_IRQ_ID, GIC_HIGHEST_SEC_PRIORITY, grp, \
 			GIC_INTR_CFG_LEVEL)
 
