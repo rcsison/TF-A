@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e48cf30_626e8d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-04-07T06:45:58Z",
+      "side": 1,
+      "message": "FYI this patch isn\u0027t necessary to enable Dependabot on the LTS branches - the main branch has exclusive control of Dependabot",
+      "revId": "f2586238df710874160fc13ee8bdee13400a1248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
