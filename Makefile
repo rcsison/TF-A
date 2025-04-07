@@ -402,13 +402,11 @@ ifneq ($(filter %-clang,$($(ARCH)-cc-id)),)
 		TF_CFLAGS_aarch32	=	$(target32-directive)
 		TF_CFLAGS_aarch64	:=	-target aarch64-elf
 	endif
+endif
 
-else ifeq ($($(ARCH)-cc-id),gnu-gcc)
-	# Enable LTO only for aarch64
-	ifeq (${ARCH},aarch64)
-		LTO_CFLAGS	=	$(if $(filter-out 0,$(ENABLE_LTO)),-flto)
-	endif
-endif #(clang)
+ifeq ($(ENABLE_LTO),1)
+	LTO_CFLAGS	+=	-flto
+endif
 
 CPPFLAGS		=	${DEFINES} ${INCLUDES} ${MBEDTLS_INC} -nostdinc	\
 				$(ERRORS) $(WARNINGS)
@@ -450,10 +448,8 @@ else ifeq ($($(ARCH)-ld-id),gnu-gcc)
 	TF_LDFLAGS		+=	-Wl,--build-id=none
 
 	ifeq ($(ENABLE_LTO),1)
-		ifeq (${ARCH},aarch64)
-			TF_LDFLAGS	+=	-flto -fuse-linker-plugin
-			TF_LDFLAGS      +=	-flto-partition=one
-		endif
+		TF_LDFLAGS	+=	-flto -fuse-linker-plugin
+		TF_LDFLAGS      +=	-flto-partition=one
 	endif #(ENABLE_LTO)
 
 # GCC automatically adds fix-cortex-a53-843419 flag when used to link
@@ -956,6 +952,9 @@ endif #(DECRYPTION_SUPPORT)
 
 # Ensure that no Aarch64-only features are enabled in Aarch32 build
 ifeq (${ARCH},aarch32)
+	ifeq (${ENABLE_LTO},1)
+		$(error "ENABLE_LTO cannot be used with ARCH=aarch32")
+	endif
 
 	# SME/SVE only supported on AArch64
 	ifneq (${ENABLE_SME_FOR_NS},0)
