@@ -105,6 +105,24 @@
       "parentUuid": "2ea43a54_8f90b465",
       "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d897621_60539b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-07T07:49:38Z",
+      "side": 1,
+      "message": "I\u0027m sorry but I cannot understand what circumstances you\u0027re referring to. Can I have some examples? Why do you say the compiler will change? What sorts of issues can result from this? Why can\u0027t we let the compiler optimise?\n\nThe whole purpose of this patch is to let the compiler do its thing but put constraints on it so that it doesn\u0027t do something silly like what (it seems to me) you\u0027re worried about (although, again, I\u0027d ask for an example, no idea what that might be). We rely on the precise sequencing of events in C all the time in tfa - examples are isb()s, memory reads in the GIC, registers reads/wrties in context management. Why is this one different?",
+      "parentUuid": "6d6acc19_0fa5bac7",
+      "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
