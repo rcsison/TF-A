@@ -16,6 +16,23 @@
       "message": "The newly added files will get covered once we merge - http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3212/\n\nSetting V+1 based on http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3212/",
       "revId": "04b60c1737bf6410a80e560c3216199870a5a8b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf47120_b73675ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000486
+      },
+      "writtenOn": "2025-04-07T13:17:53Z",
+      "side": 1,
+      "message": "Put the am62l_psci in the correct place in https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33626 patch rather than moving it again",
+      "revId": "04b60c1737bf6410a80e560c3216199870a5a8b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
