@@ -16,6 +16,23 @@
       "message": "Do you verify the GIC function on `MT8188` ?",
       "revId": "2a7623f0fa0439488bb68ace48a88a30dfcda1e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7567fe90_5a5eff36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-04-07T04:10:45Z",
+      "side": 1,
+      "message": "BTW ./lib/pm/armv8_2/pwr_ctrl.c in PS6 is identical to ./lib/pm/armv9_0/pwr_ctrl.c . Please consider refactoring the driver.",
+      "revId": "2a7623f0fa0439488bb68ace48a88a30dfcda1e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
