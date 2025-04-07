@@ -440,7 +440,7 @@ ifeq ($($(ARCH)-ld-id),arm-link)
 else ifeq ($($(ARCH)-ld-id),gnu-gcc)
 	# Pass ld options with Wl or Xlinker switches
 	TF_LDFLAGS		+=	$(call ld_option,-Xlinker --no-warn-rwx-segments)
-	TF_LDFLAGS		+=	-Wl,--fatal-warnings -O1
+	TF_LDFLAGS		+=	-Wl,--fatal-warnings
 	TF_LDFLAGS		+=	-Wl,--gc-sections
 
 	TF_LDFLAGS		+=	-Wl,-z,common-page-size=4096 #Configure page size constants
@@ -448,7 +448,7 @@ else ifeq ($($(ARCH)-ld-id),gnu-gcc)
 	TF_LDFLAGS		+=	-Wl,--build-id=none
 
 	ifeq ($(ENABLE_LTO),1)
-		TF_LDFLAGS	+=	-flto -fuse-linker-plugin
+		TF_LDFLAGS	+=	-fuse-linker-plugin
 		TF_LDFLAGS      +=	-flto-partition=one
 	endif #(ENABLE_LTO)
 
