@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8078c19_3572fa35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-04-08T10:40:32Z",
+      "side": 1,
+      "message": "Discussed offline - will instead apply `__init` to relevant entrypoint functions which can be reclaimed",
+      "revId": "2efb7c7a4eb542160ff9f3ecce02e65d9fd73cae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
