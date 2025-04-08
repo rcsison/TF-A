@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56b1754_ad82008e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-08T07:50:26Z",
+      "side": 1,
+      "message": "hmm, the octal thing is a good point, but the comment is not redundant, merely misadvised. The problem is that to keep a standard errata workaround function name, the template is `erratum_{cpu_name}_{id}_wa`, where id is either the erratum number or the CVE number without the year (so 3639 in CVE 2018-3639). That presents a possible (though unlikely) clash - what happens when erratum 1234567 and CVE_2025_1234567 exist on the same cpu? I don\u0027t think it would build. So, since these names get propagated through macros, the suggestion is to prefix one of them with 0 which will make the resulting names different, but not the underlying number. Eventually it must be made into a number which is where your point about octal kicks in. So I think this either needs to be highlighted in the comment or the usage of the id in add_erratum_entry be hardened against that (although not sure how), but the comment should be kept.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "8baa787b28c668d8142c5680a2c185f99f3920bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b0347a_4fc36921",
+        "filename": "lib/cpus/errata_report.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-08T07:50:26Z",
+      "side": 1,
+      "message": "could you give some rationale for why this is needed (in the commit message preferably). My only idea is to keep errata and CVEs of the same width, so why not state the width in ERRATUM_FORMAT too so this can be a bit more apparent?",
+      "range": {
+        "startLine": 34,
+        "startChar": 55,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "8baa787b28c668d8142c5680a2c185f99f3920bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
