@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb935b6d_b002bfad",
+        "filename": "lib/libc/memcpy_s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-04-08T09:18:33Z",
+      "side": 0,
+      "message": "Just curious, was this actually affected by a bug?\nIt seemed to assume ssize is expressed in 4 bytes words?\nAnd perhaps dst and src are 4 bytes aligned?",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "10639cc9af39135ce435213158070ff54779cd31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
