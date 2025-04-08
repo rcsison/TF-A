@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fc965a_46a3149b",
+        "filename": "plat/arm/board/fvp/sp_min/fvp_sp_min_setup.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-08T15:37:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6bd8cc1_9a287b1a",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "2ccaf5519ad99861b5c78e5f0db5e4fd3e01668c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abb304bd_9f8d0f4a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-08T13:58:49Z",
       "side": 1,
       "message": "should we assert ep !\u003d NULL before we use it here?",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "2ccaf5519ad99861b5c78e5f0db5e4fd3e01668c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047b38ae_38015a12",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-08T15:37:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb304bd_9f8d0f4a",
       "range": {
         "startLine": 103,
         "startChar": 2,
