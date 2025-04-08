@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49946a9c_5a9e64ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-08T18:01:39Z",
+      "side": 1,
+      "message": "Build failure unrelated.\nIts already being fixed here:\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/37022\n\nManually adding +1",
+      "revId": "dd566a9e565842eb97b6e14da63ba01d13d061ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
