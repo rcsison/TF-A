@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9c10ca_70e0907e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000874
+      },
+      "writtenOn": "2025-04-08T19:29:29Z",
+      "side": 1,
+      "message": "Thanks for the hints, I fixed it with the new patchset.",
+      "revId": "84606b92833be360578c468fc11a3a53dec26b14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f3075cf_ba91b874",
@@ -35,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa5a60a_d2321191",
+        "filename": "fdts/stm32mp157c-lxa-tac.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000874
+      },
+      "writtenOn": "2025-04-08T19:29:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2f3075cf_ba91b874",
+      "revId": "84606b92833be360578c468fc11a3a53dec26b14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bac7f9d_9acc5074",
@@ -48,6 +83,24 @@
       "writtenOn": "2025-04-08T09:19:27Z",
       "side": 1,
       "message": "Be carefull, since the merge of this series (https://review.trustedfirmware.org/q/topic:%22st_clk_update%22), the RCC bindings have changed and this property is no more used in the driver. So you\u0027ll have to copy paste the st,clksrc property from stm32mp15xx-osd32.dtsi file, and modify the clocks you need to update.\n\nThe PLL configs have also changed. See what has been done in stm32mp15xx-osd32.dtsi.",
+      "revId": "84606b92833be360578c468fc11a3a53dec26b14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1eacfdb_a9f70273",
+        "filename": "fdts/stm32mp157c-lxa-tac.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000874
+      },
+      "writtenOn": "2025-04-08T19:29:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5bac7f9d_9acc5074",
       "revId": "84606b92833be360578c468fc11a3a53dec26b14",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
