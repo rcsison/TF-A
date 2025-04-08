@@ -930,7 +930,7 @@ static uintptr_t sip_smc_handler_v3(uint32_t smc_fid,
 	case ALTERA_SIP_SMC_ASYNC_RESP_POLL:
 	{
 		uint32_t ret_args[8] = {0};
-		uint32_t ret_args_len;
+		uint32_t ret_args_len = 0;
 
 		status = mailbox_response_poll_v3(GET_CLIENT_ID(x1),
 						  GET_JOB_ID(x1),
@@ -1653,7 +1653,7 @@ uintptr_t sip_smc_handler_v1(uint32_t smc_fid,
 	uint32_t seu_respbuf[3];
 	int status = INTEL_SIP_SMC_STATUS_OK;
 	int mbox_status;
-	unsigned int len_in_resp;
+	unsigned int len_in_resp = 0;
 	u_register_t x5, x6, x7;
 
 	switch (smc_fid) {
