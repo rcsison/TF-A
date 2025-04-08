@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d361a817_a9f1ef9d",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-08T09:48:14Z",
+      "side": 1,
+      "message": "I was trying to follow MISRA C 15.5 .. MISRA.RETURN.NOT_LAST\nHowever I later realised it\u0027s an acceptable deviation in this codebase.\nI can make it return from here if you\u0027d prefer it",
+      "parentUuid": "1ebb8d0e_214e9b4c",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b292607_c5e03796",
         "filename": "plat/ti/k3low/common/am62l_psci.c",
         "patchSetId": 34
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-07T19:43:03Z",
       "side": 1,
       "message": "Oops sorry missed this as per https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html\n\nIts marked as `required` to follow so can we please explore what would be safe options?\n\nCame across this example not sure of its usefullness in thsi context\n\n```\nvoid foo(int32_t x);\n    typedef void (*fp)(int16_t x);\n    void bar(void) {\n        fp fp1 \u003d (fp)\u0026foo; // Violation: Conversion from function pointer to another function pointer with incompatible arguments\n    }\n```\n\n```\n    void foo(int32_t x);\n    typedef void (*fp)(int32_t x);\n    void bar(void) {\n        fp fp1 \u003d \u0026foo; // Correct: Function pointer assigned to a function\n    }\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e69dea_6db1608d",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-08T09:48:14Z",
+      "side": 1,
+      "message": "Govind,\nThe problem is that we have to extract the integer value of the func pointer.\nThis will always be a u64_t type but MISRA will never let us make that assumption.\nThis is where we fundamentally deviate. I am not sure how the above code examples can help us here.\nI tried `((void(*)(void))am62l_sec_entrypoint_glob)();` similar to amlogic `((void(*)(void))gxl_sec_entrypoint)();` however in my local MISRA checker it still complains about 11.1 violation. Is the :file:`plat/amlogic/gxl/gxl_pm.c` part of misra c checks? If that is acceptable then we can still get around it somehow.\nHowever the part where we need to extract the location of this jump function and store it in `am62l_sec_entrypoint` we still need to convert a func ptr to integer value which is again going to be against 11.1\n\nThe way I see it is there\u0027s 2 ways to go ahead:\n1. Create a deviation for 11.1 if amlogic platforms gxl_pm.c is also showing 11.1 violation but with just cause.\n2. I modify the core code from where the sec_entrypoint originates and align it to 16 bytes either in the assembly.\n\n```\ndiff --git a/bl31/aarch64/bl31_entrypoint.S b/bl31/aarch64/bl31_entrypoint.S\nindex dfb14e924e1c..bdee19650cc6 100644\n--- a/bl31/aarch64/bl31_entrypoint.S\n+++ b/bl31/aarch64/bl31_entrypoint.S\n@@ -122,6 +122,8 @@ endfunc bl31_entrypoint\n         * warmboot entrypoint\n         * --------------------------------------------------------------------\n         */\n+\n+.align 16\n func bl31_warm_entrypoint\n #if ENABLE_RUNTIME_INSTRUMENTATION\n\n```",
+      "parentUuid": "9b292607_c5e03796",
       "range": {
         "startLine": 120,
         "startChar": 0,
