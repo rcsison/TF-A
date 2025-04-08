@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9babd741_5abe13e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-04-08T15:16:29Z",
+      "side": 1,
+      "message": "Running an L2 - looks like the L1 job doesn\u0027t include any build with MbedTLS",
+      "revId": "dbd5a332b062901b6a228eb38697221e76607638",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
