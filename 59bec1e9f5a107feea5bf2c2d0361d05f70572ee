@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f854f44c_4166d8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-08T09:21:51Z",
+      "side": 1,
+      "message": "sure. Examples were built in release with ENABLE_LTO\u003d1 and BRANCH_PROTECTION\u003d1 for best results in both cases. Before the patch:\nbl31_warm_entrypoint:\n```\nbl      pauth_init_enable_el3\n```\npauth_init_enable_el3:\n```\n 400bc78:       d50324df        bti     jc\n 400bc7c:       a9bf7bfd        stp     x29, x30, [sp, #-16]!\n 400bc80:       97fffa4f        bl      400a5bc \u003cplat_init_apkey\u003e\n 400bc84:       d5182100        msr     apiakeylo_el1, x0\n 400bc88:       d5182121        msr     apiakeyhi_el1, x1\n 400bc8c:       d53e1000        mrs     x0, sctlr_el3\n 400bc90:       b2610000        orr     x0, x0, #0x80000000\n 400bc94:       925bf800        and     x0, x0, #0xffffffefffffffff\n 400bc98:       d51e1000        msr     sctlr_el3, x0\n 400bc9c:       d5033fdf        isb\n 400bca0:       a8c17bfd        ldp     x29, x30, [sp], #16\n 400bca4:       d65f03c0        ret                \n```\nplat_init_apkey:\n```\n 400a5bc:       d503233f        paciasp\n 400a5c0:       a9bf7bfd        stp     x29, x30, [sp, #-16]!\n 400a5c4:       d50320ff        xpaclri\n 400a5c8:       910003fd        mov     x29, sp\n 400a5cc:       d53be022        mrs     x2, cntpct_el0\n 400a5d0:       ca0203c1        eor     x1, x30, x2\n 400a5d4:       ca0203a2        eor     x2, x29, x2\n 400a5d8:       ca1e3440        eor     x0, x2, x30, lsl #13\n 400a5dc:       ca1d3c21        eor     x1, x1, x29, lsl #15\n 400a5e0:       a8c17bfd        ldp     x29, x30, [sp], #16\n 400a5e4:       d65f0bff        retaa\n```\n\nI ran this on a cycle-accurate emulator on a Gelas core. The branch in the entrypoint missed, the branch to plat_init_apkey() also missed.\n\nWith my patch:\nbl31_warm_entrypoint:\n```\nbl      pauth_init_enable_el3\n```\npauth_init_enable_el3:\n```\n 400a34c:       a9bf7bfd        stp     x29, x30, [sp, #-16]!\n 400a350:       d50320ff        xpaclri\n 400a354:       910003fd        mov     x29, sp\n 400a358:       d53be021        mrs     x1, cntpct_el0\n 400a35c:       ca0103c0        eor     x0, x30, x1\n 400a360:       ca0103a1        eor     x1, x29, x1\n 400a364:       ca1d3c00        eor     x0, x0, x29, lsl #15\n 400a368:       ca1e343e        eor     x30, x1, x30, lsl #13\n 400a36c:       d518211e        msr     apiakeylo_el1, x30\n 400a370:       d5182120        msr     apiakeyhi_el1, x0\n 400a374:       d53ed041        mrs     x1, tpidr_el3\n 400a378:       f900143e        str     x30, [x1, #40]\n 400a37c:       d53ed041        mrs     x1, tpidr_el3\n 400a380:       f9001820        str     x0, [x1, #48]\n 400a384:       d53e1000        mrs     x0, sctlr_el3\n 400a388:       b2610000        orr     x0, x0, #0x80000000\n 400a38c:       d51e1000        msr     sctlr_el3, x0\n 400a390:       d5033fdf        isb\n 400a394:       a8c17bfd        ldp     x29, x30, [sp], #16\n 400a398:       d65f03c0        ret\n```\n\nNote the lack of a second branch.\n\nAs I said in another comment, I\u0027m looking whether this can be called from C directly. That removes the branch in the entrypoint also.",
+      "parentUuid": "53c14423_b6c6eac0",
+      "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e14dd4c_320a7f92",
         "filename": "include/lib/extensions/pauth.h",
         "patchSetId": 2
