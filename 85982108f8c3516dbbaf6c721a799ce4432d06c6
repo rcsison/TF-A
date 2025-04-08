@@ -118,6 +118,30 @@
       },
       "revId": "85982108f8c3516dbbaf6c721a799ce4432d06c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df63b55d_95a0e19b",
+        "filename": "plat/arm/board/fvp/sp_min/fvp_sp_min_setup.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-08T13:30:43Z",
+      "side": 1,
+      "message": "As discussed offline, validating the `arg2` parameter is an implementation-defined (IMPDEF) decision. While U-Boot performs sanity checks on this variable, the same is not necessarily enforced in TF-A. The receiver may choose to rely on the value of arg2—for instance, treating a value of 0 as indicating the absence of a device tree, and any non-zero value as a pointer that should be validated before use.",
+      "parentUuid": "ecc1b632_3dffe88a",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "85982108f8c3516dbbaf6c721a799ce4432d06c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
