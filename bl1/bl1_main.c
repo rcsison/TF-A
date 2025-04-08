@@ -116,6 +116,9 @@ void bl1_main(void)
 	/* Initialize the measured boot */
 	bl1_plat_mboot_init();
 
+	/* Initialize system counter frequency */
+	write_cntfrq_el0(plat_get_syscnt_freq2());
+
 	/* Perform platform setup in BL1. */
 	bl1_platform_setup();
 
