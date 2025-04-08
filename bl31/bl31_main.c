@@ -102,6 +102,9 @@ void bl31_setup(u_register_t arg0, u_register_t arg1, u_register_t arg2,
 	/* Perform early platform-specific setup */
 	bl31_early_platform_setup2(arg0, arg1, arg2, arg3);
 
+	/* Initialize system counter frequency */
+	write_cntfrq_el0(plat_get_syscnt_freq2());
+
 	/* Perform late platform-specific setup */
 	bl31_plat_arch_setup();
 
