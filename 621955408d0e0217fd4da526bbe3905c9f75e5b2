@@ -46,6 +46,30 @@
       },
       "revId": "621955408d0e0217fd4da526bbe3905c9f75e5b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900a5cff_7de8b127",
+        "filename": "plat/arm/board/fvp/sp_min/fvp_sp_min_setup.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-08T13:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5dc6d21_a187faf6",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "621955408d0e0217fd4da526bbe3905c9f75e5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
