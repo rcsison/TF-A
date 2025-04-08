@@ -89,6 +89,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a40888_d1f1e29e",
+        "filename": "include/lib/el3_runtime/context_el1.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-08T13:58:00Z",
+      "side": 1,
+      "message": "Dropped all the context bits now, that simplifies it quite significantly.",
+      "parentUuid": "877321ea_29dfcc93",
+      "revId": "dcd2dc19eb5ef55aa0f3b1f8fe0f61d90559f307",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6782b997_9de628a8",
@@ -150,6 +168,30 @@
       "side": 1,
       "message": "\u003e MDCR_EL3.EnPM2 is marked as \"RES0 otherwise\", so can we enable that unconditionally?\n\nThere is precedent for doing it unconditionally, especially in the pmuv3 code - MCCD/SCCD for example. So IMO yes.",
       "parentUuid": "e04e3480_f3276a69",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 0
+      },
+      "revId": "dcd2dc19eb5ef55aa0f3b1f8fe0f61d90559f307",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d183e0b4_1499f472",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-08T13:58:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31b70ace_8a451ea8",
       "range": {
         "startLine": 587,
         "startChar": 0,
