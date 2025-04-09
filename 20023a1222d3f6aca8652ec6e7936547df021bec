@@ -33,6 +33,115 @@
       "message": "There are Misra errors reported. Will this be considered and fixed ?\nIf you believe errors are not related here, kindly acknowledge.",
       "revId": "20023a1222d3f6aca8652ec6e7936547df021bec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d9be50a_9838d637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T22:07:41Z",
+      "side": 1,
+      "message": "Some nit comments with respect to naming. \nAlso I see some MISRA erros, which might need a fix as well. If not close them up.\nKindly take a look.",
+      "revId": "20023a1222d3f6aca8652ec6e7936547df021bec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537ba30d_9199cc00",
+        "filename": "services/std_svc/sdei/sdei_event.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T22:07:41Z",
+      "side": 1,
+      "message": "limit to 80 chars per line.\nAlso please rephrase the comment for better reading. \n``\n Retrieve the SDEI entry for the given mapping and target PE.\n on success : Returns a pointer to the SDEI entry\n On error, returns NULL\n``",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "20023a1222d3f6aca8652ec6e7936547df021bec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a41ab0_29c38807",
+        "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T22:07:41Z",
+      "side": 1,
+      "message": "nit: naming could be as #define sdei_get_target_pe_state(_pe) ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "20023a1222d3f6aca8652ec6e7936547df021bec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827464c9_50af3c23",
+        "filename": "services/std_svc/sdei/sdei_intr_mgmt.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T22:07:41Z",
+      "side": 1,
+      "message": "sdei_is_target_pe_masked ?",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "20023a1222d3f6aca8652ec6e7936547df021bec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2e06a3_82ccb2f4",
+        "filename": "services/std_svc/sdei/sdei_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T22:07:41Z",
+      "side": 1,
+      "message": "nit:\nnaming of this func is bit confusing. Could be written as:\n```\nsdei_is_target_pe_masked(target_pe)\n```",
+      "range": {
+        "startLine": 934,
+        "startChar": 5,
+        "endLine": 934,
+        "endChar": 32
+      },
+      "revId": "20023a1222d3f6aca8652ec6e7936547df021bec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
