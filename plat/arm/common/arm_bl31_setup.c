@@ -108,6 +108,29 @@ IMPORT_SYM(unsigned long, __STACKS_END__, BL_STACKS_END_UNALIGNED);
 					MT_MEMORY | MT_RW | EL3_PAS)
 
 #endif
+
+#if TRANSFER_LIST && !RESET_TO_BL31 && MEASURED_BOOT
+/*******************************************************************************
+ * add tpm event log into ns transfer list.
+ ******************************************************************************/
+static void ns_tl_add_tpm_evtlog(void)
+{
+	struct transfer_list_entry *te;
+	struct transfer_list_entry *ns_te;
+
+	te = transfer_list_find(secure_tl, TL_TAG_TPM_EVLOG);
+	if (te == NULL) {
+		return;
+	}
+
+	ns_te = transfer_list_add(ns_tl, TL_TAG_TPM_EVLOG, te->data_size,
+			transfer_list_entry_data(te));
+	assert(ns_te != NULL);
+
+	return ;
+}
+#endif
+
 /*******************************************************************************
  * Return a pointer to the 'entry_point_info' structure of the next image for the
  * security state specified. BL33 corresponds to the non-secure image type
@@ -121,6 +144,9 @@ struct entry_point_info *bl31_plat_get_next_image_ep_info(uint32_t type)
 	assert(sec_state_is_valid(type));
 	if (type == NON_SECURE) {
 #if TRANSFER_LIST && !RESET_TO_BL31
+#if MEASURED_BOOT
+		ns_tl_add_tpm_evtlog();
+#endif
 		next_image_info = transfer_list_set_handoff_args(
 			ns_tl, &bl33_image_ep_info);
 #else
