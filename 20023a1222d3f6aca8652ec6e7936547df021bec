@@ -16,6 +16,23 @@
       "message": "The CI failures have nothing to do with the changes submitted here,",
       "revId": "20023a1222d3f6aca8652ec6e7936547df021bec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f478438a_2bf55c94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T14:58:30Z",
+      "side": 1,
+      "message": "There are Misra errors reported. Will this be considered and fixed ?\nIf you believe errors are not related here, kindly acknowledge.",
+      "revId": "20023a1222d3f6aca8652ec6e7936547df021bec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
