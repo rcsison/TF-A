@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69ae03e7_4a2c52c8",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-04-09T14:45:50Z",
+      "side": 1,
+      "message": "Ah, okay, I see. I don\u0027t see an easy workaround without reworking the PSCI interface, then - there\u0027s inevitably going to be a conversion error *somewhere*.",
+      "parentUuid": "cbea9625_77be97e5",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "323d1dfe_85618f3d",
         "filename": "plat/ti/k3low/common/am62l_psci.c",
         "patchSetId": 34
