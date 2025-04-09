@@ -22,6 +22,30 @@
       },
       "revId": "cb8536c8848dff2924ee3fe426d136521c262926",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54581e03_bf676bc5",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 2614,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T15:06:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "08cc7927_5c083e8e",
+      "range": {
+        "startLine": 2614,
+        "startChar": 8,
+        "endLine": 2614,
+        "endChar": 9
+      },
+      "revId": "cb8536c8848dff2924ee3fe426d136521c262926",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
