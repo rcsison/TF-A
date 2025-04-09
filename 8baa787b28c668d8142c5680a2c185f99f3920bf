@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30a9aeb_2dd802e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-04-09T21:31:35Z",
+      "side": 1,
+      "message": "I\u0027m a little bit confused...the comment about the clash is still there, but without the sentence about the prepended zero. I can update the comment to expand on reasoning?",
+      "parentUuid": "9e2b8ae1_df26e9dc",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "8baa787b28c668d8142c5680a2c185f99f3920bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "41ce207a_56de3fd7",
