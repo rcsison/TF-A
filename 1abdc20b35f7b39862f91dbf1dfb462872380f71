@@ -174,6 +174,30 @@
       },
       "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93242ce6_86611fbc",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-09T09:15:11Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33626/comments/6bf138c9_ec2fb8f1\nsec_entrpoint is not guaranteed to be 16B aligned. that\u0027s the whole reason ;)",
+      "parentUuid": "323d1dfe_85618f3d",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 65
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
