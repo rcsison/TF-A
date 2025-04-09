@@ -39,6 +39,30 @@
       },
       "revId": "2b092076cb7364291cc5c161d46d7e84e3bb0756",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e875f2e6_643c3f52",
+        "filename": "include/lib/libc/cdefs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-09T09:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f8ee55_b346ad87",
+      "range": {
+        "startLine": 19,
+        "startChar": 34,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "2b092076cb7364291cc5c161d46d7e84e3bb0756",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
