@@ -140,6 +140,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9292d58_dc601cc5",
+        "filename": "services/std_svc/rmmd/trp/trp_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-09T03:50:46Z",
+      "side": 1,
+      "message": "*remove the check for error",
+      "parentUuid": "cb22521b_39214fb5",
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dd2b7ee_38bc2da2",
         "filename": "services/std_svc/rmmd/trp/trp_main.c",
         "patchSetId": 3
