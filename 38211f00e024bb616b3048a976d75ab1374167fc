@@ -22,6 +22,30 @@
       },
       "revId": "38211f00e024bb616b3048a976d75ab1374167fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7302786a_ba055ed9",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T23:35:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5602a3ca_d86c1f4d",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 12
+      },
+      "revId": "38211f00e024bb616b3048a976d75ab1374167fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
