@@ -33,6 +33,24 @@
       "message": "Patch looks good. I only have one nitpick: could you retain the original name for this? i.e. fvp_gicv3_make_rdistrif_rw\nThis way, its simpler to understand. If not , its not intuitive to see two flavors of pcpu_init() here.",
       "revId": "b233e6de6b229f12041ea78816e6d34ed2afe46e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b12d625_85dc9d8e",
+        "filename": "plat/arm/board/fvp/fvp_pm.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-09T07:53:45Z",
+      "side": 1,
+      "message": "I was really hoping not to do that to make it GIC agnostic. I could keep the name as a static and have it be called in fvp_pcpu_init() as a compromise?",
+      "parentUuid": "0acb8a12_53fc9d50",
+      "revId": "b233e6de6b229f12041ea78816e6d34ed2afe46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
