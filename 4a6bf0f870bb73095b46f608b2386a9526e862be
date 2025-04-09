@@ -16,6 +16,23 @@
       "message": "@renesas could you have a look?",
       "revId": "4a6bf0f870bb73095b46f608b2386a9526e862be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7850c687_63ae2707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-09T09:45:09Z",
+      "side": 1,
+      "message": "only failure in TC, so not related",
+      "revId": "4a6bf0f870bb73095b46f608b2386a9526e862be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
