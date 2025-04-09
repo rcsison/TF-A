@@ -33,6 +33,24 @@
       "message": "Quick Question will this cause any problem when built with older tool-chain? I believe this change is indeed backward compatible with older tool-chain?",
       "revId": "dd566a9e565842eb97b6e14da63ba01d13d061ec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9eed89_d754f674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T16:59:49Z",
+      "side": 1,
+      "message": "Its backward compatible.\nThe CI on this patch ran with 13.3 its still fine.\nThis is essential from 14.2. which is yet to deployed in docker. \nhttps://review.trustedfirmware.org/c/ci/dockerfiles/+/36935\n\nThis patch could be merged either today or when we merge Docker change. \nBoth way we are safe.",
+      "parentUuid": "d0bd2d82_45b59416",
+      "revId": "dd566a9e565842eb97b6e14da63ba01d13d061ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
