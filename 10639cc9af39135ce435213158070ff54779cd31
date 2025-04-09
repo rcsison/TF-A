@@ -22,6 +22,30 @@
       },
       "revId": "10639cc9af39135ce435213158070ff54779cd31",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f07067_a95de235",
+        "filename": "lib/libc/memcpy_s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-09T07:48:07Z",
+      "side": 0,
+      "message": "While every user of memcpy_s seems to be 4 byte aligned, I don\u0027t see anything mandating it to be so. The way I understand it, memcpy_s() is a wrapper of memcpy() that does a bunch of bounds checks. memcpy() doesn\u0027t have a 4-byte alignment requirement, so I don\u0027t see why this one should.\n\nI also think this is an improvement. This should call memcpy() (through the builtin that this patch aliases it to) so that it can also benefit from any optimisations the compiler can do (like MOPS). And if the 4 byte alignment thing is useful, then we should have a 4-byte aligned memcpy to begin with.",
+      "parentUuid": "eb935b6d_b002bfad",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "10639cc9af39135ce435213158070ff54779cd31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
