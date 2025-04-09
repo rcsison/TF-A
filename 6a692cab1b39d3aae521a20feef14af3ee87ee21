@@ -80,6 +80,30 @@
       },
       "revId": "6a692cab1b39d3aae521a20feef14af3ee87ee21",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67af9c06_11870c7a",
+        "filename": "docs/getting_started/prerequisites.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T14:31:02Z",
+      "side": 1,
+      "message": "Discussed offline and agreed.",
+      "parentUuid": "6815f32e_70629137",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "6a692cab1b39d3aae521a20feef14af3ee87ee21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
