@@ -82,6 +82,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01da2bcf_2277bd66",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-09T15:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d361a817_a9f1ef9d",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b292607_c5e03796",
@@ -225,6 +249,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be5fb9c_930ff8e1",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-09T15:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ae03e7_4a2c52c8",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "323d1dfe_85618f3d",
@@ -286,6 +334,30 @@
       "side": 1,
       "message": "Hi All,\n\nI don\u0027t see a resolution apart from using assembly path that I discussed with Dhruva, I am going a ahead with this patch series, I am assuming Dhruva will explore paths to ensure the platform gets a misra compliance. From TF-A project we tend to ensure as much misra compliance as possible. since this is platform specific code I will leave the ownership to contributors/owners to get rid of this deviation in future.",
       "parentUuid": "93242ce6_86611fbc",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 65
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0bcbd4_ac746c15",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-09T15:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef105c4_74c6a99d",
       "range": {
         "startLine": 136,
         "startChar": 1,
