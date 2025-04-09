@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46ddb5d_d82d0203",
+        "filename": "lib/psci/psci_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-09T13:52:39Z",
+      "side": 1,
+      "message": "I think MISRA might complain again even though C automatically initialise the individual elemnets of array to 0.\n\nLets wait for the MISRA REPORT.\n\nBest option would beto be explicit here:\n```\nplat_local_state_t prev[PLAT_MAX_PWR_LVL]\u003d{PSCI_LOCAL_STATE_RUN, PSCI_LOCAL_STATE_RUN};\n\nor \nplat_local_state_t prev[PLAT_MAX_PWR_LVL]\u003d{0,0};\n\n```",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 48
+      },
+      "revId": "d0188902b59b349c77776a43b80bea358177dfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
