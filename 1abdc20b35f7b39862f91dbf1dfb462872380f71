@@ -151,6 +151,29 @@
       },
       "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323d1dfe_85618f3d",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-09T08:27:39Z",
+      "side": 1,
+      "message": "why jump through all of these hoops just to call the sec_entrypoint unmodified? Why not pass sec_entrypoint to ti_sci_proc_set_boot_cfg()?",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 65
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
