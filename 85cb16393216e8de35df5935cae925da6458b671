@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fc179c_5a1b1827",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001365
+      },
+      "writtenOn": "2025-04-09T11:22:37Z",
+      "side": 1,
+      "message": "Not strictly related to the code here but I failed to find a definition for the \"dir\" parameter. Does \"true\" denote TX or RX?",
+      "revId": "85cb16393216e8de35df5935cae925da6458b671",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
