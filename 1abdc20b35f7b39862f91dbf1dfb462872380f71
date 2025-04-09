@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbea9625_77be97e5",
+        "filename": "plat/ti/k3low/common/am62l_psci.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-04-09T12:30:40Z",
+      "side": 1,
+      "message": "Thanks Chris for the suggestion.\nThis works in this case, but the other place for this deviation is `am62l_sec_entrypoint \u003d (uint64_t)(void *)\u0026jump_to_atf_func;`\nThis is the place where we need to actually extract the integer value of the memory location of the func ptr.\nI don\u0027t think 11.1 will allow that.\nUnless there\u0027s another idea that we could use there.",
+      "parentUuid": "23163cc2_0b6b7602",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "1abdc20b35f7b39862f91dbf1dfb462872380f71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "323d1dfe_85618f3d",
         "filename": "plat/ti/k3low/common/am62l_psci.c",
         "patchSetId": 34
