@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88e6d63_30c83703",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-09T07:42:13Z",
+      "side": 1,
+      "message": "check_smccc_arch_wa3_applies() will unconditionally return affected for the a72, a73, and a75 (through the extra3 functions). I feel confident in saying that this CVE is guaranteed to be limited to these cpus - they are old and presumably whatever was wrong has been fixed.\n\nSo my first question is, why not get rid of the check_smccc_arch_wa3_applies() entry (and extra 2 with it) and replace it with a new function that just returns true if it\u0027s running on these cores? That wouldn\u0027t be a long or a complex function.\n\nA little bit of a deeper inspection suggests that this is to do with CVE-2022-23960 for which we have a checker function. What requires the deviation from the standard?\n\nI would apply similar reasoning to extra1.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "4f9c2b6e92f64aaa7c6aee2b614c6771383efc5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c0e747_4bf8c80f",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-09T07:42:13Z",
+      "side": 1,
+      "message": "are you sure the needs for the errata ABI and these SMCCCs are identical? For a start, I don\u0027t think this bit of code cares about the non arm interconnect. Then it also doesn\u0027t care about the split workarounds. Perhaps making the search a common function and using it in both places is a bit more appropriate.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "revId": "4f9c2b6e92f64aaa7c6aee2b614c6771383efc5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
