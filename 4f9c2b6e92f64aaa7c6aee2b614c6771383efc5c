@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5769655_e78bc429",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-04-09T15:31:19Z",
+      "side": 1,
+      "message": "The issue with 2022-23960 is related to Spectre BHB and the workaround for CVE-2022-23960 differs between older cores like A72/A73/A75/A57 and the newer cores like N2,X4.. because newer features were introduced that changed how the workaround is implemented and which is why we need an smc workaround for those older cores.\n\nThe check function for wa_3 is a bit more trickier where there are certain revisions of one cpu where we make decision to APPLIES or NOT_APPLIES based on it\u0027s support of FEAT_CSV2 like in cortex_a72.S so I feel like if we do need a C function that checks for presence of certain cores, we also need this csv2 check for A72 specifically(and not for A73/A75/A57). So the implementation can\u0027t be a generic function like running_on_cpu() but it should also have this check within it. I could implement it but it might not look very clean.",
+      "parentUuid": "b88e6d63_30c83703",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "4f9c2b6e92f64aaa7c6aee2b614c6771383efc5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64c0e747_4bf8c80f",
         "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-09T07:42:13Z",
       "side": 1,
       "message": "are you sure the needs for the errata ABI and these SMCCCs are identical? For a start, I don\u0027t think this bit of code cares about the non arm interconnect. Then it also doesn\u0027t care about the split workarounds. Perhaps making the search a common function and using it in both places is a bit more appropriate.",
+      "range": {
+        "startLine": 91,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "revId": "4f9c2b6e92f64aaa7c6aee2b614c6771383efc5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ff92cf_0abab8bc",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-04-09T15:31:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "64c0e747_4bf8c80f",
       "range": {
         "startLine": 91,
         "startChar": 7,
