@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada037d2_f9bb1805",
+        "filename": "plat/arm/board/fvp/trp/test_ide_km_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T06:35:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "09bab2db_43bc7591",
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31d6bb81_cd69bded",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-09T03:49:58Z",
       "side": 1,
       "message": "These change and below lines can be part of previous patch.",
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6c70cb_c9e6844a",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T06:35:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31d6bb81_cd69bded",
       "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -58,6 +94,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a054dfe4_6ad1af11",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T06:35:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5b20107_86b9f457",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaa422d4_e01d22ee",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-04-09T03:49:58Z",
       "side": 1,
       "message": "This is not randon and not really needed since you are providing dummy values anyway. Can just set dummy values directly.",
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a809728b_4d37c1be",
+        "filename": "services/std_svc/rmmd/trp/trp_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T06:35:10Z",
+      "side": 1,
+      "message": "Acknowledged, \nI tried using rand, that did not work, it kept throwing implicit function error even though I added stdlib.\nSo, then I tried reading LR, SP to generate some random value and that did not work either. So, as a last resort I just made this up. I will add some random values like previously.",
+      "parentUuid": "aaa422d4_e01d22ee",
       "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -98,6 +176,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65f9b92_47ac22d2",
+        "filename": "services/std_svc/rmmd/trp/trp_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T06:35:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7dc68e94_ed437ef5",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 14
+      },
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa005d14_47c8ac63",
@@ -111,6 +213,30 @@
       "writtenOn": "2025-04-09T03:49:58Z",
       "side": 1,
       "message": "ret",
+      "range": {
+        "startLine": 215,
+        "startChar": 52,
+        "endLine": 215,
+        "endChar": 66
+      },
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7212733f_d8322afd",
+        "filename": "services/std_svc/rmmd/trp/trp_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T06:35:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aa005d14_47c8ac63",
       "range": {
         "startLine": 215,
         "startChar": 52,
@@ -156,6 +282,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1bc3b4_58ac6272",
+        "filename": "services/std_svc/rmmd/trp/trp_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T06:35:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b9292d58_dc601cc5",
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dd2b7ee_38bc2da2",
@@ -169,6 +313,30 @@
       "writtenOn": "2025-04-09T03:49:58Z",
       "side": 1,
       "message": "since the caller is not checking for error, might as well make this function void and remove this return.",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 22
+      },
+      "revId": "cb98996fb19979869d23ac0e5662b6e9f6ce15e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e107495_1a0305f4",
+        "filename": "services/std_svc/rmmd/trp/trp_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-09T06:35:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6dd2b7ee_38bc2da2",
       "range": {
         "startLine": 259,
         "startChar": 1,
