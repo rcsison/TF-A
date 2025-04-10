@@ -70,6 +70,24 @@
       "parentUuid": "3bb0b850_84564c86",
       "revId": "a0232015d089c0fca1e78b1d5fb9c8be61acca67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddade0e_6610a474",
+        "filename": "docs/plat/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-04-10T13:36:45Z",
+      "side": 1,
+      "message": "Hmm. Not sure what\u0027s the convention. I saw that FVP_R did something similar https://github.com/ARM-software/arm-trusted-firmware/commit/4181ebb96a10e020c356f46509b0cdd4d4b6d665.\n\nI remember doing the same for RDE1 which was removed a while back. In a way, it would help folks to understand the platform was deprecated and removed on the same go.",
+      "parentUuid": "3bb0b850_84564c86",
+      "revId": "a0232015d089c0fca1e78b1d5fb9c8be61acca67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
