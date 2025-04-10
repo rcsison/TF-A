@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b055e203_5876adf0",
+        "filename": "plat/arm/board/fvp/fvp_bl31_setup.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-04-10T14:34:36Z",
+      "side": 1,
+      "message": "was it intentional to invoke this after the fvp_* helpers? In previous patchset, it was the other way around.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "47efc78520f472492d1e8a8e83ad7655dcc95012",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
