@@ -22,6 +22,30 @@
       },
       "revId": "5f22f573adbbcb30b7e1793fdcc1ba7c88eceff0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54abf388_703fc608",
+        "filename": "plat/xilinx/versal_net/plat_psci_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001386
+      },
+      "writtenOn": "2025-04-10T04:52:24Z",
+      "side": 1,
+      "message": "Thank you, Boyan, for your input. I agree that the while(true) with wfi might be unnecessary. I\u0027ll remove it, conduct some tests to ensure everything works as expected, and then submit a separate Gerrit request for that change since it\u0027s not directly related to enabling the PSCI reset2 interface.\n\nAdditionally, I accept that these functions don\u0027t need to be marked with _dead2, but I\u0027ve identified several functions with this designation that require cleanup. I plan to address all of them in a separate Gerrit request. I hope this approach works for you, please share your thoughts. Thanks again!",
+      "parentUuid": "fd984597_8ca03f25",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "5f22f573adbbcb30b7e1793fdcc1ba7c88eceff0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
