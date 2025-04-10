@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97bbc1f8_14cb3cd1",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-10T10:39:07Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "75528973_3681755a",
+      "revId": "a9a15c22e7235be7e7f1b96d39d88b20e21a502d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "267be888_e72f4eed",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-10T09:16:31Z",
       "side": 1,
       "message": "we seem to have lost an isb",
+      "revId": "a9a15c22e7235be7e7f1b96d39d88b20e21a502d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513c7b77_f8aa151d",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-10T10:39:07Z",
+      "side": 1,
+      "message": "That\u0027s on purpose - there\u0027s an isb in the caller. I\u0027ve added a note to the commit message.",
+      "parentUuid": "267be888_e72f4eed",
       "revId": "a9a15c22e7235be7e7f1b96d39d88b20e21a502d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
