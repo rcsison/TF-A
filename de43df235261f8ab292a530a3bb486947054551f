@@ -16,6 +16,24 @@
       "message": "This is something other (But this is related for this patch).\n\nbefore bl2_plat_mboot_finish() where update xferlist\u0027s checksum,\n\nthe bl2 calls arm_bl2_setup_next_ep_info() to setup ep_info for each image by calling transfer_list_set_handoff_args().\n\nThis location is before bl2_plat_mboot_finish(), so the transfer_list_set_handoff_args() is failed because of checksum which delayed to update till call transfer_list_event_log_finish().\n\nTo work properly, I think another patch is required like:\n\n```\ndiff --git a/plat/arm/common/arm_bl2_setup.c b/plat/arm/common/arm_bl2_setup.c\nindex 259fe17bd..aec3034b9 100644\n--- a/plat/arm/common/arm_bl2_setup.c\n+++ b/plat/arm/common/arm_bl2_setup.c\n@@ -322,6 +322,12 @@ int arm_bl2_plat_handle_post_image_load(unsigned int image_id)\n void arm_bl2_setup_next_ep_info(bl_mem_params_node_t *next_param_node)\n {\n        entry_point_info_t *ep __unused;\n+\n+#if MEASURED_BOOT\n+       INFO(\"[LEVI:%s:%d] Update before tl set_handoff_args!\\n\", __func__, __LINE__);\n+       transfer_list_update_checksum(secure_tl);\n+#endif\n+\n        ep \u003d transfer_list_set_handoff_args(secure_tl,\n                                            \u0026next_param_node-\u003eep_info);\n        assert(ep !\u003d NULL);\n(END)\n```",
       "revId": "de43df235261f8ab292a530a3bb486947054551f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7afdf2_7a08926a",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-10T10:45:56Z",
+      "side": 1,
+      "message": "Hi Levi,\n\nThis is actually done in the patch below this: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36205/8/plat/arm/common/arm_bl2_setup.c#328.",
+      "parentUuid": "82d09656_2082b447",
+      "revId": "de43df235261f8ab292a530a3bb486947054551f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
