@@ -1,0 +1,11 @@
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Verified+1: Lauren Wehrmeister <lauren.wehrmeister@arm.com>
+Code-Owner-Review+1: Lauren Wehrmeister <lauren.wehrmeister@arm.com>
+Allow-CI+2: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Review+1: John Powell <john.powell@arm.com>
+Maintainer-Review+1: Bipin Ravi <bipin.ravi@arm.com>
+Submitted-by: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-at: Thu, 10 Apr 2025 21:09:54 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37060
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.10
