@@ -69,6 +69,24 @@
       "parentUuid": "e2618b17_734fdb63",
       "revId": "26731196626667243208f7ae8aaa25eafe7583b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef78b62_31f3da2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-10T09:25:41Z",
+      "side": 1,
+      "message": "I am not sure how widely FEATURE_DETECTION is used. Can FEATURE_DETECTION be turned on by default for Debug build ? \n\nBut I agree, this is a minor thing.",
+      "parentUuid": "e0dc5535_df9b056b",
+      "revId": "26731196626667243208f7ae8aaa25eafe7583b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
