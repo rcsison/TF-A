@@ -33,6 +33,24 @@
       "message": "nit: in all verbose print for ecam address use 0x%lx and rp_id use 0x%x ?",
       "revId": "5a65fb80930ad7f47fce04b27a09030ecd3a0a2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aab95af_e8c408cd",
+        "filename": "services/std_svc/rmmd/rmmd_keymgmt.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-10T14:24:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "08c99b00_8316a60f",
+      "revId": "5a65fb80930ad7f47fce04b27a09030ecd3a0a2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
