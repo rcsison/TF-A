@@ -51,6 +51,24 @@
       "parentUuid": "bba96e40_cf7dd954",
       "revId": "6fb808f8ca52b70137aa3bbe62dae127d9a4b268",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd285577_e2fd645d",
+        "filename": "plat/amd/versal2/include/plat_ipi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000469
+      },
+      "writtenOn": "2025-04-10T09:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "474f7c40_d7910832",
+      "revId": "6fb808f8ca52b70137aa3bbe62dae127d9a4b268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
