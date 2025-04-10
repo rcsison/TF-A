@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c74434_4246ac92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-10T09:16:31Z",
+      "side": 1,
+      "message": "the delay will have to be incurred as CPUs starts to fill up its caches. by making this a macro, you have just moved the delay along to another branch. The performance delays need to be analyzed with proper end usecase, rather than a point instruction. Else you will get these wrong conclusions.\n\nAlso note that although warm boot means L1 cache is reset, the snoop is active and L2 caches are also active. The basis for optimization is wrong and the commit message needs to reworked.\n\nAs I mentioned, there are other reasons and re-organizing the code is a good enough reason.",
+      "parentUuid": "02c833f7_69ecd2de",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "ad50afc90ded9227204c1f2e1fbe06b6af79414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d879f609_e17e688b",
@@ -120,6 +144,24 @@
       "side": 1,
       "message": "I\u0027ve removed the macro.",
       "parentUuid": "8e936bae_aea48c7c",
+      "revId": "ad50afc90ded9227204c1f2e1fbe06b6af79414c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7e3b22_405f0d25",
+        "filename": "include/lib/extensions/pauth_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-10T09:16:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9cc3e3_3d56391e",
       "revId": "ad50afc90ded9227204c1f2e1fbe06b6af79414c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
