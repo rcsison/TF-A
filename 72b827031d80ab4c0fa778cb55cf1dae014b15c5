@@ -144,6 +144,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81de8c5_9b819a33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-10T14:01:57Z",
+      "side": 1,
+      "message": "I have renamed all functions to plat_ic_\u003cfunction\u003e(). This is the same pattern we use for the interrupt management routines. I hope this satisfies both requests. I understand this is still prefixed with `plat_`, however I feel this is the right thing to do - I do leave the option to have a custom platform definition of these functions (USE_GIC_DRIVER\u003d1) as well as matching with the interrupt management API.\n\nI\u0027ve left some notes in the commit message as well.",
+      "parentUuid": "865ca32a_7c1c4f3f",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21c8a074_5f25e422",
@@ -205,6 +229,30 @@
       "side": 1,
       "message": "The commit message does not reflect this. There is still platform involvement for GIC. See previous reply.",
       "parentUuid": "19d4d6b7_7e39b7f6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0b6d1b_f1afa253",
+        "filename": "include/drivers/arm/gic.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-10T14:01:57Z",
+      "side": 1,
+      "message": "I have updated the commit message as well as the documentation for the flag. This should now be reflected.",
+      "parentUuid": "1e1926af_60c84fd0",
       "range": {
         "startLine": 15,
         "startChar": 0,
