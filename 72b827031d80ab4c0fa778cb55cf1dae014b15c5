@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bc89b49_9aa76686",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-10T15:15:12Z",
+      "side": 1,
+      "message": "hmm, plat_ic is worse of the options I think. It is a legacy API which will be burden when we start using more advanced feature of GIC. And it was called plat_ic because it allowed platform owners to implement their own Interrupt ctlr. \n\nEventually if this patch is unifying GIC driver, just having gic_ for the abstraction API is better for the future. plat_ic should get retired eventually.",
+      "parentUuid": "e81de8c5_9b819a33",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21c8a074_5f25e422",
         "filename": "include/drivers/arm/gic.h",
         "patchSetId": 16
