@@ -17,7 +17,7 @@
 #define EM_VERSION_MAJOR		(0x1)
 #define EM_VERSION_MINOR		(0x0)
 
-/* EM CPU_ERRATUM_FEATURES return codes */
+/* Errata ABI return codes */
 #define EM_HIGHER_EL_MITIGATION		(3)
 #define EM_NOT_AFFECTED			(2)
 #define EM_AFFECTED			(1)
