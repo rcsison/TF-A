@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc8ce52_d9c44bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000126
+      },
+      "writtenOn": "2025-04-10T15:41:26Z",
+      "side": 1,
+      "message": "Thanks for the update! This looks like a much cleaner separation of concerns between TF-A and U-Boot. This would be nice to enable by default even, if not for the code size limitation.",
+      "revId": "0ea4b19470c282777a78a914460e35668732f858",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7ce6a0_56582832",
+        "filename": "common/fdt_fixup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1000126
+      },
+      "writtenOn": "2025-04-10T15:41:26Z",
+      "side": 1,
+      "message": "I would expect most users to know the length of the string already, so maybe it makes sense to pass it in as an argument.",
+      "revId": "0ea4b19470c282777a78a914460e35668732f858",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
