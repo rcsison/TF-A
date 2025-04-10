@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9d6804_ea469027",
+        "filename": "lib/extensions/pmuv3/aarch64/pmuv3.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-10T09:02:23Z",
+      "side": 1,
+      "message": "unrelated to this patch. Just noticed EL2 reg initialization by BL31. Not sure why this is done. Is it to setup some hardware reset val ?\n\nEL2 component (UEFI, Hyp, SPMC, RMM) should init this properly anyway.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "ba9e6a342de0a8922d75559bc3c539a5174e2004",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
