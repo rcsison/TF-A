@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9aec4eb_dc34da05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-10T07:16:15Z",
+      "side": 1,
+      "message": "I\u0027m fully fine with all of this, and in the worst case it fits in errata_common.c. Errata are always ugly so such is life I guess.\n\nPersonally, I\u0027d like to question **why** the CVE checker and the workaround_3 must be separate. You\u0027ve stated quite clearly that the workarounds are different, but I don\u0027t see the reason this propagates to the checkers. Eg, the checker for CVE_2022_23960 on a73 will return that the cve doesn\u0027t apply if csv2 is present, but the workaround_3 will return that it is affected. Why can\u0027t we report unaffected in this case?\n\nBut even if, for whatever reason, you don\u0027t want to do that I still think it can be done with the framework. This is workaround **3**. So we can pretend this is erratum number 3 and declare and search for it as such. There\u0027s no chance for a clash because errata on these cores have high numbers. And you do away needing anything in errata_common.c. I prefer this less, but I\u0027d also be happy with this since it gets rid of the other EXTRA fields.",
+      "parentUuid": "f5769655_e78bc429",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "4f9c2b6e92f64aaa7c6aee2b614c6771383efc5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64c0e747_4bf8c80f",
         "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
         "patchSetId": 2
