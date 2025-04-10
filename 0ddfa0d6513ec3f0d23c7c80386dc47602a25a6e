@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8e00bb_bf8b6685",
+        "filename": "plat/arm/common/tsp/arm_tsp_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-04-10T20:05:35Z",
+      "side": 1,
+      "message": "Need {}",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "0ddfa0d6513ec3f0d23c7c80386dc47602a25a6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
