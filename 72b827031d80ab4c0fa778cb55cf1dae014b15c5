@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "865ca32a_7c1c4f3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-10T08:49:57Z",
+      "side": 1,
+      "message": "The concern was how does generic code work out whether which parts of GIC to powerup or power down ?\n\nSo it seems power management of GIC itself is within the platform layer. Init, enable and disable of GIC are in Generic.\n\nThe commit message need to be clarified to call out this aspect.\n\nAlso, plat_ prefix is reserved for platform porting APIs. If this is generic GIC driver, would suggest to drop the plat_ prefix in the calls.",
+      "parentUuid": "b175b716_017752f7",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21c8a074_5f25e422",
         "filename": "include/drivers/arm/gic.h",
         "patchSetId": 16
@@ -157,6 +181,30 @@
       "side": 1,
       "message": "like I say in the other comment, that is something I\u0027ve left to still be done by the platform. Is there something missing?",
       "parentUuid": "21c8a074_5f25e422",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "72b827031d80ab4c0fa778cb55cf1dae014b15c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1926af_60c84fd0",
+        "filename": "include/drivers/arm/gic.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-10T08:49:57Z",
+      "side": 1,
+      "message": "The commit message does not reflect this. There is still platform involvement for GIC. See previous reply.",
+      "parentUuid": "19d4d6b7_7e39b7f6",
       "range": {
         "startLine": 15,
         "startChar": 0,
