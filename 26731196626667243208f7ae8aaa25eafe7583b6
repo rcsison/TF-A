@@ -105,6 +105,24 @@
       "parentUuid": "cef78b62_31f3da2f",
       "revId": "26731196626667243208f7ae8aaa25eafe7583b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e7e629_992729a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-10T10:38:32Z",
+      "side": 1,
+      "message": "FEATURE_DETECTION on fvp is on my TODO/wish list and I\u0027ve slowly been working towards it. After Andre\u0027s PMUv3P9 patch, only RASv2 is left to not blow up CI. I will bring it up with Manish when he\u0027s back.\n\nOn how widely this is used, I don\u0027t think it\u0027s possible to say. It\u0027s intended as a development feature and I don\u0027t expect it to show up in any platform.mk files.",
+      "parentUuid": "9fde7fd2_e6cac037",
+      "revId": "26731196626667243208f7ae8aaa25eafe7583b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
