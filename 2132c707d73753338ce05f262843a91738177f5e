@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "876c011f_85648180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-10T15:29:11Z",
+      "side": 1,
+      "message": "CI failure is due to missing coverage which will be taken care when the patch is merged.",
+      "revId": "2132c707d73753338ce05f262843a91738177f5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
