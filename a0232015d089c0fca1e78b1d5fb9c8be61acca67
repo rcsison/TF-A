@@ -124,6 +124,24 @@
       "parentUuid": "52dc2c8f_ac0dee05",
       "revId": "a0232015d089c0fca1e78b1d5fb9c8be61acca67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a11b6a_1dfb7d6a",
+        "filename": "docs/plat/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-10T18:23:37Z",
+      "side": 1,
+      "message": "I discussed this internally, and we\u0027ve decided to follow the process below going forward-\n\n1. Include both the deprecated and deleted version details of the platform in the table, so users are informed in that specific release (both about deprecated and deleted version of the platform)\n2. In the following release, remove the entry from the table as part of pre-release cleanup.\n\nIn short, what you’ve done is correct for the upcoming release.",
+      "parentUuid": "1d12af86_ce4ca4f0",
+      "revId": "a0232015d089c0fca1e78b1d5fb9c8be61acca67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
