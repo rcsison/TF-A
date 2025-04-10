@@ -22,6 +22,30 @@
       },
       "revId": "ba9e6a342de0a8922d75559bc3c539a5174e2004",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3986a0f4_71715494",
+        "filename": "lib/extensions/pmuv3/aarch64/pmuv3.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-10T09:16:31Z",
+      "side": 1,
+      "message": "\u003e Is it to setup some hardware reset val?\n\nyes. I don\u0027t remember the specificsat the moment but the conclusion was that if we don\u0027t do that we can throw lower ELs off as they would have no way to discover this value - I think a common way to discover this of setting to the max and reading back the clamped value wouldn\u0027t work as reserved reads are UNKNOWN. So EL3 puts in the reset value.",
+      "parentUuid": "3a9d6804_ea469027",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "ba9e6a342de0a8922d75559bc3c539a5174e2004",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
