@@ -33,6 +33,23 @@
       "message": "I would expect most users to know the length of the string already, so maybe it makes sense to pass it in as an argument.",
       "revId": "0ea4b19470c282777a78a914460e35668732f858",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c36b65c_df1857a0",
+        "filename": "plat/allwinner/common/sunxi_prepare_dtb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000126
+      },
+      "writtenOn": "2025-04-10T15:45:17Z",
+      "side": 1,
+      "message": "If the value is intended to exactly match what U-Boot generates, do we also need the \"Ensure the NIC specific bytes of the mac are not all 0\" logic?",
+      "revId": "0ea4b19470c282777a78a914460e35668732f858",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
