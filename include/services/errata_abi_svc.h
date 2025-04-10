@@ -17,15 +17,6 @@
 #define EM_VERSION_MAJOR		(0x1)
 #define EM_VERSION_MINOR		(0x0)
 
-/* EM CPU_ERRATUM_FEATURES return codes */
-#define EM_HIGHER_EL_MITIGATION		(3)
-#define EM_NOT_AFFECTED			(2)
-#define EM_AFFECTED			(1)
-#define EM_SUCCESS			(0)
-#define EM_NOT_SUPPORTED		(-1)
-#define EM_INVALID_PARAMETERS		(-2)
-#define EM_UNKNOWN_ERRATUM		(-3)
-
 #if ERRATA_ABI_SUPPORT
 bool is_errata_fid(uint32_t smc_fid);
 #else
