@@ -16,6 +16,24 @@
       "message": "was it intentional to remove the support in one stage rather than two stage approach? Either is fine with me.\nhttps://trustedfirmware-a.readthedocs.io/en/latest/process/platform-ports-policy.html#deprecation-policy",
       "revId": "a0232015d089c0fca1e78b1d5fb9c8be61acca67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abe33fd_7edb3994",
+        "filename": "docs/plat/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-10T13:32:24Z",
+      "side": 1,
+      "message": "I\u0027m just wondering - if we\u0027re removing the support, aren\u0027t we essentially removing the corresponding entry from the table as well?\nThis table was originally designed to track when a platform gets deprecated and when it\u0027s scheduled for removal. Once the platform is actually removed, it doesn’t add much value to keep its information in the table.\nWe follow the same approach with deprecated interfaces — once an interface is removed, its entry is also taken out of the table.",
+      "parentUuid": "ee5fbca9_de366858",
+      "revId": "a0232015d089c0fca1e78b1d5fb9c8be61acca67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
