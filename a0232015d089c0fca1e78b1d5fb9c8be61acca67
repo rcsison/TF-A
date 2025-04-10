@@ -34,6 +34,24 @@
       "parentUuid": "ee5fbca9_de366858",
       "revId": "a0232015d089c0fca1e78b1d5fb9c8be61acca67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb0b850_84564c86",
+        "filename": "docs/plat/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-04-10T13:32:42Z",
+      "side": 1,
+      "message": "Hi Madhukar, I kept it as 2.12 while doing the changes. Moved it to 2.13 seeing the FVP_R changes. If its okay, we could keep it as 2.13 to keep the table aligned?",
+      "parentUuid": "ee5fbca9_de366858",
+      "revId": "a0232015d089c0fca1e78b1d5fb9c8be61acca67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
