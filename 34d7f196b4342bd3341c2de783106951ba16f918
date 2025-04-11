@@ -34,6 +34,24 @@
       "parentUuid": "9140e80d_86d1c599",
       "revId": "34d7f196b4342bd3341c2de783106951ba16f918",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ac9e0a_4c9651cd",
+        "filename": "include/lib/libc/string_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-04-11T09:21:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab13c521_2fb769be",
+      "revId": "34d7f196b4342bd3341c2de783106951ba16f918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
