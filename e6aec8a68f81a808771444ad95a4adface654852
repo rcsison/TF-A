@@ -16,6 +16,63 @@
       "message": "Verified on top patch.",
       "revId": "e6aec8a68f81a808771444ad95a4adface654852",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3f8d61_1dd73ea3",
+        "filename": "drivers/measured_boot/event_log/event_log.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-11T13:34:30Z",
+      "side": 1,
+      "message": "Can we also mention what the function returns? The same applies to all the functions listed below.\n\nAlso, I think it would be better to move the function descriptions to the header file instead of the source file. Since we intend to provide this as a library, only the header file will be exposed to the user.",
+      "revId": "e6aec8a68f81a808771444ad95a4adface654852",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c977740_75291783",
+        "filename": "drivers/measured_boot/event_log/event_log.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-11T13:34:30Z",
+      "side": 1,
+      "message": "nit: it is better to leave one blank line before ``return`` for readability.",
+      "revId": "e6aec8a68f81a808771444ad95a4adface654852",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc8e638_41e68998",
+        "filename": "drivers/measured_boot/event_log/event_log.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-11T13:34:30Z",
+      "side": 1,
+      "message": "nit: missing alignment.",
+      "range": {
+        "startLine": 155,
+        "startChar": 31,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "e6aec8a68f81a808771444ad95a4adface654852",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
