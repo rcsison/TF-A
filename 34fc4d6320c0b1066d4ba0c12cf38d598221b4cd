@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf6326b_e10675b8",
+        "filename": "plat/arm/board/fvp/fvp_bl1_measured_boot.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-11T09:59:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "162332bf_29f01a38",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "34fc4d6320c0b1066d4ba0c12cf38d598221b4cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c8dfb9_f682fcc6",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-10T20:07:45Z",
       "side": 1,
       "message": "Need {}",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "34fc4d6320c0b1066d4ba0c12cf38d598221b4cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61aeba3c_c8047ab5",
+        "filename": "plat/arm/board/fvp/fvp_bl1_measured_boot.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-11T09:59:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00c8dfb9_f682fcc6",
       "range": {
         "startLine": 58,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98a4b15_80bab3f3",
+        "filename": "plat/arm/board/fvp/fvp_bl1_measured_boot.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-11T09:59:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a7ae6050_512366a9",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "34fc4d6320c0b1066d4ba0c12cf38d598221b4cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f151d6fa_b2992ffc",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-10T20:07:35Z",
       "side": 1,
       "message": "nit: lines over 80 chars",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "34fc4d6320c0b1066d4ba0c12cf38d598221b4cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e706e480_fad29f9f",
+        "filename": "plat/arm/board/fvp/fvp_bl1_measured_boot.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-11T09:59:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f151d6fa_b2992ffc",
       "range": {
         "startLine": 68,
         "startChar": 0,
