@@ -124,7 +124,7 @@ ifeq (${SANITIZE_UB},trap)
 endif #(${SANITIZE_UB},trap)
 
 cflags-lto-1		+=	-flto
-warnings-gnu-gcc	+=	$(cflags-lto-$(ENABLE_LTO))
+cflags-common		+=	$(cflags-lto-$(ENABLE_LTO))
 
 ifeq (${ERROR_DEPRECATED},0)
 	cflags-common	+= 	-Wno-error=deprecated-declarations -Wno-error=cpp
@@ -171,11 +171,15 @@ ifeq ($($(ARCH)-ld-id),arm-link)
 	TF_LDFLAGS		+=	--remove --info=unused,unusedsymbols
 	TF_LDFLAGS		+=	$(TF_LDFLAGS_$(ARCH))
 
-# LD = gcc (used when GCC LTO is enabled)
-else ifeq ($($(ARCH)-ld-id),gnu-gcc)
+# LD = gcc or clang
+else
 	# Pass ld options with Wl or Xlinker switches
 	TF_LDFLAGS		+=	$(call ld_option,-Xlinker --no-warn-rwx-segments)
-	TF_LDFLAGS		+=	-Wl,--fatal-warnings
+	# ld.lld reports section type mismatch warnings,
+	# so don't add --fatal-warnings to it.
+	ifneq ($($(ARCH)-ld-id),llvm-clang)
+		TF_LDFLAGS		+=	-Wl,--fatal-warnings
+	endif
 	TF_LDFLAGS		+=	-Wl,--gc-sections
 
 	TF_LDFLAGS		+=	-Wl,-z,common-page-size=4096 #Configure page size constants
@@ -184,40 +188,29 @@ else ifeq ($($(ARCH)-ld-id),gnu-gcc)
 
 	ifeq ($(ENABLE_LTO),1)
 		TF_LDFLAGS	+=	-fuse-linker-plugin
-		TF_LDFLAGS      +=	-flto-partition=one
+		ifeq ($($(ARCH)-ld-id),llvm-clang)
+			TF_LDFLAGS      +=	-Wl,--lto-partitions=1
+		else
+			TF_LDFLAGS      +=	-flto-partition=one
+		endif
 	endif #(ENABLE_LTO)
 
 # GCC automatically adds fix-cortex-a53-843419 flag when used to link
 # which breaks some builds, so disable if errata fix is not explicitly enabled
+# ld.lld doesn't recognize the errata flags, so don't add them
 	ifeq (${ARCH},aarch64)
 		ifneq (${ERRATA_A53_843419},1)
-			TF_LDFLAGS	+= 	-mno-fix-cortex-a53-843419
+			TF_LDFLAGS	+= 	$(call ld_option,-mno-fix-cortex-a53-843419)
 		endif
 	endif
 	TF_LDFLAGS		+= 	-nostdlib
 	TF_LDFLAGS		+=	$(subst --,-Xlinker --,$(TF_LDFLAGS_$(ARCH)))
 
-# LD = gcc-ld (ld) or llvm-ld (ld.lld) or other
-else
-# With ld.bfd version 2.39 and newer new warnings are added. Skip those since we
-# are not loaded by a elf loader.
-	TF_LDFLAGS		+=	$(call ld_option, --no-warn-rwx-segments)
-	TF_LDFLAGS		+=	-O1
-	TF_LDFLAGS		+=	--gc-sections
-
-	TF_LDFLAGS		+=	-z common-page-size=4096 # Configure page size constants
-	TF_LDFLAGS		+=	-z max-page-size=4096
-	TF_LDFLAGS		+=	--build-id=none
-
-# ld.lld doesn't recognize the errata flags,
-# therefore don't add those in that case.
-# ld.lld reports section type mismatch warnings,
-# therefore don't add --fatal-warnings to it.
-	ifneq ($($(ARCH)-ld-id),llvm-lld)
-		TF_LDFLAGS	+=	$(TF_LDFLAGS_$(ARCH)) --fatal-warnings
+	# don't depend on gcc
+	ifeq ($($(ARCH)-ld-id),llvm-clang)
+		TF_LDFLAGS		+=	-fuse-ld=lld
 	endif
-
-endif #(LD = armlink)
+endif
 
 ifneq ($(PIE_FOUND),)
 ifeq ($($(ARCH)-ld-id),gnu-gcc)
@@ -225,11 +218,7 @@ ifeq ($($(ARCH)-ld-id),gnu-gcc)
 endif
 endif #(PIE_FOUND)
 
-ifeq ($($(ARCH)-ld-id),gnu-gcc)
-	PIE_LDFLAGS	+=	-Wl,-pie -Wl,--no-dynamic-linker
-else
-	PIE_LDFLAGS	+=	-pie --no-dynamic-linker
-endif
+PIE_LDFLAGS	+=	-Wl,-pie -Wl,--no-dynamic-linker
 
 ifeq ($(ENABLE_PIE),1)
 	ifeq ($(RESET_TO_BL2),1)
