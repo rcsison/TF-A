@@ -116,6 +116,30 @@
       },
       "revId": "c946ac4700316341d3192a9fba2fda2df1a9e342",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ae46bb_1a2264fe",
+        "filename": "include/drivers/measured_boot/event_log/event_log.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-11T10:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de1899ae_fb91e575",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "c946ac4700316341d3192a9fba2fda2df1a9e342",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
