@@ -1,0 +1,10 @@
+Allow-CI+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Owner-Review+1: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Maintainer-Review+1: Olivier Deprez <olivier.deprez@arm.com>
+Submitted-by: Olivier Deprez <olivier.deprez@arm.com>
+Submitted-at: Fri, 11 Apr 2025 12:11:30 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36870
+Comments-Total: 4
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
