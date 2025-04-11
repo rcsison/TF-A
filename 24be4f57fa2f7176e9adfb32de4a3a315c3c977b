@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9580c0ad_e9c1aee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-11T06:25:08Z",
+      "side": 1,
+      "message": "Failure due to new files which will be built in many configs. Overriding",
+      "revId": "24be4f57fa2f7176e9adfb32de4a3a315c3c977b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
