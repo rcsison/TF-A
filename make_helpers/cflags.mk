@@ -165,46 +165,38 @@ ifeq ($($(ARCH)-ld-id),arm-link)
 	TF_LDFLAGS		+=	--remove --info=unused,unusedsymbols
 	TF_LDFLAGS		+=	$(TF_LDFLAGS_$(ARCH))
 
-# LD = gcc (used when GCC LTO is enabled)
-else ifeq ($($(ARCH)-ld-id),gnu-gcc)
-	# Pass ld options with Wl or Xlinker switches
+# LD = gcc or clang
+else
 	TF_LDFLAGS		+=	$(call ld_option,--no-warn-rwx-segments)
-	TF_LDFLAGS		+=	-Wl,--fatal-warnings
-	TF_LDFLAGS		+=	-Wl,--gc-sections
+	# ld.lld reports section type mismatch warnings,
+	# so don't add --fatal-warnings to it.
+	ifneq ($($(ARCH)-ld-id),llvm-clang)
+		ldflags-common		+=	--fatal-warnings
+	endif
+	ldflags-common		+=	--gc-sections
 
-	TF_LDFLAGS		+=	-Wl,-z,common-page-size=4096 #Configure page size constants
-	TF_LDFLAGS		+=	-Wl,-z,max-page-size=4096
-	TF_LDFLAGS		+=	-Wl,--build-id=none
+	ldflags-common		+=	-z common-page-size=4096 #Configure page size constants
+	ldflags-common		+=	-z max-page-size=4096
+	ldflags-common		+=	--build-id=none
 
 	ifeq ($(ENABLE_LTO),1)
 		TF_LDFLAGS	+=	-fuse-linker-plugin
-		TF_LDFLAGS      +=	-flto-partition=one
+		ifeq ($($(ARCH)-ld-id),llvm-clang)
+			ldflags-common  +=	--lto-partitions=1
+		else
+			TF_LDFLAGS      +=	-flto-partition=one
+		endif
 	endif #(ENABLE_LTO)
 
 	TF_LDFLAGS		+= 	-nostdlib
-	TF_LDFLAGS		+=	$(subst --,-Xlinker --,$(TF_LDFLAGS_$(ARCH)))
+	# Pass ld options with Wl only for those that need it.
+	TF_LDFLAGS		+=	$(addprefix $(LD_PREF),$(ldflags-common))
 
-# LD = gcc-ld (ld) or llvm-ld (ld.lld) or other
-else
-# With ld.bfd version 2.39 and newer new warnings are added. Skip those since we
-# are not loaded by a elf loader.
-	TF_LDFLAGS		+=	$(call ld_option, --no-warn-rwx-segments)
-	TF_LDFLAGS		+=	-O1
-	TF_LDFLAGS		+=	--gc-sections
-
-	TF_LDFLAGS		+=	-z common-page-size=4096 # Configure page size constants
-	TF_LDFLAGS		+=	-z max-page-size=4096
-	TF_LDFLAGS		+=	--build-id=none
-
-# ld.lld doesn't recognize the errata flags,
-# therefore don't add those in that case.
-# ld.lld reports section type mismatch warnings,
-# therefore don't add --fatal-warnings to it.
-	ifneq ($($(ARCH)-ld-id),llvm-lld)
-		TF_LDFLAGS	+=	$(TF_LDFLAGS_$(ARCH)) --fatal-warnings
+	# don't depend on gcc
+	ifeq ($($(ARCH)-ld-id),llvm-clang)
+		TF_LDFLAGS		+=	-fuse-ld=lld
 	endif
-
-endif #(LD = armlink)
+endif
 
 ifneq ($(PIE_FOUND),)
 ifeq ($($(ARCH)-ld-id),gnu-gcc)
@@ -212,11 +204,8 @@ ifeq ($($(ARCH)-ld-id),gnu-gcc)
 endif
 endif #(PIE_FOUND)
 
-ifeq ($($(ARCH)-ld-id),gnu-gcc)
-	PIE_LDFLAGS	+=	-Wl,-pie -Wl,--no-dynamic-linker
-else
-	PIE_LDFLAGS	+=	-pie --no-dynamic-linker
-endif
+PIE_LDFLAGS	+=	-pie --no-dynamic-linker
+PIE_LDFLAGS	:=	$(addprefix $(LD_PREF),$(PIE_LDFLAGS))
 
 ifeq ($(ENABLE_PIE),1)
 	ifeq ($(RESET_TO_BL2),1)
