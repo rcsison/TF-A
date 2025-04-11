@@ -22,6 +22,30 @@
       },
       "revId": "3f98d3432811d3ba4bb5d43772915081e06614c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1259948_a72c0090",
+        "filename": "plat/qti/msm8916/tsp/msm8916_tsp_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-11T11:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1562520_dd2502e7",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "3f98d3432811d3ba4bb5d43772915081e06614c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
