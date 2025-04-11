@@ -16,6 +16,24 @@
       "message": "nit: for readbility could you please add a newline after cookie",
       "revId": "6917310793bd5a9707f3962bb23780cbf0bc8dd0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf1fc3b_a4a4b89c",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-04-11T04:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40297b89_abdf9a8a",
+      "revId": "6917310793bd5a9707f3962bb23780cbf0bc8dd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
