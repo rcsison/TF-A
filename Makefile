@@ -203,6 +203,9 @@ INCLUDES		+=	-Iinclude				\
 				${PLAT_INCLUDES}			\
 				${SPD_INCLUDES}
 
+# required early
+$(if $(filter $($(ARCH)-ld-id), llvm-clang gnu-gcc),$(eval LD_PREF := -Wl,),)
+
 include common/backtrace/backtrace.mk
 
 ################################################################################
