@@ -1159,11 +1159,11 @@ $(eval $(call assert_booleans, $(CPU_FLAG_LIST)))
 
 # Errata build flags
 ifneq (${ERRATA_A53_843419},0)
-TF_LDFLAGS_aarch64	+= -mfix-cortex-a53-843419
+TF_LDFLAGS_aarch64	+= $(call ld_option,-mfix-cortex-a53-843419)
 else
 # GCC automatically adds fix-cortex-a53-843419 flag when used to link
 # which breaks some builds, so disable if errata fix is not explicitly enabled
-TF_LDFLAGS_aarch64	+= -mno-fix-cortex-a53-843419
+TF_LDFLAGS_aarch64	+= $(call ld_option,-mno-fix-cortex-a53-843419)
 endif
 
 ifneq (${ERRATA_A53_835769},0)
