@@ -56,6 +56,30 @@
       },
       "revId": "19a0fa6334c87eb389e37419ffa6afa503f8e026",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be37f3d3_59c53f4a",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-11T17:13:47Z",
+      "side": 1,
+      "message": "There was a quite newly discovered bug Boyan mentioned before, in all currently released GCC versions, don\u0027t know about clang. According to Wilco, GCC 14.3/13.4/12.5 now carry the fix, but I don\u0027t see them released yet.\n\nBut actually this line here is about something else: if you really want runtime detection, and be able to run on non-PAuth hardware, you cannot compile *anything* with -march\u003darmv8.3-a, since then the compiler will emit PAuth instructions already, independent from our feature check. And that\u0027s not a bug, but intended, since PAuth is mandatory from v8.3 onwards.",
+      "parentUuid": "eeb2b6cd_df1a7227",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "19a0fa6334c87eb389e37419ffa6afa503f8e026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
