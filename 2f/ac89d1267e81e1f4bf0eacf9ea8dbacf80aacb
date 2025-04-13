@@ -1,0 +1,10 @@
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Allow-CI+2: Yann Gautier <yann.gautier@st.com>
+Code-Owner-Review+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Allow-CI+1: Ghennadi Procopciuc <ghennadi.procopciuc@nxp.com>
+Submitted-by: Yann Gautier <yann.gautier@st.com>
+Submitted-at: Sun, 13 Apr 2025 21:09:04 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37073
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
