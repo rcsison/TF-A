@@ -16,6 +16,23 @@
       "message": "Unrelated failing coinfgurations: fvp-r, and fvp-optee-as-spm.",
       "revId": "2ab298b58bf3096f033ec922acc163c106118f62",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20658c6_da0f66eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-14T13:23:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2ab298b58bf3096f033ec922acc163c106118f62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
