@@ -16,6 +16,7 @@ from typing import (
 )
 
 from memory.elfparser import TfaElfParser
+from memory.image import Region
 from memory.mapparser import TfaMapParser
 
 
@@ -72,11 +73,11 @@ class TfaBuildParser:
             reverse=True,
         )
 
-    def get_mem_usage_dict(self) -> Dict[str, Dict[str, Dict[str, int]]]:
+    def get_mem_usage_dict(self) -> Dict[str, Dict[str, Region]]:
         """Returns map of memory usage per memory type for each module."""
-        mem_map: Dict[str, Dict[str, Dict[str, int]]] = {}
+        mem_map: Dict[str, Dict[str, Region]] = {}
         for k, v in self._modules.items():
-            mod_mem_map: Dict[str, Dict[str, int]] = v.get_memory_layout()
+            mod_mem_map: Dict[str, Region] = v.get_memory_layout()
             if mod_mem_map:
                 mem_map[k] = mod_mem_map
         return mem_map
