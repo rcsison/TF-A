@@ -729,12 +729,12 @@
 
 /* MDCR_EL2 definitions */
 #define MDCR_EL2_MTPME		(U(1) << 28)
-#define MDCR_EL2_HLP_BIT	(U(1) << 26)
+#define MDCR_EL2_HLP_BIT	(ULL(1) << 26)
 #define MDCR_EL2_E2TB(x)	((x) << 24)
 #define MDCR_EL2_E2TB_EL1	U(0x3)
-#define MDCR_EL2_HCCD_BIT	(U(1) << 23)
+#define MDCR_EL2_HCCD_BIT	(ULL(1) << 23)
 #define MDCR_EL2_TTRF		(U(1) << 19)
-#define MDCR_EL2_HPMD_BIT	(U(1) << 17)
+#define MDCR_EL2_HPMD_BIT	(ULL(1) << 17)
 #define MDCR_EL2_TPMS		(U(1) << 14)
 #define MDCR_EL2_E2PB(x)	((x) << 12)
 #define MDCR_EL2_E2PB_EL1	U(0x3)
@@ -742,9 +742,9 @@
 #define MDCR_EL2_TDOSA_BIT	(U(1) << 10)
 #define MDCR_EL2_TDA_BIT	(U(1) << 9)
 #define MDCR_EL2_TDE_BIT	(U(1) << 8)
-#define MDCR_EL2_HPME_BIT	(U(1) << 7)
-#define MDCR_EL2_TPM_BIT	(U(1) << 6)
-#define MDCR_EL2_TPMCR_BIT	(U(1) << 5)
+#define MDCR_EL2_HPME_BIT	(ULL(1) << 7)
+#define MDCR_EL2_TPM_BIT	(ULL(1) << 6)
+#define MDCR_EL2_TPMCR_BIT	(ULL(1) << 5)
 #define MDCR_EL2_HPMN_MASK	U(0x1f)
 #define MDCR_EL2_RESET_VAL	U(0x0)
 
@@ -822,7 +822,7 @@
 #define CPTR_EL2_SMEN_SHIFT	U(24)
 #define CPTR_EL2_TTA_BIT	(U(1) << 20)
 #define CPTR_EL2_TSM_BIT	(U(1) << 12)
-#define CPTR_EL2_TFP_BIT	(U(1) << 10)
+#define CPTR_EL2_TFP_BIT	(ULL(1) << 10)
 #define CPTR_EL2_TZ_BIT		(U(1) << 8)
 #define CPTR_EL2_RESET_VAL	CPTR_EL2_RES1
 
