@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bfcdba_8bb39def",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-14T12:07:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ca0b087_b7cc7375",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 59
+      },
+      "revId": "4759fe8911185f3657226050e96cc364e5054e31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd363a2_ccbcf4be",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-11T14:00:32Z",
       "side": 1,
       "message": "why this is warning and not an error?",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "4759fe8911185f3657226050e96cc364e5054e31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88da35c_18a37f18",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-14T12:07:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4cd363a2_ccbcf4be",
       "range": {
         "startLine": 82,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e66ed9_80edef9a",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-14T12:07:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6056b787_88bd92be",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 63
+      },
+      "revId": "4759fe8911185f3657226050e96cc364e5054e31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8c3bb25_51480ee3",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-11T14:00:32Z",
       "side": 1,
       "message": "Why this is verbose and not an error?",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 59
+      },
+      "revId": "4759fe8911185f3657226050e96cc364e5054e31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c62d5a_d7af6147",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-14T12:07:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b8c3bb25_51480ee3",
       "range": {
         "startLine": 105,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a40653f_f18a7be8",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-14T12:07:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5af15f84_2fe90c2a",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "4759fe8911185f3657226050e96cc364e5054e31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76b6e865_005850fe",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-04-11T14:00:32Z",
       "side": 1,
       "message": "Can we add descriptions for these APIs - specifically, what the input/output parameters are and a brief explanation of each? Based on the current implementation, these could eventually be part of a handoff library that users might rely on for EventLog TE. Having proper descriptions will make it easier for users to understand and use the APIs effectively.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 89
+      },
+      "revId": "4759fe8911185f3657226050e96cc364e5054e31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490a8421_ed206742",
+        "filename": "include/drivers/measured_boot/event_log/event_handoff.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-14T12:07:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76b6e865_005850fe",
       "range": {
         "startLine": 14,
         "startChar": 0,
