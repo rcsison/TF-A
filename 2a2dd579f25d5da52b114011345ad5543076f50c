@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69306a4_c54f86c7",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-04-14T10:23:16Z",
+      "side": 1,
+      "message": "https://trustedfirmware-a.readthedocs.io/en/latest/getting_started/prerequisites.html\nMin supported version for GCC is 14.2, which support xpaci instruction, .inst is not needed.",
+      "revId": "2a2dd579f25d5da52b114011345ad5543076f50c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3c3740_9feb11c0",
+        "filename": "include/arch/aarch64/asm_macros.S",
+        "patchSetId": 15
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-04-14T10:23:16Z",
+      "side": 1,
+      "message": "https://trustedfirmware-a.readthedocs.io/en/latest/getting_started/prerequisites.html\nGCC 14.2 supports xpaci instruction.",
+      "revId": "2a2dd579f25d5da52b114011345ad5543076f50c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
