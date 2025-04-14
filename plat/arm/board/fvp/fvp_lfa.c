@@ -40,3 +40,13 @@ int plat_lfa_get_components(plat_lfa_component_info_t **components)
 	*components = fvp_lfa_components;
 	return ARRAY_SIZE(fvp_lfa_components);
 }
+
+bool is_plat_fw_update_available(uint32_t lfa_component_id)
+{
+       /* As RMM_IMAGE is preloaded */
+       if (lfa_component_id == LFA_RMM_COMPONENT) {
+               return true;
+       }
+
+       return false;
+}
