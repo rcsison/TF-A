@@ -1,4 +1,22 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576646c6_6ecf497a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2025-04-14T12:33:55Z",
+      "side": 1,
+      "message": "Should this be backported to lts-v2.12?\nI just tried to compile bl31.elf for rk3399 from lts-v2.12.1 and ran into this issue.",
+      "revId": "5049f910aec254b9656dafe6c4cf7dd3d8b91d5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
