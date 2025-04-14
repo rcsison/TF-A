@@ -6,8 +6,10 @@
 
 import re
 from pathlib import Path
+from typing import Dict
 
 from memory.elfparser import TfaElfParser
+from memory.image import Footprint
 from memory.mapparser import TfaMapParser
 
 
@@ -59,7 +61,7 @@ class TfaBuildParser:
             reverse=True,
         )
 
-    def get_mem_usage_dict(self) -> dict:
+    def get_mem_usage_dict(self) -> Dict[str, Dict[str, Footprint]]:
         """Returns map of memory usage per memory type for each module."""
         mem_map = {}
         for k, v in self._modules.items():
