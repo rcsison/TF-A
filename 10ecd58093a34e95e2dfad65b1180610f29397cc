@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fadb1fb_d2265aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-15T12:59:46Z",
+      "side": 1,
+      "message": "I just tried building this, and it breaks with older binutils, because the assembler will not allow a \"bti\" instruction before -march\u003darmv8.5-a. This is overzealous, and later releases relaxed that (v2.40 works), but for compatibility I wonder if we could use:\n\n    .macro  BTI _target\n    .ifc    \\_target, j\n    hint    #36\n    .endif\n    .ifc    \\_target, jc\n    hint    #38\n    .endif\n    .endm\n\nThen we just replace every occurrence of \"bti\" with \"BTI\" and be done. I have a patch for that, if you are interested.",
+      "revId": "10ecd58093a34e95e2dfad65b1180610f29397cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
