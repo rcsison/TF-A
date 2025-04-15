@@ -72,6 +72,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bca935_a4f83b58",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-15T14:27:27Z",
+      "side": 1,
+      "message": "Done, the assembly falls back to 8.3 if pauth wouldn\u0027t be supported so that I don\u0027t downgrade the march of the rest of the file. The function is just with 8.3 as that shouldn\u0027t propagate elsewhere.",
+      "parentUuid": "30ec89bb_e69c615c",
+      "revId": "2a2dd579f25d5da52b114011345ad5543076f50c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e3c3740_9feb11c0",
