@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6913f528_743d6646",
+        "filename": "drivers/measured_boot/event_log/event_log.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-15T12:56:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "26b2d6cd_a2610618",
+      "revId": "e6aec8a68f81a808771444ad95a4adface654852",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c977740_75291783",
@@ -70,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026f2728_e9f1bd3f",
+        "filename": "drivers/measured_boot/event_log/event_log.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-15T12:56:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c977740_75291783",
+      "revId": "e6aec8a68f81a808771444ad95a4adface654852",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc8e638_41e68998",
@@ -83,6 +119,30 @@
       "writtenOn": "2025-04-11T13:34:30Z",
       "side": 1,
       "message": "nit: missing alignment.",
+      "range": {
+        "startLine": 155,
+        "startChar": 31,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "e6aec8a68f81a808771444ad95a4adface654852",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1c1d16_8b63992a",
+        "filename": "drivers/measured_boot/event_log/event_log.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-15T12:56:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2fc8e638_41e68998",
       "range": {
         "startLine": 155,
         "startChar": 31,
