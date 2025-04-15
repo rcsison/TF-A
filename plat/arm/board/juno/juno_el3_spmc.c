@@ -6,6 +6,7 @@
 #include <services/el3_spmc_ffa_memory.h>
 
 #include <platform_def.h>
+#include <plat/arm/common/plat_arm.h>
 #include <lib/xlat_tables/xlat_tables_defs.h>
 
 __section(".arm_el3_tzc_dram") __unused static uint8_t plat_spmc_shmem_datastore[PAGE_SIZE];
