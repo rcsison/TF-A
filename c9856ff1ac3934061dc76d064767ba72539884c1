@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79673ae_79ca2dca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-15T08:13:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7abd21f3_1b2eb6d9",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80189968_26d835b8",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "sadly, there is a difference, and they are not strictly related. EL3 will enable PAath for NS (by setting SCR_EL3.{APK, API}) even when ENABLE_PAUTH and CTX_INCLUDE_PAUTH_REGS are both 0. That means I expect there to be systems with ENABLE_PAUTH\u003d0 (BRANCH_PROTECTION\u003d0 or 4) but CTX_INCLUDE_PAUTH_REGS\u003d1 that I don\u0027t want to break. So this felt like the cleanest way to do this separation.\n\nIn a sense ENABLE_PAUTH is more accurately ENABLE_PAUTH_EL3 and we have an implicit ENABLE_PAUTH_NS that is always set, contrary to the convention we\u0027ve established after this was written.",
       "parentUuid": "a93b0e19_84556a7f",
+      "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b487d5_160f107f",
+        "filename": "include/arch/aarch64/arch_features.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-15T08:13:27Z",
+      "side": 1,
+      "message": "marking resolved, I think we resolved this on the patches below.",
+      "parentUuid": "733d96f7_2cf0e8c2",
       "revId": "c9856ff1ac3934061dc76d064767ba72539884c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
