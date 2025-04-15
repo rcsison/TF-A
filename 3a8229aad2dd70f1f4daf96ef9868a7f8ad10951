@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3becc6a_4896ad1a",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-15T13:33:17Z",
+      "side": 1,
+      "message": "Wouldn’t entry-\u003edata_size represent the last valid address in the event log?\nFor example, if base \u003d 0 and size \u003d 0xff, then the end would be 0xff, meaning the cursor can fill all 0xff bytes starting from the base?",
+      "parentUuid": "a1bab4f5_efe28c26",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "3a8229aad2dd70f1f4daf96ef9868a7f8ad10951",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce2f330_c8d19cb2",
         "filename": "drivers/measured_boot/event_log/event_handoff.c",
         "patchSetId": 16
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-15T07:46:40Z",
       "side": 1,
       "message": "Just curious - do we really need this? I think if someone wants to check the TPM_EVLOG entry, they can still directly call transfer_list_find(), right?\nJust wondering if there\u0027s any real advantage to having this in the library.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 66
+      },
+      "revId": "3a8229aad2dd70f1f4daf96ef9868a7f8ad10951",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff349761_f401d9f4",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-15T13:33:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0ce2f330_c8d19cb2",
       "range": {
         "startLine": 120,
         "startChar": 0,
