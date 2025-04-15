@@ -12,6 +12,8 @@
 typedef struct plat_lfa_component_info {
 	const uint32_t lfa_component_id;
 	const uuid_t uuid;
+	struct lfa_activator_fns *activator;
+	bool activation_pending;
 } plat_lfa_component_info_t;
 
 int plat_lfa_get_components(plat_lfa_component_info_t **components);
