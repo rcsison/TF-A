@@ -21,7 +21,7 @@ from elftools.elf.elffile import ELFFile
 from elftools.elf.sections import Section, SymbolTableSection
 from elftools.elf.segments import Segment
 
-from memory.image import Region
+from memory.image import Image, Region
 
 
 @dataclass(frozen=True)
@@ -33,7 +33,7 @@ class TfaMemObject:
     children: List["TfaMemObject"]
 
 
-class TfaElfParser:
+class TfaElfParser(Image):
     """A class representing an ELF file built for TF-A.
 
     Provides a basic interface for reading the symbol table and other
@@ -44,6 +44,7 @@ class TfaElfParser:
     _segments: Dict[int, TfaMemObject]
     _memory_layout: Dict[str, Dict[str, int]]
     _symbols: Dict[str, int]
+    _footprint: Dict[str, Region]
 
     _start: int
     _size: int
@@ -68,6 +69,15 @@ class TfaElfParser:
         self._start = elf["e_entry"]
         self._size, self._free = self._get_mem_usage()
         self._end = self._start + self._size
+
+        self._footprint = {}
+
+        for mem, attrs in self._memory_layout.items():
+            self._footprint[mem] = Region(
+                attrs["start"],
+                attrs["end"],
+                attrs["length"],
+            )
 
     @property
     def symbols(self) -> Dict[str, int]:
@@ -169,6 +179,10 @@ class TfaElfParser:
             )
 
         return mem_dict
+
+    @property
+    def footprint(self) -> Dict[str, Region]:
+        return self._footprint
 
     def get_mod_mem_usage_dict(self) -> Dict[str, int]:
         """Get the total memory consumed by the module, this combines the
