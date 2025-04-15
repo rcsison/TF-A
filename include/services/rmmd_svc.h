@@ -293,6 +293,8 @@ typedef struct rp_ide_key_info {
 #include <stdint.h>
 
 int rmmd_setup(void);
+int rmmd_primary_warm_reset(void);
+int rmmd_secondary_warm_reset(void);
 uint64_t rmmd_rmi_handler(uint32_t smc_fid,
 		uint64_t x1,
 		uint64_t x2,
