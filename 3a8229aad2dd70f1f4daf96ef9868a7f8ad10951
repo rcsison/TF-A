@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a7f6e9e_674ab604",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-15T13:55:16Z",
+      "side": 1,
+      "message": "Not really — I believe it works like this:\nIf the Event Log base is 0x0 and the size is 0x100, then the log spans from 0x0 to 0xFF. Trying to write at 0x100 would exceed the allocated size and indicate an overflow.",
+      "parentUuid": "b3becc6a_4896ad1a",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "3a8229aad2dd70f1f4daf96ef9868a7f8ad10951",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce2f330_c8d19cb2",
         "filename": "drivers/measured_boot/event_log/event_handoff.c",
         "patchSetId": 16
