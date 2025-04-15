@@ -1,21 +1,40 @@
 #
-# Copyright (c) 2023-2024, Arm Limited and Contributors. All rights reserved.
+# Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
-ifeq (${TRANSFER_LIST},1)
+LIB_DIR		:= $(BUILD_PLAT)/lib
+LIB_NAME	:= tl
 
-ifeq (${ARCH},aarch32)
-$(eval $(call add_define,TRANSFER_LIST_AARCH32))
+SUBMODULE_BUILD	:= $(BUILD_PLAT)/lib$(LIB_NAME)
+
+ifeq ($(DEBUG),1)
+LIBTL_BUILD_TYPE	:= Debug
+else
+LIBTL_BUILD_TYPE	:= Release
 endif
 
-TRANSFER_LIST_SOURCES	+=	$(addprefix lib/transfer_list/,	\
-				transfer_list.c)
+LDLIBS		:= -l$(LIB_NAME) $(LDLIBS)
+INCLUDES	+= -I$(LIBTL_PATH)/include
 
-BL31_SOURCES	+=	$(TRANSFER_LIST_SOURCES)
-BL2_SOURCES	+=	$(TRANSFER_LIST_SOURCES)
-BL1_SOURCES	+=	$(TRANSFER_LIST_SOURCES)
+LIB_DIRS_TO_CHECK	+= $(LIBTL_PATH)/include
 
-endif	# TRANSFER_LIST
+LIBTL_CFLAGS := $(foreach f,$(TF_CFLAGS),	\
+  $(if $(findstring -I,$(f)),			\
+    -I$(realpath $(patsubst -I%,%,$(f))),	\
+    $(f)))
 
+$(LIB_DIR)/libtl.a: $(LIB_DIR)/libc.a
+	$(s)echo "  CM      $@"
+	$(q)cmake -S $(LIBTL_PATH) -B $(SUBMODULE_BUILD) \
+		-DCMAKE_BUILD_TYPE=$(LIBTL_BUILD_TYPE) \
+		-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY="$(abspath $(LIB_DIR))" \
+		-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
+		-DCMAKE_C_COMPILER="$($(ARCH)-cc)" \
+		-DCMAKE_C_FLAGS=$(call escape-shell,$(LIBTL_CFLAGS)) \
+		-DPROJECT_API=arm \
+		$(if $(V),, --log-level=ERROR) > /dev/null
+	$(q)cmake --build $(SUBMODULE_BUILD) -- $(if $(V),,-s) > /dev/null
+
+libraries: $(LIB_DIR)/libtl.a
