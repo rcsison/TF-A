@@ -4,11 +4,38 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <plat/common/platform.h>
+#include <services/bl31_lfa.h>
 #include <services/lfa_svc.h>
+#include <services/rmmd_rmm_lfa.h>
 #include <smccc_helpers.h>
+
+static uint32_t lfa_component_count;
+static plat_lfa_component_info_t *lfa_components;
+static struct lfa_activation current_activation;
+
+void lfa_reset_activation(void)
+{
+	current_activation.component_id = U(0xFFFFFFFF);
+	current_activation.prime_status = PRIME_NONE;
+}
+
+static void lfa_initialize_components(void)
+{
+	lfa_component_count = plat_lfa_get_components(&lfa_components);
+
+	if (lfa_component_count == 0U || lfa_components == NULL) {
+		/* unlikely to reach here */
+		ERROR("Invalid LFA component setup: count = %u\n",
+		      lfa_component_count);
+	}
+}
 
 int lfa_setup(void)
 {
+	lfa_initialize_components();
+	lfa_reset_activation();
+
 	return LFA_SUCCESS;
 }
 
@@ -29,6 +56,15 @@ uint64_t lfa_smc_handler(uint32_t smc_fid, u_register_t x1, u_register_t x2,
 		break;
 
 	case LFA_GET_INFO:
+		/**
+		 * The current specification limits this input parameter to be zero for
+		 * version 1.0 of LFA
+		 */
+		if (x1 == 0ULL) {
+			SMC_RET3(handle, LFA_SUCCESS, lfa_component_count, 0);
+		} else {
+			SMC_RET1(handle, LFA_INVALID_PARAMETERS);
+		}
 		break;
 
 	case LFA_GET_INVENTORY:
