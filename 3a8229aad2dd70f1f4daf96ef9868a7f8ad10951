@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd65925c_bf78a6b7",
+        "filename": "drivers/measured_boot/event_log/event_handoff.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-15T15:16:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a7f6e9e_674ab604",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "3a8229aad2dd70f1f4daf96ef9868a7f8ad10951",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce2f330_c8d19cb2",
@@ -132,6 +156,24 @@
       "writtenOn": "2025-04-15T07:46:40Z",
       "side": 1,
       "message": "This file LGTM!",
+      "revId": "3a8229aad2dd70f1f4daf96ef9868a7f8ad10951",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1e04c0_e3a110f7",
+        "filename": "include/drivers/measured_boot/event_log/event_handoff.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-15T15:16:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e676c41_23b773aa",
       "revId": "3a8229aad2dd70f1f4daf96ef9868a7f8ad10951",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
