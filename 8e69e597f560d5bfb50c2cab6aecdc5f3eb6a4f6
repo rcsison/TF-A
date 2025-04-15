@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de27db2_a2b8a97b",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-15T21:31:58Z",
+      "side": 1,
+      "message": "just wondering if cpu_errata_info.h is correct way considering we are duplicating includes? cpu cortex includes may be duplicated incase the file evolves?",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "8e69e597f560d5bfb50c2cab6aecdc5f3eb6a4f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
