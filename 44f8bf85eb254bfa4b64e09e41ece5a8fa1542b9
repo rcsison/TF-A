@@ -39,6 +39,30 @@
       },
       "revId": "44f8bf85eb254bfa4b64e09e41ece5a8fa1542b9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edad08b_35fab70c",
+        "filename": "plat/arm/board/fvp/fvp_bl1_measured_boot.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-15T15:51:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "25d8bc6c_92937270",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 3
+      },
+      "revId": "44f8bf85eb254bfa4b64e09e41ece5a8fa1542b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
