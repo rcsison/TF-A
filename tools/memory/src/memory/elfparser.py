@@ -11,7 +11,7 @@ from typing import BinaryIO, Dict, Tuple
 from elftools.elf.elffile import ELFFile
 from elftools.elf.sections import SymbolTableSection
 
-from memory.image import Region
+from memory.image import Image, Region
 
 
 @dataclass(frozen=True)
@@ -23,7 +23,7 @@ class TfaMemObject:
     children: list
 
 
-class TfaElfParser:
+class TfaElfParser(Image):
     """A class representing an ELF file built for TF-A.
 
     Provides a basic interface for reading the symbol table and other
@@ -49,6 +49,15 @@ class TfaElfParser:
         self._start = elf["e_entry"]
         self._size, self._free = self._get_mem_usage()
         self._end = self._start + self._size
+
+        self._footprint: Dict[str, Region] = {}
+
+        for mem, attrs in self._memory_layout.items():
+            self._footprint[mem] = Region(
+                attrs["start"],
+                attrs["end"],
+                attrs["length"],
+            )
 
     @property
     def symbols(self) -> Dict[str, int]:
@@ -135,20 +144,9 @@ class TfaElfParser:
         """Get a dictionary of segments and their section mappings."""
         return [asdict(v) for k, v in self._segments.items()]
 
-    def get_memory_layout(self) -> Dict[str, Region]:
-        """Get the total memory consumed by this module from the memory
-        configuration.
-            {"rom": {"start": 0x0, "end": 0xFF, "length": ... }
-        """
-        mem_dict = {}
-
-        for mem, attrs in self._memory_layout.items():
-            mem_dict[mem] = Region(
-                attrs["start"],
-                attrs["end"],
-                attrs["length"],
-            )
-        return mem_dict
+    @property
+    def footprint(self) -> Dict[str, Region]:
+        return self._footprint
 
     def get_mod_mem_usage_dict(self):
         """Get the total memory consumed by the module, this combines the

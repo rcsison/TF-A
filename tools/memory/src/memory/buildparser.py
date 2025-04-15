@@ -68,12 +68,8 @@ class TfaBuildParser:
 
     def get_mem_usage_dict(self) -> Dict[str, Dict[str, Region]]:
         """Returns map of memory usage per memory type for each module."""
-        mem_map = {}
-        for k, v in self._modules.items():
-            mod_mem_map = v.get_memory_layout()
-            if len(mod_mem_map):
-                mem_map[k] = mod_mem_map
-        return mem_map
+
+        return {k: v.footprint for k, v in self._modules.items()}
 
     def get_mem_tree_as_dict(self) -> dict:
         """Returns _tree of modules, segments and segments and their total
