@@ -5,6 +5,7 @@
 #
 
 import shutil
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
@@ -14,7 +15,14 @@ from memory.buildparser import TfaBuildParser
 from memory.printer import TfaPrettyPrinter
 
 
-@click.command()
+@dataclass
+class Context:
+    parser: Optional[TfaBuildParser] = None
+    printer: Optional[TfaPrettyPrinter] = None
+
+
+@click.group()
+@click.pass_obj
 @click.option(
     "-r",
     "--root",
@@ -36,30 +44,6 @@ from memory.printer import TfaPrettyPrinter
     help="The target build type.",
     type=click.Choice(["debug", "release"], case_sensitive=False),
 )
-@click.option(
-    "-f",
-    "--footprint",
-    is_flag=True,
-    show_default=True,
-    help="Generate a high level view of memory usage by memory types.",
-)
-@click.option(
-    "-t",
-    "--tree",
-    is_flag=True,
-    help="Generate a hierarchical view of the modules, segments and sections.",
-)
-@click.option(
-    "--depth",
-    default=3,
-    help="Generate a virtual address map of important TF symbols.",
-)
-@click.option(
-    "-s",
-    "--symbols",
-    is_flag=True,
-    help="Generate a map of important TF symbols.",
-)
 @click.option("-w", "--width", type=int)
 @click.option(
     "-d",
@@ -72,14 +56,11 @@ from memory.printer import TfaPrettyPrinter
     is_flag=True,
     help="Analyse the build's map files instead of ELF images.",
 )
-def main(
+def cli(
+    obj: Context,
     root: Path,
     platform: str,
     build_type: str,
-    footprint: str,
-    tree: bool,
-    symbols: bool,
-    depth: int,
     width: Optional[int],
     d: bool,
     no_elf_images: bool,
@@ -89,25 +70,49 @@ def main(
 
     width = width or shutil.get_terminal_size().columns
 
-    parser = TfaBuildParser(build_path, map_backend=no_elf_images)
-    printer = TfaPrettyPrinter(columns=width, as_decimal=d)
+    obj.parser = TfaBuildParser(build_path, map_backend=no_elf_images)
+    obj.printer = TfaPrettyPrinter(columns=width, as_decimal=d)
 
-    if footprint or not (tree or symbols):
-        printer.print_footprint(parser.get_mem_usage_dict())
 
-    if tree:
-        printer.print_mem_tree(
-            parser.get_mem_tree_as_dict(), parser.module_names, depth=depth
-        )
+@cli.command()
+@click.pass_obj
+def footprint(obj):
+    """Generate a high level view of memory usage by memory types."""
 
-    if symbols:
-        expr = (
-            r"(.*)(TEXT|BSS|RO|RODATA|STACKS|_OPS|PMF|XLAT|GOT|FCONF|RELA"
-            r"|R.M)(.*)(START|UNALIGNED|END)__$"
-        )
-        printer.print_symbol_table(
-            parser.filter_symbols(parser.symbols, expr), parser.module_names
-        )
+    obj.printer.print_footprint(obj.parser.get_mem_usage_dict())
+
+
+@cli.command()
+@click.pass_obj
+@click.option(
+    "--depth",
+    default=3,
+    help="Generate a virtual address map of important TF symbols.",
+)
+def tree(obj, depth: int):
+    """Generate a hierarchical view of the modules, segments and sections."""
+
+    obj.printer.print_mem_tree(
+        obj.parser.get_mem_tree_as_dict(), obj.parser.module_names, depth=depth
+    )
+
+
+@cli.command()
+@click.pass_obj
+def symbols(obj):
+    """Generate a map of important TF symbols."""
+
+    expr = (
+        r"(.*)(TEXT|BSS|RO|RODATA|STACKS|_OPS|PMF|XLAT|GOT|FCONF|RELA"
+        r"|R.M)(.*)(START|UNALIGNED|END)__$"
+    )
+    obj.printer.print_symbol_table(
+        obj.parser.filter_symbols(obj.parser.symbols, expr), obj.parser.module_names
+    )
+
+
+def main():
+    cli(obj=Context())
 
 
 if __name__ == "__main__":
