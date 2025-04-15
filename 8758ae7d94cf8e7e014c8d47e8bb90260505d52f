@@ -22,6 +22,30 @@
       },
       "revId": "8758ae7d94cf8e7e014c8d47e8bb90260505d52f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c226294c_9b188f0e",
+        "filename": "drivers/arm/gic/v3/plat_gicv3_base.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-15T07:53:48Z",
+      "side": 0,
+      "message": "please see the patch below. There is no removal of an any API. I have taken care to \"redirect\" as you say - the old way of doing things is kept and in a separate file that old platforms use. I don\u0027t have any intention of removing any APIs either. The work of doing so would be prohibitive and there is no obstacle to keeping it around. The commit messages of the patch stack should reflect this.\n\nThat\u0027s also why I don\u0027t really want to deprecate them - I won\u0027t have a plan for replacing them and I wouldn\u0027t expect old platforms to retroactively change.",
+      "parentUuid": "e5687448_9e6c7cce",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 36
+      },
+      "revId": "8758ae7d94cf8e7e014c8d47e8bb90260505d52f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
