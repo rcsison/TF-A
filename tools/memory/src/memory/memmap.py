@@ -4,20 +4,22 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
+import re
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Dict, List, Optional
 
 import click
 
-from memory.buildparser import TfaBuildParser
+from memory.elfparser import TfaElfParser
+from memory.image import Image
+from memory.mapparser import TfaMapParser
 from memory.printer import TfaPrettyPrinter
 
 
 @dataclass
 class Context:
-    parser: Optional[TfaBuildParser] = None
     printer: Optional[TfaPrettyPrinter] = None
 
 
@@ -51,11 +53,6 @@ class Context:
     default=False,
     help="Display numbers in decimal base.",
 )
-@click.option(
-    "--no-elf-images",
-    is_flag=True,
-    help="Analyse the build's map files instead of ELF images.",
-)
 def cli(
     obj: Context,
     root: Path,
@@ -63,23 +60,44 @@ def cli(
     build_type: str,
     width: Optional[int],
     d: bool,
-    no_elf_images: bool,
 ):
-    build_path = root if root else Path("build/", platform, build_type)
-    click.echo(f"build-path: {build_path.resolve()}")
+    obj.build_path = root if root else Path("build/", platform, build_type)
+    click.echo(f"build-path: {obj.build_path.resolve()}")
 
     width = width or shutil.get_terminal_size().columns
 
-    obj.parser = TfaBuildParser(build_path, map_backend=no_elf_images)
     obj.printer = TfaPrettyPrinter(columns=width, as_decimal=d)
 
 
 @cli.command()
 @click.pass_obj
-def footprint(obj):
+@click.option(
+    "--no-elf-images",
+    is_flag=True,
+    help="Analyse the build's map files instead of ELF images.",
+)
+def footprint(obj, no_elf_images: bool):
     """Generate a high level view of memory usage by memory types."""
 
-    obj.printer.print_footprint(obj.parser.get_mem_usage_dict())
+    elf_image_paths: List[Path] = (
+        [] if no_elf_images else list(obj.build_path.glob("**/*.elf"))
+    )
+
+    map_file_paths: List[Path] = (
+        [] if not no_elf_images else list(obj.build_path.glob("**/*.map"))
+    )
+
+    images: Dict[str, Image] = dict()
+
+    for elf_image_path in elf_image_paths:
+        with open(elf_image_path, "rb") as elf_image_io:
+            images[elf_image_path.stem.upper()] = TfaElfParser(elf_image_io)
+
+    for map_file_path in map_file_paths:
+        with open(map_file_path, "r") as map_file_io:
+            images[map_file_path.stem.upper()] = TfaMapParser(map_file_io)
+
+    obj.printer.print_footprint({k: v.footprint for k, v in images.items()})
 
 
 @cli.command()
@@ -92,23 +110,69 @@ def footprint(obj):
 def tree(obj, depth: int):
     """Generate a hierarchical view of the modules, segments and sections."""
 
-    obj.printer.print_mem_tree(
-        obj.parser.get_mem_tree_as_dict(), obj.parser.module_names, depth=depth
-    )
+    paths: List[Path] = list(obj.build_path.glob("**/*.elf"))
+    images: Dict[str, TfaElfParser] = dict()
+
+    for path in paths:
+        with open(path, "rb") as io:
+            images[path.stem] = TfaElfParser(io)
+
+    mtree: Dict[str, Dict[str, str]] = {
+        k: {
+            "name": k,
+            **v.get_mod_mem_usage_dict(),
+            **{"children": v.get_seg_map_as_dict()},
+        }
+        for k, v in images.items()
+    }
+
+    obj.printer.print_mem_tree(mtree, mtree.keys(), depth=depth)
 
 
 @cli.command()
 @click.pass_obj
-def symbols(obj):
+@click.option(
+    "--no-elf-images",
+    is_flag=True,
+    help="Analyse the build's map files instead of ELF images.",
+)
+def symbols(obj, no_elf_images: bool):
     """Generate a map of important TF symbols."""
 
     expr = (
         r"(.*)(TEXT|BSS|RO|RODATA|STACKS|_OPS|PMF|XLAT|GOT|FCONF|RELA"
         r"|R.M)(.*)(START|UNALIGNED|END)__$"
     )
-    obj.printer.print_symbol_table(
-        obj.parser.filter_symbols(obj.parser.symbols, expr), obj.parser.module_names
+
+    elf_image_paths: List[Path] = (
+        [] if no_elf_images else list(obj.build_path.glob("**/*.elf"))
     )
+
+    map_file_paths: List[Path] = (
+        [] if not no_elf_images else list(obj.build_path.glob("**/*.map"))
+    )
+
+    images: Dict[str, Image] = dict()
+
+    for elf_image_path in elf_image_paths:
+        with open(elf_image_path, "rb") as elf_image_io:
+            images[elf_image_path.stem] = TfaElfParser(elf_image_io)
+
+    for map_file_path in map_file_paths:
+        with open(map_file_path, "r") as map_file_io:
+            images[map_file_path.stem] = TfaMapParser(map_file_io)
+
+    symbols = {k: v.symbols for k, v in images.items()}
+    symbols = {
+        image: {
+            symbol: symbol_value
+            for symbol, symbol_value in symbols.items()
+            if re.match(expr, symbol)
+        }
+        for image, symbols in symbols.items()
+    }
+
+    obj.printer.print_symbol_table(symbols, images.keys())
 
 
 def main():
