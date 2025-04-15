@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "b5311d6a01897ca8334f8ca8bc72e0d3c29f9939",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb2f658_14a32ea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-04-15T09:25:36Z",
+      "side": 1,
+      "message": "Doc-build has passed. LGTM",
+      "revId": "b5311d6a01897ca8334f8ca8bc72e0d3c29f9939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
