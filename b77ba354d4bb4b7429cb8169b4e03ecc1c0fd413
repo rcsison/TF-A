@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2027f8f7_9fbe8dd0",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-15T13:06:17Z",
+      "side": 1,
+      "message": "This does not really help, since \"pauth\" as an extra *extension* name was only introduced later (GCC 11). \".arch armv8.3-a; xpaci %0\\n\" worked for me with GCC 9, though.",
+      "revId": "b77ba354d4bb4b7429cb8169b4e03ecc1c0fd413",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
