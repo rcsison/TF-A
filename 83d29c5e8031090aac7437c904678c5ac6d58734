@@ -16,6 +16,29 @@
       "message": "Only failure due to new files",
       "revId": "83d29c5e8031090aac7437c904678c5ac6d58734",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133be856_2adc758d",
+        "filename": "lib/el3_runtime/aarch64/context_debug.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-15T16:04:12Z",
+      "side": 1,
+      "message": "I am not against this, Just wondering are we increasing image size due to this runtime checks?",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "83d29c5e8031090aac7437c904678c5ac6d58734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
