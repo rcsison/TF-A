@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bfdb45_89bd24b7",
+        "filename": "lib/cpus/aarch64/neoverse_v2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001493
+      },
+      "writtenOn": "2025-04-16T03:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa91df9_2da4edc1",
+      "range": {
+        "startLine": 111,
+        "startChar": 30,
+        "endLine": 111,
+        "endChar": 36
+      },
+      "revId": "bc793fcd52e09c1b0a4e17d60b5ee09813a08e68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69cf2af8_e150ffd8",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-14T15:48:52Z",
       "side": 1,
       "message": "nit: convert spaces between instruction and operands to tabs; and add spaces between operands as in line [#178](https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36151/4/lib/cpus/aarch64/neoverse_v2.S#178).",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "bc793fcd52e09c1b0a4e17d60b5ee09813a08e68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fca02ce_5fa6ff17",
+        "filename": "lib/cpus/aarch64/neoverse_v2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001493
+      },
+      "writtenOn": "2025-04-16T03:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69cf2af8_e150ffd8",
       "range": {
         "startLine": 113,
         "startChar": 4,
