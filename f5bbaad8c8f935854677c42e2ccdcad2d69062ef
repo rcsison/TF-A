@@ -141,6 +141,30 @@
       },
       "revId": "f5bbaad8c8f935854677c42e2ccdcad2d69062ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e52279c_41be8faa",
+        "filename": "lib/cpus/aarch64/cortex_a76.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-16T19:57:34Z",
+      "side": 1,
+      "message": "ok, still under discussion will take as a separate patch",
+      "parentUuid": "ef874fa5_0579ada1",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 53
+      },
+      "revId": "f5bbaad8c8f935854677c42e2ccdcad2d69062ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
