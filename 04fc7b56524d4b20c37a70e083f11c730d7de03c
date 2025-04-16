@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50381b7d_ed916a31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-04-16T10:52:12Z",
+      "side": 1,
+      "message": "Yes, what Andre says is largely true but there are cases when partners want to  the same binary to run on closely related hardware (perhaps the hardware only differ in CPU arch versions). It does simplify deployment story for partners who have a range of hardware to support.\n\nHence the the dynamic detection is not only a FVP/QEMU/FPGA feature. In fact, there are some cases when the features have differed between Big and Little cores for some or other reason. So building a dynamic binary is an essential capability for end platforms.\n\nSome of this discussion is a bit moot for PAuth but I think it does make sense to call this nuance in some form. Perhaps this can be mentioned next to the build option for PAuth.\n\n\n\u003e \"wherever possible, features should be built as static. Dynamic features may have unwanted side effects\".\n\nThat is a bit too vague and as mentioned above, dynamic has its benefits for partners.\n\nSomething like this is better : \"Note that setting BRANCH_PROTECTION\u003d5 will use backward compatible PAuth instructions which may not be as optimal as ones set when BRANCH_PROTECTION\u003dxxx\".",
+      "parentUuid": "b31879ae_25bcad04",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "04fc7b56524d4b20c37a70e083f11c730d7de03c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eec54f11_4e0271d2",
         "filename": "bl31/aarch64/crash_reporting.S",
         "patchSetId": 10
