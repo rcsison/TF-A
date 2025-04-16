@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd90aca_64a1aed3",
+        "filename": "lib/cpus/aarch64/cortex_a510.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-16T19:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f986c4_b7f0e48d",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "f5bbaad8c8f935854677c42e2ccdcad2d69062ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb842cbc_cc9de41b",
@@ -85,6 +109,30 @@
       "writtenOn": "2025-04-11T16:00:29Z",
       "side": 1,
       "message": "this erratum is out of order and might require an add_erratum_entry(a separate patch but once that patch is added before this patch , this erratum would need to be ordered)",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 53
+      },
+      "revId": "f5bbaad8c8f935854677c42e2ccdcad2d69062ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef874fa5_0579ada1",
+        "filename": "lib/cpus/aarch64/cortex_a76.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-16T19:22:59Z",
+      "side": 1,
+      "message": "check_erratum_custom_start/end don\u0027t have that?",
+      "parentUuid": "bb842cbc_cc9de41b",
       "range": {
         "startLine": 437,
         "startChar": 0,
