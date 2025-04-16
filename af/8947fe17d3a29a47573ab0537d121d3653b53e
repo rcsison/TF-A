@@ -1,0 +1,11 @@
+Allow-CI+2: Yann Gautier <yann.gautier@st.com>
+Code-Owner-Review+1: Chris Kay <chris.kay@arm.com>
+Code-Review+1: Harrison Mutai <harrison.mutai@arm.com>
+Maintainer-Review+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Verified+1: Chris Kay <chris.kay@arm.com>
+Submitted-by: Manish V Badarkhe <manish.badarkhe@arm.com>
+Submitted-at: Wed, 16 Apr 2025 11:35:26 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35528
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
