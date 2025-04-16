@@ -168,6 +168,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba333ca9_db38b969",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-16T13:27:55Z",
+      "side": 1,
+      "message": "discussed offline. BRANCH_PROTECTION does not influence the generated pauth instructions in any way. That is done by -march (via ARM_ARCH). I have left a mention of this for awareness.",
+      "parentUuid": "50381b7d_ed916a31",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "04fc7b56524d4b20c37a70e083f11c730d7de03c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eec54f11_4e0271d2",
