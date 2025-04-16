@@ -179,6 +179,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c745f9_af401b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-16T15:29:30Z",
+      "side": 1,
+      "message": "That sounds like a nice topic for a pub discussion, but I will not chime in here now, just wanted to point to: https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-guidelines.html#favor-c-language-over-assembly-language",
+      "parentUuid": "7df3b113_003cd5ca",
+      "revId": "59bec1e9f5a107feea5bf2c2d0361d05f70572ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e14dd4c_320a7f92",
