@@ -16,6 +16,24 @@
       "message": "nit: Errata 1286807 and 1165522 are missing an add_erratum_entry, which is required by the Errata ABI to report whether the errata are implemented or not.",
       "revId": "76d3e19da3eba18f4762995cd453b428e913419a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4192356d_772a526f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-16T20:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28672bee_bdf34cba",
+      "revId": "76d3e19da3eba18f4762995cd453b428e913419a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
