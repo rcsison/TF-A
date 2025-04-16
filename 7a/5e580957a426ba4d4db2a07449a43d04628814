@@ -1,0 +1,11 @@
+Allow-CI+1: André Przywara <andre.przywara@arm.com>
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Owner-Review+1: Divin Raj <divin.raj@arm.com>
+Allow-CI+1: Yann Gautier <yann.gautier@st.com>
+Code-Review+1: Divin Raj <divin.raj@arm.com>
+Submitted-by: Yann Gautier <yann.gautier@st.com>
+Submitted-at: Wed, 16 Apr 2025 12:12:09 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37259
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
