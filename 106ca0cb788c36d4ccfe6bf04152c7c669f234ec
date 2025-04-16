@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6da31a_d79811cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-16T20:08:39Z",
+      "side": 1,
+      "message": "Using the test patch https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37446 and test run https://ci.trustedfirmware.org/job/tf-a-static-checks/13789/\nwe see static failure with out of order reporting.\n\nNow with out of order files fixed with patch https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37145 and CI run\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/13791/\n\nWe see static checks pass for files have in-order fixes.\n\n[...]\n\n****** Checking ascending order of CPU ERRATUM and CVE in the patch series ******\n\nINFO:root:Checking CPU files modified between patches ec56d5951f03bab04a23c83288da527c6c3499dc and HEAD  ...\nINFO:root:Checking File lib/cpus/aarch64/cortex_a510.S .....\nINFO:root:Workarounds matched correctly, and Errata IDs and CVE\u0027s are in ascending order.\nINFO:root:Checking File lib/cpus/aarch64/cortex_a55.S .....\nINFO:root:Workarounds matched correctly, and Errata IDs and CVE\u0027s are in ascending order.\nINFO:root:Checking File lib/cpus/aarch64/cortex_a76.S .....\nINFO:root:Workarounds matched correctly, and Errata IDs and CVE\u0027s are in ascending order.\n\nResult : SUCCESS\n\n[...]",
+      "revId": "106ca0cb788c36d4ccfe6bf04152c7c669f234ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
