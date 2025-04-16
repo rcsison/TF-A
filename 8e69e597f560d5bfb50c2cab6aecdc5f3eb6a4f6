@@ -22,6 +22,75 @@
       },
       "revId": "8e69e597f560d5bfb50c2cab6aecdc5f3eb6a4f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702a5cd3_161cafce",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-16T07:10:25Z",
+      "side": 1,
+      "message": "this whole array is only neeeded in errata_abi_main.c right? If so, it should stay there, this isn\u0027t generic information.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "8e69e597f560d5bfb50c2cab6aecdc5f3eb6a4f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a160b168_093d2998",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-16T07:10:25Z",
+      "side": 1,
+      "message": "check_erratum_status() please. There\u0027s nothing Arm specific in this (well besides that tfa is arm\u0027s product, but you know...) and we should signal this.",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 32
+      },
+      "revId": "8e69e597f560d5bfb50c2cab6aecdc5f3eb6a4f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba212893_99594d23",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-16T07:10:25Z",
+      "side": 1,
+      "message": "EM_XYZ is still errata ABI. It would be better to have this whole thing be called get_erratum() or similar and the caller performs these checks. The workarounds SMCs don\u0027t really care about the EM_HIGHER_EL_MITIGATION status for example",
+      "range": {
+        "startLine": 171,
+        "startChar": 13,
+        "endLine": 171,
+        "endChar": 36
+      },
+      "revId": "8e69e597f560d5bfb50c2cab6aecdc5f3eb6a4f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
