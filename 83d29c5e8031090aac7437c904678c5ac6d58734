@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "08bb6950_c5c579db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-16T07:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1b4633b_e2c85b43",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "83d29c5e8031090aac7437c904678c5ac6d58734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f7c2ce6c_62f6317a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 18
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-15T21:03:30Z",
       "side": 1,
       "message": "whitespace",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 2
+      },
+      "revId": "83d29c5e8031090aac7437c904678c5ac6d58734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb671ab_a06d9f10",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 18
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-16T07:37:36Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure it\u0027s correct",
+      "parentUuid": "7addea45_aa4608ee",
       "range": {
         "startLine": 208,
         "startChar": 0,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "Yes, but only a small bit - if you mean just the runtime checks. The bl1.bin, bl2.bin and bl31.bin image files stay the same size. For BL31 I count seven instances of the CPUID check (in the .elf file), each costing five instructions. That\u0027s just filling up the gap in one of the .text pages, as it seems. BL1 has four places, BL2 three.",
       "parentUuid": "133be856_2adc758d",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "83d29c5e8031090aac7437c904678c5ac6d58734",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a592e16_4f015d68",
+        "filename": "lib/el3_runtime/aarch64/context_debug.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-16T07:37:36Z",
+      "side": 1,
+      "message": "we also increase size with any new feature anyway. But I\u0027ve kept pauth to be static on all platforms for now so the dynamic checks will be compiled away, resulting in code very similar to what is today.",
+      "parentUuid": "3b9a4bd2_1d7864b0",
       "range": {
         "startLine": 71,
         "startChar": 5,
