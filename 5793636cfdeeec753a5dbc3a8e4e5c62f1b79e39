@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bca2fbb_336ffda6",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-04-17T16:27:15Z",
+      "side": 1,
+      "message": "is an explicit typecast good to have? (uint32_t)x1",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56ecac6_3d5277be",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-04-17T16:27:15Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcd4f12_9c3de70b",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-04-17T16:27:15Z",
+      "side": 1,
+      "message": "nitpick:\nwould it be possible to create a local helper utility to pack this information into the return parameter? I feel it improves the ease of readability.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 77
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
