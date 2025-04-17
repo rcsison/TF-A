@@ -6,6 +6,14 @@
 
 import re
 from pathlib import Path
+from typing import (
+    Any,
+    Dict,
+    List,
+    Tuple,
+    Type,
+    Union,
+)
 
 from memory.elfparser import TfaElfParser
 from memory.mapparser import TfaMapParser
@@ -14,73 +22,78 @@ from memory.mapparser import TfaMapParser
 class TfaBuildParser:
     """A class for performing analysis on the memory layout of a TF-A build."""
 
-    def __init__(self, path: Path, map_backend=False):
-        self._modules = dict()
-        self._path = path
-        self.map_backend = map_backend
+    _modules: Dict[str, Union[TfaElfParser, TfaMapParser]]
+    _path: Path
+    _map_backend: bool
+
+    def __init__(self, path: Path, map_backend: bool = False):
+        self._modules: Dict[str, Union[TfaElfParser, TfaMapParser]] = {}
+        self._path: Path = path
+        self._map_backend: bool = map_backend
         self._parse_modules()
 
-    def __getitem__(self, module: str):
+    def __getitem__(self, module: str) -> Union[TfaElfParser, TfaMapParser]:
         """Returns an TfaElfParser instance indexed by module."""
         return self._modules[module]
 
     def _parse_modules(self):
         """Parse the build files using the selected backend."""
-        backend = TfaElfParser
-        files = list(self._path.glob("**/*.elf"))
-        io_perms = "rb"
+        backend: Type[Union[TfaElfParser, TfaMapParser]] = TfaElfParser
+        files: List[Path] = list(self._path.glob("**/*.elf"))
+        io_perms: str = "rb"
 
-        if self.map_backend or len(files) == 0:
+        if self._map_backend or not list(files):
             backend = TfaMapParser
-            files = self._path.glob("**/*.map")
+            files = list(self._path.glob("**/*.map"))
             io_perms = "r"
 
         for file in files:
-            module_name = file.name.split("/")[-1].split(".")[0]
+            module_name: str = file.name.rsplit("/", 1)[-1].rsplit(".", 1)[0]
             with open(file, io_perms) as f:
                 self._modules[module_name] = backend(f)
 
-        if not len(self._modules):
+        if not self._modules:
             raise FileNotFoundError(
                 f"failed to find files to analyse in path {self._path}!"
             )
 
     @property
-    def symbols(self) -> list:
+    def symbols(self) -> List[Tuple[str, int, str]]:
         return [(*sym, k) for k, v in self._modules.items() for sym in v.symbols]
 
     @staticmethod
-    def filter_symbols(symbols: list, regex: str = None) -> list:
+    def filter_symbols(
+        symbols: List[Tuple[str, int, str]], regex: str
+    ) -> List[Tuple[str, int, str]]:
         """Returns a map of symbols to modules."""
-        regex = r".*" if not regex else regex
         return sorted(
-            filter(lambda s: re.match(regex, s[0]), symbols),
+            [s for s in symbols if re.match(regex, s[0])],
             key=lambda s: (-s[1], s[0]),
             reverse=True,
         )
 
-    def get_mem_usage_dict(self) -> dict:
+    def get_mem_usage_dict(self) -> Dict[str, Dict[str, Dict[str, int]]]:
         """Returns map of memory usage per memory type for each module."""
-        mem_map = {}
+        mem_map: Dict[str, Dict[str, Dict[str, int]]] = {}
         for k, v in self._modules.items():
-            mod_mem_map = v.get_memory_layout()
-            if len(mod_mem_map):
+            mod_mem_map: Dict[str, Dict[str, int]] = v.get_memory_layout()
+            if mod_mem_map:
                 mem_map[k] = mod_mem_map
         return mem_map
 
-    def get_mem_tree_as_dict(self) -> dict:
-        """Returns _tree of modules, segments and segments and their total
+    def get_mem_tree_as_dict(self) -> Dict[str, Dict[str, Any]]:
+        """Returns tree of modules, segments and segments and their total
         memory usage."""
         return {
             k: {
                 "name": k,
                 **v.get_mod_mem_usage_dict(),
-                **{"children": v.get_seg_map_as_dict()},
+                "children": v.get_seg_map_as_dict(),
             }
             for k, v in self._modules.items()
         }
 
     @property
-    def module_names(self):
+    def module_names(self) -> List[str]:
         """Returns sorted list of module names."""
         return sorted(self._modules.keys())
