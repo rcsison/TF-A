@@ -33,6 +33,24 @@
       "message": "Thanks for doing this. Much needed clarification for all the confusion around UUID and the 4 32-bit format that is used across the FF-A interface.",
       "revId": "6fe3c58cb7e2d8ba26cad1f096350413ea644f2f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9848be7f_73d3f24b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-17T07:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ef3bbf_e2c423ff",
+      "revId": "6fe3c58cb7e2d8ba26cad1f096350413ea644f2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
