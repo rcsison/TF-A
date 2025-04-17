@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80001dd_3e95c338",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-04-17T16:45:23Z",
+      "side": 1,
+      "message": "I am wondering if we should extend the check and also see if current_activation.component_id is invalid",
+      "revId": "7a85ecdd7ba71e1765936d352b153e7d2f7141a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
