@@ -112,6 +112,11 @@ endif
 WARNINGS	+=		-Wunused-but-set-variable -Wmaybe-uninitialized	\
 				-Wpacked-bitfield-compat -Wshift-overflow=2 \
 				-Wlogical-op
+# __builtin functions and LTO do not work together (see
+# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=63215) leading to unresolved
+# symbols. On GCC >= 14 this can be worked around with fat LTO objects. Tradeoff
+# is that this will not alert of any files compiled without LTO.
+WARNINGS	+=		-ffat-lto-objects
 
 else
 # using clang
