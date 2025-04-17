@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bcb9912_b5da0a9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-17T07:52:53Z",
+      "side": 1,
+      "message": "bti ;-)\nOr even better with (cpufeat) as bti is marked deprecated in changelog.yaml.\n\nThis is reported by commitlint checker (https://ci.trustedfirmware.org/job/tf-a-commitlint/10948/console), but this is strangely not marked as an error of the CI job.\nThe pauth scope used in your previous patch is also marked deprecated, and cpufeat is preferred.",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "c2a8d3427b5e9a9792c78e12689e308be5b5596f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
