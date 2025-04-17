@@ -4,7 +4,9 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
+import shutil
 from pathlib import Path
+from typing import Optional
 
 import click
 
@@ -58,7 +60,7 @@ from memory.printer import TfaPrettyPrinter
     is_flag=True,
     help="Generate a map of important TF symbols.",
 )
-@click.option("-w", "--width", type=int, envvar="COLUMNS")
+@click.option("-w", "--width", type=int)
 @click.option(
     "-d",
     is_flag=True,
@@ -78,12 +80,14 @@ def main(
     tree: bool,
     symbols: bool,
     depth: int,
-    width: int,
+    width: Optional[int],
     d: bool,
     no_elf_images: bool,
 ):
     build_path = root if root else Path("build/", platform, build_type)
     click.echo(f"build-path: {build_path.resolve()}")
+
+    width = width or shutil.get_terminal_size().columns
 
     parser = TfaBuildParser(build_path, map_backend=no_elf_images)
     printer = TfaPrettyPrinter(columns=width, as_decimal=d)
