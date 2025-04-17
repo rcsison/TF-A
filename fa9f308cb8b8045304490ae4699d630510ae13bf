@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f63f61c_68ed2e81",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-04-17T23:36:26Z",
+      "side": 1,
+      "message": "Right, on Hafnium we\u0027d just use the S-EL2 version.\n\nThe issue was on EL3-SPMC where the FF-A version of the SPMC is exactly the same as the SPMD, and the actual version we care about is the SP one (and there\u0027s only a single SP anyway). We could duplicate this code in the SPMC instead and move the responsibility there, but we were trying to avoid having two copies of the same code.",
+      "parentUuid": "4bd0020c_8108120f",
+      "range": {
+        "startLine": 738,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 38
+      },
+      "revId": "fa9f308cb8b8045304490ae4699d630510ae13bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7066d194_338f1a78",
         "filename": "services/std_svc/spmd/spmd_main.c",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2025-04-08T20:17:29Z",
       "side": 1,
       "message": "Similarly it could be possible for the SPMC to be at v1.2+ with LSPs, and an S-EL0/1 SP at a lower \u003cv1.2 FF-A version. \nTherefore should we also use the SPMC version here as well and let the EL3 SPMC perform the appropriate filtering based on the messages target\u0027s FF-A version rather then try to do this from the SPMD itself?",
+      "range": {
+        "startLine": 874,
+        "startChar": 2,
+        "endLine": 874,
+        "endChar": 49
+      },
+      "revId": "fa9f308cb8b8045304490ae4699d630510ae13bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfff8ca6_225c0929",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-04-17T23:36:26Z",
+      "side": 1,
+      "message": "Right, we were intentionally trying to not duplicate this code in EL3-SPMC. We could do it that way, if you\u0027re willing to take on the maintenance.",
+      "parentUuid": "7066d194_338f1a78",
       "range": {
         "startLine": 874,
         "startChar": 2,
