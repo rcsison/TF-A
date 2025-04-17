@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "263d263e_52890468",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-17T10:27:06Z",
+      "side": 1,
+      "message": "I had this in an earlier prototype that was trying to integrate with fTPM in OP-TEE. We don\u0027t need the TB-FW configuration for now so I\u0027ll drop this change. As you\u0027ve pointed out we can probably re-trieve it from the FW_CONFIG that\u0027s loaded in BL1 when the time comes.",
+      "parentUuid": "97d8b8fd_4a620a11",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 42
+      },
+      "revId": "ec60a363c7dc9dc112210734a13b5f3443f6a521",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b475d77a_41412dea",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-17T08:01:07Z",
       "side": 1,
       "message": "Might be missing something, do we need dyn_cfg loading now with TRANSFER_LIST support?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 24
+      },
+      "revId": "ec60a363c7dc9dc112210734a13b5f3443f6a521",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2edab3_49a6c30f",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-17T10:27:06Z",
+      "side": 1,
+      "message": "Same comment as above; we may need this at a later stage if/when we introduce TB-FW configuration for the COT DT. Dropping it from this patch for now.",
+      "parentUuid": "b475d77a_41412dea",
       "range": {
         "startLine": 138,
         "startChar": 0,
