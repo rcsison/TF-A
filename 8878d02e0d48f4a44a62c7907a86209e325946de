@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81bb346a_eef69618",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-17T05:46:49Z",
+      "side": 1,
+      "message": "it is unlikely, yes. But the framework was not designed with that assumption - errata and CVEs are kept quite separate with the CVE field storing the year.\n\nI think it\u0027s good to have if for not other reason that semantics - it becomes quite clear exactly what 5715 represents if we say `(CVE(2017), 5715)` or similar. And I don\u0027t see why this should conflict with the ABI - it can be handled exactly like add_erratum_entry does - 0 mean erratum, otherwise it\u0027s the year of a CVE. So the ABI will always pass 0 and the only assert is that the argument matches whatever is stored in the framework.",
+      "parentUuid": "d87c90aa_0ba556d0",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 30
+      },
+      "revId": "8878d02e0d48f4a44a62c7907a86209e325946de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30b707db_a93e370c",
         "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
         "patchSetId": 14
