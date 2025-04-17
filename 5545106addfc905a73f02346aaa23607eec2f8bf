@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c260649_ddb1ec3b",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-04-17T16:43:22Z",
+      "side": 1,
+      "message": "I am wondering if it is necessary to do memset? The two fieds of this data structure are explicitly being reset in the subsequent lines.",
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12349002_7dd0c893",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 7
