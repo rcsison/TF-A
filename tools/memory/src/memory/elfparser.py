@@ -6,9 +6,10 @@
 
 import re
 from dataclasses import asdict, dataclass
-from typing import BinaryIO
+from typing import BinaryIO, Tuple
 
 from elftools.elf.elffile import ELFFile
+from elftools.elf.sections import SymbolTableSection
 
 
 @dataclass(frozen=True)
@@ -34,9 +35,11 @@ class TfaElfParser:
 
         elf = ELFFile(elf_file)
 
+        symtab = elf.get_section_by_name(".symtab")
+        assert type(symtab) is SymbolTableSection
+
         self._symbols = {
-            sym.name: sym.entry["st_value"]
-            for sym in elf.get_section_by_name(".symtab").iter_symbols()
+            sym.name: sym.entry["st_value"] for sym in symtab.iter_symbols()
         }
 
         self.set_segment_section_map(elf.iter_segments(), elf.iter_sections())
@@ -65,16 +68,19 @@ class TfaElfParser:
         vaddr = "p_vaddr" if segment else "sh_addr"
         size = "p_memsz" if segment else "sh_size"
 
+        name = name if segment else elf_obj.name
+        assert name is not None
+
         # TODO figure out how to handle free space for sections and segments
         return TfaMemObject(
-            name if segment else elf_obj.name,
+            name,
             elf_obj[vaddr],
             elf_obj[vaddr] + elf_obj[size],
             elf_obj[size],
             [] if not children else children,
         )
 
-    def _get_mem_usage(self) -> (int, int):
+    def _get_mem_usage(self) -> Tuple[int, int]:
         """Get total size and free space for this component."""
         size = free = 0
 
