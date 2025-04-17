@@ -22,6 +22,30 @@
       },
       "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bb464c_ac57ca00",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-17T07:32:02Z",
+      "side": 1,
+      "message": "Thank you for raising this, it’s a valid concern.\n\nHere’s the reasoning behind the current approach:\n\nThe initialization of components is static and based on platform-defined data. While it’s possible to perform this setup early, I think handling it within the ``LFA_GET_INFO SMC`` is better, as it ensures initialization happens only when needed. This lazy initialization approach—guarded by the ``lfa_component_count \u003d\u003d 0U`` check—keeps the logic self-contained and avoids relying on early platform setup, which may not be guaranteed on all platforms.\n\nBy doing it in the SMC, we avoid imposing early platform dependencies and ensure the components are initialized exactly once, regardless of when ``LFA_GET_INFO`` is called.\n\nAs for the concern about side effects between PRIME and ACTIVATE: since the initialization is designed to run only once and is skipped after that, it shouldn’t interfere with the activation flow.\n\nThis is what I’m thinking, but I’m happy to revisit it if there’s a better alternative - like moving it to ``lfa_setup``, as you suggested. I didn’t go down that path due to the reasoning above, but I’m open to further discussion if you think it’s a better fit.",
+      "parentUuid": "6849cee6_11050b29",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
