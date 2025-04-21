@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91551432_0fb7a5db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-04-21T06:31:28Z",
+      "side": 1,
+      "message": "Amit,\nPlease update docs/plat/xilinx-versal-net.rst as well with the build option and usage",
+      "revId": "317399ac97eca7ddea546d3d45602c4834822c83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
