@@ -10,7 +10,6 @@ from typing import (
     Any,
     BinaryIO,
     Dict,
-    ItemsView,
     Iterable,
     List,
     Optional,
@@ -71,8 +70,8 @@ class TfaElfParser:
         self._end = self._start + self._size
 
     @property
-    def symbols(self) -> ItemsView[str, int]:
-        return self._symbols.items()
+    def symbols(self) -> Dict[str, int]:
+        return self._symbols
 
     @staticmethod
     def tfa_mem_obj_factory(
