@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8f27fa_bb9fa8d2",
+        "filename": "plat/mediatek/drivers/ufs/rules.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-22T07:28:21Z",
+      "side": 1,
+      "message": "This `ifeq ... wildcard` is unnecessary.",
+      "revId": "893cd37ebb7f5530197f9899af6a659824319e70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60724db_9723008e",
+        "filename": "plat/mediatek/drivers/ufs/rules.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-22T07:28:21Z",
+      "side": 1,
+      "message": "We only need to guard this with `ifeq ($(MTKLIB_PATH),)`. `$(LOCAL_DIR)/ufs_ctrl.c` could be added unconditionally.",
+      "revId": "893cd37ebb7f5530197f9899af6a659824319e70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405480e6_9591494e",
+        "filename": "plat/mediatek/drivers/ufs/ufs_ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-22T07:28:21Z",
+      "side": 1,
+      "message": "extra blank line",
+      "revId": "893cd37ebb7f5530197f9899af6a659824319e70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a1bccd_e82a5744",
+        "filename": "plat/mediatek/mt8196/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-22T07:28:21Z",
+      "side": 1,
+      "message": "I don\u0027t think we need `LIB_MODULES` in this public TF-A repo. `$(MTK_PLAT)/drivers/ufs` could be added to `MODULES-y` here.",
+      "revId": "893cd37ebb7f5530197f9899af6a659824319e70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
