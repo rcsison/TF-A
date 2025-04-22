@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d5efbe_a3000ec0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-04-22T17:08:35Z",
+      "side": 1,
+      "message": "Generic",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "9a30cf4624b5393c186cd8357d114f40e4f25785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfab73c2_c3f99eab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-04-22T17:08:35Z",
+      "side": 1,
+      "message": "nitpick: Arm",
+      "range": {
+        "startLine": 9,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "9a30cf4624b5393c186cd8357d114f40e4f25785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8689432c_4203c50b",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-04-22T17:08:35Z",
+      "side": 1,
+      "message": "nitpick: any experimental build option has moved to https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37637/3/docs/getting_started/build-options.rst#b1409\n\nso I wonder if this should be refactored to move GICv5 option under this section.",
+      "range": {
+        "startLine": 1315,
+        "startChar": 18,
+        "endLine": 1315,
+        "endChar": 30
+      },
+      "revId": "9a30cf4624b5393c186cd8357d114f40e4f25785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bbf666_ecad96d1",
+        "filename": "drivers/arm/gicv5/gicv5_cpuif.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-04-22T17:08:35Z",
+      "side": 1,
+      "message": "I wonder about all those `*.c` and `*.h` placeholder files, are they really needed in this change? I guess this is to make this individual patch build?",
+      "revId": "9a30cf4624b5393c186cd8357d114f40e4f25785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
