@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9681e9ce_1fa97f10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-04-22T15:23:31Z",
+      "side": 1,
+      "message": "The CI errors are not related to changes seen here...",
+      "revId": "2564d4445db99c5d6f3ab31c72291457f37e6ccd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
