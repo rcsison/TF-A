@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67fde01_d6e18245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-04-22T17:08:51Z",
+      "side": 1,
+      "message": "Added ManishB in Cc for checking DRTM bits.",
+      "revId": "d94184c780eaf043e6c21e515c6bb0e7a254c8ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
