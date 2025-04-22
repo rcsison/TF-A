@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41618b0b_56aafb03",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-22T08:22:24Z",
+      "side": 1,
+      "message": "BL1 does not have an EL1 component, it\u0027s only BL2. And the comment isn\u0027t clear for what the tradition is to break it. If a comment is needed, a better one would be that pauth will be used at all ELs so it must be initialised there too, unlike other features which won\u0027t be used outside of BL31.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "8dd839c898d1faa205910bb1e683f91d363dd582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
