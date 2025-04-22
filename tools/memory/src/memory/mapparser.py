@@ -23,8 +23,8 @@ class TfaMapParser:
         self._symbols = self.read_symbols(map_file)
 
     @property
-    def symbols(self):
-        return self._symbols.items()
+    def symbols(self) -> Dict[str, int]:
+        return self._symbols
 
     @staticmethod
     def read_symbols(file: TextIO) -> dict:

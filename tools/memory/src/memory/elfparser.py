@@ -51,8 +51,8 @@ class TfaElfParser:
         self._end = self._start + self._size
 
     @property
-    def symbols(self):
-        return self._symbols.items()
+    def symbols(self) -> Dict[str, int]:
+        return self._symbols
 
     @staticmethod
     def tfa_mem_obj_factory(elf_obj, name=None, children=None, segment=False):

@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
-from typing import Dict
+from typing import Dict, List, Tuple
 
 from anytree import RenderTree
 from anytree.importer import DictImporter
@@ -101,7 +101,7 @@ class TfaPrettyPrinter:
 
     def print_symbol_table(
         self,
-        symbols: list,
+        symbols: Dict[str, Dict[str, int]],
         modules: list,
         start: int = 12,
     ):
@@ -116,6 +116,14 @@ class TfaPrettyPrinter:
             " " * start + "".join(self.format_args(*modules, fmt=f"^{col_width}"))
         ]
         last_addr = None
+
+        symbols: List[Tuple[str, int, str]] = [
+            (name, addr, mod)
+            for mod, syms in symbols.items()
+            for name, addr in syms.items()
+        ]
+
+        symbols.sort(key=lambda x: (-x[1], x[0]), reverse=True)
 
         for i, (name, addr, mod) in enumerate(symbols):
             # Do not print out an address twice if two symbols overlap,
