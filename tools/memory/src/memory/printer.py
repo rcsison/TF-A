@@ -118,7 +118,7 @@ class TfaPrettyPrinter:
 
     def print_symbol_table(
         self,
-        symbols: List[Tuple[str, int, str]],
+        symbols: Dict[str, Dict[str, int]],
         modules: List[str],
         start: int = 12,
     ):
@@ -135,7 +135,15 @@ class TfaPrettyPrinter:
 
         last_addr: Optional[int] = None
 
-        for i, (name, addr, mod) in enumerate(symbols):
+        symbols_list: List[Tuple[str, int, str]] = [
+            (name, addr, mod)
+            for mod, syms in symbols.items()
+            for name, addr in syms.items()
+        ]
+
+        symbols_list.sort(key=lambda x: (-x[1], x[0]), reverse=True)
+
+        for i, (name, addr, mod) in enumerate(symbols_list):
             # Do not print out an address twice if two symbols overlap,
             # for example, at the end of one region and start of another.
             leading = f"{addr:{num_fmt}} " + "" if addr != last_addr else " " * start
@@ -146,7 +154,7 @@ class TfaPrettyPrinter:
                     modules.index(mod),
                     len(modules),
                     col_width,
-                    is_edge=(i == 0 or i == len(symbols) - 1),
+                    is_edge=(i == 0 or i == len(symbols_list) - 1),
                 )
             )
 
