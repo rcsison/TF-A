@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1e3645_15152dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-23T09:21:35Z",
+      "side": 1,
+      "message": "some nits but it\u0027s LGTM",
+      "revId": "c92d16c787605326691ba413851fe6853734947c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3108ce_4b7cdc15",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-23T09:21:35Z",
+      "side": 1,
+      "message": "nit: please put this in a macro like is_feat_sysreg128_present_asm and co",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "c92d16c787605326691ba413851fe6853734947c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb1facf_e9b90f80",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-23T09:21:35Z",
+      "side": 1,
+      "message": "nit: please write SCTLR2_EL2.EnPACM here.",
+      "revId": "c92d16c787605326691ba413851fe6853734947c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
