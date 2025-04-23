@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9a1686_b2260494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-04-23T07:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fedcdfc9_c29fbca1",
+      "revId": "c7ec9af9bcbbf69bce537cc0ae4244e0270e2c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29fed488_33cbd5b6",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-22T11:45:10Z",
       "side": 1,
       "message": "10:42:56 Warning, treated as error:\n10:42:56 /home/buildslave/workspace/tf-a-builder/trusted-firmware-a/docs/about/maintainers.rst:916:Title underline too short.",
+      "revId": "c7ec9af9bcbbf69bce537cc0ae4244e0270e2c89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821c8dbe_8dc8d825",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-04-23T07:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29fed488_33cbd5b6",
       "revId": "c7ec9af9bcbbf69bce537cc0ae4244e0270e2c89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
