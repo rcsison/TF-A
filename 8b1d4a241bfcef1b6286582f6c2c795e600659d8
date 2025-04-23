@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68ba36c_edfbf33b",
+        "filename": "docs/about/lts.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-23T15:52:34Z",
+      "side": 1,
+      "message": "nit: most parts of doc is 80 chars aligned?",
+      "range": {
+        "startLine": 303,
+        "startChar": 78,
+        "endLine": 303,
+        "endChar": 86
+      },
+      "revId": "8b1d4a241bfcef1b6286582f6c2c795e600659d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
