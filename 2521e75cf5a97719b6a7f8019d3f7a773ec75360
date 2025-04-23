@@ -16,6 +16,63 @@
       "message": "Unrelated errors related to juno. Manually setting verified+1",
       "revId": "2521e75cf5a97719b6a7f8019d3f7a773ec75360",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60af22a_5defbbe1",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 19
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-23T09:26:44Z",
+      "side": 1,
+      "message": "nit: isn\u0027t this one redundant too? Unless I\u0027m misreading it, it\u0027s the same as declare_cpu_ops",
+      "revId": "2521e75cf5a97719b6a7f8019d3f7a773ec75360",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72214806_69e02713",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-23T09:26:44Z",
+      "side": 1,
+      "message": "nit: check_erratum_applies would be better",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 28
+      },
+      "revId": "2521e75cf5a97719b6a7f8019d3f7a773ec75360",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf7376b_64d1b35d",
+        "filename": "lib/cpus/errata_common.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-23T09:26:44Z",
+      "side": 1,
+      "message": "nit: return ERRATA_NOT_APPLIES and save on the variable",
+      "revId": "2521e75cf5a97719b6a7f8019d3f7a773ec75360",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
