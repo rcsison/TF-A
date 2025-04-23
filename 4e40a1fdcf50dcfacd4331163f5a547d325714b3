@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d362d2_ae9c5f70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-04-23T09:23:09Z",
+      "side": 1,
+      "message": "Sorry, this patch requires the pmic driver, but it is not ready yet.",
+      "revId": "4e40a1fdcf50dcfacd4331163f5a547d325714b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
