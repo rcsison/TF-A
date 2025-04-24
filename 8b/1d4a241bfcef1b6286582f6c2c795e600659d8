@@ -1,0 +1,12 @@
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Maintainer-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Code-Owner-Review+1: Chris Palmer <palmer@google.com>
+Allow-CI+1: Bipin Ravi <bipin.ravi@arm.com>
+Allow-CI+1: Yann Gautier <yann.gautier@st.com>
+Allow-CI+1: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-by: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-at: Fri, 25 Apr 2025 00:06:53 +0200
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37689
+Comments-Total: 3
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
