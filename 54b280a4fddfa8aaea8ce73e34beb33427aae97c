@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b567d94d_54560be6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-24T04:53:33Z",
+      "side": 1,
+      "message": "This patch doesn\u0027t seem needed here in TF-A upstream repo.",
+      "revId": "54b280a4fddfa8aaea8ce73e34beb33427aae97c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
