@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edb9ee4_2444bfc1",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-24T21:19:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ba2cc65d_20434d0f",
+      "range": {
+        "startLine": 786,
+        "startChar": 30,
+        "endLine": 786,
+        "endChar": 31
+      },
+      "revId": "ee94dc5fbe5912f82de36662ebdf8dd38ab05aab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fb84eff_2756f1b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-24T13:18:00Z",
       "side": 1,
       "message": "... or the SMC is not present if the version is \u003c 0.6.\n\n\nNot needed for x1 error codes.",
+      "range": {
+        "startLine": 967,
+        "startChar": 60,
+        "endLine": 967,
+        "endChar": 61
+      },
+      "revId": "ee94dc5fbe5912f82de36662ebdf8dd38ab05aab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6334bd60_f8fff7a0",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1000910
+      },
+      "writtenOn": "2025-04-24T21:19:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5fb84eff_2756f1b3",
       "range": {
         "startLine": 967,
         "startChar": 60,
