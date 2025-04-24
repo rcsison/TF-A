@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f345f14c_5035713e",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T16:40:42Z",
+      "side": 1,
+      "message": "On NVIDIA platforms these values are decided at boot time. So they are not static values as Arm platforms. Do you have any assumptions around these being static?",
+      "range": {
+        "startLine": 665,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 51
+      },
+      "revId": "ade1a4b89e8ed9480c63d081095441d32d1e60bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
