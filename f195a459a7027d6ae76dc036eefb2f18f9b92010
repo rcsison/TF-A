@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de87b5c_a33b7a71",
+        "filename": "plat/mediatek/drivers/mminfra/mt8196/mminfra-plat.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-04-24T15:43:06Z",
+      "side": 1,
+      "message": "Rename to mminfra.c and mminfra.h? If there\u0027s a header file naming collision, we can rename the common mminfra.h to mminfra_common.h.",
+      "revId": "f195a459a7027d6ae76dc036eefb2f18f9b92010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77953d33_7b3386cc",
+        "filename": "plat/mediatek/drivers/mminfra/mt8196/mminfra-plat.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-04-24T15:43:06Z",
+      "side": 1,
+      "message": "Is this order the convention in this repo?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "f195a459a7027d6ae76dc036eefb2f18f9b92010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a863b1_38fec778",
+        "filename": "plat/mediatek/drivers/mminfra/mt8196/mminfra-plat.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-04-24T15:43:06Z",
+      "side": 1,
+      "message": "Rename all \"timeout\" in this file to \"retry\".",
+      "revId": "f195a459a7027d6ae76dc036eefb2f18f9b92010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abff98d_3f8da785",
+        "filename": "plat/mediatek/drivers/mminfra/mt8196/mminfra-plat.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-04-24T15:43:06Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "f195a459a7027d6ae76dc036eefb2f18f9b92010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd43ae09_399cfcaa",
+        "filename": "plat/mediatek/drivers/mminfra/rules.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-04-24T15:43:06Z",
+      "side": 1,
+      "message": "Move this above the blank line.",
+      "revId": "f195a459a7027d6ae76dc036eefb2f18f9b92010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
