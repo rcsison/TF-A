@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fa0de64_b47c4ea2",
+        "filename": "plat/mediatek/build_helpers/options.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-24T05:01:07Z",
+      "side": 1,
+      "message": "\"separate patch\" please.",
+      "parentUuid": "eff08711_8d2da8a6",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "41211aa94b682154a929476b844779fef2fcbab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de09d42e_afebe222",
         "filename": "plat/mediatek/common/cache_ops.c",
         "patchSetId": 1
@@ -88,6 +112,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb83f1c_842b3a49",
+        "filename": "plat/mediatek/common/cache_ops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-24T05:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de09d42e_afebe222",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "41211aa94b682154a929476b844779fef2fcbab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "360c7cc3_d80f6d54",
+        "filename": "plat/mediatek/common/cache_ops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-24T05:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3e0b8f2_bf1892bc",
+      "revId": "41211aa94b682154a929476b844779fef2fcbab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c12ff6c_1d1d08c3",
@@ -101,6 +167,30 @@
       "writtenOn": "2025-04-18T05:14:42Z",
       "side": 1,
       "message": "`disable_cache_as_ram` or `disable_car`.",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "41211aa94b682154a929476b844779fef2fcbab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74d8933_77e73bf6",
+        "filename": "plat/mediatek/common/cache_ops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000217
+      },
+      "writtenOn": "2025-04-24T05:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c12ff6c_1d1d08c3",
       "range": {
         "startLine": 13,
         "startChar": 5,
