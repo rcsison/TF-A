@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2411953_bf90edc6",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T16:56:14Z",
+      "side": 1,
+      "message": "I dont think we need to complicate this part by adding the update flag. What is the issue if we dont use the update flag here?",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee10ee4a_609bd939",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T16:56:14Z",
+      "side": 1,
+      "message": "When will we hit this case? If we get update\u003d1 when LFA_SUPPORT\u003d0, then we should treat that as an invalid case. That should never happen.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 21
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4708dbb_1fdb1c8a",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T16:56:14Z",
+      "side": 1,
+      "message": "Can we make this print generic to cover the update and the boot scenario instead of adding nested if conditions?",
+      "range": {
+        "startLine": 262,
+        "startChar": 3,
+        "endLine": 264,
+        "endChar": 37
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea390dd_0ea804c9",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T16:56:14Z",
+      "side": 1,
+      "message": "This should be a universal error case. Why is it inside the if condition?",
+      "range": {
+        "startLine": 298,
+        "startChar": 3,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
