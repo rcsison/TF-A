@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69134c76_d1407101",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T16:36:54Z",
+      "side": 1,
+      "message": "PLATFORM_COUNT - 1?",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "e2ab88756fbd092596982e95776e7453061415c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18fbd68_0e1e0567",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T16:36:54Z",
+      "side": 1,
+      "message": "Why dont we need the spinlock for activation count here?",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "e2ab88756fbd092596982e95776e7453061415c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
