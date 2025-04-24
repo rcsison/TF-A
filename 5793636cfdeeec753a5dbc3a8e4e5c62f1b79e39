@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82e0ef3c_21ebd8bf",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:36:53Z",
+      "side": 1,
+      "message": "These should be platform specific values. Why do we initialize them here?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bca2fbb_336ffda6",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -43,6 +66,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f866a20_d904cc2e",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:36:53Z",
+      "side": 1,
+      "message": "typo? activation?",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cf76f2_fe17c656",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:36:53Z",
+      "side": 1,
+      "message": "This should be treated as an error case.",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fcd4f12_9c3de70b",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -59,6 +122,29 @@
         "startChar": 0,
         "endLine": 120,
         "endChar": 77
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a300df6b_1eb70ca4",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:36:53Z",
+      "side": 1,
+      "message": "This should be queried from the platform.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 30
       },
       "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
