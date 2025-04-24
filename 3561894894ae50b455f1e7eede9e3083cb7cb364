@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "858edf40_a28b2e5d",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T13:31:31Z",
+      "side": 1,
+      "message": "We should add a pointer to the spec and it\u0027s version that we will implement.",
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99581fd_58fffc6b",
+        "filename": "include/services/lfa_svc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T13:31:31Z",
+      "side": 1,
+      "message": "Is this the spec version that we implement of the svc version number? When will these values change or increment?",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab5cc47e_82286daf",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 7
@@ -44,6 +84,23 @@
         "endLine": 23,
         "endChar": 38
       },
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db10f850_c4145fc9",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T13:31:31Z",
+      "side": 1,
+      "message": "Can we add a dummy lfa_setup? I envision the lfa_setup being used to decide if the LFA needs to be supported at runtime based on some platform callback return values.",
       "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
