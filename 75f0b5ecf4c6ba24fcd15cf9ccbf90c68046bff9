@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b63f1654_46369ce9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:48:12Z",
+      "side": 1,
+      "message": "Can we split this commit into two, please?",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb5f5e4_3bbbee6d",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:48:12Z",
+      "side": 1,
+      "message": "please use tabs",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02b5545_7baca889",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:48:12Z",
+      "side": 1,
+      "message": "tabs",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22bcace_62c97fac",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:48:12Z",
+      "side": 1,
+      "message": "cpu_rendezvous_required",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8549db40_4b57109a",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -100,6 +192,24 @@
       "writtenOn": "2025-04-17T21:59:56Z",
       "side": 1,
       "message": "I am wondering why is this platform hook invoked at this abstraction (LFA smc handler). Wouldn\u0027t be a good idea to let the prime callback invoke this platform hook as it deems necessary?",
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae580a4e_aa410092",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-24T14:48:12Z",
+      "side": 1,
+      "message": "I agree. The location of this platform hook is not ideal. I think we should move it one level down inside the activator function.",
+      "parentUuid": "062fc285_0e2db5a3",
       "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
