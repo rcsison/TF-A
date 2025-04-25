@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76581bcd_87d9d5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-04-25T09:11:36Z",
+      "side": 1,
+      "message": "New source files have been identified in your patch..\nplat/xilinx/versal_net/versal_net_sdei.c\n\nBuild config made available in tf-a-ci-scripts through https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/37608",
+      "revId": "10510c98c7501a76af16f7345225cc4225ee2cda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
