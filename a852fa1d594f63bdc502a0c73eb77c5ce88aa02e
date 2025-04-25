@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0418d243_9352a280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-25T15:34:19Z",
+      "side": 1,
+      "message": "Configuration added to coverity: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/36024/10/script/tf-coverity/tf-cov-make.",
+      "revId": "a852fa1d594f63bdc502a0c73eb77c5ce88aa02e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
