@@ -16,6 +16,24 @@
       "message": "I mean, this patch should be squashed into 37359. Only the refactoring part (37691) needs to be a separate patch.",
       "revId": "f5dceff31c56f2aaa64c9477de28b4d4ba960dd0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8237a5d_8a1beeb6",
+        "filename": "plat/mediatek/build_helpers/options.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001634
+      },
+      "writtenOn": "2025-04-25T01:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42789d22_eedaf624",
+      "revId": "f5dceff31c56f2aaa64c9477de28b4d4ba960dd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
