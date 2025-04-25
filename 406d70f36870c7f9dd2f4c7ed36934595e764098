@@ -70,6 +70,24 @@
       "parentUuid": "842c72f0_c026c3c0",
       "revId": "406d70f36870c7f9dd2f4c7ed36934595e764098",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda8f805_b8577b22",
+        "filename": "drivers/console/multi_console.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-25T07:27:56Z",
+      "side": 1,
+      "message": "The console_state variable is declared as an uint8_t at line 14, so it really correspond to the bits defined by CONSOLE_FLAG_SCOPE_MASK, and I found that clearer to explicitly have this mask here.\nIf the intention with this function was to be able to change all the flags, and not only the scope, then the declaration of console_state at line 14 should be changed to uint32_t.",
+      "parentUuid": "d1f86e47_f409d8b3",
+      "revId": "406d70f36870c7f9dd2f4c7ed36934595e764098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
