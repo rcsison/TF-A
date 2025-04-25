@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad33d19_f2d43a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-04-25T16:22:05Z",
+      "side": 1,
+      "message": "Failing configuration passes on re-build: https://ci.trustedfirmware.org/job/tf-a-builder/5297810/.",
+      "revId": "dd0d433197d470e1f50ab28f128ff336e021799f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
