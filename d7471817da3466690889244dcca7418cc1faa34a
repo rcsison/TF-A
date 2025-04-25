@@ -39,6 +39,29 @@
       },
       "revId": "d7471817da3466690889244dcca7418cc1faa34a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3c7a54_c12f9545",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-25T21:32:15Z",
+      "side": 1,
+      "message": "Does this step expects that the new RMM image will be loaded at different address than the current one? What if a platform overwrites the current image? Shouldnt we save regs before waiting on the pen?",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
