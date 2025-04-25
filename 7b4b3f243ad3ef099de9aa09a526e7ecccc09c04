@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee5f435_f50d3066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-04-25T04:08:31Z",
+      "side": 1,
+      "message": "Hello everyone,\n\nCould you please review the proposed changes for COR+1? Please let me know if the code owner is not included among the reviewers. I have done my best based on previous reviews in this area.\n\nThank you!\nGhennadi",
+      "revId": "7b4b3f243ad3ef099de9aa09a526e7ecccc09c04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
