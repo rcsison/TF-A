@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f17722_6adac1e8",
+        "filename": "plat/mediatek/drivers/mminfra/mt8196/mminfra-plat.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-04-25T00:53:06Z",
+      "side": 1,
+      "message": "Yes, it is suggested by the static check.\n\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/13856/",
+      "parentUuid": "77953d33_7b3386cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "f195a459a7027d6ae76dc036eefb2f18f9b92010",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0a863b1_38fec778",
