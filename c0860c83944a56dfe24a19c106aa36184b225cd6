@@ -104,6 +104,23 @@
       "message": "I did want to add on to this that while I have A-TF now mostly working (if need be I can try to shepherd the regulator power domain fixes for the RK3568 which closely mirror those for the RK3588) I am still getting one bug that for now isn\u0027t exactly a showstopper. rkbin A-TF allows me to add a CPU_SLEEP arm,idle-state which results in an idle power savings of approximately 0.5W (not an insubstantial amount on a mobile device). Unfortunately this flag causes the device to fail to boot if present on the mainline A-TF. Is there anything missing for CPU_SLEEP on mainline relative to the rkbin version?\n\nThank you.",
       "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca25d30_6619f8c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2025-04-27T18:36:56Z",
+      "side": 1,
+      "message": "I\u0027m now convinced that it\u0027s indeed a Linux bug and when it comes to the PineTab2, I suspect probably several.  \nSince kernel 6.14 the display doesn\u0027t even come up on a fresh boot, so I\u0027m not even capable to perform the tests I mentioned above.  \nSo I\u0027m marking this comment as \u0027Resolved\u0027 as it was very likely invalid.",
+      "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

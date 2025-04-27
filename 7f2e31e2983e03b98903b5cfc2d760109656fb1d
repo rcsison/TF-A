@@ -88,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b55a03_b32a8d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2025-04-27T18:36:56Z",
+      "side": 1,
+      "message": "I\u0027m now convinced that it\u0027s indeed a Linux bug and when it comes to the PineTab2, I suspect probably several.  \nSince kernel 6.14 the display doesn\u0027t even come up on a fresh boot, so I\u0027m not even capable to perform the tests I mentioned above.  \nSo I\u0027m marking this comment as \u0027Resolved\u0027 as it was very likely invalid.",
+      "parentUuid": "5a6c0356_145a0a1f",
+      "revId": "7f2e31e2983e03b98903b5cfc2d760109656fb1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d94be04_11b4f2c4",
