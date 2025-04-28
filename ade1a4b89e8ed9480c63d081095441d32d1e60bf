@@ -22,6 +22,30 @@
       },
       "revId": "ade1a4b89e8ed9480c63d081095441d32d1e60bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58da2f21_adc3667c",
+        "filename": "include/plat/arm/common/arm_def.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T12:49:09Z",
+      "side": 1,
+      "message": "This is just maximum size of RMM, and whether it is defined statically or dynamically is entirely up to the platform. This define is consumed in the platform function.\n``RMM_PAYLOAD_LIMIT`` is not getting used, I will remove this in the next version.",
+      "parentUuid": "f345f14c_5035713e",
+      "range": {
+        "startLine": 665,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 51
+      },
+      "revId": "ade1a4b89e8ed9480c63d081095441d32d1e60bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
