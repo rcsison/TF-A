@@ -181,6 +181,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65193b8d_fc7b2f95",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T11:35:09Z",
+      "side": 1,
+      "message": "Yes, it can be done using a switch case. However, given that there are only a few cases here, the current if-else structure seems more straightforward and readable. Using a switch might add unnecessary complexity when there are only a small number of conditions to check.",
+      "parentUuid": "a4e83cc9_66e3eb0a",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 25
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "062fc285_0e2db5a3",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -216,6 +240,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6193eb19_9726ee73",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T11:35:09Z",
+      "side": 1,
+      "message": "Yes, I agree that the location of the ``plat_lfa_load_auth_image`` call is not ideal. It would make more sense to invoke this before calling each component’s prime function.\n\nHowever, I don’t think we should hook this platform call inside the per-component prime function, as it would lead to unnecessary duplication across every component’s prime call. It seems better to call it in the common layer, where it can be centrally managed.\n\nWhat do you guys think?",
+      "parentUuid": "ae580a4e_aa410092",
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e4334ca_aed63b94",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -227,6 +269,30 @@
       "writtenOn": "2025-04-21T17:14:51Z",
       "side": 1,
       "message": "Might be better as a switch. Also is there any reason LFA needs its own return codes and this sort of translation rather than just using the existing return codes?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300dda03_6d0489c7",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T11:35:09Z",
+      "side": 1,
+      "message": "The LFA specification defines these errors. While it could be done using a switch case, I don\u0027t think there are enough if...else conditions here to justify switching to a switch case. The if...else structure is still readable, right?",
+      "parentUuid": "4e4334ca_aed63b94",
       "range": {
         "startLine": 174,
         "startChar": 0,
