@@ -147,6 +147,7 @@ PLAT_INCLUDES		+=	-Iinclude/common/tbbr
 
 # Generic files for authentication framework
 TBBR_SOURCES		+=	drivers/auth/auth_mod.c		\
+				drivers/auth/auth_util.c	\
 				drivers/auth/crypto_mod.c	\
 				drivers/auth/img_parser_mod.c	\
 				plat/common/tbbr/plat_tbbr.c	\

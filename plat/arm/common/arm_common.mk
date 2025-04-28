@@ -389,6 +389,7 @@ ifneq (${TRUSTED_BOARD_BOOT},0)
 
     # Include common TBB sources
     AUTH_SOURCES 	:= 	drivers/auth/auth_mod.c	\
+				drivers/auth/auth_util.c	\
 				drivers/auth/img_parser_mod.c
 
     # Include the selected chain of trust sources.
