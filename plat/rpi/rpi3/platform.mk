@@ -221,6 +221,7 @@ ifneq (${TRUSTED_BOARD_BOOT},0)
     include drivers/auth/mbedtls/mbedtls_x509.mk
 
     AUTH_SOURCES	:=	drivers/auth/auth_mod.c			\
+				drivers/auth/auth_util.c		\
 				drivers/auth/crypto_mod.c		\
 				drivers/auth/img_parser_mod.c		\
 				drivers/auth/tbbr/tbbr_cot_common.c

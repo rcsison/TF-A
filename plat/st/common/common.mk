@@ -178,6 +178,7 @@ endif
 
 ifeq (${TRUSTED_BOARD_BOOT},1)
 AUTH_SOURCES			:=	drivers/auth/auth_mod.c				\
+					drivers/auth/auth_util.c			\
 					drivers/auth/crypto_mod.c			\
 					drivers/auth/img_parser_mod.c
 

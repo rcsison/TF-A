@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2019-2024, Arm Limited and Contributors. All rights reserved.
+# Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -113,6 +113,7 @@ include drivers/auth/mbedtls/mbedtls_crypto.mk
 include drivers/auth/mbedtls/mbedtls_x509.mk
 
 AUTH_SOURCES	:=	drivers/auth/auth_mod.c			\
+			drivers/auth/auth_util.c		\
 			drivers/auth/crypto_mod.c		\
 			drivers/auth/img_parser_mod.c		\
 			drivers/auth/tbbr/tbbr_cot_common.c     \
