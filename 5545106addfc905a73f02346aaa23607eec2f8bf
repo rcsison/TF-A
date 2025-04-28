@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43c7815b_93dbc4c7",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:56:00Z",
+      "side": 1,
+      "message": "This field is getting used for state tracking, like PRIME_NONE, PRIME_STARTED in the subsequent patch in the ``lfa_prime`` function.",
+      "parentUuid": "d7284cc0_2a5641d6",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c4190d8_85d4df17",
         "filename": "plat/arm/board/fvp/fvp_lfa.c",
         "patchSetId": 7
@@ -313,6 +337,30 @@
       "side": 1,
       "message": "Agree with Olivier. It would be better to perform init activities from lfa_setup for clarity.",
       "parentUuid": "00bb464c_ac57ca00",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a653e46_f5d95668",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:56:00Z",
+      "side": 1,
+      "message": "Okay, let me move the initialization in the ``lfa_setup`` and will discuss this further if anyone has a concern about this.",
+      "parentUuid": "1efbe320_fd0d04b6",
       "range": {
         "startLine": 54,
         "startChar": 3,
