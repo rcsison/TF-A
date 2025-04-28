@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2a6ad5_2972722d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-28T14:17:59Z",
+      "side": 1,
+      "message": "Based on under same topic http://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/3282/ failures not related to the change",
+      "revId": "d33ff5e0eec0f90cf74a442fd83faec4a03ecde5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
