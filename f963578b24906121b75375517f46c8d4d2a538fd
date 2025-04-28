@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e58549_5e7abc31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:31:29Z",
+      "side": 1,
+      "message": "I tried to highlight that EXTRACT_FIELD is used in this [patch], mainly for the following reason:\n\n```\nThat said, I see the benefit of EXTRACT(regfield, reg) for structured register accesses, but I’d argue that EXTRACT_FIELD provides more flexibility and explicit control, making it easier to apply beyond predefined register fields.\n```\n\nThat said, I\u0027m not very strict about it — if we prefer to follow the TFTF style, I\u0027m happy to go ahead with your patch as functionality wise there is no difference.\n\n[patch]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36032/comments/245700e9_e042bfe9",
+      "revId": "f963578b24906121b75375517f46c8d4d2a538fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
