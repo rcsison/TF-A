@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc9458d_4c82a0a7",
+        "filename": "drivers/auth/crypto_mod.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "Why is this function part of this module? I think it should be moved to a new file. In this file, we generally handle crypto operations rather than utility functions.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68405220_04a95795",
+        "filename": "drivers/auth/crypto_mod.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "Why is this function guarded by this flag? I believe line 207 already checks and avoids any action if the finish function pointer is NULL, correct?\nAlso, It is better if you can put the implementation of this call in a separate patch.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 14
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d63757c_fd302e50",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "Rename this to ``get_cached_psa_key_info``?",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f502e6ff_de51a3cf",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "Can we rename this to ``cache_psa_key_info`` instead as it stores many details apart from just key_id?",
+      "range": {
+        "startLine": 134,
+        "startChar": 12,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ec0e29_84c9fe94",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "Did you verify the case where the ECDSA key is getting used during the signature verification?",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 33
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e8bb02_4be44f5b",
+        "filename": "include/drivers/auth/crypto_mod.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "Why this need to be extern?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb607dfe_89260329",
+        "filename": "include/drivers/auth/crypto_mod.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "As mentioned in the comment earlier, it will be good to move these functions declarations to new header.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08713950_004e242e",
+        "filename": "include/drivers/auth/crypto_mod.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "Can we avoid using #if ... #else here, as mentioned in the implementation comment for this function?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cada1b56_71b24714",
+        "filename": "include/drivers/auth/mbedtls/default_psa_mbedtls_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:24:56Z",
+      "side": 1,
+      "message": "Could you move this change to a separate patch to clearly highlight the reason for the heap size increase?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
