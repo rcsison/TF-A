@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32c4c0e_5a00a7b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-28T08:08:05Z",
+      "side": 1,
+      "message": "Rule RJMXDP of the GICv5 spec that this is the case. My understanding is that the FFA spec is yet to be updated with GICv5 support so I do not consider this case for now.\n\nI don\u0027t want to add a check with spmd as a build is not possible as there are linker errors due to missing exception handing calls, which I do not intend to implement/refactor until the FFA spec is out. Do you want an error despite this?\n\nAs for rmmd, there is no exception handling requirement and as such it builds just fine. There is no realm PPI assignment or context management, but is that a reason to break the build? If the RMM wants to start work on the GICv5, they could get quite far before needing interrupts to actually fire, and presumably we can do some of the work in parallel.",
+      "parentUuid": "3dc9ac36_34fe3ec4",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5ff32578_35e09a52",
@@ -58,6 +82,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb538f55_60bd1a64",
+        "filename": "drivers/arm/gic/gic.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-28T08:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "706e4c1f_c134e87c",
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f73e458b_68e80a41",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-04-25T13:45:48Z",
       "side": 1,
       "message": "nitpick: TF-A",
+      "range": {
+        "startLine": 19,
+        "startChar": 41,
+        "endLine": 19,
+        "endChar": 44
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56edf0df_e4f48a9b",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-28T08:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73e458b_68e80a41",
       "range": {
         "startLine": 19,
         "startChar": 41,
@@ -104,6 +170,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e034d603_d43a46dc",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-28T08:08:05Z",
+      "side": 1,
+      "message": "yeah I suppose so. Done",
+      "parentUuid": "27c7d327_830d6509",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2bf6845_3f348f1a",
@@ -127,6 +217,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f83e748_b69de077",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-28T08:08:05Z",
+      "side": 1,
+      "message": "done, I\u0027ve changed the comment as this is a stub",
+      "parentUuid": "a2bf6845_3f348f1a",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afb5e030_1a2489a6",
@@ -140,6 +254,30 @@
       "writtenOn": "2025-04-25T13:45:48Z",
       "side": 1,
       "message": "When GICv5 is built, should this definition preferably stand as SECURE if possible?",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418d3606_3f4270fb",
+        "filename": "include/bl31/interrupt_mgmt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-04-28T08:08:05Z",
+      "side": 1,
+      "message": "ideally, yes. But the name isn\u0027t too bad (it is a secure interrupt after all) and to change it I\u0027d have to change every use of it (around 40). The alternative is to have two macros depending on gic version, but that\u0027s even worse as then common code now has to check the gic version.\n\nI think the best thing to do would be to leave a comment along the lines of \"On more recent GIC revisions, this applies to all of Secure world\" but otherwise leave this alone.",
+      "parentUuid": "afb5e030_1a2489a6",
       "range": {
         "startLine": 16,
         "startChar": 18,
