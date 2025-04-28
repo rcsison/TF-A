@@ -16,6 +16,24 @@
       "message": "As currently there is no owner for this platform, providing CoR+1 for this small change which is done to adopt new TSP interface.",
       "revId": "c45dbe7e5d28da67f831159830cdc835095b142b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c84686_972c80cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-28T14:11:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "53d409cb_71477b94",
+      "revId": "c45dbe7e5d28da67f831159830cdc835095b142b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
