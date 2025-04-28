@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa83018_89262d53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T09:23:48Z",
+      "side": 1,
+      "message": "I’m curious why this is considered temporary. I believe this teardown function could also be useful for other crypto engines if they need to uninitialize/cleanup certain things.",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "852d7412a5cd9d77ad7dbdf44fe34ee3bc725e29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
