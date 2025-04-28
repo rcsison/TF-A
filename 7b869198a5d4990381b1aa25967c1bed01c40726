@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3939ed23_928ffdb0",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T13:34:04Z",
+      "side": 1,
+      "message": "This was added to differentiate between running and updated RMM case, For running RMM that during normal boot have ``update`` flag as false.",
+      "parentUuid": "b2411953_bf90edc6",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee10ee4a_609bd939",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-24T16:56:14Z",
       "side": 1,
       "message": "When will we hit this case? If we get update\u003d1 when LFA_SUPPORT\u003d0, then we should treat that as an invalid case. That should never happen.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 21
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2796ac49_6967e101",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T13:34:04Z",
+      "side": 1,
+      "message": "Oh yes, this is not needed. I provided initially for the completeness. let me replace this with the error case instead something as below:\n```\n\tERROR(\"Update requested but LFA_SUPPORT is disabled\\n\");\n\tpanic();\n```\nwhat do you think?",
+      "parentUuid": "ee10ee4a_609bd939",
       "range": {
         "startLine": 252,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47d81ff7_0eea0e63",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T13:34:04Z",
+      "side": 1,
+      "message": "Both should have different prints, right? What we are trying to differentiate through the prints is that one image is loaded by BL2 at boot, while the other is an updated image, loaded at runtime through a platform-specific mechanism. so this can\u0027t be a generic print.",
+      "parentUuid": "f4708dbb_1fdb1c8a",
+      "range": {
+        "startLine": 262,
+        "startChar": 3,
+        "endLine": 264,
+        "endChar": 37
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bea390dd_0ea804c9",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 8
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-24T16:56:14Z",
       "side": 1,
       "message": "This should be a universal error case. Why is it inside the if condition?",
+      "range": {
+        "startLine": 298,
+        "startChar": 3,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c1c7db_4842424d",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T13:34:04Z",
+      "side": 1,
+      "message": "``rmm_boot_failed`` indicates a fatal condition when set to true, as it helps prevent any further interaction with RMM (all SMCs intended for RMM are returned as SMC_UNK).\nHowever, in the case of an updated RMM image, it cannot be treated as fatal, since there is a possibility of switching back to the previously running RMM to keep the system operational.\nWhile this fallback mechanism is not implemented in this series, this is the reason why the flag is not updated to true during updated RMM failures.\n\n@Andre will have more insight on this.",
+      "parentUuid": "bea390dd_0ea804c9",
       "range": {
         "startLine": 298,
         "startChar": 3,
