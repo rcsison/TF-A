@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adb1f64f_3e60e60d",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T10:12:48Z",
+      "side": 1,
+      "message": "My assumption is that BL31 is a standard component across the platform and should behave consistently. Additionally, these are just initialization values.\nHowever, can be overridden later if the platform chooses to implement them differently but this is not implemented as of now.\n\nDo you think a case where these values will differ across the platform for BL31?",
+      "parentUuid": "82e0ef3c_21ebd8bf",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bca2fbb_336ffda6",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26fe4b11_819ee307",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T10:12:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9f866a20_d904cc2e",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9cf76f2_fe17c656",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -100,6 +148,24 @@
       "writtenOn": "2025-04-24T14:36:53Z",
       "side": 1,
       "message": "This should be treated as an error case.",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91bc7e08_33bb99db",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T10:12:48Z",
+      "side": 1,
+      "message": "A normal world component can call the loop to check the inventory, and it’s fine if some components do not support activation, hence it’s just an info message. If you look at line 117, we’re returning whether the component’s activator is present (0/1) so I believe it is not an erroneous condition.",
+      "parentUuid": "e9cf76f2_fe17c656",
       "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -129,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68945090_18dda2da",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T10:12:48Z",
+      "side": 1,
+      "message": "Yes, let me check how to do this.",
+      "parentUuid": "0fcd4f12_9c3de70b",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 77
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a300df6b_1eb70ca4",
         "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
         "patchSetId": 8
@@ -140,6 +230,30 @@
       "writtenOn": "2025-04-24T14:36:53Z",
       "side": 1,
       "message": "This should be queried from the platform.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6134fde7_d926b6c1",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T10:12:48Z",
+      "side": 1,
+      "message": "This is very similar to the case I mentioned for BL31.",
+      "parentUuid": "a300df6b_1eb70ca4",
       "range": {
         "startLine": 24,
         "startChar": 2,
