@@ -22,6 +22,30 @@
       },
       "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5202bbdf_04e017bd",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-28T08:54:36Z",
+      "side": 1,
+      "message": "\u003e What is the use of this field? We already have the UUID, so not sure why we need the ID.\n\nIt is used in later patches for comparison. This field will be platform-specific and will help enable quick comparisons in the platform specification, which I have implemented in the subsequent patches.\n\n\u003eIs it OK if the platform comes up with their own numbering order? Or do you expect images to be in certain order?\n\nYes, the platform can define its own numbering and use it within its platform-specific functions. I avoided using this in the generic layer, as platforms may want to perform LFA on certain platform-specific components.",
+      "parentUuid": "487bab4c_2394c42c",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
