@@ -52,6 +52,24 @@
       "parentUuid": "b80c66e1_ff82a01d",
       "revId": "156554548f1adbd1912f98db3b4e27429e4016d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fa9370_45e6e736",
+        "filename": "include/services/arm_arch_svc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-28T14:21:51Z",
+      "side": 1,
+      "message": "yeah, thanks, I started looking into this, but am not too familiar with the internals of the CI repo, so this was making slow progress only.",
+      "parentUuid": "6bfd3c5d_375636eb",
+      "revId": "156554548f1adbd1912f98db3b4e27429e4016d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
