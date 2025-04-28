@@ -61,10 +61,11 @@ sdei_entry_t *get_event_entry(const sdei_ev_map_t *map)
  * Both shared and private maps are stored in single-dimensional array. Private
  * event entries are kept for each PE forming a 2D array.
  */
-sdei_entry_t *get_event_entry_target_pe(long int mapsub, unsigned int nm, uint64_t target_pe)
+sdei_entry_t *get_event_entry_target_pe(long int mapsub, unsigned int nm,
+uint64_t target_pe, int *errstat)
 {
 	sdei_entry_t *cpu_priv_base;
-	unsigned int base_idx;
+	unsigned int base_idx = 0;
 	long int idx;
 
 	/*
@@ -74,8 +75,11 @@ sdei_entry_t *get_event_entry_target_pe(long int mapsub, unsigned int nm, uint64
 	idx = mapsub;
 
 	/* Base of private mappings for this CPU */
-	base_idx = (unsigned int) plat_core_pos_by_mpidr(target_pe);
-	base_idx *= nm;
+	*errstat = plat_core_pos_by_mpidr(target_pe);
+	if ((*errstat >= 0) && ((unsigned int)*errstat < PLATFORM_CORE_COUNT)) {
+		base_idx = (unsigned int) *errstat;
+		base_idx *= nm;
+	}
 	cpu_priv_base = &sdei_private_event_table[base_idx];
 	/*
 	 * Return the address of the entry at the same index in the

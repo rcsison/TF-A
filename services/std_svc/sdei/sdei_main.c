@@ -914,6 +914,7 @@ static int sdei_signal(int ev_num, uint64_t target_pe)
 	sdei_ev_map_t *map;
 	sdei_ev_map_t *map_priv;
 	sdei_entry_t *se;
+	int errstat;
 
 	/* Only event 0 can be signalled */
 	if (ev_num != SDEI_EVENT_0) {
@@ -947,7 +948,10 @@ static int sdei_signal(int ev_num, uint64_t target_pe)
 		for (i = 0; i < SDEI_PRIVATE_MAPPING()->num_maps; i++) {
 			if (map_priv->ev_num == SDEI_EVENT_0) {
 				se = get_event_entry_target_pe((long int) i,
-				(unsigned int) SDEI_PRIVATE_MAPPING()->num_maps, target_pe);
+				(unsigned int) SDEI_PRIVATE_MAPPING()->num_maps, target_pe, &errstat);
+				if (errstat < 0) {
+					return SDEI_EINVAL;
+				}
 				if (!(GET_EV_STATE((se), REGISTERED))) {
 					return SDEI_EINVAL;
 				}
