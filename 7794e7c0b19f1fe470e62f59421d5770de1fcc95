@@ -16,6 +16,24 @@
       "message": "Do we have a CI coverity build to get the newly added file covered?\nI see they are binded with some build options.",
       "revId": "7794e7c0b19f1fe470e62f59421d5770de1fcc95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa4d578_088c0a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-04-29T01:40:33Z",
+      "side": 1,
+      "message": "We have CI coverity build for MT8189 with COREBOOT\u003d1.\nSo, the new file in this patch should be compiled.",
+      "parentUuid": "42630f41_e75b8656",
+      "revId": "7794e7c0b19f1fe470e62f59421d5770de1fcc95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
