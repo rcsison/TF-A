@@ -48,6 +48,53 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64aa6af6_aff349a5",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-29T10:00:43Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "8ef810d4_0db7e666",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "e2ab88756fbd092596982e95776e7453061415c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef84eef6_25446afa",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-29T10:00:43Z",
+      "side": 1,
+      "message": "We can optimize the exit path IMO.\n\nstatus \u003d (activation_count \u003d\u003d PLATFORM_CORE_COUNT);\nspin_unlock\nreturn status",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "e2ab88756fbd092596982e95776e7453061415c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d18fbd68_0e1e0567",
@@ -85,6 +132,30 @@
       "side": 1,
       "message": "Could you please clarify your question? As per the current logic, ``holding_lock`` is already protecting the decrement operation on activation_count. I’m wondering if there’s a specific concern I might be missing that would require additional synchronization.",
       "parentUuid": "d18fbd68_0e1e0567",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "e2ab88756fbd092596982e95776e7453061415c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d329c7cf_5ae1eee9",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-04-29T10:00:43Z",
+      "side": 1,
+      "message": "The policy is a bit confusing then. We take activation_lock when incrementing the lock, so I was expecting the same policy to apply here.",
+      "parentUuid": "3ca9a485_a477ac14",
       "range": {
         "startLine": 62,
         "startChar": 1,
