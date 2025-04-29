@@ -34,6 +34,24 @@
       "parentUuid": "fdab8a68_ca7356c9",
       "revId": "2fe7e641461b2d381a595157907b344f06c6cd5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd8978e_dd502589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000289
+      },
+      "writtenOn": "2025-04-29T14:33:30Z",
+      "side": 1,
+      "message": "\u003e So we need memory allocation for multiple purposes, LFA was just the first killer application. Yes, RMM could use information about its carveout and do allocations on its own, but forward looking we might need more memory than the carveout provides, for instance for (upcoming) SMMU tables, which can be very big. Also CPU local allocations (close to the NUMA node) would benefit from doing this in EL3. Also hotplug memory is better handled there.\n\u003e Soby and I have already talked about changing this interface here slightly, just providing flags and alignment, and dropping this concept of a region ID.\n\u003e This would make the SMC interface cleaner, probably better suited for standardisation?\n\nThanks Andre. The fundamental thing that I do not understand is why performing allocations in Root solely for the purpose RMM data structures is a good idea. A Hypervisor in NS would never allow such a dependency on EL3. Keeping in mind, that any Hypervisor that implements the RMM spec could inhabit R-EL2, this ABI seems DoA from a standardisation pov. \n\nThen, from a security model perspective, it sounds upside down that Root is responsible for allocating memory for the RMM when on the other hand we want to minimise the TCB in Root.\n\nLastly, Root firmware is no different from the RMM in terms of relying on static allocations and memory carveouts. So, how is it better placed to implement a memory allocator than the RMM itself? \n\nIs the intent that the carveouts will be platform specific, RMM does not have platform specific code, EL3 firmware does have platform specific code, so lets leverage that? If so, then that contradicts my previous point about minimising the Root TCB.\n\nThat said, why can\u0027t we do this:\n\n1. Lets the platform specific code in EL3 define the pools of physical memory for various RMM purposes.\n2. Let EL3 pass the layout of these pools to the RMM during boot as a part of the EL3/R-EL2 boot protocol\n3. Let RMM allocate memory from these regions as per its requirements.\n\nThere is also a possibility of relying on the Host for allocating memory for RMM objects. This makes me even more uneasy about the future of this ABI. Lets have a chat maybe.",
+      "parentUuid": "1c00a85d_9b770d9d",
+      "revId": "2fe7e641461b2d381a595157907b344f06c6cd5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
