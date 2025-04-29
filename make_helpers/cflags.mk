@@ -121,6 +121,11 @@ ifeq (${SANITIZE_UB},trap)
 endif #(${SANITIZE_UB},trap)
 
 LTO_CFLAGS		:=	$(if $(filter-out 0,$(ENABLE_LTO)),-flto)
+# TODO: some day GCC will be able to LTO __builtin functions (i.e. the libc and
+# with it all libs). When this happens, this should become generic. This can
+# also happen when GCC14 is the oldest reasonable version we support, then this
+# can work with -ffat-lto-objects.
+warnings-llvm-clang	+=	$(LTO_CFLAGS)
 
 ifeq (${ERROR_DEPRECATED},0)
 	cflags-common	+= 	-Wno-error=deprecated-declarations
