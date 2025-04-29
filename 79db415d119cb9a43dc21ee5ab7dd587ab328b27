@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8c9783_1673444c",
+        "filename": "drivers/auth/crypto_mod.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7fc9458d_4c82a0a7",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68405220_04a95795",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-28T08:24:56Z",
       "side": 1,
       "message": "Why is this function guarded by this flag? I believe line 207 already checks and avoids any action if the finish function pointer is NULL, correct?\nAlso, It is better if you can put the implementation of this call in a separate patch.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 14
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0657af_f03ea41d",
+        "filename": "drivers/auth/crypto_mod.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Ok that makes sense, done!",
+      "parentUuid": "68405220_04a95795",
       "range": {
         "startLine": 203,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b698f0c_fe18b2c1",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d63757c_fd302e50",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f502e6ff_de51a3cf",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-28T08:24:56Z",
       "side": 1,
       "message": "Can we rename this to ``cache_psa_key_info`` instead as it stores many details apart from just key_id?",
+      "range": {
+        "startLine": 134,
+        "startChar": 12,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7caf26_5544f3a3",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f502e6ff_de51a3cf",
       "range": {
         "startLine": 134,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4635e4_0e485497",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Yes but does need increase in heap more than I had originally",
+      "parentUuid": "85ec0e29_84c9fe94",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 33
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e8bb02_4be44f5b",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-04-28T08:24:56Z",
       "side": 1,
       "message": "Why this need to be extern?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31dced6_f6475fa7",
+        "filename": "include/drivers/auth/crypto_mod.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Ah doesn\u0027t",
+      "parentUuid": "a1e8bb02_4be44f5b",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8203eb4f_03179dfc",
+        "filename": "include/drivers/auth/crypto_mod.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb607dfe_89260329",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08713950_004e242e",
@@ -185,6 +353,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb03c54_6018d539",
+        "filename": "include/drivers/auth/crypto_mod.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08713950_004e242e",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cada1b56_71b24714",
@@ -198,6 +390,30 @@
       "writtenOn": "2025-04-28T08:24:56Z",
       "side": 1,
       "message": "Could you move this change to a separate patch to clearly highlight the reason for the heap size increase?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 6
+      },
+      "revId": "79db415d119cb9a43dc21ee5ab7dd587ab328b27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e208a7ad_7d304198",
+        "filename": "include/drivers/auth/mbedtls/default_psa_mbedtls_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-04-29T01:56:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cada1b56_71b24714",
       "range": {
         "startLine": 36,
         "startChar": 0,
