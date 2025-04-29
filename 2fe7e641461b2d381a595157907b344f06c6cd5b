@@ -16,6 +16,24 @@
       "message": "Hiya, why is addition of a bespoke memory allocator in EL3 for the sole purpose of performing allocations for R-EL2 preferable over doing this in the RMM itself. \n\nCan EL3 not pass the limits of this carveout to R-EL2 during boot and let it manage it. \n\nWe are looking at standardising the EL3/R-EL2 interfaces and the need for this SMC is not quite clear. \n\nFor the specific case of Live activation of the RMM, the address and size of the metadata for the RMM image post live activation could be passed as parameters in the first ERET into the new image.",
       "revId": "2fe7e641461b2d381a595157907b344f06c6cd5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c00a85d_9b770d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-04-29T13:55:03Z",
+      "side": 1,
+      "message": "So we need memory allocation for multiple purposes, LFA was just the first killer application. Yes, RMM could use information about its carveout and do allocations on its own, but forward looking we might need more memory than the carveout provides, for instance for (upcoming) SMMU tables, which can be very big. Also CPU local allocations (close to the NUMA node) would benefit from doing this in EL3. Also hotplug memory is better handled there.\nSoby and I have already talked about changing this interface here slightly, just providing flags and alignment, and dropping this concept of a region ID.\nThis would make the SMC interface cleaner, probably better suited for standardisation?",
+      "parentUuid": "fdab8a68_ca7356c9",
+      "revId": "2fe7e641461b2d381a595157907b344f06c6cd5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
