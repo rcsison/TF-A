@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3373b195_b8bba00d",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-29T14:00:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef84eef6_25446afa",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "e2ab88756fbd092596982e95776e7453061415c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d18fbd68_0e1e0567",
         "filename": "services/std_svc/lfa/lfa_holding_pen.c",
         "patchSetId": 8
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "The policy is a bit confusing then. We take activation_lock when incrementing the lock, so I was expecting the same policy to apply here.",
       "parentUuid": "3ca9a485_a477ac14",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "e2ab88756fbd092596982e95776e7453061415c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4171aff_4e3eb662",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-04-29T14:00:06Z",
+      "side": 1,
+      "message": "That\u0027s a fair point. The locking policy does appear asymmetric at first glance, since we use activation_lock when incrementing activation_count, but not when decrementing it.\n\nHowever, this is intentional and functionally correct. In the lfa_holding_wait() path, all CPUs are serialized by holding_lock, which is initially acquired by the first CPU in lfa_holding_start() and only released by the last CPU through the lfa_holding_release() function. This guarantees that no two CPUs can be in the critical section at the same time during the wait phase.\n\nLet me know what do you think?",
+      "parentUuid": "d329c7cf_5ae1eee9",
       "range": {
         "startLine": 62,
         "startChar": 1,
