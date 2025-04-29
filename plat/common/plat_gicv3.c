@@ -195,6 +195,8 @@ uint32_t plat_interrupt_type_to_line(uint32_t type,
 	default:
 		panic();
 	}
+
+	return (uint32_t)__builtin_ctz(scr_bit);
 }
 
 unsigned int plat_ic_get_running_priority(void)
@@ -204,17 +206,17 @@ unsigned int plat_ic_get_running_priority(void)
 
 int plat_ic_is_spi(unsigned int id)
 {
-	return (id >= MIN_SPI_ID) && (id <= MAX_SPI_ID);
+	return (int)((id >= MIN_SPI_ID) && (id <= MAX_SPI_ID));
 }
 
 int plat_ic_is_ppi(unsigned int id)
 {
-	return (id >= MIN_PPI_ID) && (id < MIN_SPI_ID);
+	return (int)((id >= MIN_PPI_ID) && (id < MIN_SPI_ID));
 }
 
 int plat_ic_is_sgi(unsigned int id)
 {
-	return (id >= MIN_SGI_ID) && (id < MIN_PPI_ID);
+	return (int)((id >= MIN_SGI_ID) && (id < MIN_PPI_ID));
 }
 
 unsigned int plat_ic_get_interrupt_active(unsigned int id)
