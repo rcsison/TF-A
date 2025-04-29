@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c485f395_334c1470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-04-29T17:06:22Z",
+      "side": 1,
+      "message": "Hi Gavin,\n\nThis has landed in merge conflict, could you please rebase and check with CI+1 ?",
+      "revId": "2b43884866ec103e1af1b1e2935b0e082aebe068",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
