@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ac9c4d_5cd31fd1",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-29T11:50:35Z",
+      "side": 1,
+      "message": "minor: as those 3 files are common for all the .mk files you\u0027ve modified, I wonder if it wouldn\u0027t be better to have them in a dedicated drivers/auth/auth.mk file? This would avoid modifying all the platforms mk files if new common files need to be added.",
+      "revId": "385b783d39167cbb50600617e5d4800620982669",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
