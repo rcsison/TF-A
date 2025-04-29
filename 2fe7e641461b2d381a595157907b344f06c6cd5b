@@ -70,6 +70,24 @@
       "parentUuid": "6bd8978e_dd502589",
       "revId": "2fe7e641461b2d381a595157907b344f06c6cd5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bcaaf1_13bf47fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000289
+      },
+      "writtenOn": "2025-04-29T16:12:59Z",
+      "side": 1,
+      "message": "\u003e I think we need a larger discussion on this design. But I see 2 benefits of EL3 doing allocation:\n\n+1\n\n\u003e \n\u003e 1. The RMM objects need to persist across multiple TF-RMM live activations. Hence the allocations are not local to any single instance of RMM. Every RMM managing its own pool of memory has issues which need some dedicated design to solve. EL3 managing this pool avoids this problem.\n\nLive activations are essentially a code patching mechanism for the most part. This problem should be solved in the RMMs themselves. Up-delegating this management does not scale. This opens the room for the SPMC to rely on EL3 for exactly the same purposed. One could argue that each SP could rely on the SPMC for pool management. \n\nAt least from a live activation standpoint, a simpler design might be where R-EL2 relies on EL3 for preserving its state across an activation. At least, worth having a chat!\n\n\u003e \n\u003e 2. The per-CPU allocation from EL3 helps with RMM boot strap as RMM can directly can use the memory for its per-cpu stack before entering the C runtime environment.\n\nDoes this need to be done at the cost of adding an allocator in EL3 solely for the RMM?\n\n\u003e \n\u003e So the key thing to note here is the EL3 only has a \"Allocate\" SMC but not a \"free\". This means that the allocator would be very trivial and simple at EL3.\n\u003e \n\nI get that it is only allocate. However, this just makes the security stance very ambiguous. In other use cases, we have discussed increase in EL3 complexity if it has to track a few values in a table. In this case, addition of an allocator is considered acceptable.\n\n\u003e Raghu also had similar concerns . I would need to circle back to him with the some of the thoughts.\n\nYes. It would be good to have a collective chat about why only this approach is viable. At the very least, agreement on the reasons will go a long way in standardising this interface in the near future.",
+      "parentUuid": "4d50b4ed_662754f9",
+      "revId": "2fe7e641461b2d381a595157907b344f06c6cd5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
