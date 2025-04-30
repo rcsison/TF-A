@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36b6fc7_e64dfcd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001582
+      },
+      "writtenOn": "2025-04-30T08:55:31Z",
+      "side": 1,
+      "message": "thanks for the comments, I am not used with Gerrit. I hope it is ok.",
+      "revId": "ba2d6dbaadbd1b5e417becf4954de64dcc73af85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
