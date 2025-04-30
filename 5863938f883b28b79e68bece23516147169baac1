@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7531c77_4ab104cb",
+        "filename": "include/services/spm_mm_svc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-04-30T10:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae0f534_d727d238",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "5863938f883b28b79e68bece23516147169baac1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4494c9_5d6aa52c",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-03-07T11:00:07Z",
       "side": 1,
       "message": "nit: align these with other params.",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "5863938f883b28b79e68bece23516147169baac1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0689601_9124ab4e",
+        "filename": "services/el3/ven_el3_svc.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-04-30T10:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e4494c9_5d6aa52c",
       "range": {
         "startLine": 90,
         "startChar": 3,
