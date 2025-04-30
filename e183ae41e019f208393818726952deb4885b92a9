@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fce01923_f4882c3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-30T12:59:12Z",
+      "side": 1,
+      "message": "Hi @Chris, I guess that it was just a ping about your first comment. I first thought the question was for Richard, and then didn\u0027t reply to it. \nFor ST the preferred format would be CycloneDX. I can update the patch with the correction for the different comments I made.",
+      "parentUuid": "d1662413_f19a401e",
+      "revId": "e183ae41e019f208393818726952deb4885b92a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6deccd1c_10526f60",
         "filename": "docs/sbom.cdx.json",
         "patchSetId": 2
