@@ -16,6 +16,23 @@
       "message": "thanks for the comments, I am not used with Gerrit. I hope it is ok.",
       "revId": "ba2d6dbaadbd1b5e417becf4954de64dcc73af85",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cd942c_0e7bc8a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001582
+      },
+      "writtenOn": "2025-04-30T08:56:45Z",
+      "side": 1,
+      "message": "sorry for the noises, learning gerrit",
+      "revId": "ba2d6dbaadbd1b5e417becf4954de64dcc73af85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
