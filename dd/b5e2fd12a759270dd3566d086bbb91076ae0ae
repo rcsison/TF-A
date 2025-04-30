@@ -1,0 +1,11 @@
+Code-Owner-Review+1: Jens Wiklander <jens.wiklander@linaro.org>
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Code-Review+1: Jens Wiklander <jens.wiklander@linaro.org>
+Allow-CI+1: Jens Wiklander <jens.wiklander@linaro.org>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: Yann Gautier <yann.gautier@st.com>
+Submitted-at: Wed, 30 Apr 2025 16:00:41 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36514
+Comments-Total: 9
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
