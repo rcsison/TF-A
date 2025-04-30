@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de067546_ddcc3248",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-30T13:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03aadb1_31c5f916",
+      "revId": "e183ae41e019f208393818726952deb4885b92a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9af2e33c_01fa6147",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -141,6 +159,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd62e33_c07dda93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-30T13:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce01923_f4882c3e",
+      "revId": "e183ae41e019f208393818726952deb4885b92a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580b418f_e580613b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-30T13:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a909737_b0d54187",
+      "revId": "e183ae41e019f208393818726952deb4885b92a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6deccd1c_10526f60",
@@ -164,6 +218,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bf0534_33f7180e",
+        "filename": "docs/sbom.cdx.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-30T13:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6deccd1c_10526f60",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "e183ae41e019f208393818726952deb4885b92a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5675a683_e72d6bd9",
@@ -177,6 +255,30 @@
       "writtenOn": "2025-01-28T10:38:42Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "e183ae41e019f208393818726952deb4885b92a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f291ade7_81096798",
+        "filename": "docs/sbom.cdx.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-04-30T13:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5675a683_e72d6bd9",
       "range": {
         "startLine": 17,
         "startChar": 15,
