@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16835b7b_67dd5a85",
+        "filename": "plat/arm/common/plat_acs_smc_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-01T19:26:56Z",
+      "side": 1,
+      "message": "may be warn message can be bit different to indicate currently you aren\u0027t handling ACS fid\u0027s yet ?",
+      "parentUuid": "77680e31_4138401b",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b397c75_88cbefa5",
         "filename": "services/el3/ven_el3_svc.c",
         "patchSetId": 1
