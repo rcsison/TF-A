@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bddf3c_6c6b24b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-01T16:55:33Z",
+      "side": 1,
+      "message": "New files created need some coverity additions - \n\nyou may add acs to be built with PMF just to get coverity happy- \n\n- https://git.trustedfirmware.org/plugins/gitiles/ci/tf-a-ci-scripts/+/refs/heads/master/script/tf-coverity/tf-cov-make#117",
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f80741c0_84d4bfc7",
