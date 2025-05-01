@@ -16,6 +16,24 @@
       "message": "Did you compile test it locally? `plat_arm_acs_smc_handler` looks to accept 4 params and called with 3 params?",
       "revId": "1eb3c3a1ddf3a239c7bc57000ab1bec3c5dadd2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f774680d_23abe249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-01T20:42:32Z",
+      "side": 1,
+      "message": "ok, you can ignore me on this comment, x1 is your services its been passed part of smc call.",
+      "parentUuid": "5d1f9661_fd8cf37e",
+      "revId": "1eb3c3a1ddf3a239c7bc57000ab1bec3c5dadd2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
