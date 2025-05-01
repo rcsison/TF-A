@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414a1517_86f171eb",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-01T22:00:37Z",
+      "side": 1,
+      "message": "what about imx94 and imx95",
+      "revId": "c49068468a805802a4d74b034b3c5bd8dcfc628d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
