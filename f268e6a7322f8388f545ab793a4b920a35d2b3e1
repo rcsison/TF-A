@@ -119,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdb0346_795c8154",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-05-01T20:27:26Z",
+      "side": 1,
+      "message": "Ok that makes sense!",
+      "parentUuid": "8bcbfc86_71ba7ace",
+      "range": {
+        "startLine": 475,
+        "startChar": 20,
+        "endLine": 475,
+        "endChar": 45
+      },
+      "revId": "f268e6a7322f8388f545ab793a4b920a35d2b3e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87010185_073d18eb",
@@ -168,6 +192,24 @@
       "side": 1,
       "message": "Oh yes, that\u0027s correct! I had placed the check incorrectly. I intended to use ``ifeq (${MEASURED_BOOT}, 1)``, but you\u0027re right - it should also include ``ifeq (${TRUSTED_BOARD_BOOT}, 0)``.",
       "parentUuid": "50b8240d_b5269b5a",
+      "revId": "f268e6a7322f8388f545ab793a4b920a35d2b3e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b319d30f_c24d791e",
+        "filename": "plat/qemu/qemu/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-05-01T20:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e736941_7ac02cb8",
       "revId": "f268e6a7322f8388f545ab793a4b920a35d2b3e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
