@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd8a794_7517932f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-01T18:40:36Z",
+      "side": 1,
+      "message": "Hmm, do the files that have not major functionality change, also need the coverity addition. Please confirm once, if i need to push the suggested change into the ci/tf-a-scripts repo.",
+      "parentUuid": "44bddf3c_6c6b24b9",
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f80741c0_84d4bfc7",
@@ -58,6 +76,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07bb1fc5_7e614770",
+        "filename": "plat/arm/common/plat_acs_smc_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-01T18:40:36Z",
+      "side": 1,
+      "message": "Please refer to the other comment on the need of smc_fid inside the fucntion.",
+      "parentUuid": "f80741c0_84d4bfc7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90ca543_85656776",
+        "filename": "plat/arm/common/plat_acs_smc_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-01T18:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14446b96_965674a9",
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b397c75_88cbefa5",
@@ -81,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e542d77_eca18fe2",
+        "filename": "services/el3/ven_el3_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-01T18:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b397c75_88cbefa5",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 79,
+        "endChar": 21
+      },
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07e9a56c_00fc1374",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-05-01T17:02:18Z",
       "side": 1,
       "message": "you may still need smc_fid within `plat_arm_acs_smc_handler` I see you have reserved 16 fids so if you plan to tp use more than one fid, you may need `smc_fid` ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b96179_2483c8e8",
+        "filename": "services/el3/ven_el3_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-01T18:40:36Z",
+      "side": 1,
+      "message": "https://github.com/ARM-software/rme-sysarch-acs/blob/main/val_el3/plat_acs_smc_handler.c#L161\nOur current plan is to use one fid and as coded in the above plat_arm_acs_smc_handler we\u0027ll use the 1st argument (services), as a facilitator based on our needs, to branch to the required operation inside the function. I reserved 16 fids for a safer side, if any future requirement arises, i didn\u0027t wanna cost my FIDs to other vandor_el3_serivce if any may come up in the future. \nPlease let me know if this makes sense to carry this as it is, or is it best to go your way?",
+      "parentUuid": "07e9a56c_00fc1374",
       "range": {
         "startLine": 82,
         "startChar": 9,
