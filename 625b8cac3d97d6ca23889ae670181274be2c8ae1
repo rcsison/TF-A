@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b31a86_9e4d9357",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-01T08:58:18Z",
+      "side": 1,
+      "message": "Why this function is not guarded under \n```\n\n#if CRYPTO_SUPPORT \u003d\u003d CRYPTO_AUTH_VERIFY_ONLY || \\\nCRYPTO_SUPPORT \u003d\u003d CRYPTO_AUTH_VERIFY_AND_HASH_CALC\n\n```\n?\n\nI think ``key_cache`` array is only used during the verification so better guard this under  `` #if CRYPTO_SUPPORT \u003d\u003d CRYPTO_AUTH_VERIFY_ONLY || \\\nCRYPTO_SUPPORT \u003d\u003d CRYPTO_AUTH_VERIFY_AND_HASH_CALC``?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "625b8cac3d97d6ca23889ae670181274be2c8ae1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b4f984_a919032e",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-01T08:58:18Z",
+      "side": 1,
+      "message": "nit: Consider grouping all related functions under a single macro condition block to avoid repeating the same #if directive multiple times.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 50
+      },
+      "revId": "625b8cac3d97d6ca23889ae670181274be2c8ae1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f257b1_ac7e7b34",
+        "filename": "include/drivers/auth/mbedtls/mbedtls_psa_crypto.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-01T08:58:18Z",
+      "side": 1,
+      "message": "nit: instead can you use /*..*/ format?",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "625b8cac3d97d6ca23889ae670181274be2c8ae1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76264873_64636140",
+        "filename": "include/drivers/auth/mbedtls/mbedtls_psa_crypto.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-01T08:58:18Z",
+      "side": 1,
+      "message": "why this needs to be extern?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "625b8cac3d97d6ca23889ae670181274be2c8ae1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
