@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e732b254_15566495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-02T06:30:35Z",
+      "side": 1,
+      "message": "Created a change here, https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/38063",
+      "parentUuid": "364217ee_4ec683b4",
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f80741c0_84d4bfc7",
@@ -183,6 +201,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "426095ca_95591e51",
+        "filename": "plat/arm/common/plat_acs_smc_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-02T06:30:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77680e31_4138401b",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b397c75_88cbefa5",
@@ -291,6 +333,30 @@
       "side": 1,
       "message": "you could modify them if needed later.",
       "parentUuid": "99b96179_2483c8e8",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "2411a9d9d7260f014fc159fe4301ec949b84a27a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a920963_4c1d8905",
+        "filename": "services/el3/ven_el3_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-02T06:30:35Z",
+      "side": 1,
+      "message": "Cool, thanks. Updated.",
+      "parentUuid": "d40984ac_35f2ff63",
       "range": {
         "startLine": 82,
         "startChar": 9,
