@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f9ac12_7bd3c552",
+        "filename": "plat/arm/common/plat_acs_smc_handler.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-02T16:42:39Z",
+      "side": 1,
+      "message": "do we need this #if?\nisn\u0027t the file being built only when the flag is set? it makes this redundant?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "357980f84697b4c6ed526888cd2721480729e190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
