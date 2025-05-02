@@ -16,6 +16,24 @@
       "message": "minor: this change should be in previous patch",
       "revId": "b8909f913e634064a24a88da93581724849e8fb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b029054_da81a71e",
+        "filename": "plat/xilinx/common/include/custom_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001033
+      },
+      "writtenOn": "2025-05-02T11:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d60ee8e_98b99c8d",
+      "revId": "b8909f913e634064a24a88da93581724849e8fb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
