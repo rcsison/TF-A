@@ -33,6 +33,24 @@
       "message": "If there 100 developers from 100 different\ncompanies, do they need to update copyrights?\n\nFor me, it is just a trivial change.",
       "revId": "99fe5c2fd531298457214a61dafcfae15053e900",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ef922b_97642cfc",
+        "filename": "drivers/renesas/common/scif/scif.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-02T08:24:29Z",
+      "side": 1,
+      "message": "Hi, @bijucdas - regardless of the the triviality of the change, by making modifications to the file we become rightsholders for the new iteration. It\u0027s not *mandatory* for each developer to add a copyright line, but for the sake of documenting that fact we do add ours whenever we make a change.",
+      "parentUuid": "2d6c4f80_3128ae7e",
+      "revId": "99fe5c2fd531298457214a61dafcfae15053e900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
