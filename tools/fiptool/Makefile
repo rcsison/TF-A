@@ -58,12 +58,10 @@ PLAT_FIPTOOL_HELPER_MK := $(foreach path_frag,$(subst /, ,$(patsubst ../../plat/
 			  $(wildcard ${COMBINED_PATH_FRAG}/plat_fiptool.mk))
 endif
 
-# TODO: port these too
 ifneq (,$(wildcard $(lastword ${PLAT_FIPTOOL_HELPER_MK})))
 include ${PLAT_FIPTOOL_HELPER_MK}
 endif
 
-$(info $(FIPTOOL_SOURCES))
 $(eval $(call MAKE_TOOL,$(BUILD_PLAT)/tools,fiptool,FIPTOOL))
 
 .PHONY: all clean distclean --openssl
@@ -78,4 +76,4 @@ endif
 endif # STATIC
 
 clean:
-	$(q)rm -rf $(BUILD_BASE)/fiptool
+	$(q)rm -rf $(BUILD_PLAT)/tools/fiptool
