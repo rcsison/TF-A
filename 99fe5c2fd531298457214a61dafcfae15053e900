@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd855b4_3d3df6cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-05-02T07:44:12Z",
+      "side": 1,
+      "message": "If there 100 developers from 100 different\ncompanies, do they need to update copyrights?\n\nFor me, it is just a trivial change.",
+      "revId": "99fe5c2fd531298457214a61dafcfae15053e900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6c4f80_3128ae7e",
+        "filename": "drivers/renesas/common/scif/scif.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-05-02T07:44:12Z",
+      "side": 1,
+      "message": "If there 100 developers from 100 different\ncompanies, do they need to update copyrights?\n\nFor me, it is just a trivial change.",
+      "revId": "99fe5c2fd531298457214a61dafcfae15053e900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
