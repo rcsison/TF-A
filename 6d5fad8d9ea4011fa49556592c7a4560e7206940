@@ -33,6 +33,23 @@
       "message": "As in the previously CI run the failure is not applicable.",
       "revId": "6d5fad8d9ea4011fa49556592c7a4560e7206940",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c260b4d_fbbe1344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-03T08:13:29Z",
+      "side": 1,
+      "message": "running CI+1 on patchset4",
+      "revId": "6d5fad8d9ea4011fa49556592c7a4560e7206940",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
