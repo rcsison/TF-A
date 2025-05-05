@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba6068e1_c35b51fa",
+        "filename": "Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-05T16:26:20Z",
+      "side": 1,
+      "message": "Doesn\u0027t that point to the same link where I listed this option?",
+      "parentUuid": "cbf1b887_c9803a35",
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "858edf40_a28b2e5d",
         "filename": "docs/getting_started/build-options.rst",
         "patchSetId": 7
@@ -66,6 +84,24 @@
       "writtenOn": "2025-05-05T15:11:14Z",
       "side": 1,
       "message": "Should this information be added to the commit message, or the (upcoming?) design documentation, and keep the newly introduced build option generic? I admit there may be precedence (transfer list below!), the trick is that developers contributing to LFA will have to update the spec version here in addition to the design doc.?",
+      "parentUuid": "2aa7c3e4_f9eeab9c",
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ea40ba_2c56b59c",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-05T16:26:20Z",
+      "side": 1,
+      "message": "\u003e Should this information be added to the commit message\n\nYes, I can add it in the commit message\n\n\u003e  the (upcoming?) design documentation, and keep the newly introduced build option generic? \nYes, it will be included in the design document soon. I agree, however, that this approach is inconsistent with other options in this file, as you mentioned (e.g., TRANSFER LIST).\n\nIf everyone agrees, we can avoid including the specification details here, since they will be captured in the upcoming design document. For now, I’ll update the commit message to include the relevant specification. Does that sound okay?",
       "parentUuid": "2aa7c3e4_f9eeab9c",
       "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
