@@ -83,6 +83,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18926bb8_4ed089a9",
+        "filename": "include/services/lfa_svc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-05T14:27:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "da846bf6_b290934d",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab5cc47e_82286daf",
@@ -161,6 +185,24 @@
       "side": 1,
       "message": "Sure, I\u0027ll add a stub function here for now and update it later. Based on the discussion in the above patches, it looks like this function can be used for LFA component initialization.",
       "parentUuid": "db10f850_c4145fc9",
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c44e4d_00db92fc",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-05T14:27:46Z",
+      "side": 1,
+      "message": "Agree. Thanks",
+      "parentUuid": "6e594edd_ab74e4e5",
       "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
