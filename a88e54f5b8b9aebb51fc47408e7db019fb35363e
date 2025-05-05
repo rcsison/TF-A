@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "761b1c4d_b565fcaa",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-05-05T15:10:13Z",
+      "side": 1,
+      "message": "Yes I like that, done!",
+      "parentUuid": "201caec2_12a9d51e",
+      "revId": "a88e54f5b8b9aebb51fc47408e7db019fb35363e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a079091_a5e3e5b3",
