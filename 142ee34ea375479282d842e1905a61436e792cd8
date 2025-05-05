@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "647b48ec_878b7a9b",
+        "filename": "plat/brcm/board/common/board_common.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-05-05T15:19:56Z",
+      "side": 1,
+      "message": "Do I update those dates even if they aren\u0027t Arm Copyrights? I can, but didn\u0027t since they weren\u0027t Arm",
+      "parentUuid": "de219219_147361ce",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "142ee34ea375479282d842e1905a61436e792cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01d6fb58_344891b8",
         "filename": "plat/imx/imx8m/imx8mp/platform.mk",
         "patchSetId": 8
