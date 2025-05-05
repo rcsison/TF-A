@@ -324,6 +324,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f7b1cc0_c5163a80",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-05T16:39:41Z",
+      "side": 1,
+      "message": "Specifically, shouldn\u0027t the `plat_lfa_load_auth_image` call be invoked here: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37332/8/services/std_svc/rmmd/rmmd_rmm_lfa.c#16?",
+      "parentUuid": "e73f47e0_f4642a1c",
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e4334ca_aed63b94",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
