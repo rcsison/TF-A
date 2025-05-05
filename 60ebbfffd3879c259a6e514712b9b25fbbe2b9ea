@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "765d7307_51943518",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-05T16:41:30Z",
+      "side": 1,
+      "message": "Yes, if you can see fvp_lfa.c [here], we provided a platform specific IDs in FVP. This looks okay right?\n\n\n[here]:https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37320/7/plat/arm/board/fvp/fvp_lfa.c#14",
+      "parentUuid": "d9976434_7e70645d",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d7c4f00_0e039162",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 7
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "actually I see it included from within plat_lfa.h so might be redundant here?",
       "parentUuid": "7d7c4f00_0e039162",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc871014_2ac8c6c3",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-05T16:41:30Z",
+      "side": 1,
+      "message": "Oh yes, I initially placed all the declarations here, but later decided to move them to a dedicated file. In the process, I missed removing this one. I will remove it. Thanks!",
+      "parentUuid": "50a5ba36_852f0698",
       "range": {
         "startLine": 31,
         "startChar": 0,
