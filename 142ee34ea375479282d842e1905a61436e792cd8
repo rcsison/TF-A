@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac36d1ee_b3b701d6",
+        "filename": "plat/brcm/board/common/board_common.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-05-05T15:48:27Z",
+      "side": 1,
+      "message": "I\u0027m going to say it\u0027s fine for now since this is just a reorganization",
+      "parentUuid": "fefe13a3_c7b81b06",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "142ee34ea375479282d842e1905a61436e792cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01d6fb58_344891b8",
@@ -95,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d1bb81_2efd8aa2",
+        "filename": "plat/imx/imx8m/imx8mp/platform.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-05-05T15:48:27Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "01d6fb58_344891b8",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "142ee34ea375479282d842e1905a61436e792cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210d9c54_1a18d181",
@@ -108,6 +156,30 @@
       "writtenOn": "2025-05-05T15:15:45Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "142ee34ea375479282d842e1905a61436e792cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e816f0d_0b8c7a17",
+        "filename": "plat/nxp/common/tbbr/tbbr.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-05-05T15:48:27Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "210d9c54_1a18d181",
       "range": {
         "startLine": 2,
         "startChar": 17,
