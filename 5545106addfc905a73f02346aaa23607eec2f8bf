@@ -203,6 +203,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a282a9d7_9bd5074f",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-05T15:47:31Z",
+      "side": 1,
+      "message": "Should generic BL31 functions be relocated into files stored in ./bl31 directory?",
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c260649_ddb1ec3b",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 7
@@ -315,6 +332,30 @@
       "side": 1,
       "message": "okay",
       "parentUuid": "1ab093e1_c7e1476b",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55380d2e_f8701e44",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-05T15:47:31Z",
+      "side": 1,
+      "message": "Actually you raise another observation that there is an implicit cast from int value returned by plat_lfa_get_components to uint32_t. It might be preferable getting the result into an int local variable, check it\u0027s not negative and assign it lfa_component_count if strictly greater than 0. Or do an explicit cast to uint32_t.\n\nDo we also want to preserve the generic code from the platform returning an arbitrarily large value? FVP defines LFA_MAX_DEFINED_COMPONENTS but I admit this is platform specific and/or not mandated by the spec?",
+      "parentUuid": "106f8b77_801d8fa9",
       "range": {
         "startLine": 29,
         "startChar": 25,
