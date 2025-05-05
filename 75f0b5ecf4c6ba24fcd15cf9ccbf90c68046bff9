@@ -342,6 +342,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "978b340b_04728c32",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-05T17:49:54Z",
+      "side": 1,
+      "message": "Yes, but then we would need to call this function from each component’s prime function, right?\nMy intention is to use this function for the common loading and authentication steps across all components, and invoke it from a generic prime function.\nEach component’s specific prime function can then handle any additional tasks needed for that component - such as saving context or any other preparation required before activation.",
+      "parentUuid": "5f7b1cc0_c5163a80",
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e4334ca_aed63b94",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
