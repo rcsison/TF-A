@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201caec2_12a9d51e",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-05T14:38:16Z",
+      "side": 1,
+      "message": "It makes sense to prefer ``strncmp`` over ``strcmp`` when handling input, as it bounds the comparison and avoids potential buffer over-reads. However, to ensure full equality and avoid prefix matches (e.g., strncmp(\"abcdef\", \"abc\", 3)), it should be paired with a ``strlen`` check. \n\nYou can update the code as below:\n\n```\nstrlen(key_cache[i].pk_oid) \u003d\u003d strlen(pk_oid) \u0026\u0026\nstrncmp(key_cache[i].pk_oid, pk_oid, strlen(pk_oid)) \u003d\u003d 0\n```\n\nWhat do you think?",
+      "revId": "a88e54f5b8b9aebb51fc47408e7db019fb35363e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
