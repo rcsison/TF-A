@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01799cef_a84e4ceb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-05T15:57:15Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "b63f1654_46369ce9",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abb5f5e4_3bbbee6d",
         "filename": "include/services/lfa_activation_handler.h",
         "patchSetId": 8
@@ -205,6 +229,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbd0294b_b0a932a6",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-05T15:57:15Z",
+      "side": 1,
+      "message": "okay, if you decide to turn the prime_status to an enumeration, please refactor to use switch or else it is fine to use if-else structures.",
+      "parentUuid": "65193b8d_fc7b2f95",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 25
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "062fc285_0e2db5a3",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -252,6 +300,24 @@
       "side": 1,
       "message": "Yes, I agree that the location of the ``plat_lfa_load_auth_image`` call is not ideal. It would make more sense to invoke this before calling each component’s prime function.\n\nHowever, I don’t think we should hook this platform call inside the per-component prime function, as it would lead to unnecessary duplication across every component’s prime call. It seems better to call it in the common layer, where it can be centrally managed.\n\nWhat do you guys think?",
       "parentUuid": "ae580a4e_aa410092",
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73f47e0_f4642a1c",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-05T15:57:15Z",
+      "side": 1,
+      "message": "I believe we should handle it in respective per-component prime function i.e one level down. I feel it need not be considered as duplication because each component might have a different sequence of steps associated with prime phase of live firmware activation. We should let the component manager/activator take the necessary actions.",
+      "parentUuid": "6193eb19_9726ee73",
       "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
