@@ -1049,6 +1049,13 @@ For DSU errata, the following build flags are defined:
    please note that this workaround results in increased DSU power consumption
    on idle.
 
+-  ``ERRATA_DSU_2900952``: This applies errata 2900952 workaround for the
+  affected DSU configurations. This erratum applies for those DSUs with
+  revision r2p0 and is fixed in r2p1. Even in the DSU with revision r2p0
+  this erratum might be fixed in some implementations and this is determined
+  by reading the IMP_CLUSTERREVIDR_EL1[1] register where a set bit indicates
+  that the erratum is fixed in this part.
+
 CPU Specific optimizations
 --------------------------
 
