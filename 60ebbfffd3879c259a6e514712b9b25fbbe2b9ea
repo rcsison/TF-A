@@ -189,6 +189,29 @@
       },
       "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f960e900_3aaea9fa",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-05T17:15:40Z",
+      "side": 1,
+      "message": "I think we should create a null entry in the else case. Or else we could have holes in the array and could lead to out of bounds access.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
