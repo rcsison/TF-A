@@ -57,6 +57,30 @@
       },
       "revId": "a88e54f5b8b9aebb51fc47408e7db019fb35363e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b24fc1a_f9781726",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-05-05T15:35:33Z",
+      "side": 1,
+      "message": "I think that would make sense, added in! \n\nIf the key information doesn\u0027t get cached, it would still work, but I don\u0027t think we should silently not use the cache and would want to error out if the cache was too small for instance.",
+      "parentUuid": "6a079091_a5e3e5b3",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 2
+      },
+      "revId": "a88e54f5b8b9aebb51fc47408e7db019fb35363e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
