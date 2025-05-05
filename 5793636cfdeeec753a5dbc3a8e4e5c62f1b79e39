@@ -379,6 +379,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cf80baf_a5bf5110",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-05T17:59:35Z",
+      "side": 1,
+      "message": "I am thinking out loud. Just curious, not a blocker comment:\nThe LFA manager is maintaining a list of Firmware components that eventually are meant to be live activated. Why would array populated from `plat_lfa_get_components` have an entry for a component that does not support live activation? Essentially, how different is it from firmware store?",
+      "parentUuid": "91bc7e08_33bb99db",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fcd4f12_9c3de70b",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
