@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b77dd08_21b79dae",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-06T06:37:12Z",
+      "side": 1,
+      "message": "Yes but I believe the question/argument is: how do we enforce that e.g. RMM is always fw_seq_id\u003d1 through live firmware activation(s) on a given platform? As you can see if a firmware is built for ENABLE_RME\u003d1 then later ENABLE_RME\u003d0, images following in the array will have their sequence id shifted by 1. Or an integrator may inadvertently choose to swap images in the array while the device is already in the field and things might go badly.\nThat said, I\u0027m not sure what the implementation can do better than stating this policy, and I believe it\u0027s ok to close the comment from my perspective.",
+      "parentUuid": "765d7307_51943518",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d7c4f00_0e039162",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 7
