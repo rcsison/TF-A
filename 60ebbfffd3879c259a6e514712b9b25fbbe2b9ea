@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb7ccee0_372e1263",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-06T10:06:05Z",
+      "side": 1,
+      "message": "\u003e Yes but I believe the question/argument is: how do we enforce that e.g. RMM is always fw_seq_id\u003d1 through live firmware activation(s) on a given platform?\n\nIn general, the platform integrator should ensure consistent and unique IDs for each firmware component - that\u0027s essential. These IDs must not change based on whether a component is present or not. Accordingly, for the Arm FVP platform, I’ve defined an enum without guarding it behind any build flags.\n\n\u003e As you can see if a firmware is built for ENABLE_RME\u003d1 then later ENABLE_RME\u003d0, images following in the array will have their sequence id shifted by 1. Or an integrator may inadvertently choose to swap images in the array while the device is already in the field and things might go badly.\n\nThis is really the platform integrator\u0027s responsibility to handle.\n\n\u003e That said, I\u0027m not sure what the implementation can do better than stating this policy.\n\nYes, exactly! The implementation can\u0027t do much if the platform has mishandled the fw_seq_id value - that\u0027s entirely the platform\u0027s responsibility.",
+      "parentUuid": "4b77dd08_21b79dae",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d7c4f00_0e039162",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 7
@@ -228,6 +252,30 @@
       "writtenOn": "2025-05-05T17:15:40Z",
       "side": 1,
       "message": "I think we should create a null entry in the else case. Or else we could have holes in the array and could lead to out of bounds access.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059b90c8_ef35a125",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-06T10:06:05Z",
+      "side": 1,
+      "message": "How would this create a hole? Line 34 returns the actual number of elements in the array. So when RME is not enabled, the array contains only one entry - for the BL31 component - and that’s the only one tracked, as expected right?\nHaving said that, I have no issue adding a NULL entry here if you think it improves readability/clarity.",
+      "parentUuid": "f960e900_3aaea9fa",
       "range": {
         "startLine": 22,
         "startChar": 0,
