@@ -308,6 +308,30 @@
       },
       "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ab9b7f_ae2035d8",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-06T17:43:23Z",
+      "side": 1,
+      "message": "Oh yes, that\u0027s right. Thanks for clarify this with scenario!\n\nTo make the array definition more verbose and easier to understand, I will use designated indexing. This will also allow the static global array to automatically zero-initialize any unspecified entries, which will take care of default NULL or false values cleanly. \nI hope that is fine.\n\n```\nstatic plat_lfa_component_info_t fvp_lfa_components[LFA_MAX_DEFINED_COMPONENTS] \u003d {\n    [LFA_BL31_COMPONENT] \u003d {LFA_BL31_COMPONENT, UUID_EL3_RUNTIME_FIRMWARE_BL31},\n#if ENABLE_RME\n    [LFA_RMM_COMPONENT] \u003d {LFA_RMM_COMPONENT, UUID_REALM_MONITOR_MGMT_FIRMWARE},\n#endif\n    [LFA_SP1_COMPONENT] \u003d {LFA_SP1_COMPONENT, UUID_SP1}\n};\n```",
+      "parentUuid": "868eaf1a_c9d1d90c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
