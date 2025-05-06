@@ -280,6 +280,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0d8e24b_bca77e2e",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-06T06:52:35Z",
+      "side": 1,
+      "message": "Ok, this is from the perspective that a standalone component implementation defines its LFA helpers and activator.\nRMM\u0027s LFA activator is defined in services/std_svc/rmmd/rmmd_rmm_lfa.c, that is where the RMMD component is implemented. It\u0027s in services/std_svc because RMMD is a standard service (aka not because of LFA).\nLater, I assume the SPMD activator will be defined in services/std_svc/spmd.\nFor BL31, this is more blurry because LFA BL31 activator is conflated altogether with the more generic LFA FW manager within services/std_svc/lfa\n\nIt\u0027s not a strong opinion and I\u0027m also ok to leave it as is if you prefer.",
+      "parentUuid": "c5df4d77_1c893638",
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c260649_ddb1ec3b",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 7
@@ -458,6 +476,30 @@
       "side": 1,
       "message": "\u003e Actually you raise another observation that there is an implicit cast from int value returned by plat_lfa_get_components to uint32_t. It might be preferable getting the result into an int local variable, check it\u0027s not negative and assign it lfa_component_count if strictly greater than 0. Or do an explicit cast to uint32_t.\n\nYes, I thought of correcting this one too. This function will return \"uint32_t\"\n\n\u003e Do we also want to preserve the generic code from the platform returning an arbitrarily large value? FVP defines LFA_MAX_DEFINED_COMPONENTS but I admit this is platform specific and/or not mandated by the spec?\n\nYes, it\u0027s quite platform-specific, and I\u0027m not sure of any need to perform such a check in the generic layer. Do you think there\u0027s something we should be checking for? Specification also didn\u0027t mention anything about this so any value provided by the platform is acceptable in this case (\u003c UINT32_MAX or otherwise get truncated).",
       "parentUuid": "55380d2e_f8701e44",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e2b7e1_5a4abe32",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-06T06:52:35Z",
+      "side": 1,
+      "message": "\u003e Do you think there\u0027s something we should be checking for? \n\nI can\u0027t think of a maximum value which would apply in the general case without being arbitrary at the same time. On the other hand I doubt lfa_num_components greater than e.g. 20 is reasonable. Or in extremes cases, I can\u0027t figure this value to be 1000 or 1000000... This is perhaps a feedback to spec author about whether lfa_num_components shall be bounded. Or otherwise this is a pure implementation consideration on the platform porting side.",
+      "parentUuid": "dffb824a_48433ddd",
       "range": {
         "startLine": 29,
         "startChar": 25,
