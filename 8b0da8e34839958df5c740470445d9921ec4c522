@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01deeeec_68e846db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-05-06T16:12:22Z",
+      "side": 1,
+      "message": "Could you rebase your series? That would avoid the build issue with the new platform.\nAnother thing, you should run the CI only on the top patch, to avoid avoid overloading the CI server.",
+      "revId": "8b0da8e34839958df5c740470445d9921ec4c522",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d216d78_a328498c",
