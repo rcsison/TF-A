@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415c86e9_62325bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-06T19:12:57Z",
+      "side": 1,
+      "message": "Verified+1 (single failure passed on rebuild https://ci.trustedfirmware.org/job/tf-a-ci-gateway/105043/)",
+      "revId": "d1ed0c3db3b0bb76d49c66a1c1259ae8607094e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
