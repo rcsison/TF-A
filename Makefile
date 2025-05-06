@@ -27,6 +27,7 @@ include ${MAKE_HELPERS_DIRECTORY}build-rules.mk
 include ${MAKE_HELPERS_DIRECTORY}common.mk
 
 MBEDTLS_DIR ?= contrib/mbedtls
+QCBOR_DIR ?= contrib/qcbor
 
 ################################################################################
 # Default values for build configurations, and their dependencies

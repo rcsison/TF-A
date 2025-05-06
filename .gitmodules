@@ -2,3 +2,7 @@
 	path = contrib/mbedtls
 	url = https://github.com/Mbed-TLS/mbedtls.git
 	shallow = true
+[submodule "qcbor"]
+	path = contrib/qcbor
+	url = https://github.com/laurencelundblade/QCBOR.git
+	shallow = true
