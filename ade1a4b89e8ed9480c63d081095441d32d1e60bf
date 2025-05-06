@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d39956f_814e3e84",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-06T11:08:33Z",
+      "side": 1,
+      "message": "This is very much inline with other call we have i.e.\n``bl31_plat_get_next_image_ep_info``",
+      "parentUuid": "fc4f195b_75463ccf",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "ade1a4b89e8ed9480c63d081095441d32d1e60bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84cecd2e_3eb20c97",
         "filename": "plat/arm/board/neoverse_rd/common/include/nrd3/nrd_plat_arm_def3.h",
         "patchSetId": 8
@@ -84,6 +108,24 @@
       "writtenOn": "2025-05-05T16:02:24Z",
       "side": 1,
       "message": "I am wondering why is this change made in this patch. NRD3 as of now does not support LFA of any component.",
+      "revId": "ade1a4b89e8ed9480c63d081095441d32d1e60bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6f1b26_6c940bd5",
+        "filename": "plat/arm/board/neoverse_rd/common/include/nrd3/nrd_plat_arm_def3.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-06T11:08:33Z",
+      "side": 1,
+      "message": "I included this primarily for completeness, since it\u0027s being used in the Arm common layer [here]. I agree it\u0027s not strictly necessary right now, but I added it with a forward looking perspective.\n\n[here]:https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37329/8/plat/arm/common/arm_bl31_setup.c#150",
+      "parentUuid": "84cecd2e_3eb20c97",
       "revId": "ade1a4b89e8ed9480c63d081095441d32d1e60bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
