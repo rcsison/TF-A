@@ -34,12 +34,10 @@ GNU make                 3.81
 Node.js [#f1]_           16
 OpenSSL                  1.0.0
 Poetry                   1.3.2
-QCBOR\ [#f2]_            1.2
 Sphinx\ [#f1]_           5.3.0
 ======================== =====================
 
 .. [#f1] Required only for building TF-A documentation.
-.. [#f2] Required only when enabling DICE Protection Environment support.
 
 Toolchain
 ^^^^^^^^^
