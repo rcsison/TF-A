@@ -1515,5 +1515,8 @@ subsections:
       - title: Poetry
         scope: poetry
 
+      - title: QCBOR
+        scope: qcbor
+
       - title: zlib
         scope: zlib
