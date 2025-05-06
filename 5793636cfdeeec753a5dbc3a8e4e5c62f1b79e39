@@ -397,6 +397,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee3232cf_1327cb3a",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-06T10:35:24Z",
+      "side": 1,
+      "message": "I believe ``plat_lfa_get_components`` should return the total number of firmware components defined in the platform\u0027s configuration, regardless of whether they are activated or not, as per the specification: \"The total number of platform firmware components\" should be returned via LFA_GET_INFO.\nInitially, I focused the prototype only on LFA components, but it should actually return all firmware components (excluding BL1, which is not updatable anyway). So I think I should create entries in the array for BL2, BL33, SPs, and SPM. This is just for the NWd to determine how many components are present in the current platform configuration. What do you think?",
+      "parentUuid": "5cf80baf_a5bf5110",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fcd4f12_9c3de70b",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
