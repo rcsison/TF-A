@@ -1,0 +1,3 @@
+[submodule "contrib/mbedtls"]
+	path = contrib/mbedtls
+	url = https://github.com/Mbed-TLS/mbedtls.git
