@@ -298,6 +298,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f029a81_fd47f192",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-06T10:15:36Z",
+      "side": 1,
+      "message": "\u003e For BL31, this is more blurry because LFA BL31 activator is conflated altogether with the more generic LFA FW manager within services/std_svc/lfa\n\nThat\u0027s correct, but I still think it\u0027s better to handle it the same way we\u0027re doing for RMM and eventually for SPM IMO.",
+      "parentUuid": "e0d8e24b_bca77e2e",
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c260649_ddb1ec3b",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 7
@@ -500,6 +518,30 @@
       "side": 1,
       "message": "\u003e Do you think there\u0027s something we should be checking for? \n\nI can\u0027t think of a maximum value which would apply in the general case without being arbitrary at the same time. On the other hand I doubt lfa_num_components greater than e.g. 20 is reasonable. Or in extremes cases, I can\u0027t figure this value to be 1000 or 1000000... This is perhaps a feedback to spec author about whether lfa_num_components shall be bounded. Or otherwise this is a pure implementation consideration on the platform porting side.",
       "parentUuid": "dffb824a_48433ddd",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db299d33_ad2f761c",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-06T10:15:36Z",
+      "side": 1,
+      "message": "\u003e I can\u0027t think of a maximum value which would apply in the general case without being arbitrary at the same time. On the other hand I doubt lfa_num_components greater than e.g. 20 is reasonable.\n\nYes, I believe so, but unfortunately, this is still left to the platform’s decision, and the specification doesn’t mandate a maximum value for this.\n\n\u003e This is perhaps a feedback to spec author about whether lfa_num_components shall be bounded\n\nYes, let me check with spec owner for this.",
+      "parentUuid": "01e2b7e1_5a4abe32",
       "range": {
         "startLine": 29,
         "startChar": 25,
