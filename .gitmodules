@@ -6,3 +6,7 @@
 	path = contrib/qcbor
 	url = https://github.com/laurencelundblade/QCBOR.git
 	shallow = true
+[submodule "llvm"]
+	path = contrib/llvm
+	url = https://github.com/llvm/llvm-project.git
+	shallow = true
