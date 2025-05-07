@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2989256_6d76f4b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-07T18:27:23Z",
+      "side": 1,
+      "message": "Based on - https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l1/9548/\ncoverity update to cover the new file is in here - https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/38063",
+      "revId": "f69f551269f1d126877889a1cab27cc1692316ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
