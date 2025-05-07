@@ -30,10 +30,23 @@
  * DSU Cluster Auxiliary Control registers definitions
  ********************************************************************/
 #define CLUSTERACTLR_EL1	S3_0_C15_C3_3
-#define CLUSTERPWRCTLR_EL1	S3_0_C15_C3_5
+
+/* CLUSTERPWRCTLR_EL1 register definitions */
+#define CLUSTERPWRCTLR_EL1		S3_0_C15_C3_5
+#define CLUSTERPWRCTLR_FUNC_RET_WIDTH	U(3)
+#define CLUSTERPWRCTLR_FUNC_RET_SHIFT	U(0)
+#define CLUSTERPWRCTLR_CACHE_PWR_WIDTH	U(4)
+#define CLUSTERPWRCTLR_CACHE_PWR_SHIFT	U(4)
+
 
 #define CLUSTERACTLR_EL1_DISABLE_CLOCK_GATING	(ULL(1) << 15)
 #define CLUSTERACTLR_EL1_DISABLE_SCLK_GATING	(ULL(3) << 15)
+
+/* CLUSTERPWRDN_EL1 register definitions */
+#define CLUSTERPWRDN_PWR_WIDTH		U(1)
+#define CLUSTERPWRDN_PWR_SHIFT		U(0)
+#define CLUSTERPWRDN_MEM_RET_WIDTH	U(1)
+#define CLUSTERPWRDN_MEM_RET_SHIFT	U(1)
 
 /********************************************************************
  * Masks applied for DSU errata workarounds
