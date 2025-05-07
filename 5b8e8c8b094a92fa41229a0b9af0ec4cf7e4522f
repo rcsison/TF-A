@@ -68,6 +68,29 @@
       "message": "I have verified the numbers.",
       "revId": "5b8e8c8b094a92fa41229a0b9af0ec4cf7e4522f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54ca098_b5469474",
+        "filename": "docs/perf/psci-performance-n1sdp.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-05-07T13:31:33Z",
+      "side": 1,
+      "message": "nit: Feel free to ignore if not applicable here:\nEven I am not sure, but for last release they updated from scp 2.11 to 2.12. Should we follow this approach and update to 2.13 ? \nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33519/1/docs/perf/psci-performance-n1sdp.rst#282\nShare your thoughts.",
+      "range": {
+        "startLine": 281,
+        "startChar": 63,
+        "endLine": 281,
+        "endChar": 79
+      },
+      "revId": "5b8e8c8b094a92fa41229a0b9af0ec4cf7e4522f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
