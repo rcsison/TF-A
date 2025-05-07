@@ -2233,6 +2233,11 @@ On Arm standard platforms, this function does the following:
    In particular, initialise the locks that prevent concurrent accesses to the
    power controller device.
 
+   Platforms that include a DSU (DynamIQ Shared Unit) can define
+   the ``USE_DSU_DRIVER`` build flag to enable the DSU driver.
+   This driver is responsible for configuring DSU-related
+   powerdown and power feature settings using ``dsu_driver_init()``.
+
 Function : bl31_plat_runtime_setup() [optional]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
