@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01d057c_58586ef1",
+        "filename": "docs/perf/psci-performance-n1sdp.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-05-07T08:11:43Z",
+      "side": 1,
+      "message": "v2.13 ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "3c5aadedec3d7825091f6904aa286e220c5e89b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67273c1c_8dd3fc62",
+        "filename": "docs/perf/psci-performance-n1sdp.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-05-07T08:11:43Z",
+      "side": 1,
+      "message": "2.13-rc0 ?",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 18
+      },
+      "revId": "3c5aadedec3d7825091f6904aa286e220c5e89b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
