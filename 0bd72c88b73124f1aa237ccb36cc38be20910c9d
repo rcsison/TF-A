@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ed3dfd_0affed75",
+        "filename": "docs/components/ven-el3-service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-07T16:14:40Z",
+      "side": 1,
+      "message": "its just a race to FID\u0027s 😊\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38022\nif we merge ACS first we agreed to move this lower the table. 😊",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "0bd72c88b73124f1aa237ccb36cc38be20910c9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
