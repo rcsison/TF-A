@@ -440,3 +440,7 @@ RMMD_ENABLE_EL3_TOKEN_SIGN	:= 0
 # This flag is temporary and it is expected once the interface is
 # finalized, this flag will be removed.
 RMMD_ENABLE_IDE_KEY_PROG	:= 0
+
+# Enable support for arm DSU driver. Disabled by default since not
+# all platforms support it.
+USE_DSU_DRIVER			:= 0
