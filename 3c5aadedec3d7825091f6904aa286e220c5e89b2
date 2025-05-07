@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ac2d94_cd6eba30",
+        "filename": "docs/perf/psci-performance-n1sdp.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-07T08:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01d057c_58586ef1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "3c5aadedec3d7825091f6904aa286e220c5e89b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67273c1c_8dd3fc62",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-07T08:11:43Z",
       "side": 1,
       "message": "2.13-rc0 ?",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 18
+      },
+      "revId": "3c5aadedec3d7825091f6904aa286e220c5e89b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7dfb9b_32588ee6",
+        "filename": "docs/perf/psci-performance-n1sdp.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-07T08:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67273c1c_8dd3fc62",
       "range": {
         "startLine": 278,
         "startChar": 0,
