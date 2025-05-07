@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b001c1de_4cff7280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-07T22:43:14Z",
+      "side": 1,
+      "message": "https://ci.trustedfirmware.org/job/tf-a-builder/5358473/artifact/artefacts/release/build/html/index.html",
+      "revId": "a574cf28a5f0ffcdc5cf0494028ec646361808e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
