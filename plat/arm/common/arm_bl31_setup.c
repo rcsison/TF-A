@@ -11,6 +11,9 @@
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
+#if USE_DSU_DRIVER
+#include <drivers/arm/dsu.h>
+#endif
 #include <drivers/console.h>
 #include <lib/debugfs.h>
 #include <lib/extensions/ras.h>
@@ -108,6 +111,7 @@ IMPORT_SYM(unsigned long, __STACKS_END__, BL_STACKS_END_UNALIGNED);
 					MT_MEMORY | MT_RW | EL3_PAS)
 
 #endif
+
 /*******************************************************************************
  * Return a pointer to the 'entry_point_info' structure of the next image for the
  * security state specified. BL33 corresponds to the non-secure image type
@@ -410,6 +414,11 @@ void arm_bl31_platform_setup(void)
 		}
 	}
 #endif /* TRANSFER_LIST && !RESET_TO_BL31 */
+
+#if USE_DSU_DRIVER
+	/* Initialize platform independent dsu driver code */
+	plat_dsu_driver_init();
+#endif
 
 #if RESET_TO_BL31
 	/*
