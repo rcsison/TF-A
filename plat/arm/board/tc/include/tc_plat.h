@@ -13,6 +13,8 @@
 
 void tc_bl31_common_platform_setup(void);
 
+void plat_tc_dsu_driver_init(void);
+
 #ifdef PLATFORM_TEST_TFM_TESTSUITE
 int run_platform_tests(void);
 #endif

@@ -183,6 +183,7 @@ void tc_bl31_common_platform_setup(void)
 {
 	arm_bl31_platform_setup();
 
+	plat_tc_dsu_driver_init();
 #ifdef PLATFORM_TESTS
 	tc_run_platform_tests();
 #endif
