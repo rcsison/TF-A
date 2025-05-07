@@ -11,6 +11,7 @@
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
+#include <drivers/arm/dsu.h>
 #include <drivers/console.h>
 #include <lib/debugfs.h>
 #include <lib/extensions/ras.h>
@@ -411,6 +412,8 @@ void arm_bl31_platform_setup(void)
 	}
 #endif /* TRANSFER_LIST && !RESET_TO_BL31 */
 
+	/* Initialize platform independant dsu driver code */
+	dsu_driver_common_init();
 #if RESET_TO_BL31
 	/*
 	 * Do initial security configuration to allow DRAM/device access

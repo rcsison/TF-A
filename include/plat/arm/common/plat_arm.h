@@ -375,6 +375,7 @@ void plat_arm_gic_resume(void);
 #endif
 void plat_arm_security_setup(void);
 void plat_arm_pwrc_setup(void);
+void plat_arm_dsu_driver_init(void);
 void plat_arm_interconnect_init(void);
 void plat_arm_interconnect_enter_coherency(void);
 void plat_arm_interconnect_exit_coherency(void);

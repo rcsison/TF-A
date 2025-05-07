@@ -10,7 +10,9 @@
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
-#include <drivers/arm/css/dsu.h>
+#include <dsu_def.h>
+#include <drivers/arm/dsu.h>
+#include <lib/utils_def.h>
 
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
@@ -19,6 +21,13 @@
  * Context structure that saves the state of DSU PMU registers
  */
 cluster_pmu_state_t cluster_pmu_context[PLAT_ARM_CLUSTER_COUNT];
+
+static const dsu_driver_data_t common_dsu_data __unused = {
+	.clusterpwrdwn_pwr = false,
+	.clusterpwrdwn_mem_ret = false,
+	.clusterpwrctlr_cache_pwr = 0U,
+	.clusterpwrctlr_func_ret = 0U
+};
 
 /****************************************************************************
  * This function, save_dsu_pmu_state, is designed to save the
@@ -131,5 +140,53 @@ void cluster_on_dsu_pmu_context_restore(void)
 	cluster_pos = (unsigned int) plat_cluster_id_by_mpidr(read_mpidr_el1());
 
 	restore_dsu_pmu_state(&cluster_pmu_context[cluster_pos]);
+}
+
+void set_clusterpwrctlr(const dsu_driver_data_t *data)
+{
+	uint64_t reg = read_clusterpwrctlr_el1();
+
+	UPDATE_REG_FIELD(reg, CLUSTERPWRCTLR_FUNC_RET_MASK,
+			data->clusterpwrctlr_func_ret,
+			CLUSTERPWRCTLR_FUNC_RET_SHIFT);
+
+	UPDATE_REG_FIELD(reg, CLUSTERPWRCTLR_CACHE_PWR_MASK,
+			data->clusterpwrctlr_cache_pwr,
+			CLUSTERPWRCTLR_CACHE_PWR_SHIFT);
+
+	write_clusterpwrctlr_el1(reg);
+}
+
+void set_clusterpwrdn(const dsu_driver_data_t *data)
+{
+	uint64_t reg = read_clusterpwrdn_el1();
+
+	UPDATE_REG_FIELD(reg, CLUSTERPWRDN_PWR_MASK,
+	            data->clusterpwrdwn_pwr, 0);
+
+	UPDATE_REG_FIELD(reg, CLUSTERPWRDN_MEM_RET_MASK,
+			data->clusterpwrdwn_mem_ret,
+			CLUSTERPWRDN_MEM_RET_SHIFT);
+
+	write_clusterpwrdn_el1(reg);
+}
+
+void dsu_driver_common_init(void)
+{
+	uint64_t actlr_el3;
+
+	// enable access to power control registers.
+	actlr_el3 = read_actlr_el3();
+	actlr_el3 |= ACTLR_EL3_PWREN_BIT;
+	write_actlr_el3(actlr_el3);
+
+	set_clusterpwrctlr(&common_dsu_data);
+	set_clusterpwrdn(&common_dsu_data);
+}
+
+void dsu_driver_init(const dsu_driver_data_t *driver_data)
+{
+	set_clusterpwrctlr(driver_data);
+	set_clusterpwrdn(driver_data);
 }
 

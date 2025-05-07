@@ -1556,7 +1556,12 @@
 /*******************************************************************************
  * Definitions for DynamicIQ Shared Unit registers
  ******************************************************************************/
-#define CLUSTERPWRDN_EL1	S3_0_c15_c3_6
+#define CLUSTERPWRDN_EL1		S3_0_c15_c3_6
+#define CLUSTERPWRDN_PWR_MASK		U(1)
+#define CLUSTERPWRDN_PWR_SHIFT		U(0)
+#define CLUSTERPWRDN_MEM_RET_MASK	U(1)
+#define CLUSTERPWRDN_MEM_RET_SHIFT	U(1)
+
 
 /*******************************************************************************
  * FEAT_FPMR - Floating point Mode Register
@@ -1568,6 +1573,14 @@
 #define DSU_CLUSTER_PWR_ON	1
 #define DSU_CLUSTER_PWR_MASK	U(1)
 #define DSU_CLUSTER_MEM_RET	BIT(1)
+
+/* CLUSTERPWRCTRL_EL1 register definitions */
+
+#define CLUSTERPWRCTRL_MASK		U(0xff)
+#define CLUSTERPWRCTRL_FUNC_RET_MASK	U(7)
+#define CLUSTERPWRCTRL_FUNC_RET_SHIFT	U(0)
+#define CLUSTERPWRCTRL_CACHE_PWR_MASK	U(0xf)
+#define CLUSTERPWRCTRL_CACHE_PWR_SHIFT	U(4)
 
 /*******************************************************************************
  * Definitions for CPU Power/Performance Management registers
@@ -1601,5 +1614,9 @@
 #define MECIDR_EL2			S3_4_C10_C8_7
 #define MECIDR_EL2_MECIDWidthm1_MASK	U(0xf)
 #define MECIDR_EL2_MECIDWidthm1_SHIFT	U(0)
+
+/* ACTLR_EL3 register definitions */
+#define ACTLR_EL3			S3_6_C1_C0_1
+#define ACTLR_EL3_PWREN_BIT		BIT(7)
 
 #endif /* ARCH_H */

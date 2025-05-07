@@ -243,4 +243,10 @@
  */
 #define KHZ_TICKS_PER_SEC U(1000)
 
+#define UPDATE_REG_FIELD(reg, mask, val, shift) \
+    do { \
+        (reg) &= ~(mask); \
+        (reg) |= (((uint64_t)(val) << (shift)) & (mask)); \
+    } while (0)
+
 #endif /* UTILS_DEF_H */
