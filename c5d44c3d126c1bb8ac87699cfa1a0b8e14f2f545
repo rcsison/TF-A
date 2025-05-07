@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9744d64e_7c148d65",
+        "filename": "drivers/imx/usdhc/imx_usdhc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-05-07T05:47:18Z",
+      "side": 1,
+      "message": "Hi Yann,\n\nThank you for looking into this. Currently, I\u0027m using dynamic mapping for the platform that supports this type of mapping. However, the IMX8 is not one of them. To address this, I will guard this snippet using `PLAT_XLAT_TABLES_DYNAMIC`, ensuring it is only executed when this capability is present.\n\nOn the other hand, I believe that, where feasible, the driver should add its own mappings rather than relying on the platform to do it on its behalf. This approach is similar to what is implemented in the Linux Kernel and U-Boot. The advantages of this method include increased modularity and, in some cases, improved execution time.\n\nRegarding modularity, if the platform were to add MMU entries for each peripheral, it would require adjustments every time a new peripheral is enabled for a specific build. This would necessitate multiple guards, making the code difficult to read and maintain. From a performance perspective, tests conducted on the S32G, which uses the same uSDHC controller, indicate that adding multiple static MMU entries takes longer than starting with a small number of static MMU entries and subsequently adding a larger set dynamically through `mmap_add_dynamic_region`.\n\nRegards,\nGhennadi",
+      "parentUuid": "7c2501d8_3f17e660",
+      "revId": "c5d44c3d126c1bb8ac87699cfa1a0b8e14f2f545",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d08bf7b_e95661bb",
         "filename": "drivers/imx/usdhc/imx_usdhc.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-02T18:15:56Z",
       "side": 1,
       "message": "nitpick: can you put a error message before panic?",
+      "revId": "c5d44c3d126c1bb8ac87699cfa1a0b8e14f2f545",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a27ed74_912046e0",
+        "filename": "drivers/imx/usdhc/imx_usdhc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-05-07T05:47:18Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "6d08bf7b_e95661bb",
       "revId": "c5d44c3d126c1bb8ac87699cfa1a0b8e14f2f545",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
