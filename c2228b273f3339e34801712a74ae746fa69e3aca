@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49101e01_20090723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-07T07:07:56Z",
+      "side": 1,
+      "message": "yep, I was trying to resolve arvind\u0027s comment",
+      "parentUuid": "b4ac3312_f43e10d3",
+      "revId": "c2228b273f3339e34801712a74ae746fa69e3aca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74de0822_c37ae1c1",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-06T18:58:17Z",
       "side": 1,
       "message": "I see that this macro is used only once in the entire project. could you implement this assembly routine directly at the invocation (line 81)? It is  easier to understand and maintain.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "c2228b273f3339e34801712a74ae746fa69e3aca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303ceb47_3de8637c",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-07T07:07:56Z",
+      "side": 1,
+      "message": "I\u0027ve done that, but I don\u0027t think I can agree that it\u0027s easier to understand. Before the patch it was a \"function\" with defined semantics, with the macro it looks like a \"function\" with the same defined semantics, like that it\u0027s just a string of assembly. If anything, a macro should be easier to maintain as if we ever needed the cpu data in assembly again, we could just call the macro.",
+      "parentUuid": "74de0822_c37ae1c1",
       "range": {
         "startLine": 22,
         "startChar": 0,

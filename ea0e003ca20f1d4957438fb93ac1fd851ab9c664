@@ -63,6 +63,30 @@
       },
       "revId": "ea0e003ca20f1d4957438fb93ac1fd851ab9c664",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73a653c_4b210d4c",
+        "filename": "lib/el3_runtime/cpu_data_array.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-07T07:07:56Z",
+      "side": 1,
+      "message": "nope, can\u0027t do that. It\u0027s needed for the declaration of plat_my_core_pos()",
+      "parentUuid": "bac386f7_da951148",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "ea0e003ca20f1d4957438fb93ac1fd851ab9c664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
