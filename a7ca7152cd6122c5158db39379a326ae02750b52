@@ -33,6 +33,24 @@
       "message": "Rendered version:\n\nhttps://ci-builds.trustedfirmware.org/static-files/ZFLdBqTjYjpsKws0B9F3y6I5mEFX9QbLQlCz5L5Mr1MxNzQ2NjE3MzcxMzc3OjIwOmpheWFudGhjaGlkYW5hbmQtYXJtOmpvYi90Zi1hLWJ1aWxkZXIvNTM1NTczOC9hcnRpZmFjdA\u003d\u003d/artefacts/release/build/html/perf/psci-performance-juno.html",
       "revId": "a7ca7152cd6122c5158db39379a326ae02750b52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65096e48_19e00632",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-07T11:54:18Z",
+      "side": 1,
+      "message": "job: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/105106/",
+      "parentUuid": "4b5e1b84_05503cc1",
+      "revId": "a7ca7152cd6122c5158db39379a326ae02750b52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
