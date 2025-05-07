@@ -139,6 +139,30 @@
       },
       "revId": "5b8e8c8b094a92fa41229a0b9af0ec4cf7e4522f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a02de4a_914f91f6",
+        "filename": "docs/perf/psci-performance-n1sdp.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-07T14:09:14Z",
+      "side": 1,
+      "message": "the last scp commit I can see is d345c92e in CI. That lists 2.14, so, no, we should not update this to say 2.13. I have update it to 2.14 though",
+      "parentUuid": "b95113ed_54049665",
+      "range": {
+        "startLine": 281,
+        "startChar": 63,
+        "endLine": 281,
+        "endChar": 79
+      },
+      "revId": "5b8e8c8b094a92fa41229a0b9af0ec4cf7e4522f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
