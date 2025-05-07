@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9f1aa3_9eee3181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001652
+      },
+      "writtenOn": "2025-05-07T17:04:48Z",
+      "side": 1,
+      "message": "The coverity failure in the ci build is already taken care of in the below check-in.\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/38063. \nAnd the build_option is locally tested, being enabled as well as disabled. Working fine.",
+      "revId": "71453362a9dfe6d1fde2569a7428f94cc0ec7cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
