@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e73143_7c6c7fa1",
+        "filename": "plat/arm/common/plat_acs_smc_handler.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-07T16:34:42Z",
+      "side": 1,
+      "message": "nit: this white space may not be needed.",
+      "range": {
+        "startLine": 16,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "84b76f24daf8f705ca495e3a2ec2dd7ef457114d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
