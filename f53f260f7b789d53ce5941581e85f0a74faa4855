@@ -16,6 +16,23 @@
       "message": "Apply Verified+1 from top patch",
       "revId": "f53f260f7b789d53ce5941581e85f0a74faa4855",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cd9a03_316db177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-07T17:10:08Z",
+      "side": 1,
+      "message": "MR-1 just to make sure we dont accidentally merge the patches as we are in code freeze window.",
+      "revId": "f53f260f7b789d53ce5941581e85f0a74faa4855",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
