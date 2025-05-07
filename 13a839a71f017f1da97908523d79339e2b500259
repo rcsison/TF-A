@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d1103e_1101e7bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-07T14:54:55Z",
+      "side": 1,
+      "message": "FYI. We are in code freeze in anticipation of v2.13 release. The patches will be merged after release once all votes are obtained.",
+      "revId": "13a839a71f017f1da97908523d79339e2b500259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
