@@ -81,6 +81,30 @@
       },
       "revId": "c2228b273f3339e34801712a74ae746fa69e3aca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8241fa4c_fdffe97b",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-07T15:57:34Z",
+      "side": 1,
+      "message": "A macro makes it easy to maintain provided there are multiple instances of it across code base. Any fix is easy to do because you only have to change the template once.\nI personally would prefer to see this style :\n\tmul\tX5, X6, X7\nrather than:\n\tmul\t\\_out, \\_core_pos, \\_clobber\n\nBut it all boils down to use case. Anyways, Not a blocker comment. feel free to ignore.",
+      "parentUuid": "303ceb47_3de8637c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "c2228b273f3339e34801712a74ae746fa69e3aca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
