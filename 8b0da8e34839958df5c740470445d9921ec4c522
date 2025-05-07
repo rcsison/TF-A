@@ -33,6 +33,24 @@
       "message": "nitpick: would it be a good idea to document the motivation behind this while loop as a doc comment here?\n/* the host driver must ensure that the SDSTB field is high before changing the clock divisor value (SDCLKFS or DVS). */",
       "revId": "8b0da8e34839958df5c740470445d9921ec4c522",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34200f40_0cf797a0",
+        "filename": "drivers/imx/usdhc/imx_usdhc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-05-07T05:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d216d78_a328498c",
+      "revId": "8b0da8e34839958df5c740470445d9921ec4c522",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
