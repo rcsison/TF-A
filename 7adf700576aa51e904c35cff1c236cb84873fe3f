@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f35718_b659028d",
+        "filename": "docs/perf/psci-performance-juno.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-05-07T08:12:09Z",
+      "side": 1,
+      "message": "v2.13-rc0 ?",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 18
+      },
+      "revId": "7adf700576aa51e904c35cff1c236cb84873fe3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
