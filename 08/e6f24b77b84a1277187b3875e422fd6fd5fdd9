@@ -1,0 +1,12 @@
+Code-Owner-Review+1: Harrison Mutai <harrison.mutai@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Code-Review+1: jayanthchidanand-arm <jayanthdodderi.chidanand@arm.com>
+Code-Review+1: John Powell <john.powell@arm.com>
+Maintainer-Review+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Allow-CI+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Submitted-by: Manish V Badarkhe <manish.badarkhe@arm.com>
+Submitted-at: Thu, 08 May 2025 14:55:59 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38158
+Comments-Total: 12
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
