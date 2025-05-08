@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1b0545_95d9bf9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001582
+      },
+      "writtenOn": "2025-05-08T08:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc29355d_de311e0c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "ba2d6dbaadbd1b5e417becf4954de64dcc73af85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ecf5e90_ca634507",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-06T13:40:25Z",
       "side": 1,
       "message": "minor: this word could be on next line",
+      "range": {
+        "startLine": 11,
+        "startChar": 71,
+        "endLine": 11,
+        "endChar": 76
+      },
+      "revId": "ba2d6dbaadbd1b5e417becf4954de64dcc73af85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b76729d_78b39738",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001582
+      },
+      "writtenOn": "2025-05-08T08:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ecf5e90_ca634507",
       "range": {
         "startLine": 11,
         "startChar": 71,
@@ -77,6 +125,23 @@
       "writtenOn": "2025-04-30T08:56:45Z",
       "side": 1,
       "message": "sorry for the noises, learning gerrit",
+      "revId": "ba2d6dbaadbd1b5e417becf4954de64dcc73af85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fee17d3_3ef00b7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001582
+      },
+      "writtenOn": "2025-05-08T08:48:15Z",
+      "side": 1,
+      "message": "thanks for your review.",
       "revId": "ba2d6dbaadbd1b5e417becf4954de64dcc73af85",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
