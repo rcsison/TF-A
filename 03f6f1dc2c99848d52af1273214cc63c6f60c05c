@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae6a7b3_02aca655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-08T21:23:56Z",
+      "side": 1,
+      "message": "Rendered doc based on patch-v2 is in here - https://ci-builds.trustedfirmware.org/static-files/Jr7PSOAIj0pMAfjvJ-b7Y7G7pkP-Tfw_YXtvem68bnIxNzQ2NzM5Mzk5MDcxOjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci81MzYwNDkyL2FydGlmYWN0/artefacts/debug/build/html/change-log.html#breaking-changes",
+      "revId": "03f6f1dc2c99848d52af1273214cc63c6f60c05c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
