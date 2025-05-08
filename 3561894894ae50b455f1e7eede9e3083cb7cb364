@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31568eaa_22a276ec",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-08T09:25:30Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "e3ea40ba_2c56b59c",
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a99581fd_58fffc6b",
         "filename": "include/services/lfa_svc.h",
         "patchSetId": 7
