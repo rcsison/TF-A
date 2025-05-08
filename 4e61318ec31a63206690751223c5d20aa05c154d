@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4dc435c_7adb5607",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-08T15:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0165269b_57059476",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "4e61318ec31a63206690751223c5d20aa05c154d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37612153_26b6c53c",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6940cb_2ddecd51",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-08T15:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37612153_26b6c53c",
+      "revId": "4e61318ec31a63206690751223c5d20aa05c154d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "070eb4d1_5a272bd7",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-10-16T09:14:54Z",
       "side": 1,
       "message": "Could we test whether modules is empty instead (i.e. while modules)?",
+      "range": {
+        "startLine": 398,
+        "startChar": 18,
+        "endLine": 398,
+        "endChar": 22
+      },
+      "revId": "4e61318ec31a63206690751223c5d20aa05c154d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9a5f39_97421998",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-08T15:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "070eb4d1_5a272bd7",
       "range": {
         "startLine": 398,
         "startChar": 18,
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e811f5_8c70bb7c",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-08T15:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80aaea51_2ef2a185",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 24
+      },
+      "revId": "4e61318ec31a63206690751223c5d20aa05c154d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76f9f60_b676ac7f",
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e62487_b2032431",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-08T15:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76f9f60_b676ac7f",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 2
+      },
+      "revId": "4e61318ec31a63206690751223c5d20aa05c154d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b400ac_3d5da8a5",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-10-16T09:14:54Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 427,
+        "startChar": 1,
+        "endLine": 438,
+        "endChar": 28
+      },
+      "revId": "4e61318ec31a63206690751223c5d20aa05c154d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a2dce3_0d8bb6f2",
+        "filename": "tools/memory/memory/mapsummary.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-08T15:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b400ac_3d5da8a5",
       "range": {
         "startLine": 427,
         "startChar": 1,
