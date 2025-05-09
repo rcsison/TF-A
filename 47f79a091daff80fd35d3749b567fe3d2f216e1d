@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e310e18_9031de12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-09T16:12:43Z",
+      "side": 1,
+      "message": "the erratum workaround says the value of SCR_EL3.EEL2 needs to be modified before executing the code sequence but I don\u0027t see it happening either in the reset workaround or before el3_exit. Do we need to also update it before setting EA bit?",
+      "revId": "47f79a091daff80fd35d3749b567fe3d2f216e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a568089_25f1c298",
+        "filename": "lib/cpus/aarch64/neoverse_v2.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-09T16:12:43Z",
+      "side": 1,
+      "message": "nit: Newline could be added in the first line to conform to coding style\nhttps://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#comments",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 56
+      },
+      "revId": "47f79a091daff80fd35d3749b567fe3d2f216e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff6b9ca_ba58c7a7",
+        "filename": "lib/cpus/aarch64/neoverse_v2.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-09T16:12:43Z",
+      "side": 1,
+      "message": "nit: why don\u0027t we use check_erratum_ls instead of check_erratum_range since that is more appropriate.",
+      "revId": "47f79a091daff80fd35d3749b567fe3d2f216e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49824392_aa642c88",
+        "filename": "lib/cpus/aarch64/neoverse_v2.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-09T16:12:43Z",
+      "side": 1,
+      "message": "Could you elaborate on why we need to apply workaround twice - once at reset and another time before el3_exit?",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "47f79a091daff80fd35d3749b567fe3d2f216e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6266cef_3bc5a8ba",
+        "filename": "lib/cpus/aarch64/neoverse_v2.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-09T16:12:43Z",
+      "side": 1,
+      "message": "please move this to after erratum 2801372",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 79
+      },
+      "revId": "47f79a091daff80fd35d3749b567fe3d2f216e1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
