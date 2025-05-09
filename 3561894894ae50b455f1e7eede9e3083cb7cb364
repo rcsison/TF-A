@@ -143,6 +143,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e82c9d5_00fb671a",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-09T11:38:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31568eaa_22a276ec",
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a99581fd_58fffc6b",
@@ -310,6 +328,24 @@
       "side": 1,
       "message": "Agree. Thanks",
       "parentUuid": "6e594edd_ab74e4e5",
+      "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "573e522c_5ac72408",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-09T11:38:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c44e4d_00db92fc",
       "revId": "3561894894ae50b455f1e7eede9e3083cb7cb364",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
