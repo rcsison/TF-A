@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this platform be between Allwinner and Arm, to respect alphabetical order?",
       "revId": "57507b907dc9db154344e6f8a41b0ec3ceb92621",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c25669_cad15ff6",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-12T20:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42872d2b_506483c7",
+      "revId": "57507b907dc9db154344e6f8a41b0ec3ceb92621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
