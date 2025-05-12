@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d35f2b_58b6cd94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-12T13:52:49Z",
+      "side": 1,
+      "message": "Temporarily applying MR-1 to prevent patches from being merged.",
+      "revId": "4684f271dff2a35a7191530d553a7b5ab7a82526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
