@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb26d17e_e882ae1e",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-12T12:35:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b739d3b7_8bfd4e84",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cd4b028_0f0ba58a",
         "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
         "patchSetId": 8
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "sorry, yes I meant Leader CPU.\nAlso, I am not sure we can make the assumption that Primary will be the last CPU because the order in which the spinlock (activation_lock instance in the holding pen algorithm) is won by CPUs is not deterministic.\nPlease let me know if I am missing something.",
       "parentUuid": "76bc63fa_2367cc8f",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa95340_2612427e",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-12T12:35:14Z",
+      "side": 1,
+      "message": "IMO, in this case, non-determinism isn\u0027t a problem because all CPUs go through a coordinated reset and synchronization phase. The system ensures only the last CPU to complete that process becomes primary, and the others become secondary. It doesn’t matter which CPU becomes primary - just that one does, after all CPUs have finished syncing. So the behavior remains correct and consistent even if the identity of the primary varies between runs. What do you think?",
+      "parentUuid": "eba35d6f_7f6b958e",
       "range": {
         "startLine": 33,
         "startChar": 2,
