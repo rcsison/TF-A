@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515fbb30_b5582987",
+        "filename": "tools/memory/src/memory/buildparser.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-12T11:20:12Z",
+      "side": 1,
+      "message": "nit: this shadows the parameter `symbols`, should it have a different name?",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "36748581b52e80b6fea4cdf52f053a216da0b439",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ed7fd1_e3e87af5",
+        "filename": "tools/memory/src/memory/printer.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-12T11:20:12Z",
+      "side": 1,
+      "message": "As we\u0027re now receiving a dict representing the modules, I think we ought to rename this to make it clearer what the parameter is. Otherwise it makes reading the list comprehension at line 130 a little hairy.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "36748581b52e80b6fea4cdf52f053a216da0b439",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
