@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42872d2b_506483c7",
+        "filename": "changelog.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-05-12T07:58:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this platform be between Allwinner and Arm, to respect alphabetical order?",
+      "revId": "57507b907dc9db154344e6f8a41b0ec3ceb92621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
