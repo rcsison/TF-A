@@ -16,6 +16,24 @@
       "message": "what about imx94 and imx95",
       "revId": "c49068468a805802a4d74b034b3c5bd8dcfc628d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321c6cd1_429b3846",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-05-12T06:43:36Z",
+      "side": 1,
+      "message": "Thx, make sense, will fix it.",
+      "parentUuid": "414a1517_86f171eb",
+      "revId": "c49068468a805802a4d74b034b3c5bd8dcfc628d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
