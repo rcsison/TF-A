@@ -50,6 +50,23 @@
       "message": "sdhc -\u003e SDHC ?",
       "revId": "03f6f1dc2c99848d52af1273214cc63c6f60c05c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db89508a_edfe5fb4",
+        "filename": "docs/change-log.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-05-12T08:27:58Z",
+      "side": 1,
+      "message": "minor: those 2 lines could be moved under STM32MP2 chapter, around line 536",
+      "revId": "03f6f1dc2c99848d52af1273214cc63c6f60c05c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
