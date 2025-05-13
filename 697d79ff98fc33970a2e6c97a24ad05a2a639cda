@@ -39,6 +39,30 @@
       },
       "revId": "697d79ff98fc33970a2e6c97a24ad05a2a639cda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca924cf8_84a829c2",
+        "filename": "drivers/nxp/crypto/caam/src/hw_key_blob.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000209
+      },
+      "writtenOn": "2025-05-13T10:52:46Z",
+      "side": 1,
+      "message": "accepted",
+      "parentUuid": "6b41b5de_e9cd1646",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "697d79ff98fc33970a2e6c97a24ad05a2a639cda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
