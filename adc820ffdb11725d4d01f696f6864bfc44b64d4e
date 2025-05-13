@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9c9fb1_f6a8bbd0",
+        "filename": "docs/plat/arm/juno/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-05-13T10:25:55Z",
+      "side": 1,
+      "message": "should update link as well: 2.14 ?",
+      "range": {
+        "startLine": 247,
+        "startChar": 146,
+        "endLine": 248,
+        "endChar": 88
+      },
+      "revId": "adc820ffdb11725d4d01f696f6864bfc44b64d4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
