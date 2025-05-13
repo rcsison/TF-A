@@ -343,6 +343,26 @@ ifndef toolchain-mk
 
         toolchain-derive = $(if $3,$(call toolchain-derive-$1-$2,$3))
 
+
+        #
+        # Discover whether a linker supports any given option (passed in $(1))
+        # Depending on which linker is in use and how exactly it is used (via a
+        # wrapper or not) the discovery process is different for each one
+        #
+        # Returns the option with the wrapper's prefix (-Wl,) if necessary
+        #
+        # Optionally works with lists of options, although granularity will be
+        # lost
+        #
+        toolchain-ld-option-gnu-gcc = $(shell $($(ARCH)-ld) $(addprefix -Wl$(comma),$(1)) -Wl,--help >/dev/null 2>&1 && echo $(call escape-shell,$(addprefix -Wl$(comma),$(1))))
+        toolchain-ld-option-gnu-ld = $(shell $($(ARCH)-ld) $(1) --help >/dev/null 2>&1 && echo $(call escape-shell,$(1)))
+
+        toolchain-ld-option-llvm-clang = $(shell $($(ARCH)-ld) $(target-$(ARCH)-llvm-clang) $(addprefix -Wl$(comma),$(1)) -Wl,--help >/dev/null 2>&1 && echo $(call escape-shell,$(addprefix -Wl$(comma),$(1))))
+        toolchain-ld-option-llvm-lld = $(shell $($(ARCH)-ld) $(1) --help >/dev/null 2>&1 && echo $(call escape-shell,$(1)))
+
+        toolchain-ld-option-arm-clang = $(shell $($(ARCH)-ld) $(target-$(ARCH)-arm-clang) $(addprefix -Wl$(comma),$(1)) -Wl,--help >/dev/null 2>&1 && echo $(call escape-shell,$(addprefix -Wl$(comma),$(1))))
+        toolchain-ld-option-arm-link = $(shell $($(ARCH)-ld) $(1) --help >/dev/null 2>&1 && echo $(call escape-shell,$(1)))
+
         #
         # Configure a toolchain.
         #
