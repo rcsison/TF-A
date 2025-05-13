@@ -8,9 +8,10 @@
 #include <stdint.h>
 
 #include <common/desc_image_load.h>
-#include <drivers/measured_boot/event_log/event_log.h>
 #include <plat/arm/common/plat_arm.h>
 #include <plat/common/platform.h>
+#include <drivers/auth/crypto_mod.h>
+#include <event_log.h>
 
 extern event_log_metadata_t juno_event_log_metadata[];
 
