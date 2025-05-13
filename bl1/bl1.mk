@@ -30,8 +30,4 @@ ifeq (${ENABLE_PMF},1)
 BL1_SOURCES		+=	lib/pmf/pmf_main.c
 endif
 
-ifneq ($($(ARCH)-ld-id),arm-link)
-        BL1_LDFLAGS	+=	-Wl,--sort-section=alignment
-endif
-
 BL1_DEFAULT_LINKER_SCRIPT_SOURCE := bl1/bl1.ld.S
