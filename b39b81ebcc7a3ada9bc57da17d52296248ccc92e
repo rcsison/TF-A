@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ee59c89_ee4c0b40",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "this struct is for platforms to override, correct? In that case it should be left for platforms to define. Then, we only need dsu_driver_common_init() which can use the struct directly. Any platform wishing to use the DSU driver can define the struct directly with no further getters/setters necessary. This requires my other comment to hide the driver behind a flag.",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc8b3f2_7e07ad6a",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "the hardware says the reset value is non-zero. So, why is the default 0? That seems wrong as 0 disables caches which I\u0027m pretty sure we\u0027d want on by default.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e44a1d1_5d0f7cb0",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "nit: prefer /\\* comments \\*/",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc78616a_1e7c9063",
         "filename": "drivers/arm/dsu/dsu.c",
         "patchSetId": 1
@@ -44,6 +101,149 @@
         "endLine": 181,
         "endChar": 28
       },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d6c9bc_187ef397",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "didn\u0027t you add these in dsu_def.h? Why add them here as well? Same below.",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb54251_b284ffb2",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "name in the TRM is FUNCRET",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914bc3fa_16bd8998",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "I can\u0027t find a PWR field in the TRM I\u0027m looking at (r0p1). I do find two fields though - PRTNRQ and SLCRQ. I\u0027d prefer to keep the names as they appear in the trm. But if you want to combine them, please leave a comment stating which fields.",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6a4b56_5319bd9a",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "name in the TRM is PWRDN",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baac6a56_1efa4003",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "name in the TRM is MEMRET",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441bdaa0_5c85d1df",
+        "filename": "include/lib/utils_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "this should live just after the EXTRACT macro. And it should follow the same convention - appending the SHIFT/WIDTH suffixes to the actual name (perhaps by even using the EXTRACT and MASK macros). The benefit then is that we\u0027d enforce some consistency between different definitions and, should the need arise, they will be directly usable from assembly without anything extra or redundant.",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7389e89a_16346a42",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-13T06:41:34Z",
+      "side": 1,
+      "message": "this must be guarded behind a USE_DSU_DRIVER flag (or similar, I\u0027m not attached to the naming, although it would be consistent with the GIC). Reason is that many platforms use this function, but not all of them will want the dsu driver (like corstone, n1sdp, juno, etc). And if that\u0027s the case, I\u0027d like to lobby to put this in generic code and to automatically include dsu.c when the flag is defined. There should be other, non-arm, platforms that use the DSU that we can support.\n\nShould this not be desired (why?), then it should not be called in a generic place at all.",
       "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
