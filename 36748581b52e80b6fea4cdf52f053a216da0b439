@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc7a359_b3af6a39",
+        "filename": "tools/memory/src/memory/buildparser.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-13T14:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53d5cd8_dcb0bbb0",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "36748581b52e80b6fea4cdf52f053a216da0b439",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ed7fd1_e3e87af5",
