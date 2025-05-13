@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
+include lib/transfer_list/transfer_list.mk
+
 OPTEED_DIR		:=	services/spd/opteed
 SPD_INCLUDES		:=
 
