@@ -1,8 +1,10 @@
 #
-# Copyright (c) 2013-2023, ARM Limited and Contributors. All rights reserved.
+# Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
+
+include lib/transfer_list/transfer_list.mk
 
 OPTEED_DIR		:=	services/spd/opteed
 SPD_INCLUDES		:=

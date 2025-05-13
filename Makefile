@@ -121,6 +121,9 @@ TLCTOOL 		?=	poetry run tlc
 # Variables for use with ROMLIB
 ROMLIBPATH		?=	lib/romlib
 
+# Variables for use with Transfer List Library (LibTL)
+LIBTL_PATH		?=	contrib/libtl
+
 # Variable for use with Python
 PYTHON			?=	python3
 
