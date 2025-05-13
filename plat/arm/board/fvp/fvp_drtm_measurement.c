@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <drivers/measured_boot/event_log/event_log.h>
+#include <event_log.h>
 #include <plat/common/platform.h>
 
 #include <platform_def.h>
