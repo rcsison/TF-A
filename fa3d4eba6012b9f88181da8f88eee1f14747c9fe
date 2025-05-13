@@ -16,6 +16,24 @@
       "message": "What does \"contrib\" mean? And I think \"contrib/libtl\" should be enough.",
       "revId": "fa3d4eba6012b9f88181da8f88eee1f14747c9fe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8fe48b_d90ddb18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-13T15:41:43Z",
+      "side": 1,
+      "message": "`contrib` is a convention for contributed - i.e. externally-maintained - software (https://softwareengineering.stackexchange.com/questions/252053/whats-in-the-contrib-folder).",
+      "parentUuid": "e020a1ac_272dbe6e",
+      "revId": "fa3d4eba6012b9f88181da8f88eee1f14747c9fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
