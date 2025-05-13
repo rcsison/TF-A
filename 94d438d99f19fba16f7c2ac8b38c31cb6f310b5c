@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082363a2_860a2485",
+        "filename": "changelog.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-13T14:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e65be2_92d4bd5a",
+      "revId": "94d438d99f19fba16f7c2ac8b38c31cb6f310b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3985dc8_dcda6127",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58d646c_04fcc68a",
+        "filename": "changelog.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-13T14:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3985dc8_dcda6127",
+      "revId": "94d438d99f19fba16f7c2ac8b38c31cb6f310b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45dac936_ce50625e",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-05-13T14:21:22Z",
       "side": 1,
       "message": "and here add spm_mm in a deprecated list",
+      "revId": "94d438d99f19fba16f7c2ac8b38c31cb6f310b5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e1d0ae_8bf974ef",
+        "filename": "changelog.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-13T14:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45dac936_ce50625e",
       "revId": "94d438d99f19fba16f7c2ac8b38c31cb6f310b5c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
