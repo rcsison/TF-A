@@ -73,6 +73,44 @@ OpenSSL is required to build the cert_create, encrypt_fw, and fiptool tools.
 
 If using OpenSSL 3, older Linux versions may require it to be built from
 source code, as it may not be available in the default package repositories.
+Follow the steps below to install a secure and compatible version of OpenSSL
+from source.
+
+.. code:: bash
+
+    version=3.0.7
+    tarball=openssl-$version.tar.gz
+
+    pushd $(mktemp -d)
+
+    curl -OL https://www.openssl.org/source/${tarball}
+    curl -OL https://www.openssl.org/source/${tarball}.sha256
+
+    # Workaround: Add filename to checksum line for verification for 3.0.7
+    echo "$(cat ${tarball}.sha256) ${tarball}" | sha256sum -c
+    if [ $? -eq 0 ]; then
+         tar -xzf ${tarball} && cd ${tarball%.tar.gz}
+
+         ./Configure --libdir=lib --prefix=/usr --api=1.0.1 && make
+         sudo make install
+    else
+        echo "Checksum verification failed!" >&2
+    fi
+
+    rm -r *.tar*
+    popd
+
+.. note::
+
+    You may need to uninstall existing ``libssl-dev`` packages before installing
+    OpenSSL 3.0 to avoid conflicts:
+
+    .. code:: bash
+
+        dpkg -l | grep libssl-dev
+        sudo apt remove libssl-dev libssl-dev:*
+
+Reboot your system after running the script to apply changes system-wide.
 Please refer to the OpenSSL project documentation for more information.
 
 .. warning::
