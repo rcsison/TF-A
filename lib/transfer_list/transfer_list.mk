@@ -1,21 +1,18 @@
 #
-# Copyright (c) 2023-2024, Arm Limited and Contributors. All rights reserved.
+# Copyright (c) 2023-2025, Arm Limited and Contributors. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 
-ifeq (${TRANSFER_LIST},1)
+LIBTL_DIR	:= $(BUILD_PLAT)/lib
+LIBTL_NAME	:= tl
 
-ifeq (${ARCH},aarch32)
-$(eval $(call add_define,TRANSFER_LIST_AARCH32))
-endif
+INCLUDES	+= -I$(LIBTL_PATH)/include -I$(LIBTL_PATH)/include/arm
 
-TRANSFER_LIST_SOURCES	+=	$(addprefix lib/transfer_list/,	\
-				transfer_list.c)
+LIBTL_SRCS	:= $(addprefix ${LIBTL_PATH}/src/,	\
+			arm/ep_info.c			\
+			generic/logging.c		\
+			generic/transfer_list.c		\
+)
 
-BL31_SOURCES	+=	$(TRANSFER_LIST_SOURCES)
-BL2_SOURCES	+=	$(TRANSFER_LIST_SOURCES)
-BL1_SOURCES	+=	$(TRANSFER_LIST_SOURCES)
-
-endif	# TRANSFER_LIST
-
+$(eval $(call MAKE_LIB,tl))
