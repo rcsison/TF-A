@@ -87,6 +87,24 @@
       "message": "ditto",
       "revId": "a424b84aab673cd5bd80020da106b7e26adca5af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "332eb8f0_bb14fdb6",
+        "filename": "tools/memory/src/memory/elfparser.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-05-13T14:04:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d22de6dd_e36cb413",
+      "revId": "a424b84aab673cd5bd80020da106b7e26adca5af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
