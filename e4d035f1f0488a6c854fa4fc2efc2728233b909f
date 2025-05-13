@@ -33,6 +33,24 @@
       "message": "the rendering of this part looks strange, as the patches are at the same level as the STM32MP25 title.\nYou should also rebase on the latest patch and regenerate the changelog. But this will have an impact here, and you will have to re-apply your manual changes.",
       "revId": "e4d035f1f0488a6c854fa4fc2efc2728233b909f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f45da3_55b949c5",
+        "filename": "docs/change-log.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-13T14:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d77877a8_9657b211",
+      "revId": "e4d035f1f0488a6c854fa4fc2efc2728233b909f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
