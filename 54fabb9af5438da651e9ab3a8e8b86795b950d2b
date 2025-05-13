@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e217423_756cb504",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-05-13T17:55:38Z",
+      "side": 1,
+      "message": "We have had a separate contribution to fix the updated checks [1] for the memory management code. Would it be possible to update this patch to use this common function that also checks the major versions?\n\n[1] https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34401",
+      "revId": "54fabb9af5438da651e9ab3a8e8b86795b950d2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
