@@ -26,6 +26,9 @@
 #if defined(NXP_SFP_ENABLED)
 #include <sfp.h>
 #endif
+#if TRUSTED_BOARD_BOOT
+#include <snvs.h>
+#endif
 
 #include <errata.h>
 #ifdef CONFIG_OCRAM_ECC_EN
@@ -228,6 +231,10 @@ void soc_early_init(void)
 {
 	enum boot_device dev;
 	dram_regions_info_t *dram_regions_info = get_dram_regions_info();
+
+#if TRUSTED_BOARD_BOOT
+	snvs_init(NXP_SNVS_ADDR);
+#endif
 
 #ifdef CONFIG_OCRAM_ECC_EN
 	ocram_init(NXP_OCRAM_ADDR, NXP_OCRAM_SIZE);

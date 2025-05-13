@@ -32,6 +32,9 @@
 #if defined(NXP_SFP_ENABLED)
 #include <sfp.h>
 #endif
+#if TRUSTED_BOARD_BOOT
+#include <snvs.h>
+#endif
 
 #include <errata.h>
 #include <ls_interrupt_mgmt.h>
@@ -239,6 +242,10 @@ void soc_preload_setup(void)
  ******************************************************************************/
 void soc_early_init(void)
 {
+#if TRUSTED_BOARD_BOOT
+	snvs_init(NXP_SNVS_ADDR);
+#endif
+
 #ifdef CONFIG_OCRAM_ECC_EN
 	ocram_init(NXP_OCRAM_ADDR, NXP_OCRAM_SIZE);
 #endif
