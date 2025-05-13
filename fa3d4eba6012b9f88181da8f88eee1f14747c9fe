@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e020a1ac_272dbe6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-05-13T14:16:27Z",
+      "side": 1,
+      "message": "What does \"contrib\" mean? And I think \"contrib/libtl\" should be enough.",
+      "revId": "fa3d4eba6012b9f88181da8f88eee1f14747c9fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
