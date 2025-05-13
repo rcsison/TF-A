@@ -176,6 +176,7 @@ else
 	ldflags-common		+=	-z common-page-size=4096 #Configure page size constants
 	ldflags-common		+=	-z max-page-size=4096
 	ldflags-common		+=	--build-id=none
+	ldflags-common		+=	--sort-section=alignment
 
 	ifeq ($(ENABLE_LTO),1)
 		TF_LDFLAGS	+=	-fuse-linker-plugin
