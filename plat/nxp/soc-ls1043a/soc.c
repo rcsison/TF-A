@@ -30,6 +30,9 @@
 #if defined(NXP_SFP_ENABLED)
 #include <sfp.h>
 #endif
+#if TRUSTED_BOARD_BOOT
+#include <snvs.h>
+#endif
 
 #include <errata.h>
 #include <ns_access.h>
@@ -139,6 +142,10 @@ void soc_early_init(void)
 {
 	uint8_t num_clusters, cores_per_cluster;
 	dram_regions_info_t *dram_regions_info = get_dram_regions_info();
+
+#if TRUSTED_BOARD_BOOT
+	snvs_init(NXP_SNVS_ADDR);
+#endif
 
 #ifdef CONFIG_OCRAM_ECC_EN
 	ocram_init(NXP_OCRAM_ADDR, NXP_OCRAM_SIZE);
@@ -333,6 +340,10 @@ unsigned int plat_ls_get_cluster_core_count(u_register_t mpidr)
 
 void soc_early_platform_setup2(void)
 {
+#if TRUSTED_BOARD_BOOT
+	snvs_init(NXP_SNVS_ADDR);
+#endif
+
 	dcfg_init(&dcfg_init_data);
 	/* Initialize system level generic timer for Socs */
 	delay_timer_init(NXP_TIMER_ADDR);
