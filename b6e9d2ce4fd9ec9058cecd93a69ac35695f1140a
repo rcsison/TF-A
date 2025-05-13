@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e70f5a_354368a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-13T18:17:10Z",
+      "side": 1,
+      "message": "Based on https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l1/9569/ under same topic",
+      "revId": "b6e9d2ce4fd9ec9058cecd93a69ac35695f1140a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
