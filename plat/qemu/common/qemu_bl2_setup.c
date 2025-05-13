@@ -19,7 +19,7 @@
 #include <common/fdt_fixup.h>
 #include <common/fdt_wrappers.h>
 #include <lib/optee_utils.h>
-#include <lib/transfer_list.h>
+#include <transfer_list.h>
 #include <lib/utils.h>
 #include <plat/common/platform.h>
 
