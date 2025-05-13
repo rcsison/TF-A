@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <arch_helpers.h>
 #include <common/debug.h>
-#include <lib/transfer_list.h>
+#include <transfer_list.h>
 #include <platform_def.h>
 
 
