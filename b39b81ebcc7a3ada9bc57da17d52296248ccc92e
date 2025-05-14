@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b2c883_7f647baa",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee59c89_ee4c0b40",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dc8b3f2_7e07ad6a",
@@ -54,6 +72,24 @@
       "writtenOn": "2025-05-13T06:41:34Z",
       "side": 1,
       "message": "nit: prefer /\\* comments \\*/",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6c4d93_790cd31e",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e44a1d1_5d0f7cb0",
       "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -122,6 +158,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f67c381_accec5e0",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d6c9bc_187ef397",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cb54251_b284ffb2",
@@ -145,6 +199,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9aa0759_e039509b",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "In r4p1 TRM this is mentioned as FUNC_RET(For example in Section 5.4.2)",
+      "parentUuid": "0cb54251_b284ffb2",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "914bc3fa_16bd8998",
@@ -158,6 +236,30 @@
       "writtenOn": "2025-05-13T06:41:34Z",
       "side": 1,
       "message": "I can\u0027t find a PWR field in the TRM I\u0027m looking at (r0p1). I do find two fields though - PRTNRQ and SLCRQ. I\u0027d prefer to keep the names as they appear in the trm. But if you want to combine them, please leave a comment stating which fields.",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d53b6a7_12fe8b30",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "There is no short form for \"Cache portion power\" in the r4p1 TRM so I came up with this short form.",
+      "parentUuid": "914bc3fa_16bd8998",
       "range": {
         "startLine": 39,
         "startChar": 29,
@@ -193,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "288645c4_69ea4883",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "afaik there is no PWRDN field for CLUSTERPWRDN and it\u0027s just called \"cluster power required\" and didn\u0027t have a short form.",
+      "parentUuid": "4d6a4b56_5319bd9a",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baac6a56_1efa4003",
         "filename": "include/lib/cpus/aarch64/dsu_def.h",
         "patchSetId": 1
@@ -204,6 +330,30 @@
       "writtenOn": "2025-05-13T06:41:34Z",
       "side": 1,
       "message": "name in the TRM is MEMRET",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b353573_cfa11fc9",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "r4p1 TRM calls it MEM_RET",
+      "parentUuid": "baac6a56_1efa4003",
       "range": {
         "startLine": 49,
         "startChar": 21,
@@ -231,6 +381,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a17792e_1c4b0e55",
+        "filename": "include/lib/utils_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "441bdaa0_5c85d1df",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7389e89a_16346a42",
@@ -244,6 +412,24 @@
       "writtenOn": "2025-05-13T06:41:34Z",
       "side": 1,
       "message": "this must be guarded behind a USE_DSU_DRIVER flag (or similar, I\u0027m not attached to the naming, although it would be consistent with the GIC). Reason is that many platforms use this function, but not all of them will want the dsu driver (like corstone, n1sdp, juno, etc). And if that\u0027s the case, I\u0027d like to lobby to put this in generic code and to automatically include dsu.c when the flag is defined. There should be other, non-arm, platforms that use the DSU that we can support.\n\nShould this not be desired (why?), then it should not be called in a generic place at all.",
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01aebee7_dcb80e51",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-14T16:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7389e89a_16346a42",
       "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
