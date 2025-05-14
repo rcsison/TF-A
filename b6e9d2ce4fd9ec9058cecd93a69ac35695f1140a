@@ -67,6 +67,23 @@
       "message": "Some of these library changes could be put into subsections like \"Hob\", \"Libc\" \"Misc\" etc,\n\nLibraries\nadd a generic EXTRACT macro (f963578)\nadd EXTRACT_FIELD macro for field extraction (af1dd6e)\ncopy StandaloneMm Hob creation library in edk2 (2105831)\nimplement strnlen secure and strcpy secure function (eb08889)\nintroduce Hob creation library (8953568)\nmodify Hob creation code imported from edk2 (6b68b4a)",
       "revId": "b6e9d2ce4fd9ec9058cecd93a69ac35695f1140a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da2dfd7_67153d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-14T07:22:09Z",
+      "side": 1,
+      "message": "Seems like the should be moved to common\n\nPlatforms\nadd missing curly braces (7e288d1)\nmodify function to have single return (50029b9)\nremove platform_core_pos_helper() (96e46f5)\nremove fvp_r (2cadf21)\nremove unused vfp code (18b129f)",
+      "revId": "b6e9d2ce4fd9ec9058cecd93a69ac35695f1140a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
