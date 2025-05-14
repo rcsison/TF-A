@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a239af7_6e7bef04",
+        "filename": "docs/change-log.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-05-14T06:58:23Z",
+      "side": 1,
+      "message": "Yes, thanks!",
+      "parentUuid": "38b243c9_361aa922",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 179
+      },
+      "revId": "78219de1453d191fb7d0805b2085f4621925372c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a51c2d35_b946ca67",
         "filename": "docs/change-log.md",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-13T18:20:41Z",
       "side": 1,
       "message": "@Yann, I think this should go under STM32MP25 ?",
+      "range": {
+        "startLine": 522,
+        "startChar": 5,
+        "endLine": 522,
+        "endChar": 186
+      },
+      "revId": "78219de1453d191fb7d0805b2085f4621925372c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af1fda8_682e13a5",
+        "filename": "docs/change-log.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-05-14T06:58:23Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "a51c2d35_b946ca67",
       "range": {
         "startLine": 522,
         "startChar": 5,
