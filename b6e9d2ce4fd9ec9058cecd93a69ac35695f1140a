@@ -50,6 +50,23 @@
       "message": "Rendered version https://ci-builds.trustedfirmware.org/static-files/WdqsaOYSOEWcCXCRJUzkHjbeYUslCeZCjKvNq0n4kocxNzQ3MjA2Njk1MzYyOjk6YW5vbnltb3VzOmpvYi90Zi1hLWJ1aWxkZXIvNTM2OTgwMi9hcnRpZmFjdA\u003d\u003d/artefacts/release/build/html/change-log.html",
       "revId": "b6e9d2ce4fd9ec9058cecd93a69ac35695f1140a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d246eef2_a43f2a1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-14T07:19:25Z",
+      "side": 1,
+      "message": "Some of these library changes could be put into subsections like \"Hob\", \"Libc\" \"Misc\" etc,\n\nLibraries\nadd a generic EXTRACT macro (f963578)\nadd EXTRACT_FIELD macro for field extraction (af1dd6e)\ncopy StandaloneMm Hob creation library in edk2 (2105831)\nimplement strnlen secure and strcpy secure function (eb08889)\nintroduce Hob creation library (8953568)\nmodify Hob creation code imported from edk2 (6b68b4a)",
+      "revId": "b6e9d2ce4fd9ec9058cecd93a69ac35695f1140a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
