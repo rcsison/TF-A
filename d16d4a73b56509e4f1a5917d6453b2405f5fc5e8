@@ -33,6 +33,29 @@
       "message": "dont we need a license header?",
       "revId": "d16d4a73b56509e4f1a5917d6453b2405f5fc5e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7205ff_123ea9c0",
+        "filename": "plat/ti/k3/common/drivers/scmi/scmi_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001019
+      },
+      "writtenOn": "2025-05-14T12:16:07Z",
+      "side": 1,
+      "message": "Instead of setting the clk_id of the parents here you just fill up the plat_possible_parents array with the parent index itself. Why is this done?\n\nBy doing this a user cannot build a tree structure of the clocks. Also it\u0027s conforming to the SCMI specification and not how the Linux SCMI clock driver works.",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 24
+      },
+      "revId": "d16d4a73b56509e4f1a5917d6453b2405f5fc5e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
