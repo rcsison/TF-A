@@ -14,6 +14,7 @@
 #include <common/debug.h>
 #include <drivers/arm/css/css_mhu_doorbell.h>
 #include <drivers/arm/css/scmi.h>
+#include <drivers/arm/dsu.h>
 #include <drivers/arm/sbsa.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
@@ -182,6 +183,8 @@ static __dead2 void tc_run_platform_tests(void)
 void tc_bl31_common_platform_setup(void)
 {
 	arm_bl31_platform_setup();
+
+	dsu_driver_init(&default_dsu_data);
 
 #ifdef PLATFORM_TESTS
 	tc_run_platform_tests();
