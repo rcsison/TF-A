@@ -14,6 +14,7 @@
 #include <common/debug.h>
 #include <drivers/arm/css/css_mhu_doorbell.h>
 #include <drivers/arm/css/scmi.h>
+#include <drivers/arm/dsu.h>
 #include <drivers/arm/sbsa.h>
 #include <lib/fconf/fconf.h>
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
@@ -61,6 +62,15 @@ static scmi_channel_plat_info_t tc_scmi_plat_info = {
 	.db_modify_mask = 0x1,
 	.ring_doorbell = &mhu_ring_doorbell,
 };
+
+#if USE_DSU_DRIVER
+static const dsu_driver_data_t tc_dsu_data __unused = {
+	.clusterpwrdwn_pwrdn = false,
+	.clusterpwrdwn_memret = false,
+	.clusterpwrctlr_cachepwr = CLUSTERPWRCTLR_CACHEPWR_RESET,
+	.clusterpwrctlr_funcret = CLUSTERPWRCTLR_FUNCRET_RESET
+};
+#endif
 
 /* the bottom 3 AMU group 1 counters */
 #define MPMM_GEARS ((1 << 0) | (1 << 1) | (1 << 2))
@@ -182,6 +192,10 @@ static __dead2 void tc_run_platform_tests(void)
 void tc_bl31_common_platform_setup(void)
 {
 	arm_bl31_platform_setup();
+
+#if USE_DSU_DRIVER
+	dsu_driver_init(&tc_dsu_data);
+#endif
 
 #ifdef PLATFORM_TESTS
 	tc_run_platform_tests();
