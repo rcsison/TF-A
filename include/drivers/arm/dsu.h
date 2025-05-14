@@ -44,6 +44,13 @@ static inline unsigned int read_cluster_eventctr_num(void)
 			CLUSTERPMCR_N_MASK);
 }
 
+static const dsu_driver_data_t default_dsu_data __unused = {
+       .clusterpwrdwn_pwrdn = false,
+       .clusterpwrdwn_memret = false,
+       .clusterpwrctlr_cachepwr = CLUSTERPWRCTLR_CACHEPWR_RESET,
+       .clusterpwrctlr_funcret = CLUSTERPWRCTLR_FUNCRET_RESET
+};
+
 void save_dsu_pmu_state(cluster_pmu_state_t *cluster_pmu_context);
 
 void restore_dsu_pmu_state(cluster_pmu_state_t *cluster_pmu_context);
