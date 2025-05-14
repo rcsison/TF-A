@@ -16,6 +16,23 @@
       "message": "Based on https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l1/9569/ under same topic",
       "revId": "b6e9d2ce4fd9ec9058cecd93a69ac35695f1140a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5f5985_a7e7906a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-14T07:05:07Z",
+      "side": 1,
+      "message": "Comment removed by: Joanna Farley; Reason: wrong URL",
+      "revId": "b6e9d2ce4fd9ec9058cecd93a69ac35695f1140a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
