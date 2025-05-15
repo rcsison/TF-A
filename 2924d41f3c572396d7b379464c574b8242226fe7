@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afafe940_485041b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-15T14:29:40Z",
+      "side": 1,
+      "message": "Hi Harrison,\nGiven this, do you think the documentation needs an update since it advises `make doc` command to be passed through poetry again?\nhttps://trustedfirmware-a.readthedocs.io/en/latest/getting_started/docs-build.html#building-rendered-documentation",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "2924d41f3c572396d7b379464c574b8242226fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
