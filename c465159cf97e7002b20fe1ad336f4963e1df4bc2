@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cdccf8b_2e8223f3",
+        "filename": "plat/nxp/soc-lx2160a/aarch64/lx2160a_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-15T06:40:30Z",
+      "side": 1,
+      "message": "nit: there\u0027s a sysreg_bit_set convenience function in cpu_macros.S",
+      "revId": "c465159cf97e7002b20fe1ad336f4963e1df4bc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582f1008_acbc3d6a",
+        "filename": "plat/nxp/soc-lx2160a/aarch64/lx2160a_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-15T06:40:30Z",
+      "side": 1,
+      "message": "nit: you could get away without the isb as there are loads of them shorty after, eg for cpu-specific settings.",
+      "revId": "c465159cf97e7002b20fe1ad336f4963e1df4bc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
