@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -34,6 +34,17 @@ func spin_lock
 	bx	lr
 endfunc spin_lock
 
+func spin_trylock
+        mov     r2, #1
+        ldrex   r1, [r0]
+        cmp     r1, #0
+        strexeq r1, r2, [r0]
+        cmpeq   r1, #0
+        dmb
+        moveq   r0, #1
+        movne   r0, #0
+        bx      lr
+endfunc spin_trylock
 
 func spin_unlock
 	mov	r1, #0
