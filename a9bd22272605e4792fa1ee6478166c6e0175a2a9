@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340c585e_35572672",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-15T08:26:52Z",
+      "side": 1,
+      "message": "nit: convert spaces to tabs following convention in other parts of the file",
+      "range": {
+        "startLine": 363,
+        "startChar": 18,
+        "endLine": 363,
+        "endChar": 22
+      },
+      "revId": "a9bd22272605e4792fa1ee6478166c6e0175a2a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c940143_b90e0164",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-15T08:26:52Z",
+      "side": 1,
+      "message": "Is there a specific reason this should only be added to the DTC defines? If not, it might make more sense to include it in the global DEFINES symbol instead:\n\n`$(eval $(call add_define,FVP_HW_CONFIG_ADDR))`",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 2
+      },
+      "revId": "a9bd22272605e4792fa1ee6478166c6e0175a2a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
