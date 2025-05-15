@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a3904f_2abea504",
+        "filename": "bl31/bl31.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-15T06:34:04Z",
+      "side": 1,
+      "message": "assert_boolean too please",
+      "range": {
+        "startLine": 215,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "8c16022259654914a1a94498800212205cfaa6fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf8452c_590197c1",
+        "filename": "include/plat/arm/common/plat_arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-15T06:34:04Z",
+      "side": 1,
+      "message": "nit: can\u0027t this live in dsu_def.h? Or in dsu.h? Then it would encapsulate a bit better",
+      "revId": "8c16022259654914a1a94498800212205cfaa6fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22eea34_5486cbd3",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-15T06:34:04Z",
+      "side": 1,
+      "message": "nit: this comment is used to say what the flag means. The first sentence is obvious from the assignment under it, while the second is true for every feature flag so not necessary either.",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "8c16022259654914a1a94498800212205cfaa6fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b467595f_01cf71f7",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-15T06:34:04Z",
+      "side": 1,
+      "message": "nit: is the #if needed? The header is mostly #defines and the couple of functions declarations will never be used so it won\u0027t blow up.",
+      "revId": "8c16022259654914a1a94498800212205cfaa6fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3817a326_e7225f2c",
+        "filename": "plat/arm/common/arm_dsu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-15T06:34:04Z",
+      "side": 1,
+      "message": "we discourage weak functions. Is it expected that any platform would need to override the dsu init function? As far as I can tell it\u0027s just the settings that need to be different and they are exhaustively listed in the struct. So why not directly call dsu_driver_init() form common code and that can directly reference the dsu_data struct (a better name would be plat_dsu_data). Then the platform only defines the struct, non functions, no calls, no overrides; the weak property comes out of the box without declaring it as such. And then the arm_dsu.c file is not necessary. For reference, this is what happens for FEAT_AMU, so I\u0027m suggesting to follow that.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "8c16022259654914a1a94498800212205cfaa6fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
