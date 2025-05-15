@@ -45,6 +45,30 @@
       },
       "revId": "a9bd22272605e4792fa1ee6478166c6e0175a2a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2d49c0_e33c1017",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1001620
+      },
+      "writtenOn": "2025-05-15T10:48:27Z",
+      "side": 1,
+      "message": "This define is not used anywhere else except DTC, so I do not see the point in widening the scope of this to a global DEFINES. Why would we want it to be unnecessarily global?",
+      "parentUuid": "6c940143_b90e0164",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 2
+      },
+      "revId": "a9bd22272605e4792fa1ee6478166c6e0175a2a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
