@@ -272,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3304cda_e43d243d",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-15T13:16:58Z",
+      "side": 1,
+      "message": "I\u0027ve just realised the TRM you\u0027re looking at - you\u0027ve got the generic DSU document (https://developer.arm.com/documentation/100453/0002/functional-description/introduction/about-the-dsu) whereas I\u0027m looking at a specific DSU model (https://developer.arm.com/documentation/102547/0201/The-DynamIQ-Shared-Unit-120). So both of us are right in a way, although I think the one I\u0027m looking at is more complete. So it would be good to explain the difference in the commit message and why the choice is the way it is.",
+      "parentUuid": "2d53b6a7_12fe8b30",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d6a4b56_5319bd9a",
         "filename": "include/lib/cpus/aarch64/dsu_def.h",
         "patchSetId": 1
