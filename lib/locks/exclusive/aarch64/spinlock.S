@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -42,6 +42,18 @@ func spin_lock
 	ret
 endfunc spin_lock
 
+func spinlock_try
+        mov     w2, #1
+        mov     w1, wzr
+        casa    w1, w2, [x0]
+        cbz     w1, success
+        mov     w0, #0
+        ret
+success:
+        mov     w0, #1
+        ret
+endfunc spinlock_try
+#
 #else /* !USE_SPINLOCK_CAS */
 
 /*
@@ -59,6 +71,19 @@ l2:	ldaxr	w1, [x0]
 	cbnz	w1, l2
 	ret
 endfunc spin_lock
+
+func spinlock_try
+        mov     w2, #1
+        ldaxr   w1, [x0]
+        cbnz    w1, fail
+        stxr    w1, w2, [x0]
+        cbnz    w1, fail
+        mov     w0, #1
+        ret
+fail:
+        mov     w0, #0
+        ret
+endfunc spinlock_try
 
 #endif /* USE_SPINLOCK_CAS */
 
