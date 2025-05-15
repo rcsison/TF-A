@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa66907_50f4c15a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-15T15:22:04Z",
+      "side": 1,
+      "message": "Rendered version from CI+1 job is in here - \n\nhttps://ci-builds.trustedfirmware.org/static-files/LkYsEAva-84PzI9opoZQ6PDshHdVT-lJZ1c-3UFKLd8xNzQ3MzIyNDk1MTIyOjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci81Mzc5MTM0L2FydGlmYWN0/artefacts/debug/build/html/change-log.html",
+      "revId": "6ee2875a7558da4519ca41802d0c4b9c3de281d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
