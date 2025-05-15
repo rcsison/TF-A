@@ -25,6 +25,8 @@ void spin_unlock(spinlock_t *lock);
 void bit_lock(bitlock_t *lock, uint8_t mask);
 void bit_unlock(bitlock_t *lock, uint8_t mask);
 
+void spinlock_try(spinlock_t *lock);
+
 #else
 
 /* Spin lock definitions for use in assembly */
