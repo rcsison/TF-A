@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cb426f_3171f138",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a28d7c2c_1f9aa5fe",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e0ef3c_21ebd8bf",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "YEs, we should assume that these values might change across different platforms.",
       "parentUuid": "adb1f64f_3e60e60d",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447b7fc3_be0b2303",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:51Z",
+      "side": 1,
+      "message": "The current implementation assumes that the CPU will not reset and relies on CPU rendezvous. Even if I add a platform API at this stage to retrieve these values, the implementation won’t behave correctly due to that underlying assumption.\nCould you elaborate on a use case from your side where you believe cpu_rendezvous_required may not be necessary for BL31 for Nvidia platforms?",
+      "parentUuid": "678de35e_d0ad9788",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -225,6 +273,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1d6ca6_63849249",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea32049_7c40cc1b",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56ecac6_3d5277be",
@@ -272,6 +338,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77de2fd_b3b5b347",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c019869_995f0659",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f866a20_d904cc2e",
@@ -309,6 +399,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "9f866a20_d904cc2e",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e48316_81db6e1f",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26fe4b11_819ee307",
       "range": {
         "startLine": 103,
         "startChar": 13,
@@ -457,6 +571,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bad8f5cc_9da58218",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:51Z",
+      "side": 1,
+      "message": "Done. I’ve held off on adding the SP components for now - we’ll definitely include them later. I do have some concerns about including the SPs list.",
+      "parentUuid": "59362a41_04c100e6",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fcd4f12_9c3de70b",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -492,6 +624,30 @@
       "side": 1,
       "message": "Yes, let me check how to do this.",
       "parentUuid": "0fcd4f12_9c3de70b",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 77
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85812203_fe2a6e2f",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68945090_18dda2da",
       "range": {
         "startLine": 117,
         "startChar": 0,
