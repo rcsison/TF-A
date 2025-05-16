@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da1d6e1_90ffdb99",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb26d17e_e882ae1e",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd4b028_0f0ba58a",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Yes, that’s correct. Thanks for spotting it! I don’t see any immediate implications from it currently, but I agree it’s better to reset ``activation_count`` to 0 in lfa_holding_release, which is called by the last CPU.",
       "parentUuid": "8cd4b028_0f0ba58a",
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c574846a_528d6f4f",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af38b3b9_2ac99495",
       "revId": "d7471817da3466690889244dcca7418cc1faa34a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
