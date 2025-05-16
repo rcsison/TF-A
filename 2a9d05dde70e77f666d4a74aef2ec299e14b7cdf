@@ -16,6 +16,24 @@
       "message": "We\u0027ll kick a full TF-A CI run with this change to be on the safe side.",
       "revId": "2a9d05dde70e77f666d4a74aef2ec299e14b7cdf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c45a23_ed1501c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001662
+      },
+      "writtenOn": "2025-05-16T06:50:03Z",
+      "side": 1,
+      "message": "Thank you Olivier!\n\nI received an email about a MISRA complaint. Could we ignore the error since I am reusing an already defined macro?",
+      "parentUuid": "1a6f33fc_43b81591",
+      "revId": "2a9d05dde70e77f666d4a74aef2ec299e14b7cdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
