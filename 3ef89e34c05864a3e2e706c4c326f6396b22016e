@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80454787_f70c956c",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-16T15:07:53Z",
+      "side": 1,
+      "message": "For the S-EL2 case, if the SPMC version specified in the SPMC manifest is greater than 1.0, then the SPMC version is retrieved by a framework message line 1018.",
+      "range": {
+        "startLine": 834,
+        "startChar": 1,
+        "endLine": 835,
+        "endChar": 39
+      },
+      "revId": "3ef89e34c05864a3e2e706c4c326f6396b22016e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d07b03a_c351a44b",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-16T15:07:53Z",
+      "side": 1,
+      "message": "I\u0027m not convinced this fulfils FF-A v1.2 section 13.2.2:\n\n\u003e Once the caller invokes any FF-A ABI other than FFA_VERSION, the version negotiation phase is complete.\n\u003e Once an FF-A version has been negotiated between a caller and a callee, the version may not be changed for the lifetime of the calling component. The callee must treat the negotiated version as the only supported version for any subsequent interactions with the caller.\n\nThe EL3 SPMC doesn\u0027t do this despite claiming FF-A v1.2 compatibility.\n\nHowever, for the S-EL2 case, the normal world version is recorded once and locked. If normal world calls FFA_VERSION again with a different version, there is a mismatch between the SPMD and SPMC recorded versions.",
+      "range": {
+        "startLine": 961,
+        "startChar": 3,
+        "endLine": 961,
+        "endChar": 41
+      },
+      "revId": "3ef89e34c05864a3e2e706c4c326f6396b22016e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b29c63_6e165b1b",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-16T15:07:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is correct because the SPMC might have returned a different version on line 1018.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 13,
+        "endLine": 1037,
+        "endChar": 31
+      },
+      "revId": "3ef89e34c05864a3e2e706c4c326f6396b22016e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19603eb9_e9cd4cc1",
         "filename": "services/std_svc/spmd/spmd_main.c",
         "patchSetId": 3
