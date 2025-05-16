@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42102ac6_fad46361",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01799cef_a84e4ceb",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abb5f5e4_3bbbee6d",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-04-24T14:48:12Z",
       "side": 1,
       "message": "please use tabs",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d77a58_2cc7fcc4",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb5f5e4_3bbbee6d",
       "range": {
         "startLine": 14,
         "startChar": 21,
@@ -94,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2701a81_c497a1a0",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f02b5545_7baca889",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b22bcace_62c97fac",
@@ -107,6 +179,30 @@
       "writtenOn": "2025-04-24T14:48:12Z",
       "side": 1,
       "message": "cpu_rendezvous_required",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419e3b64_a3eae617",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b22bcace_62c97fac",
       "range": {
         "startLine": 20,
         "startChar": 6,
@@ -140,6 +236,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "605ab0ef_138bd459",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8549db40_4b57109a",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "848f8d89_f529ca5e",
@@ -163,6 +283,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf18306_d0a611f8",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848f8d89_f529ca5e",
+      "range": {
+        "startLine": 116,
+        "startChar": 59,
+        "endLine": 116,
+        "endChar": 61
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca76cc1_e8ad1279",
@@ -176,6 +320,24 @@
       "writtenOn": "2025-04-21T17:06:56Z",
       "side": 1,
       "message": "I am wondering if a synchronization mechanism should be put in place to ensure multiple CPUs dont perform LFA_PRIME concurrently.",
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2053ecfd_64789a16",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:21:37Z",
+      "side": 1,
+      "message": "This is in my ToDo list to cover this implementation under synchronization. I actually mentioned it [here]\n\n[here]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37327/8/services/std_svc/lfa/lfa_main.c#201",
+      "parentUuid": "8ca76cc1_e8ad1279",
       "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -241,6 +403,30 @@
       "side": 1,
       "message": "okay, if you decide to turn the prime_status to an enumeration, please refactor to use switch or else it is fine to use if-else structures.",
       "parentUuid": "65193b8d_fc7b2f95",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 25
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b905e2_6cb9d974",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:21:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd0294b_b0a932a6",
       "range": {
         "startLine": 154,
         "startChar": 0,
