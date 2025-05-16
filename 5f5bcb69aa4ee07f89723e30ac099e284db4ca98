@@ -33,6 +33,24 @@
       "message": "The better fix would be check error return value and propogate to parent and abort the suspend.\n\nUsing panic may not be good.",
       "revId": "5f5bcb69aa4ee07f89723e30ac099e284db4ca98",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e387bb34_5a2a7541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-16T07:19:06Z",
+      "side": 1,
+      "message": "I\u0027m fine doing this, however that\u0027s not straight forward. For a start, the system_off call is not expected to fail so what should happen when imx_set_pwr_mode_cfg() returns error? Then, what should happen if the imx_domain_suspend() gets an error? What\u0027s the sequence to unwind, if any? Finally, suppose we agree on the exact change, I don\u0027t have a way to test it besides the CI build.\n\nSince this hasn\u0027t caused problems thus far, isn\u0027t it safe to assume that it\u0027s not encountered? In which case adding a panic() should be sufficient for the time being to appease the compiler? Then someone much better equipped than me can properly consider this if it\u0027s ever a real problem.",
+      "parentUuid": "b158ffea_9e9ea9d8",
+      "revId": "5f5bcb69aa4ee07f89723e30ac099e284db4ca98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
