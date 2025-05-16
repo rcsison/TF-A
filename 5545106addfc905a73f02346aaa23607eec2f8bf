@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1702b2bf_7e9e9767",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1e32551_8cb966f4",
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43ab1896_c33820d4",
@@ -197,6 +215,30 @@
         "startChar": 5,
         "endLine": 16,
         "endChar": 18
+      },
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b35e351_27ede52c",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37be5eac_c35dfd63",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 5
       },
       "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -409,6 +451,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8494bb91_35ea818f",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44478c6e_1b6ada67",
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12349002_7dd0c893",
@@ -589,6 +649,24 @@
       "writtenOn": "2025-04-20T23:21:53Z",
       "side": 1,
       "message": "nitpick: Please put a comment stating that the current specification limits this input parameter to be zero for version 1.0 of LFA",
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58f9368_fb2d1d24",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:19:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e95c34a5_71525182",
       "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
