@@ -71,6 +71,8 @@ enum lfa_retc {
 #define LFA_MAY_RESET_CPU_SHIFT			2
 #define LFA_CPU_RENDEZVOUS_OPTIONAL_SHIFT	3
 
+#define LFA_SKIP_CPU_RENDEZVOUS_BIT		BIT(0)
+
 /* Initialization routine for the LFA service */
 int lfa_setup(void);
 
