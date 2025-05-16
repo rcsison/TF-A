@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "656649e2_da6079d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001030
+      },
+      "writtenOn": "2025-05-16T10:19:27Z",
+      "side": 1,
+      "message": "Just for the records: Issues have been observed and are solved by setting this bit: https://community.solid-run.com/t/modifying-and-building-u-boot/712/11",
+      "revId": "5acf82b2ea7b47b38571d559117c42ea6ea8e0db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
