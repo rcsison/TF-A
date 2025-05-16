@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5318ea49_973af334",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3dfab9_f71518b8",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "0e40110f92971f529de353b587a311080e00cb30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9529d9_3cd854cc",
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e13d3d8_42ccd2e9",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:05Z",
+      "side": 1,
+      "message": "Renamed to ``is_plat_lfa_activation_pending``",
+      "parentUuid": "be6242fe_fbf16b0c",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "0e40110f92971f529de353b587a311080e00cb30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4816e716_e6e87b69",
         "filename": "plat/arm/board/fvp/fvp_lfa.c",
         "patchSetId": 7
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "Yes, makes sense! I will remove this.",
       "parentUuid": "4816e716_e6e87b69",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "0e40110f92971f529de353b587a311080e00cb30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbcd84f9_756c7cfe",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-16T21:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70045ed6_4eb98c62",
       "range": {
         "startLine": 46,
         "startChar": 4,
