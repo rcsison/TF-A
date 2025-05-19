@@ -40,12 +40,6 @@ func handle_lower_el_sync_ea
 	/* EA other than above are unhandled exceptions */
 	no_ret	report_unhandled_exception
 1:
-	/*
-	 * Save general purpose and ARMv8.3-PAuth registers (if enabled).
-	 * Also save PMCR_EL0 and set the PSTATE to a known state.
-	 */
-	bl	prepare_el3_entry
-
 	/* Setup exception class and syndrome arguments for platform handler */
 	mov	x0, #ERROR_EA_SYNC
 	mrs	x1, esr_el3

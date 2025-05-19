@@ -93,6 +93,21 @@
 	ldr	x29, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X29]
 #endif
 
+	bl	prepare_el3_entry
+
+	/* x6 will point to the context structure (SP_EL3) */
+	mov	x6, sp
+	/*
+	 * Restore the saved C runtime stack value which will become the new
+	 * SP_EL0 i.e. EL3 runtime stack. It was saved in the 'cpu_context'
+	 * structure prior to the last ERET from EL3.
+	 */
+	ldr	x30, [x6, #CTX_EL3STATE_OFFSET + CTX_RUNTIME_SP]
+
+	/* Switch to SP_EL0 */
+	msr	spsel, #MODE_SP_EL0
+	mov	sp, x30
+
 	mrs	x30, esr_el3
 	ubfx	x30, x30, #ESR_EC_SHIFT, #ESR_EC_LENGTH
 
@@ -333,31 +348,12 @@ smc_handler32:
 
 sync_handler64:
 	/* NOTE: The code below must preserve x0-x4 */
-
-	/*
-	 * Save general purpose and ARMv8.3-PAuth registers (if enabled).
-	 * Also save PMCR_EL0 and  set the PSTATE to a known state.
-	 */
-	bl	prepare_el3_entry
-
 	/*
 	 * Populate the parameters for the SMC handler.
 	 * We already have x0-x4 in place. x5 will point to a cookie (not used
-	 * now). x6 will point to the context structure (SP_EL3) and x7 will
-	 * contain flags we need to pass to the handler.
+	 * now). x7 will contain flags we need to pass to the handler.
 	 */
 	mov	x5, xzr
-	mov	x6, sp
-
-	/*
-	 * Restore the saved C runtime stack value which will become the new
-	 * SP_EL0 i.e. EL3 runtime stack. It was saved in the 'cpu_context'
-	 * structure prior to the last ERET from EL3.
-	 */
-	ldr	x12, [x6, #CTX_EL3STATE_OFFSET + CTX_RUNTIME_SP]
-
-	/* Switch to SP_EL0 */
-	msr	spsel, #MODE_SP_EL0
 
 	/*
 	 * Save the SPSR_EL3 and ELR_EL3 in case there is a world
@@ -394,8 +390,6 @@ sync_handler64:
 
 	/* Copy SCR_EL3.NS bit to the flag to indicate caller's security */
 	bfi	x7, x18, #0, #1
-
-	mov	sp, x12
 
 	/*
 	 * Per SMCCC documentation, bits [23:17] must be zero for Fast
@@ -457,7 +451,6 @@ sysreg_handler64:
 	mov	x0, x16		/* ESR_EL3, containing syndrome information */
 	mov	x1, x6		/* lower EL's context */
 	mov	x19, x6		/* save context pointer for after the call */
-	mov	sp, x12		/* EL3 runtime stack, as loaded above */
 
 	/* int handle_sysreg_trap(uint64_t esr_el3, cpu_context_t *ctx); */
 	bl	handle_sysreg_trap
