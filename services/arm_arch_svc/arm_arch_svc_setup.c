@@ -171,6 +171,9 @@ static uintptr_t smccc_arch_feature_availability(u_register_t reg,
 	case SCR_EL3_OPCODE:
 		bitmask  = read_ctx_reg(state, CTX_SCR_EL3);
 		bitmask &= ~SCR_EL3_IGNORED;
+#if ENABLE_RME
+		bitmask ^= SCR_NSE_BIT;
+#endif /* ENABLE_RME */
 		check    = bitmask & ~SCR_EL3_FEATS;
 		bitmask &= SCR_EL3_FEATS;
 		bitmask ^= SCR_EL3_FLIPPED;
