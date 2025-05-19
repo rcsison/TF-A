@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32fd15cf_5e941f44",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-05-19T10:41:28Z",
+      "side": 1,
+      "message": "Could there be a note of this in the commit message?\nOlder integrations may break because of this.\nSo, it should be mentioned in the commit with a \u0027BREAKING\u0027 note following the conventional commit guidelines.\nhttps://www.conventionalcommits.org/en/v1.0.0/#:~:text\u003dThe%20Conventional%20Commits%20specification%20is,automated%20tools%20on%20top%20of.",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 36
+      },
+      "revId": "680d5cc5b2daf84c8999b0c9a6e1833cae621fa0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27801795_0264badc",
         "filename": "services/std_svc/spmd/spmd_main.c",
         "patchSetId": 5
