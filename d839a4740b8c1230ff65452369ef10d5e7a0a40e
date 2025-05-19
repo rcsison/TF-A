@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3dd3e1a_53f42dbf",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-19T14:52:00Z",
+      "side": 1,
+      "message": "Should we assert here in case execution reaches here? Panic may not be much useful.",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
