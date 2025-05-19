@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdd0e6fa_12bd8502",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-19T22:22:46Z",
+      "side": 1,
+      "message": "AS of now, this value will be determined by the compiler. Do we plan to put a hard limit on number of components? like 10 ?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "efd5815b7b2e94d8171a51552b45122903cd910c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e546a25a_189d915d",
         "filename": "plat/arm/board/fvp/fvp_lfa.c",
         "patchSetId": 10
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "Since we\u0027re not currently dealing exclusively with BL31 and RMM LF-A, I haven\u0027t added the other entries yet—though I understand that LFA_GET_INVENTORY requires this information regardless of whether LFA is specifically needed. For now, I\u0027ve included only the relevant components, but adding all other components would be a good idea.",
       "parentUuid": "e546a25a_189d915d",
+      "revId": "efd5815b7b2e94d8171a51552b45122903cd910c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e570ab4_467e4490",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-19T22:22:46Z",
+      "side": 1,
+      "message": "yeah, it would good to exhaustively list all components. Eventually, I will be adding SP entries to this data structure.",
+      "parentUuid": "0b5a12c5_5532fd6a",
       "revId": "efd5815b7b2e94d8171a51552b45122903cd910c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
