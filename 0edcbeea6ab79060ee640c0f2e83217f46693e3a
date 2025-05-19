@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2dd9c21_a22a900b",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-19T14:57:54Z",
+      "side": 1,
+      "message": "nitpick: feel free to ignore\nAs more and more components get support for Live activation, these checks could become more cumbersome. Would it be possible to convert it to a switch block? It ensures the LFA manager backend for this platform accounts for every component explicitly.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "0edcbeea6ab79060ee640c0f2e83217f46693e3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
