@@ -16,6 +16,24 @@
       "message": "Are the entries for LFA_BL32_COMPONENT and LFA_BL33_COMPONENT missing from this array structure?",
       "revId": "efd5815b7b2e94d8171a51552b45122903cd910c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5a12c5_5532fd6a",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-19T14:48:26Z",
+      "side": 1,
+      "message": "Since we\u0027re not currently dealing exclusively with BL31 and RMM LF-A, I haven\u0027t added the other entries yet—though I understand that LFA_GET_INVENTORY requires this information regardless of whether LFA is specifically needed. For now, I\u0027ve included only the relevant components, but adding all other components would be a good idea.",
+      "parentUuid": "e546a25a_189d915d",
+      "revId": "efd5815b7b2e94d8171a51552b45122903cd910c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
