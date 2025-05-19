@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b816a291_843504c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-19T21:50:35Z",
+      "side": 1,
+      "message": "fix? this is important for changelog  creation that happens automatically",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "680d5cc5b2daf84c8999b0c9a6e1833cae621fa0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f71e2ea_27f929c6",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-19T21:50:35Z",
+      "side": 1,
+      "message": "nitpick: feel free to ignore\ncould you pick a more accurate name for this variable to reflect that it is the version of framework exposed by SPMC to normal world? It is not the version that was negotiated between SPMD and SPMC boundary.\nMay be ffa_version_spmc_nwd",
+      "revId": "680d5cc5b2daf84c8999b0c9a6e1833cae621fa0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32fd15cf_5e941f44",
         "filename": "services/std_svc/spmd/spmd_main.c",
         "patchSetId": 5
@@ -19,6 +59,29 @@
         "startChar": 0,
         "endLine": 744,
         "endChar": 36
+      },
+      "revId": "680d5cc5b2daf84c8999b0c9a6e1833cae621fa0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3fb4a6_7ba0d697",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-19T21:50:35Z",
+      "side": 1,
+      "message": "nitpick: should it be clarified that a framework message is being built and sent to lower EL SPMC to negotiate a version thats compatible between NWD endpoint and SPMC.",
+      "range": {
+        "startLine": 952,
+        "startChar": 41,
+        "endLine": 953,
+        "endChar": 51
       },
       "revId": "680d5cc5b2daf84c8999b0c9a6e1833cae621fa0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
