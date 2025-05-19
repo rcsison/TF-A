@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2019-2023, ARM Limited and Contributors. All rights reserved.
  * Copyright (c) 2019-2023, Intel Corporation. All rights reserved.
- * Copyright (c) 2024, Altera Corporation. All rights reserved.
+ * Copyright (c) 2024-2025, Altera Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -232,6 +232,9 @@ static int socfpga_system_reset2(int is_vendor, int reset_type,
 #else
 	if (cold_reset_for_ecc_dbe()) {
 		mailbox_reset_cold();
+	} else {
+		/* Store magic number */
+		mmio_write_32(L2_RESET_DONE_REG, L2_RESET_DONE_STATUS);
 	}
 #endif
 
