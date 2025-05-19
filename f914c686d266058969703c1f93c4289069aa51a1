@@ -46,6 +46,30 @@
       },
       "revId": "f914c686d266058969703c1f93c4289069aa51a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac132719_3b946a21",
+        "filename": "docs/plat/arm/fvp/fvp-build-options.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-19T13:46:07Z",
+      "side": 1,
+      "message": "I understand the spirit of the change. However, my concern is that this wording suggests protections that aren’t actually in place. I’d prefer to omit this entirely (i.e., leave lines 44–45 as they are), but if you believe it’s important to include, then please clarify that this reflects an intention and not a guaranteed mitigation.",
+      "parentUuid": "6b457701_7271087e",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "f914c686d266058969703c1f93c4289069aa51a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
