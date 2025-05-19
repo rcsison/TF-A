@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e546a25a_189d915d",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-19T14:35:17Z",
+      "side": 1,
+      "message": "Are the entries for LFA_BL32_COMPONENT and LFA_BL33_COMPONENT missing from this array structure?",
+      "revId": "efd5815b7b2e94d8171a51552b45122903cd910c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
