@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6d74e5_5fcffeca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-20T15:51:47Z",
+      "side": 1,
+      "message": "I think the scope should be lfa so that this change shows up in changelog automatically.\n\nIF necessary, the change to FVP platform port could be made in a different patch or kept as it is.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "660f850084a13b2ccc12d41bd8f3bb82d1676947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
