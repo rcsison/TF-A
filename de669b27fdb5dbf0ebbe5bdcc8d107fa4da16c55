@@ -16,6 +16,29 @@
       "message": "Rendered doc is in here from CI+1 job - https://ci-builds.trustedfirmware.org/static-files/rZgUMIfXI7b5UxdXevHkrfTYR7XIthlKxrLgwcVjmMMxNzQ3NjgxMzI1MzA5OjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci81Mzg3ODAwL2FydGlmYWN0/artefacts/debug/build/html/change-log.html",
       "revId": "de669b27fdb5dbf0ebbe5bdcc8d107fa4da16c55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76acac18_22d8fb4d",
+        "filename": "docs/change-log.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-20T16:56:46Z",
+      "side": 1,
+      "message": "Hi Govind, for this item, can we state the below:\n\n\u003e The FFA_MSG_SEND_DIRECT_REQ2/RESP2 early implementation in the EL3 SPMC is limited to the use of 8 input/output registers per the SMCCC which isn\u0027t compliant to the FF-A v1.2 specification mandating the use of 18 registers. This non compliance will be fixed in the next release with the necessary versioning checks.",
+      "range": {
+        "startLine": 340,
+        "startChar": 6,
+        "endLine": 340,
+        "endChar": 175
+      },
+      "revId": "de669b27fdb5dbf0ebbe5bdcc8d107fa4da16c55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
