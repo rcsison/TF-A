@@ -16,6 +16,24 @@
       "message": "Not a blocking comment. Just wondering if I we can define sub-sections as well since LFA itself is a big effort. If I were to add support for SP live activation, should I use a scope from a sub-section (lets say sp-la) to denote it?",
       "revId": "01d53c84278db90471525a0102b6f4c5f564e9c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd22a394_d9df36fe",
+        "filename": "changelog.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-20T15:57:50Z",
+      "side": 1,
+      "message": "Yes, Madhukar, feel free to add a subsection under it. \nFor RMM, we\u0027re using the existing rmmd scope. However, if you\u0027re placing your SP LFA implementation in a separate directory (like sp-lfa), you\u0027re free to define a new subsection scope for it.\nJust wondering - can\u0027t you use already existing spmd folder for your implementation? I believe the EL3 counterpart of the SP\u0027s live activation would be the SPMD, right?",
+      "parentUuid": "5394fbeb_aac5a89c",
+      "revId": "01d53c84278db90471525a0102b6f4c5f564e9c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
