@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd9bf17_669a6046",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-20T15:54:30Z",
+      "side": 1,
+      "message": "Can you also update the maintainers section to assign code owners for LFA",
+      "revId": "893829390cdff597c2c8e2d23cff2c447d4283e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
