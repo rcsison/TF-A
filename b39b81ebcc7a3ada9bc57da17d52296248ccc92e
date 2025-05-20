@@ -59,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb528f6_c59fa6c1",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-20T20:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc8b3f2_7e07ad6a",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e44a1d1_5d0f7cb0",
@@ -296,6 +320,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1963b52d_6e0a073e",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-20T20:27:19Z",
+      "side": 1,
+      "message": "I have referenced both the generic DSU TRM and the DSU-120 TRM in commit message.",
+      "parentUuid": "e3304cda_e43d243d",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d6a4b56_5319bd9a",
         "filename": "include/lib/cpus/aarch64/dsu_def.h",
         "patchSetId": 1
@@ -331,6 +379,30 @@
       "side": 1,
       "message": "afaik there is no PWRDN field for CLUSTERPWRDN and it\u0027s just called \"cluster power required\" and didn\u0027t have a short form.",
       "parentUuid": "4d6a4b56_5319bd9a",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcd6885_7192fc87",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-20T20:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288645c4_69ea4883",
       "range": {
         "startLine": 47,
         "startChar": 21,
