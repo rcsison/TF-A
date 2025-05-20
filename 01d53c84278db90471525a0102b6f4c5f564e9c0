@@ -34,6 +34,24 @@
       "parentUuid": "5394fbeb_aac5a89c",
       "revId": "01d53c84278db90471525a0102b6f4c5f564e9c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0aba408_cd354db0",
+        "filename": "changelog.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-20T18:37:48Z",
+      "side": 1,
+      "message": "Okay! My comment was mostly from scope perspective to create the appropriate changelog entries. Having a separate scope helps to highlight the support added exclusively for SP live activation.\nRegarding where the source files would live, I feel spmd is not the appropriate directory because the EL3 counterpart will rely on a LSP (Logical secure partition) and there is no direct dependency on SPMD. However, since I am in very early phase of development, I not very fixated on it. I am happy to hear other opinions.",
+      "parentUuid": "dd22a394_d9df36fe",
+      "revId": "01d53c84278db90471525a0102b6f4c5f564e9c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
