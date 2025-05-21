@@ -12,6 +12,20 @@
 #include <lib/per_cpu/per_cpu_defs.h>
 
 /* -----------------------------------------------------------------
+ *
+ * cpu_data_t * base_this_cpu_ptr(void)
+ *
+ * Return the base per-cpu object pointer for the calling CPU
+ *
+ * This can be called without a valid stack.
+ * Clobbers: None
+ * -----------------------------------------------------------------
+ */
+.macro base_this_cpu_ptr _reg
+	mrs \_reg, tpidr_el3
+.endm
+
+/* -----------------------------------------------------------------
  *	Expects cpu num to be passed in _cpu.
  *	returns cpu specific per cpu section's offset address in x0.
  *	Clobbers: x0 - x3
