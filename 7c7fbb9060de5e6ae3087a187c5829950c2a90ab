@@ -94,6 +94,30 @@
       },
       "revId": "7c7fbb9060de5e6ae3087a187c5829950c2a90ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3d17e6_8c012b9d",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-21T13:06:05Z",
+      "side": 1,
+      "message": "Updated the condition with SPD_spmd instead as OPTEE is SPMC for TS-boot as discussed.",
+      "parentUuid": "a764ca02_a87696b2",
+      "range": {
+        "startLine": 519,
+        "startChar": 51,
+        "endLine": 519,
+        "endChar": 56
+      },
+      "revId": "7c7fbb9060de5e6ae3087a187c5829950c2a90ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
