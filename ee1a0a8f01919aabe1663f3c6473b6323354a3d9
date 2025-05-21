@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b45c3bb_3caa426c",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-21T16:07:16Z",
+      "side": 1,
+      "message": "nit: seems there are some whitespace changes here",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 6
+      },
+      "revId": "ee1a0a8f01919aabe1663f3c6473b6323354a3d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
