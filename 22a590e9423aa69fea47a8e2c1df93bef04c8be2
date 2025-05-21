@@ -39,6 +39,30 @@
       },
       "revId": "22a590e9423aa69fea47a8e2c1df93bef04c8be2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be940d0_f917ee2d",
+        "filename": "plat/ti/k3/include/k3_sip_svc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-05-21T10:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2553fdad_13c1b714",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "22a590e9423aa69fea47a8e2c1df93bef04c8be2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
