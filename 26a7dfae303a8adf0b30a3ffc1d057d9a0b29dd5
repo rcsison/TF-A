@@ -33,6 +33,24 @@
       "message": "this line should be removed as well",
       "revId": "26a7dfae303a8adf0b30a3ffc1d057d9a0b29dd5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89011f69_e9a1082f",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1001390
+      },
+      "writtenOn": "2025-05-21T18:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b6977c_ba99d42b",
+      "revId": "26a7dfae303a8adf0b30a3ffc1d057d9a0b29dd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
