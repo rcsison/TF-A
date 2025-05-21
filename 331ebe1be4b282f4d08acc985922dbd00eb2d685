@@ -16,6 +16,23 @@
       "message": "Rendered doc in here -\n\nhttps://ci-builds.trustedfirmware.org/static-files/FvFzHZ3a0yuLGhLNJHYCVHeDhsTa98x9rd8FmnHiYBcxNzQ3NzcyMzgwMTA1OjEzOmdvdmluZHJhai1hcm06am9iL3RmLWEtYnVpbGRlci81Mzg5MTYxL2FydGlmYWN0/artefacts/debug/build/html/change-log.html",
       "revId": "331ebe1be4b282f4d08acc985922dbd00eb2d685",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed1a50a_823f5f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-21T08:52:29Z",
+      "side": 1,
+      "message": "Upgrading my CR to COR. Will leave merging to whoever is coordinating the other final release patches.",
+      "revId": "331ebe1be4b282f4d08acc985922dbd00eb2d685",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
