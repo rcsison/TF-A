@@ -344,6 +344,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f4cf031_de88d41f",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-21T08:50:18Z",
+      "side": 1,
+      "message": "thanks for referencing, but this still doesn\u0027t clear up the ambiguity. Which one do you follow? For which parts?",
+      "parentUuid": "1963b52d_6e0a073e",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d6a4b56_5319bd9a",
         "filename": "include/lib/cpus/aarch64/dsu_def.h",
         "patchSetId": 1

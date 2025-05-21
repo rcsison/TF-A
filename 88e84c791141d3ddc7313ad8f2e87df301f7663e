@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f566162_fc720bd2",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-21T08:50:18Z",
+      "side": 1,
+      "message": "nit: I would prefer if the contents of these were directly in dsu_driver_init() as they aren\u0027t very complicated and only obscure what\u0027s happneing",
+      "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4ada07_0345694a",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-21T08:50:18Z",
+      "side": 1,
+      "message": "I think this isn\u0027t needed since include/arch/aarch64/arch_helpers.h:452 defines an accessor",
+      "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64186842_185df5d0",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-21T08:50:18Z",
+      "side": 1,
+      "message": "the values in the register are IMP DEF. They do not belong in this file",
+      "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0d1a55_721f7d59",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-21T08:50:18Z",
+      "side": 1,
+      "message": "these get written directly to the register. An integral type would make more sense",
+      "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38362a5_54b30cc0",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-21T08:50:18Z",
+      "side": 1,
+      "message": "this struct is unnecessary. Each platform will define its own.",
+      "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93b25a8_99c7bf54",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-21T08:50:18Z",
+      "side": 1,
+      "message": "if the DSU driver is meant to be arm specific, then it\u0027s make rules should also be. But what\u0027s stopping it from being platform-agnostic? All that\u0027s needed is to put this call in bl31_main.c and include dsu.c in bl31.mk",
+      "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

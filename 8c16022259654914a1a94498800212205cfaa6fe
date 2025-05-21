@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ced9d5a_cb6e0fb9",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-21T08:50:18Z",
+      "side": 1,
+      "message": "the comment should describe what the flag does. Something like \"Enable support for arm DSU\". This follows what other flags have",
+      "parentUuid": "1e4e919a_ac8a1769",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "8c16022259654914a1a94498800212205cfaa6fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b467595f_01cf71f7",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 3
