@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d19ef162_8ede9074",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-22T18:49:11Z",
+      "side": 1,
+      "message": "In fact, I too had a related comment on similar lines when I first looked at this patch stack but I forgot to post it. Apologies for delay.\nWould it be possible to replace `activator` with `manager`? It makes the names of functions/callbacks/helper/fields much more intuitive. Moreover, the acronym `lfa` already has a word which duplicates activator.\n\nFor example, `lfa_activator_fns` becomes `lfa_manager` which serves as a wrapper for all callbacks \u0026 flags necessary for live activation of a component.\n\nFeel free to ignore.",
+      "parentUuid": "b7d549ac_430ed5ea",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01b865e1_cbaf952b",
         "filename": "include/services/lfa_activation_handler.h",
         "patchSetId": 10
