@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2537b7_95498358",
+        "filename": "include/services/lfa_svc.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T14:30:43Z",
+      "side": 1,
+      "message": "ACTIVATION?",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 21
+      },
+      "revId": "65fc8ea1c99d8857fb011eaa029090343057e215",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357bb39a_999b020f",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T14:30:43Z",
+      "side": 1,
+      "message": "true? Platforms might not implement A/B scheme and might want to overwrite the previous firmware image and reset the CPU.",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "65fc8ea1c99d8857fb011eaa029090343057e215",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31772734_11e00cfb",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T14:30:43Z",
+      "side": 1,
+      "message": "This is a boolean flag. Can we change this to (may_reset_cpu ? 1 : 0)?",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "65fc8ea1c99d8857fb011eaa029090343057e215",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183ef6f8_82eb4807",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T14:30:43Z",
+      "side": 1,
+      "message": "Boolean flag",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "65fc8ea1c99d8857fb011eaa029090343057e215",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
