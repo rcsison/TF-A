@@ -34,6 +34,64 @@
       "parentUuid": "e3dd3e1a_53f42dbf",
       "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b965ff96_fe662bc6",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T12:47:35Z",
+      "side": 1,
+      "message": "Why do we need an assert? If a platform does not support LFA, it will return 0. That will also allow platforms to dynamically decide if they dont want to support LFA based on some platform specific config settings.",
+      "parentUuid": "ef188f4a_79e8a4bc",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146b46e1_6ab2e71b",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T12:47:35Z",
+      "side": 1,
+      "message": "Should only be executed if init passes.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0818d068_40b11f8a",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T12:47:35Z",
+      "side": 1,
+      "message": "Should return error if lfa_setup failed.",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
