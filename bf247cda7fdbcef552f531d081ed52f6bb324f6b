@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60e8289_b5a25fb9",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T15:24:22Z",
+      "side": 1,
+      "message": "Dont understand the need for a new function. The platform already knows that we are in the middle of a live activation. So, it should be able to return the \"right\" ep_info via bl31_plat_get_next_image_ep_info().\n\nThis will also allow us to remove the update flag from the implementation.",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 55
+      },
+      "revId": "bf247cda7fdbcef552f531d081ed52f6bb324f6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
