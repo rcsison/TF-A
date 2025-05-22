@@ -289,6 +289,30 @@
       },
       "revId": "d7471817da3466690889244dcca7418cc1faa34a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d55906b_47a2f756",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T16:05:36Z",
+      "side": 1,
+      "message": "Yes, we dont anticipate using the A/B mechanism and will overwrite the current image.\n\nThe spec does not say that a platform shall not overwrite firmware image ever. It says that \"The implementation must not overwrite any of the currently active firmware instances during this (LFA_PRIME) call.\" So a platform is free to do so as long as it does not do it during LFA_PRIME.",
+      "parentUuid": "6a420cb5_9e921f72",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
