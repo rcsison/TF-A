@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aae3694_11835fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-05-22T13:27:51Z",
+      "side": 1,
+      "message": "Hi Parthiban,\n\n(Voting -1 just to block this version of the patch in gerrit).\n\nmany thanks for taking the time and preparing this patch! I tried using the H6 port and just changing sunxi_cpucfg_has_per_cluster_regs(), but that didn\u0027t work for PSCI. Need to investigate what your patch does differently.\n\nFor the records, to summarise some IRC discussion about this:\n- I was wondering if that should be handled inside plat/allwinner/sun50i_h6, which is very similar (the memory map is basically identical). We could handle the differences at runtime, by detecting the A133 via read_soc_id(). We do this already for the A64 and H5.\n- I have patches that clean up and refactor the whole PMIC handling for the H6 (by mostly copying the H616 approach), which we will need anyway to support H6 better, since some boards need to use I2C. This would give us I2C PMICs for the A133 for free, we would just need to plug in AXP717 and AXP707/803 support (easy when we don\u0027t need actual regulator support). I will try to post the patches in the next days.\n- The 16K A1 SRAM might prove to be a nasty problem, and might throw a spanner into the H6 unification idea mentioned above. Even with SEPARATE_NOBITS_REGION\u003d0, we are still one page short in SRAM A1. We might use SRAM A2, but this is already quite limited with 64K, and we need to share this with the SCP code at some point (same as A64).\n\nSo let me post those PMIC patches, then see if you can reuse this code.\n\nCheers,\nAndre",
+      "revId": "35e7dd0a6d104a73c656d9026700b8c7e3b74b85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
