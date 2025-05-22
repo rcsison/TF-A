@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8b892a3_ffff199a",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-22T10:29:27Z",
+      "side": 1,
+      "message": "It might be better to leave this number as a compile-time decision, depending on the chosen configuration. Any concerns with doing it this way? I may be missing the reason why we need to hardcode it.",
+      "parentUuid": "cdd0e6fa_12bd8502",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "efd5815b7b2e94d8171a51552b45122903cd910c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e546a25a_189d915d",
         "filename": "plat/arm/board/fvp/fvp_lfa.c",
         "patchSetId": 10
