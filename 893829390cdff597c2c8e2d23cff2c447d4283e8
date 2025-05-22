@@ -16,6 +16,24 @@
       "message": "Can you also update the maintainers section to assign code owners for LFA",
       "revId": "893829390cdff597c2c8e2d23cff2c447d4283e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a67763_02837120",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-22T10:43:13Z",
+      "side": 1,
+      "message": "Sure, I’ll go ahead and create a new patch for this. I initially planned to do it after merging the initial version, but there’s no harm in addressing it right away.",
+      "parentUuid": "1dd9bf17_669a6046",
+      "revId": "893829390cdff597c2c8e2d23cff2c447d4283e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
