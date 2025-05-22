@@ -564,6 +564,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5a5cf4d_09408c21",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T14:41:17Z",
+      "side": 1,
+      "message": "That makes sense. I think we should keep this platform handler here and then evolve the design as we test more.",
+      "parentUuid": "5e4ea661_8aa83811",
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e4334ca_aed63b94",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 8
@@ -599,6 +617,30 @@
       "side": 1,
       "message": "The LFA specification defines these errors. While it could be done using a switch case, I don\u0027t think there are enough if...else conditions here to justify switching to a switch case. The if...else structure is still readable, right?",
       "parentUuid": "4e4334ca_aed63b94",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "75f0b5ecf4c6ba24fcd15cf9ccbf90c68046bff9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc0ec1e_8f4cbedb",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-22T14:41:17Z",
+      "side": 1,
+      "message": "I recommend creating a helper function to convert to native errors. That function can then be used at other places too.",
+      "parentUuid": "300dda03_6d0489c7",
       "range": {
         "startLine": 174,
         "startChar": 0,
