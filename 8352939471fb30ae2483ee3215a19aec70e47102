@@ -16,6 +16,24 @@
       "message": "As we briefly discussed this in our call, please document which approach you take to reset the flag `activation_pending` if the live activation was successful.",
       "revId": "8352939471fb30ae2483ee3215a19aec70e47102",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4fe9b56_4a0efa3c",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-22T10:40:40Z",
+      "side": 1,
+      "message": "Yes, summarizing what we discussed:\n\n1. The ``activation_pending`` flag should be set or reset in the LFA_GET_INVENTORY command based on whether an update is available for the component (i.e. the component has been updated but is pending activation). It is already implemented. \n2. The ``activation_pending`` flag should be reset after a successful activation in the LFA_ACTIVATE SMC handling. I will update the patch to do this.",
+      "parentUuid": "9aa39724_ca51b205",
+      "revId": "8352939471fb30ae2483ee3215a19aec70e47102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
