@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896cc68d_66fa0c8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-23T12:19:29Z",
+      "side": 1,
+      "message": "Failing test passed on re-submission at https://ci.trustedfirmware.org/job/tf-a-lts2.12-ci-gateway/631/. Marking +V",
+      "revId": "1cd56abd89ba10cc0026e38bb66c3c36187b7243",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
