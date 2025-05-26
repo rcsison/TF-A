@@ -63,6 +63,30 @@
       },
       "revId": "527063b9f72574ffea831085bbadc7bab9c7d9a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33fc945_befdb5b0",
+        "filename": "lib/cpus/aarch64/neoverse_v2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001493
+      },
+      "writtenOn": "2025-05-26T06:42:03Z",
+      "side": 1,
+      "message": "resolving this comment",
+      "parentUuid": "a59550fa_d9b75c6c",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "527063b9f72574ffea831085bbadc7bab9c7d9a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
