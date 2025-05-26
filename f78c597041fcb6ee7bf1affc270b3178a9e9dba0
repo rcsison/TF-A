@@ -16,6 +16,23 @@
       "message": "Addressed review comment and uploaded new patchset.",
       "revId": "f78c597041fcb6ee7bf1affc270b3178a9e9dba0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9ce1ea_676eaa58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-26T15:16:57Z",
+      "side": 1,
+      "message": "Reinstating COR as ling length issue from Yan resolved.",
+      "revId": "f78c597041fcb6ee7bf1affc270b3178a9e9dba0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
