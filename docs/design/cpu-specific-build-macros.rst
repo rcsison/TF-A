@@ -562,6 +562,10 @@ For Neoverse V2, the following errata build flags are defined :
    CPU, this affects all configurations. This needs to be enabled for revisions
    r0p0 and r0p1. It has been fixed in r0p2.
 
+-  ``ERRATA_V2_2813404``: This applies errata 2813404 workaround to Neoverse-V2
+   CPU. This needs to be enabled for revision r0p0 - r0p1 of the CPU and is
+   fixed in r0p2.
+
 -  ``ERRATA_V2_2855383``: This applies errata 2855383 workaround to Neoverse-V2
    CPU. This needs to be enabled for revision r0p0 - r1p2 of the CPU and is
    still open.
