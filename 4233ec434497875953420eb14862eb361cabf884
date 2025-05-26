@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df0c0af_1cd6c234",
+        "filename": "include/services/opteed_svc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000132
+      },
+      "writtenOn": "2025-05-26T06:47:06Z",
+      "side": 1,
+      "message": "How is handling vendor specific SIP calls compliant with SMC calling convention?",
+      "revId": "4233ec434497875953420eb14862eb361cabf884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
