@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85e4a477_edf7a8a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-05-26T19:59:47Z",
+      "side": 1,
+      "message": "the first letter after the colon should be lower case, you may need to add a verb before NXP.",
+      "revId": "51a3f4f6e7d971a6f83c2af7aab2590ce924f84d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec4d5e5c_1451a71f",
         "filename": "drivers/nxp/crypto/caam/src/hw_key_blob.c",
         "patchSetId": 5
