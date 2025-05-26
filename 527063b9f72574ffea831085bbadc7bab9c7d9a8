@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33dd9c14_b43d9f0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001493
+      },
+      "writtenOn": "2025-05-26T06:41:09Z",
+      "side": 1,
+      "message": "test",
+      "revId": "527063b9f72574ffea831085bbadc7bab9c7d9a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8863ca0_0b3dbb53",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-05-09T15:38:39Z",
       "side": 1,
       "message": "please move this to after erratum 2801372",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 61
+      },
+      "revId": "527063b9f72574ffea831085bbadc7bab9c7d9a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59550fa_d9b75c6c",
+        "filename": "lib/cpus/aarch64/neoverse_v2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001493
+      },
+      "writtenOn": "2025-05-26T06:41:09Z",
+      "side": 1,
+      "message": "ok, next patch will have this fixed.",
+      "parentUuid": "d8863ca0_0b3dbb53",
       "range": {
         "startLine": 97,
         "startChar": 0,
