@@ -70,6 +70,24 @@
       "parentUuid": "225677cd_861c095f",
       "revId": "4233ec434497875953420eb14862eb361cabf884",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159d5416_b83ff9a8",
+        "filename": "include/services/opteed_svc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000132
+      },
+      "writtenOn": "2025-05-26T12:24:54Z",
+      "side": 1,
+      "message": "Can you elaborate here regarding which platform binding restricts us here? Folks in the Linux kernel community have been long looking for standards compliant firmware behaviour on Qcom SoCs.",
+      "parentUuid": "d9bcc477_4ef790e4",
+      "revId": "4233ec434497875953420eb14862eb361cabf884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
