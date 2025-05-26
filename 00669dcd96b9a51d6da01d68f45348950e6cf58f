@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253f78d0_dca8218a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-05-26T14:21:27Z",
+      "side": 1,
+      "message": "Ran tf-a-main job by cherry-picking this change.\nhttps://ci.trustedfirmware.org/job/tf-a-main/1679/\nIt did not exhibit particular issues. The only failure reported is because of some CI instability seen earlier with this failed test config, but not because of this change.",
+      "revId": "00669dcd96b9a51d6da01d68f45348950e6cf58f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
