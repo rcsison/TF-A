@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755104ff_e8c2b9f2",
+        "filename": "plat/qti/common/src/qti_syscall.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000132
+      },
+      "writtenOn": "2025-05-26T06:34:52Z",
+      "side": 1,
+      "message": "Please don\u0027t do this. It\u0027s just a hack (as the comment mentions) in order to make the random SIP SMC calls to be supported by OP-TEE. It is just a violation of standard SMC calling convention. OP-TEE is a trusted OS and should only provide support for corresponding trusted OS SMC range to invoke it\u0027s services rather than supporting random SIP SMC calls.\n\nMoreover, fast calls are blocking in nature and I am sure the firmware authentication and it\u0027s loading is supposed to be a yielding SMC call. So it\u0027s inappropriate there too.\n\nLastly how are we going to support forwarding these random SMC calls when we want to support FF-A dispatcher following the specification.\n\nSo I would rather suggest you to create a proper OP-TEE runtime firmware loading service exposed on TEE bus in the kernel. Then you should provide an appropriate kernel driver to leverage that service.",
+      "revId": "eab87d50c351869ddc31c848c44a9fbf99337c85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
