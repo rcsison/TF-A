@@ -1,0 +1,10 @@
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Code-Owner-Review+1: Joanna Farley <joanna.farley@arm.com>
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Allow-CI+1: Yann Gautier <yann.gautier@st.com>
+Submitted-by: Joanna Farley <joanna.farley@arm.com>
+Submitted-at: Mon, 26 May 2025 15:17:11 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38101
+Comments-Total: 5
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
