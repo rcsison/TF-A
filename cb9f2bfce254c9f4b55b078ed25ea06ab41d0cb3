@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6ca6b1_4f888932",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-05-27T15:35:17Z",
+      "side": 1,
+      "message": "nit: From my comment in the following patch, should we rename this function to clarify it is to be used for retrieval by an SP and remove this TODO?",
+      "range": {
+        "startLine": 1349,
+        "startChar": 1,
+        "endLine": 1352,
+        "endChar": 28
+      },
+      "revId": "cb9f2bfce254c9f4b55b078ed25ea06ab41d0cb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
