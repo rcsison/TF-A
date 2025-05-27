@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fec6a0e_858ba742",
+        "filename": "drivers/marvell/odyssey/gti_watchdog.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "we do not support _Atomic. The main way to lock are the helpers and data structures in spinlock.h so please use those. There is also a bakery lock in case that is not appropriate.",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1cf727_1baf2f28",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "please leave a comment that this is not entirely generic. I\u0027m not sure who introduces this,",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b2b3a5_2e64c69f",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "nit: redundant",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdbb1b5_455b3a23",
+        "filename": "lib/xlat_tables_v2/xlat_tables_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "since this has platform specific calls it shouldn\u0027t be in a generic header",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291857c7_38d8fa29",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "please set ARM_ARCH_MAJOR and ARM_ARCH_MINOR. This will automatically enable feature support for all mandatory features and allows some finer optimisation by the compiler",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ddc49ea_a668e19f",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "nit: it would be preferred if the patch complied with -Wall (and ideally -Wextra)",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c928904f_2984a1db",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "as in the other comment, we don\u0027t rely on the compiler to emit atomics. The option that does what I think you want is `USE_SPINLOCK_CAS\u003d1`",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22671590_7d5ea218",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "nit: default is already 0, redundant. Same for HANDLE_EA_EL3_FIRST, ENABLE_FEAT_RAS, ENABLE_FEAT_FGT,",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb23ede1_85c694b0",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "this is log level verbose, so at least the comment is wrong. The build system will raise it to NOTICE on release so this is probably not necessary.",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53715b5b_bb538d5f",
+        "filename": "plat/marvell/odyssey/common/ody_gicv3.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "have you considered using USE_GIC_DRIVER\u003d3 instead of custom hooks? It should reduce the custom code you need and it has a small performance uplift.",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e2b5b7_a5bc978c",
+        "filename": "plat/marvell/odyssey/common/ody_legacy_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:19:02Z",
+      "side": 1,
+      "message": "the PSCI library is now capable of doing this itself. It is preferred to let it do so at it can apply errata without explicit platform support. It also makes all code simpler. Please migrate.\n\nThe other __dead2 hooks should also return. An example of a recently added platform where we did this: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33626",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
