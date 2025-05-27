@@ -27,7 +27,9 @@
 #include <lib/coreboot.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/optee_utils.h>
+#if TRANSFER_LIST
 #include <lib/transfer_list.h>
+#endif
 #include <lib/xlat_tables/xlat_tables_v2.h>
 #if OPTEE_ALLOW_SMC_LOAD
 #include <libfdt.h>
@@ -163,9 +165,11 @@ static int32_t opteed_setup(void)
 	uint64_t arg1;
 	uint64_t arg2;
 	uint64_t arg3;
+#if TRANSFER_LIST
 	struct transfer_list_header *tl = NULL;
 	struct transfer_list_entry *te = NULL;
 	void *dt = NULL;
+#endif /* TRANSFER_LIST */
 
 	linear_id = plat_my_core_pos();
 
@@ -190,40 +194,42 @@ static int32_t opteed_setup(void)
 	if (!optee_ep_info->pc)
 		return 1;
 
+#if TRANSFER_LIST
 	tl = (void *)optee_ep_info->args.arg3;
-	if (TRANSFER_LIST && transfer_list_check_header(tl)) {
-		te = transfer_list_find(tl, TL_TAG_FDT);
-		dt = transfer_list_entry_data(te);
 
-		opteed_rw = GET_RW(optee_ep_info->spsr);
-		if (opteed_rw == OPTEE_AARCH64) {
-			if (optee_ep_info->args.arg1 !=
-			    TRANSFER_LIST_HANDOFF_X1_VALUE(
-				REGISTER_CONVENTION_VERSION))
-				return 1;
+	transfer_list_check_header(tl);
+	te = transfer_list_find(tl, TL_TAG_FDT);
+	dt = transfer_list_entry_data(te);
 
-			arg0 = (uint64_t)dt;
-			arg2 = 0;
-		} else {
-			if (optee_ep_info->args.arg1 !=
-			    TRANSFER_LIST_HANDOFF_R1_VALUE(
-				REGISTER_CONVENTION_VERSION))
-				return 1;
+	opteed_rw = GET_RW(optee_ep_info->spsr);
+	if (opteed_rw == OPTEE_AARCH64) {
+		if (optee_ep_info->args.arg1 !=
+		    TRANSFER_LIST_HANDOFF_X1_VALUE(
+			REGISTER_CONVENTION_VERSION))
+			return 1;
 
-			arg0 = 0;
-			arg2 = (uint64_t)dt;
-		}
-
-		arg1 = optee_ep_info->args.arg1;
-		arg3 = optee_ep_info->args.arg3;
+		arg0 = (uint64_t)dt;
+		arg2 = 0;
 	} else {
-		/* Default handoff arguments */
-		opteed_rw = optee_ep_info->args.arg0;
-		arg0 = optee_ep_info->args.arg1; /* opteed_pageable_part */
-		arg1 = optee_ep_info->args.arg2; /* opteed_mem_limit */
-		arg2 = optee_ep_info->args.arg3; /* dt_addr */
-		arg3 = 0;
+		if (optee_ep_info->args.arg1 !=
+		    TRANSFER_LIST_HANDOFF_R1_VALUE(
+			REGISTER_CONVENTION_VERSION))
+			return 1;
+
+		arg0 = 0;
+		arg2 = (uint64_t)dt;
 	}
+
+	arg1 = optee_ep_info->args.arg1;
+	arg3 = optee_ep_info->args.arg3;
+#else
+	/* Default handoff arguments */
+	opteed_rw = optee_ep_info->args.arg0;
+	arg0 = optee_ep_info->args.arg1; /* opteed_pageable_part */
+	arg1 = optee_ep_info->args.arg2; /* opteed_mem_limit */
+	arg2 = optee_ep_info->args.arg3; /* dt_addr */
+	arg3 = 0;
+#endif /* TRANSFER_LIST */
 
 	opteed_init_optee_ep_state(optee_ep_info, opteed_rw, optee_ep_info->pc,
 				arg0, arg1, arg2, arg3,
@@ -546,8 +552,9 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 	dt_addr = (uint64_t)fdt_buf;
 	flush_dcache_range(dt_addr, OPTEED_FDT_SIZE);
 
-	if (TRANSFER_LIST &&
-	    !create_smc_tl((void *)dt_addr, OPTEED_FDT_SIZE)) {
+
+#if TRANSFER_LIST
+	if (!create_smc_tl((void *)dt_addr, OPTEED_FDT_SIZE)) {
 		struct transfer_list_entry *te = NULL;
 		void *dt = NULL;
 
@@ -565,10 +572,11 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 		}
 
 		arg3 = (uint64_t)bl31_tl;
-	} else {
+	}
+#else
 		/* Default handoff arguments */
 		arg2 = dt_addr;
-	}
+#endif
 
 	opteed_init_optee_ep_state(&optee_ep_info,
 				   opteed_rw,
