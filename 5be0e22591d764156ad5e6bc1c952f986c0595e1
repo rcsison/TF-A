@@ -16,6 +16,23 @@
       "message": "ARM reviewers, could you review this series ?",
       "revId": "5be0e22591d764156ad5e6bc1c952f986c0595e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ac5ef3_0db2d8c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-05-27T14:14:20Z",
+      "side": 1,
+      "message": "Hi Yidi Lin,\n\n\nThe patch stack looks ok to me, Did you check if we have right coverity build coverage for all the new files added?\n\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/14144/\n\n[...]\n\n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\n\nNew source files have been identified in your patch..\nplat/mediatek/common/mtk_bl31_lib.c\nplat/mediatek/drivers/cpu_qos/mt8196/mtk_cpuqos.c\nplat/mediatek/drivers/cpu_qos/mt8196/mtk_cpuqos_stub.c\nplat/mediatek/drivers/emi/emi_ctrl.c\nplat/mediatek/drivers/mminfra/mt8196/mminfra.c\nplat/mediatek/drivers/slbc/mt8196/slbc.c\nplat/mediatek/drivers/smmu_sid/smmu_sid.c\nplat/mediatek/drivers/ufs/mt8196/ufs_ctrl_soc.c\n\n[...]\n\n--\nThanks,\nGovindraj",
+      "revId": "5be0e22591d764156ad5e6bc1c952f986c0595e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
