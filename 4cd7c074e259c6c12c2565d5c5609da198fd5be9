@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4125cd8_201f6004",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-05-27T17:11:04Z",
+      "side": 1,
+      "message": "nit: can the style of these if statements match? braces not really needed here since only one line in the if.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "4cd7c074e259c6c12c2565d5c5609da198fd5be9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
