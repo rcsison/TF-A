@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ba2efe_3c2470ea",
+        "filename": "drivers/arm/gic/v3/gic600_multichip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T12:32:29Z",
+      "side": 0,
+      "message": "removing this line makes the comment above incorrect. So one or the other must not be right",
+      "revId": "9fad664ef2f934890690465db15a782045c274ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
