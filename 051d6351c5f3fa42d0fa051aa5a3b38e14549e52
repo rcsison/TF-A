@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f99cb84a_92bc5222",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-27T13:00:42Z",
+      "side": 1,
+      "message": "Good point! The current logic assumes that all available CPUs (as defined by PLATFORM_CORE_COUNT) are online and actively participating in the activation process, which may not always be the case. Platforms with reduced configurations or scenarios where some CPUs are intentionally offline would indeed break this assumption.\n\nThe code was initially written with a simplified model in mind, where all CPUs were expected to coordinate in the activation phase. This was a static design choice made to keep the rendezvous logic straightforward.\n\nA more robust approach would be to determine the expected participant count at runtime, based on the actual number of active or booted cores. This would allow the activation logic to scale across platforms with different CPU configurations and avoid issues like the primary core waiting indefinitely for CPUs that are offline or not participating.\n\nI will think about this further and make the necessary modifications.",
+      "parentUuid": "2f38a99f_44229009",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "051d6351c5f3fa42d0fa051aa5a3b38e14549e52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89a1f615_39a21e42",
         "filename": "services/std_svc/lfa/lfa_holding_pen.c",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-22T15:11:02Z",
       "side": 1,
       "message": "This seems problematic. We want to reduce the number by 1 from _wait(). But we mark it as zero here.",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "051d6351c5f3fa42d0fa051aa5a3b38e14549e52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7a3b52_5b41157b",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-27T13:00:42Z",
+      "side": 1,
+      "message": "``activation_count \u003d 0``, and ``activation_count \u003d activation_count - 1``, are effectively similar in this context, since both serve to update the same counter as part of finalizing the activation sequence. The choice between the two mostly comes down to whether we want to explicitly reset the count or decrement it as part of a coordinated exit. I chose the the former.",
+      "parentUuid": "89a1f615_39a21e42",
       "range": {
         "startLine": 77,
         "startChar": 1,
