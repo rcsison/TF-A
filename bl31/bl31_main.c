@@ -37,6 +37,10 @@
 		BL_TOTAL_IDS, PMF_DUMP_ENABLE)
 #endif
 
+/* Conditionally provide a weak definition of plat_get_syscnt_freq2 to avoid
+ * conflicts with the definition in plat/common. */
+#pragma weak plat_get_syscnt_freq2
+
 /*******************************************************************************
  * This function pointer is used to initialise the BL32 image. It's initialized
  * by SPD calling bl31_register_bl32_init after setting up all things necessary
@@ -101,6 +105,11 @@ void bl31_setup(u_register_t arg0, u_register_t arg1, u_register_t arg2,
 
 	/* Perform early platform-specific setup */
 	bl31_early_platform_setup2(arg0, arg1, arg2, arg3);
+
+#if (ARM_ARCH_MAJOR > 7) || defined(ARMV7_SUPPORTS_GENERIC_TIMER)
+	/* Initialize system counter frequency */
+	write_cntfrq_el0(plat_get_syscnt_freq2());
+#endif
 
 	/* Perform late platform-specific setup */
 	bl31_plat_arch_setup();
