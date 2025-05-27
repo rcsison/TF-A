@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0f173e_9ae6c624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:36:53Z",
+      "side": 1,
+      "message": "I do not believe this is the correct way to work around this erratum. Setting the mentioned bits in the reset function will only have an effect before the first eret and then will be wiped. For the API and APK bits, the appropriate thing to do is to enable BRANCH_PROTECTION will end up setting them (maybe note it down in context_mgmt.c for posterity). For spe and mpam this is a bit trickier. Can this erratum be encountered outside of NS world? If no, then setting ENABLE_SPE_FOR_NS and ENABLE_FEAT_MPAM should be enough. Otherwise, this requires consideration in generic code as it interacts with context management and the feature enablement framework.",
+      "revId": "c9e02320fe33dfcb8182b13efb0812d97bb7035d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
