@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b5ab77_97950fb8",
+        "filename": "lib/psci/psci_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-27T10:47:00Z",
+      "side": 1,
+      "message": "the return of psci_affinity_info() is already cast to the correct value. I think the better fix is to have psci_affinity_info() return aff_info_state_t",
+      "range": {
+        "startLine": 303,
+        "startChar": 9,
+        "endLine": 303,
+        "endChar": 12
+      },
+      "revId": "79e1d3463ffd7e06b238502391b7588837238059",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
