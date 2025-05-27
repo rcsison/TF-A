@@ -30,6 +30,10 @@
 
 static void bl1_load_bl2(void);
 
+/* Conditionally provide a weak definition of plat_get_syscnt_freq2 to avoid
+ * conflicts with the definition in plat/common. */
+#pragma weak plat_get_syscnt_freq2
+
 #if ENABLE_PAUTH
 uint64_t bl1_apiakey[2];
 #endif
@@ -115,6 +119,11 @@ void bl1_main(void)
 
 	/* Initialize the measured boot */
 	bl1_plat_mboot_init();
+
+#if (ARM_ARCH_MAJOR > 7) || defined(ARMV7_SUPPORTS_GENERIC_TIMER)
+	/* Initialize system counter frequency */
+	write_cntfrq_el0(plat_get_syscnt_freq2());
+#endif
 
 	/* Perform platform setup in BL1. */
 	bl1_platform_setup();
