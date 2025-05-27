@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "509f6d18_7cbb7f8e",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-05-27T15:35:08Z",
+      "side": 1,
+      "message": "Should we update the check to fail if `(secure \u0026\u0026 count \u003d\u003d 0) || (!secure \u0026\u0026 count !\u003d 0)`?",
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef40716_80f09e67",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-05-27T15:35:08Z",
+      "side": 1,
+      "message": "Would you be able to elaborate on which scenario this is covering?\n\nCould we have the scenario where memory is shared/lent to Nwld VM(s) + one SP and the Nwld wants to use the retrieval by Hypervisor functionality?",
+      "range": {
+        "startLine": 1507,
+        "startChar": 46,
+        "endLine": 1509,
+        "endChar": 29
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03aff560_9323c433",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-05-27T15:35:08Z",
+      "side": 1,
+      "message": "Why do we need to explicitly overwrite the endpoint ID here? Should the descriptor not be returned without requiring modification?",
+      "range": {
+        "startLine": 1649,
+        "startChar": 2,
+        "endLine": 1649,
+        "endChar": 47
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e00be9_bc08552c",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-05-27T15:35:08Z",
+      "side": 1,
+      "message": "nit: Would it be worth splitting this into a separate function and perhaps renaming the existing `spmc_ffa_mem_retrieve_clear_ns_bit` to distinguish/clarify between retrieval by an SP vs the Hypervisor?",
+      "range": {
+        "startLine": 1656,
+        "startChar": 0,
+        "endLine": 1673,
+        "endChar": 3
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
