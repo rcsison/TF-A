@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c47e840_12ea2cab",
+        "filename": "drivers/arm/gic/v3/gic600_multichip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-27T07:26:04Z",
+      "side": 1,
+      "message": "Can this be done using a single check instead:\n``((spi_id_min \u003d\u003d 0U) || (spi_id_max \u003d\u003d 0U))``?",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "6311fa8f235c430e6278837f06c66f8c01ad5345",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
