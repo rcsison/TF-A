@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "896d40cd_9a89b386",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-05-28T00:05:02Z",
+      "side": 1,
+      "message": "I realized I don\u0027t entirely understand your question. The general scenario we care about here is \"Support for retrieval by Hypervisor\". In that section of the spec we have:\n\u003e The SPM must provide the memory region description to the Hypervisor through an invocation of the FFA_MEM_RETRIEVE_RESP ABI as follows.\n• The memory region must be described as composed of physically addressed constituent 4K pages in one or more Constituent memory region descriptors.\n• The Constituent memory region descriptors must be described in a Composite memory region descriptor.\n• The Composite memory region descriptor must be referenced by a single Endpoint memory access descriptor included in the transaction descriptor.\n• The Sender endpoint ID field must be set to the Lender or Owner VM ID in the transaction descriptor.\n• The Handle field must be set to the input Handle.",
+      "parentUuid": "21c95bfb_e2be6af7",
+      "range": {
+        "startLine": 1507,
+        "startChar": 46,
+        "endLine": 1509,
+        "endChar": 29
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03aff560_9323c433",
         "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
         "patchSetId": 2
