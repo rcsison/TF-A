@@ -481,6 +481,30 @@
       },
       "revId": "d7471817da3466690889244dcca7418cc1faa34a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4248b7bf_a6d6be13",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-28T22:38:23Z",
+      "side": 1,
+      "message": "The copy is needed to move the image from the firmware store to the execution region. For out of band cases, the firmware store is a staging area in DRAM. IMO, this step is required even if we use A/B images.",
+      "parentUuid": "2e4d3892_d9626108",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
