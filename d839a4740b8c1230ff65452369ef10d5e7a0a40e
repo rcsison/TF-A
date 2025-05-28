@@ -359,6 +359,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1e56d1d_4967d5b2",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-28T20:32:39Z",
+      "side": 1,
+      "message": "Okay, I can do the change as below:\n```\nstatic int lfa_initialize_components(void)\n{\n        lfa_component_count \u003d plat_lfa_get_components(\u0026lfa_components);\n\n        if (lfa_component_count \u003d\u003d 0U || lfa_components \u003d\u003d NULL) {\n                lfa_init_failed \u003d true;\n                /* unlikely to reach here */\n                ERROR(\"Invalid LFA component setup: count \u003d %u\\n\",\n                      lfa_component_count);\n                return -1;       \n        }\n        \n        return 0;\n}\n\nint lfa_setup(void)\n{\n        int rc \u003d lfa_initialize_components();\n        if (rc \u003d\u003d 0) {\n             lfa_reset_activation();\n        }\n\n        return rc;     \n}    \t\n```\nand use ``lfa_init_failed`` in the SMC handler to determine whether LFA is available.  This supports both:\n1. Platforms that intentionally disable LFA by returning zero components or a NULL pointer from plat_lfa_get_components().\n2. Platforms that support LFA, but failed due to misconfiguration.\n\nLet me know what do you think?",
+      "parentUuid": "d1d4f3bc_3399b90c",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "146b46e1_6ab2e71b",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 10
@@ -471,6 +489,24 @@
       "side": 1,
       "message": "Yes, a global flag makes sense. Then the service will behave like other services where SMC will get ignored if setup failed.",
       "parentUuid": "61708323_e171539e",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c14f0eb_67e995c7",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-28T20:32:39Z",
+      "side": 1,
+      "message": "I can use then ``lfa_init_failed`` flag here to return directly like:\n\n```\nif (lfa_setup_failed) {\n     return LFA_NOT_SUPPORTED;\n}\n```",
+      "parentUuid": "c75ea6b4_edbcda93",
       "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
