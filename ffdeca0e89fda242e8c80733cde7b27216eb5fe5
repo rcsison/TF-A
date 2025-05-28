@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0405061_5c8c91fa",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-28T15:53:58Z",
+      "side": 1,
+      "message": "This can easily be combined with bl31_plat_get_next_image_ep_info(). The platform knows if an activation is ongoing so can return the correct info.",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 64
+      },
+      "revId": "ffdeca0e89fda242e8c80733cde7b27216eb5fe5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
