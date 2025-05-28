@@ -68,6 +68,53 @@
       },
       "revId": "8de1db79af24ed7291b27be08d0840434883892a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a851db0_b7c07427",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-05-28T21:58:57Z",
+      "side": 1,
+      "message": "Mention the IDR register requirement to be r2p0 as well",
+      "parentUuid": "2876f7f9_1be86a82",
+      "range": {
+        "startLine": 1054,
+        "startChar": 38,
+        "endLine": 1058,
+        "endChar": 0
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0ffdd9_91525e48",
+        "filename": "include/lib/cpus/aarch64/dsu_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-05-28T21:58:57Z",
+      "side": 1,
+      "message": "DSU revision is r2p0",
+      "range": {
+        "startLine": 114,
+        "startChar": 13,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
