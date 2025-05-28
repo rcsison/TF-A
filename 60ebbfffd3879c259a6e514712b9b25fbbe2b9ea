@@ -218,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3ec04e8_4d1e7f60",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-28T14:48:57Z",
+      "side": 1,
+      "message": "\u003e During cold boot, the standard service setup (via lfa_setup) determines the count of platform components along with their corresponding fw_seq_ids.\n\nHow will the service find this? Does it expect the platform to implement a handler that returns an array of all the supported components? I agree that this is the right approach as the service should not really be concerned with the sequence. The array can be opaque for the service.",
+      "parentUuid": "fadbef1e_98f97324",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d7c4f00_0e039162",
         "filename": "include/plat/common/platform.h",
         "patchSetId": 7
