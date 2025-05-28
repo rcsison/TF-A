@@ -24,6 +24,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6289b077_ff520686",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-28T22:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02321cfc_12c1e64c",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65c22c4_8bd6925a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-28T22:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02321cfc_12c1e64c",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b6bc3ba_b7dbfa38",
@@ -37,6 +85,54 @@
       "writtenOn": "2025-05-28T21:41:32Z",
       "side": 1,
       "message": "This erratum applies to some r2p0 implementations and is fixed in r2p1.",
+      "range": {
+        "startLine": 1053,
+        "startChar": 31,
+        "endLine": 1054,
+        "endChar": 36
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113bc0df_b8d2a5af",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-28T22:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b6bc3ba_b7dbfa38",
+      "range": {
+        "startLine": 1053,
+        "startChar": 31,
+        "endLine": 1054,
+        "endChar": 36
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23579ac_1412c1e8",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-28T22:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b6bc3ba_b7dbfa38",
       "range": {
         "startLine": 1053,
         "startChar": 31,
@@ -94,6 +190,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5214022_a6c1a8e3",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-28T22:32:49Z",
+      "side": 1,
+      "message": "Followed first comment and second comment is implied since we mention that check check for REVIDR only for DSU with revision r2p0.",
+      "parentUuid": "1a851db0_b7c07427",
+      "range": {
+        "startLine": 1054,
+        "startChar": 38,
+        "endLine": 1058,
+        "endChar": 0
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f0ffdd9_91525e48",
@@ -107,6 +227,54 @@
       "writtenOn": "2025-05-28T21:58:57Z",
       "side": 1,
       "message": "DSU revision is r2p0",
+      "range": {
+        "startLine": 114,
+        "startChar": 13,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a0d908_63d8b431",
+        "filename": "include/lib/cpus/aarch64/dsu_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-28T22:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0ffdd9_91525e48",
+      "range": {
+        "startLine": 114,
+        "startChar": 13,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d074d32c_2103cce6",
+        "filename": "include/lib/cpus/aarch64/dsu_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-05-28T22:32:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0ffdd9_91525e48",
       "range": {
         "startLine": 114,
         "startChar": 13,
