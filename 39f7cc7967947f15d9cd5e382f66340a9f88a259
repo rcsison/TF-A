@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc345790_5db56b8e",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-28T09:41:43Z",
+      "side": 1,
+      "message": "Please add this to the SCR_EL3_IGNORED macro. It covers these use cases, we don\u0027t need anything special purpose. For simplicity it should be unguarded - there are enough bits there already that this should nicely combine with them and produce no runtime penalty.",
+      "range": {
+        "startLine": 175,
+        "startChar": 13,
+        "endLine": 175,
+        "endChar": 24
+      },
+      "revId": "39f7cc7967947f15d9cd5e382f66340a9f88a259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
