@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02321cfc_12c1e64c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-05-28T21:41:32Z",
+      "side": 1,
+      "message": "cores when the DSU is busy.",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6bc3ba_b7dbfa38",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-05-28T21:41:32Z",
+      "side": 1,
+      "message": "This erratum applies to some r2p0 implementations and is fixed in r2p1.",
+      "range": {
+        "startLine": 1053,
+        "startChar": 31,
+        "endLine": 1054,
+        "endChar": 36
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2876f7f9_1be86a82",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-05-28T21:41:32Z",
+      "side": 1,
+      "message": "The affected r2p0 implementations are determined by reading the IMP_CLUSTERREVIDR_EL1[1] register bit and making sure it\u0027s clear.",
+      "range": {
+        "startLine": 1054,
+        "startChar": 38,
+        "endLine": 1058,
+        "endChar": 0
+      },
+      "revId": "8de1db79af24ed7291b27be08d0840434883892a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
