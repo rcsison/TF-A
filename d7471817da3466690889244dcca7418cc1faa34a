@@ -385,6 +385,30 @@
       },
       "revId": "d7471817da3466690889244dcca7418cc1faa34a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed9eedd_0565ba2e",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-28T12:01:59Z",
+      "side": 1,
+      "message": "Even though the firmware store will be in a different memory area, the executable region size will be pre-decided. If we load two images in the executable region, then it reduces the available memory for the running image. Also, in the long run (5 years) there is a possibility that the executable region is not large enough to hold both images. So, we should allow for a scenario where we overwrite the running image.",
+      "parentUuid": "9431f0c4_b73c79fa",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
