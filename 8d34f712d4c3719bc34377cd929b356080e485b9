@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acf3517_df9bc83b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-05-28T13:08:46Z",
+      "side": 1,
+      "message": "Re-apply Verified+1, as only an error message changed in platform.mk",
+      "revId": "8d34f712d4c3719bc34377cd929b356080e485b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
