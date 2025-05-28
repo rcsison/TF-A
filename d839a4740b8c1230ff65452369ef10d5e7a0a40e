@@ -216,6 +216,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb6fa934_432513d0",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-28T10:09:50Z",
+      "side": 1,
+      "message": "That looks good and would definitely help centralize the activator definition logic. For now, though, I\u0027m aiming to keep the initial patch minimal to ease upstream acceptance - just covering a single component to get the basic framework in. Once that’s in place, we can follow up with a patch to introduce this centralization, particularly when adding live activation for BL31, SPM and SPs.",
+      "parentUuid": "02651fbd_53d4e70c",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3dd3e1a_53f42dbf",
         "filename": "services/std_svc/lfa/lfa_main.c",
         "patchSetId": 10
