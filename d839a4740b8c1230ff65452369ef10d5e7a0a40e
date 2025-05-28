@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5298164_f87a5c0c",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-28T07:57:58Z",
+      "side": 1,
+      "message": "+1 from me too.",
+      "parentUuid": "b2f76cd0_89616a3b",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01b865e1_cbaf952b",
         "filename": "include/services/lfa_activation_handler.h",
         "patchSetId": 10
@@ -119,6 +137,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7cf2b7_95e256f3",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-28T07:57:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c37e8e8d_e3e52065",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c134a27_cd662073",
@@ -150,6 +192,24 @@
       "side": 1,
       "message": "Thanks for raising that concern. I agree that if we were expecting a large or growing set of activators, a static table would scale better and reduce boilerplate.\n\nHowever, in our case, the number of always-active components is small and fixed, so the current approach remains lightweight. It also lets us avoid exporting the underlying *_activate and *_prime functions directly, keeping the activator logic encapsulated.\n\nIf the number of components increases in the future, we can definitely revisit a table-driven model. For now, I think the function-based approach keeps things clean and explicit.",
       "parentUuid": "4c134a27_cd662073",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02651fbd_53d4e70c",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-28T07:57:58Z",
+      "side": 1,
+      "message": "Do you think it might be helpful to wrap the shared parts in a macro to simplify the code?\n\n    #define DEFINE_LFA_ACTIVATOR(name, prime_fn, activate_fn)           \\\n        static struct lfa_activator_fns name##_activator \u003d {            \\\n            .prime \u003d prime_fn,                                          \\\n            .activate \u003d activate_fn,                                    \\\n        };                                                              \\\n        struct lfa_activator_fns *get_##name##_activator(void)          \\\n        {                                                               \\\n            return \u0026name##_activator;                                   \\\n        }",
+      "parentUuid": "dd61855a_68757091",
       "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
