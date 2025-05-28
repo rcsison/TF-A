@@ -16,6 +16,23 @@
       "message": "Apply Verified+1 from top patch",
       "revId": "614b84ead42c6fe34657093a1164771846a7c050",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7931b9_88cf1387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-05-28T18:44:05Z",
+      "side": 1,
+      "message": "I guess the rebase didnt go well. Please make sure all patches are in proper order to proceed with merging.",
+      "revId": "614b84ead42c6fe34657093a1164771846a7c050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
