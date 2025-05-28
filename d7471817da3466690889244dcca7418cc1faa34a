@@ -361,6 +361,30 @@
       },
       "revId": "d7471817da3466690889244dcca7418cc1faa34a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9431f0c4_b73c79fa",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-28T10:04:33Z",
+      "side": 1,
+      "message": "I still believe the platform needs memory during the PRIME phase to authenticate and load the image into a specific carveout area, rather than directly where the running image is executing. Also, since the RMM image likely runs from DRAM, the need for overwriting is probably minimal right?",
+      "parentUuid": "bcd67740_3d1d40d2",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
