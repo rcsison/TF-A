@@ -46,6 +46,30 @@
       },
       "revId": "bf247cda7fdbcef552f531d081ed52f6bb324f6b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf48b20_b702c761",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-28T15:58:48Z",
+      "side": 1,
+      "message": "I dont think we reduce the number of decisions for the platform by introducing a new handler. Even in the new handler the platform needs to check if an activation is ongoing and which image is getting activated. I dont think we should create parallel paths in the code for the normal versus update case. It would be great if we can unify instead.",
+      "parentUuid": "a662cf10_41428b34",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 55
+      },
+      "revId": "bf247cda7fdbcef552f531d081ed52f6bb324f6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
