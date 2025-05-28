@@ -39,6 +39,30 @@
       },
       "revId": "16dfa1c6edff230d628ffe9ff45fbd2cc0324596",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98413273_5e7aa4d9",
+        "filename": "plat/st/stm32mp2/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000939
+      },
+      "writtenOn": "2025-05-28T07:16:55Z",
+      "side": 1,
+      "message": "Hi, yes to be clearer, I will rephrase : \n\"Cannot enable more than one STM32MP2x flag\"",
+      "parentUuid": "bf4a8a3f_60cc2bff",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "16dfa1c6edff230d628ffe9ff45fbd2cc0324596",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
