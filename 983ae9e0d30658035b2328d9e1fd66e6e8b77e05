@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df65918_bc83c310",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-28T08:30:27Z",
+      "side": 1,
+      "message": "Yes, this is correct. Could we document this in the ReadTheDocs?\n\nSince the default path for MBEDTLS_DIR is set to ``contrib/mbedtls``, it appears that the build system still allows this to be overridden. This means someone could clone the mbedTLS repository separately, using the fixed version expected by TF-A.\n\nTherefore, it would be helpful to retain this dependency and override mechanism in the documentation, even if it\u0027s not required for typical builds.",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 55
+      },
+      "revId": "983ae9e0d30658035b2328d9e1fd66e6e8b77e05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
