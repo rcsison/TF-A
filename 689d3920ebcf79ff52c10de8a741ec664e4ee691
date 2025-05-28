@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d081550f_42410c8b",
+        "filename": "plat/mediatek/drivers/pmic_wrap/mt8189/pmic_wrap_init.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-05-28T07:02:12Z",
+      "side": 1,
+      "message": "Those should belong to platform_def.h",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 50
+      },
+      "revId": "689d3920ebcf79ff52c10de8a741ec664e4ee691",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f702a4_695571a3",
+        "filename": "plat/mediatek/drivers/pmic_wrap/mt8189/pmic_wrap_init.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-05-28T07:02:12Z",
+      "side": 1,
+      "message": "follow pmic_wrap_init_v2.c and pmic_wrap_init.c to use struct overlay.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 58
+      },
+      "revId": "689d3920ebcf79ff52c10de8a741ec664e4ee691",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fee494_5b54e8af",
+        "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_init_v3.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-05-28T07:02:12Z",
+      "side": 1,
+      "message": "please follow pmic_wrap_init_v2.c and pmic_wrap_init.c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 1
+      },
+      "revId": "689d3920ebcf79ff52c10de8a741ec664e4ee691",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d258fa3f_525794d1",
+        "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_v3.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-05-28T07:02:12Z",
+      "side": 1,
+      "message": "already defined in `pmic_wrap/pmic_wrap_init_common.h`",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "689d3920ebcf79ff52c10de8a741ec664e4ee691",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
