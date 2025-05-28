@@ -22,6 +22,30 @@
       },
       "revId": "4cd7c074e259c6c12c2565d5c5609da198fd5be9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d24f8aa_de63264e",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-05-28T09:22:26Z",
+      "side": 1,
+      "message": "sorry missed that. Style guide says to put brackets everywhere, so I\u0027ve done that.",
+      "parentUuid": "a4125cd8_201f6004",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "4cd7c074e259c6c12c2565d5c5609da198fd5be9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
