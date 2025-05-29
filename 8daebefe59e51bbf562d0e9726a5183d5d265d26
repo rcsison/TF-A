@@ -16,6 +16,23 @@
       "message": "LGTM - thanks!",
       "revId": "8daebefe59e51bbf562d0e9726a5183d5d265d26",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4601edb3_6d78e2f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-29T08:36:07Z",
+      "side": 1,
+      "message": "Btw you might want to tweak this as well: https://review.trustedfirmware.org/plugins/gitiles/ci/tf-a-ci-scripts/+/refs/heads/master/script/build_package.sh#615.",
+      "revId": "8daebefe59e51bbf562d0e9726a5183d5d265d26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
