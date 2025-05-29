@@ -83,3 +83,6 @@ BL31_SOURCES		+=	\
 				plat/ti/common/k3_helpers.S		\
 				${K3_GIC_SOURCES}			\
 				${K3_TI_SCI_SOURCES}			\
+
+BL1_SOURCES		+=	\
+				plat/ti/common/k3_helpers.S		\
