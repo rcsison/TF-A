@@ -7,6 +7,9 @@
 PLAT_PATH	:=	plat/ti/k3low
 TARGET_BOARD	?=	am62lx
 
+# modify BUILD_PLAT to point to board specific build directory
+BUILD_PLAT := $(abspath ${BUILD_BASE})/${PLAT}/${TARGET_BOARD}/${BUILD_TYPE}
+
 include plat/ti/common/plat_common.mk
 include ${PLAT_PATH}/board/${TARGET_BOARD}/board.mk
 
@@ -27,3 +30,6 @@ BL31_SOURCES		+=	\
 				${K3_TI_SCI_TRANSPORT}				\
 				${PLAT_PATH}/common/am62l_bl31_setup.c		\
 				${PLAT_PATH}/common/am62l_topology.c		\
+
+BL1_SOURCES		+=	\
+				${K3_TI_SCI_TRANSPORT}				\
