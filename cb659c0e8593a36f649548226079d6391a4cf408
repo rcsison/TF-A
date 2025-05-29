@@ -16,6 +16,24 @@
       "message": "I am not sure if it was in relation to this erratum, but tf-a makes the conscious choice to never change the value of the EEL2 bit, so this erratum should not be encountered. Is that not correct? A better approach would be to note this down in lib/el3_runtime/aarch64/context_mgmt.c:536 so that a refactor doesn\u0027t change this assumption.",
       "revId": "cb659c0e8593a36f649548226079d6391a4cf408",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e3f027_1234a69b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001493
+      },
+      "writtenOn": "2025-05-29T10:44:14Z",
+      "side": 1,
+      "message": "Does this comments means - add dependency for ERRATA_V2_3099206 on SPMD_SPM_AT_SEL2? That is if SPMD_SPM_AT_SEL2 \u003d 1 then also set ERRATA_V2_3099206 \u003d 1?",
+      "parentUuid": "5d578eca_e050dfbf",
+      "revId": "cb659c0e8593a36f649548226079d6391a4cf408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
