@@ -187,6 +187,20 @@ void arm_bl1_platform_setup(void)
 
 	desc = bl1_plat_get_image_desc(BL2_IMAGE_ID);
 
+	SET_PARAM_HEAD(&config_image_info, PARAM_IMAGE_BINARY, VERSION_2, 0);
+
+	te = transfer_list_add(secure_tl, TL_TAG_TB_FW_CONFIG, 0x1200, NULL);
+	assert(te != NULL);
+
+	config_image_info.image_base = (uintptr_t)transfer_list_entry_data(te);
+	config_image_info.image_max_size = te->data_size;
+
+	err = load_auth_image(TB_FW_CONFIG_ID, &config_image_info);
+	if (err != 0) {
+		VERBOSE("Failed to load TB_FW_CONFIG %u\n", TB_FW_CONFIG_ID);
+		panic();
+	}
+
 	/*
 	 * The event log might have been updated prior to this, make sure we have an
 	 * up to date tl before setting the handoff arguments.
