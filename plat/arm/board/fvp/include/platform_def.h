@@ -106,6 +106,11 @@
 
 /* Define memory configuration for device tree files. */
 #define PLAT_ARM_HW_CONFIG_SIZE			U(0x4000)
+#if COT_DESC_IN_DTB
+#define PLAT_ARM_TB_FW_CONFIG_SIZE		U(0x800)
+#else
+#define PLAT_ARM_TB_FW_CONFIG_SIZE		U(0x1200)
+#endif /* COT_DESC_IN_DTB */
 
 #if SPMC_AT_EL3
 
@@ -146,11 +151,15 @@
 #define PLAT_ARM_NS_IMAGE_BASE		(ARM_DRAM1_BASE + UL(0x8000000))
 
 #if TRANSFER_LIST
-#if SPMC_AT_EL3
-#define PLAT_ARM_FW_HANDOFF_SIZE	U(0x6000)
-#else
-#define PLAT_ARM_FW_HANDOFF_SIZE	U(0x5000)
-#endif
+/*
+ * Calculates the total size of the firmware handoff region, including some
+ * reserved pages and space for HW_CONFIG and TB_FW_CONFIG aligned down to the
+ * nearest page boundary.
+ */
+#define PLAT_ARM_FW_HANDOFF_SIZE                                         \
+	((2 * PAGE_SIZE + PLAT_ARM_HW_CONFIG_SIZE +                      \
+	  PLAT_ARM_TB_FW_CONFIG_SIZE + PLAT_ARM_SPMC_SP_MANIFEST_SIZE) & \
+	 ~PAGE_SIZE_MASK)
 
 #define FW_NS_HANDOFF_BASE		(PLAT_ARM_NS_IMAGE_BASE - PLAT_ARM_FW_HANDOFF_SIZE)
 #define PLAT_ARM_EL3_FW_HANDOFF_BASE	ARM_BL_RAM_BASE
