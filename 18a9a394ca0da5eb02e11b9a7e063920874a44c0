@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75b809e_85687019",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-29T08:27:06Z",
+      "side": 1,
+      "message": "nit: please adjust to comply with commit style \n\nhttps://trustedfirmware-a.readthedocs.io/en/latest/process/commit-style.html#commit-style",
+      "revId": "18a9a394ca0da5eb02e11b9a7e063920874a44c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
