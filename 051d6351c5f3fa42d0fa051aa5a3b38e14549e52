@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "071fd744_4b3bbd29",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-05-29T14:31:10Z",
+      "side": 1,
+      "message": "I\u0027m planning to introduce a PSCI helper function that returns the number of currently running CPUs. This count will be used at the beginning of the CPU rendezvous process, and we will assume that these CPUs are the ones participating in the LFA (Late Firmware Activation) procedure.\n\nTo ensure robustness, we should define some preconditions for using this helper:\nNo CPUs should be in a suspended state — this avoids unnecessary wake-ups during the activation process.\nAny CPU OFF requests from the NWd should be rejected while the LFA activation is in progress, to maintain a stable set of participating CPUs. \nThis precondition, need to discuss thoroughly internally with the team, will take this as a next step.",
+      "parentUuid": "f99cb84a_92bc5222",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "051d6351c5f3fa42d0fa051aa5a3b38e14549e52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89a1f615_39a21e42",
         "filename": "services/std_svc/lfa/lfa_holding_pen.c",
         "patchSetId": 11
