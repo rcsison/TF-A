@@ -159,6 +159,24 @@
       "parentUuid": "e596d8d8_57695463",
       "revId": "f806293940f326841eea04464bcff08e51a16f4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c06afd3_d800ccd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-05-29T15:38:59Z",
+      "side": 1,
+      "message": "The downstream changes in the bootloader are required for your platform. Not sure when they will be released. As a stop gap, we can merge this change, but you will face incompatibility once again, when the bootloader change is released.",
+      "parentUuid": "0b243713_f13bcf11",
+      "revId": "f806293940f326841eea04464bcff08e51a16f4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
