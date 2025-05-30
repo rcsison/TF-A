@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50541dba_5eb17315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-30T21:23:18Z",
+      "side": 1,
+      "message": "Re running new CI a patch that had previously passed a Allow-CI+2.",
+      "revId": "8ded64e07e4603d58405028fb579ca0aa80c4aa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
