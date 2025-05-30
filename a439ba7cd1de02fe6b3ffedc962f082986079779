@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab17058_99ce5b87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-05-30T08:51:54Z",
+      "side": 1,
+      "message": "Hi Mark,\nI am not aware of the coverity issues in our CI environment.\nAs of today coverity job is passing: https://ci.trustedfirmware.org/job/tf-a-coverity/1421/ - Passed\nI am sure I might be missing some details.\nCould you please explain more about the particular failure here.(Share the coverity - CI job which you are fixing here) would be helpful.\nAlso please share the link to the CI job if this has been tested.\nThanks!",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "a439ba7cd1de02fe6b3ffedc962f082986079779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
