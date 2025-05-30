@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe368c53_ae784bc4",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "It might be worth moving this core parser logic into a separate file. I know we’ve decided that reconciling it with the other backends isn’t worth the effort right now, but isolating it, similar to how we’ve structured other components, could help keep the core summary generation logic easier to follow and maintain.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 1
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1457be12_2cb6e004",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "Can remove this; used in one place, so far, to define a class member that itself isn\u0027t used.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 2
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733ec9b7_adc01099",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "Would it make sense to initialize this as an empty list up front? That way, we could avoid repeatedly checking whether it’s been initialized, which might simplify the logic a bit.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 2
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b129601_388c9df3",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "Have you considered moving this into the printer module? It looks like it only depends on self.modules and self.old_modules, and while it does call _move_up_tree, this seems to be the only place that function is used.",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 2
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cec2bd4_b416c007",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "Could we fuse these loops if they self.modules and self.old_modules have the same keys?",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 1
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff3f3f6_0d86e62e",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "nit: Right now these auxillary variables don\u0027t seem to add much in terms of readability, and in-lining them might help make the flow a bit more direct.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 9
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d1c2ea_59119ace",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "nit: ditto since it\u0027s only used in one place",
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df32d6dc_46b83ab2",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "Consider deleting one of these loops as they appear to be iterating over the same container (I might have missed something though).",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 32
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbc8ca0_5c01b6cd",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-05-30T10:27:23Z",
+      "side": 1,
+      "message": "Have you thought about making this optional? Currently the CLI constructs a path to an \u0027*.old\u0027 file which TF-A doesn\u0027t create by default. As a result, running summary always attempts I/O on a file that may not exist. Making this optional could help avoid unnecessary file operations.",
+      "range": {
+        "startLine": 538,
+        "startChar": 34,
+        "endLine": 538,
+        "endChar": 48
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
