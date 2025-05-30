@@ -231,7 +231,7 @@ static int k3_validate_power_state(unsigned int power_state,
 {
 	/* TODO: perform the proper validation */
 
-	return PSCI_E_SUCCESS;
+	return PSCI_E_INVALID_PARAMS;
 }
 
 static void k3_pwr_domain_suspend_to_mode(const psci_power_state_t *target_state, uint8_t mode)
