@@ -33,6 +33,23 @@
       "message": "Doing a Allow-CI+2 on this patch to test new OpenCI hosted by Arm.",
       "revId": "ddb4aee54626a052d0dedcc9c60593bda5489088",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281b166d_d994c2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-31T11:28:59Z",
+      "side": 1,
+      "message": "So in the previous +2 run a single test config failed. Rereunning that individually and it passed.\n\nSo trying a +2 again.",
+      "revId": "ddb4aee54626a052d0dedcc9c60593bda5489088",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
