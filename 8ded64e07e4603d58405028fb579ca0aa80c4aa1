@@ -33,6 +33,23 @@
       "message": "Ok CI run under an Allow-CI+2 dailies a second time but in a different test. Let\u0027s try a third time. Chris says this is recognised issue.\nClearing.",
       "revId": "8ded64e07e4603d58405028fb579ca0aa80c4aa1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3b1713_99545dad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-31T19:04:07Z",
+      "side": 1,
+      "message": "Resetting for a thrid CI run.",
+      "revId": "8ded64e07e4603d58405028fb579ca0aa80c4aa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
