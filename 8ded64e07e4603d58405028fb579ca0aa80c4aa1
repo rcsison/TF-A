@@ -16,6 +16,23 @@
       "message": "Re running new CI a patch that had previously passed a Allow-CI+2.",
       "revId": "8ded64e07e4603d58405028fb579ca0aa80c4aa1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b76b7b_e35e0116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2025-05-31T19:03:29Z",
+      "side": 1,
+      "message": "Ok CI run under an Allow-CI+2 dailies a second time but in a different test. Let\u0027s try a third time. Chris says this is recognised issue.\nClearing.",
+      "revId": "8ded64e07e4603d58405028fb579ca0aa80c4aa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
