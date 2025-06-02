@@ -70,6 +70,30 @@
       },
       "revId": "ffdeca0e89fda242e8c80733cde7b27216eb5fe5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ff6da3_a88e69ff",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-02T10:04:35Z",
+      "side": 1,
+      "message": "LFA_GET_INVENTORY only indicates that an update is available in the store but has not yet been activated. It does not confirm whether the component has been loaded into memory and is awaiting activation. While this information is useful, it should be complemented with confirmation that the Prime operation has completed for the given component. \nTo support this, I propose adding a helper function in the LFA service to report the current state of the component. If the state indicates that Prime has completed, we can safely assume the component is loaded in memory and, based on that, provide the corresponding entry point address.\nPlease let me know what do you think?",
+      "parentUuid": "46f76523_dee83234",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 64
+      },
+      "revId": "ffdeca0e89fda242e8c80733cde7b27216eb5fe5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
