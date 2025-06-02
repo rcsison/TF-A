@@ -16,6 +16,24 @@
       "message": "Ok CI run under an Allow-CI+2 fails a second time but in a different test. Let\u0027s try a third time. Chris says this is recognised issue.",
       "revId": "3294bbe35051637bf681b02328848e08f238b01d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ec9d55_b81c93d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-02T09:55:12Z",
+      "side": 1,
+      "message": "Allow-CI+2 passed after rebasing the change.",
+      "parentUuid": "b6304e47_ae6398b2",
+      "revId": "3294bbe35051637bf681b02328848e08f238b01d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
