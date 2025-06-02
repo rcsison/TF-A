@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cff9e8b_f09e1dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-06-02T14:13:12Z",
+      "side": 1,
+      "message": "If CPU suspend is not supported then maybe the validate_power_state simply not be defined and the callback should be left NULL. This would disable the PSCI_CPU_SUSPEND_AARCH64 PSCI cap which would prevent the HLOS from calling into this in the first place.",
+      "revId": "fc489b3917a18cfcce76741475a0d1e877e35ce4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
