@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefa44f7_9eb03c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-02T11:11:19Z",
+      "side": 1,
+      "message": "To save on duplication could you please raise this patch against: https://review.trustedfirmware.org/plugins/gitiles/shared/transfer-list-library? There\u0027s a patch in flight that makes TF-A use that directly as a sub-module. It\u0027ll make it easier to use the library across projects.",
+      "revId": "763cb99073bc04ad3225effd065caf8efe2698dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
