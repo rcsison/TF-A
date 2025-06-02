@@ -52,6 +52,24 @@
       "parentUuid": "71316a28_a9ec5406",
       "revId": "18a9a394ca0da5eb02e11b9a7e063920874a44c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43656fd8_bc2d387f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2025-06-02T12:46:22Z",
+      "side": 1,
+      "message": "Silly me. I was following some instruction that said refs/for/integration. 😊",
+      "parentUuid": "f0e9111d_200c8274",
+      "revId": "18a9a394ca0da5eb02e11b9a7e063920874a44c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
