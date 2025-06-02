@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26229b16_7d82ea22",
+        "filename": "drivers/renesas/rcar_gen4/mssr/mssr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-06-02T19:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee18ad6_f9d67804",
+      "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1be69003_fee7bcfd",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-06T05:38:21Z",
       "side": 1,
       "message": "/* __ASSEMBLER__ */",
+      "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b4d8b5_0f65547e",
+        "filename": "drivers/renesas/rcar_gen4/pwrc/pwrc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-06-02T19:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be69003_fee7bcfd",
       "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08939567_cbaeb759",
+        "filename": "drivers/renesas/rcar_gen4/pwrc/pwrc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-06-02T19:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c6828a_a0005465",
+      "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5ebaa82_446a1ba6",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-05-06T05:38:21Z",
       "side": 1,
       "message": "Is there a way to avoid defining empty functions?",
+      "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205fd596_ef11598b",
+        "filename": "plat/renesas/rcar_gen4/bl31_plat_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-06-02T19:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5ebaa82_446a1ba6",
       "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -103,6 +175,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed5db21_66d4e5b0",
+        "filename": "plat/renesas/rcar_gen4/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-06-02T19:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "245e0f04_5c448a32",
+      "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79416617_585b0554",
@@ -120,6 +210,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6f4e2b_dd02b791",
+        "filename": "plat/renesas/rcar_gen4/include/rcar_private.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-06-02T19:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79416617_585b0554",
+      "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46781db_ea77d328",
@@ -133,6 +241,24 @@
       "writtenOn": "2025-05-06T05:38:21Z",
       "side": 1,
       "message": "/* SET_SCMI_PARAM \u003d\u003d 1 */",
+      "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613ba46a_d3e292f2",
+        "filename": "plat/renesas/rcar_gen4/include/rcar_private.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000465
+      },
+      "writtenOn": "2025-06-02T19:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f46781db_ea77d328",
       "revId": "babdf9eb8d11fafe90127ab60a7c17e2577b2f86",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
