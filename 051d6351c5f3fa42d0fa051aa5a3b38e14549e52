@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8618eef_58e5e39d",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-02T11:19:41Z",
+      "side": 1,
+      "message": "Yes, I will provide this infeed to Spec Owner. Thanks!\n\nMeanwhile, I\u0027ve created a PSCI helper that returns the number of CPUs currently running:\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38804\nPlease take a look. I plan to use this function in LFA to determine the number of participating CPUs.",
+      "parentUuid": "f77562a1_70ded3ec",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "051d6351c5f3fa42d0fa051aa5a3b38e14549e52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89a1f615_39a21e42",
         "filename": "services/std_svc/lfa/lfa_holding_pen.c",
         "patchSetId": 11
