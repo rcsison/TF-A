@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "682ab779_67c7de7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-02T10:38:49Z",
+      "side": 1,
+      "message": "nit: please wrap commit body at 72 chars",
+      "revId": "77392ac64b31641f227edb024c2f5febf11a6c90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
