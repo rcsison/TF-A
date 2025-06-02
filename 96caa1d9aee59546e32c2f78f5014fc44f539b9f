@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "943b067b_2ed23303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-06-02T15:29:23Z",
+      "side": 1,
+      "message": "A few clarifications, please let me know if this is any clearer.\n\nThanks.",
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "509f6d18_7cbb7f8e",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "From the spec:\n\u003e From the perspective of an SPM, an invocation of the FFA_MEM_RETRIEVE_REQ ABI at the Non-secure physical FF-A instance could,\n• Either originate from the Hypervisor as described above.\n• Or originate from a Borrower VM. It was forwarded by the Hypervisor.\nIn the former case, the SPM must not update the ownership and access state associated with the memory region as it would do in the latter case (see 2.4.1.2 Relayer responsibilities). To do this, the SPM must distinguish between the two types of invocation as follows.\n• In the former case, the Endpoint memory access descriptor count in the transaction descriptor must be 0.\n• In the latter case, the Endpoint memory access descriptor count in the transaction descriptor must be \u003e\u003d 1.\n\nThe current patch allows the second case, you\u0027re saying we should reject it instead?",
       "parentUuid": "509f6d18_7cbb7f8e",
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6b92ec_394db895",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-06-02T15:29:23Z",
+      "side": 1,
+      "message": "I think it would make sense for now. \n\nIn the existing implementation we don\u0027t allow either case for a call of this ABI from the normal world. If we want to enable the retrieval by the hypervisors scenario (case 1) but we don\u0027t specifically have any actions to perform for the second case I think it makes more sense to keep rejecting such requests.",
+      "parentUuid": "2f1034d9_0b19b6d6",
       "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -109,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "519222b9_5ad13290",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-06-02T15:29:23Z",
+      "side": 1,
+      "message": "Apologies my question wasn\u0027t clear.\nIn the EL3 SPMC we only support a single SP so I was thinking we could have the scenario where a Hypervisor is sharing a single memory region between multiple VMs and the SP. \n\nIIUC the code here is checking to see how many participants are in the stored transaction descriptor, which we store exactly as we receive it from the normal world. Therefore in the case where we have multiple participants (\u003e1 EMAD) we wouldn\u0027t be able to retrieve the descriptor.\n\nAs quoted from the spec, the retrieve by hypervisor mechanism expects to provide a description of the memory region and we provide this via a single EMAD.\n\nThe intention of the highlighted statement is that the SPMC should generate its own EMAD that is used to describe the memory region via composite memory descriptors. We are just using the existing data structures to provide information about the memory region itself and therefore we don\u0027t need to provide the extra information in the EMADs and hence we only should provide a single EMAD with the additional fields left blank. I.e. it doesn\u0027t make sense to provide memory access information etc. \n\nDoes that make sense? \nAlso once we\u0027re aligned we will make a note to get this clarified in the specification.",
+      "parentUuid": "896d40cd_9a89b386",
+      "range": {
+        "startLine": 1507,
+        "startChar": 46,
+        "endLine": 1509,
+        "endChar": 29
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03aff560_9323c433",
         "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
         "patchSetId": 2
@@ -156,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fdb3df9_c9165cd4",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-06-02T15:29:23Z",
+      "side": 1,
+      "message": "Ah ok I see, the comment/quote from the specification was referring to the `Sender endpoint ID` field which is in the memory transaction descriptor. \nWhereas the actual code appears to be setting the endpoint ID in the memory access permission descriptor inside the EMAD which had confused me. \n\nIn which case as mentioned in my other comment, I don\u0027t think we want to populate the other fields within the EMAD so there should be no need to set this field.\n\nAdditionally for the memory transaction descriptor, IIUC we are currently copying the stored descriptor directly which should already have the Owner/Lender ID set and therefore should already have the correct value. \nWe would need to explicitly set this value if we started with a blank MTD when generating the response to the Hypervisor.\n\nDoes that seem reasonable?",
+      "parentUuid": "46bcc305_be385df6",
+      "range": {
+        "startLine": 1649,
+        "startChar": 2,
+        "endLine": 1649,
+        "endChar": 47
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94e00be9_bc08552c",
         "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
         "patchSetId": 2
@@ -191,6 +274,30 @@
       "side": 1,
       "message": "Alternatively, we could move the check and two branches into the function itself. I\u0027m not sure why we didn\u0027t do it that way in the first place.\n\nI could do your suggestion, or just keep the single function. Any preference?",
       "parentUuid": "94e00be9_bc08552c",
+      "range": {
+        "startLine": 1656,
+        "startChar": 0,
+        "endLine": 1673,
+        "endChar": 3
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9967cd_ba87e108",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1000290
+      },
+      "writtenOn": "2025-06-02T15:29:23Z",
+      "side": 1,
+      "message": "Sure, happy to move the content into the function itself as that was the original intention. \n\nI had thought there may have been an explicit reason you didn\u0027t want to do that and therefore adding a second function would have been the next best option.",
+      "parentUuid": "136c70f8_68528c26",
       "range": {
         "startLine": 1656,
         "startChar": 0,
