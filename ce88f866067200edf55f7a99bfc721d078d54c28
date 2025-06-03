@@ -16,6 +16,24 @@
       "message": "The commitlint error in CI is because conventional commits spec awaits a lower case letter after the colon. You could also add a scope. That will ease sorting the patch when  creating the release note for next version. The commit header will then become:\n`fix(fvp): avoid stack usage in check_cpupwrctrl_el1_is_available()`",
       "revId": "ce88f866067200edf55f7a99bfc721d078d54c28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "023d678d_c04ee081",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001671
+      },
+      "writtenOn": "2025-06-03T17:16:29Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "d71d6b10_1a69e920",
+      "revId": "ce88f866067200edf55f7a99bfc721d078d54c28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
