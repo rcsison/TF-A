@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "842f7449_92dda7f5",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-03T22:30:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "32f6c1d9_39680ef7",
+      "range": {
+        "startLine": 261,
+        "startChar": 16,
+        "endLine": 261,
+        "endChar": 17
+      },
+      "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "705f8ec3_36cefc8c",
         "filename": "lib/psci/psci_common.c",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2025-06-03T15:55:56Z",
       "side": 1,
       "message": "What about cores in the AFF_STATE_ON_PENDING state? Even if a rendezvous blocks new PSCI calls, we can\u0027t stop these cores coming on. Do we need to count these or indicate to the caller that there are cores in this state?",
+      "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a2f1ab_88e75fe3",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-03T22:30:29Z",
+      "side": 1,
+      "message": "Good point! the current function doesn’t account for AFF_STATE_ON_PENDING. Even if PSCI calls are blocked, pending CPU_ON operations may still complete. \nI think returning the count of AFF_STATE_ON cores, and an error if any core is in ON_PENDING, so the caller knows the system isn\u0027t fully stable and will retry.\nPlease let me know what you think?",
+      "parentUuid": "705f8ec3_36cefc8c",
       "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -72,6 +114,24 @@
       "side": 1,
       "message": "Would it work by incrementing a global variable (protected by lock or within a structure already protected by a lock) when a core goes online e.g. in the boot path, and decrementing when a core goes offline?\nIt would avoid going through a loop and always maintain an accurate number of online cores.",
       "parentUuid": "68684685_cc522027",
+      "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68292ebe_c66b3eba",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-03T22:30:29Z",
+      "side": 1,
+      "message": "\u003e This is going to be slow on a many core system. Will it be called often or in a hot path? Should we keep track of this in the implementation instead so it\u0027s quick to retrieve?\n\nAgreed - this won’t scale well if called frequently or used in hot path. However, I\u0027m planning to get this count in PRIME call of LFA, which isn’t performance-critical.\nAlso, functions like ``psci_is_last_on_cpu()`` and ``psci_are_all_cpus_on()`` use similar loops and are acceptable today. For consistency, we can use the same approach and revisit optimization later if needed.\nPlease let me know if you\u0027re happy with this approach or if you have any concerns or suggestions.\n\n\u003e Would it work by incrementing a global variable (protected by lock or within a structure already protected by a lock) when a core goes online e.g. in the boot path, and decrementing when a core goes offline?\nIt would avoid going through a loop and always maintain an accurate number of online cores.\n\nA global counter would be more efficient but adds complexity - we’d need to handle all transitions (CPU_ON/OFF/SUSPEND), including edge cases. It also doesn\u0027t help with detecting ON_PENDING.\nSo while possible, the loop-based method is simpler and safer for now. Happy to hear your thoughts if you think the tracking approach is worth pursuing further.",
+      "parentUuid": "948c5e69_f00c0eca",
       "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
