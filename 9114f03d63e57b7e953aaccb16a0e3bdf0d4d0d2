@@ -56,6 +56,24 @@
       "message": "This is going to be slow on a many core system. Will it be called often or in a hot path? Should we keep track of this in the implementation instead so it\u0027s quick to retrieve?",
       "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948c5e69_f00c0eca",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-03T16:03:36Z",
+      "side": 1,
+      "message": "Would it work by incrementing a global variable (protected by lock or within a structure already protected by a lock) when a core goes online e.g. in the boot path, and decrementing when a core goes offline?\nIt would avoid going through a loop and always maintain an accurate number of online cores.",
+      "parentUuid": "68684685_cc522027",
+      "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
