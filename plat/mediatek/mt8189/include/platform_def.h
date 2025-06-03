@@ -39,25 +39,75 @@
 #define IOCFG_RT_BASE		(IO_PHYS + 0x01F20000)
 
 /*******************************************************************************
+ * SPM related constants
+ ******************************************************************************/
+#define SPM_BASE	(IO_PHYS + 0x0C001000)
+#define INFRACFG_AO_BASE	(IO_PHYS + 0x00001000)
+#define CKSYS_BASE	(IO_PHYS)
+
+/*******************************************************************************
+ * dvfsrc related constants
+ ******************************************************************************/
+#define DVFSRC_BASE	(IO_PHYS + 0x0C00F000)
+
+#define MTK_LPM_SRAM_BASE	(0x11B000)
+
+/*******************************************************************************
+ * mfgsys related constants
+ ******************************************************************************/
+#define MFGSYS_BASE	(IO_PHYS + 0x03000000)
+
+/*******************************************************************************
+ * PERI related constants
+ ******************************************************************************/
+#define PERICFG_AO_BASE	(IO_PHYS + 0x01036000)
+#define PERICFG_AO_SIZE	(0x1000)
+
+/*******************************************************************************
+ * APMIX related constants
+ ******************************************************************************/
+#define APMIXEDSYS	(IO_PHYS + 0x0000C000)
+#define APMIXEDSYS_REG_SIZE	0x1000
+
+/*******************************************************************************
  * UART related constants
  ******************************************************************************/
 #define UART0_BASE	(IO_PHYS + 0x01002000)
 #define UART_BAUDRATE	(115200)
 
 /*******************************************************************************
+ * SSPM CFGREG related constants
+ ******************************************************************************/
+#define SSPM_REG_OFFSET	(0x40000)
+#define SSPM_CFGREG_BASE	(IO_PHYS + 0x0C300000 + SSPM_REG_OFFSET)
+#define SSPM_CFGREG_SIZE	(0x1000)
+
+/*******************************************************************************
+ * SSPM_MBOX_3 related constants
+ ******************************************************************************/
+#define SSPM_MBOX_3_BASE	(IO_PHYS + 0x0C380000)
+#define SSPM_MBOX_3_SIZE	(0x1000)
+
+/*******************************************************************************
+ * LPM syssram related constants
+ ******************************************************************************/
+#define MTK_LPM_SRAM_BASE	(0x11B000)
+#define MTK_LPM_SRAM_MAP_SIZE	(0x1000)
+
+/*******************************************************************************
  * Infra IOMMU related constants
  ******************************************************************************/
-#define PERICFG_AO_BASE		(IO_PHYS + 0x01036000)
+#define PERICFG_AO_BASE	(IO_PHYS + 0x01036000)
 #define PERICFG_AO_REG_SIZE	(0x1000)
 
 /*******************************************************************************
  * CIRQ related constants
  ******************************************************************************/
-#define SYS_CIRQ_BASE		(IO_PHYS + 204000)
+#define SYS_CIRQ_BASE	(IO_PHYS + 204000)
 #define MD_WDT_IRQ_BIT_ID	(519)
-#define CIRQ_REG_NUM		(19)
-#define CIRQ_SPI_START		(128)
-#define CIRQ_IRQ_NUM		(598)
+#define CIRQ_REG_NUM	(19)
+#define CIRQ_SPI_START	(128)
+#define CIRQ_IRQ_NUM	(598)
 
 /*******************************************************************************
  * MM IOMMU & SMI related constants
@@ -77,8 +127,8 @@
 #define SMI_LARB_20_BASE	(IO_PHYS + 0x0b00f000)
 #define SMI_LARB_REG_RNG_SIZE	(0x1000)
 
-#define MM_IOMMU_BASE		(IO_PHYS + 0x0e802000 + 0x4000)
-#define APU_IOMMU_BASE		(IO_PHYS + 0x09010000)
+#define MM_IOMMU_BASE	(IO_PHYS + 0x0e802000 + 0x4000)
+#define APU_IOMMU_BASE	(IO_PHYS + 0x09010000)
 
 #define IOMMU_REG_RNG_SIZE	(0x5000)
 
@@ -91,8 +141,8 @@
 /*******************************************************************************
  * Platform binary types for linking
  ******************************************************************************/
-#define PLATFORM_LINKER_FORMAT		"elf64-littleaarch64"
-#define PLATFORM_LINKER_ARCH		aarch64
+#define PLATFORM_LINKER_FORMAT	"elf64-littleaarch64"
+#define PLATFORM_LINKER_ARCH	aarch64
 
 /*******************************************************************************
  * Generic platform constants
@@ -179,4 +229,5 @@
 #define MTK_CPU_SEG_ID_MT8189G		0x20
 #define MTK_CPU_SEG_ID_MT8189H		0x21
 
+#endif /* PLATFORM_DEF_H */
 #endif /* PLATFORM_DEF_H */
