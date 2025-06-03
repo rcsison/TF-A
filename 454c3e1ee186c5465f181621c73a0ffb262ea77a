@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45c0cb2f_4280f023",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-03T11:45:36Z",
+      "side": 1,
+      "message": "They do the same, but `__maybe_unused` is usually preferred as it passes checkpatch.",
+      "parentUuid": "156c930e_681827c7",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "454c3e1ee186c5465f181621c73a0ffb262ea77a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87992c23_b65822c3",
         "filename": "services/spd/opteed/opteed_main.c",
         "patchSetId": 2
