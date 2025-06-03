@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f6c1d9_39680ef7",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-03T13:35:37Z",
+      "side": 1,
+      "message": "0U",
+      "range": {
+        "startLine": 261,
+        "startChar": 16,
+        "endLine": 261,
+        "endChar": 17
+      },
+      "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
