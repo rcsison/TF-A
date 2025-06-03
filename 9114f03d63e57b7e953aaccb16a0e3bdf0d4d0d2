@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86ab52f1_5a41d008",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-03T22:53:08Z",
+      "side": 1,
+      "message": "I agree accounting for AFF_STATE_ON_PENDING is important here especially to determine if the system is stable in terms of core count across live activation calls. I am curious how would TF-A return an error here? All functions introduced here only return a non-negative count. Are you planning to change the function signature to denote an error?",
+      "parentUuid": "b8a2f1ab_88e75fe3",
+      "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68684685_cc522027",
         "filename": "lib/psci/psci_common.c",
         "patchSetId": 4
