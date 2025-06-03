@@ -16,6 +16,24 @@
       "message": "Is \u0027__unused\u0027 duplicated?",
       "revId": "03e6299e483e01c67469c870cf28395aff4250dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a99f1b_e67cf3e5",
+        "filename": "plat/qemu/common/qemu_bl2_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-03T14:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc7e6431_a41c593d",
+      "revId": "03e6299e483e01c67469c870cf28395aff4250dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
