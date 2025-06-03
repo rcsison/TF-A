@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce5cd5c_80f04734",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-06-03T14:14:54Z",
+      "side": 1,
+      "message": "In the original code, we have a fallback to the \"legacy\" handoff when \"transfer_list_check_header()\" return invalid, do we want to keep the same logic?\nIf no, it should return error immediately.",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 5
+      },
+      "revId": "25f27b89d00e83f44e3561dde1790bfc70821530",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
