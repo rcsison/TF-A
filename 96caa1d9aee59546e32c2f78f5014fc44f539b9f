@@ -71,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d8f9c6_b36f27ab",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-06-03T07:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6b92ec_394db895",
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ef40716_80f09e67",
@@ -168,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f82d2c4_9cd59d97",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-06-03T07:33:28Z",
+      "side": 1,
+      "message": "I think what I was missing before was that each transaction can only contain a single composite MRD, even if there are multiple EMADs (they\u0027re all required to offset to the same MRD).\n\nIf I understand correctly what you\u0027re saying, we should construct a new minimal EMAD here instead of using an existing one. Is that correct? If so, I can give that a try but I\u0027ll need to do more testing.",
+      "parentUuid": "519222b9_5ad13290",
+      "range": {
+        "startLine": 1507,
+        "startChar": 46,
+        "endLine": 1509,
+        "endChar": 29
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03aff560_9323c433",
         "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
         "patchSetId": 2
@@ -227,6 +269,30 @@
       "side": 1,
       "message": "Ah ok I see, the comment/quote from the specification was referring to the `Sender endpoint ID` field which is in the memory transaction descriptor. \nWhereas the actual code appears to be setting the endpoint ID in the memory access permission descriptor inside the EMAD which had confused me. \n\nIn which case as mentioned in my other comment, I don\u0027t think we want to populate the other fields within the EMAD so there should be no need to set this field.\n\nAdditionally for the memory transaction descriptor, IIUC we are currently copying the stored descriptor directly which should already have the Owner/Lender ID set and therefore should already have the correct value. \nWe would need to explicitly set this value if we started with a blank MTD when generating the response to the Hypervisor.\n\nDoes that seem reasonable?",
       "parentUuid": "46bcc305_be385df6",
+      "range": {
+        "startLine": 1649,
+        "startChar": 2,
+        "endLine": 1649,
+        "endChar": 47
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56f1c1d_bc992101",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-06-03T07:33:28Z",
+      "side": 1,
+      "message": "I think you\u0027re right that the sender endpoint ID should already be correct, I\u0027m not sure why this was needed. I\u0027ll take it out for now and test the change.",
+      "parentUuid": "3fdb3df9_c9165cd4",
       "range": {
         "startLine": 1649,
         "startChar": 2,
@@ -298,6 +364,30 @@
       "side": 1,
       "message": "Sure, happy to move the content into the function itself as that was the original intention. \n\nI had thought there may have been an explicit reason you didn\u0027t want to do that and therefore adding a second function would have been the next best option.",
       "parentUuid": "136c70f8_68528c26",
+      "range": {
+        "startLine": 1656,
+        "startChar": 0,
+        "endLine": 1673,
+        "endChar": 3
+      },
+      "revId": "96caa1d9aee59546e32c2f78f5014fc44f539b9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422561c0_ba78718d",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_shared_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-06-03T07:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9967cd_ba87e108",
       "range": {
         "startLine": 1656,
         "startChar": 0,
