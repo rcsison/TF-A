@@ -15,7 +15,7 @@ SUB_RULES-y += ${LOCAL_DIR}/$(CONFIG_MTK_SPM_VERSION)
 $(eval $(call add_define,SPM_PLAT_IMPL))
 endif
 
-ifeq ($(CONFIG_MTK_SPM_VERSION), mt8196)
+ifneq ($(filter mt8196 mt8189 , $(CONFIG_MTK_SPM_VERSION)),)
 ifeq ($(CONFIG_MTK_SPM_SUPPORT), y)
 ifeq ($(CONFIG_MTK_SPM_COMMON_SUPPORT), y)
 include ${LOCAL_DIR}/$(CONFIG_MTK_SPM_VERSION)/plat_conf.mk
@@ -26,10 +26,6 @@ endif
 endif
 
 $(eval $(call add_defined_option,CONFIG_MTK_VCOREDVFS_SUPPORT))
-
-ifneq ($(CONFIG_MTK_SPM_COMMON_SUPPORT), y)
-LOCAL_SRCS-${CONFIG_MTK_SPM_SUPPORT} += ${LOCAL_DIR}/mt_spm_early_init.c
-endif
 
 ifneq ($(CONFIG_MTK_SPM_COMMON_SUPPORT), y)
 LOCAL_SRCS-${CONFIG_MTK_SPM_SUPPORT} += ${LOCAL_DIR}/mt_spm_early_init.c
