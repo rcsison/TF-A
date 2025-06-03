@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad8077b_7e36fca2",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-03T13:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaa34be5_26b1009a",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "454c3e1ee186c5465f181621c73a0ffb262ea77a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8af8f8f_40316eca",
@@ -205,6 +229,30 @@
       "side": 1,
       "message": "I usually prefer the `__maybe_unused`, to avoid having too much `#ifdef`\u0027s that can be sometimes hard to follow.",
       "parentUuid": "362a6d83_310bfb97",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "454c3e1ee186c5465f181621c73a0ffb262ea77a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b875e03_c14f10fb",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-03T13:45:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9add2aef_4c628a31",
       "range": {
         "startLine": 168,
         "startChar": 0,
