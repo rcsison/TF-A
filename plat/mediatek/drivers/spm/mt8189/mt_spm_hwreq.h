@@ -214,4 +214,5 @@ static inline uint32_t spm_peri_req_num(void)
 {
 	return PERI_REQ_MAX;
 }
+
 #endif
