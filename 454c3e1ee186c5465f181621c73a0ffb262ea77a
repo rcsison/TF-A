@@ -145,6 +145,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "362a6d83_310bfb97",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-03T13:27:37Z",
+      "side": 1,
+      "message": "Thanks for the info, Yann.\n\u003e And I guess the last one should be void __maybe_unused *dt \u003d NULL;\n\nIs this still needed now that the definitions are guarded under the TRANSFER_LIST macro? I realize we could potentially leave the macros unguarded and just mark them as __maybe_unused, so I\u0027m happy to go that route if you think that\u0027s clearer.",
+      "parentUuid": "5bac5023_a238cbe5",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "454c3e1ee186c5465f181621c73a0ffb262ea77a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5f62d7_f5cd83aa",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-03T13:27:37Z",
+      "side": 1,
+      "message": "Thanks for the info, Yann.\n\u003e And I guess the last one should be void __maybe_unused *dt \u003d NULL;\nIs this still needed if all the definitions are guarded under the transf",
+      "parentUuid": "5bac5023_a238cbe5",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "454c3e1ee186c5465f181621c73a0ffb262ea77a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87992c23_b65822c3",
         "filename": "services/spd/opteed/opteed_main.c",
         "patchSetId": 2
