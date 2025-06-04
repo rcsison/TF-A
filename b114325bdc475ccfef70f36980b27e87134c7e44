@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a3d38a_fa0f5f91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-04T19:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1b5f458_cf7263b8",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "b114325bdc475ccfef70f36980b27e87134c7e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edffbf8c_8e0a971e",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-06-03T19:39:41Z",
       "side": 1,
       "message": "I believe this describes how we determine the errata but not the errata itself?\n\nI think we need to describe a bit about errata workaround?\n\nexample - \nCBusy field allows the system to indicate when it is heavily loaded,\nIn some situations the DSU does not correctly pass on the CBUSY field to the cores, resulting in reduced performance from the cores. Workaround it to ignore the signal when DSU is lightly loaded and assert CBusy to all the cores when the DSU is busy.",
+      "revId": "b114325bdc475ccfef70f36980b27e87134c7e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6c2e42_6b84695c",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-04T19:39:40Z",
+      "side": 1,
+      "message": "in general we don\u0027t details of the errata in cpu-specific-build-macros.rst and hence I didn\u0027t think it was necessary to add it.",
+      "parentUuid": "edffbf8c_8e0a971e",
       "revId": "b114325bdc475ccfef70f36980b27e87134c7e44",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a913496c_a831a534",
+        "filename": "include/lib/cpus/aarch64/dsu_macros.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-04T19:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a1bffc8_3153680a",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 36
+      },
+      "revId": "b114325bdc475ccfef70f36980b27e87134c7e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf9bbe6_d8f156bd",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-06-03T19:39:41Z",
       "side": 1,
       "message": "nit: please add comments like in line 1061 to 1063",
+      "range": {
+        "startLine": 1066,
+        "startChar": 17,
+        "endLine": 1066,
+        "endChar": 35
+      },
+      "revId": "b114325bdc475ccfef70f36980b27e87134c7e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac43395c_5375e61b",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-04T19:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf9bbe6_d8f156bd",
       "range": {
         "startLine": 1066,
         "startChar": 17,
