@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed78490_5356e896",
+        "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_init_v3.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73d950c1_e8424bd1",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "544dbeec_b62db41e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-04T06:23:28Z",
       "side": 1,
       "message": "see above comment",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 64
+      },
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae74c36_198811fa",
+        "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_init_v3.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "544dbeec_b62db41e",
       "range": {
         "startLine": 74,
         "startChar": 42,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "218f1ff9_02dd1e12",
+        "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_init_v3.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "pwrap has multiple software channels. It is recommended to use this method, which allows quick modification/switching of the channel used by ATF.",
+      "parentUuid": "bf735752_7f1c0eff",
+      "range": {
+        "startLine": 135,
+        "startChar": 39,
+        "endLine": 135,
+        "endChar": 78
+      },
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7e52e4f_d268073c",
         "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_init_v3.c",
         "patchSetId": 6
@@ -83,6 +155,30 @@
       "writtenOn": "2025-06-04T06:23:28Z",
       "side": 1,
       "message": "static",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 7
+      },
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a64d34_1965faac",
+        "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_init_v3.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e52e4f_d268073c",
       "range": {
         "startLine": 238,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d85b370_a89763a5",
+        "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_init_v3.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234eb028_8f943d0a",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 7
+      },
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb0c688_746babef",
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac7fb92_02f472eb",
+        "filename": "plat/mediatek/drivers/pmic_wrap/pmic_wrap_init_v3.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb0c688_746babef",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 49
+      },
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd101d1e_852912b3",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-06-04T06:23:28Z",
       "side": 1,
       "message": "else ifeq",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8139c022_81e329f2",
+        "filename": "plat/mediatek/drivers/pmic_wrap/rules.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd101d1e_852912b3",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -208,6 +376,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c324aa7e_14c60085",
+        "filename": "plat/mediatek/mt8189/plat_config.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1014d4bb_be7a8328",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518503a4_ac0863e8",
@@ -221,6 +413,24 @@
       "writtenOn": "2025-06-04T06:23:28Z",
       "side": 1,
       "message": "remove",
+      "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0f1ab3_fd3fda01",
+        "filename": "plat/mediatek/mt8189/platform.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T13:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518503a4_ac0863e8",
       "revId": "a71c6990f524c9843d0485702edc1a29a9f8d06a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
