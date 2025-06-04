@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cd85bb3_3172bfe4",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-06-04T17:36:39Z",
+      "side": 1,
+      "message": "nit: can remove this extra tab? also in line 47",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42d33386_c47ec4b1",
         "filename": "make_helpers/defaults.mk",
         "patchSetId": 6
