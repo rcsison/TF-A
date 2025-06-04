@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e0a8e4_73823da5",
+        "filename": "include/lib/cpus/aarch64/dsu_macros.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-06-04T22:31:01Z",
+      "side": 1,
+      "message": "I don\u0027t see any reason to make this a macro if it\u0027s only used in one place.",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "2d43cf091b7e8b8be467502ff4dba38a59fa17bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
