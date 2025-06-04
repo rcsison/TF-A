@@ -68,6 +68,23 @@
       "message": "Static failure newly added files...  Are these provided in a separate patch for Coverity scan?\n\nplat/altera/soc/agilex3/bl2_plat_setup.c\nplat/altera/soc/agilex3/bl31_plat_setup.c\nplat/altera/soc/agilex3/soc/agilex3_clock_manager.c\nplat/altera/soc/agilex3/soc/agilex3_ddr.c\nplat/altera/soc/agilex3/soc/agilex3_iossm_mailbox.c\nplat/altera/soc/agilex3/soc/agilex3_memory_controller.c\nplat/altera/soc/agilex3/soc/agilex3_mmc.c\nplat/altera/soc/agilex3/soc/agilex3_pinmux.c\nplat/altera/soc/agilex3/soc/agilex3_power_manager.c\nplat/altera/soc/common/aarch64/platform_common.c\nplat/altera/soc/common/bl2_plat_mem_params_desc.c\nplat/altera/soc/common/drivers/ccu/ncore_ccu.c\nplat/altera/soc/common/drivers/combophy/combophy.c\nplat/altera/soc/common/drivers/ddr/ddr.c\nplat/altera/soc/common/drivers/nand/nand.c\nplat/altera/soc/common/drivers/qspi/cadence_qspi.c\nplat/altera/soc/common/drivers/sdmmc/sdmmc.c\nplat/altera/soc/common/drivers/wdt/watchdog.c\nplat/altera/soc/common/lib/sha/sha.c\nplat/altera/soc/common/sip/socfpga_sip_ecc.c\nplat/altera/soc/common/sip/socfpga_sip_fcs.c\nplat/altera/soc/common/soc/socfpga_emac.c\nplat/altera/soc/common/soc/socfpga_firewall.c\nplat/altera/soc/common/soc/socfpga_handoff.c\nplat/altera/soc/common/soc/socfpga_mailbox.c\nplat/altera/soc/common/soc/socfpga_reset_manager.c\nplat/altera/soc/common/soc/socfpga_system_manager.c\nplat/altera/soc/common/socfpga_delay_timer.c\nplat/altera/soc/common/socfpga_dt.c\nplat/altera/soc/common/socfpga_image_load.c\nplat/altera/soc/common/socfpga_psci.c\nplat/altera/soc/common/socfpga_ros.c\nplat/altera/soc/common/socfpga_sip_svc.c\nplat/altera/soc/common/socfpga_sip_svc_v2.c\nplat/altera/soc/common/socfpga_storage.c\nplat/altera/soc/common/socfpga_topology.c\nplat/altera/soc/common/socfpga_vab.c",
       "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecce2904_73f8e099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-04T19:13:54Z",
+      "side": 1,
+      "message": "Any update on this?",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
