@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceede81a_e837d832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-06-04T06:04:47Z",
+      "side": 1,
+      "message": "Allowing CI+1, also gave my CR+1",
+      "revId": "6966e1d895d047f5f7597fb4e7ea86263acb6559",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
