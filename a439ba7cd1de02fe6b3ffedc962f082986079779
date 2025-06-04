@@ -59,6 +59,69 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ae04e0_a4d1c605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-06-04T11:06:05Z",
+      "side": 1,
+      "message": "Also please update the commit message with more details on the issues (CID 463142: ) and (CID 463141) , you shared in the link previously.\nhttps://lists.trustedfirmware.org/archives/list/tf-a@lists.trustedfirmware.org/thread/YMKZ5NSII5Y6XF44GP5ZIW2NA3KU2IH5/\n\nThat would be helpful.",
+      "revId": "a439ba7cd1de02fe6b3ffedc962f082986079779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb143c7_a208afc1",
+        "filename": "services/std_svc/sdei/sdei_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-06-04T11:06:05Z",
+      "side": 1,
+      "message": "nit: please limit to 80chars.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 107
+      },
+      "revId": "a439ba7cd1de02fe6b3ffedc962f082986079779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaef0514_108edc48",
+        "filename": "services/std_svc/sdei/sdei_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-06-04T11:06:05Z",
+      "side": 1,
+      "message": "``` if ((*errstat \u003e\u003d 0) \u0026\u0026 ((unsigned int)*errstat \u003c PLATFORM_CORE_COUNT))``` ?\n\nReason: (*errstat \u003e\u003d 0) the first part of condition if greater than 0, will always \nsets the overall conditon to true, irrespective of second part(*errstat \u003c PLATFORM_CORE_COUNT)).\nCombining both would be safe here.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 73
+      },
+      "revId": "a439ba7cd1de02fe6b3ffedc962f082986079779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3a765ba7_9c434ade",
