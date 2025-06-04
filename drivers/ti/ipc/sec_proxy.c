@@ -97,8 +97,14 @@ static struct k3_sec_proxy_mbox spm = {
 		.data_end_offset = 0x3C,
 	},
 	.threads = {
+#if !K3_SEC_PROXY_LITE
+		SP_THREAD(TX_SECURE_NOTIFY_CHANNEL_ID),
 		SP_THREAD(RX_SECURE_TRANSPORT_CHANNEL_ID),
 		SP_THREAD(TX_SECURE_TRANSPORT_CHANNEL_ID),
+#else
+		SP_THREAD(RX_SECURE_TRANSPORT_CHANNEL_ID),
+		SP_THREAD(TX_SECURE_TRANSPORT_CHANNEL_ID),
+#endif
 	},
 };
 

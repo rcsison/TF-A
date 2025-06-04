@@ -18,6 +18,7 @@
  */
 enum ti_sci_transport_chan_id {
 #if !K3_SEC_PROXY_LITE
+	TX_SECURE_NOTIFY_CHANNEL_ID = 0,
 	RX_SECURE_TRANSPORT_CHANNEL_ID = 1,
 	TX_SECURE_TRANSPORT_CHANNEL_ID,
 #else
