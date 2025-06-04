@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074ceccd_016cb92b",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-06-04T17:35:15Z",
+      "side": 1,
+      "message": "nit:2025 please check other files as well.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d33386_c47ec4b1",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-06-04T17:35:15Z",
+      "side": 1,
+      "message": "agree, maybe some description should go into docs as well? maybe around platform integrations?",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 27
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad280d9_e171107b",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-06-04T17:35:15Z",
+      "side": 1,
+      "message": "we could have them as default platform data? and maybe should be in header file? if platforms want to use the default one they are free to use it?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 2
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80aa9df_86dd5fa9",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-06-04T17:35:15Z",
+      "side": 1,
+      "message": "we could do an dummy implementation as well? i mean to avoid binding with #if macro here we could have a dummy inline nop function in header file when dsu driver is not defined?",
+      "range": {
+        "startLine": 533,
+        "startChar": 1,
+        "endLine": 533,
+        "endChar": 40
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
