@@ -93,6 +93,30 @@
       },
       "revId": "f3357d30427d94e9a1c78be642eb4b960b187096",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2c5203_e2136a0e",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-04T08:02:44Z",
+      "side": 1,
+      "message": "I follow, however, the code in arm_bl31_setup.c executes much later than this; meaning whatever we write here will surely get overwritten. If you want to preserve the arg0 then you should apply some changes there to avoid it being overwritten. One thing I\u0027m unsure about and we may need to check with specification is whether arg0 pointing to anything other than the regular platform DT is valid.",
+      "parentUuid": "a6d44c86_de03ab6c",
+      "range": {
+        "startLine": 108,
+        "startChar": 41,
+        "endLine": 112,
+        "endChar": 59
+      },
+      "revId": "f3357d30427d94e9a1c78be642eb4b960b187096",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
