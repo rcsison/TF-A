@@ -90,6 +90,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca8caaf_49b83725",
+        "filename": "include/services/lfa_activation_handler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-04T09:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5298164_f87a5c0c",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b865e1_cbaf952b",
@@ -411,6 +429,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "427af5fc_6b9998c3",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-04T09:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e56d1d_4967d5b2",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "146b46e1_6ab2e71b",
@@ -448,6 +484,30 @@
       "side": 1,
       "message": "If we go with assert, this is not necessary.",
       "parentUuid": "146b46e1_6ab2e71b",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20403b1_aad89489",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-04T09:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8942298_d6f826e5",
       "range": {
         "startLine": 37,
         "startChar": 1,
@@ -543,6 +603,24 @@
       "side": 1,
       "message": "I can use then ``lfa_init_failed`` flag here to return directly like:\n\n```\nif (lfa_setup_failed) {\n     return LFA_NOT_SUPPORTED;\n}\n```",
       "parentUuid": "c75ea6b4_edbcda93",
+      "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc3b4f8_f032b3c6",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-04T09:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c14f0eb_67e995c7",
       "revId": "d839a4740b8c1230ff65452369ef10d5e7a0a40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
