@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8ae3135_53dedd78",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T02:58:49Z",
+      "side": 1,
+      "message": "sorry, I mean leave a comment here (explanation).",
+      "parentUuid": "42891b2b_4fe6a649",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 36
+      },
+      "revId": "a08ab84d944339ca4223f1a1b0ab36bbd6a10be5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e629df5_103e1f91",
         "filename": "plat/mediatek/mt8189/include/platform_def.h",
         "patchSetId": 6
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Already sorted alpha?",
       "parentUuid": "3e629df5_103e1f91",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 48
+      },
+      "revId": "a08ab84d944339ca4223f1a1b0ab36bbd6a10be5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded3aeff_a866be97",
+        "filename": "plat/mediatek/mt8189/include/platform_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T02:58:49Z",
+      "side": 1,
+      "message": "sort in address order.",
+      "parentUuid": "ec0ae7b2_d7867942",
       "range": {
         "startLine": 120,
         "startChar": 0,
