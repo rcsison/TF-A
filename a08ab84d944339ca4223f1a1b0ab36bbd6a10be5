@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a051d7e3_157c9a18",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T02:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fe62096_174d411e",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 14
+      },
+      "revId": "a08ab84d944339ca4223f1a1b0ab36bbd6a10be5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdcaa6bb_9edf0b7f",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42891b2b_4fe6a649",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T02:36:03Z",
+      "side": 1,
+      "message": "\"add a common\", do you mean adding a macro definition?",
+      "parentUuid": "fdcaa6bb_9edf0b7f",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 36
+      },
+      "revId": "a08ab84d944339ca4223f1a1b0ab36bbd6a10be5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e629df5_103e1f91",
         "filename": "plat/mediatek/mt8189/include/platform_def.h",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-04T01:49:06Z",
       "side": 1,
       "message": "sort",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 48
+      },
+      "revId": "a08ab84d944339ca4223f1a1b0ab36bbd6a10be5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0ae7b2_d7867942",
+        "filename": "plat/mediatek/mt8189/include/platform_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-04T02:36:03Z",
+      "side": 1,
+      "message": "Already sorted alpha?",
+      "parentUuid": "3e629df5_103e1f91",
       "range": {
         "startLine": 120,
         "startChar": 0,
