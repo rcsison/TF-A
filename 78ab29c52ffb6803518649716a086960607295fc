@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c252917a_19baeb7d",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_lowpower_init.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9bb834d_c1b5dccc",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_lowpower_init.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f70d7b_9dda4085",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_shutdown_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "unused define",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abde6fc7_9359ceeb",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_shutdown_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "80 characters per line.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2508dc_08981569",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_shutdown_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "align with `dev`",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e195d2a_a0038850",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_shutdown_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "You don\u0027t need to declare two sdevs.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45bb5b1_6bfb88a2",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_shutdown_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "align with above mmio_read_32",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bdfe68_0ed44b07",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6319_lowpower_reg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "remove one blank line",
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966de6a5_934f20cb",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6359p_set_lowpower.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "remove `MT6359P_`",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924cfc04_66458ef0",
+        "filename": "plat/mediatek/include/drivers/pmic/mt6359p_set_lowpower.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-04T01:45:33Z",
+      "side": 1,
+      "message": "the abbreviation of origin or original is `orig`",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "78ab29c52ffb6803518649716a086960607295fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
