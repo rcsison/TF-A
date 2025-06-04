@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c472ee8_9c4fbcdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000736
+      },
+      "writtenOn": "2025-06-04T09:44:45Z",
+      "side": 1,
+      "message": "This looks good to me now. I\u0027m not code owner of plat/qti (only of plat/qti/msm8916, which is no longer modified in this change), so I\u0027m not doing COR+1.",
+      "revId": "4abb47e58a4657a52f61e2837e27912becc91355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
