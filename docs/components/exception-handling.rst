@@ -612,8 +612,30 @@ The |EHF| has the following limitations:
    exception descriptor and the programmed priority of interrupts handled by the
    dispatcher match. The |EHF| cannot verify that this has been followed.
 
+Exceptions Generated From Instruction Patches
+---------------------------------------------
+
+This is a special class of synchronous exceptions where an instruction patch can
+trigger a trap to EL3, resulting in a synchronous exception with the exception
+cause of 0x1F. (found in ESR_EL3.EC) When one of these patches is configured to
+trap to EL3, a handler is installed in the cpu_ops data structure that will be
+called when an instruction is trapped. Instruction traps are generated based on
+an opcode and mask pair such that (executing_opcode & mask) == (opcode & mask)
+results in a trap. This allows for a single instruction patch to trap a range of
+opcode values, for example, to ignore a register number or imm value field.
+
+The context of these handlers is limited, only registers x0-x7 are available for
+use to minimize time spent saving and restoring context. The handlers should be
+written in assembly and be as fast and lightweight as possible to minimize the
+impact on system performance, as these traps cannot be disabled or bypassed
+outside of EL3 firmware.
+
+Reference firmware also does not support EL3 trapping to EL3 in this case, so If
+EL3 code needs to use an instruction that is trapped, the trap must either be
+disabled or configured to not trap instructions while in EL3.
+
 --------------
 
-*Copyright (c) 2018-2020, Arm Limited and Contributors. All rights reserved.*
+*Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.*
 
 .. _SDEI specification: http://infocenter.arm.com/help/topic/com.arm.doc.den0054a/ARM_DEN0054A_Software_Delegated_Exception_Interface.pdf

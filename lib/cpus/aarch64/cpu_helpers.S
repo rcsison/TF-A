@@ -243,3 +243,121 @@ translation_failed:
 	mov	x0, #0
 	ret
 endfunc convert_lower_el_va_to_pa
+
+/*
+ * imp_def_el3_handler_dispatch_iss
+ *
+ * This function dispatches to the appropriate handler when ESR_EL3.ISS contains
+ * the currently active patch slot. Only newer cores support this feature.
+ *
+ * Arguments
+ *   x0 - pointer to handler array
+ */
+	.globl imp_def_el3_handler_dispatch_iss
+func imp_def_el3_handler_dispatch_iss
+        /* ESR_EL3.ISS contains patch slot. */
+        mrs     x1, ESR_EL3
+        ubfx	x1, x1, #ESR_ISS_SHIFT, #3
+
+	/* Multiply patch slot by 8 to get offset into handler array. */
+        lsl     x1, x1, #3
+        add     x1, x0, x1
+        ldr     x1, [x1]
+
+	/* Branch without link so ret will take us back where we came from. */
+        br     	x1
+endfunc imp_def_el3_handler_dispatch_iss
+
+/*
+ * imp_def_el3_handler_dispatch_no_iss
+ *
+ * This function figures out what instruction patch triggered a trap then runs
+ * that handler, this is needed for older cores which do not encode the patch
+ * slot in ESR_EL3.ISS. The address in ELR_EL3 is read, then translated to a PA
+ * if necessary, then the instruction is checked against opcodes configured for
+ * traps.
+ *
+ * EL3 MMU must be configured to allow access to any memory space that could
+ * contain code that could trigger a trap, this is extremely important.
+ *
+ * Arguments
+ *   x0 - [63:60] max patch slot count
+ *        [59:0]  pointer to handler array
+ */
+	.globl imp_def_el3_handler_dispatch_no_iss
+func imp_def_el3_handler_dispatch_no_iss
+	/* Stash params since VA to PA func needs x0-4 */
+	mov	x5, x0
+
+	/* Stash LR since a function call will clobber it. */
+	mov	x6, lr
+
+	/* Get VA of the instruction that triggered this exception. */
+	mrs     x0, elr_el3
+
+	/* Get exception level of the instruction from SPSR. */
+	mrs	x1, spsr_el3
+	ubfx	x1, x1, #2, #2
+
+	/* Attempt address translation on the VA. */
+	bl	convert_lower_el_va_to_pa
+	cbz	x0, plat_panic_handler
+
+	/* Restore the link register from x6. */
+	mov	lr, x6
+
+	/* Load the instruction that triggered this trap. */
+        ldr     w3, [x0]
+
+	/* Retrieve the parameters from x0 that we stashed in x5. */
+	and	x1, x5, #0x0FFFFFFFFFFFFFFF /* address from [59:0] */
+	ubfx	x0, x5, #60, #4 /* max patch slots from [63:60] */
+
+        /*
+         * Since we don't have ISS, we have to compare the opcode that triggered
+         * the exception to each entry in the list so set up list pointers.
+         */
+	lsl	x0, x0, #3 	/* (slot count * 8), size of handler array */
+	add	x4, x1, x0
+
+	/*
+	 * Regs used for this loop:
+	 * x0 = slot count * 8
+	 * x1 = handler pointer
+	 * w2 = mask
+	 * w3 = triggering instruction
+	 * x4 = pointer to first entry in opcode/mask list
+	 * x5 = pointer to opcode+mask / w5 = masked opcode from list
+	 */
+loop:
+	add	x5, x0, x1	/* x1 + x0 = opcode1 */
+	ldr	w2, [x5, #4]	/* Load mask. */
+	cbz	w2, chkopcode2	/* Zero mask means slot not in use. */
+	ldr	w5, [x5]	/* Load masked opcode. */
+	and	w2, w3, w2	/* Apply mask to trigger opcode (w3). */
+	cmp	w2, w5		/* See if it matches. */
+	beq	found
+
+chkopcode2:
+	add	x5, x0, x0
+	add	x5, x5, x1
+	ldr	w2, [x5, #4]	/* Load mask2 */
+	cbz	w2, skip	/* Zero mask means slot not in use. */
+	ldr	w5, [x5]	/* load masked opcode2. */
+	and	w2, w3, w2	/* Apply mask to trigger opcode (w3). */
+	cmp	w2, w5		/* See if it matches. */
+	beq	found
+
+skip:
+	/* Increment pointer and check if we are done. */
+	add	x1, x1, #8
+	cmp	x1, x4
+	beq	plat_panic_handler
+        b loop
+
+found:
+	ldr	x1, [x1]
+
+	/* Branch without link so we return to caller. */
+        br	x1
+endfunc imp_def_el3_handler_dispatch_no_iss

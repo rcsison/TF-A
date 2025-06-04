@@ -10,6 +10,8 @@
 #include <lib/cpus/cpu_ops.h>
 #include <lib/cpus/errata.h>
 
+#include "imp_def_el3_traps.h"
+
 	/*
 	 * Write given expressions as quad words
 	 *
@@ -662,6 +664,140 @@
  */
 .macro signal_pabandon_handled
 	mov_imm	x0, PABANDON_ACK
+.endm
+
+/*
+ * declare_imp_def_trap_dispatcher
+ *
+ * If a CPU needs to use multiple instruction traps simultaneously, it can
+ * instantiate an implementation defined trap dispatcher using this macro.
+ * This enables multiple patch slots to generate instruction traps and routes
+ * them to the appropriate handler, as well as provides a macro to configure
+ * these traps in the assembly CPU libraries (setup_imp_def_trap_handler_asm).
+ *
+ * Older CPUs do not support adding the patch slot in ESR_EL3.ISS, so these
+ * cores must enable EL3 access to all physical address space that could
+ * potentially result in a trap in the MMU.
+ *
+ * In systems that do not need to manage multiple traps, the handler can be
+ * installed in the E_HANDLER slot in cpu ops instead. The registration macro
+ * must not be used in this case.
+ */
+.macro	declare_imp_def_trap_dispatcher name:req iss:req maxslots:req
+	.data
+	.align 8
+handlers_\name:
+.if \iss
+	.space	EL3_TRAP_DATA_SIZE_ISS(\maxslots)
+.else
+	.space	EL3_TRAP_DATA_SIZE_NO_ISS(\maxslots)
+.endif
+
+func \name
+#if IMAGE_BL31
+	ldr	x0, =handlers_\name
+
+.if \iss
+	/* Branch without link so it will return to caller function. */
+	b	imp_def_el3_handler_dispatch_iss
+.else
+	/* Pass patch slot count in x0[63:60] and address in x0[59:0]*/
+	orr	x0, x0, #(\maxslots << 60)
+
+	/* Branch without link so it will return to caller function. */
+	b	imp_def_el3_handler_dispatch_no_iss
+.endif
+#endif
+endfunc \name
+.endm
+
+/*
+ * setup_imp_def_trap_handler_asm
+ *
+ * This macro configures and installs and instruction patch handler. It is a
+ * macro intended to be used in the CPU lib files to avoid branching as well
+ * as take into account CPU-specific variations of implementation defined
+ * traps.
+ *
+ * Arguments
+ *   iss        ESR_EL3.ISS will hold the active patch slot on some cores, this
+ *              flag indicates the presence of this capability on a core. Set to
+ *              0 or 1.
+ *   maxslots   Number of patch slots supported by the core.
+ *   opcode     The opcode to trap.
+ *   mask       Mask to apply to the opcode.
+ *   config     Trap configuration xword.
+ *   handler    Function pointer to the trap handler. Can only clobber x0-x7 as
+ *              minimal context is saved in the trap handling code path.
+ *   data       Data structure containing the trap dispatcher config and
+ *              handlers. This is declared as a part of the
+ *              declare_imp_def_trap_dispatcher macro above.
+ *
+ * Clobbers
+ *   x0 - x4
+ */
+.macro setup_imp_def_trap_handler_asm iss maxslots opcode mask config slot handler data opcode2=0 mask2=0
+	/* Write the patch configuration registers. */
+	mov	x0, #\slot
+	msr	CPUPSELR_EL3, x0
+
+.if \opcode2 && \mask2
+
+/* These registers only exist on slot 0 and 1 */
+.if \slot > 1
+.error "Opcode2/Mask2 only on slots 0 and 1!"
+.endif
+
+	ldr 	x1, =\opcode2
+	msr	CPUPOR2_EL3, x1
+
+	ldr	x2, =\mask2
+	msr	CPUPMR2_EL3, x2
+.endif
+
+	ldr 	x1, =\opcode
+	msr	CPUPOR_EL3, x1
+
+	ldr	x2, =\mask
+	msr	CPUPMR_EL3, x2
+
+	ldr	x3, =\config
+	msr	CPUPCR_EL3, x3
+	isb
+
+	/* Set up the trap handler. */
+	ldr	x3, =\data
+	ldr	x4, =\handler
+	lsl     x0, x0, #3 /* multiply by 8 */
+	add     x3, x3, x0
+	str	x4, [x3]
+
+.if \iss == 0
+	/*
+	 * Find location to store masked opcode and mask by adding max patch
+	 * slots * 8, since each handler pointer is 8 bytes and each opcode
+	 * mask pairing is also 8 bytes.
+	 */
+	add	x3, x3, #(\maxslots << 3)
+
+	/* Apply mask to opcode, and store them one after the other. */
+	and	w1, w1, w2
+	str	w1, [x3]
+	str	w2, [x3, #4]
+
+.if \opcode2 && \mask2
+	ldr 	x1, =\opcode2
+	ldr	x2, =\mask2
+	and	w1, w1, w2
+	str	w1, [x3, #(\maxslots << 3)]
+	str	w2, [x3, #((\maxslots << 3) + 4)]
+.else
+	/* Write zeros when opcode/mask 2 are unused. */
+	mov	w1, #0
+	str	w1, [x3, #(\maxslots << 3)]
+	str	w1, [x3, #((\maxslots << 3) + 4)]
+.endif
+.endif
 .endm
 
 #endif /* CPU_MACROS_S */

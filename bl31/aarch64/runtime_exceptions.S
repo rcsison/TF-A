@@ -596,11 +596,19 @@ interrupt_exit:
 	b	el3_exit
 endfunc handle_interrupt_exception
 
+/*
+ * imp_def_el3_handler
+ *
+ * This is the handler that ensures implementation defined EL3 traps are
+ * properly dispatched. A system can have several of these traps active at a
+ * time, and depending on the CPU type the handling method can vary.
+ */
 func imp_def_el3_handler
 	/* Save GP registers */
 	stp	x0, x1, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X0]
 	stp	x2, x3, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X2]
 	stp	x4, x5, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X4]
+	stp	x6, x7, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X6]
 
 	/* Get the cpu_ops pointer */
 	bl	get_cpu_ops_ptr
@@ -610,18 +618,25 @@ func imp_def_el3_handler
 
 	/*
 	 * If the reserved function pointer is NULL, this CPU does not have an
-	 * implementation defined exception handler function
+	 * implementation defined exception handler function then we should
+	 * report an unhandled exception.
 	 */
-	cbz	x0, el3_handler_exit
-	mrs	x1, esr_el3
-	ubfx	x1, x1, #ESR_EC_SHIFT, #ESR_EC_LENGTH
+	cbz	x0, report_unhandled_exception
 	blr	x0
-el3_handler_exit:
+
+	/* Increment ELR_EL3 to skip the instruction that triggered this. */
+	mrs	x0, elr_el3
+	add	x0, x0, #4
+	msr	elr_el3, x0
+
+	/* Clean up and ERET */
 	ldp	x0, x1, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X0]
 	ldp	x2, x3, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X2]
 	ldp	x4, x5, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X4]
+	ldp	x6, x7, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X6]
 	restore_x30
-	no_ret	report_unhandled_exception
+
+	exception_return
 endfunc imp_def_el3_handler
 
 /*
