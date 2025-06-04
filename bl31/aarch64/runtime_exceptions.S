@@ -610,18 +610,24 @@ func imp_def_el3_handler
 
 	/*
 	 * If the reserved function pointer is NULL, this CPU does not have an
-	 * implementation defined exception handler function
+	 * implementation defined exception handler function and we should
+	 * report an unhandled exception.
 	 */
-	cbz	x0, el3_handler_exit
-	mrs	x1, esr_el3
-	ubfx	x1, x1, #ESR_EC_SHIFT, #ESR_EC_LENGTH
+	cbz	x0, report_unhandled_exception
 	blr	x0
-el3_handler_exit:
+
+	/* Increment ELR_EL3 to skip the instruction that triggered this. */
+	mrs	x0, elr_el3
+	add	x0, x0, #4
+	msr	elr_el3, x0
+
+	/* Clean up and ERET */
 	ldp	x0, x1, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X0]
 	ldp	x2, x3, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X2]
 	ldp	x4, x5, [sp, #CTX_GPREGS_OFFSET + CTX_GPREG_X4]
 	restore_x30
-	no_ret	report_unhandled_exception
+
+	exception_return
 endfunc imp_def_el3_handler
 
 /*
