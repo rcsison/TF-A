@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639ed843_789fbb23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-04T13:44:08Z",
+      "side": 1,
+      "message": "I\u0027ve rebased the patch to benefit from https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38022, as the counterpart in tf-a-tests is causing CI failure due to this misalignment",
+      "revId": "36ceead86b06a776fb13ca1f0f4d26979f658662",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
