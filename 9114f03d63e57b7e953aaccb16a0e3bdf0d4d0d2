@@ -121,6 +121,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "748b0cee_3bc85b61",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-04T12:35:02Z",
+      "side": 1,
+      "message": "I have a different view point. This API only promises to return the number of CPUs in the AFF_STATE_ON at the time it gets called. So, nothing needs to change here.\n\nFor LFA, ON_PENDING and ON fall in the same category as we are just trying to find out cores that are not OFF or fused off to finalise the activation_count.\n\nSo, an enhancement might be to treat ON_PENDING as available cores too in this function?",
+      "parentUuid": "a194101a_133d0af4",
+      "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68684685_cc522027",
         "filename": "lib/psci/psci_common.c",
         "patchSetId": 4
@@ -168,6 +186,24 @@
       "side": 1,
       "message": "\u003e This is going to be slow on a many core system. Will it be called often or in a hot path? Should we keep track of this in the implementation instead so it\u0027s quick to retrieve?\n\nAgreed - this won’t scale well if called frequently or used in hot path. However, I\u0027m planning to get this count in PRIME call of LFA, which isn’t performance-critical.\nAlso, functions like ``psci_is_last_on_cpu()`` and ``psci_are_all_cpus_on()`` use similar loops and are acceptable today. For consistency, we can use the same approach and revisit optimization later if needed.\nPlease let me know if you\u0027re happy with this approach or if you have any concerns or suggestions.\n\n\u003e Would it work by incrementing a global variable (protected by lock or within a structure already protected by a lock) when a core goes online e.g. in the boot path, and decrementing when a core goes offline?\nIt would avoid going through a loop and always maintain an accurate number of online cores.\n\nA global counter would be more efficient but adds complexity - we’d need to handle all transitions (CPU_ON/OFF/SUSPEND), including edge cases. It also doesn\u0027t help with detecting ON_PENDING.\nSo while possible, the loop-based method is simpler and safer for now. Happy to hear your thoughts if you think the tracking approach is worth pursuing further.",
       "parentUuid": "948c5e69_f00c0eca",
+      "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f42309_7bd0d747",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-04T12:35:02Z",
+      "side": 1,
+      "message": "The global counter based mechanism with locks has the potential to add latency to the CPU boot path. I dont think we should pursue that approach.\n\nThe loop based mechanism is better as we will only get the num of cores in ON state at a given time.",
+      "parentUuid": "68292ebe_c66b3eba",
       "revId": "9114f03d63e57b7e953aaccb16a0e3bdf0d4d0d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
