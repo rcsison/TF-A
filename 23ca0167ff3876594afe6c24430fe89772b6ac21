@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "206cbac6_5d84e2a4",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-05T10:42:28Z",
+      "side": 1,
+      "message": "When `SPD\u003dspmd`, BL32 is an SEL1 SPMC with `SPMD_SPM_AT_SEL2\u003d0` (e.g. OPTEE) or SEL2 SPMC (e.g. Hafnium) with `SPMD_SPM_AT_SEL2\u003d1`.\n\nThere is no current plan for live firmware activation of any of both but I guess this may be a provision for future.\n\nIf we wish to live firmware active secure partitions we should probably add corresponding SP image indices.",
+      "parentUuid": "8efb07fd_ca56a13d",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c99871c3_aae6ad15",
         "filename": "plat/arm/board/fvp/fvp_lfa.c",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-05T10:32:54Z",
       "side": 1,
       "message": "Are you planning to live activate the NS world payload too? Would that be the linux kernel?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196dddb9_224fe968",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-05T10:42:28Z",
+      "side": 1,
+      "message": "could be a bootloader e.g. UEFI or u-boot but I\u0027m not sure this is in scope.",
+      "parentUuid": "c99871c3_aae6ad15",
       "range": {
         "startLine": 19,
         "startChar": 1,
