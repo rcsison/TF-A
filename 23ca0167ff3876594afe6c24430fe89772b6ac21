@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69430337_743b771e",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-05T14:19:22Z",
+      "side": 1,
+      "message": "Yes, there is no plan for Arm to live activate SPMC. Moreover, FF-A spec does not provide guidance for this as of now.",
+      "parentUuid": "d5a212ee_f9d1b502",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c99871c3_aae6ad15",
         "filename": "plat/arm/board/fvp/fvp_lfa.c",
         "patchSetId": 11
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "No, this is not in scope at the moment. I\u0027m currently adding the component entries that the platform supports, as per the specification.\nAccording to the spec, the LFA number of components refers to the total number of platform firmware components.\nIf you look at the later patches, you\u0027ll see that this component is marked as not capable of live activation.",
       "parentUuid": "196dddb9_224fe968",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a676cb3f_548e3504",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-05T14:19:22Z",
+      "side": 1,
+      "message": "sounds good to me",
+      "parentUuid": "af2233d0_d2f739ab",
       "range": {
         "startLine": 19,
         "startChar": 1,
