@@ -22,6 +22,30 @@
       },
       "revId": "cffe770a3a5b264c38995e72a5e844cea81fd0af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8b65b2_00c9ea67",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-05T18:52:48Z",
+      "side": 1,
+      "message": "Preserving the existing behavior seems sensible to me.",
+      "parentUuid": "6434ae8d_10e9701b",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 56
+      },
+      "revId": "cffe770a3a5b264c38995e72a5e844cea81fd0af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
