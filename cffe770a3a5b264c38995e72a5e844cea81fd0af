@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6434ae8d_10e9701b",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1001070
+      },
+      "writtenOn": "2025-06-05T14:15:42Z",
+      "side": 1,
+      "message": "Is create_smc_tl() fails, shall we keep the original behaviour to fallback to \"legacy\" handoff?",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 56
+      },
+      "revId": "cffe770a3a5b264c38995e72a5e844cea81fd0af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
