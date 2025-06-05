@@ -141,6 +141,30 @@
       },
       "revId": "a9bd22272605e4792fa1ee6478166c6e0175a2a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48ec623_d244b8a0",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-05T10:42:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f6bc9094_e259ab3b",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 2
+      },
+      "revId": "a9bd22272605e4792fa1ee6478166c6e0175a2a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
