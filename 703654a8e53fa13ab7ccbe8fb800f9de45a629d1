@@ -85,6 +85,24 @@
       "message": "Any update on this?",
       "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edcaac40_a38ceda0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-05T13:33:40Z",
+      "side": 1,
+      "message": "Sorry for very late reply.\nI\u0027m OK with the plat/altera folder of course, that was not the issue. For me the new plat/altera/soc/agilex3 folder if fine. The issue was about plat/altera/soc/common folder. IMHO this folder should not be copied, and plat/altera/soc/agilex3/platform.mk should then reference files from plat/intel/soc/common. This can be achieved with: \n`sed -i \"s;plat/altera/soc/common;plat/intel/soc/common;\" plat/altera/soc/agilex3/platform.mk`\n\nSo for me the patch should be split in 3 (or more):\n- Correct MISRA issues \u0026 code improvement in plat/intel/soc/common\n- Add (PLATFORM_MODEL \u003d\u003d PLAT_SOCFPGA_AGILEX3) flag management and other related code for Agilex3 in plat/intel/soc/common\n- This patch that only adds plat/altera/soc/agilex3 folder\n\nYou should also, as mentioned by Mark, create a patch in tf-a-ci-script to compile agilex3 platform, and put the same topic for the TF-A series and the tf-a-ci-scripts patch.\nThe series should also be rebased.",
+      "parentUuid": "857b0c84_6350b8e1",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
