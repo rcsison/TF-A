@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5a212ee_f9d1b502",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-05T10:54:15Z",
+      "side": 1,
+      "message": "Yes, these are currently just placeholder entries.\n\n\u003e If we wish to live firmware active secure partitions we should probably add corresponding SP image indices.\n\nIndeed, I mentioned in an earlier comment that this list is intentionally limited for now but can be extended in the future.",
+      "parentUuid": "206cbac6_5d84e2a4",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c99871c3_aae6ad15",
         "filename": "plat/arm/board/fvp/fvp_lfa.c",
         "patchSetId": 11
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "could be a bootloader e.g. UEFI or u-boot but I\u0027m not sure this is in scope.",
       "parentUuid": "c99871c3_aae6ad15",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2233d0_d2f739ab",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-05T10:54:15Z",
+      "side": 1,
+      "message": "No, this is not in scope at the moment. I\u0027m currently adding the component entries that the platform supports, as per the specification.\nAccording to the spec, the LFA number of components refers to the total number of platform firmware components.\nIf you look at the later patches, you\u0027ll see that this component is marked as not capable of live activation.",
+      "parentUuid": "196dddb9_224fe968",
       "range": {
         "startLine": 19,
         "startChar": 1,
