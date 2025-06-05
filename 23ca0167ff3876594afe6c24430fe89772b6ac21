@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8efb07fd_ca56a13d",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-05T10:32:54Z",
+      "side": 1,
+      "message": "Are you planning to live activate Secure EL2 and/or Secure EL1 too? Would that be Hafnium and/or OPTEE?",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99871c3_aae6ad15",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-05T10:32:54Z",
+      "side": 1,
+      "message": "Are you planning to live activate the NS world payload too? Would that be the linux kernel?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
