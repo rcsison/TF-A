@@ -52,6 +52,24 @@
       "parentUuid": "72509f63_3c965d43",
       "revId": "37553aab96bac796e7ed2e7dcdfe1671363a1ef6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c305e1ea_38186630",
+        "filename": "contrib/mbedtls",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-05T12:41:32Z",
+      "side": 1,
+      "message": "My understanding is that using --recursive or --recurse-submodules when cloning will automatically pull in the required submodules. I’ve tested this locally and it seems to work as expected.\n\n\u003e +1. As mentioned in an earlier comment, it\u0027s better to document the version explicitly. Using just a hash makes it unclear which version is being used, whereas specifying the version provides clarity and also indicates which TF-A version is currently in use.\n\nRegarding the use of a hash vs. a tag: while I agree that documenting the version explicitly is helpful for clarity, we can’t use a tag in this file. Git requires each subproject commit to reference a deterministic submodule state. Since tags and branches can move, using them would make the repository history non-deterministic. That’s why we need to stick with a specific SHA here.",
+      "parentUuid": "90dabeaf_6ea0755f",
+      "revId": "37553aab96bac796e7ed2e7dcdfe1671363a1ef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
