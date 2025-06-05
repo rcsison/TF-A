@@ -88,6 +88,24 @@
       "parentUuid": "c305e1ea_38186630",
       "revId": "37553aab96bac796e7ed2e7dcdfe1671363a1ef6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f16302_9ad9e4ac",
+        "filename": "contrib/mbedtls",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-05T13:20:10Z",
+      "side": 1,
+      "message": "Did you have somewhere else in mind other than the prerequisites?\n\nhttps://trustedfirmware-a.readthedocs.io/en/latest/getting_started/prerequisites.html#requirements",
+      "parentUuid": "027dfd56_69044e8e",
+      "revId": "37553aab96bac796e7ed2e7dcdfe1671363a1ef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
