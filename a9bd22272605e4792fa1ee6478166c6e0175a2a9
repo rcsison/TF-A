@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "327a95a3_69664596",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001620
+      },
+      "writtenOn": "2025-06-05T10:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "340c585e_35572672",
+      "range": {
+        "startLine": 363,
+        "startChar": 18,
+        "endLine": 363,
+        "endChar": 22
+      },
+      "revId": "a9bd22272605e4792fa1ee6478166c6e0175a2a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c940143_b90e0164",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think that’s a valid point. My reasoning was that we might eventually want to expose this macro in C code. Currently, we already define `ARM_PRELOADED_DTB_BASE`, which acts as the `HW_CONFIG` address when the Linux kernel is used as BL33 (`ARM_LINUX_KERNEL_AS_BL33\u003d1`). Would it make sense to keep both `ARM_PRELOADED_DTB_BASE` and `FVP_HW_CONFIG_ADDR`, or should we consolidate to a single option for specifying the DT load address?",
       "parentUuid": "7c2d49c0_e33c1017",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 2
+      },
+      "revId": "a9bd22272605e4792fa1ee6478166c6e0175a2a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6bc9094_e259ab3b",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1001620
+      },
+      "writtenOn": "2025-06-05T10:37:37Z",
+      "side": 1,
+      "message": "I think we should not consolidate them into one; they work quite differently and are trying to accomplish something different. Integrating them would be a considerable overhaul and would be a challenge to do without creating breaking changes for all the other platforms.",
+      "parentUuid": "16fd699e_94a43ba6",
       "range": {
         "startLine": 364,
         "startChar": 0,
