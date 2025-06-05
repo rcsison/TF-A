@@ -39,6 +39,30 @@
       },
       "revId": "687dd2e48492501b82f75006e2fe7cb7227fc1f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75e6444_7931de3f",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-05T13:01:10Z",
+      "side": 1,
+      "message": "Oops - fixed that, thanks!",
+      "parentUuid": "886621c8_bb09d87a",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 7
+      },
+      "revId": "687dd2e48492501b82f75006e2fe7cb7227fc1f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
