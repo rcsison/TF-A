@@ -16,6 +16,29 @@
       "message": "Rendered version: https://ci-artifacts.trustedfirmware.org/static-files/i3KAKp0NCUUrq3AaGqqva7ffg936Meh8aVK7-g3ClFgxNzQ5MDQ1MTE5OTQwOjk6YW5vbnltb3VzOmpvYi90Zi1hLWJ1aWxkZXIvNjY1MDkvYXJ0aWZhY3Q\u003d/artefacts/release/build/html/process/commit-style.html",
       "revId": "6eaf654e1463a21e8e825f4c0f6a5c38244b37fd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531e739d_d5c72356",
+        "filename": "docs/process/commit-style.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-06-05T05:24:10Z",
+      "side": 1,
+      "message": "I think the context of this patch was : subject must not be sentence-case, start-case, pascal-case, upper-case [subject-case]\n\nSo can we mention specifically \"subject\" ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "6eaf654e1463a21e8e825f4c0f6a5c38244b37fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
