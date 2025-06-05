@@ -22,6 +22,9 @@
 #include <lib/fconf/fconf_dyn_cfg_getter.h>
 #include <lib/smccc.h>
 #include <lib/spinlock.h>
+#if TRANSFER_LIST
+#include <lib/transfer_list.h>
+#endif
 #include <lib/utils.h>
 #include <lib/xlat_tables/xlat_tables_v2.h>
 #include <plat/common/common_def.h>
@@ -647,7 +650,17 @@ int spmd_setup(void)
 	 * Check if BL32 ep_info has a reference to 'tos_fw_config'. This will
 	 * be used as a manifest for the SPM Core at the next lower EL/mode.
 	 */
+#if TRANSFER_LIST
+	struct transfer_list_entry *te = transfer_list_find(
+		(struct transfer_list_header *)spmc_ep_info->args.arg3,
+		TL_TAG_DT_FFA_MANIFEST);
+	assert(te != NULL);
+
+	spmc_manifest = (void *)transfer_list_entry_data(te);
+	spmc_ep_info->args.arg0 = (uintptr_t)spmc_manifest;
+#else
 	spmc_manifest = (void *)spmc_ep_info->args.arg0;
+#endif /* TRANSFER_LIST */
 	if (spmc_manifest == NULL) {
 		WARN("Invalid or absent SPM Core manifest.\n");
 		return 0;

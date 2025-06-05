@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -116,7 +116,7 @@ static int manifest_parse_root(spmc_manifest_attribute_t *manifest,
 int plat_spm_core_manifest_load(spmc_manifest_attribute_t *manifest,
 				const void *pm_addr)
 {
-	int rc, unmap_ret;
+	int __unused rc, unmap_ret;
 	uintptr_t pm_base, pm_base_align;
 	size_t mapped_size;
 
@@ -145,7 +145,12 @@ int plat_spm_core_manifest_load(spmc_manifest_attribute_t *manifest,
 		return -EINVAL;
 	}
 
-	/* Map first SPMC manifest page in the SPMD translation regime */
+#if !TRANSFER_LIST
+	/*
+	 * Map first SPMC manifest page in the SPMD translation regime. We can skip
+	 * this step if the manifest is part of a Transfer List as that will already
+	 * be mapped.
+	 */
 	pm_base_align = page_align(pm_base, DOWN);
 	rc = mmap_add_dynamic_region((unsigned long long)pm_base_align,
 				     pm_base_align,
@@ -155,6 +160,7 @@ int plat_spm_core_manifest_load(spmc_manifest_attribute_t *manifest,
 		ERROR("Error while mapping SPM Core manifest (%d).\n", rc);
 		return rc;
 	}
+#endif /* TRANSFER_LIST */
 
 	rc = fdt_check_header(pm_addr);
 	if (rc != 0) {
@@ -181,6 +187,7 @@ int plat_spm_core_manifest_load(spmc_manifest_attribute_t *manifest,
 	rc = manifest_parse_root(manifest, pm_addr, rc);
 
 exit_unmap:
+#if !TRANSFER_LIST
 	unmap_ret = mmap_remove_dynamic_region(pm_base_align, PAGE_SIZE);
 	if (unmap_ret != 0) {
 		ERROR("Error while unmapping SPM Core manifest (%d).\n",
@@ -189,6 +196,7 @@ exit_unmap:
 			rc = unmap_ret;
 		}
 	}
+#endif /* !TRANSFER_LIST */
 
 	return rc;
 }

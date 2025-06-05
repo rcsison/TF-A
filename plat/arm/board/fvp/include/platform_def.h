@@ -112,11 +112,10 @@
 #define PLAT_ARM_TB_FW_CONFIG_SIZE		U(0x1200)
 #endif /* COT_DESC_IN_DTB */
 
-#if SPMC_AT_EL3
-
 /* Define maximum size of sp manifest file. */
-#define PLAT_ARM_SPMC_SP_MANIFEST_SIZE	U(0x1000)
+#define PLAT_ARM_SPMC_SP_MANIFEST_SIZE		U(0x1000)
 
+#if SPMC_AT_EL3
 /*
  * Number of Secure Partitions supported.
  * SPMC at EL3, uses this count to configure the maximum number of supported
@@ -137,12 +136,6 @@
  * logical partitions.
  */
 #define MAX_EL3_LP_DESCS_COUNT		1
-
-#else /* !SPMC_AT_EL3 */
-
-/* Define maximum size of sp manifest file. */
-#define PLAT_ARM_SPMC_SP_MANIFEST_SIZE	U(0x0)
-
 #endif /* SPMC_AT_EL3 */
 
 /*
