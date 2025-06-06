@@ -41,6 +41,24 @@ define default_ones
 	$(foreach var,$1,$(eval $(call default_one,$(var))))
 endef
 
+# Convenience function for adding boot loader specific build definitions
+# i.e. define for a BL, $(eval $(call add_bl_cppflag_macro,$(1)))
+# i.e. evaluate for a BL build definition, $(eval $(call add_bl$(1)_cppflag,$(1),$(def)))
+# Will evaluate to BL$(1)_CPPFLAGS += -DFOO if $(FOO) is empty; -DFOO=$(FOO) otherwise
+define add_bl_cppflag_macro
+$(eval define add_bl$(1)_cppflag
+	BL$(1)_CPPFLAGS += $(if $(strip $$($$2)),-D$$2=$$($$2),-D$$2)
+endef)
+endef
+
+# Convenience function for adding a list of boot loader specific build definitions
+# Call add_bl_cppflag_macro for each build definition in the list passed
+# i.e. for BL1, $(eval $(call add_bl_cppflags,1,$(BL1_CPPFLAGS_LIST)))
+define add_bl_cppflags
+	$(eval $(call add_bl_cppflag_macro,$(1)))
+	$(foreach def,$(2),$(eval $(call add_bl$(1)_cppflag,$(1),$(def))))
+endef
+
 # Convenience function for adding build definitions
 # $(eval $(call add_define,FOO)) will have:
 # -DFOO if $(FOO) is empty; -DFOO=$(FOO) otherwise
