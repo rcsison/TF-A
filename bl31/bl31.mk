@@ -198,11 +198,30 @@ else ifneq ($(filter llvm-lld gnu-ld,$($(ARCH)-ld-id)),)
         BL31_LDFLAGS	+=	--sort-section=alignment
 endif
 
+ifneq ($(filter 1,$(DRTM_SUPPORT) $(MEASURED_BOOT)),)
+# Support hash calculation only
+	CRYPTO_SUPPORT := 2
+else ifeq (${PLATFORM_TEST},rse-rotpk)
+	CRYPTO_SUPPORT := 1
+else
+	CRYPTO_SUPPORT := 0
+endif
+
+ifneq ($(filter 1 2 3,$(CRYPTO_SUPPORT)),)
+CRYPTO_LIB := $(BUILD_PLAT)/lib/libmbedtls.a
+endif
+
 # Flag used to indicate if Crash reporting via console should be included
 # in BL31. This defaults to being present in DEBUG builds only
 ifndef CRASH_REPORTING
 CRASH_REPORTING		:=	$(DEBUG)
 endif
+
+# BL31_CPPFLAGS
+$(eval $(call add_bl_cppflags,31, \
+    $(sort \
+        CRYPTO_SUPPORT \
+)))
 
 $(eval $(call assert_booleans,\
     $(sort \
@@ -210,6 +229,12 @@ $(eval $(call assert_booleans,\
 	EL3_EXCEPTION_HANDLING \
 	SDEI_SUPPORT \
 	USE_DSU_DRIVER \
+)))
+
+# Numeric_Flags
+$(eval $(call assert_numerics,\
+    $(sort \
+	CRYPTO_SUPPORT \
 )))
 
 $(eval $(call add_defines,\
