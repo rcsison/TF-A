@@ -106,6 +106,24 @@
       "parentUuid": "027dfd56_69044e8e",
       "revId": "37553aab96bac796e7ed2e7dcdfe1671363a1ef6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0a8aad_22612e84",
+        "filename": "contrib/mbedtls",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-06T08:54:26Z",
+      "side": 1,
+      "message": "Actually, this patch removes the mbedTLS version information from the documentation, so to be clear, my suggestion is to retain it for the developer’s benefit.\nAlso, it might be a good idea to bump the version to v3.6.3.1, as it includes the fix for the cloning bug that Olivier mentioned above.",
+      "parentUuid": "e5f16302_9ad9e4ac",
+      "revId": "37553aab96bac796e7ed2e7dcdfe1671363a1ef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
