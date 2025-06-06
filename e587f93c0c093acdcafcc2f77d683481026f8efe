@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1818fc57_5d071f61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-06T08:57:56Z",
+      "side": 1,
+      "message": "\u003e Do you want an error despite this?\n\nI believe this is preferable as I\u0027m quite confident sooner or later folks will start trying to build with those dispatchers for GICv5. Based on the spec reference you provided, can we then break the build with SPMD and RMMD when ENABLE_FEAT_GCIE\u003d1?\n\n\u003e As for rmmd, there is no exception handling requirement and as such it builds just fine. \n\nRMMD+RMM certainly assume SCR_EL3.FIQ\u003d0 in the current state of things. IMO, ENABLE_FEAT_GCIE is not compatible with RMM neither until it has adopted the GICv5 programming model, we can relax the build when this development starts (which may be actually quite far from now).\n\nThe scope of those changes is really about supporting the normal world, anything beyond that shall be gated imo.",
+      "parentUuid": "a32c4c0e_5a00a7b2",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5ff32578_35e09a52",
@@ -278,6 +302,30 @@
       "side": 1,
       "message": "ideally, yes. But the name isn\u0027t too bad (it is a secure interrupt after all) and to change it I\u0027d have to change every use of it (around 40). The alternative is to have two macros depending on gic version, but that\u0027s even worse as then common code now has to check the gic version.\n\nI think the best thing to do would be to leave a comment along the lines of \"On more recent GIC revisions, this applies to all of Secure world\" but otherwise leave this alone.",
       "parentUuid": "afb5e030_1a2489a6",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afceba76_748ab152",
+        "filename": "include/bl31/interrupt_mgmt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-06T08:57:56Z",
+      "side": 1,
+      "message": "I admit this is a bit of debt as since GICv3.1 and Secure EL2 introduction Group1S interrupts can actually target S-EL2 and this interrupt type definition should preferably be referred to as SECURE rather than specifying a secure exception level in the macro definition. We can address that separately.",
+      "parentUuid": "418d3606_3f4270fb",
       "range": {
         "startLine": 16,
         "startChar": 18,
