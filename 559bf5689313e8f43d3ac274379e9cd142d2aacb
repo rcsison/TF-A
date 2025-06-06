@@ -16,6 +16,24 @@
       "message": "First word in subject line must be lower case: support IO96B ECC Error Injection via SMC call",
       "revId": "559bf5689313e8f43d3ac274379e9cd142d2aacb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78be158_529b5b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-06-06T05:30:17Z",
+      "side": 1,
+      "message": "Updated with lower case.",
+      "parentUuid": "0c63278d_1d3e2fe0",
+      "revId": "559bf5689313e8f43d3ac274379e9cd142d2aacb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
