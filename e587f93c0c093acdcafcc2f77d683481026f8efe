@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07c8a18_a054f845",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-06T09:14:38Z",
+      "side": 1,
+      "message": "Yes, I think when GICv5 is specified, TF-A should prevent building RMMD and SPMD as a safeguard till there is a solution is implemented to do this properly.",
+      "parentUuid": "1818fc57_5d071f61",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5ff32578_35e09a52",
