@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596b1a28_0576be42",
+        "filename": "plat/mediatek/drivers/pmic/mt6359p/mt6359p_psc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-06T11:26:23Z",
+      "side": 1,
+      "message": "sort",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "ea989bc03dee59d74e82a7722f7e3f3d512b0301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288543e5_cfd21f7b",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_lowpower_init.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-06T11:26:23Z",
+      "side": 1,
+      "message": "sort",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "ea989bc03dee59d74e82a7722f7e3f3d512b0301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e91cb7_7f8936e3",
+        "filename": "plat/mediatek/drivers/pmic/mt8189/pmic_shutdown_cfg.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-06T11:26:23Z",
+      "side": 1,
+      "message": "check other files and sort",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "ea989bc03dee59d74e82a7722f7e3f3d512b0301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
