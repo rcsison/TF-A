@@ -366,6 +366,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e0e2a5_86342505",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T17:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f4cf031_de88d41f",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "b39b81ebcc7a3ada9bc57da17d52296248ccc92e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6a4b56_5319bd9a",
