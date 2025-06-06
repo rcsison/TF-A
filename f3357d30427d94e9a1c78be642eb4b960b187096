@@ -117,6 +117,30 @@
       },
       "revId": "f3357d30427d94e9a1c78be642eb4b960b187096",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192a1e38_9b5020e6",
+        "filename": "plat/arm/common/arm_transfer_list.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T15:07:05Z",
+      "side": 1,
+      "message": "But see the:  /docs/components/secure-partition-manager.rst\n\nSPMC boot                                                                       \n---------                                                                       \n                                                                                \nWhen SPMC resides at a lower EL i.e., S-EL1 or S-EL2, it is loaded by BL2 as the\nBL32 image. The SPMC manifest is loaded by BL2 as the ``TOS_FW_CONFIG`` image `[7]`_.\n                                                                                \nBL2 passes the SPMC manifest address to BL31 through a register. At boot time,  \nthe SPMD in BL31 runs from the primary core, initializes the core contexts and  \nlaunches the SPMC (BL32) passing the following information through registers:   \n                                                                                 \n- X0 holds the ``TOS_FW_CONFIG`` physical address (or SPMC manifest blob).      \n- X1 holds the ``HW_CONFIG`` physical address.                                  \n- X4 holds the currently running core linear id.     \n\nIOW, it\u0027s already preserved the x0 untill it passes to bl31.\nThat\u0027s why when SPMC_AT_EL3 doesn\u0027t use TRANSFER_LIST, x0 is preserved for BL32\u0027s DT.",
+      "parentUuid": "7c2c5203_e2136a0e",
+      "range": {
+        "startLine": 108,
+        "startChar": 41,
+        "endLine": 112,
+        "endChar": 59
+      },
+      "revId": "f3357d30427d94e9a1c78be642eb4b960b187096",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
