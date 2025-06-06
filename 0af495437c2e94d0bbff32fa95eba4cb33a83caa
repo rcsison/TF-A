@@ -24,6 +24,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61db2e8_29ebe48a",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074ceccd_016cb92b",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe32eca_83e90872",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074ceccd_016cb92b",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cd85bb3_3172bfe4",
@@ -37,6 +85,54 @@
       "writtenOn": "2025-06-04T17:36:39Z",
       "side": 1,
       "message": "nit: can remove this extra tab? also in line 47",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bd4b5f_97b65be9",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd85bb3_3172bfe4",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f36c22_81a9d4b0",
+        "filename": "include/lib/cpus/aarch64/dsu_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd85bb3_3172bfe4",
       "range": {
         "startLine": 48,
         "startChar": 32,
@@ -70,6 +166,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec541c16_083db0fe",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d33386_c47ec4b1",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 27
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad280d9_e171107b",
@@ -93,6 +213,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30218287_9696c975",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad280d9_e171107b",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 2
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d80aa9df_86dd5fa9",
@@ -106,6 +250,30 @@
       "writtenOn": "2025-06-04T17:35:15Z",
       "side": 1,
       "message": "we could do an dummy implementation as well? i mean to avoid binding with #if macro here we could have a dummy inline nop function in header file when dsu driver is not defined?",
+      "range": {
+        "startLine": 533,
+        "startChar": 1,
+        "endLine": 533,
+        "endChar": 40
+      },
+      "revId": "0af495437c2e94d0bbff32fa95eba4cb33a83caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5774464_6f968d9d",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d80aa9df_86dd5fa9",
       "range": {
         "startLine": 533,
         "startChar": 1,

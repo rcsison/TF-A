@@ -176,6 +176,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a948f2_3bf02dae",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c38362a5_54b30cc0",
+      "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d93b25a8_99c7bf54",
@@ -189,6 +207,24 @@
       "writtenOn": "2025-05-21T08:50:18Z",
       "side": 1,
       "message": "if the DSU driver is meant to be arm specific, then it\u0027s make rules should also be. But what\u0027s stopping it from being platform-agnostic? All that\u0027s needed is to put this call in bl31_main.c and include dsu.c in bl31.mk",
+      "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3719bf7d_0e0a382d",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-06T15:55:37Z",
+      "side": 1,
+      "message": "DSU driver is not arm specific but keeping it within bl31_platform_setup allows some flexibility in how it\u0027s configured and platforms can decide if they want to configure rather than doing it for them. \nThe make rules are at a spot where it\u0027s common to all platforms not just arm platforms.",
+      "parentUuid": "d93b25a8_99c7bf54",
       "revId": "88e84c791141d3ddc7313ad8f2e87df301f7663e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
