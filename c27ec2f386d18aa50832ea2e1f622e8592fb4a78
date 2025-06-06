@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cd57ff_572baa25",
+        "filename": "plat/arm/board/juno/include/platform_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T16:28:45Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll separate this modification.",
+      "parentUuid": "c73bafc1_e6b28c46",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 79
+      },
+      "revId": "c27ec2f386d18aa50832ea2e1f622e8592fb4a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898e9882_0c25274c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-04T08:45:43Z",
       "side": 1,
       "message": "This should be uint8_t*  right as per the definition of ``transfer_list_event_log_finish`` return.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "c27ec2f386d18aa50832ea2e1f622e8592fb4a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b5754d_734b5176",
+        "filename": "plat/arm/board/juno/juno_bl1_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T16:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "898e9882_0c25274c",
       "range": {
         "startLine": 57,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd20f99_0e355f71",
+        "filename": "plat/arm/board/juno/juno_bl1_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T16:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1506108e_f41d7034",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "c27ec2f386d18aa50832ea2e1f622e8592fb4a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0efa38f0_0af0a242",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-06-04T08:45:43Z",
       "side": 1,
       "message": "I don\u0027t think we are loading RMM image for Juno platform. Why this entry is needed then?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "c27ec2f386d18aa50832ea2e1f622e8592fb4a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2604a905_33ba2fd5",
+        "filename": "plat/arm/board/juno/juno_bl2_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T16:28:45Z",
+      "side": 1,
+      "message": "It\u0027s my bad while I copied :\\ Sorry!",
+      "parentUuid": "0efa38f0_0af0a242",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5318b27e_08227e7f",
+        "filename": "plat/arm/board/juno/juno_bl2_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T16:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba43200_354bf745",
+      "revId": "c27ec2f386d18aa50832ea2e1f622e8592fb4a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "200bf7a6_9eebbe1d",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-06-04T08:45:43Z",
       "side": 1,
       "message": "it looks like duplicate of https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/plat/arm/board/juno/juno_security.c#179 \n\nThough I know you need to use this for Measured Boot purpose and hence guarded under CRYPTO_SUPPORT. Either you need to keep this and remove one from juno_security.c file.\nAlso, it will be good if you put this as a separate change.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "c27ec2f386d18aa50832ea2e1f622e8592fb4a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3fa933_f6e85ea6",
+        "filename": "plat/arm/board/juno/juno_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T16:28:45Z",
+      "side": 1,
+      "message": "Thanks for detail explaination. I\u0027ll separate patch and remove from juno_security.c",
+      "parentUuid": "200bf7a6_9eebbe1d",
       "range": {
         "startLine": 170,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de54c1da_baf13252",
+        "filename": "plat/arm/board/juno/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T16:28:45Z",
+      "side": 1,
+      "message": "Ah. This is my faul. I\u0027ve done this before the event log driver.\nI\u0027ll remove this. Thanks",
+      "parentUuid": "6b5890c2_0025ec76",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 27
+      },
+      "revId": "c27ec2f386d18aa50832ea2e1f622e8592fb4a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45eb0cf2_f96085f1",
@@ -169,6 +331,30 @@
       "writtenOn": "2025-06-04T08:45:43Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "c27ec2f386d18aa50832ea2e1f622e8592fb4a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3255ca_5187531a",
+        "filename": "plat/arm/board/juno/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-06T16:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45eb0cf2_f96085f1",
       "range": {
         "startLine": 136,
         "startChar": 4,
