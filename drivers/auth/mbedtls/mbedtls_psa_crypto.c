@@ -90,6 +90,8 @@ psa_status_t mbedtls_psa_external_get_random(
 /*
  * Initialize the library and export the descriptor
  */
+#if CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_ONLY || \
+CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
 static void init(void)
 {
 	/* Initialize mbed TLS */
@@ -106,8 +108,6 @@ static void init(void)
 	INFO("PSA crypto initialized successfully!\n");
 }
 
-#if CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_ONLY || \
-CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
 /* Destroy all psa key ids created in a loop */
 static void destroy_key_ids(void)
 {
@@ -414,22 +414,19 @@ static int verify_hash(void *data_ptr, unsigned int data_len,
 
 	return CRYPTO_SUCCESS;
 }
-#endif /*
-	* CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_ONLY || \
-	* CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
-	*/
 
 /*
  * Finish crypto usage by destroying the psa_key_ids
  */
 static void finish(void)
 {
-#if CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_ONLY || \
-CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
 	/* Destroy the psa_key_ids */
 	destroy_key_ids();
-#endif
 }
+#endif /*
+       * CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_ONLY || \
+       * CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
+       */
 
 #if CRYPTO_SUPPORT == CRYPTO_HASH_CALC_ONLY || \
 CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC
@@ -604,5 +601,5 @@ REGISTER_CRYPTO_LIB(LIB_NAME, init, verify_signature, verify_hash, NULL,
 		    NULL, NULL, finish);
 #endif
 #elif CRYPTO_SUPPORT == CRYPTO_HASH_CALC_ONLY
-REGISTER_CRYPTO_LIB(LIB_NAME, init, NULL, NULL, calc_hash, NULL, NULL, finish);
+REGISTER_CRYPTO_LIB(LIB_NAME, NULL, NULL, NULL, calc_hash, NULL, NULL, NULL);
 #endif /* CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC */
