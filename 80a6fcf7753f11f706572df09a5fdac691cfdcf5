@@ -22,6 +22,30 @@
       },
       "revId": "80a6fcf7753f11f706572df09a5fdac691cfdcf5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919774a5_2ef97948",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-06-06T05:30:26Z",
+      "side": 1,
+      "message": "Updated to lower case.",
+      "parentUuid": "86c7e3c8_f4adde35",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "80a6fcf7753f11f706572df09a5fdac691cfdcf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
