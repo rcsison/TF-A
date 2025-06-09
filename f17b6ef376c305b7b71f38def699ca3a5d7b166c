@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9676af39_51f5a8cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-09T14:58:47Z",
+      "side": 1,
+      "message": "Ready for review, requires https://review.trustedfirmware.org/c/ci/tf-a-job-configs/+/38406 for testing.",
+      "revId": "f17b6ef376c305b7b71f38def699ca3a5d7b166c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
