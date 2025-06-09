@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b3fc5862_c84a5685",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-06-09T22:03:51Z",
+      "side": 1,
+      "message": "Taken care in a separate patch at the top inside fvp platform.mk so that it can be reverted once the restrictions are taken care of.",
+      "parentUuid": "c07c8a18_a054f845",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ff32578_35e09a52",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -350,6 +374,30 @@
       "side": 1,
       "message": "I admit this is a bit of debt as since GICv3.1 and Secure EL2 introduction Group1S interrupts can actually target S-EL2 and this interrupt type definition should preferably be referred to as SECURE rather than specifying a secure exception level in the macro definition. We can address that separately.",
       "parentUuid": "418d3606_3f4270fb",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cae6f08_61ba4d70",
+        "filename": "include/bl31/interrupt_mgmt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-06-09T22:03:51Z",
+      "side": 1,
+      "message": "Re-written the function inline with gicv3 function with limitations mentioned by you as a TODO",
+      "parentUuid": "afceba76_748ab152",
       "range": {
         "startLine": 16,
         "startChar": 18,
