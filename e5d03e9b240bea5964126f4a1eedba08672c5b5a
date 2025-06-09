@@ -22,6 +22,30 @@
       },
       "revId": "e5d03e9b240bea5964126f4a1eedba08672c5b5a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0b3879_e71cc447",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-06-09T22:05:05Z",
+      "side": 1,
+      "message": "Re-written the function inline with gicv3 function with limitations mentioned by you as a TODO",
+      "parentUuid": "bbc592fd_5b77cb83",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "e5d03e9b240bea5964126f4a1eedba08672c5b5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

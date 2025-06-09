@@ -406,6 +406,30 @@
       },
       "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933927dc_437738d1",
+        "filename": "include/bl31/interrupt_mgmt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-06-09T22:05:05Z",
+      "side": 1,
+      "message": "Ignore the comment, it was meant for the other one.",
+      "parentUuid": "7cae6f08_61ba4d70",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "e587f93c0c093acdcafcc2f77d683481026f8efe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
