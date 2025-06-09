@@ -51,6 +51,24 @@
       "parentUuid": "5e7931b9_88cf1387",
       "revId": "614b84ead42c6fe34657093a1164771846a7c050",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d98c02_15a81d86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-09T14:02:09Z",
+      "side": 1,
+      "message": "Okay I have merged the patches now.",
+      "parentUuid": "b95d0cbf_e7529e5f",
+      "revId": "614b84ead42c6fe34657093a1164771846a7c050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
