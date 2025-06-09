@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04617dc_3c64ecb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-09T11:16:47Z",
+      "side": 1,
+      "message": "Unrelated CI failure, passes on re-build:",
+      "revId": "0d45ba9902ea065dc9c41bc87e051600ec5bb8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c24288f_3928fbe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-09T11:16:47Z",
+      "side": 1,
+      "message": "Unrelated CI failure, passes on re-build.",
+      "revId": "0d45ba9902ea065dc9c41bc87e051600ec5bb8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
