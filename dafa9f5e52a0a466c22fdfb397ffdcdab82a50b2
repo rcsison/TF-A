@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f89bdc_d8510347",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-09T14:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce11592d_187c69b8",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "dafa9f5e52a0a466c22fdfb397ffdcdab82a50b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1af996af_c3ab0137",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-09T02:50:10Z",
       "side": 1,
       "message": "We can keep this variable and set to `0` if `CPU_PM_SPM_CORE_POWERON` is not defined.\n```\n#ifdef CPU_PM_SPM_CORE_POWERON\n#define SPM_VLP_MCUSYS_PWR_CON\t           (SPM_BASE + 0x260)\n#define SPM_VLP_MP0_CPUTOP_PWR_CON\t   (SPM_BASE + 0x264)\n#define SPM_VLP_CPU0_PWR_CON               (SPM_BASE + 0x268)\n#define SPM_VLP_CPU1_PWR_CON               (SPM_BASE + 0x26C)\n#define SPM_VLP_CPU2_PWR_CON               (SPM_BASE + 0x270)\n#define SPM_VLP_CPU3_PWR_CON               (SPM_BASE + 0x274)\n#define SPM_VLP_CPU4_PWR_CON               (SPM_BASE + 0x278)\n#define SPM_VLP_CPU5_PWR_CON               (SPM_BASE + 0x27C)\n#define SPM_VLP_CPU6_PWR_CON               (SPM_BASE + 0x280)\n#define SPM_VLP_CPU7_PWR_CON               (SPM_BASE + 0x284)\n#else\n#define SPM_VLP_MCUSYS_PWR_CON\t           0\n#define SPM_VLP_MP0_CPUTOP_PWR_CON\t   0\n#define SPM_VLP_CPU0_PWR_CON               0\n#define SPM_VLP_CPU1_PWR_CON               0\n#define SPM_VLP_CPU2_PWR_CON               0\n#define SPM_VLP_CPU3_PWR_CON               0\n#define SPM_VLP_CPU4_PWR_CON               0\n#define SPM_VLP_CPU5_PWR_CON               0\n#define SPM_VLP_CPU6_PWR_CON               0\n#define SPM_VLP_CPU7_PWR_CON               0\n#endif\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 6
+      },
+      "revId": "dafa9f5e52a0a466c22fdfb397ffdcdab82a50b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc1c5af_963e6c90",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-09T14:16:10Z",
+      "side": 1,
+      "message": "Does this need to be modified? If CPU_PM_SPM_CORE_POWERON is not defined, the registers won\u0027t be used.",
+      "parentUuid": "1af996af_c3ab0137",
       "range": {
         "startLine": 120,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a1cc6c_5e30dbdf",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_smp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-09T14:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0703112_47335ecd",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "dafa9f5e52a0a466c22fdfb397ffdcdab82a50b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ad21ca6_c9ef1725",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-06-09T02:50:10Z",
       "side": 1,
       "message": "0xB16U",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "dafa9f5e52a0a466c22fdfb397ffdcdab82a50b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f6903a_6095f3ea",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_smp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-09T14:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ad21ca6_c9ef1725",
       "range": {
         "startLine": 17,
         "startChar": 23,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a67a45b_f88d68d2",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_smp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-09T14:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce392c1_d2b883e6",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "dafa9f5e52a0a466c22fdfb397ffdcdab82a50b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b58983c_34774d45",
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e052a4cf_2f89a85b",
+        "filename": "plat/mediatek/lib/pm/armv8_2/pwr_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-09T14:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b58983c_34774d45",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "dafa9f5e52a0a466c22fdfb397ffdcdab82a50b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9824d4be_03783794",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-06-09T02:50:10Z",
       "side": 1,
       "message": "Move to `MTK options`",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "dafa9f5e52a0a466c22fdfb397ffdcdab82a50b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0356bdef_f3980891",
+        "filename": "plat/mediatek/mt8189/plat_config.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-09T14:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9824d4be_03783794",
       "range": {
         "startLine": 40,
         "startChar": 0,
