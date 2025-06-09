@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8fa98d_330065c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-09T10:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11980a23_ec902e44",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "d300336b624e37774bbd69a35101f5d941094f2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0848ffe2_ec0b5d17",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1673205_9ee850d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-09T10:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0848ffe2_ec0b5d17",
+      "range": {
+        "startLine": 12,
+        "startChar": 50,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "d300336b624e37774bbd69a35101f5d941094f2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6fc7e5e_61677d6f",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-09T08:54:55Z",
       "side": 1,
       "message": "typo: where",
+      "range": {
+        "startLine": 411,
+        "startChar": 22,
+        "endLine": 411,
+        "endChar": 27
+      },
+      "revId": "d300336b624e37774bbd69a35101f5d941094f2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "691a4435_083b6b74",
+        "filename": "include/lib/xlat_tables/xlat_tables_v2.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-09T10:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6fc7e5e_61677d6f",
       "range": {
         "startLine": 411,
         "startChar": 22,
