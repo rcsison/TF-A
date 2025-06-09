@@ -91,6 +91,30 @@
       },
       "revId": "d300336b624e37774bbd69a35101f5d941094f2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8ccf0e_94560a40",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-09T09:58:24Z",
+      "side": 1,
+      "message": "I don\u0027t think so. if loops based on i as page_count,\nThen there would be duplicate `xlat_geT_mem_attributes_ctx()` \nfor the same pmd block.\n\nfor a readabliity, calling the 512 more iteration?\nThat\u0027s non-sence.",
+      "parentUuid": "42948f85_1c968765",
+      "range": {
+        "startLine": 1940,
+        "startChar": 41,
+        "endLine": 1940,
+        "endChar": 45
+      },
+      "revId": "d300336b624e37774bbd69a35101f5d941094f2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
