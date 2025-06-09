@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c07563_37fe859e",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-06-09T15:36:43Z",
+      "side": 1,
+      "message": "Do we need to mark this as `__unused` ? for uses were the dsu is disbaled?",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535eaded_807dbfb3",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-06-09T15:36:43Z",
+      "side": 1,
+      "message": "Do we need to mark this as `__unused` ? for uses were the dsu is disabled?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
