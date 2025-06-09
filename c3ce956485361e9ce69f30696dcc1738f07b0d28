@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fbece85_896e240f",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-09T20:16:39Z",
+      "side": 1,
+      "message": "The specific use case is Secure Partition live activation. I plan to introduce a SPMD EL3 LSP that performs this activation and also provides the activator. This LSP needs to know how to interpret the association between component id for SP and the FF-A id in the context of SPMC.\nSo I was wondering if you can create a header file (private to FVP) where we can keep this definitions. This will not influence the generic framework for LFA",
+      "parentUuid": "390f2886_7eae09c7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "c3ce956485361e9ce69f30696dcc1738f07b0d28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8bd9922_48f4ecde",
         "filename": "plat/arm/board/fvp/fvp_lfa.c",
         "patchSetId": 11
