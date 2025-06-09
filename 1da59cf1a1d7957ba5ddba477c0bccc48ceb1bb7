@@ -22,6 +22,30 @@
       },
       "revId": "1da59cf1a1d7957ba5ddba477c0bccc48ceb1bb7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f94e9e_279074af",
+        "filename": "plat/mediatek/drivers/pmic_wrap/mt8189/pmic_wrap_init.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-09T09:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb176a9_23558677",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "1da59cf1a1d7957ba5ddba477c0bccc48ceb1bb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
