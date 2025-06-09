@@ -1,0 +1,11 @@
+Allow-CI+2: Olivier Deprez <olivier.deprez@arm.com>
+Code-Owner-Review+1: Chris Kay <chris.kay@arm.com>
+Maintainer-Review+1: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Verified+1: ci-bot
+Verified+1: TrustedFirmware Code Review <ci@trustedfirmware.org>
+Submitted-by: Manish Pandey <manish.pandey2@arm.com>
+Submitted-at: Mon, 09 Jun 2025 22:05:58 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38360
+Comments-Total: 4
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
