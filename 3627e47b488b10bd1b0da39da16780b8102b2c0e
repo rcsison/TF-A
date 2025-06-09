@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6aefe3d_fa95f902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-09T02:58:01Z",
+      "side": 1,
+      "message": "Please make sure this patch won\u0027t cause MT8188 MCDI malfunciton.",
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b49a692_2c8c1651",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-09T02:58:01Z",
+      "side": 1,
+      "message": "please add comment why the value increased",
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49cb70ea_b608d911",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm_cpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-09T02:58:01Z",
+      "side": 1,
+      "message": "are you sure this is also applied to mt8188 ?",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd40672_7f8f1b16",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm_mbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-09T02:58:01Z",
+      "side": 1,
+      "message": "what depends on this ?",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971c133e_f035b36e",
+        "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-09T02:58:01Z",
+      "side": 1,
+      "message": "this definition is also used by mt8188",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7272b05_9b565caf",
+        "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-09T02:58:01Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 130,
+        "startChar": 19,
+        "endLine": 130,
+        "endChar": 47
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
