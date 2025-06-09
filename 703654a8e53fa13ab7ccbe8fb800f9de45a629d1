@@ -103,6 +103,23 @@
       "parentUuid": "857b0c84_6350b8e1",
       "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7fb73a6_2b27209b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-09T12:17:32Z",
+      "side": 1,
+      "message": "The CI patch is there: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/37777\nCould you add the same topic on both patches?",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
