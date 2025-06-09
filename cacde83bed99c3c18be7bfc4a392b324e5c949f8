@@ -33,6 +33,23 @@
       "message": "Looks good.",
       "revId": "cacde83bed99c3c18be7bfc4a392b324e5c949f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359b389d_553b974e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-09T12:22:34Z",
+      "side": 1,
+      "message": "Apply Verified+1 from top patch.\nI\u0027ll also remove Madhukar\u0027s vote, as he just put -1 to avoid merging the patch before v2.13 tag.",
+      "revId": "cacde83bed99c3c18be7bfc4a392b324e5c949f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
