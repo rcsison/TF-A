@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531ac4e8_9a2f21ab",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-10T14:38:53Z",
+      "side": 1,
+      "message": "are you sure it can also work for mt8188 ? Why can\u0027t previous statement use for mt8189 ?",
+      "range": {
+        "startLine": 414,
+        "startChar": 5,
+        "endLine": 414,
+        "endChar": 37
+      },
+      "revId": "15b5fda52c2912ac25ebee955d54f8cf5c35cf7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147246f6_4dfc2c12",
+        "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-10T14:38:53Z",
+      "side": 1,
+      "message": "Is it defined somewhere ?",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "15b5fda52c2912ac25ebee955d54f8cf5c35cf7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
