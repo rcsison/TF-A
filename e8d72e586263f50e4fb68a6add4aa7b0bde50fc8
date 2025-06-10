@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac9504a_3bdac947",
+        "filename": "services/std_svc/sdei/sdei_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-10T19:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d387bb3f_215197d5",
+      "range": {
+        "startLine": 68,
+        "startChar": 25,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "e8d72e586263f50e4fb68a6add4aa7b0bde50fc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9eaee6_550f3ebe",
@@ -81,6 +105,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1bb935_929707d5",
+        "filename": "services/std_svc/sdei/sdei_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-10T19:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9eaee6_550f3ebe",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "e8d72e586263f50e4fb68a6add4aa7b0bde50fc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76db8b3d_583b0bb1",
@@ -94,6 +142,30 @@
       "writtenOn": "2025-06-10T15:40:55Z",
       "side": 1,
       "message": "when `plat_core_pos_by_mpidr` is invalid returning `\u0026cpu_priv_base[0]` is wrong ?",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "e8d72e586263f50e4fb68a6add4aa7b0bde50fc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e325df75_544f3ae8",
+        "filename": "services/std_svc/sdei/sdei_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-10T19:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76db8b3d_583b0bb1",
       "range": {
         "startLine": 88,
         "startChar": 9,
