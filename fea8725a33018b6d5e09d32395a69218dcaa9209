@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18d4d82_9d55cb6f",
+        "filename": "plat/mediatek/drivers/pmic_wrap/mt8189/pmic_wrap_init.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-10T08:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531aff70_be0fa81e",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "fea8725a33018b6d5e09d32395a69218dcaa9209",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90133ff7_24e44017",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-10T06:13:24Z",
       "side": 1,
       "message": "Previous register offset is defined as `\u0026mtk_pwrap-\u003ewacs0_sta + 0x40 * swinf_no`. The offset is 64(0x40) bytes for next `sta`. But there are only 44 bytes between `sta`s in this struct. Are you sure this struct is correct ?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "fea8725a33018b6d5e09d32395a69218dcaa9209",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06faf9b_2132cef5",
+        "filename": "plat/mediatek/drivers/pmic_wrap/mt8189/pmic_wrap_init.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-10T08:12:52Z",
+      "side": 1,
+      "message": "Sorry, I misread the register address.,already fix, four pmif channels have been verified",
+      "parentUuid": "90133ff7_24e44017",
       "range": {
         "startLine": 20,
         "startChar": 0,
