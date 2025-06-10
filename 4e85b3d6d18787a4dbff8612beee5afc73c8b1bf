@@ -16,6 +16,23 @@
       "message": "Static check include order failure:\n\n421d70aad::plat/intel/soc/common/lib/utils/alignment_utils.c:\nInclude ordering warning, order should probably be:\n\t#include \u003carch_helpers.h\u003e\n\t#include \u003ccommon/debug.h\u003e\n\t#include \u003clib/mmio.h\u003e\n\n\t#include \"alignment_utils.h\"\n\t#include \"socfpga_mailbox.h\"\n\n421d70aad::plat/intel/soc/common/sip/socfpga_sip_fcs.c:\nInclude ordering warning, order should probably be:\n\t#include \"../lib/utils/alignment_utils.h\"\n\t#include \"socfpga_sip_svc.h\"",
       "revId": "4e85b3d6d18787a4dbff8612beee5afc73c8b1bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65ecebd_701e2c26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-10T15:21:07Z",
+      "side": 1,
+      "message": "Include order fail:\n\n421d70aad::plat/intel/soc/common/lib/utils/alignment_utils.c:\nInclude ordering warning, order should probably be:\n\t#include \u003carch_helpers.h\u003e\n\t#include \u003ccommon/debug.h\u003e\n\t#include \u003clib/mmio.h\u003e\n\n\t#include \"alignment_utils.h\"\n\t#include \"socfpga_mailbox.h\"\n\n421d70aad::plat/intel/soc/common/sip/socfpga_sip_fcs.c:\nInclude ordering warning, order should probably be:\n\t#include \"../lib/utils/alignment_utils.h\"\n\t#include \"socfpga_sip_svc.h\"\n\t\nCoverity include;\n\nplat/intel/soc/common/lib/utils/alignment_utils.c",
+      "revId": "4e85b3d6d18787a4dbff8612beee5afc73c8b1bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
