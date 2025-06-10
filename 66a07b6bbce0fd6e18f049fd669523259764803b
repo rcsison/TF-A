@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba28dcd_67324927",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-10T06:07:45Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "66a07b6bbce0fd6e18f049fd669523259764803b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508fbde5_29c08967",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-10T06:07:45Z",
+      "side": 1,
+      "message": "move to next line",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "66a07b6bbce0fd6e18f049fd669523259764803b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42daf30b_0d2e5fa7",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-10T06:07:45Z",
+      "side": 1,
+      "message": "capital `B`",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 20
+      },
+      "revId": "66a07b6bbce0fd6e18f049fd669523259764803b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66d41c7_4b320f3a",
+        "filename": "plat/mediatek/mt8189/include/platform_def.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-10T06:07:45Z",
+      "side": 1,
+      "message": "remove the space",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 1
+      },
+      "revId": "66a07b6bbce0fd6e18f049fd669523259764803b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f30a4e_7ce3dd60",
+        "filename": "plat/mediatek/mt8189/plat_config.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-10T06:07:45Z",
+      "side": 1,
+      "message": "Move to `MTK options` section",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "66a07b6bbce0fd6e18f049fd669523259764803b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
