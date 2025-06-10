@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba8fbd75_9441c2ad",
+        "filename": "plat/imx/imx9/common/imx9_psci_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-06-10T10:35:25Z",
+      "side": 1,
+      "message": "Hi Baoyan,\n\nAfter I remove line 279~281, I found that when I paste long cmd string in linux uart console, some of the characters are lost. for example: if I want to paste `echo N | sudo tee /sys/module/printk/parameters/console_suspend`, but the console will shown wrong string `root@imx943evk:~# echo 8 \u003e /proc/`.  our platform has cpuidle enabled, the cpu core \u0026 cluster will be power down in idle state. Any suggestion why the changes have such strange system behavior? more likely the some uart interrupts events are lost or cpu can\u0027t not response irq timely.",
+      "parentUuid": "57c08ae1_7096a3c5",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 2
+      },
+      "revId": "4ac740385bcea73b23d37053debf94dbdff7695e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a20019ff_e7f3970f",
         "filename": "plat/imx/imx9/common/scmi/scmi_client.c",
         "patchSetId": 1
