@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acf24fc_1598252b",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-10T08:27:00Z",
+      "side": 1,
+      "message": "During the development phase, when the MCDI functionality is not yet fully refined, entering idle state too early can cause the platform to hang. The timing should be extended a bit, giving me an opportunity to input commands to disable MCDI.",
+      "parentUuid": "5b49a692_2c8c1651",
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49cb70ea_b608d911",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-06-09T02:58:01Z",
       "side": 1,
       "message": "are you sure this is also applied to mt8188 ?",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb20e945_e73b08da",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm_cpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-10T08:27:00Z",
+      "side": 1,
+      "message": "No, it\u0027s only used for 8189. Regarding the related code, I will revise it.",
+      "parentUuid": "49cb70ea_b608d911",
       "range": {
         "startLine": 250,
         "startChar": 1,
@@ -81,6 +123,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3ac036_42a15161",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm_mbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-10T08:27:00Z",
+      "side": 1,
+      "message": "CPU_EB_TCM_BASE 、CPU_EB_MBOX3_OFFSET",
+      "parentUuid": "ebd40672_7f8f1b16",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "971c133e_f035b36e",
@@ -104,6 +170,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a857e22_e996fe9c",
+        "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-10T08:27:00Z",
+      "side": 1,
+      "message": "It definitely needs to be changed for 8189. I\u0027m not very familiar with 8188, so I\u0027ll add a config to separate it.",
+      "parentUuid": "971c133e_f035b36e",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7272b05_9b565caf",
@@ -117,6 +207,30 @@
       "writtenOn": "2025-06-09T02:58:01Z",
       "side": 1,
       "message": "tab",
+      "range": {
+        "startLine": 130,
+        "startChar": 19,
+        "endLine": 130,
+        "endChar": 47
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060c6e4b_0723e954",
+        "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-10T08:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7272b05_9b565caf",
       "range": {
         "startLine": 130,
         "startChar": 19,
