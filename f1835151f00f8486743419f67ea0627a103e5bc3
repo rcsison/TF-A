@@ -16,6 +16,23 @@
       "message": "Tested the patch version 6 and can make the following observations.\nOn my RK3566 based device with the most recent mainline U-Boot and mainline Linux Kernel (6.15-rc5) the device appears to boot and operate normally. Resume from suspend appears to take a bit longer, but otherwise works for me normally. So as-is works fine.\n\nHowever, note that when I attempt to use the cpu-idle-states that are present in the BSP device tree the device fails to boot (it usually freezes up when probing the mmc drivers). I don\u0027t know if you have any insight, but I would like to get cpu-idle-states working. It drops my idle power consumption by about 20% in my limited testing when used in conjunction with the Rockchip provided Arm Trusted Firmware. This isn\u0027t a show-stopper, but something that would be nice to resolve eventually.",
       "revId": "f1835151f00f8486743419f67ea0627a103e5bc3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5d212c_b23e45a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-10T19:11:36Z",
+      "side": 1,
+      "message": "Files need to be added for coverity scan:\n\nplat/rockchip/rk3568/drivers/otp/otp.c\nplat/rockchip/rk3568/drivers/scmi/rk3568_clk.c",
+      "revId": "f1835151f00f8486743419f67ea0627a103e5bc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
