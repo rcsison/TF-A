@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b23ad9d_3652379a",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-10T08:09:17Z",
+      "side": 1,
+      "message": "Adding const requires modifying the regs in struct pmif to also be const, otherwise a build error will occur. struct pmif is common code, and 8196 has not been modified this way. Should const be added to other SOCs as well?",
+      "parentUuid": "7ba28dcd_67324927",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "66a07b6bbce0fd6e18f049fd669523259764803b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "508fbde5_29c08967",
         "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-10T06:07:45Z",
       "side": 1,
       "message": "move to next line",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "66a07b6bbce0fd6e18f049fd669523259764803b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf25ac3_b7a2792b",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-10T08:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "508fbde5_29c08967",
       "range": {
         "startLine": 102,
         "startChar": 4,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-10T06:07:45Z",
       "side": 1,
       "message": "capital `B`",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 20
+      },
+      "revId": "66a07b6bbce0fd6e18f049fd669523259764803b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fe8239_3e8c85e7",
+        "filename": "plat/mediatek/drivers/spmi/mt8189/platform_pmif_spmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001660
+      },
+      "writtenOn": "2025-06-10T08:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42daf30b_0d2e5fa7",
       "range": {
         "startLine": 128,
         "startChar": 19,
