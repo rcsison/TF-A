@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2529d239_171cea63",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T09:05:43Z",
+      "side": 1,
+      "message": "since this goes through a complicated jumble of #defines, its value should live in dsu_driver_data_t and this bit of code should just fetch it from there. Otherwise, this is inconsistent.",
+      "range": {
+        "startLine": 146,
+        "startChar": 14,
+        "endLine": 146,
+        "endChar": 33
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3c07563_37fe859e",
         "filename": "include/drivers/arm/dsu.h",
         "patchSetId": 8
@@ -19,6 +42,53 @@
         "startChar": 21,
         "endLine": 27,
         "endChar": 22
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b61b47f_435318f0",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T09:05:43Z",
+      "side": 1,
+      "message": "it\u0027s a struct declaration, why would that be necessary? Defintion is elsewhere",
+      "parentUuid": "f3c07563_37fe859e",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b93236_61a4f407",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T09:05:43Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 31
       },
       "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -43,6 +113,69 @@
         "endLine": 34,
         "endChar": 19
       },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ff22e3_d83d7413",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T09:05:43Z",
+      "side": 1,
+      "message": "similar to the GIC driver, this should have a call in `bl31_main()`.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc634f5f_a9db60bb",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T09:05:43Z",
+      "side": 1,
+      "message": "nit: this sentence is true for every single flag, it\u0027s why we have flags. So please drop it",
+      "range": {
+        "startLine": 444,
+        "startChar": 37,
+        "endLine": 445,
+        "endChar": 27
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becaa95b_989ccbe4",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T09:05:43Z",
+      "side": 1,
+      "message": "should not be in this patch",
       "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
