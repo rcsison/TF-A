@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69db0dc9_7bdfeba6",
+        "filename": "drivers/arm/gic/v3/gicv3_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T12:45:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. gicv3_rdistif_probe() has an assert that this be 0. This file requires USE_GIC_DRIVER and when that is set the function will be called. How are you using this that it\u0027s a problem?",
+      "revId": "37904644bad5a1532d909f903660b1be52020876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
