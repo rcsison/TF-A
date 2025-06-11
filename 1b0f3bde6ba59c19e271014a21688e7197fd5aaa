@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7d8fd2_5502882d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2025-06-11T17:55:44Z",
+      "side": 1,
+      "message": "The CI failure (TFTF build failure?) seems unrelated to my change, could someone please double check that and confirm?",
+      "revId": "1b0f3bde6ba59c19e271014a21688e7197fd5aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
