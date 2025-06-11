@@ -16,6 +16,23 @@
       "message": "Looks good. Temporarily applying MR-1 vote to make sure we dont accidentally merge patches in code freeze.",
       "revId": "25b410bbe7c873673bed072d2b1fceb8d27cf429",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdaeb9b_e259622e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-11T07:50:31Z",
+      "side": 1,
+      "message": "@Pankaj, @Jiafei, if the patch is OK for you could you add a Code-Owner-Review+1 vote?",
+      "revId": "25b410bbe7c873673bed072d2b1fceb8d27cf429",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
