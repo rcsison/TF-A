@@ -69,6 +69,30 @@
       },
       "revId": "cd291fc3a07bf17731bce2be715e66a0d63c2175",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118391ca_01a0f474",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-06-11T08:48:14Z",
+      "side": 1,
+      "message": "Hi Boyan,\nBoth uint64_t and u_register_t are of unsigned long and context_mgmt is specifically for arch aarch64.",
+      "parentUuid": "523c453c_f0cd5b6b",
+      "range": {
+        "startLine": 626,
+        "startChar": 1,
+        "endLine": 626,
+        "endChar": 9
+      },
+      "revId": "cd291fc3a07bf17731bce2be715e66a0d63c2175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
