@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4ae83c8_6d3b2856",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2025-06-11T09:59:45Z",
+      "side": 1,
+      "message": "Hmm, this feature is already enabled for on some contexts and not on others. This patch only focuses on RME world, so I think \"rme\" on the scope goes more to the point.",
+      "parentUuid": "b347ba38_8c4a99f7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "24c3915938451d65d1c3650c7ff61422748de91d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f6997a5_f4098e09",
         "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-10T18:19:07Z",
       "side": 1,
       "message": "nit: newline here?",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 20
+      },
+      "revId": "24c3915938451d65d1c3650c7ff61422748de91d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61527eaf_365ddee1",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2025-06-11T09:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6997a5_f4098e09",
       "range": {
         "startLine": 195,
         "startChar": 5,
