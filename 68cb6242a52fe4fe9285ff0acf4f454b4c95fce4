@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea9bf93_588477e6",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-11T17:16:44Z",
+      "side": 1,
+      "message": "Is there really an intent to assign the EL3 physical timer to NS domain?",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "68cb6242a52fe4fe9285ff0acf4f454b4c95fce4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
