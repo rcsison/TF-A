@@ -34,6 +34,24 @@
       "parentUuid": "af0f173e_9ae6c624",
       "revId": "c9e02320fe33dfcb8182b13efb0812d97bb7035d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d795596_508cdca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T08:29:32Z",
+      "side": 1,
+      "message": "\u003e I thought that SCR_EL3 and other register bits are sticky\n\nthat is somewhat correct but not entirely. At reset we do indeed only write to SCR_EL3 once and expect to not change it. But each security state has their own (different) value of the register that will be written on eret and overwritten back on exception entry. Since the values never change, we never save SCR_EL3 after setting it up for the first time in context_mgmt.c.\n\n\u003e Once set at reset in the errata workaround, will remain set through out boot cycle\n\nto put this in practice, we will write a value for SCR_EL3 from `el3_arch_init_common` soon after reset and the cpu drivers can update that. But as soon we get to `el3_exit` we will restore the value we hold for the target world (that we set up in context_mgmt.c), overwriting any work done by the cpu driver and the cpu driver will never run again.\n\n\u003e how ENABLE_SPE_FOR_NS and ENABLE_FEAT_MPAM can help here to avoid this errata\n\nThe stated workaround is to set SCR_EL3.API \u003d 1, SCR_EL3.APK \u003d 1, MPAM3_EL3.TRAPLOWER \u003d 0, MDCR_EL3.NSPB \u003d 0b11. These are the usual feature control registers that the context management framework deals with. The flags I suggest end up setting the bits that would work around this erratum except without suffering the overwriting issues above. When setting these flags, the resulting execution context would be one where the conditions for the workaround are true out of the box. Would this not be sufficient?",
+      "parentUuid": "55a82ff2_f0065ff1",
+      "revId": "c9e02320fe33dfcb8182b13efb0812d97bb7035d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
