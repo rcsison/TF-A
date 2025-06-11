@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "054524d2_21348384",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-11T13:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d5c679_f9256ada",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "db2ac5929e7dddfc63daf1dc9f94a780be423f2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf8c727_e35764b7",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "572b3872_70b62bb4",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-11T13:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccf8c727_e35764b7",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 30
+      },
+      "revId": "db2ac5929e7dddfc63daf1dc9f94a780be423f2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0d50b3c_99474e44",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-10T14:29:26Z",
       "side": 1,
       "message": "This setting does not appear on mt8188. Make sure it is working for mt8188 when you modify the common code.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "db2ac5929e7dddfc63daf1dc9f94a780be423f2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12ebcf4_dff7b31b",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_smp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-11T13:51:04Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t consider 8188 before. I\u0027ll add a config to separate it.",
+      "parentUuid": "a0d50b3c_99474e44",
       "range": {
         "startLine": 69,
         "startChar": 0,
