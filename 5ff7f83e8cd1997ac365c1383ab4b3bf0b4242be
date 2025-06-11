@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90918c9e_ab8faf17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496543b5_547141f1",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "5ff7f83e8cd1997ac365c1383ab4b3bf0b4242be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cde4a03_03d93270",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-11T09:18:10Z",
       "side": 1,
       "message": "typo: Standalone",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "5ff7f83e8cd1997ac365c1383ab4b3bf0b4242be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca4c322_25859678",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cde4a03_03d93270",
       "range": {
         "startLine": 24,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4fc3ce_ca23d8a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "516c3183_49d0db50",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "5ff7f83e8cd1997ac365c1383ab4b3bf0b4242be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "883d0a6e_33e042b7",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-06-11T09:18:10Z",
       "side": 1,
       "message": "nit: to tabs (make sure they\u0027re aligned)",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "5ff7f83e8cd1997ac365c1383ab4b3bf0b4242be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57b545d_b693e3a4",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_common.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "883d0a6e_33e042b7",
       "range": {
         "startLine": 14,
         "startChar": 17,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e79dff_37c3c7fa",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_common.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e6e92d_220cd8c0",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "5ff7f83e8cd1997ac365c1383ab4b3bf0b4242be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "257eeff0_26564e54",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-06-11T09:18:10Z",
       "side": 1,
       "message": "The formatting looks a little off in this file, could you please align the definitions and use tabs instead of spaces.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "5ff7f83e8cd1997ac365c1383ab4b3bf0b4242be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff600c4_480a1c21",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_common.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "257eeff0_26564e54",
       "range": {
         "startLine": 1,
         "startChar": 1,
