@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eba2925_b0626e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-06-11T10:18:20Z",
+      "side": 1,
+      "message": "Adding BL1 support for AM62low",
+      "revId": "860846fa488d91066e26f234397d71b82cd5ec8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
