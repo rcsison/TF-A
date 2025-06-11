@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7aa863_fc814607",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_private.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-11T08:54:28Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 2
+      },
+      "revId": "07d9e1c26925094dce90cc1be88a4f81a1618d49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
