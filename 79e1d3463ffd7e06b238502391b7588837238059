@@ -46,6 +46,30 @@
       },
       "revId": "79e1d3463ffd7e06b238502391b7588837238059",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113f4423_075fd737",
+        "filename": "lib/psci/psci_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-11T08:44:59Z",
+      "side": 1,
+      "message": "yeah I see. I suppose that\u0027s the cleanest way.",
+      "parentUuid": "cdd3db0c_db30c506",
+      "range": {
+        "startLine": 303,
+        "startChar": 9,
+        "endLine": 303,
+        "endChar": 12
+      },
+      "revId": "79e1d3463ffd7e06b238502391b7588837238059",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
