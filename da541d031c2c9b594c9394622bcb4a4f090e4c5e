@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "891c125d_83d7010f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7959ce3_f14ca776",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "da541d031c2c9b594c9394622bcb4a4f090e4c5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7759f0c4_e1753a3d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-11T09:11:28Z",
       "side": 1,
       "message": "nit: is used",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "da541d031c2c9b594c9394622bcb4a4f090e4c5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bd9944_6a80d210",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7759f0c4_e1753a3d",
       "range": {
         "startLine": 14,
         "startChar": 10,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b64747_5102df4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:46:09Z",
+      "side": 1,
+      "message": "Thanks 😊",
+      "parentUuid": "2af23229_ef65b850",
+      "revId": "da541d031c2c9b594c9394622bcb4a4f090e4c5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78956267_8259af4a",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-06-11T09:11:28Z",
       "side": 1,
       "message": "nit: line length",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "da541d031c2c9b594c9394622bcb4a4f090e4c5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b137bf92_71c3fa21",
+        "filename": "include/plat/arm/common/arm_spm_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78956267_8259af4a",
       "range": {
         "startLine": 86,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dcd999_4ef27361",
+        "filename": "include/plat/arm/common/arm_spm_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4480449_1a9a1dd6",
+      "range": {
+        "startLine": 96,
+        "startChar": 32,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "da541d031c2c9b594c9394622bcb4a4f090e4c5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b49bbeb9_26996ba5",
@@ -133,6 +247,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a077e7_6ec0cd6d",
+        "filename": "include/plat/arm/common/plat_arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49bbeb9_26996ba5",
+      "range": {
+        "startLine": 80,
+        "startChar": 59,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "da541d031c2c9b594c9394622bcb4a4f090e4c5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f780f23_18850b40",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-06-11T09:11:28Z",
       "side": 1,
       "message": "nit: delete extra tab",
+      "range": {
+        "startLine": 85,
+        "startChar": 78,
+        "endLine": 85,
+        "endChar": 79
+      },
+      "revId": "da541d031c2c9b594c9394622bcb4a4f090e4c5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d18ed7_29cca6fd",
+        "filename": "include/plat/arm/common/plat_arm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-11T18:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f780f23_18850b40",
       "range": {
         "startLine": 85,
         "startChar": 78,
