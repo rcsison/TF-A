@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c44e450_95416d17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-11T15:03:36Z",
+      "side": 1,
+      "message": "Manually setting verified+1 since previous change only involved documentation and commit change.",
+      "revId": "efc945f1a8c19a678737dd07734e57375f0f830c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
