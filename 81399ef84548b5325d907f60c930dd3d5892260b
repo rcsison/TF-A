@@ -22,6 +22,30 @@
       },
       "revId": "81399ef84548b5325d907f60c930dd3d5892260b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d83ec52_7ebb8553",
+        "filename": "include/drivers/auth/crypto_mod.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-11T09:53:05Z",
+      "side": 1,
+      "message": "Yes it is, the file was missing the definition of `size_t` which was getting pulled in indirectly prior to this change.",
+      "parentUuid": "d59db193_bc5ec3e1",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "81399ef84548b5325d907f60c930dd3d5892260b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
