@@ -155,6 +155,7 @@ typedef struct cpu_data {
 #if defined(IMAGE_BL31) && EL3_EXCEPTION_HANDLING
 	pe_exc_data_t ehf_data;
 #endif
+	uint64_t activation_token;
 } __aligned(CACHE_WRITEBACK_GRANULE) cpu_data_t;
 
 extern cpu_data_t percpu_data[PLATFORM_CORE_COUNT];
