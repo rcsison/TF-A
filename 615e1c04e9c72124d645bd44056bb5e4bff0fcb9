@@ -22,6 +22,30 @@
       },
       "revId": "615e1c04e9c72124d645bd44056bb5e4bff0fcb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3dcb536_708814a6",
+        "filename": "plat/arm/board/fvp/fvp_gicv5.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-12T13:29:37Z",
+      "side": 1,
+      "message": "\u003e Is this really necessary?\n\nI believe so, yes. I think this is the same as intid 58 on fvp for gicv3 (IRQ_CNTPSIRQ1 in tftf), which is necessary for cpu_suspend related things (at least in tftf; in the device tree I have it\u0027s a node labelled timer@2a810000).\n\n\u003e Also is INTID 26 an SPI or rather a PPI?\n\nIt\u0027s an SPI as it it a wire attached to an IRS.\n\n\u003e so there\u0027s no reason to try setting it edge-triggered if this is the intent\n\nagain, this is an IRS wire configuration and as such it\u0027s an SPI, so PPI things are not relevant. I\u0027ve set it to be EDGE as that seems like a reasonable default. I haven\u0027t considered adding an optimisation where this is left as whatever hardware has in case it\u0027s not writeable.",
+      "parentUuid": "a1c27fd4_09e3ec28",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "615e1c04e9c72124d645bd44056bb5e4bff0fcb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
