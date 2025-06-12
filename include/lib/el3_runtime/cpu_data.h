@@ -71,8 +71,15 @@
 #define CPU_DATA_EHF_DATA_BUF_END	CPU_DATA_EHF_DATA_BUF_OFFSET
 #endif	/* EL3_EXCEPTION_HANDLING */
 
+/* RMM activation token */
+#if ENABLE_RME
+#define CPU_DATA_END			(CPU_DATA_EHF_DATA_BUF_END + 8)
+#else
+#define CPU_DATA_END			CPU_DATA_EHF_DATA_BUF_END
+#endif
+
 /* cpu_data size is the data size rounded up to the platform cache line size */
-#define CPU_DATA_SIZE			(((CPU_DATA_EHF_DATA_BUF_END + \
+#define CPU_DATA_SIZE			(((CPU_DATA_END + \
 					CACHE_WRITEBACK_GRANULE - 1) / \
 						CACHE_WRITEBACK_GRANULE) * \
 							CACHE_WRITEBACK_GRANULE)
@@ -154,6 +161,9 @@ typedef struct cpu_data {
 #endif
 #if defined(IMAGE_BL31) && EL3_EXCEPTION_HANDLING
 	pe_exc_data_t ehf_data;
+#endif
+#if ENABLE_RME
+	uint64_t rmm_activation_token;
 #endif
 } __aligned(CACHE_WRITEBACK_GRANULE) cpu_data_t;
 
