@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "034d147a_0b295363",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "In the interests of time I\u0027m a little bit disinclined to do any further large refactoring for now; is this a strong preference?",
+      "parentUuid": "fe368c53_ae784bc4",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 1
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1457be12_2cb6e004",
         "filename": "tools/memory/src/memory/summary.py",
         "patchSetId": 25
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-30T10:27:23Z",
       "side": 1,
       "message": "Can remove this; used in one place, so far, to define a class member that itself isn\u0027t used.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 2
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9417cf6_ab2b35cb",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1457be12_2cb6e004",
       "range": {
         "startLine": 241,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-05-30T10:27:23Z",
       "side": 1,
       "message": "Would it make sense to initialize this as an empty list up front? That way, we could avoid repeatedly checking whether it’s been initialized, which might simplify the logic a bit.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 2
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8cd1c5d_7b4c0362",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733ec9b7_adc01099",
       "range": {
         "startLine": 251,
         "startChar": 0,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "884735d7_ea30e16a",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "Ditto as the other refactor request",
+      "parentUuid": "0b129601_388c9df3",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 2
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cec2bd4_b416c007",
         "filename": "tools/memory/src/memory/summary.py",
         "patchSetId": 25
@@ -106,6 +202,30 @@
       "writtenOn": "2025-05-30T10:27:23Z",
       "side": 1,
       "message": "Could we fuse these loops if they self.modules and self.old_modules have the same keys?",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 1
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c79e1ef_82dc5147",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "We can fuse the loops, but then we need additional checks to account for possibly-different sets of keys.",
+      "parentUuid": "7cec2bd4_b416c007",
       "range": {
         "startLine": 400,
         "startChar": 0,
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46c697f_be85d5ee",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff3f3f6_0d86e62e",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 9
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8d1c2ea_59119ace",
@@ -152,6 +296,24 @@
       "writtenOn": "2025-05-30T10:27:23Z",
       "side": 1,
       "message": "nit: ditto since it\u0027s only used in one place",
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f820866_ae4be328",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8d1c2ea_59119ace",
       "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -179,6 +341,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48c847d_d8aa4432",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df32d6dc_46b83ab2",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 32
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fbc8ca0_5c01b6cd",
@@ -192,6 +378,30 @@
       "writtenOn": "2025-05-30T10:27:23Z",
       "side": 1,
       "message": "Have you thought about making this optional? Currently the CLI constructs a path to an \u0027*.old\u0027 file which TF-A doesn\u0027t create by default. As a result, running summary always attempts I/O on a file that may not exist. Making this optional could help avoid unnecessary file operations.",
+      "range": {
+        "startLine": 538,
+        "startChar": 34,
+        "endLine": 538,
+        "endChar": 48
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198e93e2_62587cc8",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T13:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fbc8ca0_5c01b6cd",
       "range": {
         "startLine": 538,
         "startChar": 34,
