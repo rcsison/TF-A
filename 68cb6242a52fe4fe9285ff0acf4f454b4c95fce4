@@ -46,6 +46,30 @@
       },
       "revId": "68cb6242a52fe4fe9285ff0acf4f454b4c95fce4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb325fb5_921a384d",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-12T10:00:14Z",
+      "side": 1,
+      "message": "hum it looks as a bug in the kernel DT then? Why not fixing it there? I don\u0027t think we ever intended and will ever intend to make the el3 timer (formerly secure physical timer) usable by any other world than secure/root/ or EL3 exception level.",
+      "parentUuid": "5179349f_0d9e61a8",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "68cb6242a52fe4fe9285ff0acf4f454b4c95fce4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
