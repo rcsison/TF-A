@@ -9,8 +9,8 @@
 
 #define bool	_Bool
 
-#define true	(0 < 1)
-#define false	(0 > 1)
+#define true	(0U == 0U)
+#define false	(0U == 1U)
 
 #define __bool_true_false_are_defined	1
 
