@@ -39,6 +39,30 @@
       },
       "revId": "ae565619c351a2c45f5bc05117ae7524151ede40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579a497b_628fc23b",
+        "filename": "services/std_svc/sdei/sdei_event.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-12T15:41:45Z",
+      "side": 1,
+      "message": "Valid point... I went with your second recommendation...",
+      "parentUuid": "92a7dfef_ccac7c32",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 77
+      },
+      "revId": "ae565619c351a2c45f5bc05117ae7524151ede40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
