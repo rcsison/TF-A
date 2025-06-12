@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695b8a6c_618698f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-12T11:46:44Z",
+      "side": 1,
+      "message": "Unfortunately, this doesn\u0027t seems better when seeing the MISRA report. And I\u0027m not sure putting unsigned value really helps.\nWould it be better with:\n`#define true ((bool)(1 \u003e 0))`?",
+      "revId": "3d87487e1cb6034729d599a411fceb0973c2d3f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
