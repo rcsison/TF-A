@@ -129,6 +129,30 @@
       },
       "revId": "5fd788be8215f9ff3488fc434295d733c99c63d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c34bed_8de5ec4b",
+        "filename": "tools/fiptool/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-12T15:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5409c45_2df0221c",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "5fd788be8215f9ff3488fc434295d733c99c63d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
