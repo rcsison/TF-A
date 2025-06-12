@@ -94,6 +94,30 @@
       },
       "revId": "68cb6242a52fe4fe9285ff0acf4f454b4c95fce4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929afc3e_296a133f",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-12T11:47:40Z",
+      "side": 1,
+      "message": "Ok but please log a defect somewhere in github issues or JIRA defect. I\u0027m worried about deliberately merging code we already know is not functionally accurate.",
+      "parentUuid": "e27f8f14_11d383dd",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "68cb6242a52fe4fe9285ff0acf4f454b4c95fce4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
