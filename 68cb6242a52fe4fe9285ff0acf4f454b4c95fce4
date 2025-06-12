@@ -22,6 +22,30 @@
       },
       "revId": "68cb6242a52fe4fe9285ff0acf4f454b4c95fce4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5179349f_0d9e61a8",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-12T08:09:21Z",
+      "side": 1,
+      "message": "yes, at least for now. The working device tree I had when I wrote this listed this interrupt so I\u0027ve included it here. The intention is to go over each interrupt later and assign it to the correct domain at the correct time (the TODO above).",
+      "parentUuid": "9ea9bf93_588477e6",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "68cb6242a52fe4fe9285ff0acf4f454b4c95fce4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
