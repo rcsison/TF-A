@@ -70,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb8df8c_69372ad5",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T16:22:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "69351429_5f1c58de",
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e14004f5_3aa62700",
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "this is done to reduce verbosity. Otherwise a `read_IWB_WDOMAINR(base, i)` becomes `mmio_read_32(base + IWB_WDOMAINR_OFFSET + (i * sizeof(uint32_t))` which would be much more prone to errors IMO. I thought since I\u0027m going down the wrapper route, might as well do all gicv5 mmio registers for readability and consistency.",
       "parentUuid": "e14004f5_3aa62700",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ed1f83_302e21a9",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T16:22:39Z",
+      "side": 1,
+      "message": "I am not challenging the use of wrappers but the capitalisation, while everywhere in the TF-A code base we have macros like read_this_register or write_that_register. I agree this is nitpicking so not asking for changing now if it\u0027s not worth it.",
+      "parentUuid": "d0f1663f_c87431f8",
       "range": {
         "startLine": 74,
         "startChar": 22,
@@ -164,6 +206,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "275cc9d6_5bc0af0e",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T16:22:39Z",
+      "side": 1,
+      "message": "Ouch I did not figure this, actually I wondered that the macro might not be built/concatenated as expected because of introducing a space, but that seems to work.",
+      "parentUuid": "db4148b3_948dc474",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 28
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28871556_8093d975",
@@ -201,6 +267,30 @@
       "side": 1,
       "message": "It means to use one of the macros in {INTDMN_S, INTDMN_NS, INTDMN_EL3, INTDMN_RL}. I was thinking of using an enum but we do macros for v3, I thought to keep it that way. Should I change it?",
       "parentUuid": "28871556_8093d975",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecea609f_bc819391",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T16:22:39Z",
+      "side": 1,
+      "message": "ok in that case, write the comment as you explain it here, because it might be meaningful to you as developer of this code but not me as reader 😊 again this can be left to later.",
+      "parentUuid": "a3e9123d_5aeff155",
       "range": {
         "startLine": 106,
         "startChar": 4,
