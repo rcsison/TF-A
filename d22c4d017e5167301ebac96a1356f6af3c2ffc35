@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "209b5702_da6e8c34",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T17:00:23Z",
+      "side": 1,
+      "message": "I\u0027ve rephrased.",
+      "parentUuid": "5c015af5_27220bf3",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "d22c4d017e5167301ebac96a1356f6af3c2ffc35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "001dfaed_bf5322e4",
         "filename": "drivers/arm/gicv5/gicv5_main.c",
         "patchSetId": 12
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-13T13:54:27Z",
       "side": 1,
       "message": "Is this relevant?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "d22c4d017e5167301ebac96a1356f6af3c2ffc35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09ed3a2_cc8eedf4",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T17:00:23Z",
+      "side": 1,
+      "message": "I think so, yes. It\u0027s similar to what we do in feat_detect.c - check that what the hardware reports is not more recent than the definitions of the driver. A mismatch indicates it needs to be looked at.",
+      "parentUuid": "001dfaed_bf5322e4",
       "range": {
         "startLine": 36,
         "startChar": 4,
