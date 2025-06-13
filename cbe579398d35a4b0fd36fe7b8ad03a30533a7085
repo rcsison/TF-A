@@ -16,6 +16,23 @@
       "message": "change is superficial",
       "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff312112_7f12ea6c",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T11:54:44Z",
+      "side": 1,
+      "message": "Isn\u0027t it required to enable the IRS beforehand as per 4.4.1 Enabling and disabling the IRS?",
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
