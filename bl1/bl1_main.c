@@ -28,6 +28,8 @@
 
 #include "bl1_private.h"
 
+#error Woops!
+
 static void bl1_load_bl2(void);
 
 #if ENABLE_PAUTH
