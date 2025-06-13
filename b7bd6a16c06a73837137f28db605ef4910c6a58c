@@ -99,6 +99,30 @@
       },
       "revId": "b7bd6a16c06a73837137f28db605ef4910c6a58c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6d70d8_39d34484",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-13T10:02:41Z",
+      "side": 1,
+      "message": "This still does not resolve my concern as reviewers still have to hop between commits to understand the usage. The best approach IMO is to keep the usage and the definition in one commit.",
+      "parentUuid": "ba91d5f9_582ac1d8",
+      "range": {
+        "startLine": 17,
+        "startChar": 59,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "b7bd6a16c06a73837137f28db605ef4910c6a58c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
