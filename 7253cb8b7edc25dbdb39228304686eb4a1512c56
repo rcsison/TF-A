@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87c85cd_c1a61e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T14:26:19Z",
+      "side": 1,
+      "message": "Applying MR+1, leaving comments open for future iteration on top of the patch stack if required.",
+      "revId": "7253cb8b7edc25dbdb39228304686eb4a1512c56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82f9afb4_5679018f",
