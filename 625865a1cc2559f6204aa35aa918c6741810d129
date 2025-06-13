@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "033870d5_39066d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-06-13T05:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8bc319_c8d1ac69",
+      "revId": "625865a1cc2559f6204aa35aa918c6741810d129",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff73a768_741b21fb",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0dcec0_5b322407",
+        "filename": "drivers/console/multi_console.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-06-13T05:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff73a768_741b21fb",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "625865a1cc2559f6204aa35aa918c6741810d129",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9789686a_6a8f3155",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-15T20:37:36Z",
       "side": 1,
       "message": "What about this one?",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "625865a1cc2559f6204aa35aa918c6741810d129",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d4703d_af441171",
+        "filename": "drivers/console/multi_console.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-06-13T05:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9789686a_6a8f3155",
       "range": {
         "startLine": 116,
         "startChar": 12,
