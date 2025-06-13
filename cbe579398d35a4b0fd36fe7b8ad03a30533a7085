@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69351429_5f1c58de",
+        "filename": "drivers/arm/gicv5/gicv5_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T15:36:47Z",
+      "side": 1,
+      "message": "I don\u0027t see how that section requires it to happen beforehand. According to I_ZYYLL, this is valid. In fact, the procedure for restoring IRS state in D3.1.1 says to leave IRSEN as the last step. So I do believe things are correct as they are.",
+      "parentUuid": "ff312112_7f12ea6c",
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e14004f5_3aa62700",
         "filename": "include/drivers/arm/gicv5.h",
         "patchSetId": 12
@@ -65,6 +83,30 @@
       "writtenOn": "2025-06-13T12:14:46Z",
       "side": 1,
       "message": "This can be fixed later, but in terms of code style consistency this makes a new \u0027read_THIS_REGISTER\u0027 convention for accessing mmio registers which looks different from what exists throughout the TF-A code base.",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f1663f_c87431f8",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T15:36:47Z",
+      "side": 1,
+      "message": "this is done to reduce verbosity. Otherwise a `read_IWB_WDOMAINR(base, i)` becomes `mmio_read_32(base + IWB_WDOMAINR_OFFSET + (i * sizeof(uint32_t))` which would be much more prone to errors IMO. I thought since I\u0027m going down the wrapper route, might as well do all gicv5 mmio registers for readability and consistency.",
+      "parentUuid": "e14004f5_3aa62700",
       "range": {
         "startLine": 74,
         "startChar": 22,
@@ -100,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db4148b3_948dc474",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T15:36:47Z",
+      "side": 1,
+      "message": "they are not required, but it makes it a bit easier to read IMO as they are in a column. I can get rid of it if you wish",
+      "parentUuid": "9dd084f0_4c525931",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 28
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28871556_8093d975",
         "filename": "include/drivers/arm/gicv5.h",
         "patchSetId": 12
@@ -111,6 +177,30 @@
       "writtenOn": "2025-06-13T12:14:46Z",
       "side": 1,
       "message": "What does this mean?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e9123d_5aeff155",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T15:36:47Z",
+      "side": 1,
+      "message": "It means to use one of the macros in {INTDMN_S, INTDMN_NS, INTDMN_EL3, INTDMN_RL}. I was thinking of using an enum but we do macros for v3, I thought to keep it that way. Should I change it?",
+      "parentUuid": "28871556_8093d975",
       "range": {
         "startLine": 106,
         "startChar": 4,
