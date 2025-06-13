@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be320f7f_df73e3cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T11:33:35Z",
+      "side": 1,
+      "message": "full daily run at: https://ci.trustedfirmware.org/job/tf-a-main/75/\nonly failures are unrelated and present in the daily",
+      "revId": "4fd523c7ddb43f706807b73348618f6191e43e16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
