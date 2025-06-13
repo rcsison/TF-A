@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e313a2ae_9a0584b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-06-13T17:32:19Z",
+      "side": 1,
+      "message": "Cosmetic changes from previous versions which was already MRed by Olivier",
+      "revId": "dfb37a2df579ccf0e92c97515452b13ce2c9fba8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
