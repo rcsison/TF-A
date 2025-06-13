@@ -33,6 +33,75 @@
       "message": "Isn\u0027t it required to enable the IRS beforehand as per 4.4.1 Enabling and disabling the IRS?",
       "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14004f5_3aa62700",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T12:14:46Z",
+      "side": 1,
+      "message": "This can be fixed later, but in terms of code style consistency this makes a new \u0027read_THIS_REGISTER\u0027 convention for accessing mmio registers which looks different from what exists throughout the TF-A code base.",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd084f0_4c525931",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T12:14:46Z",
+      "side": 1,
+      "message": "Wondering if those spaces are required lines 85-87",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 28
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28871556_8093d975",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T12:14:46Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
