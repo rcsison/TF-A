@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09605bd_e4f48949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-13T09:15:19Z",
+      "side": 1,
+      "message": "You should rebase whole patch chain. Gavin, can you guide your colleagues rebasing the code ?",
+      "revId": "9f181af5ef67771e7c6bc7d3615172d2d5894d38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
