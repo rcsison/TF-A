@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad05fe5b_db6c78b2",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_smp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-13T06:40:27Z",
+      "side": 1,
+      "message": "where is the definition ?",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "b0fe886d1d510ed970d40a7e31f15249e073274b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f04fdf1_a531082e",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_smp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-13T06:40:27Z",
+      "side": 1,
+      "message": "move to `#ifdef CPU_PM_SPM_CORE_POWERON` section ?",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "b0fe886d1d510ed970d40a7e31f15249e073274b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
