@@ -159,6 +159,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67551da3_02b8ad79",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T17:00:11Z",
+      "side": 1,
+      "message": "ah right, that\u0027s fair enough. Done",
+      "parentUuid": "81ed1f83_302e21a9",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd084f0_4c525931",
@@ -291,6 +315,30 @@
       "side": 1,
       "message": "ok in that case, write the comment as you explain it here, because it might be meaningful to you as developer of this code but not me as reader 😊 again this can be left to later.",
       "parentUuid": "a3e9123d_5aeff155",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "cbe579398d35a4b0fd36fe7b8ad03a30533a7085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8974715_5e818954",
+        "filename": "include/drivers/arm/gicv5.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T17:00:11Z",
+      "side": 1,
+      "message": "sure, done",
+      "parentUuid": "ecea609f_bc819391",
       "range": {
         "startLine": 106,
         "startChar": 4,
