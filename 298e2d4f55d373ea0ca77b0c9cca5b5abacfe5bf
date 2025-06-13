@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799e3fb3_1f2d3cac",
+        "filename": "drivers/imx/usdhc/imx_usdhc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-13T13:48:49Z",
+      "side": 1,
+      "message": "Is there an enum or macro for this hard coded value?",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 7
+      },
+      "revId": "298e2d4f55d373ea0ca77b0c9cca5b5abacfe5bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
