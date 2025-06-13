@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dd84a4_1a986b1d",
+        "filename": "drivers/renesas/rcar_gen4/mssr/mssr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "data \u0026 mmio_read_32(MSSR_MSTPSR(n)) !\u003d 0",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48afb695_7962d7a7",
+        "filename": "drivers/renesas/rcar_gen4/mssr/mssr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "(data \u0026 mmio_read_32(MSSR_MSTPSR(n))) \u003d\u003d 0",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ee0e1c_e6376a81",
+        "filename": "drivers/renesas/rcar_gen4/ptp/ptp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "mmio_read_32(RCAR_CPG_MSTPSR27) \u0026 BIT(23) !\u003d 0",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f491cd_988ab141",
+        "filename": "drivers/renesas/rcar_gen4/pwrc/pwrc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "mmio_read_32(DBSC4_REG_DBWAIT) !\u003d 0",
+      "range": {
+        "startLine": 403,
+        "startChar": 8,
+        "endLine": 403,
+        "endChar": 38
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8029af_83c75066",
+        "filename": "drivers/renesas/rcar_gen4/pwrc/pwrc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "same...",
+      "range": {
+        "startLine": 412,
+        "startChar": 8,
+        "endLine": 412,
+        "endChar": 38
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee8d0d8_b15bdaa4",
+        "filename": "drivers/renesas/rcar_gen4/pwrc/pwrc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "same...",
+      "range": {
+        "startLine": 421,
+        "startChar": 8,
+        "endLine": 421,
+        "endChar": 38
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6fd143_f61ff2a2",
+        "filename": "drivers/renesas/rcar_gen4/pwrc/pwrc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "same...",
+      "range": {
+        "startLine": 430,
+        "startChar": 8,
+        "endLine": 430,
+        "endChar": 38
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9c65a4_092a5412",
+        "filename": "drivers/renesas/rcar_gen4/scif/scif.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "rcar_putc \u003d\u003d NULL",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b993c2f4_f2d041c8",
+        "filename": "plat/renesas/rcar_gen4/aarch64/platform_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "freq \u003d\u003d 0",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21156e76_d2f03b8f",
+        "filename": "plat/renesas/rcar_gen4/plat_topology.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "mpidr \u0026 (MPIDR_AFFLVL_MASK \u003c\u003c MPIDR_AFF0_SHIFT) !\u003d 0",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc90a790_2add421a",
+        "filename": "plat/renesas/rcar_gen4/plat_topology.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "Same...",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4650d94_3f25e908",
+        "filename": "plat/renesas/rcar_gen4/rcar_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "ret \u003d\u003d 0",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef49dd4_7ad9ede4",
+        "filename": "plat/renesas/rcar_gen4/rcar_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-13T18:24:21Z",
+      "side": 1,
+      "message": "ret \u003d\u003d 0",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "25105086ae345f48c89f7322ca653b4b73c768e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
