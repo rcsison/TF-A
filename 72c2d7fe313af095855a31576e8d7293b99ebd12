@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5caa50d8_f6f41c35",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-13T17:12:36Z",
+      "side": 1,
+      "message": "Can we create a macro for this value, please?",
+      "range": {
+        "startLine": 20,
+        "startChar": 34,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "72c2d7fe313af095855a31576e8d7293b99ebd12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
