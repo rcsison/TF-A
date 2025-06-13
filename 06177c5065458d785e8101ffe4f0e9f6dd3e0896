@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc9caad_49272657",
+        "filename": "lib/psci/psci_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T06:36:36Z",
+      "side": 1,
+      "message": "on a second though, what\u0027s wrong with an __unused annotation? It\u0027s a lot clearer to understand and fewer lines",
+      "revId": "06177c5065458d785e8101ffe4f0e9f6dd3e0896",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
