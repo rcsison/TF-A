@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04c1ec5_680c06ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-13T16:24:14Z",
+      "side": 1,
+      "message": "Can you also add the \"cherry-picked from ...\" line to the commit message please?",
+      "revId": "a9dff713734cb3043410efde9356d3c128249c4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
