@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfdfaf3_72284bcf",
+        "filename": "plat/arm/board/fvp/fvp_gicv5.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T13:39:53Z",
+      "side": 1,
+      "message": "What is this exactly doing? This stands as a valid entry so would configure wire 0 into the secure domain?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "9ccfdcace0d8ca2046f5b9fd79df1e51081f3c7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
