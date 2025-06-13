@@ -70,6 +70,30 @@
       },
       "revId": "615e1c04e9c72124d645bd44056bb5e4bff0fcb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346f7ed6_29cdc0cd",
+        "filename": "plat/arm/board/fvp/fvp_gicv5.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T17:00:31Z",
+      "side": 1,
+      "message": "\u003e Ok it will be good for the real INTID 56 to be interpreted by the macro at some point\n\nno that\u0027s not true! This **is** wire number 26. This used to be wired to interrupt number 58 on **GICV3**, the number 58 does not play into this patch at all. The INTID is not relevant at this point but it would be 0x6000001a (0b11 to mean SPI and 0x1a being 26).\n\n\u003e because it\u0027s rather hard to figure what the value 26 corresponds to.\n\nit\u0027s simply the number of the SPI wire, 26 is that number, I don\u0027t see what\u0027s confusing.\n\n\u003e Lastly is this configuration relevant and taken care of in irs_enable provided this isn\u0027t an EL3 interrupt and all SPIs are configured NS by default?\n\ntrue, althgough I\u0027m still torn on how to handle this. I\u0027ve left a comment for information.\n\n\u003e It will be good to check this\n\nFor posterity, it\u0027s level sensitive in gicv3 although i\u0027m not sure where to check this properly",
+      "parentUuid": "8f55781a_a7ea18cd",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "615e1c04e9c72124d645bd44056bb5e4bff0fcb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

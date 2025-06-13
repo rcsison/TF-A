@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cccdab0d_7107a264",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T17:00:31Z",
+      "side": 1,
+      "message": "I actually don\u0027t know. It was SECURE before so I thought of keeping it.",
+      "parentUuid": "f30d6132_bb5a50d6",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "9ccfdcace0d8ca2046f5b9fd79df1e51081f3c7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "471f7b93_bc6a3070",
         "filename": "plat/arm/board/fvp/fvp_def.h",
         "patchSetId": 12
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "798d563d_0a7b7d6b",
+        "filename": "plat/arm/board/fvp/fvp_def.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T17:00:31Z",
+      "side": 1,
+      "message": "erm the important parts are exclusive. There are just definitions so I didn\u0027t think it matters much",
+      "parentUuid": "471f7b93_bc6a3070",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "9ccfdcace0d8ca2046f5b9fd79df1e51081f3c7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdfdfaf3_72284bcf",
         "filename": "plat/arm/board/fvp/fvp_gicv5.c",
         "patchSetId": 12
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-13T13:39:53Z",
       "side": 1,
       "message": "What is this exactly doing? This stands as a valid entry so would configure wire 0 into the secure domain?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "9ccfdcace0d8ca2046f5b9fd79df1e51081f3c7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95bcb65_54bc6d91",
+        "filename": "plat/arm/board/fvp/fvp_gicv5.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-13T17:00:31Z",
+      "side": 1,
+      "message": "thanks, dropped",
+      "parentUuid": "fdfdfaf3_72284bcf",
       "range": {
         "startLine": 15,
         "startChar": 1,
