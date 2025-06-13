@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6a500b_4a4a5700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-13T15:34:29Z",
+      "side": 1,
+      "message": "Please add it to the lts-v2.12.4 topic branch.",
+      "revId": "648b4f34f9c74b7bb23f10ee15cb59322f7f5354",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
