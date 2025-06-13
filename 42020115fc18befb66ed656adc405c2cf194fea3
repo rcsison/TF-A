@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a28ecdb_b710aad0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-13T11:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0992bf39_e42bb103",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "42020115fc18befb66ed656adc405c2cf194fea3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "797d85d5_18c173f3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a433620f_b4538924",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-13T11:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e7bd00_5bf58d46",
+      "range": {
+        "startLine": 912,
+        "startChar": 3,
+        "endLine": 912,
+        "endChar": 11
+      },
+      "revId": "42020115fc18befb66ed656adc405c2cf194fea3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d12c3dd8_7c1bc639",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-13T11:31:40Z",
       "side": 1,
       "message": "Until the kernel DT is fixed, isn\u0027t it preferable to just cleanly hardcode both the ranges and number of regions rather than relying on half baked information?",
+      "range": {
+        "startLine": 910,
+        "startChar": 0,
+        "endLine": 931,
+        "endChar": 2
+      },
+      "revId": "42020115fc18befb66ed656adc405c2cf194fea3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfadb908_1571d5f4",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-13T11:47:13Z",
+      "side": 1,
+      "message": "Probably.  I didn\u0027t to remove the work already done for getting this info dynamically.",
+      "parentUuid": "d12c3dd8_7c1bc639",
       "range": {
         "startLine": 910,
         "startChar": 0,
