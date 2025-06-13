@@ -46,6 +46,30 @@
       },
       "revId": "615e1c04e9c72124d645bd44056bb5e4bff0fcb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f55781a_a7ea18cd",
+        "filename": "plat/arm/board/fvp/fvp_gicv5.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-13T11:53:37Z",
+      "side": 1,
+      "message": "Ok it will be good for the real INTID 56 to be interpreted by the macro at some point because it\u0027s rather hard to figure what the value 26 corresponds to.\n\n\u003e I\u0027ve set it to be EDGE as that seems like a reasonable default.\n\nIt will be good to check this, as all architected generic timers implement level-sensitive polarity and configuring it edge-triggered in the GIC is a programming error.\n\nLastly is this configurationrelevant and taken care of in irs_enable provided this isn\u0027t an EL3 interrupt and all SPIs are configured NS by default?\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37640/12/drivers/arm/gicv5/gicv5_main.c#51",
+      "parentUuid": "c3dcb536_708814a6",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "615e1c04e9c72124d645bd44056bb5e4bff0fcb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
