@@ -16,6 +16,29 @@
       "message": "CI passed on top",
       "revId": "82d06e26bd7552f63fad67f5505d7e6ec49e0f15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796592eb_b57420f1",
+        "filename": "plat/arm/board/juno/cert_create_tbbr.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-13T13:49:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t look quite right - `PLAT_OBJECTS` is for build targets. Should this be renamed?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "82d06e26bd7552f63fad67f5505d7e6ec49e0f15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
