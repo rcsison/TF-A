@@ -52,6 +52,24 @@
       "parentUuid": "dd22a394_d9df36fe",
       "revId": "01d53c84278db90471525a0102b6f4c5f564e9c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6e6e4a_fb0f489e",
+        "filename": "changelog.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-13T22:20:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d0aba408_cd354db0",
+      "revId": "01d53c84278db90471525a0102b6f4c5f564e9c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
