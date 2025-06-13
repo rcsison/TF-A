@@ -1,0 +1,10 @@
+Verified+1: ci-bot
+Maintainer-Review+1: Varun Wadekar <vwadekar@nvidia.com>
+Code-Owner-Review+1: Bipin Ravi <bipin.ravi@arm.com>
+Allow-CI+2: ci-bot
+Submitted-by: Varun Wadekar <vwadekar@nvidia.com>
+Submitted-at: Fri, 13 Jun 2025 22:01:26 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/39368
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.12
