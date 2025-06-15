@@ -1,0 +1,9 @@
+Verified+1: ci-bot
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Allow-CI+2: Varun Wadekar <vwadekar@nvidia.com>
+Code-Owner-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-by: Varun Wadekar <vwadekar@nvidia.com>
+Submitted-at: Sun, 15 Jun 2025 10:35:54 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/39338
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.10
