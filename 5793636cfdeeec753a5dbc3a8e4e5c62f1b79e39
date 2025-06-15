@@ -244,6 +244,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fd3c1f_7c5c66ba",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "298bc3d2_254e2b59",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bca2fbb_336ffda6",
@@ -522,6 +540,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4aee86_62e6cc6c",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467ce024_26ae6170",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 57
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9cf76f2_fe17c656",
@@ -629,6 +671,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a66a952_5606ecd3",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad8f5cc_9da58218",
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fcd4f12_9c3de70b",
@@ -723,6 +783,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cd1445_9f5a619a",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffbf55ad_adbf484d",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a300df6b_1eb70ca4",
@@ -760,6 +844,30 @@
       "side": 1,
       "message": "This is very similar to the case I mentioned for BL31.",
       "parentUuid": "a300df6b_1eb70ca4",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "5793636cfdeeec753a5dbc3a8e4e5c62f1b79e39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3145c91_7d4a54c5",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:20:33Z",
+      "side": 1,
+      "message": "As agreed, leaving this as it is as of now.",
+      "parentUuid": "6134fde7_d926b6c1",
       "range": {
         "startLine": 24,
         "startChar": 2,
