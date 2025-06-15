@@ -264,6 +264,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e016108a_8b544876",
+        "filename": "include/plat/common/plat_lfa.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0285547_1d3c82dd",
+      "range": {
+        "startLine": 13,
+        "startChar": 16,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "60ebbfffd3879c259a6e514712b9b25fbbe2b9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d7c4f00_0e039162",

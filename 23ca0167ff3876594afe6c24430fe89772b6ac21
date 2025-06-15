@@ -96,6 +96,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96645435_8bb28b25",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69430337_743b771e",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c99871c3_aae6ad15",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "sounds good to me",
       "parentUuid": "af2233d0_d2f739ab",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "23ca0167ff3876594afe6c24430fe89772b6ac21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5795ca61_d779ad54",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a676cb3f_548e3504",
       "range": {
         "startLine": 19,
         "startChar": 1,
