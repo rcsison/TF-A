@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d8b31e_2682cfde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T22:13:11Z",
+      "side": 1,
+      "message": "I’ve split the full series into two parts:\n\nLFA Core Work - Contains patches related to the basic framework and core infrastructure of LFA.\n\nLFA RMM - Adds LFA support for RMM. This part depends on the ongoing RMM work, so these patches will be held back for now. Additionally, some agreed-upon enhancements are still in progress.\n\nTherefore, the plan is to merge the LFA core work patches first.\n\nAlso, the CI failures are due to new files not being included in the compilation. However, this is addressed in the following patch: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/37334.",
+      "revId": "fad6c862f9873e3823d2b0c657bf997548f23941",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
