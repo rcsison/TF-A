@@ -63,6 +63,30 @@
       },
       "revId": "d689f7e7a07c362ed3ef4b08ff2708279d88274c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5baba6c5_e0d0f83a",
+        "filename": "include/services/lfa_component_desc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d02ca9_2e6e4a53",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "d689f7e7a07c362ed3ef4b08ff2708279d88274c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
