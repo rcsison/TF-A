@@ -284,6 +284,30 @@
       },
       "revId": "e2ab88756fbd092596982e95776e7453061415c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e69c81c_2e2dcc59",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cfcfcf2_5a724adb",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "e2ab88756fbd092596982e95776e7453061415c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
