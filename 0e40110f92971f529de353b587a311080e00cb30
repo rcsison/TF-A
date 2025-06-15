@@ -143,6 +143,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8b7668_68477891",
+        "filename": "plat/arm/board/fvp/fvp_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:19:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e13d3d8_42ccd2e9",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "0e40110f92971f529de353b587a311080e00cb30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4816e716_e6e87b69",
