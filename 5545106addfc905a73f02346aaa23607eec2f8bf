@@ -380,6 +380,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0aa921d_9ed49a7e",
+        "filename": "services/std_svc/lfa/bl31_lfa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f029a81_fd47f192",
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c260649_ddb1ec3b",
@@ -626,6 +644,30 @@
       "side": 1,
       "message": "\u003e I can\u0027t think of a maximum value which would apply in the general case without being arbitrary at the same time. On the other hand I doubt lfa_num_components greater than e.g. 20 is reasonable.\n\nYes, I believe so, but unfortunately, this is still left to the platform’s decision, and the specification doesn’t mandate a maximum value for this.\n\n\u003e This is perhaps a feedback to spec author about whether lfa_num_components shall be bounded\n\nYes, let me check with spec owner for this.",
       "parentUuid": "01e2b7e1_5a4abe32",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "5545106addfc905a73f02346aaa23607eec2f8bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167e9c9c_8c105408",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-15T20:19:39Z",
+      "side": 1,
+      "message": "We chose to proceed with a platform-specific approach, categorizing it under platform porting.",
+      "parentUuid": "db299d33_ad2f761c",
       "range": {
         "startLine": 29,
         "startChar": 25,
