@@ -63,6 +63,30 @@
       },
       "revId": "c4cba703677ae6b24ce4085a4ccf02302e65341d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d024fc_57999dd0",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-16T12:00:35Z",
+      "side": 1,
+      "message": "I think the current structure is fine as it avoids early returns, keeps control flow simple, and is easier to extend later. That said, I’m okay now switching to early return if that’s preferred.",
+      "parentUuid": "3e50d7b3_58e65dd5",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "c4cba703677ae6b24ce4085a4ccf02302e65341d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
