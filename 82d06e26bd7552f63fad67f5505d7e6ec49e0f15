@@ -63,6 +63,30 @@
       },
       "revId": "82d06e26bd7552f63fad67f5505d7e6ec49e0f15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81638f4_19dad0cd",
+        "filename": "plat/arm/board/juno/cert_create_tbbr.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-16T11:02:39Z",
+      "side": 1,
+      "message": "I think it probably makes the most sense to absorb it into `CRTTOOL_SOURCES`.",
+      "parentUuid": "7608809a_91a516dd",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "82d06e26bd7552f63fad67f5505d7e6ec49e0f15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
