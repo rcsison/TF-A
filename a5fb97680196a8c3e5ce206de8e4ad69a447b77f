@@ -16,6 +16,24 @@
       "message": "I am wondering if the activation_pending flag should be reset only if ret from line 152 is LFA_SUCCESS.",
       "revId": "a5fb97680196a8c3e5ce206de8e4ad69a447b77f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29803d6_32d1dd72",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-16T12:05:00Z",
+      "side": 1,
+      "message": "My understanding is as follows for now:\n\nWe should always clear activation_pending:\n\nOn success: Activation completed successfully, so no update is needed.\nOn failure: The currently loaded component is defective. Clearing the flag ensures that get_inventory() can re-assert it once a newer version becomes available in the firmware store.\nThis approach prevents clients from continuously retrying the same faulty image.\n\nSome aspects are still under discussion, such as verifying the system state (e.g., ensuring get_inventory has been called before prime and activate), and adding mechanisms to avoid potential race conditions. These can be addressed in a follow-up patch.",
+      "parentUuid": "69bfe403_b4115006",
+      "revId": "a5fb97680196a8c3e5ce206de8e4ad69a447b77f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
