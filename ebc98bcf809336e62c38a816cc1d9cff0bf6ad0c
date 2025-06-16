@@ -22,6 +22,30 @@
       },
       "revId": "ebc98bcf809336e62c38a816cc1d9cff0bf6ad0c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fd74ef_ac667cbd",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-16T12:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bccacff_348cfbac",
+      "range": {
+        "startLine": 143,
+        "startChar": 13,
+        "endLine": 143,
+        "endChar": 14
+      },
+      "revId": "ebc98bcf809336e62c38a816cc1d9cff0bf6ad0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
