@@ -39,6 +39,75 @@
       "message": "Please explain why mt8189 needs those changes in the comment message.",
       "revId": "238f0224c621e66221451a3e409b8e4835108ab4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc43aec0_cc9801d0",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-06-16T03:26:53Z",
+      "side": 1,
+      "message": "```\n#define SPM_VLP_CPU_PWR_CON(core)\t\t(SPM_BASE + 0x268 + ((core) * 4))\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "238f0224c621e66221451a3e409b8e4835108ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88c9b45_5c6a26a4",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-06-16T03:26:53Z",
+      "side": 1,
+      "message": "These could be removed. Their call sites are already guarded by `CPU_PM_SPM_CORE_POWERON`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "238f0224c621e66221451a3e409b8e4835108ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e089cd_76d3ec16",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-06-16T03:26:53Z",
+      "side": 1,
+      "message": "`#define SPM_VLP_CPU_PWR_CON(core) 0`",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "238f0224c621e66221451a3e409b8e4835108ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
