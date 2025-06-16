@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "183c8fba_da00ff65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-16T13:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30f04218_8edffcfc",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "aef7ff7fe946389df72f3b155c33eea080322c79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f93fed46_6a0fdb1d",
@@ -58,6 +82,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9361d8a4_3d29401b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-16T13:39:07Z",
+      "side": 1,
+      "message": "We have an internal DFD owner, and I have already asked them to help handle this.",
+      "parentUuid": "f93fed46_6a0fdb1d",
+      "revId": "aef7ff7fe946389df72f3b155c33eea080322c79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86a65e38_a5431fb2",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-06-16T03:38:32Z",
       "side": 1,
       "message": "Write `(cpu_pm_status \u0026 CPU_PM_PLAT_READY) \u003d\u003d 0` for consistency.",
+      "range": {
+        "startLine": 415,
+        "startChar": 5,
+        "endLine": 415,
+        "endChar": 37
+      },
+      "revId": "aef7ff7fe946389df72f3b155c33eea080322c79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "493ba665_801cb16c",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-16T13:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86a65e38_a5431fb2",
       "range": {
         "startLine": 415,
         "startChar": 5,
