@@ -16,6 +16,24 @@
       "message": "Hi everyone,\n\nI’ve noticed that the compilation is failing because `mtcmos.c` redefines the `ETIMEDOUT` macro with a different value, which it ideally shouldn’t. If the platform requires a custom timeout definition, I believe it would be more appropriate to use a uniquely named macro instead of overriding the standard `ETIMEDOUT`.\n\n@Guangjie Song, could you please share your thoughts on this?\n\n```\n13:39:49 plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c:53:9: error: \"ETIMEDOUT\" redefined [-Werror]\n13:39:49    53 | #define ETIMEDOUT       25\n13:39:49       |         ^~~~~~~~~\n13:39:49 In file included from include/lib/mmio.h:10,\n13:39:49                  from plat/mediatek/drivers/mtcmos/mt8196/mtcmos.c:10:\n13:39:49 include/lib/libc/errno.h:117:9: note: this is the location of the previous definition\n13:39:49   117 | #define ETIMEDOUT       60              /* Operation timed out */\n13:39:49       |         ^~~~~~~~~\n13:39:49 cc1: all warnings being treated as errors\n```\n\nRegards,\nGhennadi",
       "revId": "479426cad76c68c1bfdca6dad72256af1d66039c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad5461b6_dee35b45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-06-16T11:05:17Z",
+      "side": 1,
+      "message": "Please disregard this comment. I’ve started a new one as part of the commit that modifies `mmio.h`: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/39387/comments/44ade579_c1132f93",
+      "parentUuid": "fdb8883b_df536ca7",
+      "revId": "479426cad76c68c1bfdca6dad72256af1d66039c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
