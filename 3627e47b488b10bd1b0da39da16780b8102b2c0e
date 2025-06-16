@@ -197,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6415bc83_d5a87a28",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm_mbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-16T14:40:21Z",
+      "side": 1,
+      "message": "Then I think those definitions in `mcupm_cfg.h` should be relocated to `platform_def.h` (including mt8196). Since it is not applicable to MT8188, `CFLAGS +\u003d -DMCUPM_VERSION_${MCUPM_VERSION}`  can not convince me that it is a proper design.",
+      "parentUuid": "462c9138_3aaac60b",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "3627e47b488b10bd1b0da39da16780b8102b2c0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "971c133e_f035b36e",
         "filename": "plat/mediatek/include/drivers/mcusys/v1/mcucfg.h",
         "patchSetId": 1
