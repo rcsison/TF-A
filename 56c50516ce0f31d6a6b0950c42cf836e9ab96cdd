@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0982abf_a80b1fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-16T15:58:20Z",
+      "side": 1,
+      "message": "Also, the CI failures are due to new files not being included in the compilation. However, this is addressed in the following patch: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/37334.",
+      "revId": "56c50516ce0f31d6a6b0950c42cf836e9ab96cdd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
