@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06ce40a_43fd8977",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-16T19:43:18Z",
+      "side": 1,
+      "message": "Moved the definition of ACTLR_EL3_PWREN_BIT to common code to avoid each platform to define it in dsu_driver data.",
+      "parentUuid": "2529d239_171cea63",
+      "range": {
+        "startLine": 146,
+        "startChar": 14,
+        "endLine": 146,
+        "endChar": 33
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c07563_37fe859e",
@@ -118,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d8fdc5_535bebef",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-16T19:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0b93236_61a4f407",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535eaded_807dbfb3",
@@ -131,6 +179,30 @@
       "writtenOn": "2025-06-09T15:36:43Z",
       "side": 1,
       "message": "Do we need to mark this as `__unused` ? for uses were the dsu is disabled?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58982f3d_1168dc72",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-16T19:43:18Z",
+      "side": 1,
+      "message": "struct doesn\u0027t need __unused.",
+      "parentUuid": "535eaded_807dbfb3",
       "range": {
         "startLine": 34,
         "startChar": 2,
@@ -166,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "965ea40e_0832d544",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-16T19:43:18Z",
+      "side": 1,
+      "message": "bl31_platform_setup seems like a good place to have dsu_driver_init() since it\u0027s configuration depends on platform\u0027s choice of driver data. Could you elaborate more on why moving it to bl31_main would be a better choice.",
+      "parentUuid": "a9ff22e3_d83d7413",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc634f5f_a9db60bb",
         "filename": "make_helpers/defaults.mk",
         "patchSetId": 8
@@ -177,6 +273,30 @@
       "writtenOn": "2025-06-11T09:05:43Z",
       "side": 1,
       "message": "nit: this sentence is true for every single flag, it\u0027s why we have flags. So please drop it",
+      "range": {
+        "startLine": 444,
+        "startChar": 37,
+        "endLine": 445,
+        "endChar": 27
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cfb254_e8008571",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-16T19:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc634f5f_a9db60bb",
       "range": {
         "startLine": 444,
         "startChar": 37,
@@ -200,6 +320,24 @@
       "writtenOn": "2025-06-11T09:05:43Z",
       "side": 1,
       "message": "should not be in this patch",
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff62bb7_96d26451",
+        "filename": "plat/arm/board/tc/include/platform_def.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-16T19:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "becaa95b_989ccbe4",
       "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
