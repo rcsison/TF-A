@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0bbe21b4_e3b2a056",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-16T13:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687f3ee7_33c7a251",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "238f0224c621e66221451a3e409b8e4835108ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "424d86eb_53517519",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "213da361_7106a435",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-16T13:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc43aec0_cc9801d0",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 48
+      },
+      "revId": "238f0224c621e66221451a3e409b8e4835108ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88c9b45_5c6a26a4",
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f4b53b_7491041d",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-16T13:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88c9b45_5c6a26a4",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "238f0224c621e66221451a3e409b8e4835108ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36e089cd_76d3ec16",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-06-16T03:26:53Z",
       "side": 1,
       "message": "`#define SPM_VLP_CPU_PWR_CON(core) 0`",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "238f0224c621e66221451a3e409b8e4835108ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc41d15f_3f6a4e89",
+        "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001469
+      },
+      "writtenOn": "2025-06-16T13:37:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e089cd_76d3ec16",
       "range": {
         "startLine": 54,
         "startChar": 0,
