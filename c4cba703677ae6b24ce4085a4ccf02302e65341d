@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e31fe8d_03d2672d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-16T09:34:27Z",
+      "side": 1,
+      "message": "One final nit from me, otherwise LGTM.",
+      "revId": "c4cba703677ae6b24ce4085a4ccf02302e65341d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e50d7b3_58e65dd5",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-16T09:34:27Z",
+      "side": 1,
+      "message": "nit: this reads a bit awkwardly and feels slightly redundant, since we\u0027re checking the same condition here as on line 40. If the goal is to avoid returning `is_lfa_initialized` directly, it might be clearer to return 0 immediately after `lfa_reset_activation`, and -1 here to indicate failure.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "c4cba703677ae6b24ce4085a4ccf02302e65341d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
