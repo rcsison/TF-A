@@ -142,6 +142,30 @@
       },
       "revId": "bf247cda7fdbcef552f531d081ed52f6bb324f6b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95c4575_3daf8140",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-16T16:17:25Z",
+      "side": 1,
+      "message": "Can you please provide a sequence of calls/events to describe this scenario and how the platform hook will help? I am struggling to visualize the issue.",
+      "parentUuid": "c34deced_adc0acc7",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 55
+      },
+      "revId": "bf247cda7fdbcef552f531d081ed52f6bb324f6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
