@@ -118,6 +118,30 @@
       },
       "revId": "ffdeca0e89fda242e8c80733cde7b27216eb5fe5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9f5f81_9ae713fa",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-16T16:50:13Z",
+      "side": 1,
+      "message": "\u003e The activation_pending status indicates if an activation is currently pending. Why does it matter if the image is in the FW store or execution memory?\n\nAFAIU in order to retrieve the EP (entry point) information, the image must already be loaded into memory. So we need confirmation that the image has been loaded.\nSimply having the update available in the firmware store isn\u0027t sufficient - it must be loaded and authenticated in SRAM or DRAM before activation, correct?\n\nEP info retrieval behaves as expected when no new image is loaded — it returns information about the currently running component. However, once LFA_PRIME completes successfully, the EP info returned by ``bl31_plat_get_next_image_ep_info`` should reflect the entry point of the newly loaded image.\n\n\u003e I assume you are talking about the case where we want to retrieve the status after PRIME/ACTIVATION completes. The fact that ACTIVATE returns LFA_SUCCESS and we are calling GET_INVETORY again should be enough to indicate that the previous activation completed. So, dont see a reason to add a platform hook for this.\n\nI\u0027m not suggesting adding a new platform hook here. Instead, we should use the helper [1] in the existing EP info retrieval logic to obtain the necessary information when LFA is active.\n\nThis will helps us to avoid this patch and subsequent patches (i.e. consumer of ``bl31_plat_get_next_update_image_ep_info``). Pseudo code I have in mind as below:\n\n```\nstruct entry_point_info *bl31_plat_get_next_image_ep_info(uint32_t type)\n{\n        entry_point_info_t *next_image_info;\n\n        assert(sec_state_is_valid(type));\n         \n        if (type \u003d\u003d REALM) {\n#if LFA_SUPPORT\n                if (is_lfa_prime_finished()) {\n                     rmm_secondary_image_ep_info.pc \u003d RMM_BASE + RMM_BANK_SIZE;\n                }\n#endif\n                next_image_info \u003d \u0026rmm_image_ep_info;\n        }  \n        ....\n```\n\nPlease let me know what do you think? \n\n\n[1]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/39013",
+      "parentUuid": "91c869a7_d8ee78fa",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 64
+      },
+      "revId": "ffdeca0e89fda242e8c80733cde7b27216eb5fe5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
