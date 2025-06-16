@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91aa214d_b6df5254",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-16T08:53:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "034d147a_0b295363",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 1
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1457be12_2cb6e004",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Ditto as the other refactor request",
       "parentUuid": "0b129601_388c9df3",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 2
+      },
+      "revId": "2831585cf80679ab1b3cc9f6edffe3142c5060a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab0e9a6_a5350002",
+        "filename": "tools/memory/src/memory/summary.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-16T08:53:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "884735d7_ea30e16a",
       "range": {
         "startLine": 362,
         "startChar": 0,
