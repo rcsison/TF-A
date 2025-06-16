@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bccacff_348cfbac",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-16T03:16:48Z",
+      "side": 1,
+      "message": "nitpick: LFA_SUCCESS",
+      "range": {
+        "startLine": 143,
+        "startChar": 13,
+        "endLine": 143,
+        "endChar": 14
+      },
+      "revId": "ebc98bcf809336e62c38a816cc1d9cff0bf6ad0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
