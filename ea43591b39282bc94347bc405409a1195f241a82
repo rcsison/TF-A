@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2a0cb2_e9cecfd9",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-16T02:59:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `enum lfa_retc`?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "ea43591b39282bc94347bc405409a1195f241a82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21891c34_b63207d4",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-16T02:59:38Z",
+      "side": 1,
+      "message": "Please highlight the fact that not all CPUs in the system will participate in live activation in certain scenarios.",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "ea43591b39282bc94347bc405409a1195f241a82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c08c793_d428617b",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-16T02:59:38Z",
+      "side": 1,
+      "message": "enum lfa_retc?",
+      "range": {
+        "startLine": 99,
+        "startChar": 25,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "ea43591b39282bc94347bc405409a1195f241a82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
