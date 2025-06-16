@@ -34,6 +34,24 @@
       "parentUuid": "69bfe403_b4115006",
       "revId": "a5fb97680196a8c3e5ce206de8e4ad69a447b77f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff3b8da_680020ba",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-06-16T13:07:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f29803d6_32d1dd72",
+      "revId": "a5fb97680196a8c3e5ce206de8e4ad69a447b77f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
