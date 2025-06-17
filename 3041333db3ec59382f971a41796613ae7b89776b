@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b110d9_7f32fa7f",
+        "filename": "plat/mediatek/mt8189/include/platform_def.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-06-17T07:22:10Z",
+      "side": 1,
+      "message": "Rebase error?",
+      "revId": "3041333db3ec59382f971a41796613ae7b89776b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
