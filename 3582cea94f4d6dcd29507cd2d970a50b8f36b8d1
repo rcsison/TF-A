@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fe9de7_3f56144b",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-17T10:55:21Z",
+      "side": 1,
+      "message": "This is correct and followed everywhere as per static check otherwise it will throw error as below:\n\n```\nservices/std_svc/lfa/lfa_main.c:26: ERROR: switch and case should be at the same indent\n+\tswitch (ret) {\n+\t\tcase 0:\n[...]\n+\t\tcase -EAUTH:\n[...]\n+\t\tcase -ENOMEM:\n[...]\n+\t\tdefault:\n```",
+      "parentUuid": "e3ed7380_06bad897",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "3582cea94f4d6dcd29507cd2d970a50b8f36b8d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f85232_63160335",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-06-17T08:33:00Z",
       "side": 1,
       "message": "What are the implications of calling LFA_PRIME on a component that’s already in this state? I’m wondering whether this could result in certain operations (e.g.  plat_lfa_load_auth_image) being performed more than once. If so, could this lead to redundant work depending on the platform\u0027s implementation?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 8
+      },
+      "revId": "3582cea94f4d6dcd29507cd2d970a50b8f36b8d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac7b179_8ca265bf",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-17T10:55:21Z",
+      "side": 1,
+      "message": "As discussed offline, this is a non-recurring operation and is only performed more than once in the event of a failure.",
+      "parentUuid": "f7f85232_63160335",
       "range": {
         "startLine": 125,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "401355c8_d76989fd",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-17T10:55:21Z",
+      "side": 1,
+      "message": "As mentioned above it is as per the standard static check guidelines.",
+      "parentUuid": "464b08af_25418429",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 8
+      },
+      "revId": "3582cea94f4d6dcd29507cd2d970a50b8f36b8d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33e87b98_6c8678a2",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-06-17T08:33:00Z",
       "side": 1,
       "message": "Do we need this check here? It looks like we already exit early if activator is `activator \u003d\u003d NULL`, so this might be redundant.",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "3582cea94f4d6dcd29507cd2d970a50b8f36b8d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b8411c_bb230a55",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-17T10:55:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33e87b98_6c8678a2",
       "range": {
         "startLine": 141,
         "startChar": 5,
