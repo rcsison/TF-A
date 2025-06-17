@@ -22,6 +22,30 @@
       },
       "revId": "240aca9bb117f7987eec908761ba3136e9e5319a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daebf19e_2a8c536e",
+        "filename": "lib/cpus/aarch64/cortex_a710.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-17T15:50:34Z",
+      "side": 1,
+      "message": "Erratum 1987031 also accesses the same system registers that erratum 1927200 accesses. So shouldn\u0027t we have an instruction barrier there(just to be safe) since when all erratum are enabled, these errata workarounds will run one after another in cortex_a710_reset_handler.",
+      "parentUuid": "06a593f7_087527d6",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "240aca9bb117f7987eec908761ba3136e9e5319a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
