@@ -46,6 +46,30 @@
       },
       "revId": "240aca9bb117f7987eec908761ba3136e9e5319a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8005d40e_eafe1f02",
+        "filename": "lib/cpus/aarch64/cortex_a710.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-06-17T17:37:18Z",
+      "side": 1,
+      "message": "This is probably a question for CPU team. As of now we do it without ISB for pretty much all instruction patch workarounds, so if we do need ISB between them, we have a lot of changes to make across various CPU files.",
+      "parentUuid": "daebf19e_2a8c536e",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "240aca9bb117f7987eec908761ba3136e9e5319a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
