@@ -166,6 +166,30 @@
       },
       "revId": "ffdeca0e89fda242e8c80733cde7b27216eb5fe5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a549199_f4797a53",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-17T10:51:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure if my point was clear - I\u0027m suggesting using a generic LFA helper ``is_lfa_prime_finished(component_id)`` to indicate when the given component\u0027s prime operation is complete.  The idea is to hook this generic helper into the existing ``bl31_plat_get_next_image_ep_info`` platform API. Something like below-\n\n```\nstruct entry_point_info *bl31_plat_get_next_image_ep_info(uint32_t type)\n{\n        entry_point_info_t *next_image_info;\n\n        assert(sec_state_is_valid(type));\n\n        if (type \u003d\u003d REALM) {\n#if LFA_SUPPORT \n                if (is_lfa_prime_finished(LFA_RMM_COMPONENT)) {\n                     rmm_secondary_image_ep_info.pc \u003d RMM_BASE + RMM_BANK_SIZE;\n                }\n#endif\n                next_image_info \u003d \u0026rmm_image_ep_info;\n        }  \n        ....\n```     \nHope it is clear. Thoughts?",
+      "parentUuid": "5821da45_466e3936",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 64
+      },
+      "revId": "ffdeca0e89fda242e8c80733cde7b27216eb5fe5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
