@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba4d546_2a9ee3e1",
+        "filename": "drivers/arm/dsu/dsu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-06-17T05:03:10Z",
+      "side": 1,
+      "message": "Could this be combined with line 140?",
+      "range": {
+        "startLine": 145,
+        "startChar": 10,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "1ff923ebf950e5776527c738e383ab1b01c7b651",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959b6354_6a2d0264",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-06-17T05:03:10Z",
+      "side": 1,
+      "message": "nit: tabs for indent.",
+      "range": {
+        "startLine": 15,
+        "startChar": 27,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "1ff923ebf950e5776527c738e383ab1b01c7b651",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
