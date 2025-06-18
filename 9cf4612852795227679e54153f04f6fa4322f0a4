@@ -87,6 +87,24 @@
       "parentUuid": "d8302d55_9a863f52",
       "revId": "9cf4612852795227679e54153f04f6fa4322f0a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5267a577_f30b8b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-18T15:49:48Z",
+      "side": 1,
+      "message": "We can create a separate commit for the platform callback.",
+      "parentUuid": "aaebb34f_97dd6bcf",
+      "revId": "9cf4612852795227679e54153f04f6fa4322f0a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
