@@ -33,6 +33,24 @@
       "message": "We need a platform hook to allow platforms using HES to communicate with it during the activate phase.",
       "revId": "9cf4612852795227679e54153f04f6fa4322f0a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6e7e71_c0ffdbca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-18T08:03:36Z",
+      "side": 1,
+      "message": "Could you please clarify the purpose of the platform hook in the activation phase?\n\n1. Is HES expecting the result of the activation?\n2. Does HES play a role in the activation of the component?\n3. Or is there something specific that HES needs to do before the final activation?\n\nMy suggestion is that we could add the platform hook once we have more clarity on the API and how exactly this communication needs to happen. What are your thoughts on this?\n\nIMHO, we should proceed with the initial core work and then update it as the use cases become clearer.",
+      "parentUuid": "6c7f5749_d2f333f8",
+      "revId": "9cf4612852795227679e54153f04f6fa4322f0a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
