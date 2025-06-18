@@ -34,6 +34,24 @@
       "parentUuid": "414a1517_86f171eb",
       "revId": "c49068468a805802a4d74b034b3c5bd8dcfc628d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbf50c5_f07161fe",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-18T08:43:16Z",
+      "side": 1,
+      "message": "Hi, have you had a chance to look at this?",
+      "parentUuid": "321c6cd1_429b3846",
+      "revId": "c49068468a805802a4d74b034b3c5bd8dcfc628d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
