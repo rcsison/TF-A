@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194ddd03_f499c306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-18T08:37:06Z",
+      "side": 1,
+      "message": "Re-applying verified +1 as CI was kickstarted in error.",
+      "revId": "28ac195b593d59fb74307dbcc6760885859badb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
