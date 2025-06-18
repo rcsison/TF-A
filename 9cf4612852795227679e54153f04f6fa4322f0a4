@@ -69,6 +69,24 @@
       "parentUuid": "aa6e7e71_c0ffdbca",
       "revId": "9cf4612852795227679e54153f04f6fa4322f0a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaebb34f_97dd6bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-18T15:40:13Z",
+      "side": 1,
+      "message": "Thanks for the clarification!\nAre you expecting this platform call to be made from every component’s activate callback?\nWould it be possible to add this as a separate patch? I’m not yet familiar with the semantics of the platform API.",
+      "parentUuid": "d8302d55_9a863f52",
+      "revId": "9cf4612852795227679e54153f04f6fa4322f0a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
