@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb43680_d9f83dab",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-18T07:29:16Z",
+      "side": 1,
+      "message": "this driver is not specific to the a520 so it should not be referenced. Since it seems for this to be expected to be identical between cores it should just be hardcoded with this assumption documented here in case that ever changes.",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 60
+      },
+      "revId": "d77fcac83aab2b8dafa0c5741c0ede6baaf40a39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

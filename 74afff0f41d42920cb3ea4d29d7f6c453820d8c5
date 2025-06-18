@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfa8b727_8ea6a858",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-18T07:29:16Z",
+      "side": 1,
+      "message": "the platform gets the choice you want by controlling the definition of the dsu_driver_data struct. The call will then be identical between all platforms so it should be generic.\n\nA prime example of this in action is the `plat_amu_aux_enables` variable which serves a very similar purpose - there\u0027s a little bit of platform information that the driver needs, but otherwise the behaviour is identical everywhere.",
+      "parentUuid": "965ea40e_0832d544",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc634f5f_a9db60bb",
         "filename": "make_helpers/defaults.mk",
         "patchSetId": 8
