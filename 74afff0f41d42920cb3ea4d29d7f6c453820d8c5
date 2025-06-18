@@ -284,6 +284,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4c7842_5deef5d0",
+        "filename": "include/drivers/arm/dsu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-18T19:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa8b727_8ea6a858",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "74afff0f41d42920cb3ea4d29d7f6c453820d8c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc634f5f_a9db60bb",
