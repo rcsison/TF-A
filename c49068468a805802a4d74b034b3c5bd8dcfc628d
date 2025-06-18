@@ -70,6 +70,24 @@
       "parentUuid": "8bbf50c5_f07161fe",
       "revId": "c49068468a805802a4d74b034b3c5bd8dcfc628d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3891749b_a10e121b",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-18T09:41:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c452a3bb_49b43495",
+      "revId": "c49068468a805802a4d74b034b3c5bd8dcfc628d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
