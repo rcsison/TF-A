@@ -141,6 +141,30 @@
       },
       "revId": "a96cc46495a19d31f81ee625880e35f73f2bd8e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8122c133_7c950a9f",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-19T10:37:55Z",
+      "side": 1,
+      "message": "This is mainly needed to drop empty pre-processor symbol.\nHere filter-out takes the words in $(TOOL_DEFINES) and drops any that are literally empty. The result is a cleaned list of pre-processor symbols.",
+      "parentUuid": "7d471ceb_a87e5723",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 110
+      },
+      "revId": "a96cc46495a19d31f81ee625880e35f73f2bd8e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
