@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a5e37a_5442d278",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-19T09:15:09Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep it as-is then.",
+      "parentUuid": "76c04cda_3dc00553",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 287,
+        "endChar": 2
+      },
+      "revId": "a96cc46495a19d31f81ee625880e35f73f2bd8e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c42619bf_2248c58c",
@@ -85,6 +109,30 @@
       "writtenOn": "2025-06-16T12:38:33Z",
       "side": 1,
       "message": "nit: could we update this to the following?\n\n```\n$(eval TOOL_CPPFLAGS :\u003d $($(4)_CPPFLAGS) \\\n                        $(addprefix -D,$(filter-out empty,$(TOOL_DEFINES))) \\\n                        $(addprefix -I,$(filter-out empty,$(TOOL_INCLUDE_DIRS))))\n```\n\nI’m considering the case where some tools might not define any *_DEFINES. In such scenarios, the expansion could result in a empty -D, which may lead to a compilation error. While this might not be an issue now, it seems safer for future-proofing.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 110
+      },
+      "revId": "a96cc46495a19d31f81ee625880e35f73f2bd8e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d471ceb_a87e5723",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-19T09:15:09Z",
+      "side": 1,
+      "message": "`addprefix` with an empty (or undefined) variable results in an empty string already, which is what you request, right? So I don\u0027t see the point of this suggestion, unless I\u0027m missing something",
+      "parentUuid": "c42619bf_2248c58c",
       "range": {
         "startLine": 300,
         "startChar": 0,
