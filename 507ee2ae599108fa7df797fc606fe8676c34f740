@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55573a7_7cddb116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-06-19T16:06:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure that I\u0027m in favour of this - I\u0027ve had problems before with tracking down exported variables in sub-Makefiles, so I\u0027m not too keen on expanding the scope of them.",
+      "revId": "507ee2ae599108fa7df797fc606fe8676c34f740",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
