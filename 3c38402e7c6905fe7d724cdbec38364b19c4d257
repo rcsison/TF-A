@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e288fafa_f5298ecd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-19T13:15:46Z",
+      "side": 1,
+      "message": "CI failure is for below:\n\n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\n\nNew source files have been identified in your patch..\nplat/arm/board/juno/juno_bl1_measured_boot.c\nplat/arm/board/juno/juno_bl2_measured_boot.c\nplat/arm/board/juno/juno_common_measured_boot.c\nplat/arm/board/juno/juno_el3_spmc.c\n\nSo, It\u0027s ignorable.",
+      "revId": "3c38402e7c6905fe7d724cdbec38364b19c4d257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
