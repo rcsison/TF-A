@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12254610_56a7d5b0",
+        "filename": "tools/cert_create/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-19T14:08:47Z",
+      "side": 1,
+      "message": "Can you clean the crttool executable also?",
+      "revId": "c3b39ecb07551c74b85a415647299e97dbebad57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
