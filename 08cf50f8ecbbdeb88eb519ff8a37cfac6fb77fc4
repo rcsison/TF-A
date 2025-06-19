@@ -33,6 +33,23 @@
       "message": "This code is not needed as it was confirmed that HES will load the images with the right PAS and MPE settings as part of boot.",
       "revId": "08cf50f8ecbbdeb88eb519ff8a37cfac6fb77fc4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3cfcf39_3a0a89f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-19T16:59:45Z",
+      "side": 1,
+      "message": "the patch can be abandoned.",
+      "revId": "08cf50f8ecbbdeb88eb519ff8a37cfac6fb77fc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
