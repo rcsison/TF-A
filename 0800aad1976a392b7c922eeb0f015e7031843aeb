@@ -16,6 +16,23 @@
       "message": "Propagating Verified+1 from the top patch.",
       "revId": "0800aad1976a392b7c922eeb0f015e7031843aeb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cbaa4e_a1e0ada4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-19T09:01:27Z",
+      "side": 1,
+      "message": "Promoting to CR to COR+1.",
+      "revId": "0800aad1976a392b7c922eeb0f015e7031843aeb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
