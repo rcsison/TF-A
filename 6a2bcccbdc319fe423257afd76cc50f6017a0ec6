@@ -22,6 +22,30 @@
       },
       "revId": "6a2bcccbdc319fe423257afd76cc50f6017a0ec6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1285b47c_23606745",
+        "filename": "plat/socionext/uniphier/uniphier_console_setup.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-06-19T03:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00780e43_2ae023bd",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 21,
+        "endChar": 60
+      },
+      "revId": "6a2bcccbdc319fe423257afd76cc50f6017a0ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
