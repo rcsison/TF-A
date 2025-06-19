@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f716aac2_67c0842b",
+        "filename": "drivers/ti/ipc/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-06-19T15:52:33Z",
+      "side": 1,
+      "message": "As documented here: https://software-dl.ti.com/tisci/esd/latest/1_intro/mailbox_ipc.html\n\nDo you mean to strengthen it as in MAILBOX_RX_START_REGION + (MAILBOX_RX_SLOT_SZ *  (MAILBOX_RX_NUM_SLOTS - 1)) ?",
+      "parentUuid": "eab0a0c7_c3fd74a1",
+      "revId": "3048d029e24aaeb7fe208902ad2daf0e42cf3bca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3fb09d0_ed793cfd",
         "filename": "drivers/ti/ipc/mailbox.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-13T09:30:02Z",
       "side": 1,
       "message": "MAILBOX_RX_SLOT_SZ (64 bytes) Vs MAILBOX_MAX_MESSAGE_SIZE (56 bytes).. do we need an assert if MAILBOX_MAX_MESSAGE_SIZE \u003e MAILBOX_RX_SLOT_SZ ?",
+      "revId": "3048d029e24aaeb7fe208902ad2daf0e42cf3bca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5de1437_b8f8b27a",
+        "filename": "drivers/ti/ipc/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-06-19T15:52:33Z",
+      "side": 1,
+      "message": "Hmm it might be a bit restrictive again, but I don\u0027t mind adding that. Could help catch mistakes in the #defines .",
+      "parentUuid": "f3fb09d0_ed793cfd",
       "revId": "3048d029e24aaeb7fe208902ad2daf0e42cf3bca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
