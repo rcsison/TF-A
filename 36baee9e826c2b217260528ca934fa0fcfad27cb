@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4146571b_3e3dcac8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000551
+      },
+      "writtenOn": "2025-06-20T05:44:25Z",
+      "side": 1,
+      "message": "Sure. this enables SoC level IO coherency (eg with DMA controller traffic) via ACP port. Will add this to commit message.",
+      "parentUuid": "f6b65dd8_39e55e73",
+      "revId": "36baee9e826c2b217260528ca934fa0fcfad27cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d61ca05_2ac3f9ea",
         "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-09T12:06:37Z",
       "side": 1,
       "message": "Is\u0027nt the CPU already running at this stage? what is the use of setting the BOOT flag?",
+      "revId": "36baee9e826c2b217260528ca934fa0fcfad27cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd98826_fc9910e9",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000551
+      },
+      "writtenOn": "2025-06-20T05:44:25Z",
+      "side": 1,
+      "message": "Yes, there isnt constraint to not deassert AINACTS when core is running as per https://developer.arm.com/documentation/ddi0500/e/functional-description/power-management/power-modes . Without this patch, ACP port is inactive and doesnt accept any transactions",
+      "parentUuid": "6d61ca05_2ac3f9ea",
       "revId": "36baee9e826c2b217260528ca934fa0fcfad27cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
