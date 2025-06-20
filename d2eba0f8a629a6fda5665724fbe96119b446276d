@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7cde1a_65f74657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-20T13:52:30Z",
+      "side": 1,
+      "message": "Failures due to below files are not take for the compilation-\n\nNew source files have been identified in your patch..\nplat/arm/board/fvp/fvp_lfa.c\nservices/std_svc/lfa/bl31_lfa.c\nservices/std_svc/lfa/lfa_holding_pen.c\nservices/std_svc/lfa/lfa_main.c\nservices/std_svc/rmmd/rmmd_rmm_lfa.c\n\nBut are already covered as part of this patch[1].\n\n[1]: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/37334",
+      "revId": "d2eba0f8a629a6fda5665724fbe96119b446276d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
