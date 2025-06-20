@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c69bacf_aaaeda6f",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-20T09:32:35Z",
+      "side": 1,
+      "message": "Yes it should be fine, I see this is a commonly used pattern wrt spinlocks.",
+      "parentUuid": "fdd12822_892d2d63",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "e54969f0e0b11b539913aa4cc88e107e3cc74167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d771f1fc_cb0ea491",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Or if you think it’s better to explicitly initialize all these static variables to a defined state, then accordingly will set these variables.",
       "parentUuid": "4008a730_41fe6fa8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "e54969f0e0b11b539913aa4cc88e107e3cc74167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9fa1e7a_4450b272",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-20T09:32:35Z",
+      "side": 1,
+      "message": "Hum, I\u0027m always a bit paranoid about relying on the C runtime to init global or local variables but it should be fine. Also it makes the reasoning a bit more difficult with the rest of the code, as initial state becomes an implicit assumption rather than a clear statement, but that\u0027s just my personal opinion.",
+      "parentUuid": "fed3a40f_a2b39518",
       "range": {
         "startLine": 20,
         "startChar": 0,
