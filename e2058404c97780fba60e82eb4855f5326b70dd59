@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f1ff7c3_5ef38883",
+        "filename": "include/lib/mmio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-06-20T07:40:34Z",
+      "side": 1,
+      "message": "Hi @Boyan,\n\nIndeed, the newly introduced function impacts both areas—MMIO and the delay timer. In my view, someone looking for MMIO-related functionality would naturally refer to the MMIO header, rather than to headers that primarily define delay timer capabilities.\n\nRegards,\nGhennadi",
+      "parentUuid": "71a1270e_95729a08",
+      "revId": "e2058404c97780fba60e82eb4855f5326b70dd59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7243fc75_25ce8734",
         "filename": "include/lib/mmio.h",
         "patchSetId": 2
