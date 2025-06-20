@@ -213,6 +213,30 @@
       },
       "revId": "e54969f0e0b11b539913aa4cc88e107e3cc74167",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86389ffe_3e9c9171",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-20T11:50:13Z",
+      "side": 1,
+      "message": "I tried initializing the variable to 0U, but it resulted in a static check failure.\n\n```\nservices/std_svc/lfa/lfa_holding_pen.c:20: ERROR: do not initialise statics to 0U\n+static uint32_t activation_count \u003d 0U;\n```\n\nSo it\u0027s better not to explicitly initialize it to 0U, I\u0027ll revert that change.",
+      "parentUuid": "45ab1b2e_94059466",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "e54969f0e0b11b539913aa4cc88e107e3cc74167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
