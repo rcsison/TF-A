@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1af7e18_511ede8a",
+        "filename": "bl31/bl31_main.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-20T17:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0c20714_a9fc8828",
+      "revId": "6c25214668c84fdc31c08269b06567f2093ca61d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be0a562c_4ed8f54c",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-19T14:00:13Z",
       "side": 1,
       "message": "please add a line saying that plat_dsu_data needs to be defined",
+      "revId": "6c25214668c84fdc31c08269b06567f2093ca61d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cf080d_16a2a11f",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-20T17:23:27Z",
+      "side": 1,
+      "message": "Added a section in firmware-design.rst since this no longer belongs under bl31_platform_setup.",
+      "parentUuid": "be0a562c_4ed8f54c",
       "revId": "6c25214668c84fdc31c08269b06567f2093ca61d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
