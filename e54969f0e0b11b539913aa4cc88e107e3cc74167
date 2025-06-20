@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdd12822_892d2d63",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-20T09:02:25Z",
+      "side": 1,
+      "message": "Since these locks are declared as static, they are automatically zero-initialised, which is sufficient for spinlocks in our case - because zero represents the unlocked state. So no explicit initialization is needed right?",
+      "parentUuid": "90bf93d7_47468e60",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "e54969f0e0b11b539913aa4cc88e107e3cc74167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d771f1fc_cb0ea491",
         "filename": "services/std_svc/lfa/lfa_holding_pen.c",
         "patchSetId": 20
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-20T08:52:23Z",
       "side": 1,
       "message": "could be static?\n\nwhich entity is setting an initial value for activation_count?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "e54969f0e0b11b539913aa4cc88e107e3cc74167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4008a730_41fe6fa8",
+        "filename": "services/std_svc/lfa/lfa_holding_pen.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-06-20T09:02:25Z",
+      "side": 1,
+      "message": "Yes, I will make these as a static, ``activation_count`` should be initialized to 0, that can naturally happens for global/static variables.\nI will update the patch accordingly.",
+      "parentUuid": "d771f1fc_cb0ea491",
       "range": {
         "startLine": 20,
         "startChar": 0,
