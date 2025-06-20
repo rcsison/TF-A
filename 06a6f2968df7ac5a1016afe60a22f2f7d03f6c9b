@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0379979_94878917",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-20T14:08:14Z",
+      "side": 1,
+      "message": "nitpick: this can moved to set the relevant flag after line 48?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "06a6f2968df7ac5a1016afe60a22f2f7d03f6c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2004f5_171b6a30",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-20T14:08:14Z",
+      "side": 1,
+      "message": "This is a detail but stating it as there is eventuality this is considered later as a defect by an architecture compliance test suite, the spec states `LFA_WRONG_STATE` is returned if pre-conditions are not met. LFA_GET_INVENTORY pre-conditions mention `The LFA_GET_INFO call shall be issued before this call, otherwise the call returns LFA_WRONG_STATE.` however this condition doesn\u0027t prevent omission of calling LFA_GET_INFO.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "06a6f2968df7ac5a1016afe60a22f2f7d03f6c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9f7cef_d01c199c",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-20T14:08:14Z",
+      "side": 1,
+      "message": "it might be preferable later using memcpy_s",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 62
+      },
+      "revId": "06a6f2968df7ac5a1016afe60a22f2f7d03f6c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
