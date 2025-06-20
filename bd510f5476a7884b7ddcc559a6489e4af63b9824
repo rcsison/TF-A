@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16701104_b3b3aa77",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-20T09:31:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95d85dc2_e20e9b78",
+      "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08ab4c22_6c1201a3",
@@ -120,6 +138,24 @@
       "writtenOn": "2024-11-15T10:13:23Z",
       "side": 1,
       "message": "I can only find `If FEAT_S2POE is implemented, then FEAT_S2PIE is implemented.` in the spec. I can\u0027t see the other direction or anything about the other 2 features. Am I missing something?",
+      "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f461a63_f1594ad5",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-20T09:31:13Z",
+      "side": 1,
+      "message": "Architecturally there is no dependancy between them , but typical implementations have all of them together.\n\nSince there are 4 different flags to enable, missing even 1 will result in bug.\n\nPartially this is a problem of Architecture as all the 4 features are controlled from EL3 with 1 bit at EL3 : scr_el3.PIEn\n\nThis makes the problematic TF-A config even more difficult to detect as we will not hit a trap but silently have a security issue.\n\nPerhaps the 4 flags should be set to 1/2 when building for RME systems and if people need to differentiate the 4 flags separately, they can report issue to TF-A.",
+      "parentUuid": "00a4cda4_02f1e1cc",
       "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
