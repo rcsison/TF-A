@@ -16,6 +16,24 @@
       "message": "@Jiafei, while you\u0027re here, could you also provide COR+1 on this patch? The series is waiting for someone on your team to provide their vote. \n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36719",
       "revId": "88b8aa976247bbb35c4e2d4bfc9e775ab6d83da9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dde900_dc8f599f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000493
+      },
+      "writtenOn": "2025-06-20T10:07:39Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "67ed2005_9a31791b",
+      "revId": "88b8aa976247bbb35c4e2d4bfc9e775ab6d83da9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
