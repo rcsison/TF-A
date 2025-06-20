@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ea0d2c_223964d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-20T09:19:09Z",
+      "side": 1,
+      "message": "Hi Andre, this looks pretty close to merge bar some comments from Samuel, are you able to address these so we can progress the patch?",
+      "revId": "0ea4b19470c282777a78a914460e35668732f858",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c7ce6a0_56582832",
