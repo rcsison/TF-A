@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cd1bde_1f8c2dd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001610
+      },
+      "writtenOn": "2025-06-23T16:07:37Z",
+      "side": 1,
+      "message": "Other Ok for me",
+      "revId": "1bc28b0fb5828fc5ff91631aed9c4c5939bb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867bd4f2_67d2acfb",
+        "filename": "plat/arm/board/tc/tc_bl31_setup.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001610
+      },
+      "writtenOn": "2025-06-23T16:07:37Z",
+      "side": 1,
+      "message": "Use tabs for indentation",
+      "revId": "1bc28b0fb5828fc5ff91631aed9c4c5939bb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
