@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8b988b_92fb3b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-23T16:12:56Z",
+      "side": 1,
+      "message": "Minor style change. Resetting Verified+1.",
+      "revId": "fd4e60268e53c49b61fbe98e874a443afb9e384d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
