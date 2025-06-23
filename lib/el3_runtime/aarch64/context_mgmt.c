@@ -685,6 +685,10 @@ void cm_manage_extensions_el3(unsigned int my_idx)
 	}
 
 	pmuv3_init_el3();
+
+	if (is_feat_fgwte3_supported()) {
+		write_fgwte3_el3(FGWTE3_EL3_INIT_VAL);
+	}
 }
 #endif /* IMAGE_BL31 */
 
