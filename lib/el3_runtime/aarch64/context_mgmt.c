@@ -1135,6 +1135,10 @@ void cm_prepare_el3_exit(uint32_t security_state)
 				init_nonsecure_el2_unused(ctx);
 			}
 		}
+
+		if (is_feat_fgwte3_supported()) {
+			write_fgwte3_el3(FGWTE3_EL3_INIT_VAL);
+		}
 	}
 #if (!CTX_INCLUDE_EL2_REGS)
 	/* Restore EL1 system registers, only when CTX_INCLUDE_EL2_REGS=0 */
