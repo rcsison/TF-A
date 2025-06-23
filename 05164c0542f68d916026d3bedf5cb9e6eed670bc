@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "583700d5_e3292cf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-23T08:38:57Z",
+      "side": 1,
+      "message": "Thanks for fixing this - jfyi, there are hooks you can install to help catch this type of error in future [1].\n\nhttps://trustedfirmware-a.readthedocs.io/en/latest/getting_started/prerequisites.html#additional-steps-for-contributors",
+      "parentUuid": "39852254_a99b3997",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "05164c0542f68d916026d3bedf5cb9e6eed670bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a3cd204b_4b2040a8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
