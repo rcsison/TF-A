@@ -443,6 +443,13 @@
 #define ID_AA64MMFR3_EL1_TCRX_SHIFT		U(0)
 #define ID_AA64MMFR3_EL1_TCRX_MASK		ULL(0xf)
 
+/* ID_AA64MMFR4_EL1 definitions */
+#define ID_AA64MMFR4_EL1			S3_0_C0_C7_4
+
+#define ID_AA64MMFR4_EL1_FGWTE3_SHIFT		U(16)
+#define ID_AA64MMFR4_EL1_FGWTE3_MASK		ULL(0xf)
+#define FGWTE3_IMPLEMENTED			ULL(0x1)
+
 /* ID_AA64PFR1_EL1 definitions */
 
 #define ID_AA64PFR1_EL1_BT_SHIFT	U(0)
@@ -1621,5 +1628,49 @@
 #define MECIDR_EL2			S3_4_C10_C8_7
 #define MECIDR_EL2_MECIDWidthm1_MASK	U(0xf)
 #define MECIDR_EL2_MECIDWidthm1_SHIFT	U(0)
+
+/******************************************************************************
+ * FEAT_FGWTE3 - Fine Grained Write Trap
+ ******************************************************************************/
+#define FGWTE3_EL3			S3_6_C1_C1_5
+
+/* FGWTE3_EL3 Defintions */
+#define VBAR_EL3_BIT			(U(1) << 21)
+#define TTBR0_EL3_BIT			(U(1) << 20)
+#define TCR_EL3_BIT			(U(1) << 18)
+#define SPMROOTCR_EL3_BIT		(U(1) << 17)
+#define SCTLR2_EL3_BIT			(U(1) << 16)
+#define PIR_EL3_BIT			(U(1) << 14)
+#define MECID_RL_A_EL3_BIT		(U(1) << 12)
+#define MAIR2_EL3_BIT			(U(1) << 10)
+#define MAIR_EL3_BIT			(U(1) << 9)
+#define GPTBR_EL3_BIT			(U(1) << 8)
+#define GPCCR_EL3_BIT			(U(1) << 7)
+#define GCSPR_EL3_BIT			(U(1) << 6)
+#define GCSCR_EL3_BIT			(U(1) << 5)
+#define AMAIR2_EL3_BIT			(U(1) << 4)
+#define AMAIR_EL3_BIT			(U(1) << 3)
+#define AFSR1_EL3_BIT			(U(1) << 2)
+#define AFSR0_EL3_BIT			(U(1) << 1)
+#define ACTLR_EL3_BIT			(U(1) << 0)
+
+#define FGWTE3_EL3_INIT_VAL		(VBAR_EL3_BIT 		| 	\
+					 TTBR0_EL3_BIT 		|	\
+					 TCR_EL3_BIT		|	\
+					 SPMROOTCR_EL3_BIT	|	\
+					 SCTLR2_EL3_BIT		|	\
+					 PIR_EL3_BIT		|	\
+					 MECID_RL_A_EL3_BIT	|	\
+					 MAIR2_EL3_BIT		|	\
+					 MAIR_EL3_BIT		|	\
+					 GPTBR_EL3_BIT		|	\
+					 GPCCR_EL3_BIT		|	\
+					 GCSPR_EL3_BIT		|	\
+					 GCSCR_EL3_BIT		|	\
+					 AMAIR2_EL3_BIT		|	\
+					 AMAIR_EL3_BIT		|	\
+					 AFSR1_EL3_BIT		|	\
+					 AFSR0_EL3_BIT		|	\
+					 ACTLR_EL3_BIT)
 
 #endif /* ARCH_H */
