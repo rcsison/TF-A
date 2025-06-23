@@ -437,3 +437,10 @@ ENABLE_FEAT_GCIE			?=	0
 
 # Flag to enable access to Guarded Control Stack (FEAT_GCS).
 ENABLE_FEAT_GCS				?=	0
+
+#----
+#9.5
+#----
+
+# Flag to enable access to Fine Grained Write Traps EL3 (FEAT_FGWTE3)
+ENABLE_FEAT_FGWTE3			?=	0
