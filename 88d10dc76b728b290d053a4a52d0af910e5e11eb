@@ -289,6 +289,30 @@
       },
       "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8a9d2e_b4de3338",
+        "filename": "plat/ti/k3/common/drivers/pm/include/build_assert.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000096
+      },
+      "writtenOn": "2025-06-24T15:54:05Z",
+      "side": 1,
+      "message": "It\u0027s better if you can split this into 2 patches. The first should be a exact copy from the (CC0-licesnsed) source repo. The 2nd should apply the license modifications. It\u0027s important that you do not include any LGPLv2 modifications.",
+      "parentUuid": "f4cda7b8_45897b5d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
