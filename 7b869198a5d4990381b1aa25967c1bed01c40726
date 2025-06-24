@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84bfb459_367d6544",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-24T15:25:11Z",
+      "side": 1,
+      "message": "We would typically want to handle cold boot init failures similar to LFA Activate failure (for eg: mark RMM as failed on all CPUs). If we want to implement roll-back after LFA update, then this code can differ.\n\nIt is OK to have these prints for LFA update as well. The `update` can be retained and maybe useful in future (eg: rollback capability).",
+      "parentUuid": "3939ed23_928ffdb0",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee10ee4a_609bd939",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 8
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "``rmm_boot_failed`` indicates a fatal condition when set to true, as it helps prevent any further interaction with RMM (all SMCs intended for RMM are returned as SMC_UNK).\nHowever, in the case of an updated RMM image, it cannot be treated as fatal, since there is a possibility of switching back to the previously running RMM to keep the system operational.\nWhile this fallback mechanism is not implemented in this series, this is the reason why the flag is not updated to true during updated RMM failures.\n\n@Andre will have more insight on this.",
       "parentUuid": "bea390dd_0ea804c9",
+      "range": {
+        "startLine": 298,
+        "startChar": 3,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10e293f_40b55a90",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-24T15:25:11Z",
+      "side": 1,
+      "message": "Since we dont have the rollback capability implemented yet, for now the handling can remain the same IMO.",
+      "parentUuid": "e3c1c7db_4842424d",
       "range": {
         "startLine": 298,
         "startChar": 3,
