@@ -52,6 +52,24 @@
       "parentUuid": "55a82ff2_f0065ff1",
       "revId": "c9e02320fe33dfcb8182b13efb0812d97bb7035d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a255226f_0befb7bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-24T08:57:41Z",
+      "side": 1,
+      "message": "ok, I see by default TF-A initializes ENABLE_SPE_FOR_NS and ENABLE_FEAT_MPAM to 2.\nIn a way, these two flags are already enabled by default.\nLater for our platform we set  ENABLE_FEAT_MPAM \u003d 1.I hope setting  ENABLE_FEAT_MPAM to 1 does not change anything.\n\nWill discard this errata changes and test on our platform.",
+      "parentUuid": "5d795596_508cdca2",
+      "revId": "c9e02320fe33dfcb8182b13efb0812d97bb7035d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
