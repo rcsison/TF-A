@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9f9861_07950b98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000551
+      },
+      "writtenOn": "2025-06-24T05:12:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4146571b_3e3dcac8",
+      "revId": "36baee9e826c2b217260528ca934fa0fcfad27cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26881c78_6b987e52",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-06-23T19:40:53Z",
       "side": 1,
       "message": "will need to be super careful around cpu shutdown and power off sequence. I think this is good for the boot CPU and I see plat/ti/k3low/common/am62l_psci.c touching AINACTS in starting secondary CPUs, however, at least the arm spec\u0027s sequencing guidelines on shutdown - I dont see it in place (unless I am mistaken).\n\nplease update the commit message and lets get this rolling.",
+      "revId": "36baee9e826c2b217260528ca934fa0fcfad27cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c52faf7_6fd9725c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000551
+      },
+      "writtenOn": "2025-06-24T05:12:15Z",
+      "side": 1,
+      "message": "L2FLUSHREQ and AINACTS are to be touched during cluster powerdown and not core powerdown:\nhttps://developer.arm.com/documentation/ddi0500/j/Functional-Description/Power-management/Power-modes?lang\u003den#CJHDFCEE\n\nBoth k3_psci.c and am62l_psci.c seems to try to do a \"sanity\" check (comment above the code says: sanity check these are off before starting a core) which seems redundant and perhaps dangerous too depending on how TIFS side logic is written). Will send a separate patch to drop those TISCI requests.\n\nThanks for the review",
+      "parentUuid": "26881c78_6b987e52",
       "revId": "36baee9e826c2b217260528ca934fa0fcfad27cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
