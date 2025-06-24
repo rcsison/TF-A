@@ -104,6 +104,24 @@
       "parentUuid": "c53cbac0_c15e0103",
       "revId": "0850967db0aa0d4805cb02345d38fa97114307bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d64dcb_45963c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-24T03:30:41Z",
+      "side": 1,
+      "message": "Hi Harrison,\n\nCan you please guide me here? How to abandon this patch?\nI do not see any abandon button on this page.\nOn my dashboard, I can see abandon button when I select patch but its grayed, I can not click it",
+      "parentUuid": "6770a2d8_085810af",
+      "revId": "0850967db0aa0d4805cb02345d38fa97114307bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
