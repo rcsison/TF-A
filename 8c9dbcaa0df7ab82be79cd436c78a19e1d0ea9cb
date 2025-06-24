@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c51814_58b96815",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_dispatcher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "looks identical to mt8196\u0027s.",
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f6ea8a_ed50e3fd",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_hwreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "Please reuse mt8196\u0027s implementation as much as possible.",
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f110f5e4_5641605f",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_hwreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "use tab for indent",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fd66db_0bdc82da",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_hwreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "those can be shared with MT8196",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6085dab_0a338500",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_hwreq.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "Extract the common definitions to a separate header file and include that header file.",
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34d95d2_12dd05c4",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_stats.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "extract the common defitions.",
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eae87c3_9c8c0d6b",
+        "filename": "plat/mediatek/drivers/spm/mt8189/pcm_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "looks identical to mt8196\u0027s.",
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e47b73d_5f0579df",
+        "filename": "plat/mediatek/drivers/spm/mt8189/sleep_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "looks identical to mt8196\u0027s.",
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1a7001_0aa50be1",
+        "filename": "plat/mediatek/drivers/spm/mt8189/sleep_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "use tab",
+      "range": {
+        "startLine": 15,
+        "startChar": 34,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76031e8_ffb5a6c7",
+        "filename": "plat/mediatek/mt8189/include/platform_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "irrelative changes.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e57190_d0f939ea",
+        "filename": "plat/mediatek/mt8189/include/platform_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "use tab",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66705637_9f56de9d",
+        "filename": "plat/mediatek/mt8189/include/platform_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-24T09:21:22Z",
+      "side": 1,
+      "message": "irrelative changes",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "8c9dbcaa0df7ab82be79cd436c78a19e1d0ea9cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
