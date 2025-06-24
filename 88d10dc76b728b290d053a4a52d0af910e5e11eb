@@ -241,6 +241,30 @@
       },
       "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888b8175_07ec1cd2",
+        "filename": "plat/ti/k3/common/drivers/pm/include/build_assert.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000096
+      },
+      "writtenOn": "2025-06-24T10:30:13Z",
+      "side": 1,
+      "message": "I hadn\u0027t realised that CC0 claims that it\u0027s OK to relicense these files. I\u0027m going to check internally that we\u0027re OK for these to be relicensed to BSD-3-Clause.",
+      "parentUuid": "ecfb5ac7_2b75fdbb",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
