@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dba80a88_37d902ad",
+        "filename": "include/lib/mmio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-06-24T08:57:21Z",
+      "side": 1,
+      "message": "Hi @Boyan,\n\nI understand your concern. One approach to address this is to remove the inclusion of the `drivers/delay_timer.h` header from this file. This would require each user of the `mmio_read_32_poll_timeout` macro to explicitly include the header themselves.\n\nAlternatively, I could create a new header file (e.g. `include/lib/mmio_poll.h`) specifically for the timeout read macros, which can then be included wherever needed.\n\nWhat are your thoughts on these two options?\n\nRegards,\nGhennadi",
+      "parentUuid": "20eccb67_bd484ba9",
+      "revId": "e2058404c97780fba60e82eb4855f5326b70dd59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7243fc75_25ce8734",
         "filename": "include/lib/mmio.h",
         "patchSetId": 2
