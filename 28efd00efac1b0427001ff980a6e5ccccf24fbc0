@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb8560d_22fd29de",
+        "filename": "plat/qemu/qemu/qemu_measured_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-06-24T07:07:39Z",
+      "side": 1,
+      "message": "Please improve the style to make it easier to read, for example as:\n\n        int rc;\n\n        /*\n         * Here we assume that BL1/ROM code doesn\u0027t have the driver\n         * to measure the BL2 code which is a common case for\n         * already existing platforms\n         */\n        rc \u003d event_log_init_and_reg(event_log, event_log + sizeof(event_log),\n                                    \u0026crypto_hash_info);",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 63
+      },
+      "revId": "28efd00efac1b0427001ff980a6e5ccccf24fbc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
