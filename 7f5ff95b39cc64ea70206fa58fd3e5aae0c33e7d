@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e79ffc5_f0b18445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-06-24T14:55:04Z",
+      "side": 1,
+      "message": "Looks like what other platforms have so that seems okay to me. I also see the following check in the other platforms, do we need the same check here?:\n\n/* We expect the \u0027state id\u0027 to be zero */\nif (psci_get_pstate_id(power_state))\n\treturn PSCI_E_INVALID_PARAMS;",
+      "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
