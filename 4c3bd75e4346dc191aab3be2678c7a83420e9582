@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bff8d5c_5791df41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-06-24T09:54:33Z",
+      "side": 1,
+      "message": "Can you please resolve the licensing concerns in priority as expressed in the review comment? Thank you.",
+      "revId": "4c3bd75e4346dc191aab3be2678c7a83420e9582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddde07b7_d79e9cb3",
         "filename": "plat/ti/k3/board/am62l/pm/soc_pm.mk",
         "patchSetId": 3
