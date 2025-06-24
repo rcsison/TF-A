@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74050de8_6aa37f6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-24T08:04:03Z",
+      "side": 1,
+      "message": "Unrelated CI failure: https://ci.trustedfirmware.org/job/tf-a-builder/147888/artifact/artefacts/debug/build/html/components/ffa-manifest-binding.html.",
+      "revId": "84c309e20fb70195f56d38788a07979bddb51b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
