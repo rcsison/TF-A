@@ -51,6 +51,24 @@
       "parentUuid": "4e79ffc5_f0b18445",
       "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5ec6fb_2c24ffa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001507
+      },
+      "writtenOn": "2025-06-24T18:22:56Z",
+      "side": 1,
+      "message": "Yes adding that line allows for CPU standby to be entered. The only thing to consider for a default helper function would be if CPU standby or a similar retention state is always expected to be implemented.",
+      "parentUuid": "159ff1e4_a5e5e826",
+      "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
