@@ -16,6 +16,23 @@
       "message": "CI failure is for below:\n\n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\n\nNew source files have been identified in your patch..\nplat/arm/board/juno/juno_bl1_measured_boot.c\nplat/arm/board/juno/juno_bl2_measured_boot.c\nplat/arm/board/juno/juno_common_measured_boot.c\nplat/arm/board/juno/juno_el3_spmc.c\n\nSo, It\u0027s ignorable.",
       "revId": "3c38402e7c6905fe7d724cdbec38364b19c4d257",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c35c8d_7dcb8687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-24T07:57:50Z",
+      "side": 1,
+      "message": "Hi Levi,\n\nCould you please rebase your change on the master branch? The transfer list library is now a submodule including some of your earlier changes. You may need to drop a couple of your patches.",
+      "revId": "3c38402e7c6905fe7d724cdbec38364b19c4d257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
