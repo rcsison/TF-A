@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20eccb67_bd484ba9",
+        "filename": "include/lib/mmio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-24T06:28:59Z",
+      "side": 1,
+      "message": "I can see the argument and it makes sense. I\u0027m only worried about the dependency on the delay_timer. mmio.h is meant to be standalone and included in quite a lot of places.\n\nI\u0027m not sure to be honest",
+      "parentUuid": "68f75f01_19750cdf",
+      "revId": "e2058404c97780fba60e82eb4855f5326b70dd59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7243fc75_25ce8734",
         "filename": "include/lib/mmio.h",
         "patchSetId": 2
