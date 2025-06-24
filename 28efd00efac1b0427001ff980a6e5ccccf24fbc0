@@ -22,6 +22,30 @@
       },
       "revId": "28efd00efac1b0427001ff980a6e5ccccf24fbc0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1839c6fc_93f5b226",
+        "filename": "plat/qemu/qemu/qemu_measured_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-24T16:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcb8560d_22fd29de",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 63
+      },
+      "revId": "28efd00efac1b0427001ff980a6e5ccccf24fbc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
