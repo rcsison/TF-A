@@ -529,6 +529,30 @@
       },
       "revId": "d7471817da3466690889244dcca7418cc1faa34a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ed706a_34c86d6c",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-24T15:50:15Z",
+      "side": 1,
+      "message": "The design should be such that bl31_plat_get_next_image_ep_info() should be able to provide the entrypoint for RMM and it would work irrespective of A/B or image overwrite update. \n\nI think RMMD in general should be made agnostic to LFA mechanism if possible.",
+      "parentUuid": "e6d53d94_d1a50d06",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb22a2e8_71115ebf",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-24T15:50:15Z",
+      "side": 1,
+      "message": "This is OK for now, but we may want to something different in future",
+      "revId": "f0d47763d8726315f96dc19b2d57bee4d554ea8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9aeaa2_d6f6c8ab",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-24T15:50:15Z",
+      "side": 1,
+      "message": "I need to see the full implementation but the abstraction seems to be at wrong level. The TF-A generic LFA should do the necesssary and invoke the callback corresponding to component only for specific component actions.\n\nSo all the logic for holding pen/release/start should be in LFA generic code. \n\n\nIdeally RMMD should only have this implemented:\n\n```\n\tcm_el2_sysregs_context_save(NON_SECURE);\n\t// Also need to reset the REALM context ?\n\trmmd_primary_warm_reset();\n\t\t\n\tcm_el2_sysregs_context_restore(NON_SECURE);\n```",
+      "revId": "f0d47763d8726315f96dc19b2d57bee4d554ea8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f75eb98_5dd61467",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-24T15:50:15Z",
+      "side": 1,
+      "message": "similar to comment above, LFA  generics in component can be reduced I think.",
+      "revId": "f0d47763d8726315f96dc19b2d57bee4d554ea8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
