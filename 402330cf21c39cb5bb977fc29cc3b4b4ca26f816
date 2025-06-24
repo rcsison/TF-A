@@ -63,6 +63,30 @@
       },
       "revId": "402330cf21c39cb5bb977fc29cc3b4b4ca26f816",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa87331_e6d2f5e4",
+        "filename": "bl1/aarch64/bl1_context_mgmt.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-06-24T14:40:49Z",
+      "side": 1,
+      "message": "Hi Yann, i agree that casting with uint32_t does not look clearer but at the same time i dont want u_register_t be over used (looking at u_register_t in code always gives impression that it is related with some CPU registers). I was checking the code to ensure that security state is not used for some computation like \n\"scr_el3 | security_state\" but could not find one.\n\nThere are two alternatives\n1.use uint32_t or size_t\n2.Converting security state to an enum for security state \ntypedef enum {\n    SECURE \u003d 0x0U,\n    NON_SECURE \u003d 0x1U,\n    REALM \u003d 0x21U\n} security_state_t;",
+      "parentUuid": "dc909265_0372f19a",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "402330cf21c39cb5bb977fc29cc3b4b4ca26f816",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
