@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440836bd_7b877c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-06-24T15:25:36Z",
+      "side": 1,
+      "message": "IIRC, we dont want to add the update_image_info API. Correct @Manish?",
+      "revId": "e972b67e299572b64259cd338ab54daf2bc904cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
