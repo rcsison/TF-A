@@ -16,6 +16,23 @@
       "message": "Looks like what other platforms have so that seems okay to me. I also see the following check in the other platforms, do we need the same check here?:\n\n/* We expect the \u0027state id\u0027 to be zero */\nif (psci_get_pstate_id(power_state))\n\treturn PSCI_E_INVALID_PARAMS;",
       "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159ff1e4_a5e5e826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-06-24T15:02:26Z",
+      "side": 1,
+      "message": "We also just recently removed this function for our K3 platform as CPU suspend was not supported[0]. What has changed since then? The only thing different is we now add the following line:\n\n`CORE_PWR_STATE(req_state) \u003d PLAT_MAX_RET_STATE;`\n\nIs that all that was needed to allow the calling `psci_cpu_suspend()` to function correctly? If so maybe we should have a default helper function for platforms that only need trivial validation like this. That doesn\u0027t need to be done as part of this PR, just something to think about.\n\n[0] https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38864",
+      "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
