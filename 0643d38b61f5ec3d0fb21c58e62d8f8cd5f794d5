@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c39e00_be78f126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-25T15:18:48Z",
+      "side": 1,
+      "message": "Sorry to be pedantic but this looks like it\u0027s gone over the 72 char limit :(",
+      "revId": "0643d38b61f5ec3d0fb21c58e62d8f8cd5f794d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56786f79_f1698944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-06-25T15:18:48Z",
+      "side": 1,
+      "message": "Minor nit otherwise LGTM",
+      "revId": "0643d38b61f5ec3d0fb21c58e62d8f8cd5f794d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
