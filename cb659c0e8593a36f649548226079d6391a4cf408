@@ -52,6 +52,24 @@
       "parentUuid": "04e3f027_1234a69b",
       "revId": "cb659c0e8593a36f649548226079d6391a4cf408",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b335177d_b23417b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-25T04:32:40Z",
+      "side": 1,
+      "message": "Ok, will abandon this patch and put a comment in context_mgmt.c",
+      "parentUuid": "43f5f15a_27fd3d26",
+      "revId": "cb659c0e8593a36f649548226079d6391a4cf408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
