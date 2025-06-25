@@ -69,6 +69,24 @@
       "parentUuid": "159ff1e4_a5e5e826",
       "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7a47bb_35fc3323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-06-25T16:46:25Z",
+      "side": 1,
+      "message": "If we do at some point using the pstate id then it would be good to have all the older versions of TF-A checking it and fail out as they wouldn\u0027t know what to do with it being anything other than 0. But for now I\u0027m fine either way.",
+      "parentUuid": "d435aea8_f738a76b",
+      "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
