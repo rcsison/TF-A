@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146dfcb8_6bb77ced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-25T08:41:12Z",
+      "side": 1,
+      "message": "@harrison, do you know what this failure is ?\n\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/386/",
+      "revId": "aed177ce0067b77ca39c85d0ae1d733c874d1541",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
