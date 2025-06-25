@@ -87,6 +87,24 @@
       "parentUuid": "d435aea8_f738a76b",
       "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c086e722_f1407e1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001507
+      },
+      "writtenOn": "2025-06-25T18:00:19Z",
+      "side": 1,
+      "message": "That makes sense. It should fail if its anything other than 0 so in the future if someone is using an outdated TFA they will be clued in on it.\n\nI do think we should align on some sort of encoding before adding that check since in the PSCI docs, it says that 0x1 is a valid pstate id encoding for standby. I don\u0027t want to add in a check for pstate id only being 0 and then cause a bug because we decide to go with a standby encoding of 0x1.",
+      "parentUuid": "2d7a47bb_35fc3323",
+      "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
