@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dec17dfa_21239c1a",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-25T08:44:44Z",
+      "side": 1,
+      "message": "I see.  RMM would take care of global allocation during cold boot, can the secondaries ignore global allocation for now ?\n\nThat way EL3 can pass per-cpu cookie and RMM will just use the cookie on the primary core for global struct.",
+      "parentUuid": "5160f719_b20acc9f",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "3c89bfec2bf5fc6319eff922046117573d4e3bde",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a80e80a4_0a275d57",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 1
