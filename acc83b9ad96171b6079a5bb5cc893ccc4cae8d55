@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74d1562a_c55fbf8d",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-06-25T08:46:09Z",
+      "side": 1,
+      "message": "Actually all of this implementation can be in platform since platform may have several pools of memory for reserving mem.\n\nCould introduce a new platform API , say `plat_rmmd_reserve_mem()` and move this implementation to the platform layer.",
+      "parentUuid": "0e482df4_b76472d9",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "acc83b9ad96171b6079a5bb5cc893ccc4cae8d55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3098dba4_8ff3226b",
         "filename": "services/std_svc/rmmd/rmmd_mem.c",
         "patchSetId": 2
