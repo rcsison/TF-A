@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b983242_7cb6abba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-25T08:30:57Z",
+      "side": 1,
+      "message": "@Yann, this patch touches st platforms, could you have a look please?",
+      "revId": "70f8e843cfff8ab5b5e33ac5f0095310bb290a1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
