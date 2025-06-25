@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36ea46dc_ca1ed96c",
+        "filename": "include/lib/mmio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-25T08:28:31Z",
+      "side": 1,
+      "message": "\u003e One approach to address this is to remove the inclusion of the drivers/delay_timer.h header from this file.\n\nI suppose that would be fine\n\n\u003e Alternatively, I could create a new header file\n\nIf you go this route, might as well use the delay_driver header, we\u0027ve got plenty of headers.\n\nI don\u0027t mind either.",
+      "parentUuid": "dba80a88_37d902ad",
+      "revId": "e2058404c97780fba60e82eb4855f5326b70dd59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7243fc75_25ce8734",
         "filename": "include/lib/mmio.h",
         "patchSetId": 2
