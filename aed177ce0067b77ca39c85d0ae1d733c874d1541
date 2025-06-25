@@ -16,6 +16,23 @@
       "message": "@harrison, do you know what this failure is ?\n\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/386/",
       "revId": "aed177ce0067b77ca39c85d0ae1d733c874d1541",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d6339d_c5c16632",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-06-25T08:43:34Z",
+      "side": 1,
+      "message": "@raunyang, can you rebase the patch to the latest integration branch ? So I can trigger the CI again.",
+      "revId": "aed177ce0067b77ca39c85d0ae1d733c874d1541",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
