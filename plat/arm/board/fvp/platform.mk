@@ -599,3 +599,12 @@ $(eval $(call add_define,PLAT_TEST_SPM))
 ifeq (${LFA_SUPPORT},1)
 BL31_SOURCES            +=      plat/arm/board/fvp/fvp_lfa.c
 endif
+
+ifeq ($(ARM_GPT_SUPPORT),1)
+    SEPARATE_BL2_FIP  :=	1
+endif
+
+ifeq (${SEPARATE_BL2_FIP},1)
+$(eval $(call TOOL_ADD_PAYLOAD,${FVP_FW_CONFIG},--fw-config,${FVP_FW_CONFIG},BL2_))
+$(eval $(call TOOL_ADD_PAYLOAD,${FVP_TB_FW_CONFIG},--tb-fw-config,${FVP_TB_FW_CONFIG},BL2_))
+endif

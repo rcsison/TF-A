@@ -438,6 +438,9 @@ ifneq (${DECRYPTION_SUPPORT},none)
 	ENC_ARGS += -n ${ENC_NONCE}
 	FIP_DEPS += enctool
 	FWU_FIP_DEPS += enctool
+	ifeq (${SEPARATE_BL2_FIP},1)
+		BL2_FIP_DEPS += enctool
+	endif #(SEPARATE_BL2_FIP)
 endif #(DECRYPTION_SUPPORT)
 
 ifeq ($(MEASURED_BOOT)-$(TRUSTED_BOARD_BOOT),1-1)
@@ -977,8 +980,16 @@ endif
 
 BL2_SOURCES := $(sort ${BL2_SOURCES})
 
-$(if ${BL2}, $(eval $(call TOOL_ADD_IMG,bl2,--${FIP_BL2_ARGS})),\
+ifeq (${SEPARATE_BL2_FIP},1)
+$(if ${BL2}, $(eval $(call TOOL_ADD_IMG,bl2,--${FIP_BL2_ARGS},BL2_)), \
+	$(eval $(call MAKE_BL,bl2,${FIP_BL2_ARGS},BL2_)))
+
+$(eval $(call CERT_ADD_CMD_OPT,$(BUILD_PLAT)/bl2.bin,--${FIP_BL2_ARGS}))
+
+else
+$(if ${BL2}, $(eval $(call TOOL_ADD_IMG,bl2,--${FIP_BL2_ARGS})), \
 	$(eval $(call MAKE_BL,bl2,${FIP_BL2_ARGS})))
+endif #(SEPARATE_BL2_FIP)
 
 endif #(NEED_BL2)
 
@@ -1149,6 +1160,16 @@ certificates: ${CRT_DEPS} ${CRTTOOL} ${DTBS}
 	$(s)echo
 endif #(GENERATE_COT)
 
+ifeq (${SEPARATE_BL2_FIP},1)
+${BUILD_PLAT}/${BL2_FIP_NAME}: ${BL2_FIP_DEPS} ${FIPTOOL} ${BUILD_PLAT}/${FIP_NAME}
+	$(eval ${CHECK_BL2_FIP_CMD})
+	$(q)${FIPTOOL} create ${BL2_FIP_ARGS} $@
+	$(q)${FIPTOOL} info $@
+	$(s)echo
+	$(s)echo "Built $@ successfully"
+	$(s)echo
+endif #(SEPARATE_BL2_FIP)
+
 ${BUILD_PLAT}/${FIP_NAME}: ${FIP_DEPS} ${FIPTOOL}
 	$(eval ${CHECK_FIP_CMD})
 	$(q)${FIPTOOL} create ${FIP_ARGS} $@
@@ -1175,7 +1196,12 @@ ${BUILD_PLAT}/${FWU_FIP_NAME}: ${FWU_FIP_DEPS} ${FIPTOOL}
 	$(s)echo
 
 fiptool: ${FIPTOOL}
+ifeq (${SEPARATE_BL2_FIP},1)
+bl2_fip: ${BUILD_PLAT}/${BL2_FIP_NAME}
+fip: bl2_fip
+else
 fip: ${BUILD_PLAT}/${FIP_NAME}
+endif #(SEPARATE_BL2_FIP)
 fwu_fip: ${BUILD_PLAT}/${FWU_FIP_NAME}
 
 # symlink for compatibility before tools were in the build directory
