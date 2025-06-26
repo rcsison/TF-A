@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f95ae13_c72cea65",
+        "filename": "drivers/marvell/odyssey/gti_watchdog.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "Variable in_use_lock is getting used as counter instead of lock.\nIf atomic is not supported, then in_use_lock becomes normal int variable.\nIs there any other way to make sure atomicity?",
+      "parentUuid": "4fec6a0e_858ba742",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe1cf727_1baf2f28",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-27T10:19:02Z",
       "side": 1,
       "message": "please leave a comment that this is not entirely generic. I\u0027m not sure who introduces this,",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b103b378_0f4e905e",
+        "filename": "include/arch/aarch64/arch_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "This is required for Marvell platform.\nWhy do you say, its not generic, this register is part of ARM arch.",
+      "parentUuid": "fe1cf727_1baf2f28",
       "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f71ac054_873146b3",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "One is NX ---\u003e  NEOVERSE_Nx_EXTERNAL_LLC\nOther is VX ---\u003e NEOVERSE_Vx_EXTERNAL_LLC\n\nWhy it is redundant?",
+      "parentUuid": "f5b2b3a5_2e64c69f",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cdbb1b5_455b3a23",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-05-27T10:19:02Z",
       "side": 1,
       "message": "since this has platform specific calls it shouldn\u0027t be in a generic header",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e4c65b_cff6dfd8",
+        "filename": "lib/xlat_tables_v2/xlat_tables_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "prints are generic, so I will keep debug prints\nbut change define condition to enable them.Something like this\n\n#if defined(VERBOSE_MMAP_INFO) \u0026\u0026 LOG_LEVEL \u003e\u003d LOG_LEVEL_VERBOSE\n#define dprint(...) printf(__VA_ARGS__)\n#else\n#define dprint(...) (void)0\n#endif",
+      "parentUuid": "7cdbb1b5_455b3a23",
       "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -86,6 +158,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a9076b_62ff3fc0",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "We are already setting ARM_ARCH_MAJOR and ARM_ARCH_MINOR at marvell sdk build level.",
+      "parentUuid": "291857c7_38d8fa29",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ddc49ea_a668e19f",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-05-27T10:19:02Z",
       "side": 1,
       "message": "nit: it would be preferred if the patch complied with -Wall (and ideally -Wextra)",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebdfbcb_76129ce4",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "I see TF-A Makefile already enables -Wall and -Wextra flags\n\n# General warnings\nWARNINGS                :\u003d      -Wall -Wmissing-include-dirs -Wunused   \\\n                                -Wdisabled-optimization -Wvla -Wshadow  \\\n                                -Wredundant-decls\n# stricter warnings\nWARNINGS                +\u003d      -Wextra -Wno-trigraphs",
+      "parentUuid": "0ddc49ea_a668e19f",
       "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -120,6 +228,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2bd97b_3719c95c",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "no-outline-atomics basically disable out of line atomic operations.\nHow does USE_SPINLOCK_CAS can help here?",
+      "parentUuid": "c928904f_2984a1db",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22671590_7d5ea218",
@@ -133,6 +259,24 @@
       "writtenOn": "2025-05-27T10:19:02Z",
       "side": 1,
       "message": "nit: default is already 0, redundant. Same for HANDLE_EA_EL3_FIRST, ENABLE_FEAT_RAS, ENABLE_FEAT_FGT,",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643ed045_89924278",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "Yes, thats correct.\nBut keep them in makefile, so that when required just enable them by setting to 1.",
+      "parentUuid": "22671590_7d5ea218",
       "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -160,6 +304,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72ef310_b361e12c",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "ok, will remove this",
+      "parentUuid": "cb23ede1_85c694b0",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53715b5b_bb538d5f",
@@ -177,6 +345,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1c136a_0aeec47b",
+        "filename": "plat/marvell/odyssey/common/ody_gicv3.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "Thanks for this suggestion.\nBut right now, we have not thought of using USE_GIC_DRIVER\u003d3.\nFirst target is to merge platform support to TF-A and then add subsequent enhancement.",
+      "parentUuid": "53715b5b_bb538d5f",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4e2b5b7_a5bc978c",
@@ -190,6 +376,30 @@
       "writtenOn": "2025-05-27T10:19:02Z",
       "side": 1,
       "message": "the PSCI library is now capable of doing this itself. It is preferred to let it do so at it can apply errata without explicit platform support. It also makes all code simpler. Please migrate.\n\nThe other __dead2 hooks should also return. An example of a recently added platform where we did this: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33626",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679e3d5d_196e9c00",
+        "filename": "plat/marvell/odyssey/common/ody_legacy_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-26T09:21:20Z",
+      "side": 1,
+      "message": "As I mention in early comment, we will add enhancement in subsequent patches.\n\nCan you point me to exact code for __dead2 hook return.",
+      "parentUuid": "a4e2b5b7_a5bc978c",
       "range": {
         "startLine": 91,
         "startChar": 1,
