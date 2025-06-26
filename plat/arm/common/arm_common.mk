@@ -200,6 +200,15 @@ ifeq (${ARM_GPT_SUPPORT}, 1)
 			drivers/partition/partition.c
 endif
 
+SEPARATE_BL2_FIP		:=	0
+$(eval $(call assert_boolean,SEPARATE_BL2_FIP))
+$(eval $(call add_define,SEPARATE_BL2_FIP))
+ifeq (${ARM_GPT_SUPPORT}, 1)
+  ifeq ($(PLAT),fvp)
+    SEPARATE_BL2_FIP  :=	1
+  endif
+endif
+
 # Enable CRC instructions via extension for ARMv8-A CPUs.
 # For ARMv8.1-A, and onwards CRC instructions are default enabled.
 # Enable HW computed CRC support unconditionally in BL2 component.
