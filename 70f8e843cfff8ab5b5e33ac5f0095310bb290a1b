@@ -16,6 +16,24 @@
       "message": "@Yann, this patch touches st platforms, could you have a look please?",
       "revId": "70f8e843cfff8ab5b5e33ac5f0095310bb290a1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1603f77d_3f0bf79b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-26T09:34:38Z",
+      "side": 1,
+      "message": "Hi Boyan, I\u0027ve several issues when testing this series manually.\nAt least with fiptool (I haven\u0027t tested yet the cert_create).\nWhen I run the command that is used by the CI+2 for testing STM32MP157C-EV1 board (see for example https://ci.trustedfirmware.org/job/tf-a-builder/146100/), I\u0027ve this error:\n```\npoetry run make AARCH32_SP\u003dsp_min ARCH\u003daarch32 ARM_ARCH_MAJOR\u003d7 CROSS_COMPILE\u003darm-none-eabi- PLAT\u003dstm32mp1 STM32MP_EMMC\u003d1 STM32MP_SDMMC\u003d1 DTB_FILE_NAME\u003dstm32mp157c-ev1.dtb DEBUG\u003d0 V\u003d1 SPIN_ON_BL1_EXIT\u003d0 fiptool all\nIncluding bl32/sp_min/sp_min.mk\nmake PLAT\u003dstm32mp1 CPPFLAGS\u003d\"-DVERSION\u003d\u0027\\\"v2.13.0(release):v2.13.0-193-gb2e1fa2226\\\"\u0027\" OPENSSL_DIR\u003d/usr DEBUG\u003d0 --no-print-directory -C tools/fiptool all\nmkdir -p \u0027/tools/fiptool/\u0027\nmkdir: cannot create directory ‘/tools’: Permission denied\nmake[1]: *** [../../make_helpers/build-rules.mk:18: /tools/fiptool/] Error 1\nmake: *** [Makefile:1834: /local/git_mirrors/trusted-firmware-a/build/stm32mp1/release/tools/fiptool/fiptool] Error 2\n```\nStrange that CI didn\u0027t catch this. I\u0027ll check again if something could be missing in my environment.\nIt seems OK if I set the BUILD_PLAT in the make command line.\n\nAnd I have some other errors if I don\u0027t precise the fiptool rule in the build command. I can see this kind of trace:\nBuilt ${BUILD_PLAT}/tools/fiptool/fiptool successfully\nBut the tool is in ./tools/fiptool/${BUILD_PLAT}/tools/fiptool\n\nI\u0027ll try to check what could be wrong.\nI\u0027ll also check the cert_create tool.",
+      "parentUuid": "1b983242_7cb6abba",
+      "revId": "70f8e843cfff8ab5b5e33ac5f0095310bb290a1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
