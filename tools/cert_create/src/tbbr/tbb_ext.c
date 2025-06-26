@@ -47,7 +47,8 @@ static ext_t tbb_ext[] = {
 		.sn = "TrustedBootFirmwareHash",
 		.ln = "Trusted Boot Firmware hash (SHA256)",
 		.asn1_type = V_ASN1_OCTET_STRING,
-		.type = EXT_TYPE_HASH
+		.type = EXT_TYPE_HASH,
+		.optional = 1
 	},
 	[TRUSTED_BOOT_FW_CONFIG_HASH_EXT] = {
 		.oid = TRUSTED_BOOT_FW_CONFIG_HASH_OID,
