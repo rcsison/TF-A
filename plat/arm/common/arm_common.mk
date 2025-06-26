@@ -200,6 +200,11 @@ ifeq (${ARM_GPT_SUPPORT}, 1)
 			drivers/partition/partition.c
 endif
 
+# Define the separation of BL2 flag, by default it is disabled.
+SEPARATE_BL2_FIP		:=	0
+$(eval $(call assert_boolean,SEPARATE_BL2_FIP))
+$(eval $(call add_define,SEPARATE_BL2_FIP))
+
 # Enable CRC instructions via extension for ARMv8-A CPUs.
 # For ARMv8.1-A, and onwards CRC instructions are default enabled.
 # Enable HW computed CRC support unconditionally in BL2 component.
