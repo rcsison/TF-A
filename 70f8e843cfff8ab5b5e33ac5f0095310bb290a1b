@@ -52,6 +52,24 @@
       "parentUuid": "1603f77d_3f0bf79b",
       "revId": "70f8e843cfff8ab5b5e33ac5f0095310bb290a1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e96a93_dbb6ff65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-26T14:07:20Z",
+      "side": 1,
+      "message": "Thanks for the update! It is better but it seems there is still an issue when the BUILD_PLAT is relative, see the 3 steps below:\n\nWithout BUILD_PLAT:\n```\nmake CROSS_COMPILE\u003darm-none-eabi- PLAT\u003dstm32mp1 ARCH\u003daarch32 ARM_ARCH_MAJOR\u003d7 DTB_FILE_NAME\u003dstm32mp157c-ev1.dtb DEBUG\u003d1 STM32MP_SDMMC\u003d1 PSA_FWU_SUPPORT\u003d1 AARCH32_SP\u003doptee -j15 fiptool all\nfind . -type f -name fiptool\n./build/stm32mp1/debug/tools/fiptool/fiptool\n```\nWith relative BUILD_PLAT\u003dbuild/mp15:\n```\nmake CROSS_COMPILE\u003darm-none-eabi- BUILD_PLAT\u003dbuild/mp15 PLAT\u003dstm32mp1 ARCH\u003daarch32 ARM_ARCH_MAJOR\u003d7 DTB_FILE_NAME\u003dstm32mp157c-ev1.dtb DEBUG\u003d1 STM32MP_SDMMC\u003d1 PSA_FWU_SUPPORT\u003d1 AARCH32_SP\u003doptee -j15 fiptool all\nfind . -type f -name fiptool\n./tools/fiptool/build/mp15/tools/fiptool/fiptool\n```\n\nWith the same BUILD_PLAT, but with the full path:\n```\nmake CROSS_COMPILE\u003darm-none-eabi- BUILD_PLAT\u003d$(pwd)/build/mp15 PLAT\u003dstm32mp1 ARCH\u003daarch32 ARM_ARCH_MAJOR\u003d7 DTB_FILE_NAME\u003dstm32mp157c-ev1.dtb DEBUG\u003d1 STM32MP_SDMMC\u003d1 PSA_FWU_SUPPORT\u003d1 AARCH32_SP\u003doptee -j15 fiptool all\nfind . -type f -name fiptool\n./build/mp15/tools/fiptool/fiptool\n```",
+      "parentUuid": "4584b4ac_c84fb38a",
+      "revId": "70f8e843cfff8ab5b5e33ac5f0095310bb290a1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
