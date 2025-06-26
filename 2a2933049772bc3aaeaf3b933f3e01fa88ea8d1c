@@ -16,6 +16,24 @@
       "message": "Do I need to fix any ci-bot reported issue?",
       "revId": "2a2933049772bc3aaeaf3b933f3e01fa88ea8d1c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4598bc6_b712ec4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-26T07:28:28Z",
+      "side": 1,
+      "message": "usually yes. The test failures seem to be due to an obsolete base. Could you rebase and try again please?",
+      "parentUuid": "46b51b67_175807ff",
+      "revId": "2a2933049772bc3aaeaf3b933f3e01fa88ea8d1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
