@@ -812,6 +812,7 @@ ifneq (${DECRYPTION_SUPPORT},none)
 	ENC_ARGS += -n ${ENC_NONCE}
 	FIP_DEPS += enctool
 	FWU_FIP_DEPS += enctool
+	BL2_FIP_DEPS += enctool
 endif #(DECRYPTION_SUPPORT)
 
 ifdef EL3_PAYLOAD_BASE
@@ -1634,8 +1635,10 @@ endif
 
 BL2_SOURCES := $(sort ${BL2_SOURCES})
 
-$(if ${BL2}, $(eval $(call TOOL_ADD_IMG,bl2,--${FIP_BL2_ARGS})),\
-	$(eval $(call MAKE_BL,bl2,${FIP_BL2_ARGS})))
+$(if ${BL2}, $(eval $(call TOOL_ADD_IMG,bl2,--${FIP_BL2_ARGS},BL2_)), \
+	$(eval $(call MAKE_BL,bl2,${FIP_BL2_ARGS},BL2_)))
+
+$(eval $(call CERT_ADD_CMD_OPT,$(BUILD_PLAT)/bl2.bin,--${FIP_BL2_ARGS}))
 
 endif #(NEED_BL2)
 
@@ -1801,6 +1804,14 @@ certificates: ${CRT_DEPS} ${CRTTOOL}
 	$(s)echo
 endif #(GENERATE_COT)
 
+${BUILD_PLAT}/${BL2_FIP_NAME}: ${BL2_FIP_DEPS} ${FIPTOOL}
+	$(eval ${CHECK_BL2_FIP_CMD})
+	$(q)${FIPTOOL} create ${BL2_FIP_ARGS} $@
+	$(q)${FIPTOOL} info $@
+	$(s)echo
+	$(s)echo "Built $@ successfully"
+	$(s)echo
+
 ${BUILD_PLAT}/${FIP_NAME}: ${FIP_DEPS} ${FIPTOOL}
 	$(eval ${CHECK_FIP_CMD})
 	$(q)${FIPTOOL} create ${FIP_ARGS} $@
@@ -1827,7 +1838,8 @@ ${BUILD_PLAT}/${FWU_FIP_NAME}: ${FWU_FIP_DEPS} ${FIPTOOL}
 	$(s)echo
 
 fiptool: ${FIPTOOL}
-fip: ${BUILD_PLAT}/${FIP_NAME}
+bl2_fip: ${BUILD_PLAT}/${BL2_FIP_NAME}
+fip: ${BUILD_PLAT}/${FIP_NAME} bl2_fip
 fwu_fip: ${BUILD_PLAT}/${FWU_FIP_NAME}
 
 ${FIPTOOL}: FORCE
