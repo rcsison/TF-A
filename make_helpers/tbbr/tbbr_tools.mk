@@ -90,6 +90,9 @@ ifeq (${NEED_BL2},yes)
 ifeq (${RESET_TO_BL2}, 0)
 ifneq (${COT},cca)
 $(eval $(call TOOL_ADD_PAYLOAD,${BUILD_PLAT}/tb_fw.crt,--tb-fw-cert))
+ifeq (${SEPARATE_BL2_FIP},1)
+$(eval $(call TOOL_ADD_PAYLOAD,${BUILD_PLAT}/tb_fw.crt,--tb-fw-cert,,BL2_))
+endif
 endif
 endif
 endif
