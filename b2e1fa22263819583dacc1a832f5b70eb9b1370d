@@ -16,6 +16,23 @@
       "message": "@Jiafei/@Pankaj could you provide CoR?",
       "revId": "b2e1fa22263819583dacc1a832f5b70eb9b1370d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a857a189_1faea1a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000209
+      },
+      "writtenOn": "2025-06-26T07:12:15Z",
+      "side": 1,
+      "message": "Sorry, I pitched in late.\n\nA query on this patch-set.\n-------------------------\n\nTomorow, if there is a new platform based on NXP SoC lx2162a, then these files to be copied to that \u0027new\u0027 platform too like it is done for lx2162aqds, like in this patch?\n\nPlease help understand. Thanks.",
+      "revId": "b2e1fa22263819583dacc1a832f5b70eb9b1370d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
