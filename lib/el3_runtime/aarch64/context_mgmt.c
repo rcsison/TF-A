@@ -542,6 +542,11 @@ static void setup_context_common(cpu_context_t *ctx, const entry_point_info_t *e
 #if IMAGE_BL31 && defined(SPD_spmd) && SPMD_SPM_AT_SEL2
 	/* Enable S-EL2 if FEAT_SEL2 is implemented for all the contexts. */
 	if (is_feat_sel2_supported()) {
+		/*
+		 * if EEL2 is modified, make sure to implement
+		 * errata 3099206 for Neoverse V2 r0p0, r0p1 and
+		 * r0p2
+		 */
 		scr_el3 |= SCR_EEL2_BIT;
 	}
 #endif /* (IMAGE_BL31 && defined(SPD_spmd) && SPMD_SPM_AT_SEL2) */
