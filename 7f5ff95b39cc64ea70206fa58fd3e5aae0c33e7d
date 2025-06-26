@@ -122,6 +122,23 @@
       "message": "Let us look at future extension of pstate validation later..",
       "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f617d46_8b53e6ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-06-26T16:51:45Z",
+      "side": 1,
+      "message": "CI+2 failures are not related to the change.",
+      "revId": "7f5ff95b39cc64ea70206fa58fd3e5aae0c33e7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
