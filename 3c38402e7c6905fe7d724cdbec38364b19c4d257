@@ -33,6 +33,24 @@
       "message": "Hi Levi,\n\nCould you please rebase your change on the master branch? The transfer list library is now a submodule including some of your earlier changes. You may need to drop a couple of your patches.",
       "revId": "3c38402e7c6905fe7d724cdbec38364b19c4d257",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e428feb_0b376d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-06-26T12:55:10Z",
+      "side": 1,
+      "message": "Yes. I\u0027ve rebased and upload new patchset :) Thanks!",
+      "parentUuid": "39c35c8d_7dcb8687",
+      "revId": "3c38402e7c6905fe7d724cdbec38364b19c4d257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
