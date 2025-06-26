@@ -33,6 +33,24 @@
       "message": "Sorry, I pitched in late.\n\nA query on this patch-set.\n-------------------------\n\nTomorow, if there is a new platform based on NXP SoC lx2162a, then these files to be copied to that \u0027new\u0027 platform too like it is done for lx2162aqds, like in this patch?\n\nPlease help understand. Thanks.",
       "revId": "b2e1fa22263819583dacc1a832f5b70eb9b1370d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2172608_efea151c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-26T07:25:25Z",
+      "side": 1,
+      "message": "They don\u0027t have to be copied, they can be reused. I have put them in `plat/nxp/soc-lx2160a` because that\u0027s the only place they are used today. If tomorrow a new platform came along, say `soc-lx2160b`, that requires these files exactly the same as they are, then they can be moved to `plat/nxp/common/` and the paths adjusted in the platform.mk.",
+      "parentUuid": "a857a189_1faea1a8",
+      "revId": "b2e1fa22263819583dacc1a832f5b70eb9b1370d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
