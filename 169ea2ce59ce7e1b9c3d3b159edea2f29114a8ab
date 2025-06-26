@@ -34,6 +34,24 @@
       "parentUuid": "42f928ea_94b30d15",
       "revId": "169ea2ce59ce7e1b9c3d3b159edea2f29114a8ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e966cc3d_3ee484e0",
+        "filename": "lib/psci/psci_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-06-26T10:36:58Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "cd0f93eb_10e58545",
+      "revId": "169ea2ce59ce7e1b9c3d3b159edea2f29114a8ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
