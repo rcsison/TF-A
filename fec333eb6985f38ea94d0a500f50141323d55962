@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68037dfd_46dbe74d",
+        "filename": "include/lib/psci/psci_lib.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-26T15:21:34Z",
+      "side": 1,
+      "message": "Could you explain why this is better please? I think it\u0027s okay since these functions deal with powering down and we need to know if that was abandonded",
+      "parentUuid": "b2cec77c_1c452790",
+      "range": {
+        "startLine": 28,
+        "startChar": 62,
+        "endLine": 28,
+        "endChar": 69
+      },
+      "revId": "fec333eb6985f38ea94d0a500f50141323d55962",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0e453d7_b79d9c6a",
         "filename": "lib/psci/psci_private.h",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-25T10:44:15Z",
       "side": 1,
       "message": "please fix alignment",
+      "range": {
+        "startLine": 344,
+        "startChar": 40,
+        "endLine": 344,
+        "endChar": 142
+      },
+      "revId": "fec333eb6985f38ea94d0a500f50141323d55962",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d25510_90f4a4e0",
+        "filename": "lib/psci/psci_private.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-26T15:21:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e453d7_b79d9c6a",
       "range": {
         "startLine": 344,
         "startChar": 40,
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-24T06:58:03Z",
       "side": 1,
       "message": "abandon is already a bool, wouldn\u0027t assert(!abandon) make more sense?",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "fec333eb6985f38ea94d0a500f50141323d55962",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e454ac7_674b92ea",
+        "filename": "services/spd/opteed/opteed_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-26T15:21:34Z",
+      "side": 1,
+      "message": "sure, Done",
+      "parentUuid": "10f52635_83fa7415",
       "range": {
         "startLine": 147,
         "startChar": 1,
