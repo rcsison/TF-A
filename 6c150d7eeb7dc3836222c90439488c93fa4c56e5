@@ -34,6 +34,23 @@
       "parentUuid": "6439ab3a_e568b156",
       "revId": "6c150d7eeb7dc3836222c90439488c93fa4c56e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd655f3_7c2f4ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-06-26T19:36:15Z",
+      "side": 1,
+      "message": "Still seeing the same static fails from before... please address..",
+      "revId": "6c150d7eeb7dc3836222c90439488c93fa4c56e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
