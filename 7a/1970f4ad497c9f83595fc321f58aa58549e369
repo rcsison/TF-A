@@ -1,0 +1,11 @@
+Code-Owner-Review+1: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Maintainer-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Code-Review+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Allow-CI+1: Govindraj Raja <govindraj.raja@arm.com>
+Verified+1: ci-bot
+Submitted-by: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-at: Thu, 26 Jun 2025 23:55:23 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/39387
+Comments-Total: 15
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
