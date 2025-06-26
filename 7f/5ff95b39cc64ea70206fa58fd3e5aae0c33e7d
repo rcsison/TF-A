@@ -1,0 +1,13 @@
+Code-Owner-Review+1: Andrew Davis <afd@ti.com>
+Maintainer-Review+1: Govindraj Raja <govindraj.raja@arm.com>
+Code-Owner-Review+1: Nishanth Menon <nm@ti.com>
+Code-Review+1: <sebin.francis@ti.com>
+Code-Review+1: Nishanth Menon <nm@ti.com>
+Verified+1: Nishanth Menon <nm@ti.com>
+Allow-CI+2: Nishanth Menon <nm@ti.com>
+Submitted-by: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-at: Thu, 26 Jun 2025 16:51:53 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/39502
+Comments-Total: 8
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
