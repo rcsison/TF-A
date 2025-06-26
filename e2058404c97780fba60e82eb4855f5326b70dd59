@@ -108,6 +108,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82399630_b3ad222b",
+        "filename": "include/lib/mmio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000764
+      },
+      "writtenOn": "2025-06-26T08:04:19Z",
+      "side": 1,
+      "message": "Hi @Boyan,\n\nI’ve moved the functionality into a new header file to eliminate the dependency on `delay_timer.h`. I chose this approach to align with best practices, where each header should include all of its own dependencies, rather than relying on its users to do so. This helps improve modularity and maintainability across the codebase.\n\nRegards,\nGhennadi",
+      "parentUuid": "36ea46dc_ca1ed96c",
+      "revId": "e2058404c97780fba60e82eb4855f5326b70dd59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7243fc75_25ce8734",
