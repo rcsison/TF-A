@@ -15,6 +15,9 @@
 #error "This file should only be used with USE_GIC_DRIVER=2"
 #endif
 
+#pragma weak gic_cpuif_enable
+#pragma weak gic_cpuif_disable
+
 /******************************************************************************
  * On a GICv2 system, the Group 1 secure interrupts are treated as Group 0
  * interrupts.
