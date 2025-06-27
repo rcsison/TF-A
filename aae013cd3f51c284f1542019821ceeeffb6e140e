@@ -16,6 +16,24 @@
       "message": "nit: space here?",
       "revId": "aae013cd3f51c284f1542019821ceeeffb6e140e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5aaf636_a6732c0e",
+        "filename": "tools/encrypt_fw/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-27T13:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ba901a0_3792ae48",
+      "revId": "aae013cd3f51c284f1542019821ceeeffb6e140e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
