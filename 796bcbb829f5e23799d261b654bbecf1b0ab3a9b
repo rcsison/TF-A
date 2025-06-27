@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57dbc652_d7c273b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-27T09:22:52Z",
+      "side": 1,
+      "message": "from the MISRA report it seems that you\u0027ll have to update get_cpu_context_index() in include/lib/el3_runtime/cpu_data.h to use a size_t instead of an uint32_t",
+      "revId": "796bcbb829f5e23799d261b654bbecf1b0ab3a9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
