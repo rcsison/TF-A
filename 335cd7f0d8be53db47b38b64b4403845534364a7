@@ -196,6 +196,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7864e440_9789477a",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-27T12:12:33Z",
+      "side": 1,
+      "message": "yes, as well as corresponding docs and boilerplate",
+      "parentUuid": "bfba0572_1971cfdb",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cdbb1b5_455b3a23",
@@ -263,6 +281,24 @@
       "side": 1,
       "message": "Yes, it is necessary.\nTo control logging at boot up.\nNormal printf will always dump logs, so to control them we need to put something.\nHere we have two choices -\n(1) Put verbose instead of prints, but this will also be too much when verbosity is enabled since user may not want xlat prints.\n\n(2) Put printfs under different debug flag.This is what has been done here.\nI will remove LOG_LEVEL check and keep debug prints under VERBOSE_MMAP_INFO.\nIf user really wants to debug xlat he has to enable VERBOSE_MMAP_INFO and build ATF",
       "parentUuid": "49c4e7bf_9d2f1fe5",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc9438d_82aa7aa3",
+        "filename": "lib/xlat_tables_v2/xlat_tables_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-27T12:12:33Z",
+      "side": 1,
+      "message": "please extract this to a separate patch as this is a generic change needs to be looked over by more people.",
+      "parentUuid": "abe3fd49_7c0df2fd",
       "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -369,6 +405,24 @@
       "side": 1,
       "message": "is no-implicit-function-declaration enable when -Wextra flag is enabled?",
       "parentUuid": "932de0af_a6f7b3c1",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca20daf_6f477a29",
+        "filename": "plat/marvell/odyssey/common/ody_common.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-27T12:12:33Z",
+      "side": 1,
+      "message": "yes, it is.",
+      "parentUuid": "161f2d3e_330c6f0e",
       "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -597,6 +651,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "627982f0_c8f2df71",
+        "filename": "plat/marvell/odyssey/common/ody_gicv3.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-27T12:12:33Z",
+      "side": 1,
+      "message": "USE_GIC_DRIVER will define and automatically call the main gic operations. All you need to do is enable the flag and remove the defintions that are already provided.",
+      "parentUuid": "c3c5d66a_64bd8b65",
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4e2b5b7_a5bc978c",
@@ -682,6 +754,30 @@
       "side": 1,
       "message": "I am not an PCSI or GIC expert.\n\nPlease send me details what all things needs to be done for USE_GIC_DRIVER\u003d3 and PSCI related APIs.I will discuss internally\n\nIf possible please send details on email - jaiprakashs@marvell.com",
       "parentUuid": "45448b3e_68638491",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "335cd7f0d8be53db47b38b64b4403845534364a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8011e00_092976c4",
+        "filename": "plat/marvell/odyssey/common/ody_legacy_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-27T12:12:33Z",
+      "side": 1,
+      "message": "All necessary steps should already be present in the porting guide at https://trustedfirmware-a.readthedocs.io/. Please let me know if anything is unclear.",
+      "parentUuid": "dba3cb76_c3bcf0b8",
       "range": {
         "startLine": 91,
         "startChar": 1,
