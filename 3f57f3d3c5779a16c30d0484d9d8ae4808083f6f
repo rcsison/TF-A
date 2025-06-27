@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52fd72d8_f7445968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-27T23:26:50Z",
+      "side": 1,
+      "message": "Is there any more flag needed other than the one added in the CI patch with same topic?",
+      "parentUuid": "4eae516f_5cfd8069",
+      "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ec5f958_2cca4558",
         "filename": "include/arch/aarch64/arch.h",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-27T07:43:35Z",
       "side": 1,
       "message": "these should have a FGWTE3_EL3_ prefix",
+      "range": {
+        "startLine": 1638,
+        "startChar": 8,
+        "endLine": 1638,
+        "endChar": 20
+      },
+      "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ef0b2a_c062cff9",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-27T23:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec5f958_2cca4558",
       "range": {
         "startLine": 1638,
         "startChar": 8,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36a5b0f6_a553834a",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-27T23:26:50Z",
+      "side": 1,
+      "message": "I have moved it to cm_prepare_el3_exit_ns. Do we still need to omit tcr_el3 and actlr_el3 at this point?",
+      "parentUuid": "64ce461b_44b15e34",
+      "range": {
+        "startLine": 1657,
+        "startChar": 8,
+        "endLine": 1657,
+        "endChar": 27
+      },
+      "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6411ce3_7c3a2b70",
         "filename": "make_helpers/arch_features.mk",
         "patchSetId": 4
@@ -77,6 +143,24 @@
       "writtenOn": "2025-06-27T07:43:35Z",
       "side": 1,
       "message": "the Arm ARM says \"FEAT_FGWTE3 is OPTIONAL from Armv9.4.\"",
+      "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b67e060_7d60b26f",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-06-27T23:26:50Z",
+      "side": 1,
+      "message": "FEAT_FGWTE3 is introduced in Arm v9.5 and is considered Arm v9.5 feature as per \"Permitted implementation of subsets of the A-profile architectural features\" \n\nArm regularly introduces new features to the architecture. When a feature is introduced, the architecture specifies when\nthe feature can be implemented. Typically, a feature introduced as part of Armv8.x or Armv9.x is permitted to be built in\nArmv8.(x-1) or Armv9.(x-1), subject only to those constraints that require that certain features be implemented together.",
+      "parentUuid": "a6411ce3_7c3a2b70",
       "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
