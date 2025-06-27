@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ac461a_0ebb3fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001699
+      },
+      "writtenOn": "2025-06-27T03:20:00Z",
+      "side": 1,
+      "message": "It seems CI-bot failures are unrelated to this patch",
+      "revId": "b1c45ca9c168558db4135ba9cde8f579880ba166",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
