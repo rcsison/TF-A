@@ -88,6 +88,24 @@
       "parentUuid": "32e96a93_dbb6ff65",
       "revId": "70f8e843cfff8ab5b5e33ac5f0095310bb290a1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3490f381_88c82181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-27T08:50:50Z",
+      "side": 1,
+      "message": "\u003e I\u0027ve added a `realpath` to the invocation which fixes this.\n\nThanks a lot fiptool and fip generation works OK now\n\n\u003e But is that something that\u0027s expected to work? I didn\u0027t think we allowed arbitrary values of BUILD_PLAT\n\nWell it has worked for years, and lots of scripts use (or can use) that, at least mine 😄\n\nHowever, the certtool generation has an issue.\n\nHere are some issues:\n```\nmake CROSS_COMPILE\u003darm-none-eabi- PLAT\u003dstm32mp1 certtool\n  MD      /tools/cert_create/src\nmkdir: cannot create directory ‘/tools’: Permission denied\nmake[1]: *** [../../make_helpers/build-rules.mk:18: /tools/cert_create/src/] Error 1\n```\n\n```\nmake CROSS_COMPILE\u003darm-none-eabi- PLAT\u003dstm32mp1 BUILD_PLAT\u003dbuild certtool\n  MD      /tools/cert_create/src\nmkdir: cannot create directory ‘/tools’: Permission denied\nmake[1]: *** [../../make_helpers/build-rules.mk:18: /tools/cert_create/src/] Error 1\nmake: *** [Makefile:1794: build/tools/cert_create/cert_create] Error 2\n```\n\n```\nmake CROSS_COMPILE\u003darm-none-eabi- PLAT\u003dstm32mp1 BUILD_PLAT\u003d/tmp/build certtool\n  MD      /tmp/build/tools/cert_create/src\n  HOSTCC      src/cert.c\n  HOSTCC      src/cmd_opt.c\n  HOSTCC      src/ext.c\n  HOSTCC      src/key.c\n  HOSTCC      src/main.c\n  HOSTCC      src/sha.c\n  MD      /tmp/build/tools/cert_create/src/tbbr\n  HOSTCC      src/tbbr/tbb_cert.c\n  HOSTCC      src/tbbr/tbb_ext.c\n  HOSTCC      src/tbbr/tbb_key.c\nmake[1]: *** No rule to make target \u0027../../plat/st/stm32mp1//src/stm32mp1_tbb_cert.c\u0027, needed by \u0027/tmp/build/tools/cert_create/../../plat/st/stm32mp1//src/stm32mp1_tbb_cert.o\u0027.  Stop.\nmake: *** [Makefile:1794: /tmp/build/tools/cert_create/cert_create] Error 2\n```\n\nThere are then 2 issues.\nOne with stm32mp1_tbb_cert.c path that is not in a subfolder src (I\u0027ve put a comment about that in the dedicated file).\nFor the other one that looks a bit like the fiptool one, I don\u0027t know if it is a real use-case, as the building of this cert tool is\nusually not done with singlez commands. But as it was working previously, I\u0027d tend to say that\npeople could use that in their build systems (e.g. yocto), and that could be an issue.",
+      "parentUuid": "7cae974a_6dc837a4",
+      "revId": "70f8e843cfff8ab5b5e33ac5f0095310bb290a1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
