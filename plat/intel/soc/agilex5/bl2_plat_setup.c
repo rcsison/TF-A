@@ -139,7 +139,10 @@ void bl2_el3_early_platform_setup(u_register_t x0 __unused,
 	socfpga_emac_init();
 
 	/* DDR and IOSSM driver init */
-	agilex5_ddr_init(&reverse_handoff_ptr);
+	if ((agilex5_ddr_init(&reverse_handoff_ptr)) != 0) {
+		ERROR("SOCFPGA: Failed to initialize the ddr.\n");
+		panic();
+	}
 
 	/* TODO: DTB not available */
 	// if (socfpga_dt_open_and_check(SOCFPGA_DTB_BASE, DT_COMPATIBLE_STR) < 0) {
@@ -167,14 +170,16 @@ void bl2_el3_early_platform_setup(u_register_t x0 __unused,
 
 void bl2_el3_plat_arch_setup(void)
 {
-	handoff reverse_handoff_ptr;
 	unsigned long offset = 0;
 
 	struct cdns_sdmmc_params params = EMMC_INIT_PARAMS((uintptr_t) &cdns_desc,
-							   clkmgr_get_rate(CLKMGR_SDMMC_CLK_ID));
+							   SDEMMC_SDCLK);
 
+	params.sdmclk = clkmgr_get_rate(CLKMGR_SDMMC_CLK_ID);
 	mmc_info.mmc_dev_type = MMC_DEVICE_TYPE;
 	mmc_info.ocr_voltage = OCR_3_3_3_4 | OCR_3_2_3_3;
+
+	INFO("SDMMC/NAND clock is %u\n", clkmgr_get_rate(CLKMGR_SDMMC_CLK_ID));
 
 	/* Request ownership and direct access to QSPI */
 	mailbox_hps_qspi_enable();
@@ -199,7 +204,7 @@ void bl2_el3_plat_arch_setup(void)
 
 	case BOOT_SOURCE_NAND:
 		NOTICE("SOCFPGA: NAND boot\n");
-		nand_init(&reverse_handoff_ptr);
+		nand_init();
 		socfpga_io_setup(boot_source, PLAT_NAND_DATA_BASE);
 		break;
 
