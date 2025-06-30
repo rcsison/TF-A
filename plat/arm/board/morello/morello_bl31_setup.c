@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -38,6 +38,11 @@ const plat_psci_ops_t *plat_arm_psci_override_pm_ops(plat_psci_ops_t *ops)
 	return css_scmi_override_pm_ops(ops);
 }
 
+static const uintptr_t gicr_base_addrs[2] = {
+	PLAT_ARM_GICR_BASE,	/* GICR Base address of the primary CPU */
+	0U			/* Zero Termination */
+};
+
 void bl31_platform_setup(void)
 {
 #ifdef TARGET_PLATFORM_SOC
@@ -61,6 +66,8 @@ void bl31_platform_setup(void)
 	}
 #endif
 	arm_bl31_platform_setup();
+
+	gic_set_gicr_frames(gicr_base_addrs);
 }
 
 #ifdef TARGET_PLATFORM_SOC

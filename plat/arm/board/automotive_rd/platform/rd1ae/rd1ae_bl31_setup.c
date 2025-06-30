@@ -1,11 +1,23 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <drivers/arm/css/css_mhu_doorbell.h>
 #include <drivers/arm/css/scmi.h>
+
+static const uintptr_t gicr_base_addrs[2] = {
+	PLAT_ARM_GICR_BASE,	/* GICR Base address of the primary CPU */
+	0U			/* Zero Termination */
+};
+
+void bl31_platform_setup(void)
+{
+	arm_bl31_platform_setup();
+
+	gic_set_gicr_frames(gicr_base_addrs);
+}
 
 static scmi_channel_plat_info_t plat_rd_scmi_info[] = {
 	{
