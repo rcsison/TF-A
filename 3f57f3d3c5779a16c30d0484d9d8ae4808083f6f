@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa29489_2baed818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-30T06:06:06Z",
+      "side": 1,
+      "message": "I don\u0027t think so, thanks!",
+      "parentUuid": "52fd72d8_f7445968",
+      "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ec5f958_2cca4558",
@@ -132,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7263078_b3472119",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-30T06:06:06Z",
+      "side": 1,
+      "message": "strictly speaking, it\u0027s okay like this. But to get the full benefit of this feature, I think we should flip the bit on the registers we don\u0027t use as you had it before and only those that we do touch here.",
+      "parentUuid": "36a5b0f6_a553834a",
+      "range": {
+        "startLine": 1657,
+        "startChar": 8,
+        "endLine": 1657,
+        "endChar": 27
+      },
+      "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6411ce3_7c3a2b70",
         "filename": "make_helpers/arch_features.mk",
         "patchSetId": 4
@@ -161,6 +203,24 @@
       "side": 1,
       "message": "FEAT_FGWTE3 is introduced in Arm v9.5 and is considered Arm v9.5 feature as per \"Permitted implementation of subsets of the A-profile architectural features\" \n\nArm regularly introduces new features to the architecture. When a feature is introduced, the architecture specifies when\nthe feature can be implemented. Typically, a feature introduced as part of Armv8.x or Armv9.x is permitted to be built in\nArmv8.(x-1) or Armv9.(x-1), subject only to those constraints that require that certain features be implemented together.",
       "parentUuid": "a6411ce3_7c3a2b70",
+      "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57687a5e_b085676a",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-30T06:06:06Z",
+      "side": 1,
+      "message": "yeah, so that\u0027s saying that FEAT_FGWTE3 can be built in a 9.4 core. So why not label it as 9.4?",
+      "parentUuid": "9b67e060_7d60b26f",
       "revId": "3f57f3d3c5779a16c30d0484d9d8ae4808083f6f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
