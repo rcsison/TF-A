@@ -87,6 +87,30 @@
       },
       "revId": "665ac9bc32c297f2281245e9f92bab6c1a275661",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9b2359_8ade80fa",
+        "filename": "plat/rockchip/px30/drivers/pmu/pmu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-06-30T14:52:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4315af84_0bb8004e",
+      "range": {
+        "startLine": 1002,
+        "startChar": 1,
+        "endLine": 1004,
+        "endChar": 2
+      },
+      "revId": "665ac9bc32c297f2281245e9f92bab6c1a275661",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
