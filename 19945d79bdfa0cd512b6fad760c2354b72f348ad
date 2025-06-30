@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16d6b28_4a82d99f",
+        "filename": "Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-30T08:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a005f62f_3b51eeeb",
+      "revId": "19945d79bdfa0cd512b6fad760c2354b72f348ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaba78e7_d0ebec00",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "761cc679_5d1117bb",
+        "filename": "Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-30T08:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaba78e7_d0ebec00",
+      "revId": "19945d79bdfa0cd512b6fad760c2354b72f348ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101ba085_8032ac38",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-06-30T07:44:03Z",
       "side": 1,
       "message": "I guess the changes in this file should be in previous patch?",
+      "revId": "19945d79bdfa0cd512b6fad760c2354b72f348ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b04a3e_b1d0ed44",
+        "filename": "tools/fiptool/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-30T08:41:07Z",
+      "side": 1,
+      "message": "yep, they should, thank you.",
+      "parentUuid": "101ba085_8032ac38",
       "revId": "19945d79bdfa0cd512b6fad760c2354b72f348ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
