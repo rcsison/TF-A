@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79909c2c_d57d1934",
+        "filename": "Makefile",
+        "patchSetId": 11
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-06-30T09:30:28Z",
+      "side": 1,
+      "message": "Maybe the symbolic link `${FIPTOOLPATH}/fiptool` should be removed as well?",
+      "revId": "bf57f881be74e021a7b4ab60164dbb15de06e1d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
