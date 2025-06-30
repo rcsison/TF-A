@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2018-2022, Xilinx, Inc. All rights reserved.
  * Copyright (c) 2022-2025, Advanced Micro Devices, Inc. All rights reserved.
  *
@@ -242,10 +242,6 @@ static uint64_t rdo_el3_interrupt_handler(uint32_t id, uint32_t flags,
 void bl31_platform_setup(void)
 {
 	prepare_dtb();
-
-	/* Initialize the gic cpu and distributor interfaces */
-	plat_arm_gic_driver_init();
-	plat_arm_gic_init();
 }
 
 void bl31_plat_runtime_setup(void)
