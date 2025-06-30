@@ -495,8 +495,21 @@ FVP_TRUSTED_SRAM_SIZE == 512
 #define PLAT_ARM_SHARED_SDEI_EVENTS	ARM_SDEI_SHARED_EVENTS
 #endif
 
+/*
+ * If SPMD_spmd not with SPM_MM or SPMC_AT_EL3,
+ * the non-secure shared buffer is allocated in PLAT_ARM_TRUSTED_DRAM_BASE
+ * where normal world couldn't access.
+ * Therefore set PLAT_SP_IMAGE_NS_BUF_BASE with
+ * TSP_SEC_MEM_BASE - PLAT_SP_IMAGE_NS_BUF_SIZE
+ */
+#if defined(SPD_spmd) && (!SPM_MM && !SPMC_AT_EL3)
+#undef PLAT_SP_IMAGE_NS_BUF_BASE
+#define PLAT_SP_IMAGE_NS_BUF_BASE	(TSP_SEC_MEM_BASE - PLAT_SP_IMAGE_NS_BUF_SIZE)
+#define PLAT_ARM_SP_IMAGE_STACK_BASE	(PLAT_SPM_BUF_BASE + PLAT_SPM_BUF_SIZE)
+#else
 #define PLAT_ARM_SP_IMAGE_STACK_BASE	(PLAT_SP_IMAGE_NS_BUF_BASE +	\
 					 PLAT_SP_IMAGE_NS_BUF_SIZE)
+#endif
 
 #define PLAT_SP_PRI			0x20
 
