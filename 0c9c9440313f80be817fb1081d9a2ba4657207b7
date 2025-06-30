@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5179e47f_d92be24c",
+        "filename": "plat/mediatek/mt8196/platform.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-06-30T10:42:02Z",
+      "side": 1,
+      "message": "we can, but that is subtly different and I don\u0027t want to introduce that difference. -l will only \"fill\" undefined references, while including it as a fully fledged argument will include everything in the link. For most libraries everything unreferenced will probably end up garbage collected, but any other mumbo jumbo (like a __used variable or whatever) will end up included when it wouldn\u0027t have been before.\n\nSo I\u0027d like to keep it as is.",
+      "parentUuid": "7358cf14_b07ac244",
+      "range": {
+        "startLine": 71,
+        "startChar": 30,
+        "endLine": 71,
+        "endChar": 77
+      },
+      "revId": "0c9c9440313f80be817fb1081d9a2ba4657207b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69d2e3f8_14d59891",
         "filename": "plat/qti/qcs615/platform.mk",
         "patchSetId": 1
