@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ecb49c1_a747da27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-01T11:09:05Z",
+      "side": 1,
+      "message": "The maintainers for qti platforms are mentioned here https://trustedfirmware-a.readthedocs.io/en/latest/about/maintainers.html#maintainers \n\nPlease get approval from one of them please 1.4.3.3.34. QEMU platform port",
+      "revId": "888ae489f430f7faec17eabaf65881956b3c511f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
