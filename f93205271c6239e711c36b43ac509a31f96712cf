@@ -16,6 +16,23 @@
       "message": "Static fail... include order...\nf93205271::plat/intel/soc/common/sip/socfpga_sip_fcs.c:\nInclude ordering warning, order should probably be:\n\t#include \"../lib/utils/alignment_utils.h\"\n\t#include \"socfpga_mailbox.h\"\n\t#include \"socfpga_sip_svc.h\n\t\nand coverity include:\nplat/intel/soc/common/lib/utils/alignment_utils.c",
       "revId": "f93205271c6239e711c36b43ac509a31f96712cf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3dcfd7_dcbc1027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-01T13:30:53Z",
+      "side": 1,
+      "message": "Please resolve merge conflict",
+      "revId": "f93205271c6239e711c36b43ac509a31f96712cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
