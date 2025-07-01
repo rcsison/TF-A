@@ -70,6 +70,30 @@
       },
       "revId": "ee06393326b91c8ce947087b2146b9b3351e6f0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b35500_76020aa6",
+        "filename": "plat/imx/imx9/imx95/imx95_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-01T12:11:00Z",
+      "side": 1,
+      "message": "please take care of open comments",
+      "parentUuid": "b13e3555_0c30d5af",
+      "range": {
+        "startLine": 119,
+        "startChar": 29,
+        "endLine": 119,
+        "endChar": 64
+      },
+      "revId": "ee06393326b91c8ce947087b2146b9b3351e6f0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
