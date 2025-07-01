@@ -16,6 +16,23 @@
       "message": "looks good!",
       "revId": "1e1734c0b1133d7e4e1b6da96735400c82ce292c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa43c6d_25c329a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001360
+      },
+      "writtenOn": "2025-07-01T16:34:37Z",
+      "side": 1,
+      "message": "retry CI platform boot, tftf, and linux boot tests",
+      "revId": "1e1734c0b1133d7e4e1b6da96735400c82ce292c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
