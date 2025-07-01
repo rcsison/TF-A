@@ -1,0 +1,12 @@
+Maintainer-Review+1: Julius Werner <jwerner@chromium.org>
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Code-Review+1: Julius Werner <jwerner@chromium.org>
+Allow-CI+1: Maheedhar Bollapalli <maheedharsai.bollapalli@amd.com>
+Code-Owner-Review+1: Julius Werner <jwerner@chromium.org>
+Verified+1: ci-bot
+Submitted-by: Yann Gautier <yann.gautier@st.com>
+Submitted-at: Tue, 01 Jul 2025 07:01:33 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37300
+Comments-Total: 8
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
