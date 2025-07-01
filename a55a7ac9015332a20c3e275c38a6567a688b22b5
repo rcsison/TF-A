@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e080784b_ff6ef364",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-01T06:52:48Z",
+      "side": 1,
+      "message": "The CI commitlint checker fails because the first word after the colon should be lower case: Add -\u003e add).\nAnother thing: even if scope is not mandatory it really eases the changelog creation when releasing a new version of TF-A. Could you change the commit header line like this: `fix(build): add DTB dependency for certificate generation`",
+      "revId": "a55a7ac9015332a20c3e275c38a6567a688b22b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ce4d44_6d0df635",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-01T06:52:48Z",
+      "side": 1,
+      "message": "Could you split this line? 72 char max lines are preferred.",
+      "revId": "a55a7ac9015332a20c3e275c38a6567a688b22b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ae0f68_3478a5f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-01T06:52:48Z",
+      "side": 1,
+      "message": "Hi Fabien, thanks for you patch. Could you correct the issues spotted by commitlint checker? I\u0027ve indicated them in the commit message.\nI will also check why the Ci failed on some builds",
+      "revId": "a55a7ac9015332a20c3e275c38a6567a688b22b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
