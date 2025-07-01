@@ -16,6 +16,24 @@
       "message": "Please fix build failures https://ci.trustedfirmware.org/job/tf-a-ci-gateway/4160/",
       "revId": "d591bb0c9383664958cfd06a75c98ff096628485",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f04033_a853da18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001325
+      },
+      "writtenOn": "2025-07-01T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55b1d96_61cb2fae",
+      "revId": "d591bb0c9383664958cfd06a75c98ff096628485",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
