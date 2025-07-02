@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149aad74_6a35e8f1",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-02T07:02:04Z",
+      "side": 1,
+      "message": "I\u0027m not sure putting this in common AArch64 code is a good idea. Have you considered making an ARCH\u003dmorello? This puts a lot of morello specific details in code that is supposed to be common. I understand this can\u0027t fit in platform code, but there has to be a middleground.",
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
