@@ -352,6 +352,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "595aa951_62ebe11a",
+        "filename": "plat/mediatek/drivers/spm/mt8189/pmic_gs/mt_spm_pmic_gs_suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001698
+      },
+      "writtenOn": "2025-07-02T06:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15ca67c_9999463b",
+      "range": {
+        "startLine": 13,
+        "startChar": 19,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "307ef046e4572e3150222518dba29f3bcffc1d31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79f6fbb_85bbf2fd",
+        "filename": "plat/mediatek/drivers/spm/mt8189/pmic_gs/mt_spm_pmic_gs_suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001698
+      },
+      "writtenOn": "2025-07-02T06:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "797a58a8_96736fe9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "307ef046e4572e3150222518dba29f3bcffc1d31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2238c463_c5c1db34",
