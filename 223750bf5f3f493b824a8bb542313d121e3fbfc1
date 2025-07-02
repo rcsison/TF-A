@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44b7089_abf59b4d",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-02T03:25:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a55d29_28b9c8a4",
+      "range": {
+        "startLine": 688,
+        "startChar": 19,
+        "endLine": 688,
+        "endChar": 38
+      },
+      "revId": "223750bf5f3f493b824a8bb542313d121e3fbfc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e1d172_43250e71",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "866f7e20_45a024df",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-02T03:25:01Z",
+      "side": 1,
+      "message": "FGWTE3_EL3 is a sticky register where writing 0b0 has no effect and writing 0b1 sets the bit to 1. Once a bit is set to 1, it cannot be cleared by writing 0b0, since such writes are ignored. Therefore, re-writing 1 to a bit that\u0027s already set is harmless, and the kind of writes I\u0027m performing are valid under this behavior.",
+      "parentUuid": "97e1d172_43250e71",
+      "range": {
+        "startLine": 1147,
+        "startChar": 3,
+        "endLine": 1147,
+        "endChar": 19
+      },
+      "revId": "223750bf5f3f493b824a8bb542313d121e3fbfc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91215546_724d98d4",
         "filename": "make_helpers/arch_features.mk",
         "patchSetId": 7
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-02T01:56:22Z",
       "side": 1,
       "message": "nit - I believe rather than giving access to feature `FEAT_FGWTE3\u003d1` would activate FGTW for el3?",
+      "range": {
+        "startLine": 441,
+        "startChar": 9,
+        "endLine": 441,
+        "endChar": 26
+      },
+      "revId": "223750bf5f3f493b824a8bb542313d121e3fbfc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fab03c_d7b833ea",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-02T03:25:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91215546_724d98d4",
       "range": {
         "startLine": 441,
         "startChar": 9,
