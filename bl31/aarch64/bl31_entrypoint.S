@@ -113,6 +113,22 @@ func bl31_entrypoint
 	sub	x1, x1, x0
 	bl	clean_dcache_range
 
+	adrp	x0, __PER_CPU_START__
+	add	x0, x0, :lo12:__PER_CPU_START__
+	ldr	x1, =__PER_CPU_SIZE__
+	bl	clean_dcache_range
+
+#if NUMA_AWARE_PER_CPU
+	/*
+	 * dcache clean per-cpu sections defined by the platform.
+	 * Care must be taken to preserve and retain the clobbered
+	 * registers. A standard around the container for per-cpu nodes
+	 * is not yet defined.
+	 */
+
+	bl	plat_dcache_clean_per_cpu
+#endif
+
 	b	el3_exit
 endfunc bl31_entrypoint
 
