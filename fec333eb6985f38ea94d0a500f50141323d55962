@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cf05c893_de81745f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-02T12:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecb4a659_c972023d",
+      "range": {
+        "startLine": 20,
+        "startChar": 63,
+        "endLine": 20,
+        "endChar": 72
+      },
+      "revId": "fec333eb6985f38ea94d0a500f50141323d55962",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e31f1b62_7bf0321f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Could you explain why this is better please? I think it\u0027s okay since these functions deal with powering down and we need to know if that was abandonded",
       "parentUuid": "b2cec77c_1c452790",
+      "range": {
+        "startLine": 28,
+        "startChar": 62,
+        "endLine": 28,
+        "endChar": 69
+      },
+      "revId": "fec333eb6985f38ea94d0a500f50141323d55962",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d826e034_e01e7a36",
+        "filename": "include/lib/psci/psci_lib.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-02T12:40:40Z",
+      "side": 1,
+      "message": "ping, any thoughts?",
+      "parentUuid": "68037dfd_46dbe74d",
       "range": {
         "startLine": 28,
         "startChar": 62,
