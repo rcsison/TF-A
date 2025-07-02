@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ce53ec_722cca24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-02T12:36:43Z",
+      "side": 1,
+      "message": "Checking with edk2 team if they still need this patch",
+      "revId": "0bd72c88b73124f1aa237ccb36cc38be20910c9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2ed3dfd_0affed75",
