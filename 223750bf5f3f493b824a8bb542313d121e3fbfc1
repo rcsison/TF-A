@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a55d29_28b9c8a4",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-02T01:54:14Z",
+      "side": 1,
+      "message": "nit - may be `FGWTE3_EL3_EARLY_INIT_VAL` ?",
+      "range": {
+        "startLine": 688,
+        "startChar": 19,
+        "endLine": 688,
+        "endChar": 38
+      },
+      "revId": "223750bf5f3f493b824a8bb542313d121e3fbfc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e1d172_43250e71",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-02T01:54:14Z",
+      "side": 1,
+      "message": "Is multiple writes allowed I don\u0027t think so AFAIR, Can you please check?\nIIUC, only one write is allowed and it latches onto the value, overwrite or next write behavior is unknown.\n\nIf multiple writes are allowed it defeats the purpose of this feature?\nSomebody could write to register all zero\u0027s disabling locking?",
+      "range": {
+        "startLine": 1147,
+        "startChar": 3,
+        "endLine": 1147,
+        "endChar": 19
+      },
+      "revId": "223750bf5f3f493b824a8bb542313d121e3fbfc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
