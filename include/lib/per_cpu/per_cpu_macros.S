@@ -60,6 +60,13 @@
  * -----------------------------------------------------------------
  */
 .macro per_cpu_init
+#if NUMA_AWARE_PER_CPU
+	/* Invalidate the object, if any, that holds per-cpu data,
+	 * in case the corresponding sections reside in normal data memory.
+	 * This ensures cache coherence when accessing per-cpu data.
+	 */
+	bl	plat_dcache_invalidate_per_cpu
+#endif
 	bl	plat_my_core_pos
 	per_cpu_pe_addr x0
 	/* Update tpidr_el3 with offset */
