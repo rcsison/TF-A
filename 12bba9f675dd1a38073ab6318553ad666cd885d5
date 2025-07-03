@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1158e349_3d6dc73f",
+        "filename": "drivers/ti/ipc/sec_proxy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-07-03T15:40:56Z",
+      "side": 1,
+      "message": "TX_SECURE_NOTIFY_CHANNEL_ID is only defined below for non-lite platforms. This will break build for lite platforms. Which means you didn\u0027t even do a sanity build test for even our own platforms..",
+      "revId": "12bba9f675dd1a38073ab6318553ad666cd885d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
