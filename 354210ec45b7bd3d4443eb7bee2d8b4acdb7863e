@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cf1531_90300310",
+        "filename": "Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-03T18:48:03Z",
+      "side": 0,
+      "message": "Why is this removed with this patch?",
+      "range": {
+        "startLine": 1355,
+        "startChar": 1,
+        "endLine": 1355,
+        "endChar": 17
+      },
+      "revId": "354210ec45b7bd3d4443eb7bee2d8b4acdb7863e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2e82cf_05a23983",
+        "filename": "services/spd/opteed/opteed_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-03T18:48:03Z",
+      "side": 1,
+      "message": "assert(abandon \u003d\u003d false); consistent with assets in other similar files.",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "40503af830e167565708a2e690a4d4d80c2308a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
