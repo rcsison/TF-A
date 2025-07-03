@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7041ee05_eb40bd83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-03T21:26:03Z",
+      "side": 1,
+      "message": "Keeping this open till the erratum is made public.",
+      "revId": "9a0cfb919473d86f2eb9d9363f5cee9852e986a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
