@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ebb9c7_5fbba838",
+        "filename": "lib/cpus/aarch64/cortex_gelas.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-03T15:25:54Z",
+      "side": 1,
+      "message": "quick question - should this be before or after isb?",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "9a8c3475bc293a9722fccf9c73b0501d1ea0858e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
