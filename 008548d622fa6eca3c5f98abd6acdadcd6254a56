@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69c2bb4_edc4559c",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_vcorefs_ext.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001698
+      },
+      "writtenOn": "2025-07-03T06:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027b1545_715831d9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "008548d622fa6eca3c5f98abd6acdadcd6254a56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9885234_7c031efc",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-25T02:23:09Z",
       "side": 1,
       "message": "use tab",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "008548d622fa6eca3c5f98abd6acdadcd6254a56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77677297_6b67c2ce",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_vcorefs_reg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001698
+      },
+      "writtenOn": "2025-07-03T06:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9885234_7c031efc",
       "range": {
         "startLine": 14,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6bd7a0d_b773bf36",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_vcore_dvfsrc_plat.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001698
+      },
+      "writtenOn": "2025-07-03T06:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1359683_37abe09e",
+      "range": {
+        "startLine": 31,
+        "startChar": 20,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "008548d622fa6eca3c5f98abd6acdadcd6254a56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7977f6e7_ee7f3645",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0ac1c1_a6642bd9",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_vcore_dvfsrc_plat.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001698
+      },
+      "writtenOn": "2025-07-03T06:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7977f6e7_ee7f3645",
+      "range": {
+        "startLine": 236,
+        "startChar": 29,
+        "endLine": 236,
+        "endChar": 39
+      },
+      "revId": "008548d622fa6eca3c5f98abd6acdadcd6254a56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e664277_379da701",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-06-25T02:23:09Z",
       "side": 1,
       "message": "0",
+      "range": {
+        "startLine": 243,
+        "startChar": 32,
+        "endLine": 243,
+        "endChar": 42
+      },
+      "revId": "008548d622fa6eca3c5f98abd6acdadcd6254a56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47ea6df_6e247d76",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_vcore_dvfsrc_plat.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001698
+      },
+      "writtenOn": "2025-07-03T06:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e664277_379da701",
       "range": {
         "startLine": 243,
         "startChar": 32,
