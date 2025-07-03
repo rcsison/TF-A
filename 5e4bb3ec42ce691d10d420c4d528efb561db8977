@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5583c61_8695c583",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-03T20:21:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f5111de_36c10444",
+      "range": {
+        "startLine": 385,
+        "startChar": 7,
+        "endLine": 385,
+        "endChar": 18
+      },
+      "revId": "5e4bb3ec42ce691d10d420c4d528efb561db8977",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38400aba_2f8593f8",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-02T10:28:22Z",
       "side": 1,
       "message": "I\u0027ve just had a look at the list of registers, and can\u0027t we mask sctlr_el3 when HW_ASSISTED_COHERENCY\u003d0 and tpidr_el3 when CRASH_REPORTING\u003d0?",
+      "revId": "5e4bb3ec42ce691d10d420c4d528efb561db8977",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e33b634_471ecf9b",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-03T20:21:36Z",
+      "side": 1,
+      "message": "SCTLR_EL3 is written on generic_core_pwr_dn so not all writes are masked by using HW_ASSISTED_COHERENCY\u003d0, hence I\u0027m setting it\u0027s trap.",
+      "parentUuid": "38400aba_2f8593f8",
       "revId": "5e4bb3ec42ce691d10d420c4d528efb561db8977",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }

@@ -119,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d957ff_bcd40d09",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-03T20:21:36Z",
+      "side": 1,
+      "message": "Verified the multiple writes to FGWTE3_EL3.",
+      "parentUuid": "671f1b92_0dad93e7",
+      "range": {
+        "startLine": 1147,
+        "startChar": 3,
+        "endLine": 1147,
+        "endChar": 19
+      },
+      "revId": "223750bf5f3f493b824a8bb542313d121e3fbfc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91215546_724d98d4",
