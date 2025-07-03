@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00def39d_b60878c3",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_xlat.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-03T16:29:36Z",
+      "side": 1,
+      "message": "This looks identical to the logic in EL3 SPMC, it might be helpful to create a helper in a common location (e.g. xlat tables)?",
+      "revId": "3d4842a5b5a705ed387cdb40966f57e5601cbf5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
