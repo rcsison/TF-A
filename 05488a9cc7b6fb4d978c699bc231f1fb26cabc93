@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9201d323_806fe57c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-03T16:34:46Z",
+      "side": 1,
+      "message": "nit: same as in other patch --\u003e fTPM, CRB",
+      "revId": "05488a9cc7b6fb4d978c699bc231f1fb26cabc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
