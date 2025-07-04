@@ -40,7 +40,6 @@ endif
 
 $(eval $(call add_define,ARM_TSP_RAM_LOCATION_ID))
 
-
 # For the original power-state parameter format, the State-ID can be encoded
 # according to the recommended encoding or zero. This flag determines which
 # State-ID encoding to be parsed.

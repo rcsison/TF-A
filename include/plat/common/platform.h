@@ -500,6 +500,8 @@ int32_t plat_get_soc_revision(void);
  */
 int32_t plat_is_smccc_feature_available(u_register_t fid);
 
+uintptr_t plat_get_hw_dt_base();
+
 /*******************************************************************************
  * FWU platform specific functions
  ******************************************************************************/

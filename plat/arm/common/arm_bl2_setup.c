@@ -271,8 +271,6 @@ int arm_bl2_handle_post_image_load(unsigned int image_id)
 #endif
 
 	case BL33_IMAGE_ID:
-		/* BL33 expects to receive the primary CPU MPID (through r0) */
-		bl_mem_params->ep_info.args.arg0 = 0xffff & read_mpidr();
 		bl_mem_params->ep_info.spsr = arm_get_spsr_for_bl33_entry();
 		break;
 
@@ -335,3 +333,4 @@ void arm_bl2_setup_next_ep_info(bl_mem_params_node_t *next_param_node)
 	arm_transfer_list_populate_ep_info(next_param_node, secure_tl);
 #endif
 }
+

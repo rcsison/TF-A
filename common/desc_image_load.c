@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -10,6 +10,7 @@
 #include <common/bl_common.h>
 #include <common/desc_image_load.h>
 #include <common/tbbr/tbbr_img_def.h>
+#include <plat/common/platform.h>
 
 static bl_load_info_t bl_load_info;
 static bl_params_t next_bl_params;
@@ -276,8 +277,9 @@ void populate_next_bl_params_config(bl_params_t *bl2_to_next_bl_params)
 		 */
 		if (params_node->image_id == BL32_IMAGE_ID) {
 			params_node->ep_info->args.arg3 = fw_config_base;
-		} else {
+		} else
 #endif
+		{
 			/*
 			 * Pass hw and tb_fw config addresses to next images.
 			 * NOTE - for EL3 runtime images (BL31 for AArch64
@@ -293,16 +295,41 @@ void populate_next_bl_params_config(bl_params_t *bl2_to_next_bl_params)
 					params_node->ep_info->args.arg2 =
 								hw_config_base;
 			} else {
+
+#if !TRANSFER_LIST && USE_KERNEL_DT_CONVENTION
+				hw_config_base = plat_get_hw_dt_base();
+
+				if (params_node->ep_info->args.arg0 == 0U) {
+					params_node->ep_info->args.arg0 =
+								hw_config_base;
+				}
+
+#if LINUX_KERNEL_AS_BL33
+				/*
+				 * According to the file ``Documentation/arm64/booting.txt`` of the
+				 * Linux kernel tree, Linux expects the physical address of the device
+				 * tree blob (DTB) in x0, while x1-x3 are reserved for future use and
+				 * must be 0.
+				 * Repurpose the option to load Hafnium hypervisor in the normal world.
+				 * It expects its manifest address in x0. This is essentially the linux
+				 * dts (passed to the primary VM) by adding 'hypervisor' and chosen
+				 * nodes specifying the Hypervisor configuration.
+				 */
+
+				params_node->ep_info->args.arg1 = 0U;
+				params_node->ep_info->args.arg2 = 0U;
+				params_node->ep_info->args.arg3 = 0U;
+#endif /* LINUX_KERNEL_AS_BL33 */
+#else
 				if (params_node->ep_info->args.arg0 == 0U)
 					params_node->ep_info->args.arg0 =
 								fw_config_base;
 				if (params_node->ep_info->args.arg1 == 0U)
 					params_node->ep_info->args.arg1 =
 								hw_config_base;
+#endif /* !TRANSFER_LIST && USE_KERNEL_DT_CONVENTION */
 			}
-#ifdef SPD_opteed
 		}
-#endif
 	}
 }
 
