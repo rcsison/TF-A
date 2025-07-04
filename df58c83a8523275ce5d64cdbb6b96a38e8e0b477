@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbba0eb3_87952073",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-04T09:17:21Z",
+      "side": 1,
+      "message": "Okay. I\u0027ll accept this.",
+      "parentUuid": "bbc65072_5d6bc710",
+      "range": {
+        "startLine": 1889,
+        "startChar": 10,
+        "endLine": 1889,
+        "endChar": 21
+      },
+      "revId": "df58c83a8523275ce5d64cdbb6b96a38e8e0b477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd511679_86963955",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-03T16:26:53Z",
       "side": 1,
       "message": "I think the use of x3 is slightly overloaded, it’s being used both as a loop counter and to store the return value. To improve clarity, I’d don\u0027t think there\u0027s any harm introducing a new local variable (e.g., page_accum) to track the page count separately. Then x3 can be assigned the final value as needed at line 1963. This might help make the intent of the code clearer and reduce the chance of confusion later on.",
+      "range": {
+        "startLine": 1940,
+        "startChar": 9,
+        "endLine": 1940,
+        "endChar": 24
+      },
+      "revId": "df58c83a8523275ce5d64cdbb6b96a38e8e0b477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba93db2_df0e574e",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-04T09:17:21Z",
+      "side": 1,
+      "message": "No problem. I thought x3\u0027s usage is already mentioned in spec so It seesm find.\nBut for readbility will change again.\n\nThanks.",
+      "parentUuid": "bd511679_86963955",
       "range": {
         "startLine": 1940,
         "startChar": 9,
