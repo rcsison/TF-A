@@ -1119,6 +1119,11 @@ Common build options
    (Coherent memory region is included) or 0 (Coherent memory region is
    excluded). Default is 1.
 
+- ``USE_KERNEL_DT_CONVENTION``: When enabled, this flag ensures that the
+   hardware DT is passed to BL33 using register x0, in accordance
+   with the Linux kernel's expectations for Arm platforms. If disabled, an
+   alternative register may be used instead.
+
 -  ``USE_DSU_DRIVER``: This flag enables DSU (DynamIQ Shared Unit) driver.
    The DSU driver allows save/restore of DSU PMU registers through
    ``PRESERVE_DSU_PMU_REGS`` build option and allows platforms to
