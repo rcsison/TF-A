@@ -39,6 +39,30 @@
       },
       "revId": "0bd72c88b73124f1aa237ccb36cc38be20910c9d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fecdc8_a99007d2",
+        "filename": "docs/components/ven-el3-service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-04T16:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2ed3dfd_0affed75",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "0bd72c88b73124f1aa237ccb36cc38be20910c9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
