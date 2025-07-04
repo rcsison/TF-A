@@ -22,6 +22,30 @@
       },
       "revId": "354210ec45b7bd3d4443eb7bee2d8b4acdb7863e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acec4ea7_82ea35e8",
+        "filename": "Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-04T12:22:36Z",
+      "side": 0,
+      "message": "not intentional, thanks",
+      "parentUuid": "22cf1531_90300310",
+      "range": {
+        "startLine": 1355,
+        "startChar": 1,
+        "endLine": 1355,
+        "endChar": 17
+      },
+      "revId": "354210ec45b7bd3d4443eb7bee2d8b4acdb7863e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
