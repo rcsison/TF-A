@@ -22,6 +22,30 @@
       },
       "revId": "9a8c3475bc293a9722fccf9c73b0501d1ea0858e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af59796_ab4b307d",
+        "filename": "lib/cpus/aarch64/cortex_gelas.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-04T06:06:54Z",
+      "side": 1,
+      "message": "doesn\u0027t really matter, it\u0027s a general purpose register write.",
+      "parentUuid": "e5ebb9c7_5fbba838",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "9a8c3475bc293a9722fccf9c73b0501d1ea0858e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
