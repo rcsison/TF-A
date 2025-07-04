@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -70,6 +70,7 @@ uintptr_t plat_get_ns_image_entrypoint(void)
 #endif
 }
 
+// TODO: arm_get_spsr_for_bl32_entry -> arm_get_spsr(image_id)
 /*******************************************************************************
  * Gets SPSR for BL32 entry
  ******************************************************************************/
