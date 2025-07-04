@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f76b7cb_fa12351f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-04T10:00:28Z",
+      "side": 1,
+      "message": "nit: generalize or genericise?",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3526cb2e_b8e3993e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-04T10:00:28Z",
+      "side": 1,
+      "message": "nit: StandaloneMm manifests",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1ce027_c67e6e9a",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-04T10:00:28Z",
+      "side": 1,
+      "message": "typo: manually",
+      "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf004be3_43c3f2c8",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-04T10:00:28Z",
+      "side": 1,
+      "message": "nit: wrap at 100 chars",
+      "range": {
+        "startLine": 63,
+        "startChar": 62,
+        "endLine": 65,
+        "endChar": 94
+      },
+      "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
