@@ -151,6 +151,30 @@
       },
       "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d252c79_c355b7b6",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf004be3_43c3f2c8",
+      "range": {
+        "startLine": 63,
+        "startChar": 62,
+        "endLine": 65,
+        "endChar": 94
+      },
+      "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
