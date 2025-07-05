@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688c0ee7_81bf051e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3983637_7307a289",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "54e0f39359073d38962e5fe0c1fa31aa0bc23e54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd69df2f_5e113b0c",
@@ -70,6 +94,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f638f84_a5b3996f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd69df2f_5e113b0c",
+      "range": {
+        "startLine": 11,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "54e0f39359073d38962e5fe0c1fa31aa0bc23e54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f393b466_abd6e1fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b4aca1a_e73ab58a",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "54e0f39359073d38962e5fe0c1fa31aa0bc23e54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a4edf38_7f918d0a",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a116378_1cb3da91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4edf38_7f918d0a",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 7
+      },
+      "revId": "54e0f39359073d38962e5fe0c1fa31aa0bc23e54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d1bd1b_e33183aa",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-07-03T16:32:43Z",
       "side": 1,
       "message": "nit: delete extra tab to align with above",
+      "range": {
+        "startLine": 101,
+        "startChar": 61,
+        "endLine": 101,
+        "endChar": 62
+      },
+      "revId": "54e0f39359073d38962e5fe0c1fa31aa0bc23e54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c90b85_13fe57c1",
+        "filename": "include/plat/arm/common/arm_spm_def.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d1bd1b_e33183aa",
       "range": {
         "startLine": 101,
         "startChar": 61,
