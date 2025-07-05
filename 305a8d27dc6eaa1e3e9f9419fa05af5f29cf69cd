@@ -41,6 +41,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ab0abc_385ec046",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9a41d8a_f2699fe5",
+      "revId": "305a8d27dc6eaa1e3e9f9419fa05af5f29cf69cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55832bb1_c2ea0acd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920caf13_092a42ef",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "305a8d27dc6eaa1e3e9f9419fa05af5f29cf69cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f2e558e_8fbf0c89",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-07-03T16:29:51Z",
       "side": 1,
       "message": "typo: comma",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "305a8d27dc6eaa1e3e9f9419fa05af5f29cf69cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163848f1_41c2015f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f2e558e_8fbf0c89",
       "range": {
         "startLine": 12,
         "startChar": 8,
