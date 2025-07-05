@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2bec59_b6eefd77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f76b7cb_fa12351f",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3526cb2e_b8e3993e",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4805426a_581c6579",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3526cb2e_b8e3993e",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1ce027_c67e6e9a",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-07-04T10:00:28Z",
       "side": 1,
       "message": "typo: manually",
+      "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dca8ae1_1363d0c4",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-05T15:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1ce027_c67e6e9a",
       "revId": "5b100ecfcc5f35aa278aaeea53870385a1045b56",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
