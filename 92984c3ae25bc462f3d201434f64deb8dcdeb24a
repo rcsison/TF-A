@@ -33,6 +33,24 @@
       "message": "My view was that feature enablement for Realm world should be decentralized and removed from central context management. The feature enablement of Realm world should be under RMMD control (which is the glue layer for RMM). It may end up doing some additional custom queries to RMM to fine tune enablement based on RMM capability in future. \n\n\nAlso, it makes the code ownership clear as this function should be Code owner reviewed by RMM team.",
       "revId": "92984c3ae25bc462f3d201434f64deb8dcdeb24a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0b062d_b0d080cb",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-07T09:53:29Z",
+      "side": 1,
+      "message": "Regardless of any explicit intention, the RMM team seems to be in strong implicit agreement that the central context file is the place for RMMD context, see patches 3effe0a3, 41ae04735, 8c52ca8c1, and b17fecd6c as recent examples. So as things stand, we\u0027re in a half-baked middle state where neither is true - the centralised place is not centralised due some decentralisation which is only nominal.\n\nAs I try to say in this patch, this is causing problems. Context refactors have missed realm world due to this (eg 13f4a25251cc6ce0230e999f39a4668cff25dcd0) and reasoning around the state of context is difficult due to the split.\n\nI appreciate rmmd may have any set of arbitrary requirements to context. This patch does not alter this in any way and the same tooling is already in use by spmd. I don\u0027t see how this patch poses any obstacle to an eventual introduction of any such queries. When this happens, I would be more than happy to try to resolve any conflict that might arise. We can have the centralised core of common enablement and the remaining dispatcher specifics can be decentralised.\n\nAs for code ownership, I believe we\u0027ve been pretty good at getting input from each world\u0027s owners (9890eab57 comes to mind).",
+      "parentUuid": "c3008094_028e1399",
+      "revId": "92984c3ae25bc462f3d201434f64deb8dcdeb24a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
