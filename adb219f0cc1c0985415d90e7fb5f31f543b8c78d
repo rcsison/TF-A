@@ -22,6 +22,30 @@
       },
       "revId": "adb219f0cc1c0985415d90e7fb5f31f543b8c78d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00764b85_624902c9",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-07T20:33:40Z",
+      "side": 0,
+      "message": "Didn\u0027t notice that code was removed not added, ignore.",
+      "parentUuid": "cdec6712_787d3738",
+      "range": {
+        "startLine": 154,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 4
+      },
+      "revId": "adb219f0cc1c0985415d90e7fb5f31f543b8c78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
