@@ -16,6 +16,23 @@
       "message": "CI passed on higher patch",
       "revId": "92984c3ae25bc462f3d201434f64deb8dcdeb24a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3008094_028e1399",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-07-07T09:19:16Z",
+      "side": 1,
+      "message": "My view was that feature enablement for Realm world should be decentralized and removed from central context management. The feature enablement of Realm world should be under RMMD control (which is the glue layer for RMM). It may end up doing some additional custom queries to RMM to fine tune enablement based on RMM capability in future. \n\n\nAlso, it makes the code ownership clear as this function should be Code owner reviewed by RMM team.",
+      "revId": "92984c3ae25bc462f3d201434f64deb8dcdeb24a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
