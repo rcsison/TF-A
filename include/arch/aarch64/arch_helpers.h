@@ -264,6 +264,38 @@ void disable_mmu_icache_el1(void);
 void disable_mmu_icache_el3(void);
 void disable_mpu_icache_el2(void);
 
+/*
+ * convert_lower_el_va_to_pa
+ *
+ * This function takes an address from a lower EL that might use virtual
+ * addressing and uses the 'at' instruction to translate it into a physical
+ * address than EL3 can use. (keep in mind that the EL3 MMU must be configured
+ * to allow access to this memory as well) This function is implemented in
+ * assembly but is compatible with the C calling convention.
+ *
+ * If the input address has any PAC attached, it must be authenticated (if
+ * needed) and then stripped before this function call, as this function has no
+ * way to tell which key is needed or if the address is a data or instruction
+ * address, so the caller must take care of any pointer authentication first, if
+ * applicable.
+ *
+ * The return value from this function call will be the physical address
+ * corresponding to the supplied address, or it will be NULL if the conversion
+ * fails. This function saves/restores PAR_EL1 so the value there will not be
+ * clobbered.
+ *
+ * Arguments
+ *   va         Address to translate to a physical address. This can be either a
+ *              VA or a PA (which will be returned unchanged).
+ *   source_el  Exception level from which this address originated. Each EL has
+ *              it's own translation tables so this ensures the correct 'at'
+ *              variant is used.
+ *
+ * Return       Physical address corresponding to the input address, or NULL if
+ *              translation could not be completed. (PAR_EL1.F bit set)
+ */
+uintptr_t convert_lower_el_va_to_pa(uintptr_t va, uint64_t source_el);
+
 /*******************************************************************************
  * Misc. accessor prototypes
  ******************************************************************************/

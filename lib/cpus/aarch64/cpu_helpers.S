@@ -149,3 +149,97 @@ func cpu_get_rev_var
 	get_rev_var x0, x1
 	ret
 endfunc cpu_get_rev_var
+
+/*
+ * This function is used to translate a lower EL address to a physical address
+ * that EL3 can use. If virtual addressing is disabled in the source EL, this
+ * will just return the physical address unchanged.
+ *
+ * If the address to be translated has PAC attached, it must be authenticated
+ * if needed and stripped by the caller before calling this function, as this
+ * API lacks the context needed to handle that.
+ *
+ * This function is written assembly to clobber as few registers as possible,
+ * but is also compliant with the C calling convention. It uses the 'at'
+ * instruction but saves/restores PAR_EL1 so it's contents will not be
+ * affected.
+ *
+ * Arguments
+ *   x0    Lower EL address to translate
+ *   x1    EL the address is related to 0-2
+ *
+ * Return
+ *   x0    Resulting physical address, or NULL if translation fails.
+ *
+ * Clobbers
+ *   x0 - x4
+ */
+	.globl convert_lower_el_va_to_pa
+func convert_lower_el_va_to_pa
+	/* Move VA to x4 since we might need x0/1 for MRRS/MSRR. */
+	mov	x4, x0
+
+	/* Save PAR_EL1 before performing the translation. */
+#if ENABLE_FEAT_D128
+	is_feat_sysreg128_present_asm	x0
+	cbz	x0, skip_par_128_context
+	/* mrrs x2, x3, par_el1 - We use .inst for compiler compatibility. */
+	.inst   0xD5787402
+	b	context_saved;
+skip_par_128_context:
+#endif
+	mrs	x2, par_el1
+context_saved:
+
+        /* Translate address based on source EL passed in x1. */
+	cbz	x1, el0_address
+	cmp	x1, #1
+	beq	el1_address
+
+el2_address:
+	at	s1e2r, x4
+	b	parse_par_el1
+el1_address:
+	at	s12e1r, x4
+	b	parse_par_el1
+el0_address:
+	at	s12e0r, x4
+
+parse_par_el1:
+	/* We need to keep the lowest 12 bits from original address. */
+	and	x4, x4, #0x0000000000000FFF
+
+	/* Ensure translation is complete before reading PAR_EL1. */
+	isb
+
+	/*
+	 * Depending on PAR_EL1 being 64 or 128 bits we have to parse it
+	 * slightly differently.
+	 */
+#if ENABLE_FEAT_D128
+	cbz	x0, use_64bit_par
+
+	/* Read new PAR_EL1 value and restore the original. */
+	.inst   0xD5787400 /* mrrs x0, x1, par_el1 */
+	.inst   0xD5187402 /* msrr par_el1, x2, x3 */
+	tbnz	x0, #0, translation_failed /* Check F bit (0) for translation error. */
+	tbz	x1, #0, d128_disabled /* Check D128 bit (64). */
+	and	x0, x1, 0x00FFFFFFFFFFF000 /* Get PA[55:12] */
+	b	par_read_done
+use_64bit_par:
+#endif
+	mrs	x0, par_el1 /* read par_el1 and restore original value */
+	msr	par_el1, x2
+	tbnz	x0, #0, translation_failed /* check F bit for translation error */
+d128_disabled:
+	and	x0, x0, #0x000FFFFFFFFFF000 /* Get PA[51:12] */
+
+par_read_done:
+	/* Restore the lower 12 bits of PA. */
+	orr	x0, x0, x4
+	ret
+
+translation_failed:
+	mov	x0, #0
+	ret
+endfunc convert_lower_el_va_to_pa
