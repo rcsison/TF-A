@@ -395,7 +395,7 @@ static int auth_nvctr(const auth_method_param_nv_ctr_t *param,
 		} else {
 			*need_nv_ctr_upgrade = false;
 		}
-#else
+#elif IMAGE_BL1
 		*need_nv_ctr_upgrade = true;
 #endif /* PSA_FWU_SUPPORT && IMAGE_BL2 */
 	}
