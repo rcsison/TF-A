@@ -390,12 +390,12 @@ static int auth_nvctr(const auth_method_param_nv_ctr_t *param,
 		return 1;
 	} else if (*cert_nv_ctr > plat_nv_ctr) {
 #if PSA_FWU_SUPPORT && IMAGE_BL2
-		if (fwu_get_active_bank_state() == FWU_BANK_STATE_ACCEPTED) {
+	if (fwu_get_active_bank_state() == FWU_BANK_STATE_ACCEPTED) {
 			*need_nv_ctr_upgrade = true;
 		} else {
 			*need_nv_ctr_upgrade = false;
 		}
-#else
+#elif !IMAGE_BL1
 		*need_nv_ctr_upgrade = true;
 #endif /* PSA_FWU_SUPPORT && IMAGE_BL2 */
 	}
