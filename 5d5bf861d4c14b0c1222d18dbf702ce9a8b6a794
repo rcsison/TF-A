@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure that this change adds any value - the act of contriving new variables just to avoid doing something that is perfectly acceptable does not, to me, inherently improve legibility, reliability or maintainability. Given that we have marked this rule as optionally enforced, and that it (IMO) severely reduces legibility, I do not feel that this is a desirable addition.",
       "revId": "5d5bf861d4c14b0c1222d18dbf702ce9a8b6a794",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6be455a_23305c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-07T15:16:06Z",
+      "side": 1,
+      "message": "I agree with Chris that if a rule is not mandated and the code change does not add value, we should avoid this change. Is this change adding value to your platform (e.g. getting past some test suite?).",
+      "parentUuid": "18bf83ee_46d82c49",
+      "revId": "5d5bf861d4c14b0c1222d18dbf702ce9a8b6a794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
