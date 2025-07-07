@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737a36f3_c08bc829",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-07-07T15:34:21Z",
+      "side": 1,
+      "message": "The split of original assertions made sense, but for the error paths, could we combine them:\nif ((pas_regions \u003d\u003d NULL) || (pas_region_cnt \u003d\u003d 0UL)) {\n...\n?",
+      "revId": "fd3ffbd334701e61f18d9ea7b8fec11789f4634a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e58a35_84aec571",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-07-07T15:34:21Z",
+      "side": 1,
+      "message": "Please make it 1U.",
+      "revId": "fd3ffbd334701e61f18d9ea7b8fec11789f4634a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be37ee9_574598a4",
+        "filename": "lib/gpt_rme/gpt_rme.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2025-07-07T15:34:21Z",
+      "side": 1,
+      "message": "unsigned int l1_cnt;\nWhy is 0UL used?\nIt should be\nif (pas_l1_cnt !\u003d 0U) {",
+      "revId": "fd3ffbd334701e61f18d9ea7b8fec11789f4634a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
