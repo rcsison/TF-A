@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ea4abd_6916b50b",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-07T21:16:58Z",
+      "side": 1,
+      "message": "nit: accident?",
+      "revId": "aaa65319f2da87824940965dd23bd9e2765531ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb4f622e_8432f372",
+        "filename": "plat/arm/common/arm_image_load.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-07T21:16:58Z",
+      "side": 1,
+      "message": "nit: accident?",
+      "revId": "aaa65319f2da87824940965dd23bd9e2765531ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
