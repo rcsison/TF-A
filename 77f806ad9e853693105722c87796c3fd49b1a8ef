@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaa1f87_abd53654",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-08T08:12:27Z",
+      "side": 1,
+      "message": "generic_disable_dcache is the powerdown function of the generic (i.e. FVP_Base_RevC-2xAEMvA) core so it\u0027s not a generic place as such and that requires HW_ASSISTED_COHERENCY\u003d0. The other generic place I can find is disable_mmu_el3() which is written for BL1/BL2.",
+      "parentUuid": "f0247e7d_4d059e34",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "77f806ad9e853693105722c87796c3fd49b1a8ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d147119b_601f78b9",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "I tried testing smc calls and cm_prepare_el3_exit() is not being called during every smc. It\u0027s only called from cm_prepare_el3_exit_ns() during warmboot. Could you tell me why you think it\u0027s called on each smc call?",
       "parentUuid": "6b4be100_a3ea8d71",
+      "revId": "77f806ad9e853693105722c87796c3fd49b1a8ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8724a1_230585e9",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-08T08:12:27Z",
+      "side": 1,
+      "message": "oh right, I remembered wrong. It is called more often though with the _ns variant usually being last before exiting firmware and handing over to Linux.",
+      "parentUuid": "ffe72fb6_d2bca770",
       "revId": "77f806ad9e853693105722c87796c3fd49b1a8ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
