@@ -69,6 +69,24 @@
       "parentUuid": "ae0b062d_b0d080cb",
       "revId": "92984c3ae25bc462f3d201434f64deb8dcdeb24a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93595cb_f886055a",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-07-08T09:33:46Z",
+      "side": 1,
+      "message": "Having a single entry point to program the Realm world context is good for now (via setup_realm_context()). My point was that we may need other calls to the feature management libraries in RMMD to tweak the settings done in setup_realm_context(). This may be needed in future although not needed now.\n\nIn the past, we have not enforced where to enable the feature for Realm world and hence the inconsistency. Generally it is better to contain knowledge of realm world in RMMD and it is better to split code ownership based on files. But I dont have a strong opinion and things can be refactored as need arises.\n\nGenerally I have doubts on past changes done as referred to in the commit message. Other than that this looks OK.",
+      "parentUuid": "c2ca4689_620b51d0",
+      "revId": "92984c3ae25bc462f3d201434f64deb8dcdeb24a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
