@@ -16,6 +16,23 @@
       "message": "CI failure for SPM_MM test is for NS buffer address is changed.\nHere is the fix:\n - https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/40401",
       "revId": "8c52414db3140ef3e7f092c15eb1cf47825c6d18",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef3f94d_c51b7593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-08T11:24:20Z",
+      "side": 1,
+      "message": "Fix CI failure for new source file:\n    - https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/40060",
+      "revId": "8c52414db3140ef3e7f092c15eb1cf47825c6d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
