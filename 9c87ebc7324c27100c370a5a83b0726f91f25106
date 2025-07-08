@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af9c3464_83f32a85",
+        "filename": "include/services/ven_el3_svc.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-08T15:53:48Z",
+      "side": 1,
+      "message": "this may need bump up as done in docs rst file?\n\nAlso this is backed by tftf test so any changes here might need a equivalent tftf test.\nin here - \nhttps://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/38721",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "9c87ebc7324c27100c370a5a83b0726f91f25106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0731a1d5_ecc903dd",
         "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
         "patchSetId": 17
