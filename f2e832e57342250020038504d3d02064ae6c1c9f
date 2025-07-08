@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871e4d72_fc5e4a6a",
+        "filename": "tools/stm32image/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-08T12:49:12Z",
+      "side": 1,
+      "message": "nit: can be in the STM32IMAGE_DEFINES list",
+      "range": {
+        "startLine": 15,
+        "startChar": 54,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "f2e832e57342250020038504d3d02064ae6c1c9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
