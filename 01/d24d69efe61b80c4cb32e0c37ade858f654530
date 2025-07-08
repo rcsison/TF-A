@@ -1,0 +1,10 @@
+Maintainer-Review+1: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Code-Owner-Review+1: Bai Ping <ping.bai@nxp.com>
+Verified+1: ci-bot
+Allow-CI+1: Ghennadi Procopciuc <ghennadi.procopciuc@nxp.com>
+Submitted-by: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Submitted-at: Tue, 08 Jul 2025 09:57:26 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/39388
+Comments-Total: 3
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
