@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2abbcb78_e0503271",
+        "filename": "docs/security_advisories/security-advisory-tfv-12.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-08T22:57:24Z",
+      "side": 1,
+      "message": "It\u0027s based on the original reporting date. As mentioned in the recorded date \"The record creation date may reflect when the CVE ID was allocated or reserved and does not necessarily indicate when this vulnerability was discovered, shared with the affected vendor, publicly disclosed, or updated in CVE.\"",
+      "parentUuid": "c26f9ad3_caac096d",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "31dcbfa8d5d3820f61d2cc9d86a62b7018e68a3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4810d64_3fd0f363",
         "filename": "docs/security_advisories/security-advisory-tfv-12.rst",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-08T17:02:13Z",
       "side": 1,
       "message": "LTS v2.12.0 is also affected since the workaround was released for lts-v2.12.1.",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 14,
+        "endChar": 60
+      },
+      "revId": "31dcbfa8d5d3820f61d2cc9d86a62b7018e68a3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e16f4f_cf47be66",
+        "filename": "docs/security_advisories/security-advisory-tfv-12.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-08T22:57:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c4810d64_3fd0f363",
       "range": {
         "startLine": 14,
         "startChar": 19,
@@ -65,6 +113,29 @@
         "startChar": 19,
         "endLine": 23,
         "endChar": 82
+      },
+      "revId": "31dcbfa8d5d3820f61d2cc9d86a62b7018e68a3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3c083d_43e21641",
+        "filename": "docs/security_advisories/security-advisory-tfv-12.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-08T22:57:24Z",
+      "side": 1,
+      "message": "FYI.\n\nWe might need to include the list of affected CPUs. Also, if the workaround has variations for different CPUs, we need to call it out. \n\nCheck the following for reference to another CPU vulnerability and include sections that makes sense.\n\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a.git/+/refs/heads/master/docs/security_advisories/security-advisory-tfv-9.rst",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 11
       },
       "revId": "31dcbfa8d5d3820f61d2cc9d86a62b7018e68a3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
