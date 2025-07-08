@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b28fb0_75f0eacf",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-08T20:18:33Z",
+      "side": 1,
+      "message": "nit - maybe contact Arm on Public mailing lists for TF-A ?\n\n`TF-A public mailing list`_\n.. _TF-A public mailing list: https://lists.trustedfirmware.org/mailman3/lists/tf-a.lists.trustedfirmware.org/",
+      "range": {
+        "startLine": 393,
+        "startChar": 6,
+        "endLine": 393,
+        "endChar": 34
+      },
+      "revId": "4816ef7ed42e0880ae2817eb151aa0c4bc662664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
