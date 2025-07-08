@@ -174,6 +174,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad32579b_2b247639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-08T08:30:49Z",
+      "side": 1,
+      "message": "@kai.liang, what is your plan for this patch? Is there another patch you intend to have merged before it? As it stands, we can\u0027t merge it with the existing build errors.",
+      "parentUuid": "2c58142c_23353d69",
+      "revId": "aef7ff7fe946389df72f3b155c33eea080322c79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86a65e38_a5431fb2",
         "filename": "plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm.c",
         "patchSetId": 9
