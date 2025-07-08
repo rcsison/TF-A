@@ -297,20 +297,28 @@ void populate_next_bl_params_config(bl_params_t *bl2_to_next_bl_params)
 								hw_config_base;
 			} else {
 #if !TRANSFER_LIST && USE_KERNEL_DT_CONVENTION
-				hw_config_base = plat_get_hw_dt_base();
+				if (params_node->image_id == BL33_IMAGE_ID) {
+					hw_config_base = plat_get_hw_dt_base();
 
-				if (params_node->ep_info->args.arg0 == 0U) {
-					params_node->ep_info->args.arg0 =
-						hw_config_base;
-				}
-#else
-				if (params_node->ep_info->args.arg0 == 0U)
-					params_node->ep_info->args.arg0 =
-								fw_config_base;
-				if (params_node->ep_info->args.arg1 == 0U)
-					params_node->ep_info->args.arg1 =
-								hw_config_base;
+					if (params_node->ep_info->args.arg0 ==
+					    0U) {
+						params_node->ep_info->args.arg0 =
+							hw_config_base;
+					}
+				} else
 #endif /* !TRANSFER_LIST && USE_KERNEL_DT_CONVENTION */
+				{
+					if (params_node->ep_info->args.arg0 ==
+					    0U) {
+						params_node->ep_info->args.arg0 =
+							fw_config_base;
+					}
+					if (params_node->ep_info->args.arg1 ==
+					    0U) {
+						params_node->ep_info->args.arg1 =
+							hw_config_base;
+					}
+				}
 			}
 		}
 	}
