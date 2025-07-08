@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e13d409_0649ce6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-08T18:19:04Z",
+      "side": 1,
+      "message": "refer to https://trustedfirmware-a.readthedocs.io/en/lts-v2.8.34/about/maintainers.html#maintainers 1.4.3.3.29 can you get CoR from on of the maintainers",
+      "revId": "bdd1932c463f57fb066325b7b8392b97c06b69a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
