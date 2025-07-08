@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f12c09b_5539de46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-08T15:34:44Z",
+      "side": 1,
+      "message": "This patch will clashb with Boyan\u0027s patches (already merged) here: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38132\nAnd I\u0027ve updates tools/stm32image/Makefile as well with the same kind of changes here: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40383 (not yet merged)",
+      "revId": "e873251b5d326fb6f94177952e06f1a15cb8beaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
