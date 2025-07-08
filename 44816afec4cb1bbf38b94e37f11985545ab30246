@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27e8f96_a0718100",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-08T20:27:28Z",
+      "side": 1,
+      "message": "Could you provide some background on why we need this in commit message or as a comment here.",
+      "revId": "44816afec4cb1bbf38b94e37f11985545ab30246",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
