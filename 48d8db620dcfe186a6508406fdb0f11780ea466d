@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65776d6_b65b583c",
+        "filename": "plat/arm/board/juno/juno_bl2_setup.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-08T12:50:41Z",
+      "side": 1,
+      "message": "minor: you could use `__maybe_unused` instead of `__unused` (which does the same) to avoid checkpatch warning (Linux checkpatch script does not know `__unused`, making some warnings not easy to understand)",
+      "revId": "48d8db620dcfe186a6508406fdb0f11780ea466d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
