@@ -16,6 +16,24 @@
       "message": "Failure of CI:\n\n1. New file on Juno:\n    - https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/40060\n\n2. SPM_MM test failure for changing NS buffer address\n    - tftf patch: https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/40401\n    - edk2 will send the patch after these patches\u0027re merged.\n\nOther CI passed",
       "revId": "da900bdc595e7ac7e30f1a31f592fdf57f2d8a95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9ba27b_536eb303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-09T08:07:59Z",
+      "side": 1,
+      "message": "Hi Levi,\n\nPlease could you add a common topic to all related patches. This way they\u0027ll get tested together when we run CI on any of them.",
+      "parentUuid": "240fb813_572ed888",
+      "revId": "da900bdc595e7ac7e30f1a31f592fdf57f2d8a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
