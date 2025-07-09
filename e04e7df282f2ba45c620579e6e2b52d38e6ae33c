@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e843fa_80c8e662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-09T12:24:59Z",
+      "side": 1,
+      "message": "This CI failure for Coverity and fix on the review:\n   - https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/40060",
+      "revId": "e04e7df282f2ba45c620579e6e2b52d38e6ae33c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
