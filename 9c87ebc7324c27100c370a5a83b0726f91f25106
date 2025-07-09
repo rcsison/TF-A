@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18953b2a_c2012c5a",
+        "filename": "docs/components/ven-el3-service.rst",
+        "patchSetId": 17
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-09T13:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f1e40cc_f827a86f",
+      "range": {
+        "startLine": 96,
+        "startChar": 71,
+        "endLine": 96,
+        "endChar": 72
+      },
+      "revId": "9c87ebc7324c27100c370a5a83b0726f91f25106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af9c3464_83f32a85",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-07-08T15:53:48Z",
       "side": 1,
       "message": "this may need bump up as done in docs rst file?\n\nAlso this is backed by tftf test so any changes here might need a equivalent tftf test.\nin here - \nhttps://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/38721",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "9c87ebc7324c27100c370a5a83b0726f91f25106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1fe47d_a3993dcc",
+        "filename": "include/services/ven_el3_svc.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-09T13:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9c3464_83f32a85",
       "range": {
         "startLine": 24,
         "startChar": 8,
@@ -104,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a700284d_4922c78f",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-09T13:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0731a1d5_ecc903dd",
+      "range": {
+        "startLine": 291,
+        "startChar": 20,
+        "endLine": 291,
+        "endChar": 27
+      },
+      "revId": "9c87ebc7324c27100c370a5a83b0726f91f25106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd42c62e_4dd3bab6",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-07-08T08:45:33Z",
       "side": 1,
       "message": "nit: assign with declaration at line 275",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 2
+      },
+      "revId": "9c87ebc7324c27100c370a5a83b0726f91f25106",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df64f2d3_37a6cfe8",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_main.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-09T13:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd42c62e_4dd3bab6",
       "range": {
         "startLine": 296,
         "startChar": 0,
