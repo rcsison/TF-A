@@ -22,6 +22,30 @@
       },
       "revId": "4816ef7ed42e0880ae2817eb151aa0c4bc662664",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be639c1c_dbbd94e2",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-09T15:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b28fb0_75f0eacf",
+      "range": {
+        "startLine": 393,
+        "startChar": 6,
+        "endLine": 393,
+        "endChar": 34
+      },
+      "revId": "4816ef7ed42e0880ae2817eb151aa0c4bc662664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
