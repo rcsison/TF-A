@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc056c5_420f29d2",
+        "filename": "plat/imx/imx9/common/imx9_psci_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-09T07:30:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ba981e_652d391d",
+      "revId": "4ac740385bcea73b23d37053debf94dbdff7695e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99eef0a5_ea8384bd",
@@ -299,6 +317,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfbdd71_461b4264",
+        "filename": "plat/imx/imx9/common/imx9_psci_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-09T07:30:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bd8d64d_f81cd9f9",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 25
+      },
+      "revId": "4ac740385bcea73b23d37053debf94dbdff7695e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a95be9d4_0b6c52ae",
@@ -418,6 +460,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90645e2b_221910ef",
+        "filename": "plat/imx/imx9/common/imx9_psci_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-09T07:30:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb900ea_25522e15",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 2
+      },
+      "revId": "4ac740385bcea73b23d37053debf94dbdff7695e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a20019ff_e7f3970f",
@@ -449,6 +515,24 @@
       "side": 1,
       "message": "Thx, will fix it.",
       "parentUuid": "a20019ff_e7f3970f",
+      "revId": "4ac740385bcea73b23d37053debf94dbdff7695e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d332b508_78235155",
+        "filename": "plat/imx/imx9/common/scmi/scmi_client.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-09T07:30:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f7440d_fd58b04d",
       "revId": "4ac740385bcea73b23d37053debf94dbdff7695e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
