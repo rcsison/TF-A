@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa914a65_dae887c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-09T08:04:39Z",
+      "side": 1,
+      "message": "Looks like you pushed this change in the middle of a rebase. Please fix any conflicts in the patch.",
+      "revId": "bbc3a635147c0f984c034b2ab84e600c2f5fe9dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
