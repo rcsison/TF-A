@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a1ea10_63b42e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000060
+      },
+      "writtenOn": "2025-07-09T21:02:54Z",
+      "side": 1,
+      "message": "Actually, I don\u0027t get this one either. Isn\u0027t the type of a `1` literal `int`? `1 \u003c\u003c 8` should fit into that easily.\n\nI don\u0027t really see the value this patch adds.",
+      "revId": "f58874d1a6f415eb414e82d28df3fb8f060e5d6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
