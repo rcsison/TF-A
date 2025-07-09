@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba57672a_5cc2315b",
+        "filename": "drivers/arm/css/scmi/scmi_base_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-09T07:29:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364418d0_bb7be56d",
+      "revId": "c8091290c5bbffdafa48974fe0e650c9356d35fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b95e198_f9dfa82f",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "gentle reminder",
       "parentUuid": "e8be3ad7_ea4315b9",
+      "revId": "c8091290c5bbffdafa48974fe0e650c9356d35fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc15c3c_ca7565a8",
+        "filename": "drivers/arm/css/scmi/scmi_base_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-09T07:29:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7f1363_3b002287",
       "revId": "c8091290c5bbffdafa48974fe0e650c9356d35fe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
