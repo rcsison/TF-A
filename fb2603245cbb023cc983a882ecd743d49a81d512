@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0498b1ee_8596a788",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-07-09T04:56:02Z",
+      "side": 1,
+      "message": "We probably don\u0027t care about PD_MPU_* in BL1?",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934ca207_c4af6b8c",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-07-09T04:56:02Z",
+      "side": 1,
+      "message": "Many of the LPSC IDs here are completely unused and irrelevant for TF-A, I suggest that we consider removing them from here.",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e601f9_a1335544",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-07-09T04:56:02Z",
+      "side": 1,
+      "message": "Few of these seems unused too..",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c10910_09da92ef",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-07-09T04:56:02Z",
+      "side": 1,
+      "message": "It would be better if we could refactor out this function into a separate raw_lpsc_ctrl.c kind of a file (maybe you can come up with some better name ;) )\nThat should in the long run allow more places to be able to use set_main_psc_state wherever the actual scmi_handler drivers may not fit.",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
