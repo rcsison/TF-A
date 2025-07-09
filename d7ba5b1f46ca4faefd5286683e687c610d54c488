@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b18668_088a20b8",
+        "filename": "plat/st/common/include/stm32mp_mbedtls_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-09T11:53:51Z",
+      "side": 1,
+      "message": "I think ```#include \u003cdefault_mbedtls_config.h\u003e``` should work.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "d7ba5b1f46ca4faefd5286683e687c610d54c488",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
