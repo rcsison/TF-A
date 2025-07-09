@@ -16,6 +16,23 @@
       "message": "The CI failure is not related for this patch since the next patch is successed for \ntftf RME test:\n  - https://ci.trustedfirmware.org/job/tf-a-ci-gateway/4878/\n\nOther CI failure\u0027s fixed in:\n\n1. New file on Juno:\n  - https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/40060\n\n2. SPM_MM test failure for changing NS buffer address\n  - tftf patch: https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/40401\n  - edk2 will send the patch after these patches\u0027re merged.",
       "revId": "c6c24d7301e1ab0b31aa5bdfe83acb2e9a74142a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382bb020_c461373f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-09T20:27:18Z",
+      "side": 1,
+      "message": "@Harrison Mutai\n\nCould you review this code ignoring CI failure according to my comments please?\n\nThanks",
+      "revId": "c6c24d7301e1ab0b31aa5bdfe83acb2e9a74142a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
