@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab5a956_340687ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-09T19:19:35Z",
+      "side": 1,
+      "message": "The commitlint failure in here - https://ci.trustedfirmware.org/job/tf-a-commitlint/317/console\n\nis all relate dto link in cmt-msg which one would like to avoid breaking.",
+      "revId": "96546b5cc3562a455ca65f0d1d3640805eeb4a59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
