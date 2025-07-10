@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34da6c04_61312645",
+        "filename": "include/plat/arm/common/arm_spm_def.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-10T08:47:31Z",
+      "side": 1,
+      "message": "SZ_16K",
+      "range": {
+        "startLine": 109,
+        "startChar": 40,
+        "endLine": 109,
+        "endChar": 46
+      },
+      "revId": "6c97da3742019744fdc6024dbf06dfe2508df05f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4abb75_b6c3d39e",
+        "filename": "include/plat/arm/common/arm_spm_def.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-10T08:47:31Z",
+      "side": 1,
+      "message": "SZ_4K",
+      "range": {
+        "startLine": 118,
+        "startChar": 39,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "6c97da3742019744fdc6024dbf06dfe2508df05f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

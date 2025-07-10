@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67c8243_839b5a02",
+        "filename": "include/plat/arm/common/arm_spm_def.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-10T08:47:31Z",
+      "side": 0,
+      "message": "deleted in error?",
+      "range": {
+        "startLine": 89,
+        "startChar": 62,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "f1a54bf25f8ac72bba997db0cfe016f0d5139af3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
