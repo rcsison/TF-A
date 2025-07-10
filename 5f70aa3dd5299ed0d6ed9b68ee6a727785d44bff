@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291c6111_f583a276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-10T08:57:43Z",
+      "side": 1,
+      "message": "Hi Harrison,\nThis is done by other patchset:\n  - FVP: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38747/22\n  - Juno: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38757/22?usp\u003drelated-change.",
+      "parentUuid": "5fc33089_21ad6c52",
+      "revId": "5f70aa3dd5299ed0d6ed9b68ee6a727785d44bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a104a1a_63ed2b1f",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d481cc9_e632739b",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_manifest.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-10T08:57:43Z",
+      "side": 1,
+      "message": "Hi Harrison,\nThis is done by other patchset:\n  - FVP: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38747/22\n  - Juno: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38757/22?usp\u003drelated-change.",
+      "parentUuid": "5a104a1a_63ed2b1f",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "5f70aa3dd5299ed0d6ed9b68ee6a727785d44bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973d66cd_afc89abc",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-07-10T08:52:12Z",
       "side": 1,
       "message": "PLAT_SP_PSEUDO_NS_CRB_BASE",
+      "range": {
+        "startLine": 83,
+        "startChar": 23,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "5f70aa3dd5299ed0d6ed9b68ee6a727785d44bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffba978_e6d946bd",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_manifest.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-10T08:57:43Z",
+      "side": 1,
+      "message": "Hi Harrison,\nThis is done by other patchset:\n  - FVP: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38747/22\n  - Juno: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38757/22?usp\u003drelated-change.",
+      "parentUuid": "973d66cd_afc89abc",
       "range": {
         "startLine": 83,
         "startChar": 23,
