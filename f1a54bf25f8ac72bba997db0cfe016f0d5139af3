@@ -34,6 +34,24 @@
       "parentUuid": "2cbcd4e3_6d5f2a9f",
       "revId": "f1a54bf25f8ac72bba997db0cfe016f0d5139af3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f9e676_4c856e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-10T09:15:10Z",
+      "side": 1,
+      "message": "\u003e Also there\u0027s an error in\n\nI think reorder some patch to increase xtable increase and merge it as one.\nto fix ci failure.\nThanks to let me know.\n\n\u003e I’m afraid the EDK2 patches will need to go in alongside this one; otherwise, it will break our CI in the interim, which we’ll want to avoid. If you already have the EDK2 patch and it just needs to go through review, one option would be to upload the build to the downloads area (making sure not to overwrite the existing one) and update your CI patch to reference that version. That should keep things working end-to-end while the review process continues.\n\nOkay. I\u0027ll post the patch for EDK2 side. and when the review is completed,\nLet merge these patchset.\nBut for this, We need to complete the review for these series and make these as \"ready to merge\" then we can merge the edk2 side patch.\n\nAt first, let make the patchset as \"ready to merge\" otherwise, edk2 also be painful....",
+      "parentUuid": "8a6eeb6e_744eabff",
+      "revId": "f1a54bf25f8ac72bba997db0cfe016f0d5139af3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
