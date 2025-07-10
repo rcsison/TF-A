@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b20636_f4106c98",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_rust_spmc_manifest.dts",
+        "patchSetId": 23
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-10T10:03:26Z",
+      "side": 1,
+      "message": "So, I\u0027m not going to change this.\nThanks!",
+      "parentUuid": "5a37c500_e95ceae7",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "f9e8c5a20965a01a5c43038f3ea228a1ff9a8a81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e063503_a6927aae",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Nope. ARM_SP_IMAGE_HEAP is for \"rustspmc\"\nHere, this value is for \"StandaloneMm\"",
       "parentUuid": "59ff7dbe_a531da87",
+      "range": {
+        "startLine": 57,
+        "startChar": 25,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "f9e8c5a20965a01a5c43038f3ea228a1ff9a8a81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926ab25d_7e51c42f",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_rust_spmc_manifest.dts",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-10T10:03:26Z",
+      "side": 1,
+      "message": "So, I\u0027m not going to change this.\nThanks!",
+      "parentUuid": "42f5082c_46133da2",
       "range": {
         "startLine": 57,
         "startChar": 25,
