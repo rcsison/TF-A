@@ -1,4 +1,4 @@
-Trusted Firmware-A
+Trusted Firmware-A 
 ==================
 
 Trusted Firmware-A (TF-A) is a reference implementation of secure world software
