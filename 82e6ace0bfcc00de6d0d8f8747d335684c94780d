@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa6f579_5721ed36",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_manifest.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-10T09:55:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3d372d_8f626666",
+      "range": {
+        "startLine": 91,
+        "startChar": 23,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "82e6ace0bfcc00de6d0d8f8747d335684c94780d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "474e0f8e_423659af",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-07-10T08:50:18Z",
       "side": 1,
       "message": "PLAT_SP_PSEUDO_NS_CRB_BASE",
+      "range": {
+        "startLine": 97,
+        "startChar": 23,
+        "endLine": 97,
+        "endChar": 33
+      },
+      "revId": "82e6ace0bfcc00de6d0d8f8747d335684c94780d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61b85ee_9c99eb04",
+        "filename": "plat/arm/board/fvp/fdts/fvp_stmm_manifest.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-10T09:55:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "474e0f8e_423659af",
       "range": {
         "startLine": 97,
         "startChar": 23,
