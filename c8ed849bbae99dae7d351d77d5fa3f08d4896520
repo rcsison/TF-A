@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ac6892_6f3e7182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-10T19:06:29Z",
+      "side": 1,
+      "message": "Unrelated CI failures: https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/40558.",
+      "revId": "c8ed849bbae99dae7d351d77d5fa3f08d4896520",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
