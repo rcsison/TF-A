@@ -134,6 +134,17 @@ static int32_t smccc_arch_id(u_register_t arg1)
 	return SMC_ARCH_CALL_INVAL_PARAM;
 }
 
+#if __aarch64__
+/*
+ * Returns SoC name if platform supports it
+ * or it returns SMC_ARCH_CALL_NOT_SUPPORTED.
+ */
+static int32_t smccc_arch_soc_name(char *soc_name)
+{
+	return plat_get_soc_name(soc_name);
+}
+#endif /* __aarch64__ */
+
 /*
  * Reads a system register, sanitises its value, and returns a bitmask
  * representing which feature in that sysreg has been enabled by firmware. The
@@ -239,6 +250,32 @@ static uintptr_t arm_arch_svc_smc_handler(uint32_t smc_fid,
 	case SMCCC_ARCH_SOC_ID:
 		SMC_RET1(handle, smccc_arch_id(x1));
 #ifdef __aarch64__
+	/* SoC Name is only present for SMC64 invocations */
+	case SMCCC_ARCH_SOC_ID | (SMC_64 << FUNCID_CC_SHIFT):
+		if (x1 == SMCCC_GET_SOC_NAME) {
+			int32_t ret;
+			char soc_name[SMCCC_SOC_NAME_LEN];
+			uint64_t arg[17];
+
+			memset(&soc_name, 0, SMCCC_SOC_NAME_LEN);
+			ret = smccc_arch_soc_name((char *)(&soc_name));
+			memcpy(&arg, &soc_name, SMCCC_SOC_NAME_LEN);
+
+			/*
+			 * The SoC name is returned as a null-terminated
+			 * ASCII string, split across registers X1 to X17
+			 * in little endian order.
+			 * Each 64-bit register holds 8 consecutive bytes
+			 * of the string.
+			 */
+			SMC_RET18(handle, ret, arg[0], arg[1], arg[2],
+				  arg[3], arg[4], arg[5], arg[6],
+				  arg[7], arg[8], arg[9], arg[10],
+				  arg[11], arg[12], arg[13], arg[14],
+				  arg[15], arg[16]);
+		} else {
+			SMC_RET1(handle, smccc_arch_id(x1));
+		}
 #if WORKAROUND_CVE_2017_5715
 	case SMCCC_ARCH_WORKAROUND_1:
 		/*
