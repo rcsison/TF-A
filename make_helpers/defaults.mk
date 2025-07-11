@@ -301,7 +301,7 @@ USE_DEBUGFS			:= 0
 
 # Build option to enable passing the FDT in x0 to BL33, following the kernel
 # convention.
-USE_KERNEL_DT_CONVENTION	:= 0
+USE_KERNEL_DT_CONVENTION	:= 1
 
 # Build option to fconf based io
 ARM_IO_IN_DTB			:= 0
