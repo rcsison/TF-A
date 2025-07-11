@@ -200,3 +200,12 @@ int bcm_bl2_handle_scp_bl2(image_info_t *scp_bl2_image_info)
 	return plat_bcm_bl2_plat_handle_scp_bl2(scp_bl2_image_info);
 }
 #endif
+
+uintptr_t plat_get_hw_dt_base(void)
+{
+#ifdef BL33_SHARED_DDR_BASE
+	return BL33_SHARED_DDR_BASE;
+#else
+	return 0ULL;
+#endif
+}

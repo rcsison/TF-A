@@ -340,5 +340,11 @@ void bl2_platform_setup(void)
 		ERROR("BL2: could not read serial number\n");
 	}
 	INFO("BL2: fastboot_serno %lx\n", plat_params_from_bl2.fastboot_serno);
-	flush_dcache_range((uintptr_t)&plat_params_from_bl2, sizeof(plat_params_from_bl2_t));
+	flush_dcache_range((uintptr_t)&plat_params_from_bl2,
+			   sizeof(plat_params_from_bl2_t));
+}
+
+uintptr_t plat_get_hw_dt_base(void)
+{
+	return 0U;
 }
