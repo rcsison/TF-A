@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -11,9 +11,14 @@
 	.globl __0printf
 	.globl __1printf
 	.globl __2printf
+	.globl __2snprintf
 
 func __0printf
 __1printf:
 __2printf:
         b	printf
 endfunc __0printf
+
+func __2snprintf
+	b	snprintf
+endfunc __2snprintf
