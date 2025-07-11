@@ -16,6 +16,24 @@
       "message": "Hi, I wonder if the feature could be under a dedicated flag? It seems that this BL2_FIP file is built even if it won\u0027t be used. This is the case for ST platforms. You can see build artifacts there: https://ci.trustedfirmware.org/job/tf-a-builder/199224/artifact/artefacts/release/.\nST platforms have the RESET_TO_BL2 flag enabled. But this BL2 is packaged in an image with a proprietary header that is required for our ROM code.",
       "revId": "b8e1545acadfd3657319c072f4b16025b7dc2d37",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dabd797_47c1d0ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-07-11T14:12:23Z",
+      "side": 1,
+      "message": "I am thinking of a proper way to make it optional. Thank you!",
+      "parentUuid": "06acbee7_d1378801",
+      "revId": "b8e1545acadfd3657319c072f4b16025b7dc2d37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
