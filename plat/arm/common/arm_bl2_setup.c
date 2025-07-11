@@ -337,3 +337,15 @@ void arm_bl2_setup_next_ep_info(bl_mem_params_node_t *next_param_node)
 	arm_transfer_list_populate_ep_info(next_param_node, secure_tl);
 #endif
 }
+
+uintptr_t plat_get_hw_dt_base(void)
+{
+	const struct dyn_cfg_dtb_info_t *hw_config_info;
+
+	hw_config_info = FCONF_GET_PROPERTY(dyn_cfg, dtb, HW_CONFIG_ID);
+	if (hw_config_info == NULL) {
+		return 0U;
+	}
+
+	return hw_config_info->secondary_config_addr;
+}
