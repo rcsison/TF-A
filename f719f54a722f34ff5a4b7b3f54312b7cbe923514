@@ -52,6 +52,24 @@
       "parentUuid": "c140267a_197841ae",
       "revId": "f719f54a722f34ff5a4b7b3f54312b7cbe923514",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8062233_a0cdff62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-11T10:17:17Z",
+      "side": 1,
+      "message": "Certainly, where there\u0027s nothing in common, it makes sense to keep them separate, but where it\u0027s just a copy of the existing configuration I think it wouldn\u0027t hurt to reconcile them. And tf-a/fdts makes sense - thanks!",
+      "parentUuid": "82e6aad8_bbc4a847",
+      "revId": "f719f54a722f34ff5a4b7b3f54312b7cbe923514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
