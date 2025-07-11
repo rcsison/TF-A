@@ -13,6 +13,7 @@ include plat/st/common/common.mk
 ARM_CORTEX_A7		:=	yes
 ARM_WITH_NEON		:=	yes
 USE_COHERENT_MEM	:=	0
+USE_KERNEL_DT_CONVENTION :=	1
 
 # Default Device tree
 DTB_FILE_NAME		?=	stm32mp157c-ev1.dtb
