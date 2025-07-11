@@ -16,6 +16,23 @@
       "message": "We don\u0027t comply with this rule either, however, in this case I think there can be made an argument that it\u0027s more readable. So I\u0027ll leave it up to you.",
       "revId": "1ee6a838e1493e5fe4610ef6883e03401003cf4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9935c62a_6d8afec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-07-11T05:41:43Z",
+      "side": 1,
+      "message": "Propagating \"Verified+1\" from topmost patch in the series.",
+      "revId": "1ee6a838e1493e5fe4610ef6883e03401003cf4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
