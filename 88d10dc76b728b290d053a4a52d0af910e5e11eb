@@ -313,6 +313,30 @@
       },
       "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd257e39_6d8b2d9e",
+        "filename": "plat/ti/k3/common/drivers/pm/include/build_assert.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2025-07-11T09:44:44Z",
+      "side": 1,
+      "message": "Thanks Dan, will re-spin the series",
+      "parentUuid": "2c8a9d2e_b4de3338",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "88d10dc76b728b290d053a4a52d0af910e5e11eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
