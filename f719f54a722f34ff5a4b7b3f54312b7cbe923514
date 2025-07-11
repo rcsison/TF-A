@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282c9543_c63f2aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-11T08:53:04Z",
+      "side": 1,
+      "message": "It looks to me like most of these files are duplicates of the files for FVP. As they mostly serve as templates I think it makes sense to try and make these files common amongst Arm platforms (e.g. plat/arm/common/fdts/stmm_common.dtsi). This will make things easier for future Arm platforms that require this, what do you think?",
+      "revId": "f719f54a722f34ff5a4b7b3f54312b7cbe923514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
