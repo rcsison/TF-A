@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2020, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, ARM Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -453,7 +453,7 @@ static void __dead2 plat_system_off(void)
 	panic();
 }
 
-static void __dead2 plat_system_reset(void)
+static void __dead2 mt_plat_system_reset(void)
 {
 	/* Write the System Configuration Control Register */
 	INFO("MTK System Reset\n");
@@ -560,7 +560,7 @@ static const plat_psci_ops_t plat_plat_pm_ops = {
 	.pwr_domain_suspend		= plat_power_domain_suspend,
 	.pwr_domain_suspend_finish	= plat_power_domain_suspend_finish,
 	.system_off			= plat_system_off,
-	.system_reset			= plat_system_reset,
+	.system_reset			= mt_plat_system_reset,
 	.validate_power_state		= plat_validate_power_state,
 	.get_sys_suspend_power_state	= plat_get_sys_suspend_power_state,
 };
