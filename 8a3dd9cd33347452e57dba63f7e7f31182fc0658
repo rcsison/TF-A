@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d07bad9_6fdc2da3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-07-11T19:00:55Z",
+      "side": 1,
+      "message": "I think further background should be added here, something like:\n\nIn the current TF-A implementation, BL2 and BL3 components share the same FIP, with BL2 expected at a fixed offset in bank A. This design creates a risk of bricking during updates: if power fails right after bank A is erased but before the new image is written, the device becomes unbootable. To prevent this, BL2 should reside in a separate partition.",
+      "revId": "8a3dd9cd33347452e57dba63f7e7f31182fc0658",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b822de_11452863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-07-11T19:00:55Z",
+      "side": 1,
+      "message": "I\u0027m wondering if the GPT support flag is sufficient here, we may need to have a specific flag for this. We can discuss further.",
+      "revId": "8a3dd9cd33347452e57dba63f7e7f31182fc0658",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9f3008_5979cbf2",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-07-11T19:00:55Z",
+      "side": 1,
+      "message": "I think add a short comment here like the others",
+      "revId": "8a3dd9cd33347452e57dba63f7e7f31182fc0658",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
