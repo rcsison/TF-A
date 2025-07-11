@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b974c83_2304f0f6",
+        "filename": "drivers/arm/dcc/dcc_console.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-11T11:56:46Z",
+      "side": 1,
+      "message": "int32_t",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "356ff7e6186c501a60da8d27cf3298d95e4a2720",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68759272_2181514a",
+        "filename": "drivers/arm/dcc/dcc_console.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-11T11:56:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "356ff7e6186c501a60da8d27cf3298d95e4a2720",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a3dd1b_e77dc9ab",
+        "filename": "drivers/arm/dcc/dcc_console.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-11T11:56:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "356ff7e6186c501a60da8d27cf3298d95e4a2720",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
