@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5860409_5d6c2f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-11T09:02:31Z",
+      "side": 1,
+      "message": "Some minor comments, otherwise LGTM.",
+      "revId": "8bc11c69268d8d3700f0ba7cd64d57e870b33052",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f10bd55_369202d0",
+        "filename": "plat/arm/board/juno/include/platform_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-11T09:02:31Z",
+      "side": 1,
+      "message": "nit: add tab to align with lines below",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "8bc11c69268d8d3700f0ba7cd64d57e870b33052",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4fd949_baea1e1e",
+        "filename": "plat/arm/board/juno/include/platform_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-11T09:02:31Z",
+      "side": 1,
+      "message": "SZ_2K",
+      "range": {
+        "startLine": 45,
+        "startChar": 43,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "8bc11c69268d8d3700f0ba7cd64d57e870b33052",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f542283f_69b496e4",
+        "filename": "plat/arm/board/juno/include/platform_def.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-11T09:02:31Z",
+      "side": 1,
+      "message": "nit: SZ_8K",
+      "range": {
+        "startLine": 187,
+        "startChar": 35,
+        "endLine": 187,
+        "endChar": 41
+      },
+      "revId": "8bc11c69268d8d3700f0ba7cd64d57e870b33052",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
