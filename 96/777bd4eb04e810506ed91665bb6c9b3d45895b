@@ -1,0 +1,10 @@
+Code-Owner-Review+1: Arthur She <arthur.she@linaro.org>
+Allow-CI+2: Arthur She <arthur.she@linaro.org>
+Verified+1: Arthur She <arthur.she@linaro.org>
+Maintainer-Review+1: Arthur She <arthur.she@linaro.org>
+Allow-CI+2: ci-bot
+Submitted-by: ci-bot
+Submitted-at: Fri, 11 Jul 2025 15:13:24 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40550
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.10
