@@ -30,6 +30,21 @@
 
 cpu_reset_prologue cortex_x3
 
+workaround_reset_start cortex_x3, ERRATUM(2214778), ERRATA_X3_2214778
+	sysreg_bit_set CORTEX_X3_CPUACTLR5_EL1, BIT(17)
+	ldr x0,=0x0
+	msr s3_6_c15_c8_0, x0 /* msr cpupselr_el3, x0 */
+	ldr x0,=0x005400000e
+	msr s3_6_c15_c8_2, x0 /* msr cpupor_el3, x0 */
+	ldr x0,=0x00ff00001e
+	msr s3_6_c15_c8_3, x0 /* msr cpupmr_el3, x0 */
+	ldr x0,=0x80000000003ff
+	msr s3_6_c15_c8_1, x0 /* msr cpupcr_el3, x0 */
+	isb
+workaround_reset_end cortex_x3, ERRATUM(2214778)
+
+check_erratum_ls cortex_x3, ERRATUM(2214778), CPU_REV(0, 0)
+
 workaround_reset_start cortex_x3, ERRATUM(2266875), ERRATA_X3_2266875
         sysreg_bit_set CORTEX_X3_CPUACTLR_EL1, BIT(22)
 workaround_reset_end cortex_x3, ERRATUM(2266875)

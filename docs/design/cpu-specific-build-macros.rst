@@ -795,6 +795,10 @@ For Cortex-X2, the following errata build flags are defined :
 
 For Cortex-X3, the following errata build flags are defined :
 
+- ``ERRATA_X3_2214778``: This applies errata 2214778 workaround to the Cortex-X3
+  CPU. This needs to be enabled only for revisions r0p0 of the CPU, it
+  is fixed in r0p1.
+
 - ``ERRATA_X3_2266875``: This applies errata 2266875 workaround to the Cortex-X3
   CPU. This needs to be enabled only for revisions r0p0 and r1p0 of the CPU, it
   is fixed in r1p1.
