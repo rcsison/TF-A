@@ -134,6 +134,7 @@ func psci_power_down_wfi
 	 * These will be smart enough to handle being called the same way
 	 */
 	apply_erratum cortex_a710, ERRATUM(2291219), ERRATA_A710_2291219
+	apply_erratum cortex_x2,   ERRATUM(2291219), ERRATA_X2_2291219, NO_GET_CPU_REV
 	apply_erratum cortex_x3,   ERRATUM(2313909), ERRATA_X3_2313909, NO_GET_CPU_REV
 	apply_erratum neoverse_n2, ERRATUM(2326639), ERRATA_N2_2326639, NO_GET_CPU_REV
 
