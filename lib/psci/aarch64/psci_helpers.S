@@ -129,13 +129,23 @@ func psci_power_down_wfi
 	dsb	sy		// ensure write buffer empty
 	wfi
 
+#if ERRATA_A710_2291219 || ERRATA_X2_2291219 || ERRATA_X3_2313909 || ERRATA_N2_2326639
 	/*
-	 * in case the WFI wasn't terminal, we have to undo errata mitigations.
+	 * In case the WFI wasn't terminal, we have to undo errata mitigations.
 	 * These will be smart enough to handle being called the same way
+	 *
+	 * Before we call any of these we need to get the CPU revision and place
+	 * it in x10 so the apply_erratum macros can verify it. apply_erratum
+	 * has the capability to do this built in but since we have multiple
+	 * here it makes sense to do it one time at the beginning to ensure that
+	 * it isn't removed based on a single build flag.
 	 */
-	apply_erratum cortex_a710, ERRATUM(2291219), ERRATA_A710_2291219
+	get_rev_var x10, x9
+	apply_erratum cortex_a710, ERRATUM(2291219), ERRATA_A710_2291219, NO_GET_CPU_REV
+	apply_erratum cortex_x2,   ERRATUM(2291219), ERRATA_X2_2291219, NO_GET_CPU_REV
 	apply_erratum cortex_x3,   ERRATUM(2313909), ERRATA_X3_2313909, NO_GET_CPU_REV
 	apply_erratum neoverse_n2, ERRATUM(2326639), ERRATA_N2_2326639, NO_GET_CPU_REV
+#endif
 
 	ret
 endfunc psci_power_down_wfi
