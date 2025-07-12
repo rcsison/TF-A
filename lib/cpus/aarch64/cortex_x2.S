@@ -80,6 +80,14 @@ workaround_reset_end cortex_x2, ERRATUM(1927200)
 
 check_erratum_ls cortex_x2, ERRATUM(1927200), CPU_REV(1, 0)
 
+workaround_reset_start cortex_x2, ERRATUM(1934260), ERRATA_X2_1934260
+	mrs	x1, CORTEX_X2_CPUECTLR_EL1
+	orr	x1, x1, #(0xFF << 18) /* CPUECTLR_EL1[25:18] = 0xFF */
+	msr	CORTEX_X2_CPUECTLR_EL1, x1
+workaround_reset_end cortex_x2, ERRATUM(1934260)
+
+check_erratum_range cortex_x2, ERRATUM(1934260), CPU_REV(1, 0), CPU_REV(1, 0)
+
 workaround_reset_start cortex_x2, ERRATUM(2002765), ERRATA_X2_2002765
 	ldr	x0, =0x6
 	msr	S3_6_C15_C8_0, x0 /* CPUPSELR_EL3 */
