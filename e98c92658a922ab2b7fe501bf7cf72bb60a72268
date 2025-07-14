@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a026dda5_bb1fe601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-14T15:39:37Z",
+      "side": 1,
+      "message": "I think you are looking at an older SDEN. Please refer the latest SDEN at \nhttps://developer.arm.com/documentation/SDEN-1775100/latest/\n\nThere are a few more errata listed in the new SDEN.",
+      "revId": "e98c92658a922ab2b7fe501bf7cf72bb60a72268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
