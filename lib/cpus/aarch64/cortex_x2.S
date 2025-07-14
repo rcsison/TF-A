@@ -226,6 +226,12 @@ workaround_reset_end cortex_x2, ERRATUM(2778471)
 
 check_erratum_ls cortex_x2, ERRATUM(2778471), CPU_REV(2, 1)
 
+workaround_reset_start cortex_x2, ERRATUM(3438992), ERRATA_X2_3438992
+	sysreg_bit_set CORTEX_X2_CPUECTLR_EL1, BIT(46)
+workaround_reset_end cortex_x2, ERRATUM(3438992)
+
+check_erratum_ls cortex_x2, ERRATUM(3438992), CPU_REV(2, 1)
+
 add_erratum_entry cortex_x2, ERRATUM(3701772), ERRATA_X2_3701772
 
 check_erratum_ls cortex_x2, ERRATUM(3701772), CPU_REV(2, 1)
