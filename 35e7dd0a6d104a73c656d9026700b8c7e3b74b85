@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85ef163_b88d6046",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-07-14T10:37:52Z",
+      "side": 1,
+      "message": "Interesting, it seems to work for me now. I am using my joined H6/A133 port now, without problems. I think I picked one or two bits from your branch, but need to double check that.",
+      "parentUuid": "8cb8ac7f_ca43f6e0",
+      "revId": "35e7dd0a6d104a73c656d9026700b8c7e3b74b85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3aae3694_11835fe9",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Thanks for quick review. Regarding the PMIC cleanup, yes that will benefit A133 without much changes. Looking forward for it.",
       "parentUuid": "3aae3694_11835fe9",
+      "revId": "35e7dd0a6d104a73c656d9026700b8c7e3b74b85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a70cac_37376110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-07-14T10:37:52Z",
+      "side": 1,
+      "message": "So about that, it turns out to be a bit more tricky. So the PMIC rework is fine, I think, but at the end we only use the PMIC for power-off now, which makes we wonder if we really need such a lot of code for just that. I don\u0027t see an easy shortcut though, but going through all this DT/I2C/RSB and PMIC framework code to just set a single bit at the end of the system\u0027s life time sounds a bit over the top, especially given our tight memory constraint.\n\nWhich also brings me to the more pressing problem: Indeed my H6/A133 port is spilling over into SRAM C on the A133 (as is yours atm), since that has only 16K of SRAM A1, where the H6 has 32K. This works for now because mainline Linux does not support the peripherals that will eventually occupy SRAM C, but we cannot really go with that, of course.\nWe need to keep the first few bytes from the SPL, which gives us only 3 pages there. SRAM A2 (the main SRAM) is also pretty tight: it\u0027s only 64K compared to the 80K on the H6. For now I wasn\u0027t able to compile a build which is only using the available 48K of SRAM A2 (reserving 16K for the SCP) plus the 12K from SRAM A1. I don\u0027t want to give up yet and go DRAM, though, I feel like it should be possible to cram everything into SRAM.\nBut it would probably mean that the A133 needs to be a separate port, since we don\u0027t want to impose the same restrictions onto the H6, which has enough SRAM. But given the similarity between the two, we should share most of the code files, at least.",
+      "parentUuid": "d14d6ffb_ece999b4",
       "revId": "35e7dd0a6d104a73c656d9026700b8c7e3b74b85",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
