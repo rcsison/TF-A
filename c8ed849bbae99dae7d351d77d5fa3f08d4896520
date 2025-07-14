@@ -16,6 +16,46 @@
       "message": "Unrelated CI failures: https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/40558.",
       "revId": "c8ed849bbae99dae7d351d77d5fa3f08d4896520",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5f3579_b16e43a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-14T15:17:00Z",
+      "side": 1,
+      "message": "Should we consider running `tf-l3-boot-tests-misc` tests apart for ci+2 to avoid surprises from ci-main later.",
+      "revId": "c8ed849bbae99dae7d351d77d5fa3f08d4896520",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11fbd651_d9ad161d",
+        "filename": "plat/arm/common/arm_common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-14T15:17:00Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "c8ed849bbae99dae7d351d77d5fa3f08d4896520",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
