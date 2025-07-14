@@ -88,6 +88,24 @@
       "parentUuid": "8a14527e_e5e1ad3e",
       "revId": "f1a54bf25f8ac72bba997db0cfe016f0d5139af3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98c2d04_bed2d42d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-14T07:15:05Z",
+      "side": 1,
+      "message": "Hi Harrison,\nHere is the edk2 patch for this:\n  - https://github.com/tianocore/edk2-platforms/pull/826/commits/1851d8ad544632200363033a33de0878ce803cfa\n \nBefore this patch merged, let the TF-A merges all this serise.\nSo that edk2-platform\u0027s patch merged.\nThanks!",
+      "parentUuid": "00a88105_1a4f52ee",
+      "revId": "f1a54bf25f8ac72bba997db0cfe016f0d5139af3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
