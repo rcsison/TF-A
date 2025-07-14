@@ -16,6 +16,24 @@
       "message": "The change now has build platform failures because of BL31 image getting too big on FVP. It will require pairing with a CI change similar to this:\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/38533",
       "revId": "9ebe280b3c1fb6b621094cdadbc3b0b8f660ec11",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcae6650_23be82e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-14T16:32:36Z",
+      "side": 1,
+      "message": "Hi Olivier\nI have now merged the above patch to unblock the current patch.\n\nHi Andrei\nPlease rebase your patch on integration branch.",
+      "parentUuid": "8c3c92fa_3b21043c",
+      "revId": "9ebe280b3c1fb6b621094cdadbc3b0b8f660ec11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
