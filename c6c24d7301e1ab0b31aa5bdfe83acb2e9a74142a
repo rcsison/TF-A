@@ -80,6 +80,30 @@
       },
       "revId": "c6c24d7301e1ab0b31aa5bdfe83acb2e9a74142a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88da1b4_48ca429a",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-14T07:14:02Z",
+      "side": 1,
+      "message": "\u003e Thanks for your suggestion. I\u0027ll fix it!",
+      "parentUuid": "014af1bd_054a32ef",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "c6c24d7301e1ab0b31aa5bdfe83acb2e9a74142a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
