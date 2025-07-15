@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b67e667_06647a65",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-15T23:08:05Z",
+      "side": 1,
+      "message": "Fault Status: Present in r1p0. Fixed in r2p0\n\nSDEN doesn\u0027t mention r0p0 as having this defect.",
+      "range": {
+        "startLine": 745,
+        "startChar": 37,
+        "endLine": 745,
+        "endChar": 51
+      },
+      "revId": "312dbf1baa5b517e40e656856fe8c2735419fa46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059d346c_35ec27c2",
+        "filename": "lib/cpus/aarch64/cortex_x2.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-15T23:08:05Z",
+      "side": 1,
+      "message": "Might want to use range variant instead of check_erratum_ls since the SDEN doesn\u0027t mention the existence of the erratum on r0p0.\n\"\nFault Status: Present in r1p0. Fixed in r2p0\n\"",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "312dbf1baa5b517e40e656856fe8c2735419fa46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4a0870_49e5f73d",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-15T23:08:05Z",
+      "side": 1,
+      "message": "revision r1p0",
+      "range": {
+        "startLine": 746,
+        "startChar": 5,
+        "endLine": 746,
+        "endChar": 28
+      },
+      "revId": "312dbf1baa5b517e40e656856fe8c2735419fa46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
