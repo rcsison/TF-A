@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4788b38_3631db5b",
+        "filename": "make_helpers/tbbr/tbbr_tools.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-07-15T17:04:42Z",
+      "side": 1,
+      "message": "It doesn\u0027t look correct to use *ARM* specific build flags in the common file. I\u0027m also thinking it is better to introduce a new flag and let the platform use it as and when needed. Thoughts?",
+      "revId": "f391cd2a14c5215edc94e80ac45c95b8b61d7458",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
