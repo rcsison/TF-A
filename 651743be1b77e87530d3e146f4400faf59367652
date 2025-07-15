@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafea695_29df0b4e",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-07-15T10:26:49Z",
+      "side": 1,
+      "message": "We have to change this to PAGE_SIZE to get past mmap_add_region assert for second node. The xlat tables lib expects this to be a 4K page aligned",
+      "range": {
+        "startLine": 234,
+        "startChar": 27,
+        "endLine": 234,
+        "endChar": 50
+      },
+      "revId": "651743be1b77e87530d3e146f4400faf59367652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
