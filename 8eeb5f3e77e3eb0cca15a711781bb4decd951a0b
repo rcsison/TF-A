@@ -16,6 +16,24 @@
       "message": "the patch doesn\u0027t clear the CPUACTLR2_EL1[36] bit after exiting wfi as mentioned in the commit. For reference you could check commit cc94e71b3a",
       "revId": "8eeb5f3e77e3eb0cca15a711781bb4decd951a0b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3051a11f_ce12dedf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-15T23:28:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8bf2fba_b4a5ebb3",
+      "revId": "8eeb5f3e77e3eb0cca15a711781bb4decd951a0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
