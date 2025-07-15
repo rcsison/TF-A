@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "951c55e3_63514f49",
+        "filename": "plat/imx/common/imx9_sm_sema.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-15T01:37:44Z",
+      "side": 1,
+      "message": "Hi Madhukar,\n\nThis piece of memory is device type memory.",
+      "parentUuid": "a02295e0_37b44731",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "3363e74aa2d515227a2caba27d52748a1c2330a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db5e3521_f7f468e2",
         "filename": "plat/imx/imx9/imx95/include/platform_def.h",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-14T10:28:48Z",
       "side": 1,
       "message": "Is this memory coherent? what type of attributes are used to map it in BL31?",
+      "revId": "3363e74aa2d515227a2caba27d52748a1c2330a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7176e70_cd3f4336",
+        "filename": "plat/imx/imx9/imx95/include/platform_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-15T01:37:44Z",
+      "side": 1,
+      "message": "The memory is mapped as MT_DEVICE type.",
+      "parentUuid": "db5e3521_f7f468e2",
       "revId": "3363e74aa2d515227a2caba27d52748a1c2330a6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
