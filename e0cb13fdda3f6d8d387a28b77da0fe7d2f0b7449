@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525c030f_840ad540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-15T22:07:35Z",
+      "side": 1,
+      "message": "Rendered Doc is in here - https://ci-artifacts.trustedfirmware.org/static-files/ANA3lB8OrWN1gOf5wv6mkRYB2P8yWnhGwaAc_1YvOKExNzUyNjE3MjMxODM5Ojk6YW5vbnltb3VzOmpvYi90Zi1hLWJ1aWxkZXIvMjM2Mzk2L2FydGlmYWN0/artefacts/debug/build/html/security_advisories/security-advisory-tfv-12.html",
+      "revId": "e0cb13fdda3f6d8d387a28b77da0fe7d2f0b7449",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
