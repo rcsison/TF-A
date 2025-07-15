@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d91c54_e1d906a5",
+        "filename": "plat/imx/common/imx9_sm_sema.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-15T07:28:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "951c55e3_63514f49",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "3363e74aa2d515227a2caba27d52748a1c2330a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db5e3521_f7f468e2",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "The memory is mapped as MT_DEVICE type.",
       "parentUuid": "db5e3521_f7f468e2",
+      "revId": "3363e74aa2d515227a2caba27d52748a1c2330a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878c0f76_97f7ea18",
+        "filename": "plat/imx/imx9/imx95/include/platform_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-15T07:28:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7176e70_cd3f4336",
       "revId": "3363e74aa2d515227a2caba27d52748a1c2330a6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
