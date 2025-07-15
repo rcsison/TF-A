@@ -34,6 +34,24 @@
       "parentUuid": "09065bbb_bf3ef425",
       "revId": "34ec00103de643098e9e897d4e2aa9e4612d9d3d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c657dcd6_6ffc487d",
+        "filename": "plat/imx/imx9/imx95/platform.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-15T07:33:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8cfe3560_7c128eca",
+      "revId": "34ec00103de643098e9e897d4e2aa9e4612d9d3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
