@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffeb0719_8b77231a",
+        "filename": "lib/cpus/aarch64/cortex_x2.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-15T21:31:52Z",
+      "side": 1,
+      "message": "can we just use sysreg_bit_set for this?\n#define CORTEX_X2_CPUECTLR_EL1_WS_THR #(0xFF \u003c\u003c 18)\n\nsysreg_bit_set CORTEX_X2_CPUECTLR_EL1 CORTEX_X2_CPUECTLR_EL1_WS_THR\n\nsince definition of sysreg_bit_set and what we do here is identical\n\n.macro sysreg_bit_set _reg:req, _bit:req, _assert\u003d1\n\tmrs\tx1, \\_reg\n\torr\tx1, x1, #\\_bit\n\tmsr\t\\_reg, x1\n\t.endm",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "67b59249413217f310c6b6a8cf615af420e40eed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
