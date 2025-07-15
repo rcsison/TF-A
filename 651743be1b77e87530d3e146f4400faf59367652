@@ -22,6 +22,30 @@
       },
       "revId": "651743be1b77e87530d3e146f4400faf59367652",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b711b6_c5f5d4ee",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-07-15T10:46:00Z",
+      "side": 1,
+      "message": "The remote/secondary node\u0027s per-cpu section can be placed on a page aligned boundary. See rdv3cfg2\u0027s reference (NRD_CSS_ALIGN_TO_4K(size) (((size) + 0xFFF) \u0026 ~0xFFF)) where size is aligned to a multiple of page. The boundary can be aligned likewise (We place it on a naturally page aligned address)\n\nThe issue with bumping up the primary image\u0027s section to page boundary is additional padding on the NOLOAD section in primary image. Could you check if aligning the boundary works? This would be highlighted in the documentation as well for clarity.",
+      "parentUuid": "aafea695_29df0b4e",
+      "range": {
+        "startLine": 234,
+        "startChar": 27,
+        "endLine": 234,
+        "endChar": 50
+      },
+      "revId": "651743be1b77e87530d3e146f4400faf59367652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
