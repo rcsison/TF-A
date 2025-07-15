@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1662775d_9bfaa30e",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000099
+      },
+      "writtenOn": "2025-07-15T22:58:01Z",
+      "side": 1,
+      "message": "Remove \"only\" as all implementation revisions so far are impacted.",
+      "range": {
+        "startLine": 840,
+        "startChar": 32,
+        "endLine": 840,
+        "endChar": 37
+      },
+      "revId": "40bb9302e3275d27908840bef8e8bb552ad9b137",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
