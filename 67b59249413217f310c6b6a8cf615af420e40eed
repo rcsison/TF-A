@@ -46,6 +46,30 @@
       },
       "revId": "67b59249413217f310c6b6a8cf615af420e40eed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc3d79c_575b2aa1",
+        "filename": "lib/cpus/aarch64/cortex_x2.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-15T23:38:20Z",
+      "side": 1,
+      "message": "I considered this, but my thought process was that using something called \"bit set\" to set a register field could be a little bit misleading. I can change if it you\u0027d prefer done that way though.",
+      "parentUuid": "e6724662_8168cbb5",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "67b59249413217f310c6b6a8cf615af420e40eed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
