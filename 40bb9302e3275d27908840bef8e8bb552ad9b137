@@ -22,6 +22,30 @@
       },
       "revId": "40bb9302e3275d27908840bef8e8bb552ad9b137",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94bc063_fa80e297",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-16T16:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1662775d_9bfaa30e",
+      "range": {
+        "startLine": 840,
+        "startChar": 32,
+        "endLine": 840,
+        "endChar": 37
+      },
+      "revId": "40bb9302e3275d27908840bef8e8bb552ad9b137",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
