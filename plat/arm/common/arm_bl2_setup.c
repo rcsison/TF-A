@@ -98,6 +98,7 @@ void arm_bl2_early_platform_setup(u_register_t arg0, u_register_t arg1,
 	ret = gpt_partition_init();
 	if (ret != 0) {
 		ERROR("GPT partition initialisation failed!\n");
+		plat_inform_gpt_corruption();
 		panic();
 	}
 

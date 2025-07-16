@@ -514,3 +514,12 @@ int gpt_partition_init(void)
 {
 	return load_partition_table(GPT_IMAGE_ID);
 }
+
+/*
+ * Inform the GPT corruption to Trusted Service.
+ * This is a stub platform hook.
+ */
+int plat_inform_gpt_corruption(void)
+{
+	return 0;
+}
