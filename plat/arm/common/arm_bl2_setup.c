@@ -100,7 +100,6 @@ void arm_bl2_early_platform_setup(u_register_t arg0, u_register_t arg1,
 		ERROR("GPT partition initialisation failed!\n");
 		panic();
 	}
-
 #endif /* ARM_GPT_SUPPORT */
 }
 
