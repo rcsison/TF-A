@@ -46,6 +46,7 @@ CASSERT(BL2_BASE >= PLAT_ARM_EL3_FW_HANDOFF_BASE + PLAT_ARM_FW_HANDOFF_SIZE,
 CASSERT(BL2_BASE >= ARM_FW_CONFIG_LIMIT, assert_bl2_base_overflows);
 #endif /* TRANSFER_LIST */
 
+
 /* Weak definitions may be overridden in specific ARM standard platform */
 #pragma weak bl2_early_platform_setup2
 #pragma weak bl2_platform_setup
@@ -100,7 +101,6 @@ void arm_bl2_early_platform_setup(u_register_t arg0, u_register_t arg1,
 		ERROR("GPT partition initialisation failed!\n");
 		panic();
 	}
-
 #endif /* ARM_GPT_SUPPORT */
 }
 
