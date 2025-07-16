@@ -25,6 +25,14 @@ void plat_setup_try_img_ops(const struct plat_try_images_ops *plat_try_ops)
 	plat_try_img_ops = plat_try_ops;
 }
 
+/* Pointer and function to register platform function to log GPT corruption */
+const struct plat_log_gpt_corrupted *plat_log_gpt_ptr;
+
+void plat_setup_log_gpt_corrupted(const struct plat_log_gpt_corrupted *log_gpt)
+{
+	plat_log_gpt_ptr = log_gpt;
+}
+
 /*
  * The following platform setup functions are weakly defined. They
  * provide typical implementations that may be re-used by multiple
