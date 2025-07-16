@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91a7dae_a3e0af3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-16T12:52:08Z",
+      "side": 1,
+      "message": "squash this patch with https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40753",
+      "revId": "fd83197bf0d8b0c1dc24af427a4df3e1a2fde7d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
