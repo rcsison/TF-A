@@ -16,6 +16,23 @@
       "message": "Nothing has changed in code since the last revision so running L1 tests and `tf-l3-boot-tests-misc` separately as proposed by Govind.",
       "revId": "df073a79381a208d1978121cb828d1bf7787b218",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf939ab3_dd989221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-16T13:22:55Z",
+      "side": 1,
+      "message": "Unrelated CI failure, passes tf-l3-boot-tests-misc.",
+      "revId": "df073a79381a208d1978121cb828d1bf7787b218",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
