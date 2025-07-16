@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705310f2_f1be36bd",
+        "filename": "fdts/stm32mp257f-ev1-ca35tdcid-fw-config.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-16T12:50:37Z",
+      "side": 1,
+      "message": "should be like for DK board:\n`reg \u003d \u003c0x0 0x81fc0000 0x0 0x40000\u003e;`",
+      "revId": "8fa2c2adeae7332fbd30ee2bd7a238b71a64e273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
