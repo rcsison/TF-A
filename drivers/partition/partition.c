@@ -424,6 +424,11 @@ int load_partition_table(unsigned int image_id)
 		result = load_primary_gpt(image_handle, mbr_entry.first_lba);
 		if (result != 0) {
 			io_close(image_handle);
+			if (plat_log_gpt_ptr != NULL &&
+			    plat_log_gpt_ptr->plat_set_gpt_corruption != NULL) {
+				plat_log_gpt_ptr->plat_set_gpt_corruption
+						((uintptr_t)&plat_log_gpt_ptr->primary_gpt_corrupted);
+			}
 			return load_backup_gpt(BKUP_GPT_IMAGE_ID,
 					       mbr_entry.sector_nums);
 		}
