@@ -33,6 +33,14 @@
 #pragma weak plat_get_soc_revision
 #pragma weak plat_get_soc_name
 
+/* Pointer and function to register platform function to log GPT corruption */
+const struct plat_log_gpt_corrupted *plat_log_gpt_ptr;
+
+void plat_setup_log_gpt_corrupted(const struct plat_log_gpt_corrupted *log_gpt)
+{
+	plat_log_gpt_ptr = log_gpt;
+}
+
 int32_t plat_get_soc_version(void)
 {
 	return SMC_ARCH_CALL_NOT_SUPPORTED;
