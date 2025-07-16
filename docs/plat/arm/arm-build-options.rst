@@ -105,6 +105,12 @@ Arm Platform Build Options
 
    |FIP in a GPT image|
 
+-  ``SEPARATE_BL2_FIP``: This option enables the separation of the BL2 FIP image
+   from the main FIP image. When this option is enabled, the BL2 FIP image is built
+   as a separate FIP image. This flag is only applicable when the ``ARM_GPT_SUPPORT``
+   is enabled. The default value is 0 for platform other than FVP, whereas it is by
+   default set to 1 for FVP platform with ``ARM_GPT_SUPPORT`` enabled.
+
 For a better understanding of these options, the Arm development platform memory
 map is explained in the :ref:`Firmware Design`.
 
@@ -167,4 +173,4 @@ Arm Neoverse RD Platform Build Options
 
 .. |FIP in a GPT image| image:: ../../resources/diagrams/FIP_in_a_GPT_image.png
 
-*Copyright (c) 2019-2024, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2025, Arm Limited. All rights reserved.*
