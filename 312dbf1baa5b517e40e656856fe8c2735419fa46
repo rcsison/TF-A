@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ed1c59_067b291d",
+        "filename": "docs/design/cpu-specific-build-macros.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-16T22:10:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b67e667_06647a65",
+      "range": {
+        "startLine": 745,
+        "startChar": 37,
+        "endLine": 745,
+        "endChar": 51
+      },
+      "revId": "312dbf1baa5b517e40e656856fe8c2735419fa46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "059d346c_35ec27c2",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c8b3da_4428103c",
+        "filename": "lib/cpus/aarch64/cortex_x2.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-16T22:10:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "059d346c_35ec27c2",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "312dbf1baa5b517e40e656856fe8c2735419fa46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be4a0870_49e5f73d",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-15T23:08:05Z",
       "side": 1,
       "message": "revision r1p0",
+      "range": {
+        "startLine": 746,
+        "startChar": 5,
+        "endLine": 746,
+        "endChar": 28
+      },
+      "revId": "312dbf1baa5b517e40e656856fe8c2735419fa46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d299a04a_1ecc9bea",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-16T22:10:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be4a0870_49e5f73d",
       "range": {
         "startLine": 746,
         "startChar": 5,
