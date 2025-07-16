@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3eba13_e4d35a12",
+        "filename": "include/dt-bindings/soc/stm32mp13-mce.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-16T12:37:03Z",
+      "side": 1,
+      "message": "`/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */`",
+      "revId": "f9946cdb424e431f797603722c97d3c75da27c69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
