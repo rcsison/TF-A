@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834c6afa_f3475863",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_pmic_lp.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-16T06:48:09Z",
+      "side": 1,
+      "message": "you should give it a meaningful naming.",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 12
+      },
+      "revId": "84e5f34e055abaceb0a321d128843ee2bff316b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
