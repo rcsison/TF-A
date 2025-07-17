@@ -16,6 +16,24 @@
       "message": "You should precise that it is for STM32MP257F-DK board.",
       "revId": "a6d1af25d0d11f3b35b82f09b9c6579172c9633a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c235cebd_8e579c3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-17T16:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a93ba7_9e8a573b",
+      "revId": "a6d1af25d0d11f3b35b82f09b9c6579172c9633a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
