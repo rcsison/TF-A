@@ -16,6 +16,29 @@
       "message": "CI ran on higher patch",
       "revId": "1e8b5354574ac389bb3d29fdfcb9631cc8108ccb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80275f03_aabaa459",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-07-17T17:07:32Z",
+      "side": 1,
+      "message": "How does forward the BL2 preprocessor info to the function without specifying the image it\u0027s part of?",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 2
+      },
+      "revId": "1e8b5354574ac389bb3d29fdfcb9631cc8108ccb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
