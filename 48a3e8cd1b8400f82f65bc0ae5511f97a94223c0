@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f984665_a80b6c9e",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-17T09:06:30Z",
+      "side": 1,
+      "message": "Oh of-course, we\u0027re including platform_def.h as well.",
+      "parentUuid": "c3b9d75a_45893184",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b070e9c2_c3b698fa",
