@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "736d79c6_adedb069",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-17T07:57:02Z",
+      "side": 1,
+      "message": "Some background chronology:\n\n* 651fe5073 (2024-07-18) - introduced spe_disable, setting {NSPB, NSPBE} \u003d 0\n* fc7dca72b (2024-12-16) - changed NSPB to 0b10 (what you\u0027re suggesting)\n* 13f4a2525 (2025-01-10) - put the original back as this caused problems with TRBIDR_EL1.P reporting a misleading value to Linux.\n\nSo my main problem with the objections is that the change you\u0027re objecting to was introduced long before I started looking into this and the current patch does not alter the status quo in any way. I am happy to look into it separately (and in fact I already am, along with Manish P), but what good does blocking the current patch do? Can this unrelated patch please progress (it\u0027s been stuck a while anyway) and we can hash this out independently?",
+      "parentUuid": "e76d3ce1_eacc2fc9",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 68
+      },
+      "revId": "5001e0fcc8bad488eebe072e490c2ecaa1187b2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c36f9a81_a144d98c",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-08T09:19:22Z",
       "side": 1,
       "message": "nit: RMM shouldn\u0027t access Unprivileged memory when running in VHE mode.",
+      "range": {
+        "startLine": 896,
+        "startChar": 18,
+        "endLine": 896,
+        "endChar": 48
+      },
+      "revId": "5001e0fcc8bad488eebe072e490c2ecaa1187b2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6f0643_f7f5eca3",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-17T07:57:02Z",
+      "side": 1,
+      "message": "this is an exact copy of the original in rmmd_initial_context.h. I\u0027m not familiar enough with the meaning of this bit so I wouldn\u0027t be confident in committing this change. What\u0027s the reasoning for it?",
+      "parentUuid": "6e5bb05f_205651bb",
       "range": {
         "startLine": 896,
         "startChar": 18,
