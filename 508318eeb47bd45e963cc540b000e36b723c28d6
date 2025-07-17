@@ -16,6 +16,24 @@
       "message": "these don\u0027t have a body and I\u0027m pretty sure this conflicts with Linux\u0027s checkpatch script. Can this satisfy both checkpatch and MISRA?",
       "revId": "508318eeb47bd45e963cc540b000e36b723c28d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9913bfdc_358556f5",
+        "filename": "drivers/arm/gic/v3/arm_gicv3_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001510
+      },
+      "writtenOn": "2025-07-17T10:02:53Z",
+      "side": 1,
+      "message": "haven\u0027t seen any conflicts with the linux\u0027s checkpatch script and the misra violation is also resolved.",
+      "parentUuid": "4be7a935_47b474fb",
+      "revId": "508318eeb47bd45e963cc540b000e36b723c28d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
