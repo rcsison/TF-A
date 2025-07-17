@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c2eb25_c63b87d5",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_mem_region.dtsi",
+        "patchSetId": 26
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-17T08:59:34Z",
+      "side": 1,
+      "message": "You\u0027re right :) I\u0027ll commonize it.",
+      "parentUuid": "e8a1b1bc_92362385",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9f9135_1c05cef9",
@@ -154,6 +178,24 @@
       "writtenOn": "2025-07-17T08:37:44Z",
       "side": 1,
       "message": "There\u0027s still quite a lot of boiler plate in this file, afaict these are the only differences with `plat/arm/board/fvp/fdts/fvp_stmm_template.dts`.  \n\n```\n\u003c  * Copyright (c) 2025, Arm Limited and Contributors. All rights reserved.\n---\n\u003e  * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.\n49c49\n\u003c               normal_flash: nor_flash0 {\n---\n\u003e               nor_flash: nor_flash0 {\n51,57d50\n\u003c               };\n\u003c \n\u003c               /**\n\u003c                * NOR1 Flash region, used for Secure booting.\n\u003c                */\n\u003c               secure_flash: nor_flash1 {\n\u003c                       description \u003d\"secure flash\";\n```\n\nDo you plan to do this same refactoring for other Arm platforms? It may make sense to generalize it at least for Arm platforms (i.e. arm_stmm_manifest_template.dts).",
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69300aa9_c7d3a568",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_template.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-17T08:59:34Z",
+      "side": 1,
+      "message": "Hmm. I think we can resolve this with the define of STMM_SERCURE_FLASH present or not.\n\n\u003e Do you plan to do this same refactoring for other Arm platforms? It may make sense to generalize it at least for Arm platforms (i.e. arm_stmm_manifest_template.dts).\n\nNope. But I think it can generalise. \nI\u0027ll respin it. Thanks!",
+      "parentUuid": "08254df3_d190a6e7",
       "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
