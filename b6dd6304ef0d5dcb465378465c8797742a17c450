@@ -56,6 +56,30 @@
       },
       "revId": "b6dd6304ef0d5dcb465378465c8797742a17c450",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9f2070_782844af",
+        "filename": "plat/st/stm32mp2/stm32mp2_private.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-17T15:13:14Z",
+      "side": 1,
+      "message": "Forget about that, the default implementation in driver can return a negative value",
+      "parentUuid": "03ac725b_da9b28ce",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 3
+      },
+      "revId": "b6dd6304ef0d5dcb465378465c8797742a17c450",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
