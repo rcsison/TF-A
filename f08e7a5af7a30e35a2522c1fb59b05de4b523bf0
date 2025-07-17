@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a627cf95_746eb666",
+        "filename": "drivers/st/crypto/stm32_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-17T09:15:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be (void *) ?\n\nAnother patch which attempts to fix this MISRA violation does explicitly uses (void *)\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40499/3/lib/el3_runtime/aarch64/context_mgmt.c#591",
+      "range": {
+        "startLine": 243,
+        "startChar": 17,
+        "endLine": 243,
+        "endChar": 26
+      },
+      "revId": "f08e7a5af7a30e35a2522c1fb59b05de4b523bf0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
