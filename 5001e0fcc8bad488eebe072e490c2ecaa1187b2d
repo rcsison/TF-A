@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3534e70a_f7929254",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-07-17T09:10:38Z",
+      "side": 1,
+      "message": "Hmm, this patch removes the spe_disable() and trbe_disbale() from Realm world context initialization. \nPreviously spe_disable logic changed which is unrelated to this patch and I agree. But the patch is explicitly assuming that the default values of the spe and trbe bits are good enough which is what I am doubting. \n\nSo we need confirmation on the spe_disable and trbe_disable() such that the functionality is not disrupted when used in NS world. And if the disable values are not default, we need those disables to be called for Realm context initialization as well.",
+      "parentUuid": "736d79c6_adedb069",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 68
+      },
+      "revId": "5001e0fcc8bad488eebe072e490c2ecaa1187b2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c36f9a81_a144d98c",
