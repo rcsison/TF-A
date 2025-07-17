@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2474abbb_4de0a9ab",
+        "filename": "lib/psci/psci_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-17T09:21:22Z",
+      "side": 1,
+      "message": "like in other places, wasn\u0027t this meant to be size_t?",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 18
+      },
+      "revId": "9be939b0bdf73252bc69f87b2c06977d52cebc2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
