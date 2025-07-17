@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78be865_8fefa637",
+        "filename": "plat/arm/board/juno/juno_common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-17T08:38:43Z",
+      "side": 1,
+      "message": "typo: deleted space",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "d5bf979620b189bfaa94a3387bd9739b42a50ee7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
