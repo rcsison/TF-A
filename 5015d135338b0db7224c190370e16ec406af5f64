@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8306b9d7_7e36a913",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-17T19:58:47Z",
+      "side": 1,
+      "message": "this check may not be needed anymore? we will use this .mk file only for plat fvp?",
+      "range": {
+        "startLine": 600,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 20
+      },
+      "revId": "5015d135338b0db7224c190370e16ec406af5f64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
