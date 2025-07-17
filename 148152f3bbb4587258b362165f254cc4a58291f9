@@ -51,6 +51,24 @@
       "message": "ARM reviews, could you take a look at the static check failure?",
       "revId": "148152f3bbb4587258b362165f254cc4a58291f9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83820fae_baa207e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-17T14:45:42Z",
+      "side": 1,
+      "message": "Its been now fixed let restart ci+1",
+      "parentUuid": "39a2ac61_be5c716d",
+      "revId": "148152f3bbb4587258b362165f254cc4a58291f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
