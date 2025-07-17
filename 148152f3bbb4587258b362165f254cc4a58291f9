@@ -16,6 +16,24 @@
       "message": "Your base seems outdated.",
       "revId": "148152f3bbb4587258b362165f254cc4a58291f9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7995a0a0_2b86c07f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001349
+      },
+      "writtenOn": "2025-07-17T04:52:41Z",
+      "side": 1,
+      "message": "My base is up to date.",
+      "parentUuid": "058d9de7_c0bcbd39",
+      "revId": "148152f3bbb4587258b362165f254cc4a58291f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
