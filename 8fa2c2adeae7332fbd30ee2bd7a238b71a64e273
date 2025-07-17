@@ -16,6 +16,24 @@
       "message": "should be like for DK board:\n`reg \u003d \u003c0x0 0x81fc0000 0x0 0x40000\u003e;`",
       "revId": "8fa2c2adeae7332fbd30ee2bd7a238b71a64e273",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca505e8_742d80a3",
+        "filename": "fdts/stm32mp257f-ev1-ca35tdcid-fw-config.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-17T16:39:16Z",
+      "side": 1,
+      "message": "Will fixed by squashing next patch",
+      "parentUuid": "705310f2_f1be36bd",
+      "revId": "8fa2c2adeae7332fbd30ee2bd7a238b71a64e273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
