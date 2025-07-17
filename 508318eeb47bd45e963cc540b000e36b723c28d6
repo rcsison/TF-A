@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be7a935_47b474fb",
+        "filename": "drivers/arm/gic/v3/arm_gicv3_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-17T08:06:39Z",
+      "side": 1,
+      "message": "these don\u0027t have a body and I\u0027m pretty sure this conflicts with Linux\u0027s checkpatch script. Can this satisfy both checkpatch and MISRA?",
+      "revId": "508318eeb47bd45e963cc540b000e36b723c28d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
