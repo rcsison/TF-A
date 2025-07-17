@@ -34,6 +34,24 @@
       "parentUuid": "a61f7595_452ea5ce",
       "revId": "90342322944c95a590eb24b9aec7e80901f13289",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140e4672_ad371216",
+        "filename": "drivers/arm/gic/v2/gicv2_base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-17T09:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad66efb6_a68848f2",
+      "revId": "90342322944c95a590eb24b9aec7e80901f13289",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
