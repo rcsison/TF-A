@@ -16,6 +16,24 @@
       "message": "`/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */`",
       "revId": "f9946cdb424e431f797603722c97d3c75da27c69",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d83973_b72fd5c0",
+        "filename": "include/dt-bindings/soc/stm32mp13-mce.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-17T16:37:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e3eba13_e4d35a12",
+      "revId": "f9946cdb424e431f797603722c97d3c75da27c69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
