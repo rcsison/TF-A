@@ -957,20 +957,6 @@ static void manage_extensions_secure(cpu_context_t *ctx)
 			sme_disable(ctx);
 		}
 	}
-
-	/*
-	 * SPE and TRBE cannot be fully disabled from EL3 registers alone, only
-	 * sysreg access can. In case the EL1 controls leave them active on
-	 * context switch, we want the owning security state to be NS so Secure
-	 * can't be DOSed.
-	 */
-	if (is_feat_spe_supported()) {
-		spe_disable(ctx);
-	}
-
-	if (is_feat_trbe_supported()) {
-		trbe_disable(ctx);
-	}
 #endif /* IMAGE_BL31 */
 }
 
