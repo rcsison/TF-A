@@ -16,6 +16,24 @@
       "message": "nit: do you need them to be weak on both v2 and v3? Ideally only the necessary ones get bumped.",
       "revId": "90342322944c95a590eb24b9aec7e80901f13289",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad66efb6_a68848f2",
+        "filename": "drivers/arm/gic/v2/gicv2_base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-17T07:29:17Z",
+      "side": 1,
+      "message": "Only GICv3 should be enough. I can drop the gicv2 weak.",
+      "parentUuid": "a61f7595_452ea5ce",
+      "revId": "90342322944c95a590eb24b9aec7e80901f13289",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
