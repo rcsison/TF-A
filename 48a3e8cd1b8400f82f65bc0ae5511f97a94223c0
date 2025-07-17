@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a1b1bc_92362385",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_mem_region.dtsi",
+        "patchSetId": 26
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-17T08:37:44Z",
+      "side": 1,
+      "message": "Can this be shared with fvp_stmm_mem_region.dtsi? They look identical, or share many of the same components?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9f9135_1c05cef9",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-17T08:37:44Z",
+      "side": 1,
+      "message": "Can you remove this since you declare but don\u0027t actually use it anywhere?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b070e9c2_c3b698fa",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-17T08:37:44Z",
+      "side": 1,
+      "message": "nit: SZ_64K * 9",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02354601_9c405550",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-17T08:37:44Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right, shouldn\u0027t this be `ARM_SP_IMAGE_HEAP_BASE` and the size `ARM_SP_IMAGE_HEAP_SIZE`?",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08254df3_d190a6e7",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_template.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-17T08:37:44Z",
+      "side": 1,
+      "message": "There\u0027s still quite a lot of boiler plate in this file, afaict these are the only differences with `plat/arm/board/fvp/fdts/fvp_stmm_template.dts`.  \n\n```\n\u003c  * Copyright (c) 2025, Arm Limited and Contributors. All rights reserved.\n---\n\u003e  * Copyright (c) 2024-2025, Arm Limited and Contributors. All rights reserved.\n49c49\n\u003c               normal_flash: nor_flash0 {\n---\n\u003e               nor_flash: nor_flash0 {\n51,57d50\n\u003c               };\n\u003c \n\u003c               /**\n\u003c                * NOR1 Flash region, used for Secure booting.\n\u003c                */\n\u003c               secure_flash: nor_flash1 {\n\u003c                       description \u003d\"secure flash\";\n```\n\nDo you plan to do this same refactoring for other Arm platforms? It may make sense to generalize it at least for Arm platforms (i.e. arm_stmm_manifest_template.dts).",
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8acae4f_5e460e8e",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_template.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-17T08:37:44Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
