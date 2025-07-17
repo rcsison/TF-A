@@ -22,6 +22,30 @@
       },
       "revId": "927cd48dfc2676e3aaeb9830aff22578c7a76759",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5faf3514_9b6226c0",
+        "filename": "drivers/st/mce/stm32_mce.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-17T16:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "887c1da8_2c613de0",
+      "range": {
+        "startLine": 250,
+        "startChar": 33,
+        "endLine": 250,
+        "endChar": 35
+      },
+      "revId": "927cd48dfc2676e3aaeb9830aff22578c7a76759",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
