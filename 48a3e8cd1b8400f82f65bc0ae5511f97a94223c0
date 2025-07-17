@@ -47,6 +47,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b9d75a_45893184",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-17T08:53:32Z",
+      "side": 1,
+      "message": "No. It couldn\u0027t. without this, other header include doesn\u0027t recognize the \"__aarch64__\" build. but think as 32 bit layout.\n\nStandaloneMm is only supported for arm64 target in FVP/Juno, So it requires.",
+      "parentUuid": "0f9f9135_1c05cef9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b070e9c2_c3b698fa",
@@ -83,6 +107,30 @@
       "writtenOn": "2025-07-17T08:37:44Z",
       "side": 1,
       "message": "This doesn\u0027t look right, shouldn\u0027t this be `ARM_SP_IMAGE_HEAP_BASE` and the size `ARM_SP_IMAGE_HEAP_SIZE`?",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738f7c63_26c793fd",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-17T08:53:32Z",
+      "side": 1,
+      "message": "Nope. SPM_MM use this area as \"STACK\" but note, Stmm binray includes its stack in its data section.\n\nSo, It doesn\u0027t need to use this area as \"stack\", for use memory more,\nWe use this area as HEAP too.",
+      "parentUuid": "02354601_9c405550",
       "range": {
         "startLine": 53,
         "startChar": 23,
