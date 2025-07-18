@@ -240,6 +240,15 @@
 #define MTK_CPU_SEG_ID_MT8189H		0x21
 
 /*******************************************************************************
+ * THERMAL related constants
+ ******************************************************************************/
+#define INFRACFG_BASE           (IO_PHYS + 0x0020E000)
+#define THERM_CTRL_AP_BASE      (IO_PHYS + 0x00315000)
+#define THERM_AP_REG_SIZE       (0x1000)
+#define THERM_CTRL_MCU_BASE     (IO_PHYS + 0x00316000)
+#define THERM_MCU_REG_SIZE      (0x1000)
+
+/*******************************************************************************
  * CPU PM definitions
  ******************************************************************************/
 #define PLAT_CPU_PM_B_BUCK_ISO_ID	(6)
