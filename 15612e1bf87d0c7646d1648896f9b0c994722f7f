@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59994f12_6048c50d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-18T07:40:51Z",
+      "side": 1,
+      "message": "CI failed due to new file addition:\n\ndrivers/st/mce/stm32_mce.c\ndrivers/st/rif/stm32mp2_risaf.c",
+      "revId": "15612e1bf87d0c7646d1648896f9b0c994722f7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
