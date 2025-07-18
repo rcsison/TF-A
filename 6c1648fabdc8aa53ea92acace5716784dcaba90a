@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e41b76_97a5492e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-18T15:56:12Z",
+      "side": 1,
+      "message": "CI fail on static analysis with this error:\n15:33:52 Failed to find merge base, fetching entire change history\n15:34:03 error: Could not read 63696d003511005569a1a5ea0d0958d638c7a897\n15:34:03 fatal: Failed to traverse parents of commit 000fe221b859ee82a4e2f8bf2c96f0086a772c89\n15:34:03 error: remote did not send all necessary objects\n15:34:03 error: pathspec \u0027FETCH_HEAD\u0027 did not match any file(s) known to git\n\nThis seems to be an environment or network issue. It is not linked to this patch series.\n\nThe previous CI issues were corrected (wrong scope for one patch and a checkpatch issue). The only remaining thing is as mentioned by Maxime the new files.\n- drivers/st/mce/stm32_mce.c is always compiled for STM32MP13 platform (see this job https://ci.trustedfirmware.org/job/tf-a-builder/253006/)\n- drivers/st/rif/stm32mp2_risaf.c is always compiled for STM32MP25 platform (see https://ci.trustedfirmware.org/job/tf-a-builder/253012/)\n\n-\u003e overriding Verified+1",
+      "revId": "6c1648fabdc8aa53ea92acace5716784dcaba90a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
