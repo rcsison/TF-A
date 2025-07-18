@@ -16,6 +16,24 @@
       "message": "Where are these functions used from? I can\u0027t find any references to them in this patch stack",
       "revId": "9db46d7a89a43636dac7e10ad40940f0ce433043",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3067fb_0799651e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-18T03:15:49Z",
+      "side": 1,
+      "message": "this protocol implementation will be used to by subsequent patches to query the agents info in TF-A for M-core start/stop handling. for example, in the SoC, there will be some Cortex-M cores that may have it dedicated logic machine domain, and has the agents assigned to them.",
+      "parentUuid": "33616458_45ff244a",
+      "revId": "9db46d7a89a43636dac7e10ad40940f0ce433043",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
