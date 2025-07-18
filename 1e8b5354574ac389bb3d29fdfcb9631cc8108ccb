@@ -39,6 +39,30 @@
       },
       "revId": "1e8b5354574ac389bb3d29fdfcb9631cc8108ccb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdda08d_d8e25a5f",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-18T07:30:47Z",
+      "side": 1,
+      "message": "I think the answer is the last paragraph of the commit message. BL2 preprocessor info will not be passed on this step, only to the resultant .c file which happens below. The thinking was that this doesn\u0027t relate to the BL2 image and there\u0027s no BL2 information that\u0027s necessary.",
+      "parentUuid": "80275f03_aabaa459",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 2
+      },
+      "revId": "1e8b5354574ac389bb3d29fdfcb9631cc8108ccb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
