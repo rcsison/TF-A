@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89b3a38_f14a3933",
+        "filename": "include/lib/cpus/cpu_ops.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-18T09:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2694f3f_1ba76c9b",
+      "range": {
+        "startLine": 24,
+        "startChar": 23,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "4ca364a7c2f3e440b010dc399af14cd940131701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0797dea7_45f9f71a",
