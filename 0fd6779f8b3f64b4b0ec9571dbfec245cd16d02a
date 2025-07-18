@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69b03c4_37bf7281",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-18T06:25:35Z",
+      "side": 1,
+      "message": "exceed move to the next line",
+      "range": {
+        "startLine": 9,
+        "startChar": 70,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "0fd6779f8b3f64b4b0ec9571dbfec245cd16d02a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ddae3d_f77d981e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-18T06:25:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 10,
+        "startChar": 69,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "0fd6779f8b3f64b4b0ec9571dbfec245cd16d02a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bf8e9f_084cdbeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-18T06:25:35Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "0fd6779f8b3f64b4b0ec9571dbfec245cd16d02a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66053fb5_efc042e6",
+        "filename": "plat/mediatek/drivers/disp/mtk_disp_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-18T06:25:35Z",
+      "side": 1,
+      "message": "don\u0027t hardcode this",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "0fd6779f8b3f64b4b0ec9571dbfec245cd16d02a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2c428a_26cad45c",
+        "filename": "plat/mediatek/drivers/disp/mtk_disp_smc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-18T06:25:35Z",
+      "side": 1,
+      "message": "wrong ident",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "0fd6779f8b3f64b4b0ec9571dbfec245cd16d02a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b089fc0e_d0509e4c",
+        "filename": "plat/mediatek/drivers/disp/mtk_disp_smc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-18T06:25:35Z",
+      "side": 1,
+      "message": "wrong indent, please the tab wide to 8 spaces in your editor.",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "0fd6779f8b3f64b4b0ec9571dbfec245cd16d02a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
