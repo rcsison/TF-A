@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e7a889_4dfe001c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001030
+      },
+      "writtenOn": "2025-07-18T05:04:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the commit message contain `(cherry picked from commit b1ed68d9ad2d9878c03fc2f3c06c97d2b0bc6f5b)`",
+      "revId": "aa6883ff38103aef50b11c2e06d452869b813dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
