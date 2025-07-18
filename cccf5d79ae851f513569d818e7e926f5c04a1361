@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b267257_8d3a4f64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-18T05:35:23Z",
+      "side": 1,
+      "message": "We should include https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40639 before this patch to the chain, right ?",
+      "revId": "cccf5d79ae851f513569d818e7e926f5c04a1361",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
