@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ecf5335_2a643cca",
+        "filename": "plat/mediatek/drivers/spm/mt_spm_common_v1.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-19T01:14:18Z",
+      "side": 1,
+      "message": "use tab to align the values and align them at the same column",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "3baaa138fb963964f4f4f42837684e5228fc3293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637fee50_646654af",
+        "filename": "plat/mediatek/drivers/spm/mt_spm_rc_api_common.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-19T01:14:18Z",
+      "side": 1,
+      "message": "please fix `No newline at end of right file.`",
+      "revId": "3baaa138fb963964f4f4f42837684e5228fc3293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
