@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3a83e9_926a2da0",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_pmic_lp.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-19T01:10:42Z",
+      "side": 1,
+      "message": "use tab",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 4
+      },
+      "revId": "7c84a4a2558d6482d8ccfb0429390b2f0870df53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a121eeec_9e751e0b",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_pmic_lp.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-19T01:10:42Z",
+      "side": 1,
+      "message": "wrong commenting style",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "7c84a4a2558d6482d8ccfb0429390b2f0870df53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2272d24_fc6db792",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_pmic_lp.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-19T01:10:42Z",
+      "side": 1,
+      "message": "`/* LDO_VSRAM_CORE_VOSEL0 */`",
+      "range": {
+        "startLine": 206,
+        "startChar": 22,
+        "endLine": 206,
+        "endChar": 46
+      },
+      "revId": "7c84a4a2558d6482d8ccfb0429390b2f0870df53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dba20cd_5c6fe653",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_pmic_lp.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-19T01:10:42Z",
+      "side": 1,
+      "message": "`E`",
+      "range": {
+        "startLine": 206,
+        "startChar": 19,
+        "endLine": 206,
+        "endChar": 21
+      },
+      "revId": "7c84a4a2558d6482d8ccfb0429390b2f0870df53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ec21a0_d8302cef",
+        "filename": "plat/mediatek/drivers/spm/mt8189/pmic_gs/mt_spm_pmic_gs_dpidle.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-19T01:10:42Z",
+      "side": 1,
+      "message": "I ready mentioned that use tab to alignment the comments.",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "7c84a4a2558d6482d8ccfb0429390b2f0870df53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
