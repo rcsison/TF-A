@@ -693,7 +693,7 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		 * We expect OPTEE to manage the PSTATE.I and PSTATE.F
 		 * flags as appropriate.
 		 */
-		if (GET_SMC_TYPE(smc_fid) == SMC_TYPE_FAST) {
+		if (GET_SMC_TYPE(smc_fid) == (uint32_t)SMC_TYPE_FAST) {
 			cm_set_elr_el3(SECURE, (uint64_t)
 					&optee_vector_table->fast_smc_entry);
 		} else {
