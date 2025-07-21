@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d53d2e7_79a0f7e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000121
+      },
+      "writtenOn": "2025-07-21T21:26:01Z",
+      "side": 1,
+      "message": "`fix(gic): set redistributor base address` is outdated and should be dropped.\n\n`feat(gic): make IRQ groups optional` and `feat(plat/rcar4): add support for Renesas R-Car S4 / V4H / V4M` are now updated.",
+      "parentUuid": "47058e06_3748bc07",
+      "revId": "37904644bad5a1532d909f903660b1be52020876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69db0dc9_7bdfeba6",
