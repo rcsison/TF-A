@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbc83b5_186f5497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000121
+      },
+      "writtenOn": "2025-07-21T21:23:20Z",
+      "side": 1,
+      "message": "You could reference 72f4b70e8e8e (\"fix(rcar-layout): fix tool build\") in the commit message. Aside from that, its fine.",
+      "revId": "ae597278b3e127982691b7e1f6cb8b6c9e75a103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
