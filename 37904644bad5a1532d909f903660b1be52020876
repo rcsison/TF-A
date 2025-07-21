@@ -51,6 +51,24 @@
       "message": "I don\u0027t think this is correct. gicv3_rdistif_probe() has an assert that this be 0. This file requires USE_GIC_DRIVER and when that is set the function will be called. How are you using this that it\u0027s a problem?",
       "revId": "37904644bad5a1532d909f903660b1be52020876",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d948ae3c_0bb71d11",
+        "filename": "drivers/arm/gic/v3/gicv3_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000121
+      },
+      "writtenOn": "2025-07-21T21:26:45Z",
+      "side": 1,
+      "message": "`fix(gic): set redistributor base address` is now dropped from this series.",
+      "parentUuid": "69db0dc9_7bdfeba6",
+      "revId": "37904644bad5a1532d909f903660b1be52020876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
