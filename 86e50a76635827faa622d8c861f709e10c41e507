@@ -34,6 +34,24 @@
       "parentUuid": "7db58e6f_e1dc689c",
       "revId": "86e50a76635827faa622d8c861f709e10c41e507",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334d805f_e74d024f",
+        "filename": "lib/psci/psci_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-21T12:10:45Z",
+      "side": 1,
+      "message": "For me the cast shouldn\u0027t be required, as NON_SECURE is already an unsigned long:\n`#define NON_SECURE\tEP_NON_SECURE`\nand\n`#define EP_NON_SECURE\t\tUL(0x1)`",
+      "parentUuid": "e8bc68d4_56ebb0af",
+      "revId": "86e50a76635827faa622d8c861f709e10c41e507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
