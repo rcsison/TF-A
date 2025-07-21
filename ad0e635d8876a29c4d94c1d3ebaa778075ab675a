@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d78e71_51376e15",
+        "filename": "lib/cpus/aarch64/cortex_a510.S",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-21T20:22:36Z",
+      "side": 1,
+      "message": "should the first apply_erratum have NO_GET_CPU_REV? where would it get the value of cpu_rev from?",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 81
+      },
+      "revId": "ad0e635d8876a29c4d94c1d3ebaa778075ab675a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
