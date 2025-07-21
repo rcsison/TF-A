@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db58e6f_e1dc689c",
+        "filename": "lib/psci/psci_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-21T07:30:17Z",
+      "side": 1,
+      "message": "This function is already using size_t, from the patch I already mentioned.",
+      "revId": "86e50a76635827faa622d8c861f709e10c41e507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
