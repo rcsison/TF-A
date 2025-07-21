@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64d42a85_a9d01de5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-07-21T09:54:36Z",
+      "side": 1,
+      "message": "MTKLIB",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "f6101f8b4665497d2af42bb50ee273e9ffbade0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c157013a_c28766b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-07-21T09:54:36Z",
+      "side": 1,
+      "message": "Add UFS callback functions needed by the MediaTek\u0027s private static library (MTKLIB_PATH).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "f6101f8b4665497d2af42bb50ee273e9ffbade0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27420421_61ede6f4",
+        "filename": "plat/mediatek/drivers/ufs/mt8189/ufs_ctrl_soc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-07-21T09:54:36Z",
+      "side": 1,
+      "message": "Usually I\u0027d recommend that we extract common code (shared between mt8196 and mt8189) to a common file. However given the little time we have, I\u0027m okay with proceeding with this.",
+      "revId": "f6101f8b4665497d2af42bb50ee273e9ffbade0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6090be3_55b9667e",
         "filename": "plat/mediatek/drivers/ufs/ufs_ctrl.c",
         "patchSetId": 1
