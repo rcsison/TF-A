@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97b8086c_c7d5e9af",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-21T15:43:44Z",
+      "side": 1,
+      "message": "OK, I will change this in next patchset",
+      "parentUuid": "4b6d8dfe_40e06697",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 2
+      },
+      "revId": "249cde61265ce84c694623545815e120055dfae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "096850c5_29a70f2f",
         "filename": "drivers/st/rif/stm32mp2_risaf.c",
         "patchSetId": 4
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69ec30a8_dde36428",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-21T15:43:44Z",
+      "side": 1,
+      "message": "The purpose of this if statement is to verify that the entire address range [addr, addr + len - 1] falls within the valid memory region [mem_base, end_address].\n\nend_address is calculated as mem_base + size - 1U because memory addresses are zero-based.\nFor example, if memory size is 0x100, valid addresses range from mem_base to mem_base + 0xFF.\nThis is why we subtract 1 to get the last valid address.\n\nThe check (addr \u003e end_address) ensures the start address is not beyond the valid memory range.\nThis is a necessary boundary check.\n\nThe check ((addr - 1U + len) \u003e end_address) ensures the entire block from addr to addr + len - 1 fits inside the valid range.\nIt prevents overflow beyond the memory boundary.\n\nBoth checks are necessary and not redundant",
+      "parentUuid": "096850c5_29a70f2f",
+      "range": {
+        "startLine": 185,
+        "startChar": 38,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "249cde61265ce84c694623545815e120055dfae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0ce2599_f9398468",
         "filename": "drivers/st/rif/stm32mp2_risaf.c",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2025-07-18T20:47:34Z",
       "side": 1,
       "message": "This can be simplified to\n\n!((addr1 \u003e\u003d (addr2 + len2)) || (addr2 \u003e\u003d (addr1 + len1)))",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 47
+      },
+      "revId": "249cde61265ce84c694623545815e120055dfae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104b55c6_16ea82e9",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-21T15:43:44Z",
+      "side": 1,
+      "message": "OK I will change this",
+      "parentUuid": "c0ce2599_f9398468",
       "range": {
         "startLine": 200,
         "startChar": 0,
