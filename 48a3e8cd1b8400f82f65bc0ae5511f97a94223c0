@@ -142,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45959774_56614f3a",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_spmc_at_el3_manifest.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-21T15:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b070e9c2_c3b698fa",
+      "range": {
+        "startLine": 30,
+        "startChar": 28,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02354601_9c405550",
@@ -261,6 +285,30 @@
       "writtenOn": "2025-07-17T08:37:44Z",
       "side": 1,
       "message": "nit: 2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "48a3e8cd1b8400f82f65bc0ae5511f97a94223c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3ee611_a86fdce8",
+        "filename": "plat/arm/board/juno/fdts/juno_stmm_template.dts",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-21T15:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8acae4f_5e460e8e",
       "range": {
         "startLine": 2,
         "startChar": 17,
