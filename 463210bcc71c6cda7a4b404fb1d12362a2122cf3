@@ -16,6 +16,24 @@
       "message": "Can you clarify if the string stored big endian or little endian?",
       "revId": "463210bcc71c6cda7a4b404fb1d12362a2122cf3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f308db6f_9c90a6f6",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-21T15:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b59cbd_00cdcc62",
+      "revId": "463210bcc71c6cda7a4b404fb1d12362a2122cf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
