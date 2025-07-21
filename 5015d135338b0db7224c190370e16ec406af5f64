@@ -46,6 +46,30 @@
       },
       "revId": "5015d135338b0db7224c190370e16ec406af5f64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93705a94_e096c5f1",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-21T19:10:40Z",
+      "side": 1,
+      "message": "Can we remove this line \"ifeq ($(PLAT), fvp)\"? As govind mentioned it\u0027s a redundant check.",
+      "parentUuid": "ad15d84c_f148acf6",
+      "range": {
+        "startLine": 600,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 20
+      },
+      "revId": "5015d135338b0db7224c190370e16ec406af5f64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
