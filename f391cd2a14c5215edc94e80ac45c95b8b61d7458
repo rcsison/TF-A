@@ -34,6 +34,24 @@
       "parentUuid": "f4788b38_3631db5b",
       "revId": "f391cd2a14c5215edc94e80ac45c95b8b61d7458",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c213013_a818368f",
+        "filename": "make_helpers/tbbr/tbbr_tools.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-07-21T14:25:27Z",
+      "side": 1,
+      "message": "Sure. Maybe using something like SEPARATE_BL2? And the flag will be set in the test config. Do I change all the current tf_config, or just create a new set of test?",
+      "parentUuid": "f4788b38_3631db5b",
+      "revId": "f391cd2a14c5215edc94e80ac45c95b8b61d7458",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
