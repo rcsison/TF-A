@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -168,11 +168,12 @@ int buf_to_channel(chan_t *channel, void *dst, void *src, int nbytes, long len)
 {
 	const char *addr = src;
 
-	if ((channel == NULL) || (dst == NULL) || (src == NULL)) {
+	if ((channel == NULL) || (dst == NULL) || (src == NULL) ||
+	    (nbytes < 0)) {
 		return 0;
 	}
 
-	if (channel->offset >= len) {
+	if (channel->offset < 0 || channel->offset >= len) {
 		return 0;
 	}
 
@@ -180,7 +181,7 @@ int buf_to_channel(chan_t *channel, void *dst, void *src, int nbytes, long len)
 		nbytes = len - channel->offset;
 	}
 
-	memcpy(dst, addr + channel->offset, nbytes);
+	memcpy(dst, addr + channel->offset, (size_t)nbytes);
 
 	channel->offset += nbytes;
 
