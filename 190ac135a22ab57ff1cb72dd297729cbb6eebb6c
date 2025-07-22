@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b150de3_26769320",
+        "filename": "lib/psci/psci_common.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-22T15:42:05Z",
+      "side": 1,
+      "message": "we don\u0027t this anymore as we have got PABANDON_ACK",
+      "range": {
+        "startLine": 1199,
+        "startChar": 63,
+        "endLine": 1199,
+        "endChar": 75
+      },
+      "revId": "190ac135a22ab57ff1cb72dd297729cbb6eebb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
