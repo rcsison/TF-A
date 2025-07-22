@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0663858_7648750e",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T15:22:44Z",
+      "side": 1,
+      "message": "To avoid a weak function, I can squash this patch with the next one.",
+      "parentUuid": "aad2d6b1_18204620",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54831ad2_1159fc84",
         "filename": "drivers/st/rif/stm32mp2_risaf.c",
         "patchSetId": 8
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f64dfe59_a96de01c",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T15:22:44Z",
+      "side": 1,
+      "message": "OK I will add a message",
+      "parentUuid": "54831ad2_1159fc84",
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8cc634e_4cc2fd0a",
         "filename": "drivers/st/rif/stm32mp2_risaf.c",
         "patchSetId": 8
@@ -54,6 +96,24 @@
       "writtenOn": "2025-07-22T14:25:35Z",
       "side": 1,
       "message": "same as above",
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82a2b59_e0811d66",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T15:22:44Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "a8cc634e_4cc2fd0a",
       "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
