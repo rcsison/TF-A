@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad2d6b1_18204620",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-22T14:25:35Z",
+      "side": 1,
+      "message": "nitpick: feel free to ignore\nIs it not possible to avoid weak functions for this new driver?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54831ad2_1159fc84",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-22T14:25:35Z",
+      "side": 1,
+      "message": "nitpick: an error message before panic is helpful for debugging.",
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8cc634e_4cc2fd0a",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-22T14:25:35Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
