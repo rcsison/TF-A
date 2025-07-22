@@ -52,6 +52,24 @@
       "parentUuid": "e8bc68d4_56ebb0af",
       "revId": "86e50a76635827faa622d8c861f709e10c41e507",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d992835_cae92b25",
+        "filename": "lib/psci/psci_setup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1001510
+      },
+      "writtenOn": "2025-07-22T06:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "334d805f_e74d024f",
+      "revId": "86e50a76635827faa622d8c861f709e10c41e507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
