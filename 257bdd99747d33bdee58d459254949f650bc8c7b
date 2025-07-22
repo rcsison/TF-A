@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07504789_d0bdb250",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-22T08:26:44Z",
+      "side": 1,
+      "message": "thank you!",
+      "parentUuid": "3d31aed9_c9bcf12b",
+      "range": {
+        "startLine": 132,
+        "startChar": 44,
+        "endLine": 132,
+        "endChar": 52
+      },
+      "revId": "257bdd99747d33bdee58d459254949f650bc8c7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23f6cd69_03730695",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Yes, I agree. This is a better approach than the previous one.\ncasted the below expression to size_t. This change eliminated the need for individual casts in each case of the switch statement.\n\nsecurity_state \u003d (size_t)GET_SECURITY_STATE(ep-\u003eh.attr);",
       "parentUuid": "23f6cd69_03730695",
+      "range": {
+        "startLine": 636,
+        "startChar": 7,
+        "endLine": 636,
+        "endChar": 19
+      },
+      "revId": "257bdd99747d33bdee58d459254949f650bc8c7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9087538f_61b98c82",
+        "filename": "lib/el3_runtime/aarch64/context_mgmt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-22T08:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe137cd2_c4209929",
       "range": {
         "startLine": 636,
         "startChar": 7,
