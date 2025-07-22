@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9795b996_231fbbcc",
+        "filename": "include/drivers/st/stm32mp2_risaf.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-22T08:06:28Z",
+      "side": 1,
+      "message": "add a blank line between the 2 include lines",
+      "revId": "c90c36201c8f7ca09bf61b58d23dccb958bf6e58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
