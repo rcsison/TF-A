@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "236927a4_3df7253b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-22T13:48:22Z",
+      "side": 1,
+      "message": "Hi Xialin,\n\nYou might want to rebase your CI scripts against master, there have been some recent changes that should fix the static check failures.",
+      "revId": "c68a43813507eaf7a43cdaecb27828279fb59f27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
