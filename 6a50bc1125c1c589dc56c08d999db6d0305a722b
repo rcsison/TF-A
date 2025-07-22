@@ -22,6 +22,30 @@
       },
       "revId": "6a50bc1125c1c589dc56c08d999db6d0305a722b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d57a03_fd29bcb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-22T13:26:03Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll fix it :)",
+      "parentUuid": "9dc70324_94cf49eb",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 77
+      },
+      "revId": "6a50bc1125c1c589dc56c08d999db6d0305a722b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
