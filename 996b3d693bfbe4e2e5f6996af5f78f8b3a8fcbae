@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16f784d_a9b59c80",
+        "filename": "lib/aarch64/armclang_printf.S",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-22T20:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ab7479_9c4af7ee",
+      "revId": "996b3d693bfbe4e2e5f6996af5f78f8b3a8fcbae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be1b8d9_9ba0f63f",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-22T12:37:36Z",
       "side": 1,
       "message": "I don\u0027t understand the purpose of the double pointer. Can\u0027t it only be a pointer to the string and expect the value to be written in?",
+      "range": {
+        "startLine": 586,
+        "startChar": 31,
+        "endLine": 586,
+        "endChar": 33
+      },
+      "revId": "996b3d693bfbe4e2e5f6996af5f78f8b3a8fcbae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd25c07_9dbb948a",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-22T20:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be1b8d9_9ba0f63f",
       "range": {
         "startLine": 586,
         "startChar": 31,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4f1ae3_58e46cec",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-22T20:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4662ecf_56d6080e",
+      "range": {
+        "startLine": 142,
+        "startChar": 15,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "revId": "996b3d693bfbe4e2e5f6996af5f78f8b3a8fcbae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "216976d0_7bc9010e",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-07-22T12:37:36Z",
       "side": 1,
       "message": "this if/else is what smccc_arch_id() does. Why not have it as another line there? This is a subcall anyway so that would be easier to parse.",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 33
+      },
+      "revId": "996b3d693bfbe4e2e5f6996af5f78f8b3a8fcbae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5da5fd_6c0c101f",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-22T20:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "216976d0_7bc9010e",
       "range": {
         "startLine": 255,
         "startChar": 2,
