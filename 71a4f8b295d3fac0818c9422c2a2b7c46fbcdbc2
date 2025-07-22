@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69196626_c5bbff38",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T15:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0663858_7648750e",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54831ad2_1159fc84",
@@ -83,6 +107,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f6f045_c412d835",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T15:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f64dfe59_a96de01c",
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8cc634e_4cc2fd0a",
@@ -114,6 +156,24 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "a8cc634e_4cc2fd0a",
+      "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b3baf3_0c207686",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T15:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e82a2b59_e0811d66",
       "revId": "71a4f8b295d3fac0818c9422c2a2b7c46fbcdbc2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
