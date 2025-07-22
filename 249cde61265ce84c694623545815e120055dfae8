@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23082d8_e48cd2d2",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T07:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b8086c_c7d5e9af",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 2
+      },
+      "revId": "249cde61265ce84c694623545815e120055dfae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "096850c5_29a70f2f",
@@ -112,6 +136,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d2762e_564cca79",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T07:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ec30a8_dde36428",
+      "range": {
+        "startLine": 185,
+        "startChar": 38,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "249cde61265ce84c694623545815e120055dfae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ce2599_f9398468",
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "OK I will change this",
       "parentUuid": "c0ce2599_f9398468",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 47
+      },
+      "revId": "249cde61265ce84c694623545815e120055dfae8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8898c4c9_37bc04ee",
+        "filename": "drivers/st/rif/stm32mp2_risaf.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001205
+      },
+      "writtenOn": "2025-07-22T07:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "104b55c6_16ea82e9",
       "range": {
         "startLine": 200,
         "startChar": 0,
