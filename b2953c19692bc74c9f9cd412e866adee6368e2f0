@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f330dc11_ef4c29be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-22T10:18:14Z",
+      "side": 1,
+      "message": "```\n14:37:54 plat/mediatek/drivers/disp/mt8189/mtk_disp_plat.c:34:36: error: initialization discards \u0027const\u0027 qualifier from pointer target type [-Werror\u003ddiscarded-qualifiers]\n14:37:54    34 | struct mtk_disp_config *disp_cfg \u003d \u0026mt8189_disp_cfg[0];\n14:37:54       |                                    ^\n14:37:54 cc1: all warnings being treated as errors\n```",
+      "revId": "b2953c19692bc74c9f9cd412e866adee6368e2f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
