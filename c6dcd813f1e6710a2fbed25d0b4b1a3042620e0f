@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2972a2d_eadf4e22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14a6a86_5d2a8221",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "c6dcd813f1e6710a2fbed25d0b4b1a3042620e0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2d1f514_dd2faefc",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-23T14:00:57Z",
       "side": 1,
       "message": "tailing `.` is missing.",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "c6dcd813f1e6710a2fbed25d0b4b1a3042620e0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97028c54_e2c264e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d1f514_dd2faefc",
       "range": {
         "startLine": 9,
         "startChar": 22,

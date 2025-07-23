@@ -16,6 +16,24 @@
       "message": "static int",
       "revId": "826c7d3a3e933bbd7dad5ab84fdb0964571a0ba2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fefd69f_a9eb217a",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88623ffd_cf770f6b",
+      "revId": "826c7d3a3e933bbd7dad5ab84fdb0964571a0ba2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
