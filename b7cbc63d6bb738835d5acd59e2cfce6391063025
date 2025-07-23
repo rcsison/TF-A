@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ebddca_953b6a2b",
+        "filename": "include/lib/hob/hob_guid.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-07-23T22:01:05Z",
+      "side": 1,
+      "message": "2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b7cbc63d6bb738835d5acd59e2cfce6391063025",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5485bb5b_29128f57",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_setup.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-07-23T22:01:05Z",
+      "side": 1,
+      "message": "2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "b7cbc63d6bb738835d5acd59e2cfce6391063025",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899122fb_e98f13e5",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_setup.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-07-23T22:01:05Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 765,
+        "startChar": 37,
+        "endLine": 765,
+        "endChar": 41
+      },
+      "revId": "b7cbc63d6bb738835d5acd59e2cfce6391063025",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
