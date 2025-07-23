@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cec81f0_ca2a3e3d",
+        "filename": "lib/psci/aarch64/psci_helpers.S",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-23T18:29:38Z",
+      "side": 0,
+      "message": "Can you elaborate on why these are being removed? Did another patch address this already?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 79
+      },
+      "revId": "859ecd259bd758bfdd0227c5b91133f743cd07be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
