@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59725a06_705bce5b",
+        "filename": "docs/porting-guide.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-23T21:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4b9340d_d69a488d",
+      "range": {
+        "startLine": 1522,
+        "startChar": 54,
+        "endLine": 1522,
+        "endChar": 60
+      },
+      "revId": "da3bc15a0c1ce896cc6a27fb215eb55c66fcffdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcf8e75c_151ba358",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "002ed02e_96659605",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-23T21:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf8e75c_151ba358",
+      "range": {
+        "startLine": 588,
+        "startChar": 45,
+        "endLine": 588,
+        "endChar": 48
+      },
+      "revId": "da3bc15a0c1ce896cc6a27fb215eb55c66fcffdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e663675_43400307",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-23T15:03:22Z",
       "side": 1,
       "message": "nit - should this be `SMCCC_SOC_NAME_LEN/8` ? for easy understanding?",
+      "range": {
+        "startLine": 143,
+        "startChar": 21,
+        "endLine": 143,
+        "endChar": 23
+      },
+      "revId": "da3bc15a0c1ce896cc6a27fb215eb55c66fcffdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b09e39_21935f47",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-23T21:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e663675_43400307",
       "range": {
         "startLine": 143,
         "startChar": 21,
