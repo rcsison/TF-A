@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95afef40_d9ec96d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "647a905d_905ce6b8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ef17d6_3e768858",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2209ece6_54f3afb2",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f5eee9d_8f54c6ff",
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1de74a_46c4f1d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f5eee9d_8f54c6ff",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e3821f6_836a1778",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-23T14:02:51Z",
       "side": 1,
       "message": "Add mt8196 platform data:",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f2ae92_ac5da8f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e3821f6_836a1778",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -196,6 +292,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8afbd19_eef1d9df",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6c7cae_6002cd40",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77910eba_e21766a8",
@@ -209,6 +329,30 @@
       "writtenOn": "2025-07-23T13:59:48Z",
       "side": 1,
       "message": "can you explain why this is equivalent to the original logic ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da039a07_777543b0",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "The bus protect logic is simple, for every steps:\n1. set bus protect enable (write mask to en_addr)\n2. wait bus protect ready (wait edy_addr mask set) (optional)\n\nso we can use table to control\n1. en_addr: enable address for this step\n2. rdy_addr: bus ready address (if not 0)\n3. mask: mask to set/wait for this step",
+      "parentUuid": "77910eba_e21766a8",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -242,6 +386,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1239c8_bdf5dd92",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0961e42b_a2184895",
+      "range": {
+        "startLine": 69,
+        "startChar": 65,
+        "endLine": 69,
+        "endChar": 72
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "858b20a6_19e083b8",
@@ -265,6 +433,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "532fc3f4_d6ec80a8",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "858b20a6_19e083b8",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a22fd0_7d2e6696",
@@ -278,6 +470,30 @@
       "writtenOn": "2025-07-23T13:59:48Z",
       "side": 1,
       "message": "move to next line",
+      "range": {
+        "startLine": 164,
+        "startChar": 36,
+        "endLine": 164,
+        "endChar": 73
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b753d167_e09ac9d7",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T15:08:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85a22fd0_7d2e6696",
       "range": {
         "startLine": 164,
         "startChar": 36,
