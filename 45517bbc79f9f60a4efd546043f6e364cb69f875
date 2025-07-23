@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f614fb4_283ddcda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T07:41:07Z",
+      "side": 1,
+      "message": "No, this is not correct. The common/mtcmos.c should be exactly the same as the mt8196/mtcmos.c in the first patch. Then refactor the driver in the 2nd patch for `bus_protect` tables of mt8196 and `spm_mtcmos_ctrl` expansion (and other stuffs like `rtff_save_flag`). Then add mt8189 support in the 3rd patch.\n\nWe will only take a longer time on 2nd patch review.",
+      "parentUuid": "fe8b6639_532ade6d",
+      "revId": "45517bbc79f9f60a4efd546043f6e364cb69f875",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b77e4d2_1a52696b",
         "filename": "plat/mediatek/drivers/mtcmos/mt8189/mtcmos_plat.h",
         "patchSetId": 10
