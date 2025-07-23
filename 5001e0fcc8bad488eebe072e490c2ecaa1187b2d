@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f1099d4b_f40e22cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-23T09:00:06Z",
+      "side": 1,
+      "message": "patch https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40790 fully resolves this. Please review.",
+      "parentUuid": "f8fb9dd9_129fa2b4",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 68
+      },
+      "revId": "5001e0fcc8bad488eebe072e490c2ecaa1187b2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c36f9a81_a144d98c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "this is an exact copy of the original in rmmd_initial_context.h. I\u0027m not familiar enough with the meaning of this bit so I wouldn\u0027t be confident in committing this change. What\u0027s the reasoning for it?",
       "parentUuid": "6e5bb05f_205651bb",
+      "range": {
+        "startLine": 896,
+        "startChar": 18,
+        "endLine": 896,
+        "endChar": 48
+      },
+      "revId": "5001e0fcc8bad488eebe072e490c2ecaa1187b2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b56b7d_ab5e541b",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-23T09:00:06Z",
+      "side": 1,
+      "message": "ping, any details please?",
+      "parentUuid": "9f6f0643_f7f5eca3",
       "range": {
         "startLine": 896,
         "startChar": 18,
