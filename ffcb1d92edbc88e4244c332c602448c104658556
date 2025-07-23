@@ -16,6 +16,24 @@
       "message": "Should this also use the new `compatible_version`?",
       "revId": "ffcb1d92edbc88e4244c332c602448c104658556",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186c62d9_5eff85d2",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-07-23T15:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8236c73_991a4d0e",
+      "revId": "ffcb1d92edbc88e4244c332c602448c104658556",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
