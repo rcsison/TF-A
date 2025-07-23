@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcf593a_d1334418",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-23T09:31:29Z",
+      "side": 1,
+      "message": "What will be the value of x3 when input page count is 0",
+      "revId": "ce3d92331f21d97733628e2496c5b8238efee7b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
