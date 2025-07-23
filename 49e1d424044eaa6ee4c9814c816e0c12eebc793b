@@ -16,6 +16,29 @@
       "message": "Verified it with this CI test(https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6125/)",
       "revId": "49e1d424044eaa6ee4c9814c816e0c12eebc793b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7311d97d_2813c93c",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-23T22:13:57Z",
+      "side": 1,
+      "message": "Just thinking, memcpy without checking ret value can be problematic in some situations?",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 53
+      },
+      "revId": "49e1d424044eaa6ee4c9814c816e0c12eebc793b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
