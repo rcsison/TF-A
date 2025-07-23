@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8b6639_532ade6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T03:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a4129b_0686fe32",
+      "revId": "45517bbc79f9f60a4efd546043f6e364cb69f875",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b77e4d2_1a52696b",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-23T00:49:57Z",
       "side": 1,
       "message": "static const",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "45517bbc79f9f60a4efd546043f6e364cb69f875",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b778c7f_096d8e76",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8189/mtcmos_plat.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T03:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b77e4d2_1a52696b",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8e538a_9bcc67fc",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T03:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434bf949_85c4ca50",
+      "revId": "45517bbc79f9f60a4efd546043f6e364cb69f875",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a319b9_c495b6bd",
@@ -81,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "213c1ae2_a17701cf",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T03:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a319b9_c495b6bd",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "45517bbc79f9f60a4efd546043f6e364cb69f875",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52696fc8_717267ac",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-07-23T00:49:57Z",
       "side": 1,
       "message": "move to next line",
+      "range": {
+        "startLine": 74,
+        "startChar": 94,
+        "endLine": 74,
+        "endChar": 143
+      },
+      "revId": "45517bbc79f9f60a4efd546043f6e364cb69f875",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68f7b44_81aebfdd",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-23T03:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52696fc8_717267ac",
       "range": {
         "startLine": 74,
         "startChar": 94,
