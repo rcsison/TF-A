@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2a8c13_b2359e34",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos_plat.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "rename to mtcmos.h",
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba4345b_735b86ec",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos_plat.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "sort",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf47d06_7ea1161d",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos_plat.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "\u003cmtcmos_common.h\u003e",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9c7ba6_0583a99d",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos_plat.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "static const",
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6c7cae_6002cd40",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "mtcmos.h",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77910eba_e21766a8",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "can you explain why this is equivalent to the original logic ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0961e42b_a2184895",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "has_sram",
+      "range": {
+        "startLine": 69,
+        "startChar": 65,
+        "endLine": 69,
+        "endChar": 72
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858b20a6_19e083b8",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "have_sram",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a22fd0_7d2e6696",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "move to next line",
+      "range": {
+        "startLine": 164,
+        "startChar": 36,
+        "endLine": 164,
+        "endChar": 73
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36cda1b9_86723b21",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "rename to mtcmos_common.h",
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310dd9e8_2f6ae153",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:59:48Z",
+      "side": 1,
+      "message": "what do en and rdy stand for ?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
