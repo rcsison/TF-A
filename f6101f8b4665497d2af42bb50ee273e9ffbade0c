@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f23e880_838e5e7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2025-07-23T05:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d42a85_a9d01de5",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "f6101f8b4665497d2af42bb50ee273e9ffbade0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c157013a_c28766b7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-21T09:54:36Z",
       "side": 1,
       "message": "Add UFS callback functions needed by the MediaTek\u0027s private static library (MTKLIB_PATH).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "f6101f8b4665497d2af42bb50ee273e9ffbade0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d10c48f_5ea90bd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2025-07-23T05:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c157013a_c28766b7",
       "range": {
         "startLine": 9,
         "startChar": 0,
