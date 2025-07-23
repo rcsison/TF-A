@@ -256,6 +256,8 @@ void backtrace(const char *cookie)
 	/* Printing the backtrace may crash the system, flush before starting */
 	console_flush();
 
+	console_switch_state(CONSOLE_FLAG_CRASH);
+
 	fr = adjust_frame_record(fr);
 
 	printf("BACKTRACE: START: %s\n", cookie);
