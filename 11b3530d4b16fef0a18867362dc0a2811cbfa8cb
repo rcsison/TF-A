@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051d08ef_02872f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "Please verify this patch on mt8196.",
+      "revId": "11b3530d4b16fef0a18867362dc0a2811cbfa8cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3157d9e8_7b1722d8",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "move to next line",
+      "range": {
+        "startLine": 69,
+        "startChar": 82,
+        "endLine": 69,
+        "endChar": 96
+      },
+      "revId": "11b3530d4b16fef0a18867362dc0a2811cbfa8cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb03a00_9ef59520",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "```\nconst struct bus_protect *bp_table;\nuint32_t bp_steps;\n\nif (state \u003d\u003d STA_POWER_DOWN) {\n  bp_table \u003d \u0026ufs0_bus_prot_set_table[0];\n  bp_steps \u003d ARRAY_SIZE(ufs0_bus_prot_set_table);\n}else {\n  bp_table \u003d \u0026ufs0_bus_prot_clr_table[0];\n  bp_steps \u003d ARRAY_SIZE(ufs0_bus_prot_clr_table); \n}\n\nreturn spm_mtcmos_ctrl(state, UFS0_PWR_CON, false, \u0026rtff_save_flag,\n                       bp_table, bp_steps);\n```",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 48
+      },
+      "revId": "11b3530d4b16fef0a18867362dc0a2811cbfa8cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

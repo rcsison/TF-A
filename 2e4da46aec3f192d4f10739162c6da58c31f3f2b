@@ -206,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5be946_e41ce7c4",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos_plat.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d2a8c13_b2359e34",
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba4345b_735b86ec",
@@ -252,6 +270,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a737baae_f22f117c",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos_plat.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf47d06_7ea1161d",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7a011a_2fde86fa",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos_plat.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fba4345b_735b86ec",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b9c7ba6_0583a99d",
@@ -265,6 +331,24 @@
       "writtenOn": "2025-07-23T13:59:48Z",
       "side": 1,
       "message": "static const",
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9aeb5b_a15b5e95",
+        "filename": "plat/mediatek/drivers/mtcmos/mt8196/mtcmos_plat.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b9c7ba6_0583a99d",
       "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -521,6 +605,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177be6dd_3448e087",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36cda1b9_86723b21",
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "310dd9e8_2f6ae153",
@@ -534,6 +636,30 @@
       "writtenOn": "2025-07-23T13:59:48Z",
       "side": 1,
       "message": "what do en and rdy stand for ?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "2e4da46aec3f192d4f10739162c6da58c31f3f2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402ab6db_4a0a116a",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T15:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310dd9e8_2f6ae153",
       "range": {
         "startLine": 16,
         "startChar": 0,
