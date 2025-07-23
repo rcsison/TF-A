@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88623ffd_cf770f6b",
+        "filename": "plat/mediatek/drivers/mtcmos/mtcmos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T13:42:55Z",
+      "side": 1,
+      "message": "static int",
+      "revId": "826c7d3a3e933bbd7dad5ab84fdb0964571a0ba2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
