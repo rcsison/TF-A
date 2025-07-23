@@ -22,6 +22,30 @@
       },
       "revId": "9907795d5e77bd6febdefbef9d9b8693026ff37f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba867a1_e606def1",
+        "filename": "drivers/arm/gic/v3/gicv3_helpers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1001510
+      },
+      "writtenOn": "2025-07-23T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718929dc_ec4bc1c1",
+      "range": {
+        "startLine": 436,
+        "startChar": 60,
+        "endLine": 436,
+        "endChar": 61
+      },
+      "revId": "9907795d5e77bd6febdefbef9d9b8693026ff37f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
