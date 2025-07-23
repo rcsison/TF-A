@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0625aa2_3ffb553d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-23T02:42:25Z",
+      "side": 1,
+      "message": "Overall, this patch looks good.\n\nCan you verify this patch on mt8196 in case the suspend/resume malfunctions ?",
+      "revId": "5f0ee0c7f4f1e52ba3d0afc8c4550b949488e1fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
