@@ -50,6 +50,24 @@
       "message": "Missing license header?",
       "revId": "4c3bd75e4346dc191aab3be2678c7a83420e9582",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15210f9c_48f6659b",
+        "filename": "plat/ti/k3/board/am62l/pm/soc_pm.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2025-07-24T11:59:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddde07b7_d79e9cb3",
+      "revId": "4c3bd75e4346dc191aab3be2678c7a83420e9582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
