@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94aff564_f900a361",
+        "filename": "include/lib/xlat_tables/xlat_tables_v2.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-24T06:07:19Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "8867bd40_ba935506",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6a94ccc7c6aff799e84664b1ccd5f9d68160b24a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ea4a65e_c8393e26",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-23T21:20:07Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6a94ccc7c6aff799e84664b1ccd5f9d68160b24a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90e8779_52005105",
+        "filename": "lib/xlat_tables_v2/xlat_tables_context.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-24T06:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ea4a65e_c8393e26",
       "range": {
         "startLine": 2,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75ff747_4aa1ba17",
+        "filename": "lib/xlat_tables_v2/xlat_tables_utils.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-24T06:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4153063_63592fd6",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6a94ccc7c6aff799e84664b1ccd5f9d68160b24a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41226cd7_972c438b",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa15d3f3_80b913b7",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-24T06:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41226cd7_972c438b",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6a94ccc7c6aff799e84664b1ccd5f9d68160b24a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3a7c3ca_be382a63",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-07-23T21:20:07Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6a94ccc7c6aff799e84664b1ccd5f9d68160b24a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b667b135_ab6aec66",
+        "filename": "services/std_svc/spm/spm_mm/spm_mm_xlat.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-24T06:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3a7c3ca_be382a63",
       "range": {
         "startLine": 2,
         "startChar": 22,
