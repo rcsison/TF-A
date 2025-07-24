@@ -120,6 +120,23 @@
       "message": "The CI patch is there: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/37777\nCould you add the same topic on both patches?",
       "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d263ac_5c87095a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-07-24T15:36:57Z",
+      "side": 1,
+      "message": "Could the comments be resolved? Thanks!...",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
