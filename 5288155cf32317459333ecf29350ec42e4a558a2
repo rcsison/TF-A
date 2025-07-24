@@ -33,6 +33,23 @@
       "message": "Reminder to update the patch with needed changes highlighted by static checker... thanks!...",
       "revId": "5288155cf32317459333ecf29350ec42e4a558a2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41469114_3af17c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-07-24T15:49:47Z",
+      "side": 1,
+      "message": "Any progress on this?  Static fail resolution?  Thanks!...",
+      "revId": "5288155cf32317459333ecf29350ec42e4a558a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
