@@ -818,6 +818,9 @@ subsections:
           - errata
           - errata_report
 
+      - title: DebugFS
+        scope: debugfs
+
       - title: EL3 Runtime
         scope: el3-runtime
 
