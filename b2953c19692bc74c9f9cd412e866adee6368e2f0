@@ -106,6 +106,24 @@
       "parentUuid": "ec11e4c3_986c85c3",
       "revId": "b2953c19692bc74c9f9cd412e866adee6368e2f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead3e0da_a9953f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001740
+      },
+      "writtenOn": "2025-07-24T09:43:33Z",
+      "side": 1,
+      "message": "@Yidi Lin\nI have local test the patch, it is ok, build pass and function ok.",
+      "parentUuid": "91a025ad_7f1b5c37",
+      "revId": "b2953c19692bc74c9f9cd412e866adee6368e2f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
