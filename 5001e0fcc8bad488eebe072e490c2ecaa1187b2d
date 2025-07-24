@@ -206,6 +206,30 @@
       },
       "revId": "5001e0fcc8bad488eebe072e490c2ecaa1187b2d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20eeceb_32c1729c",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-24T11:56:45Z",
+      "side": 1,
+      "message": "Just use this comment instead of what was before \"RMM shouldn\u0027t access Unprivileged memory when running in VHE mode\"",
+      "parentUuid": "71b56b7d_ab5e541b",
+      "range": {
+        "startLine": 896,
+        "startChar": 18,
+        "endLine": 896,
+        "endChar": 48
+      },
+      "revId": "5001e0fcc8bad488eebe072e490c2ecaa1187b2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
