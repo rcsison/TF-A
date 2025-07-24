@@ -34,6 +34,24 @@
       "parentUuid": "c01f22a0_9012fcd0",
       "revId": "b4fde0482eb7a75850a08984a49265cdd1491bac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3309c9a2_20d1765f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-07-24T16:35:27Z",
+      "side": 1,
+      "message": "I just can\u0027t find any `backtrace()` call in `bl31_main()` in `bl31_main.c` in tf-a code. I assume an internal test tool is using `backtrace()` (in `CONSOLE_FLAG_RUNTIME` mode) to verify any normal code paths.\n\nThen how about doing `console_siwtch_state(CONSOLE_FLAG_CRASH)` right before `backtrace()` call, especially in these two places?\n\n- `__assert()` in `lib/libc/assert.c`\n- `panic()` macro function in `include/common/debug.h`",
+      "parentUuid": "336595e2_0ee8eaa3",
+      "revId": "b4fde0482eb7a75850a08984a49265cdd1491bac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
