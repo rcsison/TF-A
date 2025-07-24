@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8a96a6_d98d7095",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-24T11:30:27Z",
+      "side": 1,
+      "message": "this is not really required and could then be removed\nand it is no more the proper acronym, it\u0027s been TF-A for several years now ;-)\nsee https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/4def07d5352893a33af18b04795f875fabff14de",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "69a97906cf63b0be6a86d2ca2c9217f8ac897014",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
