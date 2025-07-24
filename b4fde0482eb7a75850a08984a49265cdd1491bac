@@ -16,6 +16,24 @@
       "message": "I think the change is valid, but CI needs to be refactored: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6189/\n\nThere are a bunch of panic jobs that would need to be looked at",
       "revId": "b4fde0482eb7a75850a08984a49265cdd1491bac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336595e2_0ee8eaa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-07-24T16:01:59Z",
+      "side": 1,
+      "message": "```\n\n11:17:27 +++ expect_string+\u003d(\u0027i;BACKTRACE: START: bl31_main\u0027)\n11:17:27 +++ expect_string+\u003d(\u0027i;BACKTRACE: END: bl31_main\u0027)\n11:17:27 +++ expect_string+\u003d(\u0027i;PANIC in EL3.\u0027)\n```\n\nThe test there seems to check backtrace texts in `CONSOLE_FLAG_RUNTIME`?",
+      "parentUuid": "c01f22a0_9012fcd0",
+      "revId": "b4fde0482eb7a75850a08984a49265cdd1491bac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
