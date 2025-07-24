@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8182f2_bdac3ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-07-24T14:57:01Z",
+      "side": 1,
+      "message": "adding V+1 based on CI link: https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/208/",
+      "revId": "3860ab877aeccbfb443f55a9c822ca972f1d9486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
