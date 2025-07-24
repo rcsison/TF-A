@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f319671f_ea0d1ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-24T22:28:50Z",
+      "side": 1,
+      "message": "CI passed on top patch(https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6211/)",
+      "revId": "e71bfd7a55390ee7edc4acd1857707678a7713f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
