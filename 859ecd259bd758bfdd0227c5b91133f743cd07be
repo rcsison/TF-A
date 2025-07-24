@@ -22,6 +22,30 @@
       },
       "revId": "859ecd259bd758bfdd0227c5b91133f743cd07be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece9a77e_4ac78e5e",
+        "filename": "lib/psci/aarch64/psci_helpers.S",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-24T07:52:02Z",
+      "side": 0,
+      "message": "as per the commit message:\n\n```\nAnd finally in the wakeup case, we don\u0027t have\nto explicitly clear the errata as that will happen automatically on the\nsecond call of prepare_cpu_pwr_dwn().\n```\n\nIt gets absorbed into the powerdown function so is no longer needed in common code.",
+      "parentUuid": "5cec81f0_ca2a3e3d",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 79
+      },
+      "revId": "859ecd259bd758bfdd0227c5b91133f743cd07be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
