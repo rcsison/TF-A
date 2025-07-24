@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0c8bc4_deb6e1c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-07-24T16:14:25Z",
+      "side": 1,
+      "message": "Running a few handoff configurations to sanity check the changes: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6202/parameters/.",
+      "revId": "a0afc0ac05c98112ca96a76a4d2d5dc41e9f2de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
