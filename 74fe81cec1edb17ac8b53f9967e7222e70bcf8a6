@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4f6cd2_ab0eac7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-24T11:22:12Z",
+      "side": 1,
+      "message": "CI failed due to some typos that are now fixed: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6190/",
+      "revId": "74fe81cec1edb17ac8b53f9967e7222e70bcf8a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
