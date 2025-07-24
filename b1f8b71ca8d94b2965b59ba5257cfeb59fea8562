@@ -16,6 +16,23 @@
       "message": "passed on CI (https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6141/)",
       "revId": "b1f8b71ca8d94b2965b59ba5257cfeb59fea8562",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d5c66d_0d1befe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-24T14:48:49Z",
+      "side": 1,
+      "message": "Rendered doc in here - https://ci.trustedfirmware.org/job/tf-a-builder/281050/artifact/artefacts/debug/build/html/security_advisories/security-advisory-tfv-13.html",
+      "revId": "b1f8b71ca8d94b2965b59ba5257cfeb59fea8562",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
