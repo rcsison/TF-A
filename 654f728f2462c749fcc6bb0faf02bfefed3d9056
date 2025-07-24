@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3a43a3_7baa55d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-07-24T18:44:28Z",
+      "side": 1,
+      "message": "I think this could be separated into 3 patches: 1. introduction of the new flag in common code and set to 0 by default. 2. the make changes that incorporate the flag. 3. The fvp changes that enable the flag.\n\nI think in general this looks good though, just mainly need to move the flag from Arm specific code",
+      "revId": "654f728f2462c749fcc6bb0faf02bfefed3d9056",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23306eef_c3818147",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 14
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-07-24T18:44:28Z",
+      "side": 1,
+      "message": "I think we should move this to be a general build flag and move this to common code, not just ARM. The addition of the flag could be it\u0027s own patch, first in the relation chain.",
+      "revId": "654f728f2462c749fcc6bb0faf02bfefed3d9056",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
