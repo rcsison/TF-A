@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739e41ed_515359ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-25T22:11:55Z",
+      "side": 1,
+      "message": "Based on https://ci.trustedfirmware.org/job/tf-a-lts2.8-gerrit-tforg-l2/16/\nJuno failures are due to known timeout issues from Lava migration under investigation.",
+      "revId": "e26d08b8cc9a06ba1e63692fea00faf1e700b1d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
