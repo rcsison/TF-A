@@ -16,6 +16,24 @@
       "message": "Support Standalone on top of SPMC_AT_EL3 or SPM_MM ? A bit of documentation would be better to understand the what is the configuration?",
       "revId": "3f28ecb03d31efe38df4ccc5705c4d7c84f02abe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1789becf_f90a4c13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 33
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-25T11:15:24Z",
+      "side": 1,
+      "message": "Juno doesn\u0027t support for SPM_MM. so via SPMC_AT_EL3 or other, StandaloneMm can be supported.\n\nI\u0027ll update the commit message. Thanks",
+      "parentUuid": "19badcc7_e581733b",
+      "revId": "3f28ecb03d31efe38df4ccc5705c4d7c84f02abe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
