@@ -137,6 +137,60 @@
       "message": "Could the comments be resolved? Thanks!...",
       "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ae41b1_af62f670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-07-25T07:45:52Z",
+      "side": 1,
+      "message": "Thanks for the detailed feedback, and sorry again for the late reply.\n\nYou\u0027re absolutely right on the structure suggestion — and I do see the benefit of avoiding duplication by referencing plat/intel/soc/common directly.\n\nThe reason I initially kept a separate plat/altera/soc/common copy was due to the internal separation between Intel and Altera teams. I was concerned about potential licensing implications and future maintenance boundaries if everything shared the same plat/intel/soc/common path.",
+      "parentUuid": "edcaac40_a38ceda0",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae10841_bbb4fa0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-07-25T07:45:52Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "e7fb73a6_2b27209b",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ead409b_3add8d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-07-25T07:45:52Z",
+      "side": 1,
+      "message": "Updated the 37777 CI patch.",
+      "parentUuid": "14d263ac_5c87095a",
+      "revId": "703654a8e53fa13ab7ccbe8fb800f9de45a629d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
