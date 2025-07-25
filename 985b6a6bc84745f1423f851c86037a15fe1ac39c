@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbf6ce8_ab544804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-25T10:02:40Z",
+      "side": 1,
+      "message": "most interesting configs pass: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6266/\n\nThat\u0027s the errata runs as well as TC4 which were the problematic ones for these",
+      "revId": "985b6a6bc84745f1423f851c86037a15fe1ac39c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
