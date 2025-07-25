@@ -39,6 +39,30 @@
       },
       "revId": "5ec5fa9f48f31958321dd4cf95d5faaade523fe1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60448046_be1f70d6",
+        "filename": "services/arm_arch_svc/arm_arch_svc_setup.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-25T19:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9077c053_5c716651",
+      "range": {
+        "startLine": 144,
+        "startChar": 33,
+        "endLine": 144,
+        "endChar": 35
+      },
+      "revId": "5ec5fa9f48f31958321dd4cf95d5faaade523fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
