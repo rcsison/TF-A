@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bb24ef_81d1bf2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-07-25T17:20:46Z",
+      "side": 1,
+      "message": "Based on -\nhttps://ci.trustedfirmware.org/job/tf-a-lts2.12-gerrit-tforg-l2/9/\nhttps://ci.trustedfirmware.org/job/tf-a-static-checks/783/\n\nBypassing Juno timeouts as they are known lava timeout issue.",
+      "revId": "4aa3e4c6c3ac512833fbe14f78d11a491051866c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
