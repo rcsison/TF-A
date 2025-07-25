@@ -53,6 +53,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6523658_8d146923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-25T16:51:04Z",
+      "side": 1,
+      "message": "can\u0027t we just have a boolean array of tainted and set tainted[core_pos]\u003dtrue, and check if that particular tainted is true at the end of check_feature rather than returning tainted? It seems more simpler that way.",
+      "revId": "937424a7f2dd85cccbf5ae92fcc578d1c2744cde",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6796eb5_89ba8a84",
