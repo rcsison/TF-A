@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc64b96_3016975d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-25T07:45:07Z",
+      "side": 1,
+      "message": "A panic :D. If a system is correctly configured, no panic will happen and noone needs to be concerned with anything. If a system is misconfigured, then something is going to go wrong sooner or later so it\u0027s better to get the panic early with a pretty error message than having Linux blow up with an undef exception half way down boot. The exact same is true on the primary core, this just does it on secondaries too.",
+      "parentUuid": "bf427f6d_38179093",
+      "revId": "937424a7f2dd85cccbf5ae92fcc578d1c2744cde",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6796eb5_89ba8a84",
