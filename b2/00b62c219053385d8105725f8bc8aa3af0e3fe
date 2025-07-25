@@ -1,0 +1,13 @@
+Allow-CI+2: Bipin Ravi <bipin.ravi@arm.com>
+Allow-CI+2: Yann Gautier <yann.gautier@st.com>
+Allow-CI+2: Govindraj Raja <govindraj.raja@arm.com>
+Verified+1: Yann Gautier <yann.gautier@st.com>
+Maintainer-Review+1: Bipin Ravi <bipin.ravi@arm.com>
+Code-Owner-Review+1: Bipin Ravi <bipin.ravi@arm.com>
+Code-Review+1: John Powell <john.powell@arm.com>
+Submitted-by: ci-bot
+Submitted-at: Fri, 25 Jul 2025 16:15:18 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40720
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/lts-v2.10
