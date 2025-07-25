@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d901bb2b_4ce1e7a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-25T16:13:25Z",
+      "side": 1,
+      "message": "The only failures are timeouts with Juno platform, which are known issues, awaiting corrections in LTS CI scripts. Manually setting Verified+1 vote.",
+      "revId": "b200b62c219053385d8105725f8bc8aa3af0e3fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
