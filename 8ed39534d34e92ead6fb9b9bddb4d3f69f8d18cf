@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bd6af4_d0f89bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-25T15:27:31Z",
+      "side": 1,
+      "message": "Tested on CI(https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6294/)",
+      "revId": "8ed39534d34e92ead6fb9b9bddb4d3f69f8d18cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
