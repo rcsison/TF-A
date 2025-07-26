@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa5dc06_edd4b69f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000811
+      },
+      "writtenOn": "2025-07-26T07:00:55Z",
+      "side": 1,
+      "message": "Propagating Verified+1 from topmost patch in the series.",
+      "revId": "ad145c56420d2a4e15c93260fdeb9d95fa39d1fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
