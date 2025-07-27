@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4020f70f_8eb4a250",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-27T07:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99a8362d_bea4e228",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "f0bcbb646129c08a7ed0f918ddfad449e2c825ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c83a1d_15123f8a",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76b6ae6_b3477200",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_pmic_lp.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-27T07:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c83a1d_15123f8a",
+      "revId": "f0bcbb646129c08a7ed0f918ddfad449e2c825ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7168d518_570241e6",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-07-23T06:27:12Z",
       "side": 1,
       "message": "This guard is not needed, as this file won\u0027t be compiled without `MTK_SPM_PMIC_LP_SUPPORT`.\n\n```\n# plat/mediatek/drivers/spm/mt8189/rules.mk\nLOCAL_SRCS-${MTK_SPM_PMIC_LP_SUPPORT} +\u003d ${LOCAL_DIR}/mt_spm_pmic_lp.c\n```",
+      "revId": "f0bcbb646129c08a7ed0f918ddfad449e2c825ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d67f71d_2de7c6bb",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_pmic_lp.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-27T07:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7168d518_570241e6",
       "revId": "f0bcbb646129c08a7ed0f918ddfad449e2c825ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
