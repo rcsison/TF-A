@@ -16,6 +16,24 @@
       "message": "Why is this removed in this patch?",
       "revId": "e71c06cce6fd57060e9c560e77d8207924f2ec65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c7c0d3_a430be9e",
+        "filename": "plat/mediatek/drivers/spm/mt8189/rules.mk",
+        "patchSetId": 34
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-27T07:47:41Z",
+      "side": 0,
+      "message": "move to common part.",
+      "parentUuid": "0782c604_3ac094dc",
+      "revId": "e71c06cce6fd57060e9c560e77d8207924f2ec65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
