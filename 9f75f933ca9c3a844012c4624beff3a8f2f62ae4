@@ -34,6 +34,24 @@
       "parentUuid": "de4adeba_94ae21b0",
       "revId": "9f75f933ca9c3a844012c4624beff3a8f2f62ae4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b452c2e_4bc69c5f",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_conservation.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-27T07:50:21Z",
+      "side": 1,
+      "message": "mt_spm_vcorefs.h add in CL38944.\nthe CLs are dependency.",
+      "parentUuid": "deee7477_d40646a3",
+      "revId": "9f75f933ca9c3a844012c4624beff3a8f2f62ae4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
