@@ -61,6 +61,14 @@ define set_crypto_support
   endif
 endef
 
+# Convenience function for setting CRYPTO_LIB per component based on CRYPTO_SUPPORT
+# $(eval $(call set_crypto_lib,CRYPTO_SUPPORT))
+define set_crypto_lib
+  ifneq ($(filter 1 2 3,$($1)),)
+    CRYPTO_LIB := $(BUILD_PLAT)/lib/libmbedtls.a
+  endif
+endef
+
 # Convenience function for adding boot loader specific build definitions
 # i.e. define for a BL, $(eval $(call make_add_bl_cppflag_macro,$(1)))
 # i.e. evaluate for a BL build definition, $(eval $(call add_bl$(1)_cppflag,$(1),$(def)))
