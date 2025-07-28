@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e13c62e_5636f25d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000096
+      },
+      "writtenOn": "2025-07-28T13:43:25Z",
+      "side": 1,
+      "message": "Minor: State that you\u0027re updating license.rst, not just TI platform documentation.",
+      "revId": "6532533e6f37960c0055ed44e92bf14d19a7a9b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
