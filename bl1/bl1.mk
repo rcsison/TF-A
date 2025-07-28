@@ -41,9 +41,8 @@ BL1_DEFAULT_LINKER_SCRIPT_SOURCE := bl1/bl1.ld.S
 # CRYPTO_SUPPORT
 $(eval $(call set_crypto_support,MEASURED_BOOT,TRUSTED_BOARD_BOOT,DRTM_SUPPORT))
 
-ifneq ($(filter 1 2 3,$(CRYPTO_SUPPORT)),)
-CRYPTO_LIB := $(BUILD_PLAT)/lib/libmbedtls.a
-endif
+# CRYPTO_LIB
+$(eval $(call set_crypto_lib,CRYPTO_SUPPORT))
 
 # BL1_CPPFLAGS
 $(eval $(call add_bl_cppflags,1, \
