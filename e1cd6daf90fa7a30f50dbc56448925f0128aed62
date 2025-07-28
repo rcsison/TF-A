@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c126968f_1db487a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-07-28T08:45:45Z",
+      "side": 1,
+      "message": "@Govindraj, can you take a look recent CI failure ?",
+      "revId": "e1cd6daf90fa7a30f50dbc56448925f0128aed62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
