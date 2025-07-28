@@ -41,6 +41,24 @@ define default_ones
 	$(foreach var,$1,$(eval $(call default_one,$(var))))
 endef
 
+# Convenience function for setting CRYPTO_SUPPORT per component based on build flags
+# $(eval $(call set_crypto_support,NEED_AUTH,NEED_HASH))
+# 3 - NEED_AUTH and NEED_HASH - Authentication verification and hash calculation
+# 2 - NEED_HASH - Hash calculation only (MB, DRTM)
+# 1 - NEED_AUTH - Authentication verification only (TBB)
+# 0 - Default
+define set_crypto_support
+  ifeq ($($1)-$($2),1-1)
+    CRYPTO_SUPPORT := 3
+  else ifeq ($($2),1)
+    CRYPTO_SUPPORT := 2
+  else ifeq ($($1),1)
+    CRYPTO_SUPPORT := 1
+  else
+    CRYPTO_SUPPORT := 0
+  endif
+endef
+
 # Convenience function for adding boot loader specific build definitions
 # i.e. define for a BL, $(eval $(call add_bl_cppflag_macro,$(1)))
 # i.e. evaluate for a BL build definition, $(eval $(call add_bl$(1)_cppflag,$(1),$(def)))

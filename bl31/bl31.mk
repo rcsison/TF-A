@@ -198,13 +198,14 @@ else ifneq ($(filter llvm-lld gnu-ld,$($(ARCH)-ld-id)),)
         BL31_LDFLAGS	+=	--sort-section=alignment
 endif
 
-ifneq ($(filter 1,$(DRTM_SUPPORT) $(MEASURED_BOOT)),)
-# Support hash calculation only
-	CRYPTO_SUPPORT := 2
-else ifeq (${PLATFORM_TEST},rse-rotpk)
+# CRYPTO_SUPPORT
+NEED_AUTH := 0
+NEED_HASH := $(if $(filter 1,$(MEASURED_BOOT) $(DRTM_SUPPORT)),1,)
+$(eval $(call set_crypto_support,NEED_AUTH,NEED_HASH))
+
+# Special case for RSE platform testing
+ifeq (${PLATFORM_TEST},rse-rotpk)
 	CRYPTO_SUPPORT := 1
-else
-	CRYPTO_SUPPORT := 0
 endif
 
 ifneq ($(filter 1 2 3,$(CRYPTO_SUPPORT)),)
