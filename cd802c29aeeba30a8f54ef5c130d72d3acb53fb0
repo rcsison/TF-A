@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae8990b_727090c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-29T15:48:00Z",
+      "side": 1,
+      "message": "Unrelated static-checks failure. CI passed here(https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6302/)",
+      "revId": "cd802c29aeeba30a8f54ef5c130d72d3acb53fb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
