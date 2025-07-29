@@ -22,6 +22,30 @@
       },
       "revId": "c885ad78208fd569be3cbfc0210364d6c029a957",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fc6aff_c6a5bc28",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-07-29T13:43:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6227dce1_6011bb9d",
+      "range": {
+        "startLine": 158,
+        "startChar": 10,
+        "endLine": 158,
+        "endChar": 26
+      },
+      "revId": "c885ad78208fd569be3cbfc0210364d6c029a957",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
