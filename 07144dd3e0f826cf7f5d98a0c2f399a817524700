@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357ae5c4_86522bbf",
+        "filename": "plat/intel/soc/agilex5/include/agilex5_power_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-07-29T19:19:58Z",
+      "side": 1,
+      "message": "2025?",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "07144dd3e0f826cf7f5d98a0c2f399a817524700",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
