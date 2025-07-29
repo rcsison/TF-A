@@ -33,6 +33,42 @@
       "message": "should be not executable.",
       "revId": "2ba79fc6d8cb8a3e707a93d6357c180186321634",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "406debbe_c1df7bbf",
+        "filename": "plat/mediatek/drivers/ptp3/ptp3_plat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001500
+      },
+      "writtenOn": "2025-07-29T03:44:06Z",
+      "side": 1,
+      "message": "done in https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41278",
+      "parentUuid": "a8910017_29759edf",
+      "revId": "2ba79fc6d8cb8a3e707a93d6357c180186321634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e15613_670a7dbe",
+        "filename": "plat/mediatek/drivers/ptp3/ptp3_plat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001500
+      },
+      "writtenOn": "2025-07-29T03:44:06Z",
+      "side": 1,
+      "message": "done in https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41278",
+      "parentUuid": "453ebc1f_6a569cd9",
+      "revId": "2ba79fc6d8cb8a3e707a93d6357c180186321634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
