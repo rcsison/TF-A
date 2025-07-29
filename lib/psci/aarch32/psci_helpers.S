@@ -94,5 +94,7 @@ func psci_do_pwrup_cache_maintenance
 	stcopr	r0, SCTLR
 	isb
 
+	bl init_cpu_ops
+
 	pop	{r12, pc}
 endfunc psci_do_pwrup_cache_maintenance
