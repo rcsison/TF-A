@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d4de82_25faf7b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001634
+      },
+      "writtenOn": "2025-07-29T05:24:46Z",
+      "side": 1,
+      "message": "feat(mt8189): add support for PTP3\n\nUse common PTP3 driver to protect CPU from excessive voltage drop in CPU heavy loading.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "31fc7359917854b91339e0379177b599be7704e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
