@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a9b278a_487496de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2025-07-29T09:13:55Z",
+      "side": 1,
+      "message": "Hi, Do you mean use \"Add\" instead of \"add\"?",
+      "parentUuid": "891b91e6_cc025ac4",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "a88334bd1bc776d17ab847250ae40afccf315a14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "917ded1a_2e7afe82",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
