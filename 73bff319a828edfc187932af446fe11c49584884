@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a053e4_859cb26b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001634
+      },
+      "writtenOn": "2025-07-29T05:19:38Z",
+      "side": 1,
+      "message": "refactor(mediatek): Move ptp3_plat.h to common code\n\nTo improve code reusability, move the common code from `mt8188/ptp3_plat.h` and `mt8195/ptp3_plat.h` into `ptp3_common.h`. Place the platform-specific code in `ptp3_plat_v1.h` for mt8195 and `ptp3_plat_v2.h` for mt8188.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "73bff319a828edfc187932af446fe11c49584884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
