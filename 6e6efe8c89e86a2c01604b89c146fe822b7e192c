@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11313f8_2dea26aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-07-29T06:52:12Z",
+      "side": 1,
+      "message": "14:24:34 Failed to find merge base, fetching entire change history. \n\nWe are facing this issue for some of the new upstream. \nCould you please help how to solve it?",
+      "revId": "6e6efe8c89e86a2c01604b89c146fe822b7e192c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
