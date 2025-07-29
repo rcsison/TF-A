@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8910017_29759edf",
+        "filename": "plat/mediatek/drivers/ptp3/ptp3_plat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001634
+      },
+      "writtenOn": "2025-07-29T01:13:46Z",
+      "side": 1,
+      "message": "I noticed that mt8195 also has a similar `ptp3_plat.h`. Maybe we can move the shared code to `ptp3_plat_common.h`, and put platform-specific code to `ptp3_plat_v{1/2}.h`. We can also keep `plat/mediatek/drivers/ptp3/{soc}/ptp3_plat.h` to include both `ptp3_plat_common.h` and appropriate `ptp3_plat_v{1/2}.h`.",
+      "revId": "2ba79fc6d8cb8a3e707a93d6357c180186321634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453ebc1f_6a569cd9",
+        "filename": "plat/mediatek/drivers/ptp3/ptp3_plat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001634
+      },
+      "writtenOn": "2025-07-29T01:13:46Z",
+      "side": 1,
+      "message": "should be not executable.",
+      "revId": "2ba79fc6d8cb8a3e707a93d6357c180186321634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
