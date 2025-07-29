@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc6b43e0_e4837ea2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-29T09:52:36Z",
+      "side": 1,
+      "message": "Where do you find the the info that i.MX8M can support memory alias access to the DRAM address space? The access to the DRAM space looks like this: bus master(cpu, DMA) --\u003e NIC --\u003e TZ380 --\u003e DDRC --\u003e DRAM chip. The TZ380 is the keeper before the DDR controller AXI port.",
+      "parentUuid": "92c9339f_7426bc53",
+      "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80207da7_ed1f7f75",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "And this is already the case by commit 0324081af010 and 1156c76361c1. Of course the TF-A could intervene but why? At the moment the TF-A is not doing anything with the memory.",
       "parentUuid": "80207da7_ed1f7f75",
+      "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7de192_bb2a5a51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-07-29T09:52:36Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "09ca219c_e99f9586",
       "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
