@@ -16,6 +16,23 @@
       "message": "rebase",
       "revId": "fa2807d31d81f8cb0b4e2e52f01e156955ed43e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad2bd7e_a95e3e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-29T09:30:31Z",
+      "side": 1,
+      "message": "CI run https://ci.trustedfirmware.org/job/tf-a-ci-gateway/6620/",
+      "revId": "fa2807d31d81f8cb0b4e2e52f01e156955ed43e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
