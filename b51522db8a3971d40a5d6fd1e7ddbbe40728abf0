@@ -22,6 +22,30 @@
       },
       "revId": "b51522db8a3971d40a5d6fd1e7ddbbe40728abf0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3996082_42279b2b",
+        "filename": "plat/mediatek/mt8189/include/platform_def.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-29T07:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19cbe0ec_1bdc6f4a",
+      "range": {
+        "startLine": 51,
+        "startChar": 19,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "b51522db8a3971d40a5d6fd1e7ddbbe40728abf0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
