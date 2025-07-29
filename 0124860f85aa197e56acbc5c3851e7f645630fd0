@@ -22,6 +22,30 @@
       },
       "revId": "0124860f85aa197e56acbc5c3851e7f645630fd0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2102592_5cdc120d",
+        "filename": "plat/mediatek/drivers/spm/rules.mk",
+        "patchSetId": 29
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-29T11:48:50Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d029cc00_848f946a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "0124860f85aa197e56acbc5c3851e7f645630fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
