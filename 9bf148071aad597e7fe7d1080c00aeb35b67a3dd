@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92c9339f_7426bc53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000874
+      },
+      "writtenOn": "2025-07-29T09:21:35Z",
+      "side": 1,
+      "message": "Imagine a system with 1G of RAM available at 0x40000000. This memory is also accessible at 0xC0000000 or at 0x140000000 via memory aliases. The TZASC is not memory alias aware. So if a secure-region 2 was added at 0x40000000+0xa00000, the memory is secure for 0x40000000+0xa00000 but not for 0x140000000+0xa00000.\n\nSo an attacker could readout the secure memory via the aliases because the TF-A reconfigured the very important region0 to secure+non-secure access.",
+      "parentUuid": "c7120c67_33091d15",
+      "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80207da7_ed1f7f75",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-29T08:11:37Z",
       "side": 1,
       "message": "If so, the TEE must take the ownership to configure the DRAM space both for S \u0026 NS clearly?",
+      "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ca219c_e99f9586",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000874
+      },
+      "writtenOn": "2025-07-29T09:21:35Z",
+      "side": 1,
+      "message": "And this is already the case by commit 0324081af010 and 1156c76361c1. Of course the TF-A could intervene but why? At the moment the TF-A is not doing anything with the memory.",
+      "parentUuid": "80207da7_ed1f7f75",
       "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
