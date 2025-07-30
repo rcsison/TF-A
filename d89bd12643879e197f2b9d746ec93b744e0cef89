@@ -16,6 +16,57 @@
       "message": "adding reviewers",
       "revId": "d89bd12643879e197f2b9d746ec93b744e0cef89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bcccdf9_ea42db77",
+        "filename": "drivers/ti/ipc/mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-07-30T15:47:09Z",
+      "side": 1,
+      "message": "This only checks if the message starts after the last slot boundary, but you should also check that the message starts on a boundary in the first place.",
+      "revId": "d89bd12643879e197f2b9d746ec93b744e0cef89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8407a2d_489c3006",
+        "filename": "drivers/ti/ipc/mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-07-30T15:47:09Z",
+      "side": 1,
+      "message": "This could be a compile time check (I think it will turn into one, but not sure), maybe do this using #if and #error() and put it after the two #definitions.",
+      "revId": "d89bd12643879e197f2b9d746ec93b744e0cef89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ebbfa6_d982c7d9",
+        "filename": "drivers/ti/ipc/mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-07-30T15:47:09Z",
+      "side": 1,
+      "message": "So MAILBOX_MAX_MESSAGE_SIZE is 56, and MAILBOX_RX_SLOT_SZ is 64, so this line is:\n\nassert(56 \u003e 64);\n\nHow does this not always fail?",
+      "revId": "d89bd12643879e197f2b9d746ec93b744e0cef89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
