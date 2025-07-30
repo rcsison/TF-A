@@ -46,6 +46,30 @@
       },
       "revId": "5fb3e2b7dbd009afd7ef12ff87855fe8b6373504",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9deb690_d7d8db80",
+        "filename": "lib/cpus/aarch64/cortex_x2.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-30T21:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c138e5_2d06773f",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "5fb3e2b7dbd009afd7ef12ff87855fe8b6373504",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
