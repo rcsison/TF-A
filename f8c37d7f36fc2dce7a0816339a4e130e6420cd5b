@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48c89f7_608c965b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-30T16:07:52Z",
+      "side": 1,
+      "message": "Couldn\u0027t this patch and the next one be merged with the preceding one, as they all do the same kind of changes in the same lib?",
+      "revId": "f8c37d7f36fc2dce7a0816339a4e130e6420cd5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
