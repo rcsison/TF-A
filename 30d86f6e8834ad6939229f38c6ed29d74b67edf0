@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e351b16_ea88491b",
+        "filename": "lib/cpus/aarch64/cortex_x4.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-30T07:59:23Z",
+      "side": 1,
+      "message": "nit needed, we have one at the end of the reset function",
+      "revId": "30d86f6e8834ad6939229f38c6ed29d74b67edf0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
