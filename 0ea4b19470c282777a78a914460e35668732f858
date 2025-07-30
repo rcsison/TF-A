@@ -37,6 +37,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "177c3abb_9dd4a3c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-30T16:34:16Z",
+      "side": 1,
+      "message": "Hi Andre, I don\u0027t know if this patch is still required. I\u0027ve made a minor comment, and it would be better IMHO to split the patch in 2. One for fdt_fixup.* files, one for Allwinner changes",
+      "revId": "0ea4b19470c282777a78a914460e35668732f858",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2971da_e7dfdec4",
+        "filename": "common/fdt_fixup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-30T16:34:16Z",
+      "side": 1,
+      "message": "I\u0027d call this function fdt_set_serial_number, to avoid confusion with serial port or console.",
+      "range": {
+        "startLine": 656,
+        "startChar": 4,
+        "endLine": 656,
+        "endChar": 18
+      },
+      "revId": "0ea4b19470c282777a78a914460e35668732f858",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7ce6a0_56582832",
         "filename": "common/fdt_fixup.c",
         "patchSetId": 3
