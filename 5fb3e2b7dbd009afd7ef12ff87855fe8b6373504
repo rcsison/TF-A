@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf14503_8a27e63f",
+        "filename": "lib/cpus/aarch64/cortex_x2.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-07-30T20:27:29Z",
+      "side": 1,
+      "message": "Do we need this? What do we use this for?",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "5fb3e2b7dbd009afd7ef12ff87855fe8b6373504",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
