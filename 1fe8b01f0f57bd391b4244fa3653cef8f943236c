@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd613890_723b1ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-30T13:20:42Z",
+      "side": 1,
+      "message": "@Chris, could you rebase the patch? It seems there is a merge conflict",
+      "revId": "1fe8b01f0f57bd391b4244fa3653cef8f943236c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
