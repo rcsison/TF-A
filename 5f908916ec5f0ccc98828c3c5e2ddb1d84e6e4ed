@@ -16,6 +16,24 @@
       "message": "@Madhukar, could you check if this series can be merged? Although this patch has all the required votes, it is not marked as submittable",
       "revId": "5f908916ec5f0ccc98828c3c5e2ddb1d84e6e4ed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8725b09_7a9e86b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-30T13:29:41Z",
+      "side": 1,
+      "message": "My bad, this was my vote that was outdated :)",
+      "parentUuid": "7e5bcc9f_2d300828",
+      "revId": "5f908916ec5f0ccc98828c3c5e2ddb1d84e6e4ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
