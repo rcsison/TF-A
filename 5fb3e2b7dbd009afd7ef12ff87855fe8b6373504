@@ -22,6 +22,30 @@
       },
       "revId": "5fb3e2b7dbd009afd7ef12ff87855fe8b6373504",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c138e5_2d06773f",
+        "filename": "lib/cpus/aarch64/cortex_x2.S",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-07-30T20:50:56Z",
+      "side": 1,
+      "message": "Leftover from rebasing on Boyans patch. Will remove.",
+      "parentUuid": "0cf14503_8a27e63f",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "5fb3e2b7dbd009afd7ef12ff87855fe8b6373504",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
