@@ -16,6 +16,24 @@
       "message": "Missing `.` at the end",
       "revId": "af57f78f8ec61306409512aae01fc8b30143cc48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760e790c_7369dab3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001659
+      },
+      "writtenOn": "2025-07-30T09:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c03112_cb1b7594",
+      "revId": "af57f78f8ec61306409512aae01fc8b30143cc48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
