@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fadb18a_0d08ca62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000966
+      },
+      "writtenOn": "2025-07-30T11:20:38Z",
+      "side": 1,
+      "message": "Does the commit message headline allow another prefix as per guidelines, am wondering that calling out this change is for k3low devices would be good in the headline itself if possible.\n\n`feat(ti): k3low: build generic timer.`",
+      "revId": "696c4600dd2ee51b1206a4f226b61c040ad9e895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
