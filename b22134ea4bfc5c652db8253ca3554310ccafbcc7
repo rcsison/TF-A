@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde69ee5_58592f6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-30T14:02:36Z",
+      "side": 1,
+      "message": "This scope does not exist. Could you add it in changlog.yaml file, between Allwinner and AMLogic platforms?\n```\n      - title: Altera\n        scope: altera\n```\nMaybe in a dedicated patch.",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "b22134ea4bfc5c652db8253ca3554310ccafbcc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
