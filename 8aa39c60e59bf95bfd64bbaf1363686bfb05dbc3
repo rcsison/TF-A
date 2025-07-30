@@ -16,6 +16,24 @@
       "message": "Keep one blank line below",
       "revId": "8aa39c60e59bf95bfd64bbaf1363686bfb05dbc3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8b8537_3cb47fe0",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_hwreq.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-30T10:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "860ddd10_5961c67d",
+      "revId": "8aa39c60e59bf95bfd64bbaf1363686bfb05dbc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
