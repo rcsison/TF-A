@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b50e08_09dc8d67",
+        "filename": "services/std_svc/spm/el3_spmc/spmc_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-07-30T12:10:24Z",
+      "side": 1,
+      "message": "nitpick: the line needs to break.\nCould you add a new line before the sizeof argument?\n\nBesides this change needs rebasing as it is hinting on a merge conflict.",
+      "range": {
+        "startLine": 2007,
+        "startChar": 77,
+        "endLine": 2007,
+        "endChar": 86
+      },
+      "revId": "d17aa32ca97a62fae751def61e37101dfe6825db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
