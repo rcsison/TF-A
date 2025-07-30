@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf5d4fe_f0ac46c6",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-07-30T13:14:17Z",
+      "side": 1,
+      "message": "Should we call it k3 low specific here?",
+      "revId": "46bdbcc2105a1ba6bb013945b7081cffe5d847fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd226a2_feea898e",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-07-30T13:14:17Z",
+      "side": 1,
+      "message": "this includes only one buffer also i think the wrong macro is used for the size\nshould this be `MAILBOX_RX_SLOT_SZ * MAILBOX_RX_NUM_SLOTS`",
+      "revId": "46bdbcc2105a1ba6bb013945b7081cffe5d847fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
