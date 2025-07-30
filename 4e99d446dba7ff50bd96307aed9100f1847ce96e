@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07964d5e_5ef5d9d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-07-30T13:22:59Z",
+      "side": 1,
+      "message": "Hi @Casey, could you check and resolve the comments from Stephan?",
+      "revId": "4e99d446dba7ff50bd96307aed9100f1847ce96e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
