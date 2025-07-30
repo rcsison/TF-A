@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9c9686_1efa342f",
+        "filename": "drivers/ti/ti_sci/ti_sci_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-07-30T13:01:08Z",
+      "side": 1,
+      "message": "I think we should be using `tisci_msg_boot_notification_req` not the resp",
+      "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
