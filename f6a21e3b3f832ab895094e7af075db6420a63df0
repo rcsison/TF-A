@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d736f232_563269b2",
+        "filename": "drivers/ti/ti_sci/ti_sci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-07-30T15:54:40Z",
+      "side": 1,
+      "message": "We are not notifying the system boot host, this is worded oddly, maybe \"Receive boot notification from system-firmware that it is ready to begin...\"",
+      "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c9c9686_1efa342f",
         "filename": "drivers/ti/ti_sci/ti_sci_protocol.h",
         "patchSetId": 1
@@ -14,6 +31,24 @@
       "writtenOn": "2025-07-30T13:01:08Z",
       "side": 1,
       "message": "I think we should be using `tisci_msg_boot_notification_req` not the resp",
+      "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3102d2_55b82bca",
+        "filename": "drivers/ti/ti_sci/ti_sci_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-07-30T15:54:40Z",
+      "side": 1,
+      "message": "No I think _resp is correct, we are not requesting (sending) a boot notification, only receiving the response.",
+      "parentUuid": "2c9c9686_1efa342f",
       "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
