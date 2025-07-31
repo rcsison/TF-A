@@ -34,6 +34,24 @@
       "parentUuid": "14bd67d8_82fc7a26",
       "revId": "edc4f5209f7a57f8b676a86405ffb0ccec2973b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe7958c_d7cf3cbf",
+        "filename": "fdts/fvp-base-gicv5.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-31T08:59:12Z",
+      "side": 1,
+      "message": "ah, I hadn\u0027t realised you meant this: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41130\n\nI\u0027ve rebased on top of it",
+      "parentUuid": "c049d2be_c41ce926",
+      "revId": "edc4f5209f7a57f8b676a86405ffb0ccec2973b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
