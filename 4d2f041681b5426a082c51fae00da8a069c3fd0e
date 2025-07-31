@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a8c32f_c24993f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001500
+      },
+      "writtenOn": "2025-07-31T01:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e11cdc68_ebc6ec92",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 101
+      },
+      "revId": "4d2f041681b5426a082c51fae00da8a069c3fd0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77ab7b5e_cf26c4ba",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-30T13:54:40Z",
       "side": 1,
       "message": "https://ci.trustedfirmware.org/job/tf-a-builder/306382//artifact/artefacts/build.log\n```\nmake PLAT\u003dmt8195 BUILD_PLAT\u003d/home/buildslave/agent/workspace/tf-a-builder/workspace/artefacts/debug/build/tfa/mt8195/debug CPPFLAGS\u003d\"-DVERSION\u003d\u0027\\\"v2.13.0(debug):7a3df59\\\"\u0027\" OPENSSL_DIR\u003d/usr DEBUG\u003d1 --no-print-directory -C tools/fiptool all\n...\ncc1: error: plat/mediatek/mt8195/drivers/ptp3/: No such file or directory [-Werror\u003dmissing-include-dirs]\ncc1: all warnings being treated as errors\nmake: *** [Makefile:964: /home/buildslave/agent/workspace/tf-a-builder/workspace/artefacts/debug/build/tfa/mt8195/debug/libc/abort.o] Error 1\n```",
+      "revId": "4d2f041681b5426a082c51fae00da8a069c3fd0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e24211c_26acd2e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001500
+      },
+      "writtenOn": "2025-07-31T01:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ab7b5e_cf26c4ba",
       "revId": "4d2f041681b5426a082c51fae00da8a069c3fd0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
