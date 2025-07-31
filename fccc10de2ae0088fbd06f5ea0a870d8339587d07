@@ -98,6 +98,24 @@
       "message": "Please fix the errors in\n\nhttps://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/203/",
       "revId": "fccc10de2ae0088fbd06f5ea0a870d8339587d07",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb2fa10_9116520f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-07-31T02:32:04Z",
+      "side": 1,
+      "message": "fix build error",
+      "parentUuid": "ea3dfb37_c8dff16c",
+      "revId": "fccc10de2ae0088fbd06f5ea0a870d8339587d07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
