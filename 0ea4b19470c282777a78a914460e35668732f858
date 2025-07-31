@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbd7ab1_a865d999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-07-31T16:04:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "177c3abb_9dd4a3c9",
+      "revId": "0ea4b19470c282777a78a914460e35668732f858",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e2971da_e7dfdec4",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-07-30T16:34:16Z",
       "side": 1,
       "message": "I\u0027d call this function fdt_set_serial_number, to avoid confusion with serial port or console.",
+      "range": {
+        "startLine": 656,
+        "startChar": 4,
+        "endLine": 656,
+        "endChar": 18
+      },
+      "revId": "0ea4b19470c282777a78a914460e35668732f858",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c632cdd_1c3e4e36",
+        "filename": "common/fdt_fixup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-07-31T16:04:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e2971da_e7dfdec4",
       "range": {
         "startLine": 656,
         "startChar": 4,
