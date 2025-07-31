@@ -16,6 +16,24 @@
       "message": "@Chris, could you rebase the patch? It seems there is a merge conflict",
       "revId": "1fe8b01f0f57bd391b4244fa3653cef8f943236c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7907ab_c04074a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-07-31T09:47:51Z",
+      "side": 1,
+      "message": "No merge conflict; it just seems Gerrit was having a bad day.",
+      "parentUuid": "cd613890_723b1ba9",
+      "revId": "1fe8b01f0f57bd391b4244fa3653cef8f943236c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
