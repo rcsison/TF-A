@@ -16,6 +16,24 @@
       "message": "These functions in Juno are same as fvp implementation, can we not have a common implementation ? \nAlso, there are some differences on TRANSFER_LIST macro usage.",
       "revId": "c97fc9142a58841ffb5827ddb5a3eb30a04c2463",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53c0ac2_21eb8817",
+        "filename": "plat/arm/board/juno/juno_bl1_measured_boot.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-07-31T12:46:32Z",
+      "side": 1,
+      "message": "Currently, Juno\u0027s measurement is supported simply with TRANSFER_LIST used only.\nIf Juno will support TBB and measuremnt boot without TRANSFER_LIST,\nI think we can merged the codes related measurement at that time with FVP one.\n\nBut currently, this patch purpose is to support measurement boot with\n  - TRANSFER_LIST for End to End measure with edk2\n  - without TBB (even not check the feasiblity).\n  \nTherefore, I think we can do common implementation later when Juno supports this feature like FVP not now.\n\nI\u0027ll remain as it is.\n\nThanks.",
+      "parentUuid": "7b18eb2a_35a6966d",
+      "revId": "c97fc9142a58841ffb5827ddb5a3eb30a04c2463",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
