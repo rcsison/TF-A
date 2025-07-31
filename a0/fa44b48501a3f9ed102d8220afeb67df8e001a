@@ -1,0 +1,10 @@
+Maintainer-Review+1: Manish Pandey <manish.pandey2@arm.com>
+Allow-CI+2: Sona Rebecca Mathew <SonaRebecca.Mathew@arm.com>
+Verified+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Code-Owner-Review+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Submitted-by: Manish Pandey <manish.pandey2@arm.com>
+Submitted-at: Thu, 31 Jul 2025 13:46:58 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41383
+Comments-Total: 1
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
