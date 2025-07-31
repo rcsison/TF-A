@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "781fa9cf_a0773285",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-07-31T16:06:45Z",
+      "side": 1,
+      "message": "Does not the region sizes needs to be of PAGE_SIZE? i.e 4K?",
+      "revId": "46bdbcc2105a1ba6bb013945b7081cffe5d847fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbd226a2_feea898e",
         "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
         "patchSetId": 1
