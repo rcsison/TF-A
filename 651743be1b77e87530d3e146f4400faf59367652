@@ -118,6 +118,30 @@
       },
       "revId": "651743be1b77e87530d3e146f4400faf59367652",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38af389_f123ec83",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-07-31T11:36:56Z",
+      "side": 1,
+      "message": "This is the snippet where I can repro the compilation issue. The issue shows even without the round_up() macro.\n```\n\t\tmmap_add_region(per_cpu_remote_section_base[i],\n\t\t\tper_cpu_remote_section_base[i],\n\t\t\tround_up(PER_CPU_SIZE, PAGE_SIZE),\n\t\t\tattr);\n```",
+      "parentUuid": "69e6bd22_03b754df",
+      "range": {
+        "startLine": 234,
+        "startChar": 27,
+        "endLine": 234,
+        "endChar": 50
+      },
+      "revId": "651743be1b77e87530d3e146f4400faf59367652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
