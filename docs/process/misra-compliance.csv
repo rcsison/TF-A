@@ -100,7 +100,7 @@ Seq,Dir / Rule,Number,Source,Category,Checker Enabled,Enforced,Comments
 99,R,15.2,MISRA C 2012,Required,Yes,Yes,
 100,R,15.3,MISRA C 2012,Required,Yes,Yes,
 101,R,15.4,MISRA C 2012,Advisory,Yes,Yes,
-102,R,15.5,MISRA C 2012,Advisory,No,No,This has no real value. It may make code less understandable than before.
+102,R,15.5,MISRA C 2012,Advisory,Yes,Yes,This has no real value. It may make code less understandable than before.
 103,R,15.6,MISRA C 2012,Required,No,No,This directly contradicts the Linux style guidelines and would require many changes. We would have to remove that rule from checkpatch.
 104,R,15.7,MISRA C 2012,Required,Yes,Yes,
 105,R,16.1,MISRA C 2012,Required,No,No,Cannot comply with this unless we comply with 16.3
