@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edcd8ed0_241a571e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-07-31T12:59:32Z",
+      "side": 1,
+      "message": "static checks are regularly failing, not related. Only other failure is the gicv5 job introduces in the topic, but that\u0027s still WIP.",
+      "revId": "91921f413a24923d83d25744f177d3381181596f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
