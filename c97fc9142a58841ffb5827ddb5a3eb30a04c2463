@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b18eb2a_35a6966d",
+        "filename": "plat/arm/board/juno/juno_bl1_measured_boot.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-07-31T12:01:07Z",
+      "side": 1,
+      "message": "These functions in Juno are same as fvp implementation, can we not have a common implementation ? \nAlso, there are some differences on TRANSFER_LIST macro usage.",
+      "revId": "c97fc9142a58841ffb5827ddb5a3eb30a04c2463",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
