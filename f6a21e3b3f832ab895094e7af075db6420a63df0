@@ -51,6 +51,23 @@
       "parentUuid": "2c9c9686_1efa342f",
       "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457485b5_21f6b21c",
+        "filename": "drivers/ti/ti_sci/ti_sci_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-07-31T16:28:14Z",
+      "side": 1,
+      "message": "Is this notification in response to a request message? It seems like an unsolicited notification message. So, IMO \u0027tisci_msg_boot_notification_msg\u0027 appropriate?",
+      "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
