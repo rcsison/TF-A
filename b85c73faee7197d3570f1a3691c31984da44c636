@@ -16,6 +16,24 @@
       "message": "DFVS is typo",
       "revId": "b85c73faee7197d3570f1a3691c31984da44c636",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c64c369_b76f889b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 31
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-08-01T11:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2471ac7b_f11e917b",
+      "revId": "b85c73faee7197d3570f1a3691c31984da44c636",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
