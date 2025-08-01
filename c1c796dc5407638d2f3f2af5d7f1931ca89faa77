@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd0802a_9748b124",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8423bc5_90cf6005",
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2c5f0c4_8b6ad4cf",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf77664_79229598",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2c5f0c4_8b6ad4cf",
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dad4a06_9f0a3354",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-25T15:18:14Z",
       "side": 1,
       "message": "also add the x2 activation return back to EL3.",
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f559809_62a62611",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dad4a06_9f0a3354",
       "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -75,6 +129,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e769c29_1843637a",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ceac753_73f38e32",
+      "range": {
+        "startLine": 990,
+        "startChar": 48,
+        "endLine": 990,
+        "endChar": 58
+      },
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a9fc30_9c9a58f5",
@@ -88,6 +166,24 @@
       "writtenOn": "2025-07-25T15:18:14Z",
       "side": 1,
       "message": "the 2nd one API is not a platform API and I suspect this is not required.",
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da789e62_1f7c4b70",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75a9fc30_9c9a58f5",
       "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -109,6 +205,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d888fa10_a96414df",
+        "filename": "plat/qemu/common/qemu_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8903d987_df2e51e4",
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954e2c6c_069d5489",
@@ -126,6 +240,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e70993_ec3f28ac",
+        "filename": "plat/qemu/qemu_sbsa/include/platform_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "954e2c6c_069d5489",
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0f9a592_5df6c78e",
@@ -139,6 +271,30 @@
       "writtenOn": "2025-07-25T15:18:14Z",
       "side": 1,
       "message": "nit: have a helper macro to retrieve the flag bit.",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 67
+      },
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2745e236_dd6aeb3a",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0f9a592_5df6c78e",
       "range": {
         "startLine": 21,
         "startChar": 18,
@@ -172,6 +328,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb675fc0_fa5fb91f",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a6c440c_7f3294f4",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 71
+      },
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12b1dfdb_29d917f3",
@@ -195,6 +375,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b1adfe_335d3ce6",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b1dfdb_29d917f3",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcf2575a_1014fde9",
@@ -208,6 +412,24 @@
       "writtenOn": "2025-07-25T15:18:14Z",
       "side": 1,
       "message": "As mentioned previously, this can be in plat/arm/common layer.",
+      "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fe1211_bd40dc61",
+        "filename": "services/std_svc/rmmd/rmmd_mem_carveout.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-01T16:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf2575a_1014fde9",
       "revId": "c1c796dc5407638d2f3f2af5d7f1931ca89faa77",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
