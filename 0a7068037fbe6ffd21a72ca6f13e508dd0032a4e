@@ -16,6 +16,24 @@
       "message": "We should add the following\n\n```__PER_CPU_END__ \u003d .;\t\t\t\t\t\t\\```",
       "revId": "0a7068037fbe6ffd21a72ca6f13e508dd0032a4e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7698f1_39d03d04",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2025-08-01T03:23:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "447239d6_9bd00677",
+      "revId": "0a7068037fbe6ffd21a72ca6f13e508dd0032a4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
