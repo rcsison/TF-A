@@ -116,6 +116,24 @@
       "parentUuid": "381402d6_aa6b288d",
       "revId": "cc56c2bd6561026d00ea5caf0eadf8cb7ef46b8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b36c98f_b940ba44",
+        "filename": "lib/per_cpu/per_cpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-08-01T13:40:38Z",
+      "side": 1,
+      "message": "Yes, still see a build error. The definition for read_tpidr_el3() is not found. I am using v2.12 as the baseline for these changes.",
+      "parentUuid": "ccb1d575_c19da9e3",
+      "revId": "cc56c2bd6561026d00ea5caf0eadf8cb7ef46b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
