@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba4dfe9_7cb7aebc",
+        "filename": "plat/mediatek/drivers/spm/rules.mk",
+        "patchSetId": 32
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-01T02:30:24Z",
+      "side": 0,
+      "message": "Why are these removed? I know these are duplicates, but I\u0027d rather keeping them here in this patch.\n\nPlease upload a separate patch to remove the duplicate.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "ac951ae8f612108e1fe741f55015113a9ae241cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
