@@ -33,6 +33,24 @@
       "message": "Rebase the patch to integration branch ToT.",
       "revId": "7dc358d469d69e335e5fc67f168ae0f5b4f8b31a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf40422f_aec55f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2025-08-01T06:46:11Z",
+      "side": 1,
+      "message": "Hi Yidi,\nI am confused about this note. Dou you mean chromeos ToT sync this latest patchset? Or rebase this patch to another specific branch?\nI just click the \"rebase\" button and rebase the patch, but it makes no sense to ci-bot build.",
+      "parentUuid": "48d2b19f_331f63f5",
+      "revId": "7dc358d469d69e335e5fc67f168ae0f5b4f8b31a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
