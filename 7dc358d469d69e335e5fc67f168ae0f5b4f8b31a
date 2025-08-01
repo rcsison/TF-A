@@ -16,6 +16,23 @@
       "message": "Hi, @Govindraj,this patch encounters ci-bot build(build and static checks) failure. We try but do not find out the root cause, could you help check this error?\n\nconsole output error log as follows:\n09:53:08 error: Could not read f308568b9304562a2c4df7fb935f33963348e397\n09:53:08 fatal: Failed to traverse parents of commit c8eb6b042b57a145945a80fe4949c6f678309925\n09:53:08 error: remote did not send all necessary objects\n09:53:08 fatal: Not a valid object name FETCH_HEAD\n09:53:08 Failed to find merge base, fetching entire change history\n------------------------------------------------------------------------\n09:53:59 HEAD is now at 7dc358d46 feat(mt8189): add UFS functions used by libbl31.a\n09:54:15 From https://review.trustedfirmware.org/TF-A/trusted-firmware-a\n09:54:15  * branch                  integration -\u003e FETCH_HEAD\n09:54:15 Failed to determine merge base after fetching. Exiting.\n09:54:15 Build step \u0027Execute shell\u0027 marked build as failure",
       "revId": "7dc358d469d69e335e5fc67f168ae0f5b4f8b31a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d2b19f_331f63f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-01T06:05:14Z",
+      "side": 1,
+      "message": "Rebase the patch to integration branch ToT.",
+      "revId": "7dc358d469d69e335e5fc67f168ae0f5b4f8b31a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
