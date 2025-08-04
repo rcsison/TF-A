@@ -33,6 +33,24 @@
       "message": "Coud you check the build error in CI (https://ci.trustedfirmware.org/job/tf-a-builder/285312/console).\nthe line could just be `is_inline_ecc \u003d ((resp_data \u0026 BIT(8)) !\u003d 0);`, the ` ? true : false` shouldn\u0027t be required, as `((resp_data \u0026 BIT(8)) !\u003d 0)` is already a boolean.\nThis is the same for several lines in the patch",
       "revId": "c19dec033738f4863b877dfa620d359d7adced49",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a92e55_114111f6",
+        "filename": "plat/intel/soc/agilex5/soc/agilex5_iossm_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-04T06:26:56Z",
+      "side": 1,
+      "message": "Thanks for catching this. \n\nUpdated patch with several changes related to unnecessary tenary checking.",
+      "parentUuid": "ebee7f06_300c548a",
+      "revId": "c19dec033738f4863b877dfa620d359d7adced49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
