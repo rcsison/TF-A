@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69543aa2_012fae0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-04T09:56:06Z",
+      "side": 1,
+      "message": "building plat\u003dfvp or the configuration from the CI patch produces a linker error that .text is not aligned",
+      "revId": "4066e57aaa560c6c6926f94106f43eb0a44cfd52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
