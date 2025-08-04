@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "402e532b_894115b8",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-04T16:33:17Z",
+      "side": 0,
+      "message": "Mmh, how so? Wouldn\u0027t that still be backwards-compatible?\nAn *older RMM* would ignore the new input in x1/x4. TF-A would take the garbage returned in x2, and inject it into x1/x4 the next time, where it would be still ignored.\nAn *older TF-A* would put 0s in x1/x4 (because the ep_info struct is in BSS, and because we surely want to only pass zeroed data down to a lower EL), which would make the newer RMM (always) (try to) allocate its data. The values returned by RMM in x2 would be discarded, but that just means that LFA wouldn\u0027t work, which is not a loss since this is an older TF-A anyway.\n\nSo what do I miss here?",
+      "parentUuid": "b322f329_69d6bf2f",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71cd5eef_ee3d1e12",
         "filename": "docs/components/rmm-el3-comms-spec.rst",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-04T11:33:03Z",
       "side": 0,
       "message": "Need to add a description of the activation token here",
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28aa970f_086818bf",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-04T16:33:17Z",
+      "side": 0,
+      "message": "Ah, I change that in the subsequent patch, as this also bumps the interface version, and we wanted to tie this together. I can pull this in here, if you prefer?",
+      "parentUuid": "71cd5eef_ee3d1e12",
       "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -58,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f19d072_1d1201dc",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-04T16:33:17Z",
+      "side": 0,
+      "message": "Same, done in the next patch.",
+      "parentUuid": "be4e83e3_51182b82",
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89c372c4_54c7a24b",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-08-04T11:33:03Z",
       "side": 0,
       "message": "This also needs to be updated with the activation token",
+      "range": {
+        "startLine": 151,
+        "startChar": 32,
+        "endLine": 153,
+        "endChar": 27
+      },
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74d46e9_9af3d989",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-04T16:33:17Z",
+      "side": 0,
+      "message": "Done in the next patch.",
+      "parentUuid": "89c372c4_54c7a24b",
       "range": {
         "startLine": 151,
         "startChar": 32,
