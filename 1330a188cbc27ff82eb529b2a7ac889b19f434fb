@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e2d4aa_f2ded73f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-08-04T15:15:42Z",
+      "side": 1,
+      "message": "Sorry bit tricky what was removed or modified there are 71 additions and 144 removals and gerrit isn\u0027t helping, can you summarize a bit on what changed?",
+      "revId": "1330a188cbc27ff82eb529b2a7ac889b19f434fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
