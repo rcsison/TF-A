@@ -16,6 +16,24 @@
       "message": "this will allocate space for the first node. Where is the space for subsequent nodes allocated?",
       "revId": "9f7c12030f82ed81cbd995a095fcb187ca40d9c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5157ca2e_fe9fae40",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-04T10:12:59Z",
+      "side": 1,
+      "message": "cores 1-N would be placed in the space allocated between __PER_CPU_END_UNIT_CLA__ \n\nand \n\n. \u003d . + (PER_CPU_NODE_CORE_COUNT - 1) * __PER_CPU_UNIT_SECTION_SIZE__;",
+      "parentUuid": "f33a4335_99315358",
+      "revId": "9f7c12030f82ed81cbd995a095fcb187ca40d9c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

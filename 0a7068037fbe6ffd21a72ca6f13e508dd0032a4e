@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a405a0e_8292a968",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-04T10:12:59Z",
+      "side": 1,
+      "message": "Cache thrashing is a multicore problem so ideally it should be applicable to even a dual core, single node system where the cache line keeps jumping in between the cores due to shared placement. Starting every CPU\u0027s per-cpu section on separate cache line should ensure that the lines which are going to be modified would not be snooped. So we did mean multicore here :)",
+      "parentUuid": "69eae731_0ff79cdd",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "0a7068037fbe6ffd21a72ca6f13e508dd0032a4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "447239d6_9bd00677",
         "filename": "include/common/bl_common.ld.h",
         "patchSetId": 5
