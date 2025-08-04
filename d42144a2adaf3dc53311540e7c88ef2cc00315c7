@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed35eb60_d752e6f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-04T06:40:50Z",
+      "side": 1,
+      "message": "sorry about this, I thought i propagated the whitespace...\n\nStatic checks are broken, CI is otherwise green",
+      "revId": "d42144a2adaf3dc53311540e7c88ef2cc00315c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
