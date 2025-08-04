@@ -16,6 +16,23 @@
       "message": "Verified on top patch.",
       "revId": "61ce616c980c9d4853c1e72b5e45f71ab2729245",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b4313c_881b719f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-04T15:42:48Z",
+      "side": 1,
+      "message": "L3 test run: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/7111/.",
+      "revId": "61ce616c980c9d4853c1e72b5e45f71ab2729245",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
