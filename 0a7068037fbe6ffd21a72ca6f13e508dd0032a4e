@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f923d0b3_d4915afa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-04T14:09:56Z",
+      "side": 1,
+      "message": "Ack, will reword.",
+      "parentUuid": "c2404a00_dca355b0",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "0a7068037fbe6ffd21a72ca6f13e508dd0032a4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "447239d6_9bd00677",
         "filename": "include/common/bl_common.ld.h",
         "patchSetId": 5

@@ -70,6 +70,24 @@
       "parentUuid": "4c2553eb_da8102ff",
       "revId": "9f7c12030f82ed81cbd995a095fcb187ca40d9c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f121ee2_5367aa14",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-04T14:09:56Z",
+      "side": 1,
+      "message": "As of today, the linker doesn\u0027t place anything on the secondary nodes. The image reside completely on 1 node (which is almost always the primary node). This leaves the secondary nodes and their use-cases to the platform. For platforms that need per-cpu to be placed in different nodes, the framework expect a hook to be implemented which could retrieve the node base for a said CPU. It is the platform\u0027s responsibility to choose these blocks. PER_CPU_START and PER_CPU_END have been exported so its fairly straight forward for platforms to carveout the secondary per-cpu sections. There is an example in this series for RD-V3-Cfg2.",
+      "parentUuid": "0a54e0d4_2a46279c",
+      "revId": "9f7c12030f82ed81cbd995a095fcb187ca40d9c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
