@@ -21,6 +21,7 @@
 
 #include <arch_helpers.h>
 #include <bl31/bl31.h>
+#include <bl31/ehf.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
 #include <common/runtime_svc.h>
@@ -699,6 +700,19 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		} else {
 			cm_set_elr_el3(SECURE, (uint64_t)
 					&optee_vector_table->yield_smc_entry);
+
+#if EL3_EXCEPTION_HANDLING
+			/*
+			 * With EL3 exception handling, while an SMC is
+			 * being processed, Non-secure interrupts can't
+			 * preempt Secure execution. However, for
+			 * yielding SMCs, we want preemption to happen;
+			 * so explicitly allow NS preemption in this
+			 * case, and supply the preemption return code
+			 * for OPTEE.
+			 */
+			ehf_allow_ns_preemption(SMC_PREEMPTED);
+#endif
 		}
 
 		cm_el1_sysregs_context_restore(SECURE);
