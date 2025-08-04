@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fbe871_9b5eafe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-08-04T12:52:56Z",
+      "side": 1,
+      "message": "Why is this needed? OP-TEE is already managing preemption for yielding calls.",
+      "revId": "8be089b51eb187b9af669a53de13bf81eb9c6f65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
