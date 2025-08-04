@@ -16,6 +16,23 @@
       "message": "Unrelated static-checks failure. Setting Verified+1 from last CI.",
       "revId": "610183784e04c473f867074082e807eb7f46cd22",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3989ef_d631b894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-04T15:48:32Z",
+      "side": 1,
+      "message": "Static checks also passed here(https://ci.trustedfirmware.org/job/tf-a-static-checks/919/)",
+      "revId": "610183784e04c473f867074082e807eb7f46cd22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
