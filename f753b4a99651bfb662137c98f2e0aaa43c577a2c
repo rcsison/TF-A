@@ -16,6 +16,23 @@
       "message": "Removing CI -1 since it\u0027s just a static check failure that is not related.",
       "revId": "f753b4a99651bfb662137c98f2e0aaa43c577a2c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dff5fc2_f6a44bd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-04T16:32:02Z",
+      "side": 1,
+      "message": "Static checks passed here https://ci.trustedfirmware.org/job/tf-a-static-checks/920/",
+      "revId": "f753b4a99651bfb662137c98f2e0aaa43c577a2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
