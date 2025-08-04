@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89eeca51_78d63c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-04T06:57:02Z",
+      "side": 1,
+      "message": "Hi All, \n\nNeed help on this static check. \nWas getting this error. \n\n\"Failed to find merge base, fetching entire change history\"",
+      "revId": "c565f4ee64fa99a6a1053be908b2221db4c5bfc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
