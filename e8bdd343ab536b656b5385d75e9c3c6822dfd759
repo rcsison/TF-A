@@ -51,6 +51,23 @@
       "message": "waiting on other patch in series",
       "revId": "e8bdd343ab536b656b5385d75e9c3c6822dfd759",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49b9e93_49fc074d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-04T09:11:28Z",
+      "side": 1,
+      "message": "Hi, could you please rebase this change to resolve the merge conflicts?",
+      "revId": "e8bdd343ab536b656b5385d75e9c3c6822dfd759",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
