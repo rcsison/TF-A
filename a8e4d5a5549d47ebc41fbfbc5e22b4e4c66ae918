@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49cbdc9_822d3088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-04T16:34:44Z",
+      "side": 1,
+      "message": "CI passed on top patch",
+      "revId": "a8e4d5a5549d47ebc41fbfbc5e22b4e4c66ae918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
