@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97eedb26_090ac0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-04T15:45:08Z",
+      "side": 1,
+      "message": "Re-applying Verified+1 since the change is a trivial re-base.",
+      "revId": "01907f3f865e5ebae0cf0967aeeefb07e3910052",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
