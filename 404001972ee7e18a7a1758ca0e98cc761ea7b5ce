@@ -51,6 +51,24 @@
       "parentUuid": "7edbb2d9_8ed233a9",
       "revId": "404001972ee7e18a7a1758ca0e98cc761ea7b5ce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1841f0a_55f6d5d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-04T09:13:47Z",
+      "side": 1,
+      "message": "Ack - could you please then get a codeowner from your team or NXP to provide COR+1? That\u0027s the only thing blocking us from merging the patch.",
+      "parentUuid": "8e330518_76c7c144",
+      "revId": "404001972ee7e18a7a1758ca0e98cc761ea7b5ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
