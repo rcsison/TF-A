@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b322f329_69d6bf2f",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2025-08-04T11:46:36Z",
+      "side": 0,
+      "message": "Since the boot arguments and the arguments returned by RMM_BOOT_COMPLETE are changing, I think the Boot Interface ABI might need to be bumped to 1.0, since I think changes here would (or at least should) break backwards compatibility.",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71cd5eef_ee3d1e12",
         "filename": "docs/components/rmm-el3-comms-spec.rst",
         "patchSetId": 2
