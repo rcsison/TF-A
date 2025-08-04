@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71cd5eef_ee3d1e12",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2025-08-04T11:33:03Z",
+      "side": 0,
+      "message": "Need to add a description of the activation token here",
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4e83e3_51182b82",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2025-08-04T11:33:03Z",
+      "side": 0,
+      "message": "Need to update this with a description of the activation token",
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c372c4_54c7a24b",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2025-08-04T11:33:03Z",
+      "side": 0,
+      "message": "This also needs to be updated with the activation token",
+      "range": {
+        "startLine": 151,
+        "startChar": 32,
+        "endLine": 153,
+        "endChar": 27
+      },
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
