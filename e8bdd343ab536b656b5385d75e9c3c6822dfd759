@@ -68,6 +68,24 @@
       "message": "Hi, could you please rebase this change to resolve the merge conflicts?",
       "revId": "e8bdd343ab536b656b5385d75e9c3c6822dfd759",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4963ded4_cfa6ffeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-05T05:19:16Z",
+      "side": 1,
+      "message": "Rebase and solved conflicts.",
+      "parentUuid": "f49b9e93_49fc074d",
+      "revId": "e8bdd343ab536b656b5385d75e9c3c6822dfd759",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
