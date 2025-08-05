@@ -16,6 +16,23 @@
       "message": "Verified on top patch in series.",
       "revId": "9878b376ebf4ee717872f619e94602ff4eab1458",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af47457_4020fc56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-05T10:06:40Z",
+      "side": 1,
+      "message": "@Benjamin, could you please apply COR+1 to the patch if you\u0027re happy to get it merged?",
+      "revId": "9878b376ebf4ee717872f619e94602ff4eab1458",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
