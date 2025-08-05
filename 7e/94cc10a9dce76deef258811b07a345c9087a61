@@ -1,0 +1,9 @@
+Maintainer-Review+1: Lauren Wehrmeister <lauren.wehrmeister@arm.com>
+Code-Owner-Review+1: <jit.loon.lim@altera.com>
+Allow-CI+1: <jit.loon.lim@altera.com>
+Verified+1: ci-bot
+Submitted-by: Lauren Wehrmeister <lauren.wehrmeister@arm.com>
+Submitted-at: Tue, 05 Aug 2025 14:53:10 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41462
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
