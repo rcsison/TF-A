@@ -158,6 +158,24 @@
       "message": "Is this PR going to be merged?",
       "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24b57f0_115d1e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-05T12:40:03Z",
+      "side": 1,
+      "message": "Hi Marco and Bai, \n\nThere\u0027s one remaining unresolved comment, could you please close it if you\u0027re satisfied it\u0027s been addressed?",
+      "parentUuid": "06774a7b_c9231dc0",
+      "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
