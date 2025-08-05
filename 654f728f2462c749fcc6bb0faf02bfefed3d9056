@@ -51,6 +51,24 @@
       "parentUuid": "23306eef_c3818147",
       "revId": "654f728f2462c749fcc6bb0faf02bfefed3d9056",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbb1c5a_4523af54",
+        "filename": "plat/arm/common/arm_common.mk",
+        "patchSetId": 14
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-08-05T20:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23306eef_c3818147",
+      "revId": "654f728f2462c749fcc6bb0faf02bfefed3d9056",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
