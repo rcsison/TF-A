@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954e0d16_a5cbeab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-05T11:10:37Z",
+      "side": 1,
+      "message": "Just so this doesn\u0027t get missed during review, CI actually failed - https://ci.trustedfirmware.org/job/tf-a-builder/332498/. \n\n```\ndebug/bl31/mtcmos/mtcmos.o\n00:00:44.899 In file included from plat/mediatek/drivers/mtcmos/mtcmos.c:14:\n00:00:44.899 plat/mediatek/drivers/mtcmos/mt8189/mtcmos.h:23:50: error: \u0027INFRACFG_AO_BASE\u0027 undeclared here (not in a function); did you mean \u0027PERICFG_AO_BASE\u0027?\n00:00:44.899    23 | #define PERISYS_PROTECT_EN_STA_0_SET            (INFRACFG_AO_BASE + 0x0C84)\n00:00:44.899       |                                                  ^~~~~~~~~~~~~~~~\n00:00:44.899 plat/mediatek/drivers/mtcmos/mt8189/mtcmos.h:37:10: note: in expansion of macro \u0027PERISYS_PROTECT_EN_STA_0_SET\u0027\n00:00:44.900    37 |         {PERISYS_PROTECT_EN_STA_0_SET, PERISYS_PROTECT_RDY_STA_0, UFS0_PROT_STEP2_0_MASK},\n```",
+      "revId": "fd11fc52c5eba97a506814883924a605568b6c72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
