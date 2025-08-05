@@ -16,6 +16,24 @@
       "message": "Hi All, \n\nThe static check failure is due to \n****** Newly added files detection check for Coverity Scan analysis on patch(es) ******\n\nResult : FAILURE\n\n\nNew source files have been identified in your patch..\nplat/intel/soc/common/lib/utils/alignment_utils.c\n\n\nHowever, based on my understanding, there should be no additional action required to include alignment_utils.c in the Coverity Scan. This file is already unconditionally included in the build through libc.mk, so it should be automatically picked up during the Coverity analysis.\n\nPlease let me know if you think otherwise or if any further steps are needed.",
       "revId": "8747cdd509baee901272713a3c0fed51958fe498",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce0a208_4a31adba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-05T10:04:01Z",
+      "side": 1,
+      "message": "This answers my question in the top patch; yes, if the files are already part of existing test configurations then there\u0027s no action required.",
+      "parentUuid": "b4dc0a26_8d5063ae",
+      "revId": "8747cdd509baee901272713a3c0fed51958fe498",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
