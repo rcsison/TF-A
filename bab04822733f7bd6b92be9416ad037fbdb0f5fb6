@@ -16,6 +16,23 @@
       "message": "@Govindraj please review this series.",
       "revId": "bab04822733f7bd6b92be9416ad037fbdb0f5fb6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06dc9fae_be81c47f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-05T08:12:47Z",
+      "side": 1,
+      "message": "Please fix the static checks.\n\nSome files are not unix format.",
+      "revId": "bab04822733f7bd6b92be9416ad037fbdb0f5fb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
