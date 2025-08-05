@@ -1,0 +1,11 @@
+Maintainer-Review+1: Mark Dykes <mark.dykes@arm.com>
+Allow-CI+1: <jit.loon.lim@altera.com>
+Verified+1: Harrison Mutai <harrison.mutai@arm.com>
+Code-Review+1: Harrison Mutai <harrison.mutai@arm.com>
+Code-Owner-Review+1: <jit.loon.lim@altera.com>
+Submitted-by: Lauren Wehrmeister <lauren.wehrmeister@arm.com>
+Submitted-at: Tue, 05 Aug 2025 14:50:12 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41283
+Comments-Total: 2
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
