@@ -16,6 +16,23 @@
       "message": "This looks like the Jenkins static check issue I’ve seen on a few other upstream patches — error message: “Failed to find merge base, fetching entire change history.”\nIt seems to be a CI-side glitch with the static analysis job. Would it be possible to manually trigger the check for this patch as a workaround?",
       "revId": "00c1b8c721924540f33576c0c90278e9dd28d652",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a455dd_af69e21b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-05T10:49:25Z",
+      "side": 1,
+      "message": "Appears so - passes on re-run: https://ci.trustedfirmware.org/job/tf-a-static-checks/949/.",
+      "revId": "00c1b8c721924540f33576c0c90278e9dd28d652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
