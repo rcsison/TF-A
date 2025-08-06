@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ef5a24_d596aa8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000096
+      },
+      "writtenOn": "2025-08-06T14:48:19Z",
+      "side": 1,
+      "message": "They\u0027re not just unnecessary, they\u0027re incorrect.\n\nAlso, you should say in the commit message that these arguments come directly from the BL31 entrypoint. The GP registers reset to an architecturally unknown value so are not necessarily initialized to zero.",
+      "revId": "8533fc2d2854e69034336ab29a9a0e5e03190b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bff305_ff5b1c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000096
+      },
+      "writtenOn": "2025-08-06T14:48:19Z",
+      "side": 1,
+      "message": "The code change looks fine",
+      "revId": "8533fc2d2854e69034336ab29a9a0e5e03190b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
