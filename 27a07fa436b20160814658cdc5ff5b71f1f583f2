@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c652a7_b0999dc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-08-06T19:00:13Z",
+      "side": 1,
+      "message": "LGTM. Just a minor comment.",
+      "revId": "27a07fa436b20160814658cdc5ff5b71f1f583f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c787c12_d59639e0",
+        "filename": "include/services/ffa_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-08-06T19:00:13Z",
+      "side": 1,
+      "message": "nit: \nFFA_NS_RES_INFO_GET_SMC64 ??\nto keep it aligned with the other function macros ?",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 27
+      },
+      "revId": "27a07fa436b20160814658cdc5ff5b71f1f583f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
