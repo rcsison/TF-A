@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb0c72f_0d602ad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-06T14:27:14Z",
+      "side": 1,
+      "message": "Failure due to dependency to https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41577",
+      "revId": "ef23c776270bf9ae622bffc9da3dce3fa499ca72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
