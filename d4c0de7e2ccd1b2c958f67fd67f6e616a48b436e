@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8e6cb5_5111885e",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_hwreq.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001634
+      },
+      "writtenOn": "2025-08-06T08:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b2a397_19355071",
+      "range": {
+        "startLine": 568,
+        "startChar": 7,
+        "endLine": 568,
+        "endChar": 11
+      },
+      "revId": "d4c0de7e2ccd1b2c958f67fd67f6e616a48b436e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c534210_80cbd336",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-05T22:01:20Z",
       "side": 1,
       "message": "could be `ret \u003d 0`\n\nand then in line 36 we could return ret?\n\nmaybe remove line 46?",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "d4c0de7e2ccd1b2c958f67fd67f6e616a48b436e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544c3365_44167898",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_stats.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001634
+      },
+      "writtenOn": "2025-08-06T08:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c534210_80cbd336",
       "range": {
         "startLine": 33,
         "startChar": 10,
