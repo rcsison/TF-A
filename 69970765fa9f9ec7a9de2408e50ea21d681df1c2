@@ -111,6 +111,30 @@
       },
       "revId": "69970765fa9f9ec7a9de2408e50ea21d681df1c2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813ec63e_b950f93f",
+        "filename": "plat/mediatek/drivers/disp/mtk_disp_smc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001740
+      },
+      "writtenOn": "2025-08-06T09:08:44Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41582",
+      "parentUuid": "4e9aa356_5e8003a6",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "69970765fa9f9ec7a9de2408e50ea21d681df1c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
