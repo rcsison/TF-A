@@ -236,13 +236,13 @@ int fdt_add_reserved_memory(void *dtb, const char *node_name,
 		addresses[idx] = cpu_to_fdt32((uint32_t)HIGH_BITS(base));
 		idx++;
 	}
-	addresses[idx] = cpu_to_fdt32((uint32_t)(base & 0xffffffff));
+	addresses[idx] = cpu_to_fdt32((uint32_t)(base & 0xffffffffU));
 	idx++;
 	if (sc > 1) {
 		addresses[idx] = cpu_to_fdt32((uint32_t)HIGH_BITS(size));
 		idx++;
 	}
-	addresses[idx] = cpu_to_fdt32((uint32_t)(size & 0xffffffff));
+	addresses[idx] = cpu_to_fdt32((uint32_t)(size & 0xffffffffU));
 	idx++;
 	offs = fdt_add_subnode(dtb, offs, node_name);
 	fdt_setprop(dtb, offs, "no-map", NULL, 0);
