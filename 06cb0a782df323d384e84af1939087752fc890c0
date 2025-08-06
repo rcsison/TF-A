@@ -22,6 +22,30 @@
       },
       "revId": "06cb0a782df323d384e84af1939087752fc890c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3707f63_6713ea09",
+        "filename": "plat/intel/soc/agilex5/include/agilex5_iossm_mailbox.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-06T01:38:14Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "539942be_532117ca",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "06cb0a782df323d384e84af1939087752fc890c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
