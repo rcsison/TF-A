@@ -16,6 +16,24 @@
       "message": "Why is this needed? OP-TEE is already managing preemption for yielding calls.",
       "revId": "8be089b51eb187b9af669a53de13bf81eb9c6f65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba52801a_b9ef0688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001453
+      },
+      "writtenOn": "2025-08-06T01:23:58Z",
+      "side": 1,
+      "message": "So, you mean whether EHF is enabled or not, it is always OP-TEE rather than ATF decides whether non-secure interrupts can preempt yielding calls?\nBefore entering OP-TEE, ehf_exited_normal_world callback will stash current Non-secure Priority Mask, and set Priority Mask to the highest Non-secure priority so that Non-secure interrupts cannot preempt Secure execution. And the previous Non-secure Priority Mask is stored in tpidr_el3, I wonder how OP-TEE get it to restore Non-secure Priority Mask value?",
+      "parentUuid": "e0fbe871_9b5eafe1",
+      "revId": "8be089b51eb187b9af669a53de13bf81eb9c6f65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
