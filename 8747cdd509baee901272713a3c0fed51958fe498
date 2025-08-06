@@ -57,6 +57,30 @@
       },
       "revId": "8747cdd509baee901272713a3c0fed51958fe498",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfe453a_3253e3bf",
+        "filename": "plat/intel/soc/common/socfpga_sip_svc_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-06T01:35:26Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "3a8d7cee_2dc75b98",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8747cdd509baee901272713a3c0fed51958fe498",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
