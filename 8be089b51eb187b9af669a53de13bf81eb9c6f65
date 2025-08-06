@@ -34,6 +34,24 @@
       "parentUuid": "e0fbe871_9b5eafe1",
       "revId": "8be089b51eb187b9af669a53de13bf81eb9c6f65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46404b01_b74092fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-08-06T16:34:15Z",
+      "side": 1,
+      "message": "OP-TEE has critical sections even for yielding calls. Preempting OP-TEE while in a critical section can block other cores on a spinlock. If the interrupt is only handled at EL3 I suppose that\u0027s not a problem, but handling at a lower NS level might have undesired side effects.",
+      "parentUuid": "ba52801a_b9ef0688",
+      "revId": "8be089b51eb187b9af669a53de13bf81eb9c6f65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
