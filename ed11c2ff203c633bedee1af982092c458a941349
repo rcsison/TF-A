@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f631f1_721e2cbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-07T08:47:42Z",
+      "side": 1,
+      "message": "Overriding Verified-1 manually as files already covered as part of existing Coverity configurations.",
+      "revId": "ed11c2ff203c633bedee1af982092c458a941349",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
