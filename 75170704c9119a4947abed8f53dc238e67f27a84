@@ -63,6 +63,30 @@
       },
       "revId": "75170704c9119a4947abed8f53dc238e67f27a84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa146254_21a94063",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-08-07T14:25:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "60c183ee_ba947c68",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "75170704c9119a4947abed8f53dc238e67f27a84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
