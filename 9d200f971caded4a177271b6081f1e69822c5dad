@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ad5db0_fc9fa139",
+        "filename": "include/drivers/cadence/cdns_sdmmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-07T08:24:53Z",
+      "side": 1,
+      "message": "nit: 50000000U",
+      "range": {
+        "startLine": 452,
+        "startChar": 24,
+        "endLine": 452,
+        "endChar": 32
+      },
+      "revId": "9d200f971caded4a177271b6081f1e69822c5dad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
