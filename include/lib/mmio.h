@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2014, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -64,6 +64,11 @@ static inline void mmio_clrbits_32(uintptr_t addr, uint32_t clear)
 static inline void mmio_setbits_32(uintptr_t addr, uint32_t set)
 {
 	mmio_write_32(addr, mmio_read_32(addr) | set);
+}
+
+static inline void mmio_togglebits_32(uintptr_t addr, uint32_t toggle)
+{
+	mmio_write_32(addr, mmio_read_32(addr) ^ toggle);
 }
 
 static inline void mmio_clrsetbits_32(uintptr_t addr,
