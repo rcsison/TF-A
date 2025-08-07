@@ -12,9 +12,14 @@
 #include <platform_def.h>
 
 /* SMMUv3 register offsets from device base */
+#define SMMU_IDR1	U(0x0004)
 #define SMMU_CR0	U(0x0020)
 #define SMMU_CR0ACK	U(0x0024)
 #define SMMU_GBPA	U(0x0044)
+#define SMMU_GERROR	U(0x0060)
+#define SMMU_CMDQ_BASE U(0x0090)
+#define SMMU_CMDQ_PROD U(0x0098)
+#define SMMU_CMDQ_CONS U(0x009c)
 #define SMMU_S_IDR1	U(0x8004)
 #define SMMU_S_INIT	U(0x803c)
 #define SMMU_S_GBPA	U(0x8044)
@@ -39,8 +44,18 @@
 
 #endif /* ENABLE_RME */
 
+/* SMMU command queue configuration*/
+#define SMMU_CMDQ_LOG2SIZE      4
+#define SMMU_CMDQ_ENTRY_NUM     (1UL << SMMU_CMDQ_LOG2SIZE)
+#define SMMU_CMDQ_SIZE          (SMMU_CMDQ_ENTRY_NUM * 16UL)
+#define SMMU_CMDQ_ADDR_MASK     GENMASK_64(51U, 5U)
+#define SMMU_CMDQ_IDX_MASK      GENMASK_32(SMMU_CMDQ_LOG2SIZE - 1U, 0U)
+#define SMMU_IDR1_CMDQS_MASK    GENMASK_32(25U, 21U)
+#define SMMU_CMDQ_WRAP_BIT      (1UL << SMMU_CMDQ_LOG2SIZE)
+
 /* SMMU_CR0 and SMMU_CR0ACK register fields */
 #define SMMU_CR0_SMMUEN			(1UL << 0)
+#define SMMU_CR0_CMDQEN		    (1UL << 3)
 
 /* SMMU_GBPA register fields */
 #define SMMU_GBPA_UPDATE		(1UL << 31)
@@ -65,9 +80,24 @@
 #define SMMU_ROOT_CR0_GPCEN		(1UL << 1)
 #define SMMU_ROOT_CR0_ACCESSEN		(1UL << 0)
 
+/* SMMU_GERROR register fields*/
+#define SMMU_GERROR_CMDQ_ERR		(1UL << 0)
+
+/* SMMU CMD */
+#define CMD_COMDQ_BASE_ADDR  ARM_DEVICE_BUFFER_BASE
+#define CMD_TLBI_NSNH_ALL   0x30
+typedef struct {
+    uint64_t lower;
+    uint64_t upper;
+} smmuv3_cmd_data_t;
+
 int smmuv3_init(uintptr_t smmu_base);
 int smmuv3_security_init(uintptr_t smmu_base);
 
 int smmuv3_ns_set_abort_all(uintptr_t smmu_base);
+
+int smmuv3_cmd_queue_init(uintptr_t smmu_base, uintptr_t cmdq_va);
+int smmuv3_invalidate_L1_L2(uintptr_t smmu_base, uintptr_t cmdq_va);
+int smmuv3_cmd_queue_destroy(uintptr_t smmu_base);
 
 #endif /* SMMU_V3_H */
