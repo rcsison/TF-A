@@ -51,6 +51,24 @@
       "message": "@Govindraj, please review this patch.",
       "revId": "260e18b17c095521b8a989c184aa53415e63fe36",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af7ead7_09e1d7c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001733
+      },
+      "writtenOn": "2025-08-07T01:43:16Z",
+      "side": 1,
+      "message": "Hi Harrison and Govindraj,\n\nWe have already tried clicking verify+1, but CI V-1 still exists. \nPlease help to ignore new file and merge code. Thanks.",
+      "parentUuid": "349c7a35_ae1112a7",
+      "revId": "260e18b17c095521b8a989c184aa53415e63fe36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
