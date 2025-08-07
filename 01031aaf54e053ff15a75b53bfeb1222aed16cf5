@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54da360b_29cb0bc7",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:26Z",
+      "side": 1,
+      "message": "We\u0027re ideally done fiddling with context by the time we get here. The saving part seems well suited to save_gp_pmcr_pauth_regs (and putting it back in restore), and doesn\u0027t seem to dissimilar to the pauth registers. Would that work? The benefit would be that this needs to be done in a single place.",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 1
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01e7242_0b28b65a",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:26Z",
+      "side": 1,
+      "message": "the el3_state is generally static and this is more of a feature. Could you hoist it a level and have it the same as the pauth context? I think it\u0027s more logical.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 74
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f13bf0_f2a0516d",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:26Z",
+      "side": 1,
+      "message": "please no assembly. Please add appropriate helpers in include/arch/aarch64/arch_helpers.h and do directly from C.",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 6
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
