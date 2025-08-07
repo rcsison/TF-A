@@ -46,6 +46,30 @@
       },
       "revId": "0e70e1b464854a3db3d0f11c8755f08ba96ecfc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e446e8_458a6e54",
+        "filename": "drivers/arm/gic/v3/gicv3_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:11:13Z",
+      "side": 1,
+      "message": "Sorry, but I don\u0027t see it. Isn\u0027t the ternary fully rewritten as:\n\n`((plat_driver_data-\u003einterrupt_props_num !\u003d 0U) \u0026\u0026 (plat_driver_data-\u003einterrupt_props !\u003d NULL)) || ((plat_driver_data-\u003einterrupt_props_num \u003d\u003d 0U) \u0026\u0026 (plat_driver_data-\u003einterrupt_props_num \u003d\u003d 0U))`\n\nI don\u0027t see how these are equivalent.",
+      "parentUuid": "af712fad_08819da0",
+      "range": {
+        "startLine": 112,
+        "startChar": 54,
+        "endLine": 112,
+        "endChar": 56
+      },
+      "revId": "0e70e1b464854a3db3d0f11c8755f08ba96ecfc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
