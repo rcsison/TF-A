@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83690dac_0bde401a",
+        "filename": "include/arch/aarch64/arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T08:37:54Z",
+      "side": 1,
+      "message": "please update all definitions in the blocks you\u0027re conserned about. It\u0027s better to have them consistent, even though it won\u0027t affect your platform",
+      "range": {
+        "startLine": 738,
+        "startChar": 0,
+        "endLine": 756,
+        "endChar": 33
+      },
+      "revId": "d9f7ffb80d3af4d24e1c2ab56874cb1455d6a765",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
