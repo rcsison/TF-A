@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2017-2025, ARM Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -13,6 +13,9 @@
 
 /* SMMU poll number of retries */
 #define SMMU_POLL_TIMEOUT_US	U(1000)
+
+/* SMMU command queue virtual address */
+smmuv3_cmd_data_t *smmuv3_cmd_queue;
 
 static int smmuv3_poll(uintptr_t smmu_reg, uint32_t mask,
 				uint32_t value)
@@ -33,6 +36,114 @@ static int smmuv3_poll(uintptr_t smmu_reg, uint32_t mask,
 		value == 0U ? reg_val & ~mask : reg_val | mask);
 	return -1;
 }
+
+static uint32_t smmuv3_get_prod_cons(uintptr_t smmu_base, uintptr_t reg_offset)
+{
+	return mmio_read_32(smmu_base + reg_offset);
+}
+
+static uint32_t smmuv3_get_prod_cons_idx(uintptr_t smmu_base, uintptr_t reg_offset)
+{
+	return smmuv3_get_prod_cons(smmu_base, reg_offset) & SMMU_CMDQ_IDX_MASK;
+}
+
+static uint32_t smmuv3_get_prod_cons_wrap(uintptr_t smmu_base, uintptr_t reg_offset)
+{
+	return mmio_read_32(smmu_base + reg_offset) & SMMU_CMDQ_WRAP_BIT;
+}
+
+static void smmuv3_update_producer_idx(uintptr_t smmu_base, int idx)
+{
+	mmio_write_32(smmu_base + SMMU_CMDQ_PROD, (idx + 1) & SMMU_CMDQ_IDX_MASK);
+
+	if (idx == SMMU_CMDQ_ENTRY_NUM - 1) {
+		/* toggle the wrap bit */
+		mmio_togglebits_32(smmu_base + SMMU_CMDQ_PROD, SMMU_CMDQ_WRAP_BIT);
+	}
+}
+
+static int smmuv3_submit_command(uintptr_t smmu_base, smmuv3_cmd_data_t *cmd)
+{
+	/* check if the command queue is full */
+	if ((smmuv3_get_prod_cons_idx(smmu_base, SMMU_CMDQ_PROD)
+			== smmuv3_get_prod_cons_idx(smmu_base, SMMU_CMDQ_CONS)) &&
+		(smmuv3_get_prod_cons_wrap(smmu_base, SMMU_CMDQ_PROD)
+			!= smmuv3_get_prod_cons_wrap(smmu_base, SMMU_CMDQ_CONS))) {
+		ERROR("SMMUv3 command queue is full.\n");
+		return -1;
+	}
+
+	uint32_t prod_idx = smmuv3_get_prod_cons_idx(smmu_base, SMMU_CMDQ_PROD);
+
+	/* Write the command to the command queue */
+	mmio_write_64((uintptr_t)&(smmuv3_cmd_queue[prod_idx].lower), cmd->lower);
+	mmio_write_64((uintptr_t)&(smmuv3_cmd_queue[prod_idx].upper), cmd->upper);
+
+	smmuv3_update_producer_idx(smmu_base, prod_idx);
+
+	if (smmuv3_poll(smmu_base + SMMU_GERROR, SMMU_GERROR_CMDQ_ERR, 0x0) != 0) {
+		ERROR("SMMUv3 command queue error.\n");
+		return -1;
+	}
+
+	if (smmuv3_poll(smmu_base + SMMU_CMDQ_CONS, GENMASK_32(31U, 0U),
+		smmuv3_get_prod_cons(smmu_base, SMMU_CMDQ_PROD)) != 0) {
+		ERROR("Failed to consume command in SMMUv3.\n");
+		return -1;
+	}
+
+	return 0;
+}
+
+int smmuv3_cmd_queue_init(uintptr_t smmu_base, uintptr_t cmdq_pa, uintptr_t cmdq_va)
+{
+	smmuv3_cmd_queue = (smmuv3_cmd_data_t *)cmdq_va;
+
+	/* Initialize the SMMU command queue */
+	for (unsigned int i = 0; i < SMMU_CMDQ_ENTRY_NUM; i++) {
+		smmuv3_cmd_queue[i].upper = 0;
+		smmuv3_cmd_queue[i].lower = 0;
+	}
+
+	flush_dcache_range((uintptr_t)smmuv3_cmd_queue, sizeof(smmuv3_cmd_queue));
+
+	/* Disable the command queue */
+	mmio_clrsetbits_32(smmu_base + SMMU_CR0, SMMU_CR0_CMDQEN, 0);
+
+	/* Configure the SMMU command queue */
+	uint64_t cmdq_config_val = 0U;
+	cmdq_config_val |= (uintptr_t)cmdq_pa & SMMU_CMDQ_ADDR_MASK;
+	cmdq_config_val |= (SMMU_CMDQ_LOG2SIZE & 0x1F);
+	mmio_write_64(smmu_base + SMMU_CMDQ_BASE, cmdq_config_val);
+
+	mmio_write_32(smmu_base + SMMU_IDR1, (SMMU_CMDQ_LOG2SIZE << 21U) & SMMU_IDR1_CMDQS_MASK);
+	mmio_write_32(smmu_base + SMMU_CMDQ_PROD, 0U);
+	mmio_write_32(smmu_base + SMMU_CMDQ_CONS, 0U);
+
+	/* Enable the SMMU command queue */
+	mmio_setbits_32(smmu_base + SMMU_CR0, SMMU_CR0_CMDQEN);
+	if (smmuv3_poll(smmu_base + SMMU_CR0ACK,
+			SMMU_CR0_CMDQEN, SMMU_CR0_CMDQEN) != 0) {
+		return -1;
+	}
+
+	return 0;
+}
+
+int smmuv3_cmd_queue_destroy(uintptr_t smmu_base)
+{
+	/* Disable the command queue */
+	mmio_clrsetbits_32(smmu_base + SMMU_CR0, SMMU_CR0_CMDQEN, 0);
+
+	/* Wait for command queue to be disabled */
+	if (smmuv3_poll(smmu_base + SMMU_CR0ACK,
+			SMMU_CR0_CMDQEN, 0) != 0) {
+		return -1;
+	}
+
+	return 0;
+}
+
 
 /*
  * Abort all incoming transactions in order to implement a default
@@ -188,6 +299,36 @@ int smmuv3_ns_set_abort_all(uintptr_t smmu_base)
 	mmio_clrbits_32(smmu_base + SMMU_CR0, SMMU_CR0_SMMUEN);
 	if (smmuv3_poll(smmu_base + SMMU_CR0ACK, SMMU_CR0_SMMUEN, 0U) != 0U) {
 		return -1;
+	}
+
+	return 0;
+}
+
+int smmuv3_invalidate_L1_L2(uintptr_t smmu_base, uintptr_t cmdq_pa, uintptr_t cmdq_va)
+{
+	int rc = smmuv3_cmd_queue_init(smmu_base, cmdq_pa, cmdq_va);
+	if (rc != 0) {
+		ERROR("SMMU failed to initialize command queue\n");
+		smmuv3_cmd_queue_destroy(smmu_base);
+		return rc;
+	}
+
+	smmuv3_cmd_data_t invalidate_cmd = {
+		.lower = CMD_TLBI_NSNH_ALL,
+		.upper = 0U
+	};
+
+	rc = smmuv3_submit_command(smmu_base, &invalidate_cmd);
+	if (rc != 0) {
+		ERROR("SMMU failed to submit command\n");
+		smmuv3_cmd_queue_destroy(smmu_base);
+		return rc;
+	}
+
+	rc = smmuv3_cmd_queue_destroy(smmu_base);
+	if (rc != 0) {
+		ERROR("SMMU failed to disable command queue\n");
+		return rc;
 	}
 
 	return 0;
