@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344611c5_f01a1e30",
+        "filename": "common/bl_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T08:40:05Z",
+      "side": 1,
+      "message": "surely MISRA is clever enough to not require this cast? It\u0027s as obvious as it gets... Maybe `0ULL` would be a bit nicer?",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "cdca27089c7076588a649f8c1a5a0a4d41796983",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
