@@ -3,6 +3,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06195861_fe9a70f0",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "nit: redundant comment",
+      "range": {
+        "startLine": 1123,
+        "startChar": 3,
+        "endLine": 1123,
+        "endChar": 21
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74714b7_f2ba7351",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "can you please rebase on top of https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37910 and see if this still works? I\u0027m hoping that it merges soon and it might break this",
+      "range": {
+        "startLine": 1127,
+        "startChar": 1,
+        "endLine": 1128,
+        "endChar": 27
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c873e25_cacfc02e",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "needs a defaults.mk entry",
+      "range": {
+        "startLine": 1333,
+        "startChar": 8,
+        "endLine": 1333,
+        "endChar": 26
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b41d5e_e3e04462",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "do a lot of downstreams depend on the name? An `ENABLE_FEAT_MORELLO` would fit much better",
+      "range": {
+        "startLine": 1565,
+        "startChar": 8,
+        "endLine": 1565,
+        "endChar": 26
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f08e64_e1cd1b9d",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "might want to say this is experimental\n\nAlso should mention that enabling this won\u0027t work on a regular AARCH64 system (i.e. not ported to the `ENABLE_FEAT` mechanism.)",
+      "range": {
+        "startLine": 615,
+        "startChar": 54,
+        "endLine": 615,
+        "endChar": 55
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "149aad74_6a35e8f1",
         "filename": "include/arch/aarch64/el3_common_macros.S",
         "patchSetId": 1
@@ -32,6 +147,116 @@
       "side": 1,
       "message": "I should have been better at writing a commit message. This patch series is part of the effort to get rid of the downstream repo of morello-project and move to upstream ports respective firmware component. For TF-A this is the repo that was being used https://git.morello-project.org/morello/trusted-firmware-a . Currently I have rebased and ported the patches and tested on morello FVP and there might be some more changes when I start testing on hardware. Will also add this in the commit message for next patchset.\n\nNow coming back to your question, FWIU Morello has some extra features on top of aarch64 (armv8 core). As per the Arm Architecture Reference Manual Supplement Morello for A-profile Architecture (DDI0606) definition of ID_AA64PFR1_EL1 (AArch64 Processor Feature Register 1) CE, bits [23:20] defines whether Morello architecture is implemented or not (0b0000 means Morello Arch is not implemented and 0b0001 mean morello architecture is implemented). \n\nWe could also move away from #ifdef and we could check this bits instead",
       "parentUuid": "149aad74_6a35e8f1",
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dfc3d4_34865ce2",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "I\u0027ve spent some time thinking about this, and I don\u0027t think ARCH\u003dmorello will have the effect I\u0027d like. I\u0027ll put some other suggestions and that should be much simpler to do.",
+      "parentUuid": "0bca6db1_f7241a8d",
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be31e80_951121a8",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "#if 0 will never be included, so please remove",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 6
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc27fb6_9ffe2263",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "should be in el3_arch_init_common",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 270,
+        "endChar": 1
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dde0003_6759648e",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "please put together with the regalar vbar_el3 code above.",
+      "range": {
+        "startLine": 271,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 4
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef7d178_4e157769",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T10:07:17Z",
+      "side": 1,
+      "message": "could you make a macro like\n\n```\n.macro msr_cap_reg _sysreg:req, _gp_reg:req\n#if ENABLE_MORELLO_CAP\n        cvtp\tc\\_gp_reg, x\\_gp_reg\n\tmsr\tc\\+sysreg, c\\_gp_reg\n#else\n        msr\t\\+sysreg, x\\_gp_reg\n#endif\n.endm\n```\n\nand then use that for elr_el3. vbrar_el3, and any other registers that have these simple switchovers?",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 6
+      },
       "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
