@@ -39,6 +39,30 @@
       },
       "revId": "75170704c9119a4947abed8f53dc238e67f27a84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c183ee_ba947c68",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-07T08:21:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand, this is a common place. The detail is fairly arm specific so making it any more generic won\u0027t really make sense, which is what we had up to now.",
+      "parentUuid": "3e7ab987_a28aec0d",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "75170704c9119a4947abed8f53dc238e67f27a84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
