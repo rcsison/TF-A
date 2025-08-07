@@ -74,6 +74,9 @@ ifeq ($(SPMD_SPM_AT_SEL2),1)
         ifeq ($(CTX_INCLUDE_SVE_REGS),1)
                 $(error SVE context management not needed with Hafnium SPMC.)
         endif
+        ifeq ($(CTX_INCLUDE_FPREGS),1)
+                $(error FP context management not needed with Hafnium SPMC.)
+        endif
 endif
 
 ifeq ($(SPMC_AT_EL3_SEL0_SP),1)
