@@ -16,6 +16,23 @@
       "message": "Failure due to dependency to https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41577",
       "revId": "ef23c776270bf9ae622bffc9da3dce3fa499ca72",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f629dfc7_c0a77b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-07T08:03:10Z",
+      "side": 1,
+      "message": "Hi Benjamin,\n\nIs there any reason why this can\u0027t be re-based on https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41577? I\u0027m concerned if we take them separately that this will break CI, especially if someone accidently checks this out (e.g. on LTS branch) without the other change.",
+      "revId": "ef23c776270bf9ae622bffc9da3dce3fa499ca72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
