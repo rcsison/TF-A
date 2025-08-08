@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2877aa92_4f4b781b",
+        "filename": "plat/arm/board/fvp/gicv5_config.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-08T13:26:28Z",
+      "side": 1,
+      "message": "The comments in this file are a little tricky to read due to line wrapping and placement. Could you please reformat them to wrap at ~100 characters and, where it improves readability, place them inline with the relevant code?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "9a92d4585cd4643288d8c1d722154f1e51a99aed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
