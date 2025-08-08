@@ -22,6 +22,30 @@
       },
       "revId": "9a92d4585cd4643288d8c1d722154f1e51a99aed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb13d746_1e0ba122",
+        "filename": "plat/arm/board/fvp/gicv5_config.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-08T15:42:51Z",
+      "side": 1,
+      "message": "I hope it\u0027s a bit better now. Done",
+      "parentUuid": "2877aa92_4f4b781b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "9a92d4585cd4643288d8c1d722154f1e51a99aed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
