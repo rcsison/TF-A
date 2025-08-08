@@ -97,6 +97,30 @@
       },
       "revId": "d16d4a73b56509e4f1a5917d6453b2405f5fc5e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d549700_d6bf4fea",
+        "filename": "plat/ti/k3/common/drivers/scmi/scmi_clock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-08-08T04:25:16Z",
+      "side": 1,
+      "message": "@Sascha, We wanted to check with you once before we push this out, we have been working on this issue internally and have come up with the following changes:\n```\n\t\t\tfor (size_t i \u003d 0; i \u003c *nb_elts; i++) {\n\t\t\t\tplat_possible_parents[i] \u003d scmi_id - *nb_elts + i;\n```\nThere\u0027s ofcourse more changes on plat_scmi_clock_get_parent/set_parent side as well, all conforming to this updated way of getting actual scmi clk IDs from consumers. We have now moved all clock MUX IDs after their respective PARENT IDs.\n\nThis now ensures that SCMI consumers/ clients now provide the actual scmi clk ID of the parents in the DT as well. If you want me to share the updated set of clock IDs I\u0027d be more than happy to share and have your review on it.",
+      "parentUuid": "c0eb2326_df95b89f",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 24
+      },
+      "revId": "d16d4a73b56509e4f1a5917d6453b2405f5fc5e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
