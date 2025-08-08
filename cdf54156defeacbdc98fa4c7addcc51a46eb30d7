@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3c5dbb_1bf8154a",
+        "filename": "plat/intel/soc/common/drivers/combophy/combophy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d685e9_e4914738",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "cdf54156defeacbdc98fa4c7addcc51a46eb30d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c23e78_5b62490c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-07T15:54:16Z",
       "side": 1,
       "message": "(hoff_ptr-\u003eperipheral_pwr_gate_array \u0026 POWER_GATE_EN_NAND) !\u003d 0",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "cdf54156defeacbdc98fa4c7addcc51a46eb30d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3197bce_fe89aa10",
+        "filename": "plat/intel/soc/common/drivers/combophy/combophy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00c23e78_5b62490c",
       "range": {
         "startLine": 39,
         "startChar": 11,
