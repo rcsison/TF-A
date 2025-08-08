@@ -24,6 +24,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03444ecb_70710a34",
+        "filename": "drivers/cadence/emmc/cdns_sdmmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cacc8a6_00971b54",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "c3a6b901a350399a1575c4dfaed0f5674dd35aae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffd2941_2e615d37",
+        "filename": "drivers/cadence/emmc/cdns_sdmmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cacc8a6_00971b54",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "c3a6b901a350399a1575c4dfaed0f5674dd35aae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61846cf9_ecac811b",
@@ -47,6 +95,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a23714_f0167132",
+        "filename": "drivers/cadence/emmc/cdns_sdmmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61846cf9_ecac811b",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 1
+      },
+      "revId": "c3a6b901a350399a1575c4dfaed0f5674dd35aae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cc9f8e_79607b02",
+        "filename": "drivers/cadence/emmc/cdns_sdmmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61846cf9_ecac811b",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 1
+      },
+      "revId": "c3a6b901a350399a1575c4dfaed0f5674dd35aae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c4e67d5_dee76524",
@@ -60,6 +156,54 @@
       "writtenOn": "2025-08-07T08:24:06Z",
       "side": 1,
       "message": "nit: 25000000U",
+      "range": {
+        "startLine": 452,
+        "startChar": 24,
+        "endLine": 452,
+        "endChar": 32
+      },
+      "revId": "c3a6b901a350399a1575c4dfaed0f5674dd35aae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b5979a_359c424c",
+        "filename": "include/drivers/cadence/cdns_sdmmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4e67d5_dee76524",
+      "range": {
+        "startLine": 452,
+        "startChar": 24,
+        "endLine": 452,
+        "endChar": 32
+      },
+      "revId": "c3a6b901a350399a1575c4dfaed0f5674dd35aae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afc4634_adc62583",
+        "filename": "include/drivers/cadence/cdns_sdmmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4e67d5_dee76524",
       "range": {
         "startLine": 452,
         "startChar": 24,
