@@ -16,6 +16,24 @@
       "message": "This patch breaks MT8188 build.\n```\n13:52:38 plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm_cpc.c: In function \u0027mtk_cpc_init\u0027:\n13:52:38 plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm_cpc.c:259:55: error: \u0027SSPM_CORE_PWR_ON_EN\u0027 undeclared (first use in this function)\n13:52:38   259 |         mmio_setbits_32(CPC_MCUSYS_CPC_FLOW_CTRL_CFG, SSPM_CORE_PWR_ON_EN);\n13:52:38       |                                                       ^~~~~~~~~~~~~~~~~~~\n13:52:38 plat/mediatek/drivers/cpu_pm/cpcv3_2/mt_cpu_pm_cpc.c:259:55: note: each undeclared identifier is reported only once for each function it appears in\n13:52:38 make: *** [plat/mediatek/drivers/cpu_pm/cpcv3_2/rules.mk:20: /home/buildslave/agent/workspace/tf-a-builder/workspace/artefacts/debug/build/tfa/mt8188/debug/bl31/cpcv3_2/mt_cpu_pm_cpc.o] Error 1\n```",
       "revId": "6efe71f0fa4cfd60c525429d9e8a190fae4593cf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f26b038_666ac32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-08T06:25:04Z",
+      "side": 1,
+      "message": "`include/drivers/mcusys/v1/mcucfg.h` and `drivers/mcusys/v1/mcucfg.h` are conflict.\n\nYou probably need to resolve that in `drivers/mcusys/rules.mk`.",
+      "parentUuid": "46d1c165_f25e4d07",
+      "revId": "6efe71f0fa4cfd60c525429d9e8a190fae4593cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
