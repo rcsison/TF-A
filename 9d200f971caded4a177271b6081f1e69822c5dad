@@ -22,6 +22,54 @@
       },
       "revId": "9d200f971caded4a177271b6081f1e69822c5dad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb2a8f4_d0b92d3a",
+        "filename": "include/drivers/cadence/cdns_sdmmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ad5db0_fc9fa139",
+      "range": {
+        "startLine": 452,
+        "startChar": 24,
+        "endLine": 452,
+        "endChar": 32
+      },
+      "revId": "9d200f971caded4a177271b6081f1e69822c5dad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32c655a_71d5ea8f",
+        "filename": "include/drivers/cadence/cdns_sdmmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-08T12:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ad5db0_fc9fa139",
+      "range": {
+        "startLine": 452,
+        "startChar": 24,
+        "endLine": 452,
+        "endChar": 32
+      },
+      "revId": "9d200f971caded4a177271b6081f1e69822c5dad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
