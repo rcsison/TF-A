@@ -34,6 +34,24 @@
       "parentUuid": "9c8a2e7a_8c034e24",
       "revId": "6c4ff7d467f860b008b07af067bddb205f990cf3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc0b236_6726da54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-08T20:21:02Z",
+      "side": 1,
+      "message": "Next patch in line has been uploaded.",
+      "parentUuid": "bf1887cc_f62538a1",
+      "revId": "6c4ff7d467f860b008b07af067bddb205f990cf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
