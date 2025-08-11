@@ -142,6 +142,24 @@
       "parentUuid": "7de62c1a_07cea6ab",
       "revId": "4233ec434497875953420eb14862eb361cabf884",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea0c2fe_c50abb3e",
+        "filename": "include/services/opteed_svc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001584
+      },
+      "writtenOn": "2025-08-11T12:06:00Z",
+      "side": 1,
+      "message": "imho this really has nothing to do with calling conventions. How TF-A and OP-TEE communicate is an implementation detail, that so far the only context for this has been purely SMC passing does not mean there can never be another suitable context. \n\nConsider: if opteed_smc_handler() was renamed to opteed_call() and in the qcom SIP handler we checked for the PIL calls and then called opteed_call() with some arbitrary mapped value as x0 would that still be violating the SMC calling convention in your opinion? We\u0027re just asking OP-TEE to do something for us and it just so happens to be in the context of an SMC.\n\nNowhere in the spec does it say that if the call isn\u0027t a trusted OS/app call then the trusted OS can never be invoked.",
+      "parentUuid": "7de62c1a_07cea6ab",
+      "revId": "4233ec434497875953420eb14862eb361cabf884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
