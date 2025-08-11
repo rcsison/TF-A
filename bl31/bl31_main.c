@@ -237,7 +237,10 @@ void bl31_main(void)
 #endif
 
 	console_flush();
+#if !defined(USE_DEBUGFS) || (USE_DEBUGFS == 0)
 	console_switch_state(CONSOLE_FLAG_RUNTIME);
+#endif
+
 }
 
 /*******************************************************************************
