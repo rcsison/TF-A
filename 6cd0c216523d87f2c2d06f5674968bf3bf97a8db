@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba36225_84f4138f",
+        "filename": "include/lib/el3_runtime/context_mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-11T09:50:32Z",
+      "side": 1,
+      "message": "Sorry for the brain-dump, but I think perhaps we\u0027re taking the wrong route with this change...\n\nMy understanding of the security state is that it is an enumeration (in one form or another). I\u0027m not aware of any of its semantics that would suggest it should change based on the addressable memory of the platform, which is the purpose of `size_t`.\n\nI know your change is just bringing `set` into alignment with `get` for the sake of quieting the static analyser, but I think if we\u0027re going to focus on this prototype then it\u0027s a good time to look into why the security state is being represented using `size_t` in the first place, and choose a more appropriate type (which might even just be the equivalent `register_t`, but at least its type would be representative).",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "6cd0c216523d87f2c2d06f5674968bf3bf97a8db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
