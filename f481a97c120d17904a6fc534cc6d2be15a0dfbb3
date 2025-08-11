@@ -16,6 +16,98 @@
       "message": "trivial rebase",
       "revId": "f481a97c120d17904a6fc534cc6d2be15a0dfbb3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b480138_05f05abe",
+        "filename": "fdts/fvp-base-gicv5.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-11T13:59:55Z",
+      "side": 1,
+      "message": "I wonder if we want to make it more dynamic and leverage CPU_MAP / CPUS macros?\nObviously this can be done later!",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "f481a97c120d17904a6fc534cc6d2be15a0dfbb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb9d7f9_f002749e",
+        "filename": "fdts/fvp-base-gicv5.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-11T13:59:55Z",
+      "side": 1,
+      "message": "For the posterity, ... I still don\u0027t get why we declare the EL3 physical timer here. This interrupt will never be managed by the normal world. Does it break any test if removing this line?",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "f481a97c120d17904a6fc534cc6d2be15a0dfbb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f220b2_55e1fb8f",
+        "filename": "fdts/fvp-base-gicv5.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-11T13:59:55Z",
+      "side": 1,
+      "message": "All PE timer interrupts shall be level-triggered according to \u0027Architected PPI ID Handling modes\u0027 table.",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "f481a97c120d17904a6fc534cc6d2be15a0dfbb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebd1ac3_6604c45d",
+        "filename": "include/dt-bindings/interrupt-controller/arm-gicv5.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-11T13:59:55Z",
+      "side": 1,
+      "message": "I see it\u0027s the case of 2 other files in this directory but is there a reason for using this license ?",
+      "range": {
+        "startLine": 4,
+        "startChar": 28,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "f481a97c120d17904a6fc534cc6d2be15a0dfbb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
