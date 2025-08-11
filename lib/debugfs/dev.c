@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -684,6 +684,15 @@ chan_t *deverrmount(chan_t *channel, const char *spec)
  * function.
  ******************************************************************************/
 int deverrwrite(chan_t *channel, void *buf, int n)
+{
+	return -1;
+}
+
+/*******************************************************************************
+ * This function is the default error implementation of the driver stat
+ * function.
+ ******************************************************************************/
+int deverrstat(chan_t *c, const char *file, dir_t *dir)
 {
 	return -1;
 }
