@@ -190,6 +190,40 @@ int32_t         w0 == SMC_OK on success
 uint32_t        w1: number of bytes read on success.
 =============== ==========================================================
 
+WRITE
+~~~~
+
+Description
+^^^^^^^^^^^
+
+This operation writes a number of bytes to a file descriptor obtained by
+a previous call to OPEN. Presently, this operation is only supported for
+the console driver.
+
+Parameters
+^^^^^^^^^^
+
+======== ============================================================
+uint32_t FunctionID (0x87000010 / 0xC7000010)
+uint32_t ``WRITE``
+uint32_t File descriptor id returned by OPEN
+uint32_t Number of bytes to write
+======== ============================================================
+
+Return values
+^^^^^^^^^^^^^
+
+On success, where the written bytes appears depends on the type of the file
+represented by the file descriptor.
+
+=============== ==========================================================
+int32_t         w0 == SMC_OK on success
+
+                w0 == DEBUGFS_E_INVALID_PARAMS if write operation failed
+
+uint32_t        w1: number of bytes written on success.
+=============== ==========================================================
+
 SEEK
 ~~~~
 
@@ -335,9 +369,8 @@ uint32_t        w1: On success, debugfs interface version, 32 bits
                 minor version in lower 16 bits.
 =============== ======================================================
 
-* CREATE(1) and WRITE (5) command identifiers are unimplemented and
-  return `SMC_UNK`.
+* The CREATE(1) command identifier is unimplemented and returns `SMC_UNK`.
 
 --------------
 
-*Copyright (c) 2024, Arm Limited and Contributors. All rights reserved.*
+*Copyright (c) 2025, Arm Limited and Contributors. All rights reserved.*
