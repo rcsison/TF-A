@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7e0660_8dd3c56c",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-11T23:20:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6b9ac6eb_1697d9a8",
+      "range": {
+        "startLine": 603,
+        "startChar": 24,
+        "endLine": 604,
+        "endChar": 68
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2a5119e_70af1c24",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-11T07:55:32Z",
       "side": 1,
       "message": "this is not the right place for this. The exception class of 0x1f is simply an IMP DEF exception, this happens to be used for instruction patching and instruction patching happens to be the only use case for this in tf-a but that is not necessarily true.\n\nMaybe in the `CPU specific operations framework` section of docs?",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 75
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e8cada_15720a8d",
+        "filename": "docs/components/exception-handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-11T23:20:08Z",
+      "side": 1,
+      "message": "I\u0027ll move it there in the next patch.",
+      "parentUuid": "b2a5119e_70af1c24",
       "range": {
         "startLine": 618,
         "startChar": 0,
@@ -104,6 +152,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c2601e_2b64ff44",
+        "filename": "include/lib/cpus/aarch64/imp_def_el3_traps.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-11T23:20:08Z",
+      "side": 1,
+      "message": "So far every CPU that supports instruction patching shares these definitions so that would probably be a good refactoring change. I don\u0027t see any reason for each CPU to have their own copy.",
+      "parentUuid": "351fed23_492c0ae7",
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba3adb9e_e387dc2b",
@@ -117,6 +183,24 @@
       "writtenOn": "2025-08-11T07:55:32Z",
       "side": 1,
       "message": "would it make sense to add a third macro for a single instruction that needs patching and to convert this?",
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fa3bd6_5343e6a5",
+        "filename": "lib/cpus/aarch64/neoverse_n1.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-11T23:20:08Z",
+      "side": 1,
+      "message": "Instruction patching is done often enough that it probably wouldn\u0027t hurt to abstract this into a macro. My thinking there would be to add the macro in this patch, then change over the existing erratum in a future refactoring patch?",
+      "parentUuid": "ba3adb9e_e387dc2b",
       "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
