@@ -22,6 +22,30 @@
       },
       "revId": "89941f473e3bda162ca14d61e4faee20650ea9f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812ba067_5f4ba347",
+        "filename": "bl31/interrupt_mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001510
+      },
+      "writtenOn": "2025-08-11T08:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "852d2e5c_d01a48df",
+      "range": {
+        "startLine": 137,
+        "startChar": 35,
+        "endLine": 137,
+        "endChar": 43
+      },
+      "revId": "89941f473e3bda162ca14d61e4faee20650ea9f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
