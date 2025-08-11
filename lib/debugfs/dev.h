@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -111,6 +111,7 @@ int devstat(chan_t *dirc, const char *file, dir_t *dir,
 
 chan_t *deverrmount(chan_t *c, const char *spec);
 int deverrwrite(chan_t *c, void *buf, int n);
+int deverrstat(chan_t *c, const char *file, dir_t *dir);
 int deverrseek(chan_t *c, long off, int whence);
 
 extern dev_t *const devtab[];
