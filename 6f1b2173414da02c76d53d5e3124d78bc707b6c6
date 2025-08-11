@@ -39,6 +39,30 @@
       },
       "revId": "6f1b2173414da02c76d53d5e3124d78bc707b6c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4182f6_1243ec54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-08-11T19:11:39Z",
+      "side": 1,
+      "message": "The `spmd_secure_interrupt_handler` code does the following:\n```\n#if SPMD_SPM_AT_SEL2\n\tcm_el2_sysregs_context_save(NON_SECURE);\n#else\n\tcm_el1_sysregs_context_save(NON_SECURE);\n\n#if CTX_INCLUDE_FPREGS || CTX_INCLUDE_SVE_REGS\n\t/*\n\t * The hint bit denoting absence of SVE live state is effectively false\n\t * in this scenario where execution was trapped to EL3 due to FIQ.\n\t */\n\tsimd_ctx_save(NON_SECURE, false);\n#endif\n#endif\n/* ...some more lines... */\n#if CTX_INCLUDE_FPREGS || CTX_INCLUDE_SVE_REGS\n\tsimd_ctx_restore(SECURE);\n#endif\n```\n\nThis doesn\u0027t seem correct to me when `CTX_INCLUDE_FPREGS\u003d\u003d1 \u0026\u0026 SPMD_SPM_AT_SEL2\u003d\u003d1` because the restore overwrites the FP registers without saving the non-secure values first. The Trusty fpsimd tests have been failing with this combination, I had to pass in `CTX_INCLUDE_FPREGS\u003d0` to fix them.",
+      "parentUuid": "0cf4f70e_11bc7dfc",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "6f1b2173414da02c76d53d5e3124d78bc707b6c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
