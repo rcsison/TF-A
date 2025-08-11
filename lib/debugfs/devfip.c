@@ -164,7 +164,7 @@ static int fipgen(chan_t *c, const dirtab_t *tab, int ntab, int n, dir_t *dir)
 		make_dir_entry(c, dir, uuidnames[i].name,
 			       entry.size, n, O_READ);
 	} else {
-		// TODO: set name depending on uuid node value
+		/* TODO: set name depending on uuid node value */
 		make_dir_entry(c, dir, unk, entry.size, n, O_READ);
 	}
 
