@@ -22,6 +22,30 @@
       },
       "revId": "6cd0c216523d87f2c2d06f5674968bf3bf97a8db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0d623b_b0b34d88",
+        "filename": "include/lib/el3_runtime/context_mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-11T11:09:18Z",
+      "side": 1,
+      "message": "Boyan and I just had a brief chat about this following the [previous very similar discussion](https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/34757/comment/0b6beff1_63b08c67/), but we\u0027ve concluded that the most appropriate short-term solution to this is probably to introduce a typedef for the security state, a la:\n\n```\ntypedef unsigned long security_state_t;\n```\n\nThat\u0027s because the  underlying type for security state values is `unsigned long`, so it\u0027s not appropriate for us to prescribe a different type in these function prototypes:\n\n```\n───────┬─────────────────────────────────────────────────────────────────────────\n       │ File: lib/psci/psci_setup.c\n───────┼─────────────────────────────────────────────────────────────────────────\n  80   │         cm_set_context_by_index(node_idx,\n  81   │                     (void *) \u0026psci_ns_context[node_idx],\n  82   │                     NON_SECURE);\n───────┴─────────────────────────────────────────────────────────────────────────\n───────┬─────────────────────────────────────────────────────────────────────────\n       │ File: include/common/ep_info.h\n───────┼─────────────────────────────────────────────────────────────────────────\n  19   │ #define SECURE      EP_SECURE\n  20   │ #define NON_SECURE  EP_NON_SECURE\n  21   │ #define REALM       EP_REALM\n───────┴─────────────────────────────────────────────────────────────────────────\n───────┬─────────────────────────────────────────────────────────────────────────\n       │ File: include/export/common/ep_info_exp.h\n───────┼─────────────────────────────────────────────────────────────────────────\n  27   │ /*\n  28   │  * Security state of the image. Bit 0 and\n  29   │  * bit 5 are used to determine the security\n  30   │  * state of the image as follows:\n  31   │  *\n  32   │  * ---------------------------------\n  33   │  *  Bit 5 | Bit 0 | Security state\n  34   │  * ---------------------------------\n  35   │  *   0        0      EP_SECURE\n  36   │  *   0        1      EP_NON_SECURE\n  37   │  *   1        1      EP_REALM\n  38   │  */\n  39   │ #define EP_SECURITY_MASK    UL(0x21)\n  40   │ #define EP_SECURITY_SHIFT   UL(0)\n  41   │ #define EP_SECURE       UL(0x0)\n  42   │ #define EP_NON_SECURE       UL(0x1)\n  43   │ #define EP_REALM        UL(0x21)\n───────┴─────────────────────────────────────────────────────────────────────────\n```\n\nWhen we\u0027ve got the time we can patch up these macros to cast to `security_state_t` instead, and fix up any of their users.\n\nCC @Yann-lms @manish-pandey-arm @loosper-arm",
+      "parentUuid": "5ba36225_84f4138f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "6cd0c216523d87f2c2d06f5674968bf3bf97a8db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
