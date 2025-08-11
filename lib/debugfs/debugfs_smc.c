@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -76,9 +76,9 @@ uintptr_t debugfs_smc_handler(unsigned int smc_fid,
 		SMC_RET1(handle, DEBUGFS_E_DENIED);
 	}
 
-	/* Expect a SiP service fast call */
+	/* Expect a fast call */
 	if ((GET_SMC_TYPE(smc_fid) != SMC_TYPE_FAST) ||
-		(GET_SMC_OEN(smc_fid) != OEN_SIP_START)) {
+		(GET_SMC_OEN(smc_fid) != OEN_VEN_EL3_START)) {
 		SMC_RET1(handle, SMC_UNK);
 	}
 
@@ -179,12 +179,15 @@ uintptr_t debugfs_smc_handler(unsigned int smc_fid,
 		}
 		break;
 
+	case WRITE:
+		ret = write(arg2, DEBUGFS_SHARED_BUF_VIRT, arg3);
+		if (ret >= 0) {
+			smc_ret = SMC_OK;
+			smc_resp = ret;
+		}
+		break;
 	/* Not implemented */
 	case CREATE:
-		/* Intentional fall-through */
-
-	/* Not implemented */
-	case WRITE:
 		/* Intentional fall-through */
 
 	default:
