@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89995653_9137ebab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-11T07:55:32Z",
+      "side": 1,
+      "message": "largely cosmetic, nothing on the code",
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9ac6eb_1697d9a8",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-11T07:55:32Z",
+      "side": 1,
+      "message": "this is entirely transparent to the caller so this comment is out of place here, it\u0027s more appropriate in the `declare_cpu_ops_eh` defintion or maybe just the docs. And then the first part is a bit self-explanatory too",
+      "range": {
+        "startLine": 603,
+        "startChar": 24,
+        "endLine": 604,
+        "endChar": 68
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a5119e_70af1c24",
+        "filename": "docs/components/exception-handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-11T07:55:32Z",
+      "side": 1,
+      "message": "this is not the right place for this. The exception class of 0x1f is simply an IMP DEF exception, this happens to be used for instruction patching and instruction patching happens to be the only use case for this in tf-a but that is not necessarily true.\n\nMaybe in the `CPU specific operations framework` section of docs?",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 75
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a300054_43a52c0a",
+        "filename": "include/lib/cpus/aarch64/imp_def_el3_traps.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-11T07:55:32Z",
+      "side": 1,
+      "message": "I think it would make better sense to call this file arm_cpu_macros.S and have the instruction patching macros in here. This way everything is in one place and any cpu that needs instruction patching can simply include this file while all cpus that don\u0027t (which is most) won\u0027t see this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351fed23_492c0ae7",
+        "filename": "include/lib/cpus/aarch64/imp_def_el3_traps.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-11T07:55:32Z",
+      "side": 1,
+      "message": "these are defined for a few cpus. Would it makse sense to use the definitions from here?",
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3adb9e_e387dc2b",
+        "filename": "lib/cpus/aarch64/neoverse_n1.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-11T07:55:32Z",
+      "side": 1,
+      "message": "would it make sense to add a third macro for a single instruction that needs patching and to convert this?",
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
