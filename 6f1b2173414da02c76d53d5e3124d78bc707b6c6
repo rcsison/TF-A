@@ -87,6 +87,30 @@
       },
       "revId": "6f1b2173414da02c76d53d5e3124d78bc707b6c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3a23c9_01da85ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-08-11T23:25:22Z",
+      "side": 1,
+      "message": "Ah good catch, looks like https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/35175 fixed this for 2.13. Trusty is still on 2.12 which didn\u0027t have that, I\u0027ll go cherry-pick it. Thanks, I\u0027ll abandon this one!",
+      "parentUuid": "498ba70f_f15d2c26",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "6f1b2173414da02c76d53d5e3124d78bc707b6c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
