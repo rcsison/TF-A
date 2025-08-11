@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c136c9f7_d24e95c5",
+        "filename": "docs/security_advisories/security-advisory-tfv-6.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-11T15:31:11Z",
+      "side": 1,
+      "message": "Variant 3a",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 9
+      },
+      "revId": "68d28d88ba7d9fc43cb1c4581c59ddf9ff485142",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529eec05_a1621a89",
+        "filename": "docs/security_advisories/security-advisory-tfv-6.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-11T15:31:11Z",
+      "side": 1,
+      "message": "Links are not active. We need _ at the end like `CVE-2018-3640`_ for all three links and just one closing quote in CVE-2018-3639.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "68d28d88ba7d9fc43cb1c4581c59ddf9ff485142",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
