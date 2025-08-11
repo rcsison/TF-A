@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e76a953_d70d6ce7",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-11T13:18:54Z",
+      "side": 1,
+      "message": "typo: boot",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "52153ddf4fea0ffa402646744a0e49e7503b2e27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
