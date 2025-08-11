@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "204849c1_b2df22c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-11T08:28:52Z",
+      "side": 1,
+      "message": "This is a fix not a feature. Please stop copying/pasting the commit message.\n\nPlease explain why the original condition causes a dead code issue.",
+      "revId": "3810b55417585f15fa33bc3e564e2bcd8d31b608",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
