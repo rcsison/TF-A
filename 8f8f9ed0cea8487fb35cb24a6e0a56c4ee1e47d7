@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "966a9239_de128131",
+        "filename": "plat/mediatek/drivers/dcm/mt8189/mtk_dcm_utils.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001771
+      },
+      "writtenOn": "2025-08-12T12:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51c94681_7b944d5c",
+      "revId": "8f8f9ed0cea8487fb35cb24a6e0a56c4ee1e47d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f605be07_00af6202",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-12T05:58:40Z",
       "side": 1,
       "message": "This is identical to `mt8188/mtk_dcm_utils.h`.",
+      "revId": "8f8f9ed0cea8487fb35cb24a6e0a56c4ee1e47d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df06870d_a588150a",
+        "filename": "plat/mediatek/drivers/dcm/mt8189/mtk_dcm_utils.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001771
+      },
+      "writtenOn": "2025-08-12T12:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f605be07_00af6202",
       "revId": "8f8f9ed0cea8487fb35cb24a6e0a56c4ee1e47d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
