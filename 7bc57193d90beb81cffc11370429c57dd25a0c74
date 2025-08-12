@@ -114,6 +114,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48f80768_38dc74df",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-12T02:49:17Z",
+      "side": 1,
+      "message": "is there a patch coming up where we call this in a cpu file?",
+      "range": {
+        "startLine": 686,
+        "startChar": 7,
+        "endLine": 686,
+        "endChar": 38
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7cd143_72d52b4e",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-12T02:49:17Z",
+      "side": 1,
+      "message": "can you add description for the slot argument?",
+      "range": {
+        "startLine": 739,
+        "startChar": 70,
+        "endLine": 739,
+        "endChar": 74
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a300054_43a52c0a",
         "filename": "include/lib/cpus/aarch64/imp_def_el3_traps.h",
         "patchSetId": 1
