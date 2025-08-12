@@ -107,6 +107,7 @@ void opteed_cpu_on_finish_handler(u_register_t unused)
 	assert(optee_vector_table);
 	assert(get_optee_pstate(optee_ctx->state) == OPTEE_PSTATE_OFF ||
 	       get_optee_pstate(optee_ctx->state) == OPTEE_PSTATE_UNKNOWN);
+	(void)memset(&optee_on_entrypoint, 0, sizeof(optee_on_entrypoint));
 
 	opteed_init_optee_ep_state(&optee_on_entrypoint, opteed_rw,
 				(uint64_t)&optee_vector_table->cpu_on_entry,
