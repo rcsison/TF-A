@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2024, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -161,6 +161,7 @@
 #define GICR_V4_PCPUBASE_SHIFT	0x12
 #define GICR_V3_PCPUBASE_SHIFT	0x11
 #define GICR_SGIBASE_OFFSET	U(65536)	/* 64 KB */
+#define GICR_VLPIBASE_OFFSET	U(0x20000)	/* 128 KB */
 #define GICR_CTLR		U(0x0)
 #define GICR_IIDR		U(0x04)
 #define GICR_TYPER		U(0x08)
@@ -255,6 +256,15 @@
 #define GIC_PRODUCT_ID_GIC600	U(0x2)
 #define GIC_PRODUCT_ID_GIC600AE	U(0x3)
 #define GIC_PRODUCT_ID_GIC700	U(0x4)
+
+#define GITS_BASE_OFFSET		U(0x20000)
+#define GITS_CTLR		U(0x0)
+
+#define GITS_CTLR_QUIESCENT_BIT	BIT_32(31)
+#define GITS_CTLR_ENABLED_BIT	BIT_32(0)
+
+/* GICv4 specific bit definitions */
+#define GICR_VPENDBASER_VALID_BIT	BIT_32(0)
 
 /*
  * Note that below revisions and variants definations are as per GIC600/GIC600AE
@@ -573,6 +583,8 @@ void gicv3_rdistif_init_restore(unsigned int proc_num, const gicv3_redist_ctx_t 
 void gicv3_rdistif_save(unsigned int proc_num, gicv3_redist_ctx_t * const rdist_ctx);
 void gicv3_its_save_disable(uintptr_t gits_base, gicv3_its_ctx_t * const its_ctx);
 void gicv3_its_restore(uintptr_t gits_base, const gicv3_its_ctx_t * const its_ctx);
+unsigned int gicv3_disable_LPIs(void);
+unsigned int gicv3_enable_LPIs(void);
 
 unsigned int gicv3_get_running_priority(void);
 unsigned int gicv3_get_interrupt_active(unsigned int id, unsigned int proc_num);
