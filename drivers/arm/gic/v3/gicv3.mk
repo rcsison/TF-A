@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2013-2022, Arm Limited and Contributors. All rights reserved.
+# Copyright (c) 2013-2025, Arm Limited and Contributors. All rights reserved.
 # Copyright (c) 2021, NVIDIA Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -17,7 +17,8 @@ GIC600_ERRATA_WA_2384374	?=	${GICV3_SUPPORT_GIC600}
 GICV3_SOURCES	+=	drivers/arm/gic/v3/gicv3_main.c		\
 			drivers/arm/gic/v3/gicv3_helpers.c	\
 			drivers/arm/gic/v3/gicdv3_helpers.c	\
-			drivers/arm/gic/v3/gicrv3_helpers.c
+			drivers/arm/gic/v3/gicrv3_helpers.c	\
+			drivers/arm/gic/v3/gits_helpers.c
 
 ifeq (${GICV3_SUPPORT_GIC600AE_FMU}, 1)
 GICV3_SOURCES	+=	drivers/arm/gic/v3/gic600ae_fmu.c	\

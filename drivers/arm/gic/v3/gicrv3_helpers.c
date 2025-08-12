@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2020, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -136,4 +136,32 @@ void gicr_set_icfgr(uintptr_t base, unsigned int id, unsigned int cfg)
 	mmio_clrsetbits_32(base + GICR_OFFSET(ICFG, id),
 				(uint32_t)GIC_CFG_MASK << bit_shift,
 				(cfg & GIC_CFG_MASK) << bit_shift);
+}
+
+void gicr_clear_ctlrenableLPI(uintptr_t base)
+{
+	mmio_clrsetbits_32(base + GICR_CTLR,
+			GICR_CTLR_EN_LPIS_BIT, 0U);
+	gicr_wait_for_pending_write(base);
+}
+
+void gicr_set_ctlrenableLPI(uintptr_t base)
+{
+	mmio_setbits_32(base + GICR_CTLR,
+			GICR_CTLR_EN_LPIS_BIT);
+	gicr_wait_for_pending_write(base);
+}
+
+void gicr_clear_vpendbaser_valid(uintptr_t base)
+{
+	mmio_clrsetbits_32(base + GICR_PENDBASER,
+			GICR_VPENDBASER_VALID_BIT, 0U);
+	gicr_wait_for_pending_write(base);
+}
+
+void gicr_set_vpendbaser_valid(uintptr_t base)
+{
+	mmio_setbits_32(base + GICR_PENDBASER,
+			GICR_VPENDBASER_VALID_BIT);
+	gicr_wait_for_pending_write(base);
 }
