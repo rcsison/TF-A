@@ -895,6 +895,7 @@ static void manage_extensions_nonsecure(cpu_context_t *ctx)
 	if (is_feat_brbe_supported()) {
 		brbe_enable(ctx);
 	}
+
 #endif /* IMAGE_BL31 */
 }
 
@@ -947,6 +948,7 @@ static void manage_extensions_nonsecure_el2_unused(void)
 	if (is_feat_pauth_supported()) {
 		pauth_enable_el2();
 	}
+
 #endif /* IMAGE_BL31 */
 }
 #endif /* INIT_UNUSED_NS_EL2 */
@@ -1181,6 +1183,17 @@ void cm_prepare_el3_exit(size_t security_state)
 			 * by platforms and hence is locked a bit late.
 			 */
 			write_fgwte3_el3(FGWTE3_EL3_LATE_INIT_VAL);
+		}
+
+		if (is_feat_mpam_pe_bw_ctrl_supported()) {
+			/*
+			 * Disables EL3 trapping of MPAM PE-side bandwidth
+			 * control registers - MPAMBW2_EL2, MPAMBWCAP_EL2,
+			 * MPAMBW1_EL1, MPAMBW0_EL1, MPAMBWSM_EL1,
+			 * MPAMBWIDR_EL1.
+			 */
+			write_mpambw3_el3(read_mpambw3_el3()	|
+					  MPAMBW3_EL3_NTRAPLOWER_BIT);
 		}
 	}
 #if (!CTX_INCLUDE_EL2_REGS)

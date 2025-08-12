@@ -38,4 +38,18 @@ void mpam_init_el2_unused(void)
 		write_mpamhcr_el2(0ULL);
 	}
 
+	if (is_feat_mpam_pe_bw_ctrl_supported()) {
+
+		/*
+		 * Configure MPAMBW2_EL2 to allow EL1 direct access to
+		 * specific MPAM bandwidth registers (MPAMBWIDR_EL1,
+		 * MPAMBW0_EL1, MPAMBW1_EL1, MPAMBWSM_EL1)
+		 * by disabling traps for these accesses.
+		 */
+		write_mpambw2_el2(read_mpambw2_el2()			|
+				MPAMBW2_EL2_NTRAP_MPAMBWIDR_EL1		|
+				MPAMBW2_EL2_NTRAP_MPAMBW0_EL1		|
+				MPAMBW2_EL2_NTRAP_MPAMBW1_EL1		|
+				MPAMBW2_EL2_NTRAP_MPAMBWSM_EL1);
+	}
 }
