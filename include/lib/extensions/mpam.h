@@ -23,4 +23,6 @@ static inline void mpam_init_el2_unused(void)
 }
 #endif /* ENABLE_FEAT_MPAM */
 
+void mpam_pe_bw_ctrl_init_el3(void);
+
 #endif /* MPAM_H */
