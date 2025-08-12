@@ -695,6 +695,9 @@ void cm_manage_extensions_el3(unsigned int my_idx)
 	if (is_feat_fgwte3_supported()) {
 		write_fgwte3_el3(FGWTE3_EL3_EARLY_INIT_VAL);
 	}
+
+	mpam_init_el3();
+
 	pmuv3_init_el3();
 }
 
