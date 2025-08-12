@@ -947,6 +947,7 @@ static void manage_extensions_nonsecure_el2_unused(void)
 	if (is_feat_pauth_supported()) {
 		pauth_enable_el2();
 	}
+
 #endif /* IMAGE_BL31 */
 }
 #endif /* INIT_UNUSED_NS_EL2 */
@@ -1181,6 +1182,29 @@ void cm_prepare_el3_exit(size_t security_state)
 			 * by platforms and hence is locked a bit late.
 			 */
 			write_fgwte3_el3(FGWTE3_EL3_LATE_INIT_VAL);
+		}
+
+		if (is_feat_mpam_pe_bw_ctrl_supported()) {
+			u_register_t mpambw3_el3;
+
+			/*
+			 * Disables EL3 trapping of MPAM PE-side bandwidth
+			 * control registers - MPAMBW2_EL2, MPAMBWCAP_EL2,
+			 * MPAMBW1_EL1, MPAMBW0_EL1, MPAMBWSM_EL1,
+			 * MPAMBWIDR_EL1.
+			 */
+			mpambw3_el3 = read_mpambw3_el3()	|
+					  MPAMBW3_EL3_NTRAPLOWER_BIT;
+
+			/*
+			 * Disable use of MPAM PE side bandwidth controls in EL3
+			 * since we don't need it in EL3.
+			 */
+			mpambw3_el3 &= ~(MPAMBW3_EL3_HW_SCALE_ENABLE_BIT	|
+					 MPAMBW3_EL3_ENABLED_BIT		|
+					 MPAMBW3_EL3_HARDLIM_BIT);
+
+			write_mpambw3_el3(mpambw3_el3);
 		}
 	}
 #if (!CTX_INCLUDE_EL2_REGS)
