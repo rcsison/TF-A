@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "157e7e47_5876c0d4",
+        "filename": "plat/mediatek/drivers/dcm/mt8189/mtk_dcm_utils.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001771
+      },
+      "writtenOn": "2025-08-12T02:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96843599_e52afec2",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "17f77a85bdbbfb2421516ac4e0d3905fd57e4346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bb2cd79_e592bcde",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-12T00:49:57Z",
       "side": 1,
       "message": "Exceeds 80 characters per line",
+      "range": {
+        "startLine": 14,
+        "startChar": 41,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "17f77a85bdbbfb2421516ac4e0d3905fd57e4346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee84c72b_d6f058a2",
+        "filename": "plat/mediatek/drivers/dcm/mt8189/mtk_dcm_utils.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001771
+      },
+      "writtenOn": "2025-08-12T02:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb2cd79_e592bcde",
       "range": {
         "startLine": 14,
         "startChar": 41,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad65190_bab2b054",
+        "filename": "plat/mediatek/drivers/dcm/mt8189/mtk_dcm_utils.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001771
+      },
+      "writtenOn": "2025-08-12T02:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecea9f26_5d1cda31",
+      "range": {
+        "startLine": 18,
+        "startChar": 39,
+        "endLine": 18,
+        "endChar": 78
+      },
+      "revId": "17f77a85bdbbfb2421516ac4e0d3905fd57e4346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00cc21e9_15643781",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80a2d35_c5fabdbf",
+        "filename": "plat/mediatek/drivers/dcm/mt8189/mtk_dcm_utils.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001771
+      },
+      "writtenOn": "2025-08-12T02:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00cc21e9_15643781",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "17f77a85bdbbfb2421516ac4e0d3905fd57e4346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc81e5a0_fec17fc9",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-08-12T00:49:57Z",
       "side": 1,
       "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "17f77a85bdbbfb2421516ac4e0d3905fd57e4346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ccf31b_f8585419",
+        "filename": "plat/mediatek/drivers/dcm/mt8189/mtk_dcm_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001771
+      },
+      "writtenOn": "2025-08-12T02:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc81e5a0_fec17fc9",
       "range": {
         "startLine": 2,
         "startChar": 17,
