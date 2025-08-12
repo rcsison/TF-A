@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec8ab6d9_685e93e5",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-12T10:12:36Z",
+      "side": 0,
+      "message": "Yes, I think this is a minor version bump as it does not break compatibility.",
+      "parentUuid": "402e532b_894115b8",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71cd5eef_ee3d1e12",
         "filename": "docs/components/rmm-el3-comms-spec.rst",
         "patchSetId": 2
@@ -79,6 +103,24 @@
       "side": 0,
       "message": "Ah, I change that in the subsequent patch, as this also bumps the interface version, and we wanted to tie this together. I can pull this in here, if you prefer?",
       "parentUuid": "71cd5eef_ee3d1e12",
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf1073f_aabe6e66",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-12T10:12:36Z",
+      "side": 0,
+      "message": "I think we will merge together, so its OK having the description in next patch.",
+      "parentUuid": "28aa970f_086818bf",
       "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
