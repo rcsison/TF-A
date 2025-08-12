@@ -695,6 +695,10 @@ void cm_manage_extensions_el3(unsigned int my_idx)
 	if (is_feat_fgwte3_supported()) {
 		write_fgwte3_el3(FGWTE3_EL3_EARLY_INIT_VAL);
 	}
+
+	if (is_feat_mpam_pe_bw_ctrl_supported()) {
+		mpam_pe_bw_ctrl_init_el3();
+	}
 	pmuv3_init_el3();
 }
 
@@ -1182,6 +1186,7 @@ void cm_prepare_el3_exit(size_t security_state)
 			 */
 			write_fgwte3_el3(FGWTE3_EL3_LATE_INIT_VAL);
 		}
+
 	}
 #if (!CTX_INCLUDE_EL2_REGS)
 	/* Restore EL1 system registers, only when CTX_INCLUDE_EL2_REGS=0 */
