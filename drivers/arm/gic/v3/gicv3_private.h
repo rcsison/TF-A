@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2021, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, ARM Limited and Contributors. All rights reserved.
  * Copyright (c) 2023, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -230,6 +230,12 @@ void gicr_clr_igrpmodr(uintptr_t base, unsigned int id);
 void gicr_clr_igroupr(uintptr_t base, unsigned int id);
 void gicr_set_ipriorityr(uintptr_t base, unsigned int id, unsigned int pri);
 void gicr_set_icfgr(uintptr_t base, unsigned int id, unsigned int cfg);
+void gicr_disableLPI(uintptr_t base);
+void gicr_enableLPI(uintptr_t base);
+void gicr_vpendbaser_invalidate(uintptr_t base);
+void gicr_vpendbaser_validate(uintptr_t base);
+void gits_disable(uintptr_t base);
+void gits_enable(uintptr_t base);
 
 /*******************************************************************************
  * Private GICv3 helper function prototypes
@@ -696,13 +702,9 @@ static inline void gits_write_baser(uintptr_t base, unsigned int its_table_id,
 	mmio_write_64(base + GITS_BASER + (8U * its_table_id), val);
 }
 
-/*
- * Wait for Quiescent bit when GIC ITS is disabled
- */
 static inline void gits_wait_for_quiescent_bit(uintptr_t gits_base)
 {
-	assert((gits_read_ctlr(gits_base) & GITS_CTLR_ENABLED_BIT) == 0U);
-	while ((gits_read_ctlr(gits_base) & GITS_CTLR_QUIESCENT_BIT) == 0U) {
+	while ((gits_read_ctlr(gits_base + GITS_CTLR) & GITS_CTLR_QUIESCENT_BIT) == 0U) {
 	}
 }
 

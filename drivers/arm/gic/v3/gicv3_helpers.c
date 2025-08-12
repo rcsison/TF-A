@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2023, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -468,4 +468,71 @@ void gicv3_get_component_prodid_rev(const uintptr_t gicd_base,
 	 */
 	*gic_rev |= gic_variant << 0x4;
 
+}
+
+unsigned int gicv3_disable_LPIs(void)
+{
+	assert(gicv3_driver_data != NULL);
+	assert(gicv3_driver_data->gicd_base != 0U);
+	assert(gicv3_driver_data->rdistif_base_addrs != NULL);
+
+	uintptr_t gicd_base = gicv3_driver_data->gicd_base;
+	uintptr_t gits_base = gicd_base + GITS_BASE_OFFSET;
+
+	unsigned int typer_reg = gicd_read_typer(gicd_base);
+	if ((typer_reg & TYPER_LPIS) == 0U) {
+		INFO("LPI not supported\n");
+		return 0;
+	}
+
+	gits_disable(gits_base);
+
+	for (int i = 0; i < gicv3_driver_data->rdistif_num; i++) {
+		uintptr_t gicr_base = gicv3_driver_data->rdistif_base_addrs[i];
+
+		if (gicr_base == 0U) {
+			continue;
+		}
+
+		gicr_disableLPI(gicr_base);
+
+/* GICv4 */
+#if GIC_ENABLE_V4_EXTN
+		uintptr_t vlpi_base = gicr_base + GICR_VLPIBASE_OFFSET;
+		gicr_vpendbaser_invalidate(vlpi_base);
+#endif
+	}
+
+	return 0;
+}
+
+unsigned int gicv3_enable_LPIs(void)
+{
+	assert(gicv3_driver_data != NULL);
+	assert(gicv3_driver_data->gicd_base != 0U);
+	assert(gicv3_driver_data->rdistif_base_addrs != NULL);
+
+	uintptr_t gicd_base = gicv3_driver_data->gicd_base;
+	uintptr_t gits_base = gicd_base + GITS_BASE_OFFSET;
+
+	gits_enable(gits_base);
+
+	for (int i = 0; i < gicv3_driver_data->rdistif_num; i++) {
+		uintptr_t gicr_base = gicv3_driver_data->rdistif_base_addrs[i];
+
+		if (gicr_base == 0U) {
+			continue;
+		}
+
+		gicr_enableLPI(gicr_base);
+
+/* GICv4 */
+#if GIC_ENABLE_V4_EXTN
+		uintptr_t vlpi_base = gicr_base + GICR_VLPIBASE_OFFSET;
+		gicr_vpendbaser_validate(vlpi_base);
+#endif
+	}
+
+	panic();
+	return 0;
 }
