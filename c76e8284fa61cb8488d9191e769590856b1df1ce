@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b4f0bb3_e0bfbe82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-08-13T19:37:58Z",
+      "side": 1,
+      "message": "Okay, makes sense.",
+      "parentUuid": "c1f16e57_ab9d09d2",
+      "revId": "c76e8284fa61cb8488d9191e769590856b1df1ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2813fb84_8d842247",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
