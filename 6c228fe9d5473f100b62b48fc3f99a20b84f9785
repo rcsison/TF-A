@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4b7455_2a004ccf",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-13T10:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce78a88_afa67795",
+      "range": {
+        "startLine": 103,
+        "startChar": 111,
+        "endLine": 103,
+        "endChar": 115
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea18165_286cffc6",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-13T10:29:09Z",
+      "side": 1,
+      "message": "I reworded the sentence, since it wasn\u0027t clear to me either ;-)",
+      "parentUuid": "97b2de4d_37e481b9",
+      "range": {
+        "startLine": 103,
+        "startChar": 126,
+        "endLine": 103,
+        "endChar": 132
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dd2cc5c_6e33419c",
@@ -93,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79db7b6_d3977ce7",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-13T10:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e515b14b_474eed03",
+      "range": {
+        "startLine": 155,
+        "startChar": 36,
+        "endLine": 155,
+        "endChar": 37
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f8ff31_7fd2146d",
@@ -106,6 +178,30 @@
       "writtenOn": "2025-08-12T10:26:41Z",
       "side": 1,
       "message": "Live Activations or warm boots.",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d3e5db_8f32d8e7",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-13T10:29:09Z",
+      "side": 1,
+      "message": "not sure I understand the \"warm boots\" part. This is a per-CPU value, so we just need it for LFA?",
+      "parentUuid": "c6f8ff31_7fd2146d",
       "range": {
         "startLine": 156,
         "startChar": 22,
