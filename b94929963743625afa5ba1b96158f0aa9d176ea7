@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2cfb5a76_36c6ff34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-08-13T12:40:04Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll fix.",
+      "parentUuid": "a193254e_d884d9ae",
+      "range": {
+        "startLine": 12,
+        "startChar": 43,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "b94929963743625afa5ba1b96158f0aa9d176ea7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2a35b99f_c892d525",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2025-08-13T12:24:29Z",
       "side": 1,
       "message": "In the mid term it wouldbe good adding a juno test config along with testing the EL3 SPMC. Current might get approved and merged without any testing backing up.",
+      "revId": "b94929963743625afa5ba1b96158f0aa9d176ea7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec9747a_65152455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-08-13T12:40:04Z",
+      "side": 1,
+      "message": "Right. at least after the https://github.com/tianocore/edk2-platforms/pull/839 is merged (Juno support StandaloneMm).\nLet\u0027s add test config with this.\n\nThanks",
+      "parentUuid": "beae9676_e8a58524",
       "revId": "b94929963743625afa5ba1b96158f0aa9d176ea7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
