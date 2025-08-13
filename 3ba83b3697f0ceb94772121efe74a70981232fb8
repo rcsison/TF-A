@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f938ae_b8c3a840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-13T07:32:12Z",
+      "side": 1,
+      "message": "This patch is quite similar to the other such patch that Chris voted against. Please put all MISRA patches on the same patchstack, and ideally squish ones that address the same rule, so we can review more easily",
+      "revId": "3ba83b3697f0ceb94772121efe74a70981232fb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
