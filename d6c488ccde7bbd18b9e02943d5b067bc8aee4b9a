@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93aa44a4_189bd229",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-08-13T17:47:58Z",
+      "side": 1,
+      "message": "For example, in lib/psci/psci_setup.c, there is an array:\n\n```\nstatic cpu_context_t psci_ns_context[PLATFORM_CORE_COUNT];\n```\n\nand each of them is attached to `percpu-data`. This patch intends to have the start address and the size of each element to be aligned to `CACHE_WRITEBACK_GRANULE`.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 51
+      },
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
