@@ -16,6 +16,24 @@
       "message": "failures are genuine, there seems to be some rpi code that interacts with the patch below",
       "revId": "ecf52ecb7dffd63c71906f3f121f56acd6856447",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c836960_01fd5f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001510
+      },
+      "writtenOn": "2025-08-13T05:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab4a85a_3a0cdb5d",
+      "revId": "ecf52ecb7dffd63c71906f3f121f56acd6856447",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
