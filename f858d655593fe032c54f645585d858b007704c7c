@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9621c06_c6f30d93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-13T08:44:08Z",
+      "side": 1,
+      "message": "nit: please wrap the commit message at 72 chars",
+      "revId": "f858d655593fe032c54f645585d858b007704c7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
