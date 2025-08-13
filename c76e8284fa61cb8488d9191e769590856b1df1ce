@@ -16,6 +16,41 @@
       "message": "Just curious: is it strictly necessary to reduce PLAT_SP_IMAGE_MAX_XLAT_TABLES?",
       "revId": "c76e8284fa61cb8488d9191e769590856b1df1ce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f16e57_ab9d09d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-08-13T17:56:50Z",
+      "side": 1,
+      "message": "To reduce the memory usage for BL31. \nwith the MEASURED_BOOT, it makes a linking failed\nsince it overs the memory size specified in linker scripts :\\",
+      "parentUuid": "ea526cba_f9c633ee",
+      "revId": "c76e8284fa61cb8488d9191e769590856b1df1ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2813fb84_8d842247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-08-13T17:56:50Z",
+      "side": 1,
+      "message": "For build failure:\n\n1. build-doc fail:\n  - This is totally unrelated to this change I think.\n\n2. stm32mp1-default \n  - This seems is not related with the change totally and it seems because of connection problem:\n   Stopped monitoring LAVA JOB 2784159, likely stuck or timeout too short?\n\nSo the failures is not related to this patch, I change with verified +1\n\nThanks",
+      "revId": "c76e8284fa61cb8488d9191e769590856b1df1ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
