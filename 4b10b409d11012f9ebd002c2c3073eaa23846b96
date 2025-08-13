@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b32cbff_8a2731ff",
+        "filename": "plat/mediatek/drivers/thermal/inc/thermal_lvts.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1871840_ebfc49f1",
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4ed6dd2_87c2e72d",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-13T06:58:38Z",
       "side": 1,
       "message": "Can we always use \u003c\u003e for consisntency?",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0afd022_4b5fd411",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ed6dd2_87c2e72d",
       "range": {
         "startLine": 16,
         "startChar": 9,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ebed8a_42d67b68",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d334600_5e8c3457",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb001afd_67c888ca",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-08-13T06:58:38Z",
       "side": 1,
       "message": "`int` or `unsigned int`\n\nFix all i and j.",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 9
+      },
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c26db4_f9cd5e4a",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb001afd_67c888ca",
       "range": {
         "startLine": 262,
         "startChar": 1,
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d997a706_ae84774e",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cbd11ae_6dc55a6b",
+      "range": {
+        "startLine": 524,
+        "startChar": 40,
+        "endLine": 524,
+        "endChar": 42
+      },
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa2762ee_0bdcdaa0",
@@ -127,6 +241,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2bfbcd7_bd9b0ce8",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa2762ee_0bdcdaa0",
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "820694cf_723bee8f",
@@ -140,6 +272,24 @@
       "writtenOn": "2025-08-13T06:58:38Z",
       "side": 1,
       "message": "Move assertions of `num_sensor` and `num_tc` to the beginning of the function. We don\u0027t need duplicate assertions in this function.",
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a635409_bb34cf09",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "820694cf_723bee8f",
       "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -167,6 +317,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3174b339_0cc1d980",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acc75623_9ef02ad1",
+      "range": {
+        "startLine": 596,
+        "startChar": 45,
+        "endLine": 596,
+        "endChar": 47
+      },
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1a0308_33d10343",
@@ -180,6 +354,30 @@
       "writtenOn": "2025-08-13T06:58:38Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 606,
+        "startChar": 42,
+        "endLine": 606,
+        "endChar": 43
+      },
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221adb79_401519a2",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1a0308_33d10343",
       "range": {
         "startLine": 606,
         "startChar": 42,
@@ -418,6 +616,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf2ba73_0943551a",
+        "filename": "plat/mediatek/drivers/thermal/src/thermal_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb3f35d_33e7fcc6",
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1d14bf_247e89f0",
+        "filename": "plat/mediatek/drivers/thermal/src/thermal_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb3f35d_33e7fcc6",
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86e5a02a_ad569bbc",
@@ -431,6 +665,24 @@
       "writtenOn": "2025-08-13T06:58:38Z",
       "side": 1,
       "message": "Using `ops` seems over-complicated to me (I guess that\u0027s copied from the kernel driver). Please follow coreboot\u0027s implementation.\n\n1. Remove `ops`, rename all functions in `ops` to proper SoC-independent names, and declare them in inc/thermal_lvts.h.\n2. In mt8189/soc_temp_lvts.c, create `lvts_prepare_cal_data`, which reads efuse regs, check for all zeros (for fake efuse), and call `mt8189_efuse_to_cal_data` if NOT fake.\n3. In the common thermal_lvts.c, remove `prepare_calibration_data` and write the overall flow in `lvts_thermal_init`:\n\n```\nstatic int lvts_thermal_init()\n{\n    // need to check ret for all functions below\n    lvts_prepare_cal_data(lvts_data);\n    lvts_update_coef_data(lvts_data);  // renamed from mt8189_update_coef_data\n    lvts_init(lvts_data);\n}\n```",
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4e5a5b_43996ffb",
+        "filename": "plat/mediatek/drivers/thermal/src/thermal_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-13T14:11:01Z",
+      "side": 1,
+      "message": "Thank you for your comments.\n\nPreviously, in coreboot, the original MTK implementation did not consider the common part. However, the current ATF implementation within MTK’s official codebase adopts the ops approach, which is designed to support multiple ICs.\n\nTherefore, I would recommend retaining the ops structure to avoid significant differences from the official MTK version. This will make future expansion and maintenance easier and prevent potential integration issues down the line.",
+      "parentUuid": "86e5a02a_ad569bbc",
       "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
