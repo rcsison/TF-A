@@ -124,6 +124,24 @@
       "parentUuid": "0ef76512_b5f4d972",
       "revId": "b4fde0482eb7a75850a08984a49265cdd1491bac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91820ee2_1975d974",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-13T12:18:10Z",
+      "side": 1,
+      "message": "are you using `git push`?\nwhy not `git push HEAD:refs/for/master` ?",
+      "parentUuid": "6950e5b7_0a0d3913",
+      "revId": "b4fde0482eb7a75850a08984a49265cdd1491bac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
