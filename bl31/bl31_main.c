@@ -95,6 +95,20 @@ static void __init bl31_lib_init(void)
 }
 
 /*******************************************************************************
+ * Do checks and setup that every core must do as soon as it can.
+ ******************************************************************************/
+static void __no_pauth bl31_setup_execution_environment(unsigned int core_pos)
+{
+#if FEATURE_DETECTION
+	/* Detect if features enabled during compilation are supported by PE. */
+	detect_arch_features(core_pos);
+#endif /* FEATURE_DETECTION */
+
+	/* Init registers that never change for the lifetime of TF-A */
+	cm_manage_extensions_el3(core_pos);
+}
+
+/*******************************************************************************
  * BL31 is responsible for setting up the runtime services for the primary cpu
  * before passing control to the bootloader or an Operating System. This
  * function calls runtime_svc_init() which initializes all registered runtime
@@ -107,11 +121,6 @@ void __no_pauth bl31_main(u_register_t arg0, u_register_t arg1, u_register_t arg
 {
 	unsigned int core_pos = plat_my_core_pos();
 
-#if FEATURE_DETECTION
-	/* Detect if features enabled during compilation are supported by PE. */
-	detect_arch_features(core_pos);
-#endif /* FEATURE_DETECTION */
-
 	/* Enable early console if EARLY_CONSOLE flag is enabled */
 	plat_setup_early_console();
 
@@ -121,18 +130,14 @@ void __no_pauth bl31_main(u_register_t arg0, u_register_t arg1, u_register_t arg
 	/* Perform late platform-specific setup */
 	bl31_plat_arch_setup();
 
-	/* Prints context_memory allocated for all the security states */
-	report_ctx_memory_usage();
-
-	if (is_feat_pauth_supported()) {
-		pauth_init_enable_el3();
-	}
-
-	/* Init registers that never change for the lifetime of TF-A */
-	cm_manage_extensions_el3(core_pos);
+	/* Set up execution environemnt. Must happen after MMU on. */
+	bl31_setup_execution_environment(core_pos);
 
 	/* Init per-world context registers */
 	cm_manage_extensions_per_world();
+
+	/* Prints context_memory allocated for all the security states */
+	report_ctx_memory_usage();
 
 	NOTICE("BL31: %s\n", build_version_string);
 	NOTICE("BL31: %s\n", build_message);
@@ -243,6 +248,8 @@ void __no_pauth bl31_main(u_register_t arg0, u_register_t arg1, u_register_t arg
 
 void __no_pauth bl31_warmboot(void)
 {
+	unsigned int core_pos = plat_my_core_pos();
+
 	/*
 	 * We're about to enable MMU and participate in PSCI state coordination.
 	 *
@@ -265,6 +272,9 @@ void __no_pauth bl31_warmboot(void)
 	bl31_plat_enable_mmu(DISABLE_DCACHE);
 #endif
 
+	/* Set up execution environemnt. Must happen after MMU on. */
+	bl31_setup_execution_environment(core_pos);
+
 #if ENABLE_RME
 	/*
 	 * At warm boot GPT data structures have already been initialized in RAM
@@ -277,11 +287,7 @@ void __no_pauth bl31_warmboot(void)
 	}
 #endif
 
-	if (is_feat_pauth_supported()) {
-		pauth_init_enable_el3();
-	}
-
-	psci_warmboot_entrypoint();
+	psci_warmboot_entrypoint(core_pos);
 }
 
 /*******************************************************************************
