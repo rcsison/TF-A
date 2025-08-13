@@ -26,6 +26,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06d358ed_c59d4b57",
+        "filename": "plat/mediatek/drivers/thermal/inc/thermal_lvts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-13T06:58:38Z",
+      "side": 1,
+      "message": "Please reference only data passed from the macro args.",
+      "revId": "4c075c4a35ef04256834c9f8c8b314e717a18ee9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c85e60_38923576",
+        "filename": "plat/mediatek/drivers/thermal/inc/thermal_lvts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-13T06:58:38Z",
+      "side": 1,
+      "message": "Please don\u0027t blindly change all `unsigned int` to `uint32_t`. Use `uint32_t` only for 32-bit register values. `num_domain` and `num_tc` here should remain to use a native type. Index-like variables should also be native type.\n\nPlease review all integer types in this file.",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 9
+      },
+      "revId": "4c075c4a35ef04256834c9f8c8b314e717a18ee9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca30d29_a9b3c7e0",
         "filename": "plat/mediatek/drivers/thermal/inc/thermal_lvts.h",
         "patchSetId": 3
@@ -42,6 +82,29 @@
         "startChar": 1,
         "endLine": 282,
         "endChar": 17
+      },
+      "revId": "4c075c4a35ef04256834c9f8c8b314e717a18ee9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5107f490_11c8a23b",
+        "filename": "plat/mediatek/drivers/thermal/inc/thermal_lvts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-13T06:58:38Z",
+      "side": 1,
+      "message": "unsigned int",
+      "range": {
+        "startLine": 283,
+        "startChar": 37,
+        "endLine": 283,
+        "endChar": 45
       },
       "revId": "4c075c4a35ef04256834c9f8c8b314e717a18ee9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"

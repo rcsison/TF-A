@@ -1423,6 +1423,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "268a221a_2edcdc31",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-13T06:58:38Z",
+      "side": 1,
+      "message": "I don\u0027t see it removed.",
+      "parentUuid": "bbb39600_0fa3d203",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 467,
+        "endChar": 22
+      },
+      "revId": "06274438ccaf1572f4b54ffb7999e2f3c419d7ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bac4cf9_3a82f04f",
         "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
         "patchSetId": 1
@@ -1675,6 +1699,24 @@
       "side": 1,
       "message": "Although coeff.golden_temp is the same, the values in coeff.a[4] are different.\nIn the MediaTek reference implementation, the processing is done per controller, so it is recommended to keep the current approach.",
       "parentUuid": "ee647f9a_973a7493",
+      "revId": "06274438ccaf1572f4b54ffb7999e2f3c419d7ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bb8e58_a3d1df75",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-13T06:58:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6551d2a1_b6b9cd70",
       "revId": "06274438ccaf1572f4b54ffb7999e2f3c419d7ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
