@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a193254e_d884d9ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-13T12:24:29Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 12,
+        "startChar": 43,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "b94929963743625afa5ba1b96158f0aa9d176ea7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2a35b99f_c892d525",
@@ -14,6 +37,23 @@
       "writtenOn": "2025-08-08T11:56:25Z",
       "side": 1,
       "message": "There is no error in https://tuxapi-prod-storage-public-tfc.s3.amazonaws.com/ci/tests/310BhpvuLju3A292QANbKuRcOKs/lava-logs.html?AWSAccessKeyId\u003dASIA4PEBGJPLIYOFGS7D\u0026Signature\u003dd%2BuE9btFb5oLCpIqUQO1vhb2niU%3D\u0026x-amz-security-token\u003dIQoJb3JpZ2luX2VjEGwaCXVzLWVhc3QtMSJIMEYCIQCgnryi7kpkNRfJD8dr7AT%2FZX%2B7bUdnLpdr7nSvw7bM1AIhAIAwl%2BRGoKyMG%2B6lL%2BaORCUFcHNF5Lt0usaJhQet%2Fo5gKo0DCKX%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQAhoMODU3MTE2OTIwNzkwIgy7dF%2FV0aU3pHHfHKcq4QJGRse5It19%2BiDWfwBv2mloOuCihLYxq3TzHyRNxqH46vu51uBxMOHAB6SSXrK4S3qGrwkR%2Bf08MxnWjxevuBYyk6mSYQLyvW5FbHwybH5yl2HKYAop5l7TLTo%2Bp%2BWprf%2BADwGq96TT9asIJ%2BLnzTTb%2FyUz7KXCGBJr%2FElWWdYJrbPDnEZw%2BomyRehmnor8r5SpvqgxZPGBQQ3JQVbO%2BjCbu5djTzpnlN%2FrRN7ngVJTJ%2BnMRIED7sJgF5Zv3oU47p%2FrFC4ICdOmOtT6bBkoThT4%2FhADiVJDc3lJjFOgcA1rWUNsVyboczCoa4hXgGzTWmhr1A7Xwzps%2Bim0n8E%2F6a6EyaX14pdAiGpp66Pfdp9g230MRIDDMoL6kDO3MdQ7PO1VmQL%2B9Kuq2%2BnwpnVDnOgENiWgw9ioPNj8FJsdScuDKFFlcJFdxgJm9p8LtEjFW3rQKzyqOvQRM75ghEtcv0J%2FcDDevdfEBjqdAbnSeO9DIN43tT0C1Ed7vuRs%2FboK7CF%2BgB18%2Fa9P9SaMsVC3Vvbxx7viePG28nMZow1rEWhNBE%2FLs63sS37VoizRpuZOIedxKNlIojNx8sn9jcq%2F7GOcElmIJJr3lws54f%2BfaEb5LeqXhQjC14AXsEhVxpDH6UOKHtEVWX9xpFac417XzZG916KucCkuk1tvX%2BhLKMFu%2BO2pArKPl9E%3D\u0026Expires\u003d1754657717\n\nand This test is for fvp not related to juno.\n\nI think there was some connection error. \nBut since the change is totally unrelated to CI failure,\nI changed with verify +1.\n\nThanks",
+      "revId": "b94929963743625afa5ba1b96158f0aa9d176ea7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beae9676_e8a58524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-13T12:24:29Z",
+      "side": 1,
+      "message": "In the mid term it wouldbe good adding a juno test config along with testing the EL3 SPMC. Current might get approved and merged without any testing backing up.",
       "revId": "b94929963743625afa5ba1b96158f0aa9d176ea7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
