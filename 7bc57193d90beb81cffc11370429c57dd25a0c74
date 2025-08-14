@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a261073_91795e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-14T06:06:50Z",
+      "side": 1,
+      "message": "After some discussion we determined that dereferencing ELR_EL3 is not acceptable in production code, so support for cores that do not encode the patch slot in ESR_EL3.ISS has been dropped.",
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b9ac6eb_1697d9a8",
@@ -135,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1b355e_dcf6f102",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-14T06:06:50Z",
+      "side": 1,
+      "message": "None planned.",
+      "parentUuid": "48f80768_38dc74df",
+      "range": {
+        "startLine": 686,
+        "startChar": 7,
+        "endLine": 686,
+        "endChar": 38
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb7cd143_72d52b4e",
@@ -148,6 +189,30 @@
       "writtenOn": "2025-08-12T02:49:17Z",
       "side": 1,
       "message": "can you add description for the slot argument?",
+      "range": {
+        "startLine": 739,
+        "startChar": 70,
+        "endLine": 739,
+        "endChar": 74
+      },
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a5924b_45a363b7",
+        "filename": "include/lib/cpus/aarch64/cpu_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-14T06:06:50Z",
+      "side": 1,
+      "message": "Corrected in latest patch set.",
+      "parentUuid": "bb7cd143_72d52b4e",
       "range": {
         "startLine": 739,
         "startChar": 70,
@@ -265,6 +330,24 @@
       "side": 1,
       "message": "yep, that\u0027s fine by me",
       "parentUuid": "85fa3bd6_5343e6a5",
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef7a0e1_d56a9401",
+        "filename": "lib/cpus/aarch64/neoverse_n1.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-14T06:06:50Z",
+      "side": 1,
+      "message": "I added it in the latest patch set.",
+      "parentUuid": "6adac869_f6322a19",
       "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
