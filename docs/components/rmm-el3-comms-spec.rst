@@ -692,7 +692,7 @@ Input values
    :widths: 1 1 1 1 5
 
    fid,x0,[63:0],UInt64,Command FID
-   mecid,x1,[15:0],UInt64,"mecid is a 16-bit value between 0 and 65,535 that identifies the MECID for which the encryption key is to be updated. Value has to be a valid MECID as per field MECIDWidthm1 read from MECIDR_EL2. Bits [63:16] must be 0."
+   MECID[47:32],MEC_refresh_reason[0],x1,[63:0],UInt64,"MECID identifies the encryption key to be updated. Value has to be a valid MECID as per field MECIDWidthm1 read from MECIDR_EL2. MEC_refresh_reason is a 1-bit value that indicates the reason for MEC refresh with 0 indicating realm creation and 1 indicating realm destruction. Bits [63:48] and [31:1] are reserved 0."
 
 Output values
 -------------

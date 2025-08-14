@@ -397,10 +397,12 @@ static int rmm_el3_ifc_get_feat_register(uint64_t feat_reg_idx,
 /*
  * Update encryption key associated with @mecid.
  */
-static int rmmd_mecid_key_update(uint64_t mecid)
+static int rmmd_mecid_key_update(uint64_t mec_params)
 {
 	uint64_t mecid_width, mecid_width_mask;
 	int ret;
+	uint16_t mecid;
+	uint8_t mec_update_reason = mec_params & MEC_REFRESH_REASON_MASK;
 
 	/*
 	 * Check whether FEAT_MEC is supported by the hardware. If not, return
@@ -409,6 +411,9 @@ static int rmmd_mecid_key_update(uint64_t mecid)
 	if (is_feat_mec_supported() == false) {
 		return E_RMM_UNK;
 	}
+
+	/* Isolate mecid which is [47:32] in mecid_params */
+	mecid = (mec_params & MECID_MECIDWidth_MASK) >> MECID_MECID_SHIFT;
 
 	/*
 	 * Check whether the mecid parameter is at most MECIDR_EL2.MECIDWidthm1 + 1
@@ -421,7 +426,7 @@ static int rmmd_mecid_key_update(uint64_t mecid)
 		return E_RMM_INVAL;
 	}
 
-	ret = plat_rmmd_mecid_key_update(mecid);
+	ret = plat_rmmd_mecid_key_update(mecid, mec_update_reason);
 
 	if (ret != 0) {
 		return E_RMM_UNK;
