@@ -591,6 +591,13 @@ int32_t plat_get_soc_name(char *soc_name)
 			plat_get_soc_revision());
 	return SMC_ARCH_CALL_SUCCESS;
 }
+
+/* FVP debug is assumed to be enabled */
+uint8_t plat_get_external_debug_state(void)
+{
+	return 1U;
+}
+
 #if ENABLE_RME
 
 /* BDF mappings for RP0 RC0 */
