@@ -175,6 +175,11 @@
  */
 #define RMM_MECID_KEY_UPDATE			SMC64_RMMD_EL3_FID(U(6))
 
+/* Isolate MECID from mec_params using below macros, MECID is [47:32] of mec_params */
+#define MECID_MECIDWidth_MASK			GENMASK(47, 32)
+#define MECID_MECID_SHIFT			U(32)
+#define MEC_REFRESH_REASON_MASK			U(1)
+
 /* ECC Curve types for attest key generation */
 #define ATTEST_KEY_CURVE_ECC_SECP384R1		U(0)
 
