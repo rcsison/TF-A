@@ -88,6 +88,7 @@ enum drtm_retc drtm_take_measurements(const struct_drtm_dl_args *a)
 	size_t dlme_img_mapping_bytes;
 	uint8_t drtm_null_data = 0U;
 	uint8_t pcr_schema = DL_ARGS_GET_PCR_SCHEMA(a);
+	uint8_t external_dbg_state;
 	const char *drtm_event_arm_sep_data = "ARM_DRTM";
 
 	/* Initialise the EventLog driver */
@@ -115,10 +116,13 @@ enum drtm_retc drtm_take_measurements(const struct_drtm_dl_args *a)
 		 drtm_event_log_measure_and_record(DRTM_EVENT_ARM_PCR_SCHEMA));
 
 	/* PCR-17: Measure the enable state of external-debug, and trace. */
-	/*
-	 * TODO: Measure the enable state of external-debug and trace.  This should
-	 * be returned through a platform-specific hook.
-	 */
+	external_dbg_state = plat_get_external_debug_state();
+	rc = drtm_event_log_measure_and_record((uintptr_t)&external_dbg_state,
+					       sizeof(external_dbg_state),
+					       DRTM_EVENT_ARM_DEBUG_CONFIG,
+					       NULL, PCR_17);
+	CHECK_RC(rc,
+		 drtm_event_log_measure_and_record(DRTM_EVENT_ARM_DEBUG_CONFIG));
 
 	/* PCR-17: Measure the security lifecycle state. */
 	/*
