@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "639b0784_d529a4aa",
+        "filename": "plat/mediatek/drivers/thermal/mt8189/soc_temp_lvts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-14T08:07:51Z",
+      "side": 1,
+      "message": "If aligned with first parameter as below, \"((temp \u0026 DEVICE_ACCESS_STATUS) \u003d\u003d 0),\" will exceed the 80-character limit per line: \nret \u003d mmio_read_32_poll_timeout(LVTS_CONFIG_0 + base,\n                                temp,\n                                ((temp \u0026 DEVICE_ACCESS_STARTUS) \u003d\u003d 0), //over 80\n                                20);\n\nTherefore, in Patchset8, I aligned it as follows\nret \u003d mmio_read_32_poll_timeout(\n        LVTS_CONFIG_0 + base,\n        temp,\n        ((temp \u0026 DEVICE_ACCESS_STARTUS) \u003d\u003d 0),\n        20);",
+      "parentUuid": "65c690ba_57f1c3c7",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 8
+      },
+      "revId": "5da2231f2582297784d1c56ff95d715deeb9437c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82a45db1_9c1b8afe",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-14T04:58:52Z",
       "side": 1,
       "message": "DEVICE_ACCESS_START_BIT ?",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 21
+      },
+      "revId": "5da2231f2582297784d1c56ff95d715deeb9437c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46d9ea8_3e8a8513",
+        "filename": "plat/mediatek/drivers/thermal/src/thermal_lvts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-14T08:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82a45db1_9c1b8afe",
       "range": {
         "startLine": 104,
         "startChar": 19,
