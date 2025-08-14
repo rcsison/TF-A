@@ -283,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e22190b5_3d14add4",
+        "filename": "include/lib/cpus/aarch64/imp_def_el3_traps.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-14T08:00:50Z",
+      "side": 1,
+      "message": "I think this is still relevant. Can just reuse the #defines and not use the instruction traps?",
+      "parentUuid": "94c2601e_2b64ff44",
+      "revId": "7bc57193d90beb81cffc11370429c57dd25a0c74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba3adb9e_e387dc2b",
         "filename": "lib/cpus/aarch64/neoverse_n1.S",
         "patchSetId": 1
