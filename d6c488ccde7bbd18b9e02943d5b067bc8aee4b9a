@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb01330d_6e2f646c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-14T07:26:38Z",
+      "side": 1,
+      "message": "the commit line needs to be formatted as per https://trustedfirmware-a.readthedocs.io/en/latest/process/commit-style.html",
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c794620e_27571cd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-14T07:26:38Z",
+      "side": 1,
+      "message": "could you expand on why this is a problem please? Please note that something similar is in the works: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40411",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4a83c4_a9c162a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-14T07:26:38Z",
+      "side": 1,
+      "message": "Please do not vote for your own patches. CoR and MR votes are meant to be distinct from the author for non-platform changes.",
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93aa44a4_189bd229",
         "filename": "include/lib/el3_runtime/aarch64/context.h",
         "patchSetId": 1
