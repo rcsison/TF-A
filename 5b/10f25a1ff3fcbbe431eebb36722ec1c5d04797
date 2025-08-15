@@ -1,0 +1,12 @@
+Allow-CI+2: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Code-Review+1: magicse7en <magicse7en@outlook.com>
+Verified+1: ci-bot
+Maintainer-Review+1: Mark Dykes <mark.dykes@arm.com>
+Code-Review+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Code-Owner-Review+1: Joao Alves <joao.alves@arm.com>
+Submitted-by: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Submitted-at: Fri, 15 Aug 2025 17:51:11 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41643
+Comments-Total: 5
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
