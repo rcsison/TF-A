@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d1a6e0_16650b35",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-08-15T08:17:29Z",
+      "side": 1,
+      "message": "Isn\u0027t a counterpart of these checks already performed by mmap_add_dynamic_region()?",
+      "range": {
+        "startLine": 492,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 2
+      },
+      "revId": "5075eb2f0616b335aeb655400838427003742e23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
