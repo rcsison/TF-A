@@ -460,7 +460,7 @@ static int32_t create_smc_tl(const void *fdt, uint32_t fdt_sz)
  * binary image via a non-secure SMC call. It takes the size and physical
  * address of the payload as parameters.
  ******************************************************************************/
-static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
+static int32_t opteed_handle_smc_load(uint64_t data_size, uint64_t data_pa)
 {
 	uintptr_t data_va = data_pa;
 	uint64_t mapped_data_pa;
@@ -488,10 +488,21 @@ static int32_t opteed_handle_smc_load(uint64_t data_size, uint32_t data_pa)
 	mapped_data_va = mapped_data_pa;
 	data_map_size = page_align(data_size + (mapped_data_pa - data_pa), UP);
 
-	/*
-	 * We do not validate the passed in address because we are trusting the
-	 * non-secure world at this point still.
-	 */
+	/* Check if the mapped PA and VA beyond the supported address space. */
+	if ((mapped_data_va + data_map_size - 1) > (PLAT_VIRT_ADDR_SPACE_SIZE - 1U)) {
+		ERROR("%s: Out of range: mapped_data_va: 0x%" PRIx64
+		      ", data_map_size: 0x%" PRIx64 "\n",
+		      __func__, mapped_data_va, data_map_size);
+		return -ERANGE;
+	}
+
+	if ((mapped_data_pa + data_map_size - 1) > (PLAT_PHY_ADDR_SPACE_SIZE - 1U)) {
+		ERROR("%s: Out of range: mapped_data_pa: 0x%" PRIx64
+		      ", data_map_size: 0x%" PRIx64 "\n",
+		      __func__, mapped_data_pa, data_map_size);
+		return -ERANGE;
+	}
+
 	rc = mmap_add_dynamic_region(mapped_data_pa, mapped_data_va,
 				     data_map_size, MT_MEMORY | MT_RO | MT_NS);
 	if (rc != 0) {
