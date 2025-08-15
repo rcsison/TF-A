@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0562f4c_c83bfe75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001735
+      },
+      "writtenOn": "2025-08-15T14:14:07Z",
+      "side": 1,
+      "message": "Works with FreeBSD",
+      "revId": "bde5184847a0fcece3693f468ea78360efb61686",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
