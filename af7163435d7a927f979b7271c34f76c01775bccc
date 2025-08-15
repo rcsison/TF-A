@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8116646e_cdae990f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001733
+      },
+      "writtenOn": "2025-08-15T02:21:58Z",
+      "side": 1,
+      "message": "Hi @Govindraj,\nPlease help ignore static checks for the new file, help to review and merge.\nThank you",
+      "revId": "af7163435d7a927f979b7271c34f76c01775bccc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
