@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b38a09df_d03ce4bc",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-15T13:56:47Z",
+      "side": 1,
+      "message": "I think we need defines for the offset if being accessed from assembly. Since this field is only accessed in C, we don\u0027t need a define.",
+      "parentUuid": "08ec0aea_63cf5162",
+      "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6240180b_207c61ad",
         "filename": "include/lib/el3_runtime/cpu_data.h",
         "patchSetId": 4
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b694401_604f4205",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-15T13:56:47Z",
+      "side": 1,
+      "message": "Its an address, a 64 bit value. So uint64_t seems ok.",
+      "parentUuid": "6240180b_207c61ad",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc319c32_1b7913e6",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 4
@@ -54,6 +96,24 @@
       "writtenOn": "2025-08-15T13:43:01Z",
       "side": 1,
       "message": "this will only set the value on the current core, are secondaries going to call RMM_BOOT_COMPLETE? If not, cpu_data doesn\u0027t sound like the correct place for this.",
+      "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393eda24_cc2d998b",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-15T13:56:47Z",
+      "side": 1,
+      "message": "It will be on the secondaries as well,and it calls RMM_BOOT_COMPLETE as well. Every CPU will have an rmm_activation_token.",
+      "parentUuid": "cc319c32_1b7913e6",
       "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
