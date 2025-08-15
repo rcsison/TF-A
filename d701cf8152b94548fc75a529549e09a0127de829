@@ -52,6 +52,23 @@
       "parentUuid": "617bbe22_b28291b7",
       "revId": "d701cf8152b94548fc75a529549e09a0127de829",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f15c37_2453a73d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001733
+      },
+      "writtenOn": "2025-08-15T03:32:53Z",
+      "side": 1,
+      "message": "Hi Yidi,\n\nWe have checked with the driver owner, and confirmed that PMIC_GS_DUMP_VER and CONFIG_MTK_VCOREDVFS_SUPPORT are not required to be enabled on 8189.",
+      "revId": "d701cf8152b94548fc75a529549e09a0127de829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
