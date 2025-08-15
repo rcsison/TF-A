@@ -282,6 +282,30 @@
       },
       "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ead757_6432b1f8",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-15T13:37:13Z",
+      "side": 1,
+      "message": "\u003e So there is no need to pass data returned to TF-A by the primary core back to secondary cores\u0027 RMM init, if that is what you are after.\n\nCorrect, no, we don\u0027t need this. Every CPU has its own activation token which gets passed to it every warm boot/Live activation.",
+      "parentUuid": "2c369b93_10951baa",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
