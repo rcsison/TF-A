@@ -16,6 +16,23 @@
       "message": "two jobs failed. One passed on rerun: https://ci.trustedfirmware.org/job/tf-a-builder/380079/. The other is partner board that seems to be down. So I\u0027d call this green.",
       "revId": "3e1d33d6ab738fe624e856ddb083573833b0c411",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd3df5a_f49f83a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-15T07:58:16Z",
+      "side": 1,
+      "message": "There seem to be plenty of votes, upgrading to CoR",
+      "revId": "3e1d33d6ab738fe624e856ddb083573833b0c411",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
