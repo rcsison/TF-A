@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23fa532e_c1570d8e",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-15T14:55:14Z",
+      "side": 1,
+      "message": "I will have a look what needs adding here.\n\nThe kernel uses scripting to generate the offsets in structs when they are needed in assembly (\"asm_offsets\"). That\u0027s based on the compiler\u0027s offsetof functionality. Shall we use something similar?",
+      "parentUuid": "adf6770c_06c0ee55",
+      "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6240180b_207c61ad",
         "filename": "include/lib/el3_runtime/cpu_data.h",
         "patchSetId": 4
