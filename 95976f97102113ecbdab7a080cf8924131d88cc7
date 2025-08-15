@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6ab2929_249680bc",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-15T14:20:17Z",
+      "side": 1,
+      "message": "I want to avoid any ambiguity about the size of this token. Since it\u0027s an interface, it should be specified clearly. So we say it\u0027s a 64-bit value, and hence use this type.",
+      "parentUuid": "4b694401_604f4205",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc319c32_1b7913e6",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 4
@@ -150,6 +174,24 @@
       "side": 1,
       "message": "It will be on the secondaries as well,and it calls RMM_BOOT_COMPLETE as well. Every CPU will have an rmm_activation_token.",
       "parentUuid": "cc319c32_1b7913e6",
+      "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfd5dff_c4c6a336",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-08-15T14:20:17Z",
+      "side": 1,
+      "message": "Yes, we will need a separate token for each core. At the moment we do not make use of that, but we will, once we get per-CPU data allocations, for the stack, for instance. And yes, even the secondaries call RMM_BOOT_COMPLETE, since they need to return to EL3/TF-A anyway, and then are using this FID.\nI see this code being called 8 times on each boot on the FVP.",
+      "parentUuid": "393eda24_cc2d998b",
       "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
