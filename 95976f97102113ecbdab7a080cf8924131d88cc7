@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f43d9db_063e646f",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-15T15:02:17Z",
+      "side": 1,
+      "message": "Eventually, something like that will be good. For the purpose of this patch, we can do the minimal to keep the code correct and the enhancement can come later.",
+      "parentUuid": "23fa532e_c1570d8e",
+      "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6240180b_207c61ad",
         "filename": "include/lib/el3_runtime/cpu_data.h",
         "patchSetId": 4
