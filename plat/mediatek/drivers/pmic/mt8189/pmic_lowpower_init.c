@@ -87,6 +87,7 @@ static int pmic_lowpower_init(void)
 	PMIC_LDO_SET_LP(MT6359P, VUSB, HW0, true, OP_MODE_LP, HW_LP);
 	PMIC_LDO_SET_LP(MT6359P, VUSB, HW2, true, OP_MODE_LP, HW_LP);
 	PMIC_LDO_SET_LP(MT6359P, VUFS, HW0, true, OP_MODE_LP, HW_LP);
+	PMIC_LDO_SET_LP(MT6359P, VCN33_2, HW2, true, OP_MODE_LP, HW_OFF);
 
 	return 0;
 }
