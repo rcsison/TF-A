@@ -196,6 +196,24 @@
       "parentUuid": "34f6a51a_02b1464b",
       "revId": "4233ec434497875953420eb14862eb361cabf884",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94762d67_725d9620",
+        "filename": "include/services/opteed_svc.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000132
+      },
+      "writtenOn": "2025-08-15T04:33:15Z",
+      "side": 1,
+      "message": "\u003e SPM dispatcher is a different story.\n\nI am sure you already know that we support SPM dispatcher on existing Armv8 SoCs. It enables FF-A protocol which is needed to support virtualisation stacks like pKVM, Xen and others.",
+      "parentUuid": "a0767833_673bcad0",
+      "revId": "4233ec434497875953420eb14862eb361cabf884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
