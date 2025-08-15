@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adf6770c_06c0ee55",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-15T14:14:03Z",
+      "side": 1,
+      "message": "It is better to define another macro for the size and CASSERT it for size of `cpu_data`. This way any addition of fields to the structure will fail the CASSERT and developer can make the right fix to the size. It is very fragile to make the assumption that a new macro will be added for every field.\n\nOk, if there is a dependancy on size, then it needs to be fixed up in a suitable manner. Tagging @Andre",
+      "parentUuid": "44aff803_bd29a463",
+      "revId": "95976f97102113ecbdab7a080cf8924131d88cc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6240180b_207c61ad",
         "filename": "include/lib/el3_runtime/cpu_data.h",
         "patchSetId": 4
