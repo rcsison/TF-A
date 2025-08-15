@@ -16,6 +16,24 @@
       "message": "hi, this patch has been failing the coverity of the daily since merging. Please see https://ci.trustedfirmware.org/job/tf-a-coverity/122/\n\n Could you add these files?",
       "revId": "d701cf8152b94548fc75a529549e09a0127de829",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617bbe22_b28291b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-15T02:17:55Z",
+      "side": 1,
+      "message": "According to [1], it seems that `PMIC_GS_DUMP_VER` and `CONFIG_MTK_VCOREDVFS_SUPPORT` are not set on MT8189 [2].\n\nMTK, please take a look.\n\n[1]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38941/35/plat/mediatek/drivers/spm/mt8189/rules.mk#26\n[2]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/38943/40/plat/mediatek/mt8189/plat_config.mk\n\n\nFor [ufs_ctrl_soc.c], I am not sure if the code has been optimized by the compiler because MT8189 UFS does not require to enable `CONFIG_MTK_MTCMOS`. \n\n[ufs_ctrl_soc.c]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40880/16/plat/mediatek/drivers/ufs/mt8189/ufs_ctrl_soc.c#7",
+      "parentUuid": "659b07d9_7bf8bda8",
+      "revId": "d701cf8152b94548fc75a529549e09a0127de829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
