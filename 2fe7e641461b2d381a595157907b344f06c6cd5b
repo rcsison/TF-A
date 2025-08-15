@@ -88,6 +88,24 @@
       "parentUuid": "4d50b4ed_662754f9",
       "revId": "2fe7e641461b2d381a595157907b344f06c6cd5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33214470_a831153d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-15T13:22:14Z",
+      "side": 1,
+      "message": "Resolving this comment as we agreed that this will remain as an IMPDEF interface between TF-A and TF-RMM. This will not be included in FIRME.",
+      "parentUuid": "04bcaaf1_13bf47fd",
+      "revId": "2fe7e641461b2d381a595157907b344f06c6cd5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

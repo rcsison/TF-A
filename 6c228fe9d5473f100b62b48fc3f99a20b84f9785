@@ -258,6 +258,30 @@
       },
       "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c369b93_10951baa",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-15T13:22:14Z",
+      "side": 1,
+      "message": "I see OK. The implementation in RMM should not affect this interface. The idea is any time a warm boot is done (Due to PSCI_CPU_OFF to ON), TF-A will always send the activation token to RMM. The very first time, it will be zero, which is an indication to RMM that it needs to do the allocation.\n\nAlso, I think the implementation in RMM needs to be such that per-cpu data will point to global data. This way, any CPU can enter RMM first after live activation, need not be the primary CPU. But this is something in RMM that will change and evolve.",
+      "parentUuid": "28e02f9c_6592ceff",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
