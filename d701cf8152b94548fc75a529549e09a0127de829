@@ -34,6 +34,24 @@
       "parentUuid": "659b07d9_7bf8bda8",
       "revId": "d701cf8152b94548fc75a529549e09a0127de829",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7a6df0_6e1b4d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001741
+      },
+      "writtenOn": "2025-08-15T03:12:09Z",
+      "side": 1,
+      "message": "Hi Yidi,\nCONFIG_MTK_MTCMOS enable is needed.\nhttps://chrome-internal-review.googlesource.com/c/chromeos/vendor/mtk-arm-trusted-firmware/+/8352036/24/plat/mediatek/priv/ufs/ufs_ctrl.c#307",
+      "parentUuid": "617bbe22_b28291b7",
+      "revId": "d701cf8152b94548fc75a529549e09a0127de829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
