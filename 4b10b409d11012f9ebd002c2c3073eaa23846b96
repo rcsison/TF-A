@@ -733,6 +733,24 @@
       "parentUuid": "86e5a02a_ad569bbc",
       "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91837478_43a03c14",
+        "filename": "plat/mediatek/drivers/thermal/src/thermal_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-18T04:56:56Z",
+      "side": 1,
+      "message": "Okay, if you\u0027d like to keep the `ops` approach, at least `get_calibration_data` should be added to `ops` as well. Right now we\u0027re mixing both approaches. Most SoC-dependent functions are in `ops`, but `get_calibration_data` isn\u0027t.\n\nI also find the function call flow for `update_lvts_data_from_efuse` to be over-complicated.\n- The common `update_lvts_data_from_efuse` calls SoC `get_calibration_data`\n- which calls the common `prepare_calibration_data`\n- which calls SoC `ops-\u003eefuse_to_cal_data`\n\nCan we get rid of `prepare_calibration_data` and write\n\n```\nstatic int update_lvts_data_from_efuse()\n{\n    ops-\u003eget_calibration_data(lvts_data);  // read data into lvts_data-\u003eefuse only; return void\n\n    if (ops-\u003eefuse_to_cal_data)\n        ops-\u003eefuse_to_cal_data(lvts_data);\n\n    if (ops-\u003echeck_cal_data)\n        ops-\u003echeck_cal_data(lvts_data);\n\n    if (ops-\u003eupdate_coef_data)\n        ops-\u003eupdate_coef_data(lvts_data);\n}\n```",
+      "parentUuid": "4a4e5a5b_43996ffb",
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
