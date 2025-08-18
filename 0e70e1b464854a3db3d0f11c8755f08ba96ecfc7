@@ -94,6 +94,30 @@
       },
       "revId": "0e70e1b464854a3db3d0f11c8755f08ba96ecfc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c343cd5_462a5940",
+        "filename": "drivers/arm/gic/v3/gicv3_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-18T09:21:45Z",
+      "side": 1,
+      "message": "thanks for explaining, it\u0027s a bit roundabout but it makes sense.",
+      "parentUuid": "0b459ba7_a927595c",
+      "range": {
+        "startLine": 112,
+        "startChar": 54,
+        "endLine": 112,
+        "endChar": 56
+      },
+      "revId": "0e70e1b464854a3db3d0f11c8755f08ba96ecfc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
