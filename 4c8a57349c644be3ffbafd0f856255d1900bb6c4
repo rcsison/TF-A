@@ -16,6 +16,24 @@
       "message": "This is complex, might be better to break this out into two `if()`\u0027s. The first one checks for out of bounds addresses, the second does this alignment check.",
       "revId": "4c8a57349c644be3ffbafd0f856255d1900bb6c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5742bbf3_653de8cf",
+        "filename": "drivers/ti/ipc/mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-08-18T16:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "135ed7be_97d63561",
+      "revId": "4c8a57349c644be3ffbafd0f856255d1900bb6c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
