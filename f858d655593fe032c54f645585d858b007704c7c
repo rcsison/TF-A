@@ -16,6 +16,24 @@
       "message": "nit: please wrap the commit message at 72 chars",
       "revId": "f858d655593fe032c54f645585d858b007704c7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e013ce_3e9b3090",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000110
+      },
+      "writtenOn": "2025-08-18T05:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9621c06_c6f30d93",
+      "revId": "f858d655593fe032c54f645585d858b007704c7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
