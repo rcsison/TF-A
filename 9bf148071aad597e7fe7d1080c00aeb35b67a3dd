@@ -176,6 +176,24 @@
       "parentUuid": "06774a7b_c9231dc0",
       "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86600b57_0cd16267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000874
+      },
+      "writtenOn": "2025-08-18T08:34:53Z",
+      "side": 1,
+      "message": "Bai,\n\ndo you want to resolve it or should I do it?",
+      "parentUuid": "a24b57f0_115d1e02",
+      "revId": "9bf148071aad597e7fe7d1080c00aeb35b67a3dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
