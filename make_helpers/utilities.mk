@@ -19,6 +19,15 @@ real-path = $(call decompat-path,$(realpath $(call compat-path,$(1))))
 file-name = $(call decompat-path,$(notdir $(call compat-path,$(1))))
 directory-name = $(call decompat-path,$(dir $(call compat-path,$(1))))
 
+strip-quotes = $(subst ",,$(subst ',,$(1)))
+
+include-dirs-pattern := $(call escape-shell,-I\s*("[^"]*"|'[^']*'|\S+))
+include-dirs = $(shell \
+	printf '%s\n' $(call escape-shell,$1) | \
+	perl -nle 'print $$1 while /'$(include-dirs-pattern)'/g' | \
+	xargs realpath \
+)
+
 escape-shell = '$(subst ','\'',$(1))'
 
 #
