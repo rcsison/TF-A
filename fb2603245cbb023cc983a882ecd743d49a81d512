@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7899ac_4aacbdcb",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-08-18T16:21:18Z",
+      "side": 1,
+      "message": "They are not required. For completeness kept them, They would be compiled out anyway. I am have no strong opinion to keep them. Will remove in next revision.",
+      "parentUuid": "0498b1ee_8596a788",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "934ca207_c4af6b8c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-09T04:56:02Z",
       "side": 1,
       "message": "Many of the LPSC IDs here are completely unused and irrelevant for TF-A, I suggest that we consider removing them from here.",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087aef4c_f10ca53e",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-08-18T16:21:18Z",
+      "side": 1,
+      "message": "Yes, like above kept them for completeness.",
+      "parentUuid": "934ca207_c4af6b8c",
       "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -69,6 +105,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2b5ec4_b0dfd1c2",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-08-18T16:21:18Z",
+      "side": 1,
+      "message": "Humm.. I did not see a need to separate this out as a module. It is just one function and bl1 is memory size constrained, so kept it embedded in the ddrss module.",
+      "parentUuid": "73c10910_09da92ef",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d7e5d51_682f1876",
@@ -86,6 +140,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bf767d_e79d01db",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-08-18T16:21:18Z",
+      "side": 1,
+      "message": "Good point. We can use mmio_read/write in all these cases. fixed in next version.",
+      "parentUuid": "0d7e5d51_682f1876",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa0010f5_0d354e02",
@@ -99,6 +171,24 @@
       "writtenOn": "2025-08-13T06:03:09Z",
       "side": 1,
       "message": "What do we plan to do with these values after reading them here?\nAre we just missing a INFO print after this? Or are we missing some checks?",
+      "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee1911a_88676300",
+        "filename": "drivers/ti/k3-ddrss/am62l-ddrss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-08-18T16:21:18Z",
+      "side": 1,
+      "message": "Yes, they were part of earlier INFO logs. Removed them in next version.",
+      "parentUuid": "aa0010f5_0d354e02",
       "revId": "fb2603245cbb023cc983a882ecd743d49a81d512",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
