@@ -16,6 +16,24 @@
       "message": "TX_SECURE_NOTIFY_CHANNEL_ID is only defined below for non-lite platforms. This will break build for lite platforms. Which means you didn\u0027t even do a sanity build test for even our own platforms..",
       "revId": "12bba9f675dd1a38073ab6318553ad666cd885d5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dec5e32_f07d90ff",
+        "filename": "drivers/ti/ipc/sec_proxy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-08-18T16:17:38Z",
+      "side": 1,
+      "message": "It was a mistake, did not try on lite (AM62/AM62A) platforms. AM62L is separated as k3low and did not see the issue. TX_SECURE_NOTIFY_CHANNEL_ID is valid only for non lite and am62l platforms. So, will make a conditional compile fix in \u0027drivers/ti/ipc/sec_proxy.c\u0027. Thanks",
+      "parentUuid": "1158e349_3d6dc73f",
+      "revId": "12bba9f675dd1a38073ab6318553ad666cd885d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

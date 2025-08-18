@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21fdf13_60d4b71d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-08-18T16:17:38Z",
+      "side": 1,
+      "message": "It was a mistake, did not try on lite (AM62/AM62A) platforms. AM62L is separated as k3low and did not see the issue. TX_SECURE_NOTIFY_CHANNEL_ID is valid only for non lite and am62l platforms. Made a conditional compile fix in \u0027drivers/ti/ipc/sec_proxy.c\u0027. Thanks",
+      "revId": "366b3a650a88d45215a021e9447ebe6eb24a3530",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
