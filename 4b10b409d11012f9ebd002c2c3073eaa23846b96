@@ -751,6 +751,24 @@
       "parentUuid": "4a4e5a5b_43996ffb",
       "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a856d4dd_9500d759",
+        "filename": "plat/mediatek/drivers/thermal/src/thermal_lvts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1001769
+      },
+      "writtenOn": "2025-08-18T06:45:49Z",
+      "side": 1,
+      "message": "Thank you for your suggestion.\nI have updated the code flow as you recommended.",
+      "parentUuid": "91837478_43a03c14",
+      "revId": "4b10b409d11012f9ebd002c2c3073eaa23846b96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
