@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7769d9cf_d15e4c85",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-19T20:54:43Z",
+      "side": 1,
+      "message": "Yes, that works. Since we don’t have a roll-back capability at the moment (this still needs to be discussed), I won’t differentiate this print for now. I will retain update variable for later purpose (as a unused maybe?)",
+      "parentUuid": "84bfb459_367d6544",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee10ee4a_609bd939",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 8
@@ -275,6 +299,30 @@
       "side": 1,
       "message": "Since we dont have the rollback capability implemented yet, for now the handling can remain the same IMO.",
       "parentUuid": "e3c1c7db_4842424d",
+      "range": {
+        "startLine": 298,
+        "startChar": 3,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "revId": "7b869198a5d4990381b1aa25967c1bed01c40726",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dca6cc_1b46b47a",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-19T20:54:43Z",
+      "side": 1,
+      "message": "Fine, we will retain this implementation.",
+      "parentUuid": "a10e293f_40b55a90",
       "range": {
         "startLine": 298,
         "startChar": 3,

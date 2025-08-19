@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f44a67b_08511283",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-19T20:54:43Z",
+      "side": 1,
+      "message": "Yes, I have plan not to introduce a new platform function \"bl31_plat_get_next_update_image_ep_info\" for LFA explicitly. I have a few WIP patches, I will post them soon for review.",
+      "parentUuid": "85b04916_8bc565cf",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 14
+      },
+      "revId": "e6045a670abe56599febc91f73057ee655ba4f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79d7e070_cdeca43f",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 18
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-24T15:25:11Z",
       "side": 1,
       "message": "\"coldboot\"",
+      "range": {
+        "startLine": 320,
+        "startChar": 51,
+        "endLine": 320,
+        "endChar": 52
+      },
+      "revId": "e6045a670abe56599febc91f73057ee655ba4f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d525da_59cb678a",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-19T20:54:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79d7e070_cdeca43f",
       "range": {
         "startLine": 320,
         "startChar": 51,
