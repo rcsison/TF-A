@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf240bfc_29843ed3",
+        "filename": "services/std_svc/trng/trng_entropy_pool.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2025-08-19T13:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbcd2885_1433e554",
+      "range": {
+        "startLine": 216,
+        "startChar": 5,
+        "endLine": 216,
+        "endChar": 26
+      },
+      "revId": "a4eb33b4e4f44da1b9b289f7e48150f20c09a383",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564bb9c8_fc95c8b8",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-19T13:18:30Z",
       "side": 1,
       "message": "~UINT64_C(0)",
+      "range": {
+        "startLine": 217,
+        "startChar": 24,
+        "endLine": 217,
+        "endChar": 29
+      },
+      "revId": "a4eb33b4e4f44da1b9b289f7e48150f20c09a383",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4418bc2_c32ac129",
+        "filename": "services/std_svc/trng/trng_entropy_pool.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2025-08-19T13:34:57Z",
+      "side": 1,
+      "message": "may as well use UINT64_MAX",
+      "parentUuid": "564bb9c8_fc95c8b8",
       "range": {
         "startLine": 217,
         "startChar": 24,
