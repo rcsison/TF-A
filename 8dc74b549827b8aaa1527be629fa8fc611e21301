@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11585c4c_2de00e94",
+        "filename": "make_helpers/utilities.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-19T13:07:17Z",
+      "side": 1,
+      "message": "Where is this used/what is it used for? Does it need to account for escaped quotes (i.e. `\\\"` and `\\\u0027`)?",
+      "revId": "8dc74b549827b8aaa1527be629fa8fc611e21301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95467df_e34ce210",
+        "filename": "make_helpers/utilities.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-19T13:07:17Z",
+      "side": 1,
+      "message": "Could we move this to the line above `include-dirs`?",
+      "revId": "8dc74b549827b8aaa1527be629fa8fc611e21301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
