@@ -327,6 +327,14 @@ ifeq (${ENABLE_SVE_FOR_SWD}, 1)
     endif
 endif
 
+# Enabling CTX_INCLUDE_SVE_REGS requires CTX_INCLUDE_FPREGS to be enabled due
+# to architectural dependency between FP and SVE registers.
+ifeq (${CTX_INCLUDE_SVE_REGS},1)
+   ifeq (${CTX_INCLUDE_FPREGS}, 0)
+        $(error "CTX_INCLUDE_SVE_REGS requires CTX_INCLUDE_FPREGS")
+   endif #(CTX_INCLUDE_FPREGS)
+endif #(CTX_INCLUDE_SVE_REGS)
+
 # Enabling SVE in either world while enabling CTX_INCLUDE_FPREGS requires
 # CTX_INCLUDE_SVE_REGS to be enabled due to architectural dependency between FP
 # and SVE registers.
@@ -340,6 +348,7 @@ ifeq (${CTX_INCLUDE_FPREGS}, 1)
         endif
     endif
 endif #(CTX_INCLUDE_FPREGS)
+
 
 # SVE context management is only required if secure world has access to SVE/FP
 # functionality.
