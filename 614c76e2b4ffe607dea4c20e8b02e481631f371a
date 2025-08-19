@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0367c24c_abc53349",
+        "filename": "include/lib/bitwise.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-19T09:24:54Z",
+      "side": 1,
+      "message": "Should we consider adding a default case here to report unsupported types? Without it, we risk a compile-time failure with a potentially unclear error message.\n\nAlso, is there a specific reason we\u0027re not handling signed integers? When testing locally, the following assertions fail because the compiler treats the values as signed:\n\n``` c\nassert(bitfield(0xF0F0, 4, 8) \u003d\u003d 0xF);\nassert(bitfield(0x12345678, 8, 0) \u003d\u003d 0x78);\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "614c76e2b4ffe607dea4c20e8b02e481631f371a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
