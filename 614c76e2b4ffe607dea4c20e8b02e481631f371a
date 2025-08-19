@@ -46,6 +46,30 @@
       },
       "revId": "614c76e2b4ffe607dea4c20e8b02e481631f371a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d7a2ff_a39f2db5",
+        "filename": "include/lib/bitwise.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-19T13:04:31Z",
+      "side": 1,
+      "message": "If you reimplement `bits0` as the following:\n\n```\n#define bits0(T) ((T)(0))\n\n...\n\n#include \u003cinttypes.h\u003e\n#include \u003cstdint.h\u003e\n#include \u003cstdio.h\u003e\n\nint main(void) {\n    uint8_t u \u003d (uint8_t)(0xFF);\n    int8_t s \u003d (int8_t)(0xFF);\n\n    printf(\"(s \u003e\u003e 1) \u003d\u003d 0x%\" PRIX8 \"\\n\", bitfield(s, 7, 1));\n    printf(\"(u \u003e\u003e 1) \u003d\u003d 0x%\" PRIX8 \"\\n\", bitfield(u, 7, 1));\n}\n```\n\n... then it does corrupt the result of `bitfield`:\n\n```\n(s \u003e\u003e 1) \u003d\u003d 0xFFFFFFFF\n(u \u003e\u003e 1) \u003d\u003d 0x7F\n```",
+      "parentUuid": "d1a2b591_ca3667a5",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "614c76e2b4ffe607dea4c20e8b02e481631f371a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
