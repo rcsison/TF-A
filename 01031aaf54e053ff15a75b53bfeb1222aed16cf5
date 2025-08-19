@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "035d059b_2c455d2c",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-08-19T12:54:00Z",
+      "side": 1,
+      "message": "Thinking out loud here, yes this part can me moved to \"save_gp_pmcr_pauth_regs\" (which is under \"prepare_el3_entry\"), \n\ndo you also want the next part of the handling moved to \"save_gp_pmcr_pauth_regs\" ? this part (second part) should be happening once the spsel is changed.\n\nThis context saving related to ddc is happening in 4 places (handle_interrupt_exception, sync_handler64, handle_lower_el_sync_ea, handle_lower_el_async_ea) and apart from \"handle_interrupt_exception\" (which stores \"sp\" in x20) the \"sp\" is stored in x6 \nSo if I was to make this common I would also need to pass the the register in which sp is stored or this another way to do this ?",
+      "parentUuid": "54da360b_29cb0bc7",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 1
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01e7242_0b28b65a",
         "filename": "include/lib/el3_runtime/aarch64/context.h",
         "patchSetId": 1
