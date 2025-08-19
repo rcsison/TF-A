@@ -22,6 +22,30 @@
       },
       "revId": "614c76e2b4ffe607dea4c20e8b02e481631f371a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a2b591_ca3667a5",
+        "filename": "include/lib/bitwise.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-19T12:59:24Z",
+      "side": 1,
+      "message": "There\u0027s no (readable) mechanism with which we can enforce this with a nice error message. Each branch of a `_Generic` must be an expression, which prevents the use of `_Static_assert(...)`.\n\nThe decision to prevent signed integer shifting is down to the fact that shifting signed integers is UB in C99 through C17, and while it\u0027s well-defined in C23 it differs from unsigned shifting because it maintains signedness. For example, the following:\n\n```\n#include \u003cinttypes.h\u003e\n#include \u003cstdint.h\u003e\n#include \u003cstdio.h\u003e\n\nint main(void) {\n    uint8_t u \u003d (uint8_t)(0xFF);\n    int8_t s \u003d (int8_t)(0xFF);\n\n    printf(\"(s \u003e\u003e 1) \u003d\u003d 0x%\" PRIX8 \"\\n\", (uint8_t)(s \u003e\u003e 7));\n    printf(\"(u \u003e\u003e 1) \u003d\u003d 0x%\" PRIX8 \"\\n\", (uint8_t)(u \u003e\u003e 7));\n}\n```\n\n... prints:\n\n```\n(s \u003e\u003e 1) \u003d\u003d 0xFF\n(u \u003e\u003e 1) \u003d\u003d 0x1\n```\n\nThat\u0027s is actually one of the hidden issues these macros are intended to prevent.",
+      "parentUuid": "0367c24c_abc53349",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "614c76e2b4ffe607dea4c20e8b02e481631f371a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
