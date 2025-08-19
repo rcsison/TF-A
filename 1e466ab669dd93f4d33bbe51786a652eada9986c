@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558b92fc_11625fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-19T15:15:11Z",
+      "side": 1,
+      "message": "thanks for spotting, I\u0027ve made a big mess of this...",
+      "revId": "1e466ab669dd93f4d33bbe51786a652eada9986c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66515e5a_4c1b997d",
+        "filename": "lib/cpus/aarch64/cortex_alto.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-19T15:15:11Z",
+      "side": 1,
+      "message": "what\u0027s the need for this? I added this to gelas/travis as they are used to test pabandon on models and older models have a bug. There is no pabandon test with alto and we don\u0027t test it in CI.",
+      "revId": "1e466ab669dd93f4d33bbe51786a652eada9986c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
