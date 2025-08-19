@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e500ef1e_a3235226",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-19T13:56:25Z",
+      "side": 1,
+      "message": "sorry I\u0027ll have to think out loud too:\n\nSo there are 2 parts to this:\n1) since we\u0027ll be using SP_EL0, we need to use our own value of DDC_EL0 so it needs to be saved.\n\nso this gets an entry in context, gets saved in save_gp_pmcr_pauth_regs and restored in restore_gp_pmcr_pauth_regs. That\u0027s fine because all memory accesses go via SP_EL3 and DDC_EL3 is valid from boot (because the reset value was kept, right?).\n\n2) before the first use of SP_EL0 we need to have a valid (and under our control) DDC_EL0\n\nThat needs to be set to the value of DDC_EL3 since that\u0027s the only valid one we have. That doesn\u0027t have a direct msr/mrs so it must be read via the generic name before we\u0027ve set PSTATE.SP to 0. But ddc_el0 has a direct accessor, so why does its setting depend on the value of PSTATE.SP? That can happen just after reading DDC_EL3 for its saving to context, no?",
+      "parentUuid": "035d059b_2c455d2c",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 1
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01e7242_0b28b65a",
         "filename": "include/lib/el3_runtime/aarch64/context.h",
         "patchSetId": 1
