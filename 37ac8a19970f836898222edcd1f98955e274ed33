@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd14532_c7b67886",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_iossm_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-08-19T19:24:32Z",
+      "side": 1,
+      "message": "instance-\u003emb_ctrl.memory_size[j] !\u003d 0",
+      "range": {
+        "startLine": 507,
+        "startChar": 7,
+        "endLine": 507,
+        "endChar": 39
+      },
+      "revId": "37ac8a19970f836898222edcd1f98955e274ed33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53af038d_167fec59",
+        "filename": "plat/altera/soc/agilex3/soc/agilex3_iossm_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-08-19T19:24:32Z",
+      "side": 1,
+      "message": "ecc_en_type !\u003d 0",
+      "range": {
+        "startLine": 540,
+        "startChar": 5,
+        "endLine": 540,
+        "endChar": 16
+      },
+      "revId": "37ac8a19970f836898222edcd1f98955e274ed33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d180c65b_74ced341",
+        "filename": "plat/altera/soc/common/soc/socfpga_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-08-19T19:24:32Z",
+      "side": 1,
+      "message": "resp_desc !\u003d NULL",
+      "range": {
+        "startLine": 1167,
+        "startChar": 6,
+        "endLine": 1167,
+        "endChar": 15
+      },
+      "revId": "37ac8a19970f836898222edcd1f98955e274ed33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ca7562_a857a331",
+        "filename": "plat/altera/soc/common/soc/socfpga_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-08-19T19:24:32Z",
+      "side": 1,
+      "message": "resp_len !\u003d 0U",
+      "range": {
+        "startLine": 1174,
+        "startChar": 7,
+        "endLine": 1174,
+        "endChar": 15
+      },
+      "revId": "37ac8a19970f836898222edcd1f98955e274ed33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27ec663_488d26a7",
+        "filename": "plat/altera/soc/common/soc/socfpga_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1000124
+      },
+      "writtenOn": "2025-08-19T19:24:32Z",
+      "side": 1,
+      "message": "resp_desc \u003d\u003d NULL",
+      "range": {
+        "startLine": 1440,
+        "startChar": 6,
+        "endLine": 1440,
+        "endChar": 15
+      },
+      "revId": "37ac8a19970f836898222edcd1f98955e274ed33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
