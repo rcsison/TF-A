@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b054f46_e943f602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-19T15:05:16Z",
+      "side": 1,
+      "message": "Unrelated CI failure, manually overriding verified -1.",
+      "revId": "82dbf92b67e195ed50096916a94c642e1492e7bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
