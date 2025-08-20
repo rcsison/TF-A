@@ -51,6 +51,24 @@
       "parentUuid": "fef0266f_750024aa",
       "revId": "3da2d29cde87f8d571813982fd64d2c84483673a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ef31c7_659bf038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-08-20T19:34:21Z",
+      "side": 1,
+      "message": "Hi Sophia,\n\nJust to clarify if the coverity builds for mtk are in here[1] question is if any of these builds cover newly added files? We need to ensure the newly added files if they are build by default, if they do with an existing build option then it should be ok, or if they need build options then we need to ensure those options are added to `tf-cov-make` to ensure those files are covered part for coverity builds.\n\n\nhttps://git.trustedfirmware.org/plugins/gitiles/ci/tf-a-ci-scripts/+/refs/heads/master/script/tf-coverity/tf-cov-make#442",
+      "parentUuid": "143fdf50_176d00d1",
+      "revId": "3da2d29cde87f8d571813982fd64d2c84483673a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
