@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08410537_d75e4c40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-20T15:15:50Z",
+      "side": 1,
+      "message": "```\nfix(mt8189): remove unused SPM definitions and files\n\nRemove unused SPM definitions and files to fix the coverity failure.\n\n1. Remove PMIC_GS_DUMP_VER.\n2. Remove CONFIG_MTK_VCOREDVFS_SUPPOR.\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "ff51b4d30aa9fe95bd33627a12b4a206b5fbe61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
