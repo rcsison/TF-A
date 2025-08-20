@@ -26,6 +26,7 @@
 #include <lib/el3_runtime/pubsub_events.h>
 #include <lib/extensions/amu.h>
 #include <lib/extensions/brbe.h>
+#include <lib/extensions/cpa2.h>
 #include <lib/extensions/debug_v8p9.h>
 #include <lib/extensions/fgt2.h>
 #include <lib/extensions/fpmr.h>
@@ -695,6 +696,11 @@ void cm_manage_extensions_el3(unsigned int my_idx)
 	if (is_feat_fgwte3_supported()) {
 		write_fgwte3_el3(FGWTE3_EL3_EARLY_INIT_VAL);
 	}
+
+	if (is_feat_cpa2_supported()) {
+		cpa2_enable_el3();
+	}
+
 	pmuv3_init_el3();
 }
 
