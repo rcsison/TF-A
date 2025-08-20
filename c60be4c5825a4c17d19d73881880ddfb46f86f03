@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f17acdf_653f0700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-20T13:08:52Z",
+      "side": 1,
+      "message": "Werror\u003dshadow. Solving in progress",
+      "revId": "c60be4c5825a4c17d19d73881880ddfb46f86f03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
