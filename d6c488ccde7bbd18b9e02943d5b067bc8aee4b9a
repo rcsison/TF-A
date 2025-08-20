@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edac9684_ae22eca8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-08-20T16:17:04Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "cb01330d_6e2f646c",
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c794620e_27571cd1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-14T07:26:38Z",
       "side": 1,
       "message": "could you expand on why this is a problem please? Please note that something similar is in the works: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40411",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f125b53a_4720fe68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-08-20T16:17:04Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "c794620e_27571cd1",
       "range": {
         "startLine": 10,
         "startChar": 27,
@@ -75,6 +117,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7325b2dc_e831921f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-08-20T16:17:04Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "3c4a83c4_a9c162a8",
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93aa44a4_189bd229",
@@ -112,6 +172,30 @@
       "side": 1,
       "message": "this patch won\u0027t affect `psci_ns_context`\u0027s alignment since we only hold pointers. That would need to be addressed separately.",
       "parentUuid": "93aa44a4_189bd229",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 51
+      },
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b793b0b7_7cebd308",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-08-20T16:17:04Z",
+      "side": 1,
+      "message": "This is the start address of psci_ns_context before and after:\n\n```\n[Before]\ned28320          ed28320     1180    16         ...\ned28320          ed28320     1180     1                 psci_ns_context\n\n[After]\ned20980          ed20980     1180    64         ...\ned20980          ed20980     1180     1                 psci_ns_context\n```\n\nThe intention is to protect each element in this array from any modification by cache clean activity on other cores when a cache operations is disabled. This is not for a normal mode but for a debugging mode.",
+      "parentUuid": "6a6d82c2_09aea1d4",
       "range": {
         "startLine": 273,
         "startChar": 0,
