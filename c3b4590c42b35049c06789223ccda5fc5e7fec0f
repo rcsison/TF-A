@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06842447_92726b4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-20T06:10:46Z",
+      "side": 1,
+      "message": "remove unused SPM definitions and files",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "c3b4590c42b35049c06789223ccda5fc5e7fec0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60e5451_1fc6ca89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-20T06:10:46Z",
+      "side": 1,
+      "message": "fix",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "c3b4590c42b35049c06789223ccda5fc5e7fec0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6023cee7_d862ebd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-20T06:10:46Z",
+      "side": 1,
+      "message": "```\nRemove unused SPM definitions and files to fix the coverity failing.\n1. ...\n2. ....\n```",
+      "revId": "c3b4590c42b35049c06789223ccda5fc5e7fec0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d58a119_cbade2c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-20T06:10:46Z",
+      "side": 1,
+      "message": "a space after `.`",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "c3b4590c42b35049c06789223ccda5fc5e7fec0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8b031d_e10d0389",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-20T06:10:46Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "c3b4590c42b35049c06789223ccda5fc5e7fec0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf473b2_5dd6235e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000822
+      },
+      "writtenOn": "2025-08-20T06:10:46Z",
+      "side": 1,
+      "message": "Alternatively, you can refer to https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/11312 to exclude those files from coverity scan.",
+      "revId": "c3b4590c42b35049c06789223ccda5fc5e7fec0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
