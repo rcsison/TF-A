@@ -70,6 +70,23 @@
       },
       "revId": "614c76e2b4ffe607dea4c20e8b02e481631f371a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6649b69_e0aa4064",
+        "filename": "include/lib/bitwise.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-20T10:22:39Z",
+      "side": 1,
+      "message": "this is somewhat duplicate with `GENMASK` from `utils_def.h`. \n\nI think the same is true for `bitfield` below and `EXTRACT`. \n\nThe utilities here seem useful, but they need to be in sync with utils_def.h, adding another option will just make a mess of things.",
+      "revId": "614c76e2b4ffe607dea4c20e8b02e481631f371a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
