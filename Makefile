@@ -351,6 +351,10 @@ ifneq (${ENABLE_FEAT_D128}, 0)
         BL_COMMON_SOURCES       +=      lib/extensions/sysreg128/sysreg128.S
 endif
 
+ifneq (${ENABLE_FEAT_CPA2}, 0)
+        BL_COMMON_SOURCES       +=      lib/extensions/cpa/cpa.c
+endif
+
 # This internal flag is common option which is set to 1 for scenarios
 # when the BL2 is running in EL3 level. This occurs in two scenarios -
 # 4 world system running BL2 at EL3 and two world system without BL1 running
@@ -701,6 +705,7 @@ $(eval $(call assert_numerics,\
 	ENABLE_FEAT_GCS \
 	ENABLE_FEAT_VHE \
 	ENABLE_FEAT_MPAM \
+	ENABLE_FEAT_CPA2 \
 	ENABLE_RME \
 	ENABLE_SPE_FOR_NS \
 	ENABLE_SYS_REG_TRACE_FOR_NS \
@@ -872,6 +877,7 @@ $(eval $(call add_defines,\
 	ENABLE_FEAT_MOPS \
 	ENABLE_FEAT_GCIE \
 	ENABLE_FEAT_MTE2 \
+	ENABLE_FEAT_CPA2 \
 	FEATURE_DETECTION \
 	TWED_DELAY \
 	ENABLE_FEAT_TWED \

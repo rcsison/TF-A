@@ -277,6 +277,21 @@ ifneq (${ENABLE_FEAT_FPMR},0)
 	endif
 endif #(ENABLE_FEAT_FPMR)
 
+# Check ENABLE_FEAT_CPA2
+ifneq (${ENABLE_FEAT_CPA2},0)
+
+# Make sure SCTLR2 is enabled
+ifeq (${ENABLE_FEAT_SCTLR2},0)
+        $(error Error: ENABLE_FEAT_CPA2 cannot be used without ENABLE_FEAT_SCTLR2)
+endif
+
+# ENABLE_FEAT_CPA2 is only supported in aarch64 state
+ifneq (${ARCH},aarch64)
+        $(error ENABLE_FEAT_CPA2 requires AArch64)
+endif
+
+endif # ${ENABLE_FEAT_CPA2}
+
 ifneq (${ENABLE_SME_FOR_NS},0)
 	ifeq (${ENABLE_SVE_FOR_NS},0)
                 $(error "ENABLE_SME_FOR_NS requires ENABLE_SVE_FOR_NS")

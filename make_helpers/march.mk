@@ -99,6 +99,9 @@ ifneq ($(ENABLE_FEAT_PAUTH_LR), 0)
             $(error Error: ENABLE_FEAT_PAUTH_LR not supported for GCC compiler)
     endif
 endif
+ifneq ($(ENABLE_FEAT_CPA2), 0)
+    arch-features       := $(arch-features)+cpa
+endif
 
 # Set the compiler's architecture feature modifiers
 ifneq ($(arch-features), none)

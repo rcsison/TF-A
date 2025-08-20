@@ -86,6 +86,10 @@ func bl31_entrypoint
 	bl	pauth_init_enable_el3
 #endif /* ENABLE_PAUTH */
 
+#if ENABLE_FEAT_CPA2
+	bl	cpa2_enable_el3
+#endif /* ENABLE_FEAT_CPA2 */
+
 	/* --------------------------------------------------------------------
 	 * Jump to main function
 	 * --------------------------------------------------------------------

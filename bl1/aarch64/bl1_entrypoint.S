@@ -49,6 +49,10 @@ func bl1_entrypoint
 	bl	pauth_init_enable_el3
 #endif /* ENABLE_PAUTH */
 
+#if ENABLE_FEAT_CPA2
+	bl	cpa2_enable_el3
+#endif /* ENABLE_FEAT_CPA2 */
+
 	/* --------------------------------------------------------------------
 	 * Initialize platform and jump to our c-entry point
 	 * for this type of reset.
