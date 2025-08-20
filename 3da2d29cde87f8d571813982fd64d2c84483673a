@@ -33,6 +33,24 @@
       "message": "Can you please confirm if the newly added files are already covered part of existing coverity builds?",
       "revId": "3da2d29cde87f8d571813982fd64d2c84483673a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143fdf50_176d00d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001733
+      },
+      "writtenOn": "2025-08-20T05:56:24Z",
+      "side": 1,
+      "message": "Hi Govindraj,\n\nThe mk includes all added files.",
+      "parentUuid": "fef0266f_750024aa",
+      "revId": "3da2d29cde87f8d571813982fd64d2c84483673a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
