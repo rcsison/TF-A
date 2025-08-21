@@ -159,6 +159,24 @@
       "parentUuid": "016228f9_7ade0980",
       "revId": "d701cf8152b94548fc75a529549e09a0127de829",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca617ac_132d5c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001733
+      },
+      "writtenOn": "2025-08-21T02:37:04Z",
+      "side": 1,
+      "message": "Fixed coverity issue by\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41856",
+      "parentUuid": "de58b2a5_796c5bf2",
+      "revId": "d701cf8152b94548fc75a529549e09a0127de829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
