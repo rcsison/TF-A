@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f1f0d8_4e74240b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001733
+      },
+      "writtenOn": "2025-08-21T02:35:28Z",
+      "side": 1,
+      "message": "Hi @Govindraj,\n\nPlease help to review and merge, this patch fix coverity issue from 38940, thanks.",
+      "revId": "9fc5866a7c7c6996e2215090a4e98307bb5c3797",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
