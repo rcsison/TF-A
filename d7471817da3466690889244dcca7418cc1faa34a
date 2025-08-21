@@ -577,6 +577,30 @@
       },
       "revId": "d7471817da3466690889244dcca7418cc1faa34a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c92428_a6864468",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2025-08-21T14:18:00Z",
+      "side": 1,
+      "message": "It the suggestion is to minimize. There is always going to be some component-specific parts. Soby is arguing that some of this locking behavior could be made generic and factored out back to LFA. I agree that it could be done, but we could also wait for a second example so that we have more certainty about the shape of the API.",
+      "parentUuid": "b92f2f39_f7de0bde",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d7471817da3466690889244dcca7418cc1faa34a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
