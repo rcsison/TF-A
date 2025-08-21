@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622d6925_33edaa8d",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-21T11:02:43Z",
+      "side": 1,
+      "message": "could remove x4  from the comment here as this CPU may or may not be the first one Live activated. Suggest :\n\n\"For subsequent warm boot or when using Live Firmware Activation, the activation token should be set to the value returned by RMM for this CPU during the initial boot (in x2).\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 79,
+        "endLine": 103,
+        "endChar": 211
+      },
+      "revId": "38098e08bb0e98663d8860fa3618da148e738756",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee8d4e9_33a9cf60",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-21T11:02:43Z",
+      "side": 1,
+      "message": "Suggest:\n\n\"For subsequent warm boot or when using Live Firmware Activation, the activation token should be set to the value returned by RMM for this CPU during the initial boot (in x2).\"",
+      "range": {
+        "startLine": 146,
+        "startChar": 78,
+        "endLine": 146,
+        "endChar": 79
+      },
+      "revId": "38098e08bb0e98663d8860fa3618da148e738756",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c66d40_641d2335",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-21T11:02:43Z",
+      "side": 1,
+      "message": "or subsequent warm boot.",
+      "range": {
+        "startLine": 156,
+        "startChar": 65,
+        "endLine": 156,
+        "endChar": 66
+      },
+      "revId": "38098e08bb0e98663d8860fa3618da148e738756",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bf1745_ec9658ff",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-21T11:02:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ea18165_286cffc6",
+      "range": {
+        "startLine": 103,
+        "startChar": 126,
+        "endLine": 103,
+        "endChar": 132
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dd2cc5c_6e33419c",
@@ -108,6 +132,30 @@
       "writtenOn": "2025-08-12T10:26:41Z",
       "side": 1,
       "message": "see above.",
+      "range": {
+        "startLine": 146,
+        "startChar": 126,
+        "endLine": 146,
+        "endChar": 132
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b89e3c6_9f5673da",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-21T11:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dd2cc5c_6e33419c",
       "range": {
         "startLine": 146,
         "startChar": 126,
@@ -298,6 +346,30 @@
       "side": 1,
       "message": "\u003e So there is no need to pass data returned to TF-A by the primary core back to secondary cores\u0027 RMM init, if that is what you are after.\n\nCorrect, no, we don\u0027t need this. Every CPU has its own activation token which gets passed to it every warm boot/Live activation.",
       "parentUuid": "2c369b93_10951baa",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "6c228fe9d5473f100b62b48fc3f99a20b84f9785",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec894944_e5f9aa26",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-08-21T11:02:43Z",
+      "side": 1,
+      "message": "have given new comments now.",
+      "parentUuid": "42ead757_6432b1f8",
       "range": {
         "startLine": 156,
         "startChar": 22,
