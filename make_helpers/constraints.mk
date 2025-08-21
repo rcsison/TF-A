@@ -391,3 +391,10 @@ endif
 ifeq (${LFA_SUPPORT},1)
         $(warning LFA_SUPPORT is an experimental feature)
 endif #(LFA_SUPPORT)
+
+# Handle all deprecated build options.
+ifeq (${ERROR_DEPRECATED}, 1)
+    ifneq (${NS_TIMER_SWITCH},0)
+        $(error "NS_TIMER_SWITCH breaks Linux preemption model, hence deprecated")
+    endif
+endif
