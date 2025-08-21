@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3371ca05_9219e509",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-21T15:03:31Z",
+      "side": 1,
+      "message": "Not sure how that happened!\n\n\u003e and arm_bl31_early_platform_setup ?\n\nOh, you\u0027re right. Let me double-check this fix, then; it\u0027s difficult to know which calls which implementation of each of these for each platform.",
+      "parentUuid": "a8e95988_ff209239",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "77ecd5ebafa7384efdfb43d6f03f8d79adf081c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "df0e74c6_8868ae5d",
