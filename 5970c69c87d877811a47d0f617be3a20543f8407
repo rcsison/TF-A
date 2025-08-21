@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b725c3d_effbd7c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-21T11:22:50Z",
+      "side": 1,
+      "message": "@Peter Robinson We have received no further reports on this issue; are there any updates on this at all? If not, I will abandon this change next week.",
+      "revId": "5970c69c87d877811a47d0f617be3a20543f8407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
