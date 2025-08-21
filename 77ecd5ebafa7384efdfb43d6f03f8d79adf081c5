@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0e74c6_8868ae5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-08-21T14:49:41Z",
+      "side": 1,
+      "message": "Thanks for pushing the fix Chris.\n\nStill thinking how CI+2 / tf-a-main couldn\u0027t identify this.\nCorrect me If I am missing anything here.\n\n\nFurther, arm_bl31_early_platform_setup is called inside \nvoid bl31_early_platform_setup2\" function.\n\ncan we invoke \" arm_console_boot_init();\" at the top of this fucntion ?\n\nbecause that would ensure all platforms are covered. \nCurrently, bl31_early_platform_setup2 is a weak function and few platforms have their own implementation of this API and we miss updating at all those places.\n\nLet me know your thoughts.",
+      "revId": "77ecd5ebafa7384efdfb43d6f03f8d79adf081c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
