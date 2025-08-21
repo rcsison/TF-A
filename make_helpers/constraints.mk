@@ -392,8 +392,17 @@ ifeq (${LFA_SUPPORT},1)
         $(warning LFA_SUPPORT is an experimental feature)
 endif #(LFA_SUPPORT)
 
+<<<<<<< PATCH SET (617174 fix(cm): deprecate use of NS_TIMER_SWITCH)
+# Handle all deprecated build options.
+ifeq (${ERROR_DEPRECATED}, 1)
+    ifneq (${NS_TIMER_SWITCH},0)
+        $(error "NS_TIMER_SWITCH breaks Linux preemption model, hence deprecated")
+    endif
+endif
+=======
 ifneq (${ENABLE_FEAT_MPAM_PE_BW_CTRL},0)
         ifeq (${ENABLE_FEAT_MPAM},0)
                 $(error "ENABLE_FEAT_MPAM_PW_BW_CTRL requires ENABLE_FEAT_MPAM")
         endif
 endif #(ENABLE_FEAT_MPAM_PE_BW_CTRL)
+>>>>>>> BASE      (9b446a Merge "feat(spmd): add FFA_NS_RES_INFO_GET ABI" into integra)
