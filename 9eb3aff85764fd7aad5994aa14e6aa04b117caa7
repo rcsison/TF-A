@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5710b5_f72c59b3",
+        "filename": "make_helpers/utilities.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-21T08:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d1d582_017f63c7",
+      "revId": "9eb3aff85764fd7aad5994aa14e6aa04b117caa7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d71cf454_7045b635",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-20T16:54:12Z",
       "side": 1,
       "message": "Is the newline necessary for this to work?",
+      "range": {
+        "startLine": 147,
+        "startChar": 11,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "9eb3aff85764fd7aad5994aa14e6aa04b117caa7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f117bf33_62178914",
+        "filename": "make_helpers/utilities.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-21T08:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d71cf454_7045b635",
       "range": {
         "startLine": 147,
         "startChar": 11,
