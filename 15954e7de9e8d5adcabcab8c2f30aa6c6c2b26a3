@@ -34,6 +34,24 @@
       "parentUuid": "504bd04a_235da764",
       "revId": "15954e7de9e8d5adcabcab8c2f30aa6c6c2b26a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2eb0cb_63891bf7",
+        "filename": "services/spd/opteed/opteed.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-08-21T07:06:11Z",
+      "side": 0,
+      "message": "Would you mind creating a new change for this slightly different approach?\nI\u0027ll close this change.",
+      "parentUuid": "ea571c9d_0f8bb12f",
+      "revId": "15954e7de9e8d5adcabcab8c2f30aa6c6c2b26a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
