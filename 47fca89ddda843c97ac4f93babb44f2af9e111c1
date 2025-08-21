@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fdeadb_e83db9d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-21T17:01:00Z",
+      "side": 1,
+      "message": "Before: https://ci.trustedfirmware.org/job/tf-a-builder/409508/\n\n```\nNOTICE:  BL2: v2.13.0(release):efc1931\nNOTICE:  BL2: Built : 00:08:50, Aug 21 2025\nNOTICE:  BL2: Booting BL31\n```\n\nAfter: https://ci.trustedfirmware.org/job/tf-a-builder/413309/\n\n```\nNOTICE:  BL2: v2.13.0(release):afa99d8\nNOTICE:  BL2: Built : 15:08:16, Aug 21 2025\nNOTICE:  BL2: Booting BL31\nNOTICE:  BL31: v2.13.0(release):afa99d8\nNOTICE:  BL31: Built : 15:08:19, Aug 21 2025\n```",
+      "revId": "47fca89ddda843c97ac4f93babb44f2af9e111c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
