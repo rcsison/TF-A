@@ -1733,6 +1733,9 @@ static void el1_sysregs_context_save(el1_sysregs_t *ctx)
 	write_el1_ctx_common_sysreg128(ctx, ttbr0_el1, read_ttbr0_el1());
 	write_el1_ctx_common_sysreg128(ctx, ttbr1_el1, read_ttbr1_el1());
 
+	/* Save counter-timer kernel control register */
+	write_el1_ctx_arch_timer(ctx, cntkctl_el1, read_cntkctl_el1());
+
 	if (CTX_INCLUDE_AARCH32_REGS) {
 		/* Save Aarch32 registers */
 		write_el1_ctx_aarch32(ctx, spsr_abt, read_spsr_abt());
@@ -1741,15 +1744,6 @@ static void el1_sysregs_context_save(el1_sysregs_t *ctx)
 		write_el1_ctx_aarch32(ctx, spsr_fiq, read_spsr_fiq());
 		write_el1_ctx_aarch32(ctx, dacr32_el2, read_dacr32_el2());
 		write_el1_ctx_aarch32(ctx, ifsr32_el2, read_ifsr32_el2());
-	}
-
-	if (NS_TIMER_SWITCH) {
-		/* Save NS Timer registers */
-		write_el1_ctx_arch_timer(ctx, cntp_ctl_el0, read_cntp_ctl_el0());
-		write_el1_ctx_arch_timer(ctx, cntp_cval_el0, read_cntp_cval_el0());
-		write_el1_ctx_arch_timer(ctx, cntv_ctl_el0, read_cntv_ctl_el0());
-		write_el1_ctx_arch_timer(ctx, cntv_cval_el0, read_cntv_cval_el0());
-		write_el1_ctx_arch_timer(ctx, cntkctl_el1, read_cntkctl_el1());
 	}
 
 	if (is_feat_mte2_supported()) {
@@ -1841,6 +1835,9 @@ static void el1_sysregs_context_restore(el1_sysregs_t *ctx)
 	write_mdccint_el1(read_el1_ctx_common(ctx, mdccint_el1));
 	write_mdscr_el1(read_el1_ctx_common(ctx, mdscr_el1));
 
+	/* Restore counter-timer kernel control register */
+	write_cntkctl_el1(read_el1_ctx_arch_timer(ctx, cntkctl_el1));
+
 	if (CTX_INCLUDE_AARCH32_REGS) {
 		/* Restore Aarch32 registers */
 		write_spsr_abt(read_el1_ctx_aarch32(ctx, spsr_abt));
@@ -1849,15 +1846,6 @@ static void el1_sysregs_context_restore(el1_sysregs_t *ctx)
 		write_spsr_fiq(read_el1_ctx_aarch32(ctx, spsr_fiq));
 		write_dacr32_el2(read_el1_ctx_aarch32(ctx, dacr32_el2));
 		write_ifsr32_el2(read_el1_ctx_aarch32(ctx, ifsr32_el2));
-	}
-
-	if (NS_TIMER_SWITCH) {
-		/* Restore NS Timer registers */
-		write_cntp_ctl_el0(read_el1_ctx_arch_timer(ctx, cntp_ctl_el0));
-		write_cntp_cval_el0(read_el1_ctx_arch_timer(ctx, cntp_cval_el0));
-		write_cntv_ctl_el0(read_el1_ctx_arch_timer(ctx, cntv_ctl_el0));
-		write_cntv_cval_el0(read_el1_ctx_arch_timer(ctx, cntv_cval_el0));
-		write_cntkctl_el1(read_el1_ctx_arch_timer(ctx, cntkctl_el1));
 	}
 
 	if (is_feat_mte2_supported()) {
