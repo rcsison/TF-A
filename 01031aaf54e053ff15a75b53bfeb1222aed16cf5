@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96bfd800_81a16fc3",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-08-21T16:27:08Z",
+      "side": 1,
+      "message": "As per the \"ARM Architecture Reference Manual supplement of A-profile Architecture\" (DDI0606), section 2.6.2 \"Controlled non-monotonic manipulation\", RMXBDJ states \"The combination of the Executive permission in PCC, PSTATE.SP, and the current Exception level, ELx, determines\nthe registers selected to be accessed, as outlined in the following table:\n\n----------------------------------------------\n\n|  Register  | PSTATE.SP \u003d 1 | PSTATE.SP \u003d 0 |\n-------------------------------------------\n|  DDC       | DDC_ELX       | DDC_EL0       |\n\n----------------------------------------------\n\n\"\n\nAbove excerpt is from the specification, which means that when we do \"msr\tspsel, #MODE_SP_EL0\" ddc will change to DDC_EL0 from DDC_EL3 (which is why we save the DDC_EL0 in CTX). Any subsequent data access will throw capability fault since they are check against DDC_EL0.\n\nSo to work around this issue,\n\n- save the DDC_EL3 before we switch to SP_EL0\n- PSTATE.SP is changed to SP_EL0\n- save the DDC_EL0\n- override ddc to DDC_EL3 so that there is no fault\n- push saved DDC_EL0 to CTX\n\n----------------------------------------------------------------\n\nSo I am wondering what would be the best way to handle this case, do you want me to create two macros/function which does this before and after the PSTATE.SP switch ?\nand add comments there describing this excerpt from spec",
+      "parentUuid": "e500ef1e_a3235226",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 1
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01e7242_0b28b65a",
         "filename": "include/lib/el3_runtime/aarch64/context.h",
         "patchSetId": 1
