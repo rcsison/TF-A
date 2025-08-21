@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7d66b3ff_d1b56bde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-21T16:36:42Z",
+      "side": 1,
+      "message": "Alright, the fix is correct, but I\u0027ve adjusted the reason it was necessary.",
+      "parentUuid": "3371ca05_9219e509",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "77ecd5ebafa7384efdfb43d6f03f8d79adf081c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "df0e74c6_8868ae5d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "@Chris,\nexcuse, posted it as resolved comment. Want to know your thoughts here as well.",
       "parentUuid": "df0e74c6_8868ae5d",
+      "revId": "77ecd5ebafa7384efdfb43d6f03f8d79adf081c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ccb3ff9_542f0f89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-21T16:36:42Z",
+      "side": 1,
+      "message": "CI+2 won\u0027t necessarily pick it up unless we have tests that deliberately check BL31 output on platforms that would have broken, which as far as I can tell upstream is only Neoverse-RD.\n\nThe `arm_bl31_early_platform_setup` function is called too late to initialise the console; by that point most platforms have already tried to print something, so it needs to happen at pretty much the earliest point possible.",
+      "parentUuid": "1c33137d_0f42a261",
       "revId": "77ecd5ebafa7384efdfb43d6f03f8d79adf081c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
