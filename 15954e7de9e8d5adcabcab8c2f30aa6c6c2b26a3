@@ -70,6 +70,24 @@
       "parentUuid": "ca2eb0cb_63891bf7",
       "revId": "15954e7de9e8d5adcabcab8c2f30aa6c6c2b26a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af034fb7_c877a4e8",
+        "filename": "services/spd/opteed/opteed.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-08-21T07:30:23Z",
+      "side": 0,
+      "message": "Good, thanks.",
+      "parentUuid": "82a80e08_77fc09ea",
+      "revId": "15954e7de9e8d5adcabcab8c2f30aa6c6c2b26a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
