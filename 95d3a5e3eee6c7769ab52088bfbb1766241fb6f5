@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9008a93f_66d5d7ad",
+        "filename": "docs/plat/arm/arm-build-options.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-21T12:40:50Z",
+      "side": 1,
+      "message": "As this is generic flag and not bound to Arm platforms. I think it is better to move this flag to [1]\n\n[1]: https://review.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/integration/docs/getting_started/build-options.rst",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "95d3a5e3eee6c7769ab52088bfbb1766241fb6f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
