@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f3b7a17_8b0435df",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-21T13:25:49Z",
+      "side": 1,
+      "message": "Yes, for the initial drop I placed the code under the component since RMM is the only one currently using this logic. I’ll update it to make the holding logic generic. However, not all components require holding logic—some can be live-activated without it, so I’ll add a conditional mechanism when moving this into the generic code.",
+      "parentUuid": "ec9aeaa2_d6f6c8ab",
+      "revId": "f0d47763d8726315f96dc19b2d57bee4d554ea8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f75eb98_5dd61467",
         "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
         "patchSetId": 18
