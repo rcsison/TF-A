@@ -22,6 +22,30 @@
       },
       "revId": "95d3a5e3eee6c7769ab52088bfbb1766241fb6f5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67571e16_5e311e28",
+        "filename": "docs/plat/arm/arm-build-options.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-08-21T19:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9008a93f_66d5d7ad",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "95d3a5e3eee6c7769ab52088bfbb1766241fb6f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
