@@ -33,6 +33,24 @@
       "message": "I don\u0027t understand what the point of this change is, to me it makes things worse: security_state is essentially a 2-bit value, and has exactly nothing to do with the addressable memory size, which size_t would suggest.\nAdmittedly uint32_t might not be the best type either, since it forces a certain bit width, which is not necessary. Just \"unsigned int\" would be good enough. But IMHO that\u0027s not a good enough reason to change all of this.\nIf we *really* need to fix this, security_state should become an enum, so that the compiler can pick the best type, and we limit the possible values.",
       "revId": "3ba83b3697f0ceb94772121efe74a70981232fb8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8bb4f79_a18060ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001510
+      },
+      "writtenOn": "2025-08-22T12:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f938ae_b8c3a840",
+      "revId": "3ba83b3697f0ceb94772121efe74a70981232fb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
