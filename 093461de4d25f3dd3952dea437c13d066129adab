@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdb9000_c2185e7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000132
+      },
+      "writtenOn": "2025-08-22T09:14:05Z",
+      "side": 1,
+      "message": "Sure, that makes better sense.",
+      "parentUuid": "0bb24bc4_015c28f7",
+      "revId": "093461de4d25f3dd3952dea437c13d066129adab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c5301b34_92da2122",
