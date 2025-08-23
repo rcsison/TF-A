@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44387190_4f6898df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000132
+      },
+      "writtenOn": "2025-08-23T08:08:25Z",
+      "side": 1,
+      "message": "\u003e I believe this statement is incorrect.\n\nI should have rather mentioned it as \"EL3 physical timer registers accessible to secure EL1\" which is what OP-TEE uses in absence of S-EL2. With S-EL2 there is virtualized view available for EL1 timer registers. I will update the commit message accordingly.\n\n\u003e Secure world and normal world have to share the same EL1 (physical and virtual) timer.\n\nThat\u0027s not going to work since Linux makes strong assumptions that the overall system scheduling and preemption is owned by it using EL1 physical timer registers. The secure world especially OP-TEE is scheduled to run from Linux scheduler and can be preempted by the EL1 physical timer interrupts as per the Linux scheduler policy. NS_TIMER_SWITCH is the reason for the RCU stalls issues reported on many platforms like from TI, NXP etc. and they had to disable NS_TIMER_SWITCH explicitly which was mostly enabled for OP-TEE or STMM for EL0 access controls. You will see also that no other Trusted OS dispatcher and even SPMD doesn\u0027t enable NS_TIMER_SWITCH option.",
+      "parentUuid": "6ec26640_5d0fbf6f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "093461de4d25f3dd3952dea437c13d066129adab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bb24bc4_015c28f7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
