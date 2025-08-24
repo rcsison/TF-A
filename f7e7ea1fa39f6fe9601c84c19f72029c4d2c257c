@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfb1c5e_6c27a840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-08-24T21:05:14Z",
+      "side": 1,
+      "message": "Gentle reminder for code owner to provide their vote.",
+      "revId": "f7e7ea1fa39f6fe9601c84c19f72029c4d2c257c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
