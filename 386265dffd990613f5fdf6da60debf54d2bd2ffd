@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3374c0cc_c49b4bd7",
+        "filename": "Makefile",
+        "patchSetId": 15
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-24T08:36:08Z",
+      "side": 1,
+      "message": "AFAIK, the ``CERT_ADD_CMD_OPT`` option is intended to add commands for the cert_create tool, not to include images in the FIP.\n\nWhen ``SEPARATE_BL2_FIP`` is enabled, we should generate the ``tb-fw.crt`` certificate separately for the ``BL2-FIP`` and for the default ``FIP``.\n\n1. For the BL2-FIP, this certificate should contain the hashes of tb_fw_config, fw_config, and the BL2 image.\n2. For the default FIP, it should contain the hash of the hw_config image.\n\nFrom what I see, you’re instead creating a single certificate that holds all of these hashes and then including it in both FIPs. That feels more like a workaround.",
+      "parentUuid": "2466d280_452bb897",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 72
+      },
+      "revId": "386265dffd990613f5fdf6da60debf54d2bd2ffd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffc4f494_0f37056b",
         "filename": "plat/arm/board/fvp/platform.mk",
         "patchSetId": 15
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "233b10ab_7dbe3089",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 15
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-24T08:36:08Z",
+      "side": 1,
+      "message": "Why does this need to be included? Since BL2 doesn’t load this image, we can omit it from the default FIP and only pack it into the BL2-FIP, correct?",
+      "parentUuid": "02911f74_45918144",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 78
+      },
+      "revId": "386265dffd990613f5fdf6da60debf54d2bd2ffd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0570070_0ad6c3a0",
         "filename": "plat/arm/board/fvp/platform.mk",
         "patchSetId": 15
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "This is needed for the rest of the fip image",
       "parentUuid": "c0570070_0ad6c3a0",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 87
+      },
+      "revId": "386265dffd990613f5fdf6da60debf54d2bd2ffd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f52c3d_700802ae",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 15
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-24T08:36:08Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "d7e34c14_3fb9ec0f",
       "range": {
         "startLine": 432,
         "startChar": 0,
