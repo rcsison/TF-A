@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f9a10b97_99bba6c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-08-26T17:33:12Z",
+      "side": 1,
+      "message": "It\u0027s not clear what the original expectations of `arm_bl31_early_platform_setup` were - until recently that code had been unchanged since it was originally introduced about seven years ago.\n\nIn any case, the parent change dives into the specifics of how this issue was revealed.",
+      "parentUuid": "13e88c68_b421d20b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "47fca89ddda843c97ac4f93babb44f2af9e111c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b5fdeadb_e83db9d0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
