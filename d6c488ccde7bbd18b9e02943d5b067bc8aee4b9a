@@ -228,6 +228,30 @@
       },
       "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36a7e62_04061f2a",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-08-26T17:56:37Z",
+      "side": 1,
+      "message": "Could you clarify the belows please?\n\n- \"we hold only a pointer to it (psci_ns_context) in this structure.\" \n  --\u003e do you mean that `cpu_data_t` structure has a pointer to `cpu_context_t`?\n  --\u003e Speaking of `cpu_data_t`, I\u0027ve noticed that `cpu_data_t` is aligned to CACHE_WRITEBACK_GRANULE. IMHO, `cpu_context_t` and `entry_point_info_t` should be aligned to `CACHE_WRITEBACK_GRANULE`, as each element in their arrays is designed to be dedicated to a cpu (core).\n  \n- \"The placement of this array is floating.\"\n  --\u003e Do you mean \"__attribute()\" on struct definition wouldn\u0027t work?\n      The address binding shall be done during compile time, so it could be said as floating, but the alignment is deterministic.\n  --\u003e ref: https://gcc.gnu.org/onlinedocs/gcc-3.1/gcc/Type-Attributes.html",
+      "parentUuid": "cb5afaca_d1075f59",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 51
+      },
+      "revId": "d6c488ccde7bbd18b9e02943d5b067bc8aee4b9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
