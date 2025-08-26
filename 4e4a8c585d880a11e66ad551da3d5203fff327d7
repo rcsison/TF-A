@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ac676d_856ea809",
+        "filename": "lib/debugfs/debugfs_smc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T08:55:21Z",
+      "side": 1,
+      "message": "The correct fix is to update the masks depending on RME presence. Which check is performed shouldn\u0027t matter and this is bound to creep back in if not addressed at the source.",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "4e4a8c585d880a11e66ad551da3d5203fff327d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
