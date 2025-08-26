@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16b3a30_c44b67db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-26T09:13:23Z",
+      "side": 1,
+      "message": "Hi Harrison, Could you please fix the commit message?\n\nThis patch removes arm_console_boot_init from common code - https://github.com/ARM-software/arm-trusted-firmware/commit/b6e6e2e610e5a720aa7755f61f62d38921d95603#diff-2ac48939b894b350adbee93e7c5c0e95fcf6e66df29dfae5ee53a23e20074229L217-R32.\n\nI believe arm_console_boot_init should have been added to neoverse code along with the migration and it was missed.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "47fca89ddda843c97ac4f93babb44f2af9e111c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b5fdeadb_e83db9d0",
