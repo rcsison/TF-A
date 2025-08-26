@@ -122,6 +122,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "618232c8_70ac2af1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-26T21:39:35Z",
+      "side": 1,
+      "message": "I have added a COR+1. The request to reword the commit message was because the Neoverse platform or other platforms wouldn\u0027t have missed setting up the uart if there was an expectation for it. Neglects to initialise sounded a bit harsh for this case where console init wasn\u0027t explicitly expected out of a platform :)",
+      "parentUuid": "f9a10b97_99bba6c3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "47fca89ddda843c97ac4f93babb44f2af9e111c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b5fdeadb_e83db9d0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
