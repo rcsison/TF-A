@@ -195,6 +195,24 @@
       "parentUuid": "6ca617ac_132d5c7b",
       "revId": "d701cf8152b94548fc75a529549e09a0127de829",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc46c8b_41136dff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001733
+      },
+      "writtenOn": "2025-08-26T10:08:15Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/42163\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/42162 \n\nThis issue has been fixed and is currently under review. \nIt will be merged once the review is complete. Thanks.",
+      "parentUuid": "323508c9_f519c60e",
+      "revId": "d701cf8152b94548fc75a529549e09a0127de829",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
