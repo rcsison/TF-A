@@ -46,6 +46,30 @@
       },
       "revId": "4e4a8c585d880a11e66ad551da3d5203fff327d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f497fb3_c86ed73a",
+        "filename": "lib/debugfs/debugfs_smc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T15:55:02Z",
+      "side": 1,
+      "message": "oh, right, sorry. I\u0027ve confused myself. Your patch is right.",
+      "parentUuid": "9542cbea_2e5e4531",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "4e4a8c585d880a11e66ad551da3d5203fff327d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
