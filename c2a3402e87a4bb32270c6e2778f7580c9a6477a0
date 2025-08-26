@@ -74,6 +74,30 @@
       },
       "revId": "c2a3402e87a4bb32270c6e2778f7580c9a6477a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c154749_90e140f0",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_suspend.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001682
+      },
+      "writtenOn": "2025-08-26T05:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5321a2a_77e46a15",
+      "range": {
+        "startLine": 43,
+        "startChar": 68,
+        "endLine": 43,
+        "endChar": 69
+      },
+      "revId": "c2a3402e87a4bb32270c6e2778f7580c9a6477a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
