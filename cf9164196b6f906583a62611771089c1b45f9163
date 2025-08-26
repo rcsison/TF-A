@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df4f2af4_52b947aa",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T08:31:34Z",
+      "side": 1,
+      "message": "this whole blurb can be replaced with `and removes traps to EL3` without any loss of meaning.",
+      "range": {
+        "startLine": 551,
+        "startChar": 31,
+        "endLine": 553,
+        "endChar": 39
+      },
+      "revId": "cf9164196b6f906583a62611771089c1b45f9163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dfe03ec_d8c31b55",
         "filename": "lib/extensions/mpam/mpam.c",
         "patchSetId": 8
@@ -43,6 +66,76 @@
         "startChar": 0,
         "endLine": 29,
         "endChar": 31
+      },
+      "revId": "cf9164196b6f906583a62611771089c1b45f9163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ad6305_15d1ff31",
+        "filename": "lib/extensions/mpam/mpam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T08:31:34Z",
+      "side": 1,
+      "message": "a nicer way to express this would be to leave the declaration in the header be unconditional and only leave it here like this:\n\n```\nvoid mpam_pe_bw_ctrl_init_el3(void)\n{\n#if ENABLE_FEAT_MPAM_PE_BW_CTRL\n// do enablement\n#endif\n}\n\n```\n\nanother thing to consider is, why not have a `mpam_init_el3()` and this be handled within it? It\u0027s a subfeature of MPAM, this can be abstracted away for the caller.",
+      "parentUuid": "70d739a0_4bfa19ee",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "cf9164196b6f906583a62611771089c1b45f9163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0577c63_09104967",
+        "filename": "lib/extensions/mpam/mpam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T08:31:34Z",
+      "side": 1,
+      "message": "nit: \"don\u0027t need: is a bit broad. \"Don\u0027t use\" is more specific",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "cf9164196b6f906583a62611771089c1b45f9163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6029ce_420e7e4c",
+        "filename": "make_helpers/constraints.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T08:31:34Z",
+      "side": 1,
+      "message": "there\u0027s a jumble of tabs and spaces here. Pretty sure it needs to be spaces throughout",
+      "range": {
+        "startLine": 392,
+        "startChar": 1,
+        "endLine": 392,
+        "endChar": 4
       },
       "revId": "cf9164196b6f906583a62611771089c1b45f9163",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
