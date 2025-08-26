@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "855c976b_686f293b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-26T03:38:00Z",
+      "side": 1,
+      "message": "nit: Missing trailing `.`",
+      "revId": "c2a3402e87a4bb32270c6e2778f7580c9a6477a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7770cca9_628366fe",
@@ -14,6 +31,29 @@
       "writtenOn": "2025-08-26T03:26:17Z",
       "side": 1,
       "message": "Hi @govindraj\nPlease help to review and merge, thanks.",
+      "revId": "c2a3402e87a4bb32270c6e2778f7580c9a6477a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5321a2a_77e46a15",
+        "filename": "plat/mediatek/drivers/spm/mt8189/mt_spm_suspend.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001645
+      },
+      "writtenOn": "2025-08-26T03:38:00Z",
+      "side": 1,
+      "message": "Is this formatted by any tool? I can\u0027t see how the position of this `\\` is decided.",
+      "range": {
+        "startLine": 43,
+        "startChar": 68,
+        "endLine": 43,
+        "endChar": 69
+      },
       "revId": "c2a3402e87a4bb32270c6e2778f7580c9a6477a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
