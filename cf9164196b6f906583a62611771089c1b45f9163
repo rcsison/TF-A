@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29954325_c8a6c5ab",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-26T16:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4f2af4_52b947aa",
+      "range": {
+        "startLine": 551,
+        "startChar": 31,
+        "endLine": 553,
+        "endChar": 39
+      },
+      "revId": "cf9164196b6f906583a62611771089c1b45f9163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dfe03ec_d8c31b55",
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dd5fd32_0c77246e",
+        "filename": "lib/extensions/mpam/mpam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-26T16:30:32Z",
+      "side": 1,
+      "message": "Added the #if inside mpam_pe_bw_ctrl_init_el3. But as for the other suggestion of using mpam_init_el3. We perform actual mapm init elsewhere so calling this as mpam_init_el3 doesn\u0027t seem right. I think it\u0027s harmless to have it as mpam_pe_bw_ctrl_init_el3 since it\u0027s still a seperate feature.",
+      "parentUuid": "21ad6305_15d1ff31",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "cf9164196b6f906583a62611771089c1b45f9163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0577c63_09104967",
         "filename": "lib/extensions/mpam/mpam.c",
         "patchSetId": 8
@@ -108,6 +156,30 @@
       "writtenOn": "2025-08-26T08:31:34Z",
       "side": 1,
       "message": "nit: \"don\u0027t need: is a bit broad. \"Don\u0027t use\" is more specific",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "cf9164196b6f906583a62611771089c1b45f9163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a21203_ae5f9a66",
+        "filename": "lib/extensions/mpam/mpam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-26T16:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0577c63_09104967",
       "range": {
         "startLine": 45,
         "startChar": 10,
@@ -131,6 +203,30 @@
       "writtenOn": "2025-08-26T08:31:34Z",
       "side": 1,
       "message": "there\u0027s a jumble of tabs and spaces here. Pretty sure it needs to be spaces throughout",
+      "range": {
+        "startLine": 392,
+        "startChar": 1,
+        "endLine": 392,
+        "endChar": 4
+      },
+      "revId": "cf9164196b6f906583a62611771089c1b45f9163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39aa5045_fe7d242f",
+        "filename": "make_helpers/constraints.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-26T16:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6029ce_420e7e4c",
       "range": {
         "startLine": 392,
         "startChar": 1,
