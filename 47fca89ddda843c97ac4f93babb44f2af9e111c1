@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e88c68_b421d20b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-26T16:03:55Z",
+      "side": 1,
+      "message": "\u003e Another consequence of this is that the log message on line 159 has never actually printed anything.\n\nAgree, the initialisation sequence was not correct and calling it early into bl31_early_platform_setup2 is the right thing to do. However having it in arm common probably masked this issue and set the expectation that platforms didn\u0027t have to initialize console again?",
+      "parentUuid": "0032dd6a_20fbc801",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "47fca89ddda843c97ac4f93babb44f2af9e111c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b5fdeadb_e83db9d0",
