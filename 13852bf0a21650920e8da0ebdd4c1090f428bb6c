@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ea4ef70_bba328cc",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T14:41:04Z",
+      "side": 1,
+      "message": "I did take the opportunity to simplify here, but there is still a conditional that\u0027s needed. What comes out is\n\n```\ntarget-aarch32-arm-clang        :\u003d      -target arm-arm-none-eabi\ntarget-aarch64-arm-clang        :\u003d      -target aarch64-arm-none-eabi\nifeq (${ARM_ARCH_MAJOR},7)\n    target-aarch32-llvm-clang       :\u003d      -target arm-none-eabi\nelse\n    target-aarch32-llvm-clang       :\u003d      -target armv8a-none-eabi\nendif #(ARM_ARCH_MAJOR)\ntarget-aarch64-llvm-clang       :\u003d      -target aarch64-elf\n\n```\n\nwhich isn\u0027t very visible in the diff. They are all different, I don\u0027t see how simplifying further is valid.",
+      "parentUuid": "ced50479_a1e937c0",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77430cfd_7d8f9e5a",
         "filename": "make_helpers/cflags.mk",
         "patchSetId": 17
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-20T14:13:58Z",
       "side": 1,
       "message": "Do you happen to know why we pass this specifically?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3180b2b_43936764",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T14:41:04Z",
+      "side": 1,
+      "message": "The patch that introduced it (4466cf825) says it\u0027s because armds doesn\u0027t understand dwarf5. That was 3 years ago though and I think I\u0027ve seen support since.\n\nAlso I think the reasoning in https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/33145 - be nice with older toolchains.",
+      "parentUuid": "77430cfd_7d8f9e5a",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c67400b_bf81b822",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T14:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38deb813_41a74743",
+      "range": {
+        "startLine": 126,
+        "startChar": 54,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa58a98d_43b0470c",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-20T14:13:58Z",
       "side": 1,
       "message": "Could we follow the style below and append one entry per line?\n\n```\nTF_CFLAGS\t\t+\u003d\t$(cflags-common)\nTF_CFLAGS\t\t+\u003d\t$(target-$(ARCH)-$($(ARCH)-cc-id))\nTF_CFLAGS\t\t+\u003d\t$(warnings-$($(ARCH)-cc-id))\n```",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 2
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4902a0f2_de2f45bc",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T14:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa58a98d_43b0470c",
       "range": {
         "startLine": 144,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb5ff0f_d95d0684",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T14:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "749c369a_9daebb46",
+      "range": {
+        "startLine": 148,
+        "startChar": 35,
+        "endLine": 148,
+        "endChar": 46
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f158979_8d132d0b",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-08-20T14:13:58Z",
       "side": 1,
       "message": "Assign on the next line",
+      "range": {
+        "startLine": 152,
+        "startChar": 62,
+        "endLine": 152,
+        "endChar": 75
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc5680c_f5a0058f",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-26T14:41:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f158979_8d132d0b",
       "range": {
         "startLine": 152,
         "startChar": 62,
