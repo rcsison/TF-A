@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99c70aad_121969a5",
+        "filename": "bl31/aarch64/runtime_exceptions.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-08-26T11:30:10Z",
+      "side": 1,
+      "message": "ohh thanks for pointing me to that section,\n\nI am thinking to modify ddc handling to following, let me know your thoughts \n\n\n- (before the stack switch to SP_EL0) Save ddc_el0 and ddc_el3 to the context via common function\n- override ddc_el0 to ddc_el3 (so that no issue when stack is switched)\n- Switch to SP_EL0 \n- Switch to SP_ELX\n- Restore values of ddc_el3 \u0026 ddc_el0 in respective registers from context via common function",
+      "parentUuid": "0db47361_f4002225",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 1
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01e7242_0b28b65a",
         "filename": "include/lib/el3_runtime/aarch64/context.h",
         "patchSetId": 1
