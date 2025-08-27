@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb534ac_1ae8e257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-27T16:42:40Z",
+      "side": 1,
+      "message": "@Yann, could you please help test this on ST platforms if possible?",
+      "revId": "495cf3a7eda48f67c2f841292de9f8e8bda57e85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
