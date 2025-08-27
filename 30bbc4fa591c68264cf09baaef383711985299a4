@@ -110,6 +110,30 @@
       },
       "revId": "30bbc4fa591c68264cf09baaef383711985299a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe198dbe_a21057c3",
+        "filename": "services/std_svc/drtm/drtm_remediation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-27T15:56:47Z",
+      "side": 1,
+      "message": "I’m not introducing anything new compared to before. Previously, plat_system_reset() was responsible for handling system reset on FVP. Now, using psci_system_reset achieves the same behavior, and I believe this aligns correctly with the specification [1]. (R47030 As a final step in remediation, the DRTM implementation must initiate a system reset)\n \n[1]: https://developer.arm.com/documentation/den0113/latest/",
+      "parentUuid": "617d03cd_deac3b96",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "30bbc4fa591c68264cf09baaef383711985299a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
