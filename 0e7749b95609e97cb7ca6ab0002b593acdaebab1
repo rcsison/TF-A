@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ca7a160_195c7c5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T10:16:49Z",
+      "side": 1,
+      "message": "rule IQDPCR suggests that we need an assert around lib/xlat_tables/aarch64/xlat_tables.c:171 that t0sz is either small enough or the feature is not enabled",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c87bb1c7_8cb581a5",
         "filename": "Makefile",
         "patchSetId": 1
@@ -43,6 +60,57 @@
         "endLine": 880,
         "endChar": 2
       },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db121880_2ebcd862",
+        "filename": "bl31/aarch64/bl31_entrypoint.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T10:16:49Z",
+      "side": 1,
+      "message": "what requires this to happen this early on? It just enables some extra checks, so to me it\u0027s a good fit for cm_manage_extensions_el3().",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3e62bb_91f7339b",
+        "filename": "common/feat_detect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T10:16:49Z",
+      "side": 1,
+      "message": "nit: this is on the line above usually",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2356c2b1_f1bde8e3",
+        "filename": "lib/extensions/cpa/cpa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T10:16:49Z",
+      "side": 1,
+      "message": "wouldn\u0027t a more correct name for the file be cpa2.c? This doesn\u0027t interact with FEAT_CPA directly",
       "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -118,6 +186,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "077df845_ac1a0ace",
+        "filename": "make_helpers/constraints.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T10:16:49Z",
+      "side": 1,
+      "message": "there\u0027s a section at the top for features that require aarch64. This should sit in it. I\u0027d prefer the SCTLR2 check to also be in a similar section.",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb993436_5c6544b9",
         "filename": "make_helpers/constraints.mk",
         "patchSetId": 1
@@ -158,6 +243,23 @@
         "endLine": 103,
         "endChar": 24
       },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c59ef1_762cc488",
+        "filename": "make_helpers/march.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T10:16:49Z",
+      "side": 1,
+      "message": "I don\u0027t think doing this is correct because it breaks ENABLE_FEAT_CPA2\u003d2 - we\u0027re unconditionally telling the compiler to emit non-backwards compatible FEAT_CPA instructions but then we\u0027re saying that we will check their which we have no way of doing.\n\nI believe the correct thing to do is the same as BRANCH_PROTECTION (docs/getting_started/build-options.rst:116) - only do the register enablement in software and rely on ARM_ARCH_{MAJOR, MINOR} to actually pull the instructions in. Since FEAT_CPA is a mandatory feature from 9.5 we can rely on the compiler to emit those instructions when we give it -march\u003darmv9.5-a.",
       "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
