@@ -16,6 +16,29 @@
       "message": "Please rebase and rerun CI",
       "revId": "6e8cdb057324d610a1d83f41c0329bd4cdc81fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b14dbc_6507b3ed",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-27T09:32:43Z",
+      "side": 1,
+      "message": "As discussed offline, this platform hook should be triggered only when the primary GPT header is corrupted. Notifying after secondary GPT header corruption is unnecessary, since the system will already enter a panic state.\n\nThis notification is intended for the attestation service, to indicate that the system is running in a degraded mode.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "6e8cdb057324d610a1d83f41c0329bd4cdc81fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
