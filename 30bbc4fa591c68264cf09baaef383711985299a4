@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e003d44a_c147924e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T15:45:34Z",
+      "side": 1,
+      "message": "kind of. It is a platform\u0027s responsibility to do perform reset, yes, but it\u0027s not mandatory for it to provide this function. There is an assert in plat_system_reset() but I don\u0027t know how frequently drtm remediation would happen to rely on it catching it.",
+      "parentUuid": "79bbf6f3_a762a66f",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "30bbc4fa591c68264cf09baaef383711985299a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7945ebfd_9a52bb86",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-27T15:34:52Z",
       "side": 1,
       "message": "Would it make sense to call ``psci_system_reset`` directly here and drop the message above? That way, if a platform doesn’t implement it, the assert in the function will catch it, which seems correct since DRTM relies on the platform to provide the required hooks",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "30bbc4fa591c68264cf09baaef383711985299a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617d03cd_deac3b96",
+        "filename": "services/std_svc/drtm/drtm_remediation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T15:45:34Z",
+      "side": 1,
+      "message": "probably, but I\u0027m not qualified to say, and I\u0027m certainly not comfortable putting my name to it :D. At the very least, I don\u0027t understand DRTM remediation and what \"supporting\" this would mean. I do know that the current thing is incorrect, hence the patch.",
+      "parentUuid": "a8572b29_671bc6f6",
       "range": {
         "startLine": 58,
         "startChar": 1,
