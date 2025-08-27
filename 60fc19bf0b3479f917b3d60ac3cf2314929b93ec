@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd11a88c_9b0b62fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-27T08:50:50Z",
+      "side": 1,
+      "message": "nit: fix",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "60fc19bf0b3479f917b3d60ac3cf2314929b93ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fcc1f3_54897bf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-27T08:50:50Z",
+      "side": 1,
+      "message": "Highlighting this just in case, ignore if its still a wip.",
+      "revId": "60fc19bf0b3479f917b3d60ac3cf2314929b93ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d715a03a_a4296a28",
+        "filename": "make_helpers/march.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-27T08:50:50Z",
+      "side": 1,
+      "message": "typo: delete",
+      "range": {
+        "startLine": 92,
+        "startChar": 38,
+        "endLine": 92,
+        "endChar": 41
+      },
+      "revId": "60fc19bf0b3479f917b3d60ac3cf2314929b93ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
