@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8641b845_3851fdca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "I didn\u0027t know about the PLAT_VIRT_ADDR_SPACE_SIZE value so this is good to know.\n\nIn the latest patch I added a compile time check to cpa2.c do you think that will suffice?",
+      "parentUuid": "5ca7a160_195c7c5d",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c87bb1c7_8cb581a5",
         "filename": "Makefile",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-27T08:58:55Z",
       "side": 1,
       "message": "Would it make sense to move this to line 677 so it appears in alphabetical order? I know the list isn’t perfectly sorted, but placing it there might help keep things a bit more organized and easier to scan in the future.",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 2
+      },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bde79e8_da83428f",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "I moved them around a bit but it is still a bit of a mess. Reorganizing all of them is probably beyond the scope of this patch.",
+      "parentUuid": "c87bb1c7_8cb581a5",
       "range": {
         "startLine": 708,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68548a2_76dda709",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82355f22_484d058a",
+      "range": {
+        "startLine": 880,
+        "startChar": 0,
+        "endLine": 880,
+        "endChar": 2
+      },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db121880_2ebcd862",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-08-27T10:16:49Z",
       "side": 1,
       "message": "what requires this to happen this early on? It just enables some extra checks, so to me it\u0027s a good fit for cm_manage_extensions_el3().",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423b1e79_bc9db765",
+        "filename": "bl31/aarch64/bl31_entrypoint.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "To me this is similar to pauth in that it adds some additional checks to help ensure overall system robustness hence early enablement. But unlike pauth, the compiler isn\u0027t going to spit out stuff that requires this to be enabled so I\u0027ll move it to the el3 context management if you\u0027d prefer it there.",
+      "parentUuid": "db121880_2ebcd862",
       "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -98,6 +182,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91e219b_f47b9cd7",
+        "filename": "common/feat_detect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a3e62bb_91f7339b",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2356c2b1_f1bde8e3",
@@ -115,6 +217,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da20934c_764fc9ec",
+        "filename": "lib/extensions/cpa/cpa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "CPA and CPA2 are essentially two sides of the same coin, so it seemed cleaner to just call the file cpa.c. If you prefer I\u0027ll change it.",
+      "parentUuid": "2356c2b1_f1bde8e3",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c986b8e_82ee51e1",
@@ -128,6 +248,30 @@
       "writtenOn": "2025-08-27T08:58:55Z",
       "side": 1,
       "message": "The formatting here looks off, should these be tabs?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34b0914_bc1f58a7",
+        "filename": "lib/extensions/cpa/cpa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Yeah they should be tabs. Fixed.",
+      "parentUuid": "2c986b8e_82ee51e1",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -161,6 +305,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf64486d_7702a4c5",
+        "filename": "make_helpers/arch_features.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad303eac_1d5c7561",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 2
+      },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f943e97e_9d54acd0",
@@ -174,6 +342,30 @@
       "writtenOn": "2025-08-27T08:58:55Z",
       "side": 1,
       "message": "nit: we may want to wrap this in double quotes",
+      "range": {
+        "startLine": 285,
+        "startChar": 16,
+        "endLine": 285,
+        "endChar": 81
+      },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06771fc5_500a38cc",
+        "filename": "make_helpers/constraints.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f943e97e_9d54acd0",
       "range": {
         "startLine": 285,
         "startChar": 16,
@@ -201,6 +393,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6d9264_9263a2ca",
+        "filename": "make_helpers/constraints.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Done for the first one, but I think refactoring the file to add a new section for SCTLR2 is beyond the scope of this patch.",
+      "parentUuid": "077df845_ac1a0ace",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb993436_5c6544b9",
@@ -214,6 +424,30 @@
       "writtenOn": "2025-08-27T08:58:55Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 290,
+        "startChar": 17,
+        "endLine": 290,
+        "endChar": 49
+      },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed983ca0_d5390ffd",
+        "filename": "make_helpers/constraints.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb993436_5c6544b9",
       "range": {
         "startLine": 290,
         "startChar": 17,
@@ -260,6 +494,48 @@
       "writtenOn": "2025-08-27T10:16:49Z",
       "side": 1,
       "message": "I don\u0027t think doing this is correct because it breaks ENABLE_FEAT_CPA2\u003d2 - we\u0027re unconditionally telling the compiler to emit non-backwards compatible FEAT_CPA instructions but then we\u0027re saying that we will check their which we have no way of doing.\n\nI believe the correct thing to do is the same as BRANCH_PROTECTION (docs/getting_started/build-options.rst:116) - only do the register enablement in software and rely on ARM_ARCH_{MAJOR, MINOR} to actually pull the instructions in. Since FEAT_CPA is a mandatory feature from 9.5 we can rely on the compiler to emit those instructions when we give it -march\u003darmv9.5-a.",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad25dcb_3077189c",
+        "filename": "make_helpers/march.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fb0e34_9ee2e9f4",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 103,
+        "endChar": 24
+      },
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52aa710e_4ca9a92a",
+        "filename": "make_helpers/march.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-08-27T21:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c59ef1_762cc488",
       "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
