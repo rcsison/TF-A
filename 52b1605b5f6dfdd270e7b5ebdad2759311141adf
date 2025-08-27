@@ -33,6 +33,24 @@
       "message": "this seem to trigger a MISRA issue: https://ci-artifacts.trustedfirmware.org/static-files/EoQktX6vIKOuxVBNVYJF9gP43A-7acq4UNkI_F-C9tUxNzU2MzA0MjIyNTk1Ojk6YW5vbnltb3VzOmpvYi90Zi1hLWVjbGFpci1kZWx0YS82NTkvYXJ0aWZhY3Q\u003d/new_issues_html/by_service/MC3R1.R5.7.html\nThe variable name should not be the same as its type.",
       "revId": "52b1605b5f6dfdd270e7b5ebdad2759311141adf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1af3c77_0df04fa0",
+        "filename": "lib/el3_runtime/cpu_data_array.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T15:22:57Z",
+      "side": 1,
+      "message": "ah, I missed that, thanks!",
+      "parentUuid": "545d2fb7_e86d52d3",
+      "revId": "52b1605b5f6dfdd270e7b5ebdad2759311141adf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
