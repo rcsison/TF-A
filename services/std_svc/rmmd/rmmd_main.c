@@ -112,7 +112,7 @@ __dead2 void rmmd_rmm_sync_exit(uint64_t rc)
 /*******************************************************************************
  * Jump to the RMM for the first time.
  ******************************************************************************/
-static int32_t rmm_init(void)
+static int32_t _rmm_init(bool update __unused)
 {
 	long rc;
 	rmmd_rmm_context_t *ctx = &rmm_context[plat_my_core_pos()];
@@ -132,10 +132,15 @@ static int32_t rmm_init(void)
 	return 1;
 }
 
+static int32_t rmm_init(void)
+{
+	return _rmm_init(false);
+}
+
 /*******************************************************************************
  * Load and read RMM manifest, setup RMM.
  ******************************************************************************/
-int rmmd_setup(void)
+int rmmd_setup(bool update)
 {
 	size_t shared_buf_size __unused;
 	uintptr_t shared_buf_base;
@@ -154,7 +159,7 @@ int rmmd_setup(void)
 
 	rmm_ep_info = bl31_plat_get_next_image_ep_info(REALM);
 	if ((rmm_ep_info == NULL) || (rmm_ep_info->pc == 0)) {
-		WARN("No RMM image provided by BL2 boot loader, Booting "
+		WARN("No RMM image provided, Booting "
 		     "device without RMM initialization. SMCs destined for "
 		     "RMM will return SMC_UNK\n");
 
@@ -209,7 +214,7 @@ int rmmd_setup(void)
 	/* Initialise RMM context with this entry point information */
 	cm_setup_context(&rmm_ctx->cpu_ctx, rmm_ep_info);
 
-	INFO("RMM setup done.\n");
+	INFO("RMM %ssetup done.\n", update ? "update " : "coldboot");
 
 	/* Register init function for deferred init.  */
 	bl31_register_rmm_init(&rmm_init);
