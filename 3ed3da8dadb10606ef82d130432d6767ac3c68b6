@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0e5727_30c33c09",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-27T07:57:22Z",
+      "side": 1,
+      "message": "can you please put a TODO saying something along the lines of\n`the alignment is not necessary if this is contained in a per-cpu data structure`, since this is being looked at for the NUMA patches and if we absorb it then this alignment becomes redundant.",
+      "revId": "3ed3da8dadb10606ef82d130432d6767ac3c68b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
