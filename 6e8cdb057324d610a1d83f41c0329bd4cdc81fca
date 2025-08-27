@@ -73,6 +73,30 @@
       },
       "revId": "6e8cdb057324d610a1d83f41c0329bd4cdc81fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872c7abb_66ced110",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-08-27T15:53:18Z",
+      "side": 1,
+      "message": "https://gerrit.oss.arm.com/c/pdcs-platforms/ap/tf-topics/+/322930 The changes are still in internal right now. Need more discussion.",
+      "parentUuid": "40b14dbc_6507b3ed",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "6e8cdb057324d610a1d83f41c0329bd4cdc81fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
