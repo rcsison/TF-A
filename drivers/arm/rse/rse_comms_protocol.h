@@ -15,15 +15,49 @@
 #include "rse_comms_protocol_embed.h"
 #include "rse_comms_protocol_pointer_access.h"
 
+#define RSE_COMMS_PROTOCOL_VERSION (0b10)
+
 enum rse_comms_protocol_version_t {
 	RSE_COMMS_PROTOCOL_EMBED = 0,
 	RSE_COMMS_PROTOCOL_POINTER_ACCESS = 1,
 };
 
+enum rse_comms_packet_type_t {
+	RSE_COMMS_PACKET_TYPE_MSG_NEEDS_REPLY      = 0b00,
+	RSE_COMMS_PACKET_TYPE_MSG_NO_REPLY         = 0b01,
+	RSE_COMMS_PACKET_TYPE_REPLY                = 0b10,
+	RSE_COMMS_PACKET_TYPE_PROTOCOL_ERROR_REPLY = 0b11,
+};
+
+#define METADATA_PACKET_TYPE_OFFSET         (6)
+#define METADATA_PACKET_TYPE_MASK           (0b11)
+#define METADATA_USES_CRYPTOGRAPHY_OFFSET   (5)
+#define METADATA_USES_CRYPTOGRAPHY_MASK     (0b1)
+#define METADATA_USES_ID_EXTENSION_OFFSET   (4)
+#define METADATA_USES_ID_EXTENSION_MASK     (0b1)
+#define METADATA_PROTOCOL_VERSION_OFFSET    (0)
+#define METADATA_PROTOCOL_VERSION_MASK      (0b111)
+
+#define GET_METADATA_FIELD(_field, _metadata) \
+	(((_metadata) >> METADATA_ ## _field ## _OFFSET) & (METADATA_ ## _field ## _MASK))
+#define SET_METADATA_FIELD(_field, _value) \
+	(((_value) & METADATA_ ## _field ## _MASK) << (METADATA_ ## _field ## _OFFSET))
+#define SET_ALL_METADATA_FIELDS(_packet_type, _uses_crypto, _uses_id, _protocol_version) \
+	(SET_METADATA_FIELD(PACKET_TYPE, (_packet_type)) | \
+	 SET_METADATA_FIELD(USES_CRYPTOGRAPHY, (_uses_crypto)) | \
+	 SET_METADATA_FIELD(USES_ID_EXTENSION, (_uses_id)) | \
+	 SET_METADATA_FIELD(PROTOCOL_VERSION, (_protocol_version)))
+
 struct __packed serialized_rse_comms_header_t {
-	uint8_t protocol_ver;
+	uint8_t metadata;
+	uint8_t sender_id;
+	uint8_t receiver_id;
 	uint8_t seq_num;
 	uint16_t client_id;
+	uint16_t application_id;
+	uint8_t protocol_ver;
+	/* Pad out to 4 byte alignment */
+	uint8_t __reserved[3];
 };
 
 /* MHU message passed from Host to RSE to deliver a PSA client call */

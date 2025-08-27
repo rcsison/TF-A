@@ -88,10 +88,16 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type, const psa_invec *in_vec
 		return PSA_ERROR_INVALID_ARGUMENT;
 	}
 
-	io_buf.msg.header.seq_num = seq_num,
+	io_buf.msg.header.metadata = SET_ALL_METADATA_FIELDS(RSE_COMMS_PACKET_TYPE_MSG_NEEDS_REPLY,
+							false, true, RSE_COMMS_PROTOCOL_VERSION);
+	io_buf.msg.header.sender_id = PLAT_RSE_COMMS_SENDER_NODE_ID;
+	io_buf.msg.header.receiver_id = 0U;
+	io_buf.msg.header.seq_num = seq_num;
 	/* No need to distinguish callers (currently concurrent calls are not supported). */
-	io_buf.msg.header.client_id = 1U,
-	io_buf.msg.header.protocol_ver = select_protocol_version(in_vec, in_len, out_vec, out_len);
+	io_buf.msg.header.client_id = 1U;
+	io_buf.msg.header.application_id = 0U;
+	io_buf.msg.header.protocol_ver = select_protocol_version(in_vec, in_len,
+								out_vec, out_len);
 
 	status = rse_protocol_serialize_msg(handle, type, in_vec, in_len, out_vec,
 					    out_len, &io_buf.msg, &msg_size);
@@ -100,9 +106,12 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type, const psa_invec *in_vec
 	}
 
 	VERBOSE("[RSE-COMMS] Sending message\n");
-	VERBOSE("protocol_ver=%u\n", io_buf.msg.header.protocol_ver);
+	VERBOSE("metadata=%u\n", io_buf.msg.header.metadata);
+	VERBOSE("sender_id=%u\n", io_buf.msg.header.sender_id);
+	VERBOSE("receiver_id=%u\n", io_buf.msg.header.receiver_id);
 	VERBOSE("seq_num=%u\n", io_buf.msg.header.seq_num);
 	VERBOSE("client_id=%u\n", io_buf.msg.header.client_id);
+	VERBOSE("protocol_ver=%u\n", io_buf.msg.header.protocol_ver);
 	for (idx = 0; idx < in_len; idx++) {
 		VERBOSE("in_vec[%lu].len=%lu\n", idx, in_vec[idx].len);
 		VERBOSE("in_vec[%lu].buf=%p\n", idx, (void *)in_vec[idx].base);
@@ -127,9 +136,12 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type, const psa_invec *in_vec
 	}
 
 	VERBOSE("[RSE-COMMS] Received reply\n");
-	VERBOSE("protocol_ver=%u\n", io_buf.reply.header.protocol_ver);
+	VERBOSE("metadata=%u\n", io_buf.reply.header.metadata);
+	VERBOSE("sender_id=%u\n", io_buf.reply.header.sender_id);
+	VERBOSE("receiver_id=%u\n", io_buf.reply.header.receiver_id);
 	VERBOSE("seq_num=%u\n", io_buf.reply.header.seq_num);
 	VERBOSE("client_id=%u\n", io_buf.reply.header.client_id);
+	VERBOSE("protocol_ver=%u\n", io_buf.reply.header.protocol_ver);
 
 	status = rse_protocol_deserialize_reply(out_vec, out_len, &return_val,
 						&io_buf.reply, reply_size);
