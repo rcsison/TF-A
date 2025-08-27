@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65204e67_9e4cf5d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-27T21:56:58Z",
+      "side": 1,
+      "message": "One of the tests failed because of \"BL31 progbits has exceeded its limit\" error. Fixed it in https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/42265 and it passed CI here - https://ci.trustedfirmware.org/job/tf-a-ci-gateway/9146/",
+      "revId": "ceb241accc658de96fbd99fbffb801c62a9bf3c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
