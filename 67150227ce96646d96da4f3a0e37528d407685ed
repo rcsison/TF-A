@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19be351f_36049fa1",
+        "filename": "plat/intel/soc/common/soc/socfpga_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-27T02:02:35Z",
+      "side": 0,
+      "message": "Hi Mark, \n\nUsing \u003d\u003d 0U would invert the logic — here we need to check if the flag is set, so !\u003d 0U is correct. Happy to add a comment or helper macro if clarity is the concern.",
+      "parentUuid": "82f3710f_46e32d06",
+      "range": {
+        "startLine": 940,
+        "startChar": 7,
+        "endLine": 941,
+        "endChar": 35
+      },
+      "revId": "67150227ce96646d96da4f3a0e37528d407685ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a8c3d5_3e52ee3f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-21T18:57:28Z",
       "side": 0,
       "message": "Same here...",
+      "range": {
+        "startLine": 966,
+        "startChar": 6,
+        "endLine": 967,
+        "endChar": 30
+      },
+      "revId": "67150227ce96646d96da4f3a0e37528d407685ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5800e1e9_41536fd4",
+        "filename": "plat/intel/soc/common/soc/socfpga_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-27T02:02:35Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "88a8c3d5_3e52ee3f",
       "range": {
         "startLine": 966,
         "startChar": 6,
