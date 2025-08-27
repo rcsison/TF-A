@@ -16,6 +16,29 @@
       "message": "CI ran on top patch",
       "revId": "71f7a363fe9d5aa6466ffd4b663cf52d9033deaa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f23f181_e59a1fe3",
+        "filename": "lib/cpus/aarch32/cpu_helpers.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-08-27T14:08:33Z",
+      "side": 1,
+      "message": "I was wondering about this but found the explanation there: https://sourceware.org/binutils/docs/as/Macro.html\nLGTM",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "71f7a363fe9d5aa6466ffd4b663cf52d9033deaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
