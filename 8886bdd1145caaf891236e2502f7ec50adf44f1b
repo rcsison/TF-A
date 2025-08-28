@@ -16,6 +16,24 @@
       "message": "nit: wrap at 72 chars please",
       "revId": "8886bdd1145caaf891236e2502f7ec50adf44f1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8213e53_c315805c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-28T05:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd738fde_475ab35d",
+      "revId": "8886bdd1145caaf891236e2502f7ec50adf44f1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
