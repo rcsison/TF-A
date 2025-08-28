@@ -97,6 +97,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "68ffc802_6973b669",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-28T09:16:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63982187_e1bfd86b",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "164bbb247f97d9dc10925924939bb01bc3e4c35c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "25c5a2d5_def2cc12",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -108,6 +132,24 @@
       "writtenOn": "2025-08-27T10:59:16Z",
       "side": 1,
       "message": "@OlivierDeprez, since I have you here: this is failing the SPM+TRP test, but I am not sure exactly why. Just TRP is passing now, after I fixed that, but do you have an idea why it\u0027s failing in the 4-world setup?",
+      "revId": "164bbb247f97d9dc10925924939bb01bc3e4c35c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce14278_933d4aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-28T09:16:23Z",
+      "side": 1,
+      "message": "Hi I\u0027m reproducing with release build only.\nBL31 panics somewhere early on waking up a secondary core.\nPasses with debug builds so not obvious to debug but hooking a debugger helps. I\u0027m continuing looking into it and let you know if I find something.",
+      "parentUuid": "25c5a2d5_def2cc12",
       "revId": "164bbb247f97d9dc10925924939bb01bc3e4c35c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -149,6 +191,30 @@
       "side": 1,
       "message": "I guess it\u0027s a matter of style, I\u0027d rather keep the CPU_DATA_SIZE definition below stable, than changing this every time. Could change it as well, if you prefer.",
       "parentUuid": "669cecf0_7bcb505e",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "164bbb247f97d9dc10925924939bb01bc3e4c35c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7fc8f6_c706ae2d",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-08-28T09:16:23Z",
+      "side": 1,
+      "message": "Ok this is a matter of continuing to use the same pattern of how this structure has been augmented over time. However I\u0027m not so strong about it so I believe current change is ok.",
+      "parentUuid": "5ba38afe_65a5bc10",
       "range": {
         "startLine": 76,
         "startChar": 8,
