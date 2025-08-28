@@ -93,6 +93,30 @@
       },
       "revId": "ec5d25c3518ca69a2be3a8ad1f9726722d77bd40",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c49a8aa_fbcf1355",
+        "filename": "drivers/measured_boot/event_log/event_log.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-28T09:52:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c7d4b16_ef2bb9f0",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "ec5d25c3518ca69a2be3a8ad1f9726722d77bd40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
