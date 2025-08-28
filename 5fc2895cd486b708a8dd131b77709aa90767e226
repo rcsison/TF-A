@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83e0648_ce39e77b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-28T08:22:06Z",
+      "side": 1,
+      "message": "Unrelated CI failures: \n\n- https://ci.trustedfirmware.org/job/tf-a-ci-gateway/9183/\n- https://ci.trustedfirmware.org/job/tf-a-ci-gateway/9185/",
+      "revId": "5fc2895cd486b708a8dd131b77709aa90767e226",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
