@@ -31,15 +31,20 @@
 	 (GET_SMC_NUM(_fid) <= FFA_FNUM_MAX_VALUE)); })
 
 /* FFA_VERSION helpers */
-#define FFA_VERSION_MAJOR		U(1)
 #define FFA_VERSION_MAJOR_SHIFT		16
 #define FFA_VERSION_MAJOR_MASK		U(0x7FFF)
-#define FFA_VERSION_MINOR		U(2)
 #define FFA_VERSION_MINOR_SHIFT		0
 #define FFA_VERSION_MINOR_MASK		U(0xFFFF)
 #define FFA_VERSION_BIT31_MASK 		U(0x1u << 31)
 #define FFA_VERSION_MASK		U(0xFFFFFFFF)
 
+#if SPMD_SPM_AT_SEL2 == 1
+	#define FFA_VERSION_MAJOR		U(1)
+	#define FFA_VERSION_MINOR		U(3)
+#else
+	#define FFA_VERSION_MAJOR		U(1)
+	#define FFA_VERSION_MINOR		U(2)
+#endif
 
 #define MAKE_FFA_VERSION(major, minor) 	\
 	((((major) & FFA_VERSION_MAJOR_MASK) <<  FFA_VERSION_MAJOR_SHIFT) | \
