@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c4387f_3d622331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T16:09:20Z",
+      "side": 1,
+      "message": "Looking at this patchstack in order, this patch is 27 lines of diff to only move the cpu_data array to the per_cpu section which can be done in a single line. Whatever functionality you\u0027ve envisioned about the per-cpu framework, is not part of this patch. As such the diff belongs with the patch that introduces this function.",
+      "revId": "4ab4e63f826487fdf1cbb83ddcadabeb86743744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
