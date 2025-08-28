@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4377df72_ec826176",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:56:38Z",
+      "side": 1,
+      "message": "should be around line 184 to avoid the extra #if",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a841676b_4538db79",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:56:38Z",
+      "side": 1,
+      "message": "what does this file have to do with ep_info?",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250af588_4b7cf18b",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:56:38Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure PSCI is irrelevant in this file. Is this the right place for this?",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3939a4c8_e7b18b33",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:56:38Z",
+      "side": 1,
+      "message": "please put this a little bit higher in the file as it\u0027s quite the key concept. Line 210 would make sense.",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf47324_ea2c4d0e",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:56:38Z",
+      "side": 1,
+      "message": "this should be on line 102 as it avoids the extra #if",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
