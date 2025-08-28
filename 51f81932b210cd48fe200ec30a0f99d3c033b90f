@@ -16,6 +16,23 @@
       "message": "Propagating Verified+1 from top most patch in the series.",
       "revId": "51f81932b210cd48fe200ec30a0f99d3c033b90f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1eb50f1_b4c790a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-28T08:54:46Z",
+      "side": 1,
+      "message": "Hi Saivardhan,\n\nSimilar to my comment here [1], I think this merits some further discussion. TF-A made a conscious decision not to enforce this rule. The rest of the patches look harmless, could you please rebase this onto the top of the relation chain so we can get those merged?",
+      "revId": "51f81932b210cd48fe200ec30a0f99d3c033b90f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
