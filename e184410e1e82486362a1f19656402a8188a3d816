@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8cd3fd_db6a34a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-08-28T16:54:25Z",
+      "side": 1,
+      "message": "firmware-design documentation needs to be updated to reflect this change.",
+      "revId": "e184410e1e82486362a1f19656402a8188a3d816",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
