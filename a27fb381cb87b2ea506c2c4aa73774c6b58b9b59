@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc039cbf_21d5b37d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-28T09:04:15Z",
+      "side": 1,
+      "message": "Waiting on update in TS and other components to ensure change happens simultaneously",
+      "revId": "a27fb381cb87b2ea506c2c4aa73774c6b58b9b59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
