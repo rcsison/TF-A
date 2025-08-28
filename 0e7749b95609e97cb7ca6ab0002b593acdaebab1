@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7fe4e9_f6d05a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T08:09:42Z",
+      "side": 1,
+      "message": "yeah, it\u0027s probably fine",
+      "parentUuid": "8641b845_3851fdca",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c87bb1c7_8cb581a5",
@@ -196,6 +214,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "6a3e62bb_91f7339b",
+      "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "987e4f5b_63d67be2",
+        "filename": "common/feat_detect.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T08:09:42Z",
+      "side": 1,
+      "message": "sorry, I didn\u0027t mean the bracket, I meant the ID_AA64ISAR3_EL1_CPA_SHIFT macro.",
+      "parentUuid": "d91e219b_f47b9cd7",
       "revId": "0e7749b95609e97cb7ca6ab0002b593acdaebab1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
