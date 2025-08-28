@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2336a8_95653877",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:23:31Z",
+      "side": 1,
+      "message": "the file is called bl_common.h but this spcifically restricts it to BL31 only. I don\u0027t think this is the correct place to put this",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 23
+      },
+      "revId": "9fda76a0f9c59cbd1fceb584e28a821b49efa957",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dcac2b_7ab70d8e",
+        "filename": "make_helpers/defaults.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:23:31Z",
+      "side": 1,
+      "message": "we discussed offline about having this be enabled by default for all platforms. Can we do away with this flag please? Potentially the other one as well, since it will then only be necessary to configure the NUMA awareness.",
+      "revId": "9fda76a0f9c59cbd1fceb584e28a821b49efa957",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

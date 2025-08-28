@@ -88,6 +88,24 @@
       "parentUuid": "0a54e0d4_2a46279c",
       "revId": "9f7c12030f82ed81cbd995a095fcb187ca40d9c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef364d5_e9ab8529",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:23:31Z",
+      "side": 1,
+      "message": "in that case, why not leave the first node to be allocated in the data section as normal. Then only secondaries need to be magicked by the platform hook. Then non-NUMA aware platforms (i.e. 1 NUMA node) can operate without the hook by simply referencing the variable.",
+      "parentUuid": "1f121ee2_5367aa14",
+      "revId": "9f7c12030f82ed81cbd995a095fcb187ca40d9c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
