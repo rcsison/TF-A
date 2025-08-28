@@ -69,6 +69,12 @@ workaround_runtime_end neoverse_v2, ERRATUM(2801372), ERRATA_V2_2801372
 
 check_erratum_ls neoverse_v2, ERRATUM(2801372), CPU_REV(0, 1)
 
+workaround_reset_start neoverse_v2, ERRATUM(3827463), ERRATA_V2_3827463
+       sysreg_bit_set  NEOVERSE_V2_CPUACTLR_EL1, BIT(1)
+workaround_reset_end neoverse_v2, ERRATUM(3827463)
+
+check_erratum_ls neoverse_v2, ERRATUM(3827463), CPU_REV(1, 1)
+
 workaround_reset_start neoverse_v2, CVE(2022,23960), WORKAROUND_CVE_2022_23960
 #if IMAGE_BL31
 	/*
