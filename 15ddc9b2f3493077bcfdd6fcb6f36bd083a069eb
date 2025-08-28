@@ -16,6 +16,23 @@
       "message": "Static fails... please address...",
       "revId": "15ddc9b2f3493077bcfdd6fcb6f36bd083a069eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c6f497_c18a3e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000742
+      },
+      "writtenOn": "2025-08-28T00:49:32Z",
+      "side": 1,
+      "message": "Pending for https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/37777?usp\u003ddashboard\n\nAs there is no (altera) folder. Thus causing the static check fail",
+      "revId": "15ddc9b2f3493077bcfdd6fcb6f36bd083a069eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
