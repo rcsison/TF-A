@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34d2a49f_b166f1e3",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-28T18:19:44Z",
+      "side": 1,
+      "message": "Would you have suggestions on where this could be placed?",
+      "parentUuid": "6f2336a8_95653877",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 23
+      },
+      "revId": "9fda76a0f9c59cbd1fceb584e28a821b49efa957",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1dcac2b_7ab70d8e",
         "filename": "make_helpers/defaults.mk",
         "patchSetId": 8
