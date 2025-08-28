@@ -152,6 +152,24 @@
       "parentUuid": "2b36c98f_b940ba44",
       "revId": "cc56c2bd6561026d00ea5caf0eadf8cb7ef46b8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e85463_4f4d6cd9",
+        "filename": "lib/per_cpu/per_cpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2025-08-28T14:57:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d3d3ced_096c28bd",
+      "revId": "cc56c2bd6561026d00ea5caf0eadf8cb7ef46b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
