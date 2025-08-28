@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d25b549_a6805ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-28T15:49:56Z",
+      "side": 1,
+      "message": "this patch should be squished with the patch under. It introduces no functional change and only makes things more difficult to reason with.",
+      "revId": "3188637612ed858d76f6fb54c17c866550281a86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
