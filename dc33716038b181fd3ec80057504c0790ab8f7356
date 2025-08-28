@@ -16,6 +16,24 @@
       "message": "this patch needs to be squished with the one below. It carries no significant meaning to be separate.",
       "revId": "dc33716038b181fd3ec80057504c0790ab8f7356",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d0a977_10483f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-08-28T18:38:15Z",
+      "side": 1,
+      "message": "We\u0027ve had feedback earlier to break down changes to smaller patches to help with the review.\n\nThe intention here was to break down the framework into chunks that can be logically grouped eg:\n\n* base changes (basic accessors and definers)\n* assembly accessors or asm macros\n* additional layering for anchoring per-cpu objects to the ROOT\n\nand so on.\n\nThat being said, if the preference is to have a bulk patch, that can be done. @Olivier/@Manish what are your thoughts here?",
+      "parentUuid": "c9658db1_1a01d3ae",
+      "revId": "dc33716038b181fd3ec80057504c0790ab8f7356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
