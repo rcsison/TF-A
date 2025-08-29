@@ -27,6 +27,8 @@
  ******************************************************************************/
 #define CORTEX_A510_CPUPWRCTLR_EL1				S3_0_C15_C2_7
 #define CORTEX_A510_CPUPWRCTLR_EL1_CORE_PWRDN_BIT		U(1)
+#define CORTEX_A510_CPUPWRCTLR_EL1_ERRATUM_3672349_BITS		0x3F0
+
 
 /*******************************************************************************
  * Complex auxiliary control register specific definitions
