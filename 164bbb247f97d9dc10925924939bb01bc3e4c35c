@@ -174,6 +174,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d157f75b_f5bf92cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-29T08:12:52Z",
+      "side": 1,
+      "message": "I\u0027m quite sure it\u0027s not pauth\u0027s fault, that\u0027s just where the problem shows up. The real problem is the brittle mess that is the cpu_data #defines and the addition of a new member. Why I think this:\n1) I can reproduce the problem with only this patch applied (release only)\n2) the problem goes away with CRASH_REPORTING\u003d1 (which is a consequence of DEBUG\u003d1), which conveniently also adds a member before the rmm one\n3) the problem only shows up on RME+SPMD configurations which happen to be the only configurations that test the new member with reentry into EL3\n4) adding an assert that the offset of the rmm member is equal to CPU_DATA_END fails\n5) applying this patch on top of some local patches of mine that clean up the cpu_data #defines make the problem go away\n\nI know that there are configs with ENABLE_RUNTIME_INSTRUMENTATION\u003d1 that fail to compile with cpu_data mismatches so I see no reason to believe the problem is anywhere else. I think now is the time to do those `asm_offsets`...",
+      "parentUuid": "d41e4c68_53ed8933",
+      "revId": "164bbb247f97d9dc10925924939bb01bc3e4c35c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "669cecf0_7bcb505e",
         "filename": "include/lib/el3_runtime/cpu_data.h",
         "patchSetId": 7
