@@ -27,6 +27,11 @@
  ******************************************************************************/
 #define CORTEX_A510_CPUPWRCTLR_EL1				S3_0_C15_C2_7
 #define CORTEX_A510_CPUPWRCTLR_EL1_CORE_PWRDN_BIT		U(1)
+#define CORTEX_A510_CPUPWRCTLR_EL1_WFI_RET_CTRL_SHIFT		U(4)
+#define CORTEX_A510_CPUPWRCTLR_EL1_WFI_RET_CTRL_WIDTH		U(3)
+#define CORTEX_A510_CPUPWRCTLR_EL1_WFE_RET_CTRL_SHIFT		U(7)
+#define CORTEX_A510_CPUPWRCTLR_EL1_WFE_RET_CTRL_WIDTH		U(3)
+
 
 /*******************************************************************************
  * Complex auxiliary control register specific definitions
