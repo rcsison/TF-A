@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30d6b68e_f73e34e2",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 30
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-08-29T21:55:27Z",
+      "side": 1,
+      "message": "My thought process behind this question is: if this flag is common to all Arm platforms, shouldn\u0027t there be a default value for it? By putting this statement in this file, other Arm platforms dont have a default value for this flag.\n\nIf this flag is something that is only exercised with FVP runs predominantly, then providing a deafult value only here is fine by me. \n\nAnyways, not a blocker. Feel free to resolve.",
+      "parentUuid": "b38767ff_a7c138af",
+      "revId": "b30bb201c962916c0f19bc0abd0bf0d5b2b77e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6650b57d_38ada379",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 30
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "The DT address should mostly be determined dynamically e.g. via FCONF or transfer list find. This is only a fail safe in scenarios where TF-A doesn\u0027t for some reason have access to the DT address, for example, RESET_TO_BL31 or RESET_TO_BL2.",
       "parentUuid": "6650b57d_38ada379",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "b30bb201c962916c0f19bc0abd0bf0d5b2b77e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1e769e_b553b24e",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-08-29T21:55:27Z",
+      "side": 1,
+      "message": "okay, that seems like a good observation to be captured as a doc comment preceding line 334. please do the needful.",
+      "parentUuid": "8225963e_f989b553",
       "range": {
         "startLine": 334,
         "startChar": 0,
