@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442cc217_ec759531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-08-29T16:09:18Z",
+      "side": 1,
+      "message": "Applying manual V+1. Only issue is with commitlint on dependabot patches",
+      "revId": "d30f0ff2ca460fab1e15ef4ba6ce3933e29b119e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
