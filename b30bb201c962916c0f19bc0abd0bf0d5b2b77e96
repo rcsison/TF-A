@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96400ecb_0081383b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-29T10:14:40Z",
+      "side": 1,
+      "message": "Unrelated CI failure, passes on rebuild:\n\n- https://ci.trustedfirmware.org/job/tf-a-ci-gateway/9325/\n\nAlso, tested against l3 jobs as well: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/9310/. Single infra related failure.",
+      "revId": "b30bb201c962916c0f19bc0abd0bf0d5b2b77e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
