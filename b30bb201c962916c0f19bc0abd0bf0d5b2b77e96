@@ -16,6 +16,46 @@
       "message": "Unrelated CI failure, passes on rebuild:\n\n- https://ci.trustedfirmware.org/job/tf-a-ci-gateway/9325/\n\nAlso, tested against l3 jobs as well: https://ci.trustedfirmware.org/job/tf-a-ci-gateway/9310/. Single infra related failure.",
       "revId": "b30bb201c962916c0f19bc0abd0bf0d5b2b77e96",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f281da6_7901fcb1",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 30
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-08-29T14:35:31Z",
+      "side": 1,
+      "message": "I am wondering if this should be done in a common place for all arm platforms such as plat/arm/common/arm_common.mk",
+      "revId": "b30bb201c962916c0f19bc0abd0bf0d5b2b77e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6650b57d_38ada379",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-08-29T14:35:31Z",
+      "side": 1,
+      "message": "Why is the check for arg0 required? What is the harm with unconditionally setting it to PLAT_ARM_HW_CONFIG_BASE?",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "b30bb201c962916c0f19bc0abd0bf0d5b2b77e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
