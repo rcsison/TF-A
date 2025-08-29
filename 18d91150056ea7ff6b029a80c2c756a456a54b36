@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebeaa43e_cb276334",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-08-29T20:33:21Z",
+      "side": 1,
+      "message": "Yeah I can remove",
+      "parentUuid": "ee97d143_26325a24",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "18d91150056ea7ff6b029a80c2c756a456a54b36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a57a957_ee4e7db4",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-26T09:52:52Z",
       "side": 1,
       "message": "that will be quite verbose, is it necessary?",
+      "revId": "18d91150056ea7ff6b029a80c2c756a456a54b36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dba1d8b_d49e774f",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-08-29T20:33:21Z",
+      "side": 1,
+      "message": "I can remove this, more for debugging",
+      "parentUuid": "5a57a957_ee4e7db4",
       "revId": "18d91150056ea7ff6b029a80c2c756a456a54b36",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e42c14_f03529aa",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-08-29T20:33:21Z",
+      "side": 1,
+      "message": "I think this file used both inconsistently, but I can change to tabs",
+      "parentUuid": "e1598d27_a2e11907",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "18d91150056ea7ff6b029a80c2c756a456a54b36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d1eaa5_89319062",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-08-26T09:52:52Z",
       "side": 1,
       "message": "functions with many arguments have them described (eg TOOL_ADD_IMG_PAYLOAD). Could that be added here please?",
+      "revId": "18d91150056ea7ff6b029a80c2c756a456a54b36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8002571_ac41792e",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-08-29T20:33:21Z",
+      "side": 1,
+      "message": "Unsure about this at the moment, will look in to it!",
+      "parentUuid": "f2d1eaa5_89319062",
       "revId": "18d91150056ea7ff6b029a80c2c756a456a54b36",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
