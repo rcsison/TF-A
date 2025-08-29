@@ -85,6 +85,24 @@
       "parentUuid": "b112d1d1_8064892a",
       "revId": "5288155cf32317459333ecf29350ec42e4a558a2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab3bf19_271bffe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2025-08-29T16:50:13Z",
+      "side": 1,
+      "message": "They\u0027re not submitted to your TF-A repo. The idea was for Shengfei Xu to pick them up and squash/fixup in their patch and then submit that as a new version.\n(I don\u0027t think I can submit and surely don\u0027t know how)\n\nThe patches are in the link above, thus submitted to my own ML (just like patches for the kernel as send to a ML).\n\nI just realized that they\u0027re not as easy to grab as I\u0027d have expected, so I pushed them here too (rebased against current master):\nhttps://git.sr.ht/~diederik/trusted-firmware-a/log/MR-31265-rk3568-SCMI",
+      "parentUuid": "1e1b84db_0ad4773d",
+      "revId": "5288155cf32317459333ecf29350ec42e4a558a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
