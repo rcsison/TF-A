@@ -38,16 +38,17 @@ void pauth_init(void)
 	write_apiakeyhi_el1(key_hi);
 
 #if IMAGE_BL31
-	set_cpu_data(apiakey[0], key_lo);
-	set_cpu_data(apiakey[1], key_hi);
-
 	/*
-	 * In the warmboot entrypoint, cpu_data may have been written before
-	 * data caching was enabled. Flush the caches so nothing stale is read.
+	 * Make sure there is no stale value that could be read when caches are
+	 * enabled. Caches are still off so the write later will make it to
+	 * memory.
 	 */
 #if !(HW_ASSISTED_COHERENCY || WARMBOOT_ENABLE_DCACHE_EARLY)
-	flush_cpu_data(apiakey);
+	inv_cpu_data(apiakey);
 #endif
+
+	set_cpu_data(apiakey[0], key_lo);
+	set_cpu_data(apiakey[1], key_hi);
 #elif IMAGE_BL1
 	bl1_apiakey[0] = key_lo;
 	bl1_apiakey[1] = key_hi;
