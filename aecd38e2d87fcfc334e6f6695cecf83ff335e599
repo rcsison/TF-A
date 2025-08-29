@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b699d33a_8eff7fd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-08-29T16:09:17Z",
+      "side": 1,
+      "message": "Propagating V+1 from the top level patch",
+      "revId": "aecd38e2d87fcfc334e6f6695cecf83ff335e599",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
