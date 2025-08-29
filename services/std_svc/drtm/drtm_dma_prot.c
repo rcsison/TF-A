@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier:    BSD-3-Clause
  *
@@ -15,6 +15,7 @@
 
 #include <common/debug.h>
 #include <drivers/arm/smmu_v3.h>
+#include <drivers/arm/gicv3.h>
 #include "drtm_dma_prot.h"
 #include "drtm_main.h"
 #include "drtm_remediation.h"
@@ -147,25 +148,12 @@ enum drtm_retc drtm_dma_prot_engage(const struct_drtm_dl_dma_prot_args *a,
 		}
 	}
 
-	/*
-	 * TODO: Restrict DMA from the GIC.
-	 *
-	 * Full DMA protection may be achieved as follows:
-	 *
-	 * With a GICv3:
-	 * - Set GICR_CTLR.EnableLPIs to 0, for each GICR;
-	 *   GICR_CTLR.RWP == 0 must be the case before finishing, for each GICR.
-	 * - Set GITS_CTLR.Enabled to 0;
-	 *   GITS_CTLR.Quiescent == 1 must be the case before finishing.
-	 *
-	 * In addition, with a GICv4:
-	 * - Set GICR_VPENDBASER.Valid to 0, for each GICR;
-	 *   GICR_CTLR.RWP == 0 must be the case before finishing, for each GICR.
-	 *
-	 * Alternatively, e.g. if some bit values cannot be changed at runtime,
-	 * this procedure should return an error if the LPI Pending and
-	 * Configuration tables overlap the regions being protected.
+	/* Restrict the GIC DMA access by disabling the LPIs */
+	/* TODO: The current protection engagement is only supporting
+	 * PROTECT_MEM_ALL, further checks for the overlapping between
+	 * protected region and the GIC registered regions should be added.
 	 */
+	gicv3_disable_LPIs();
 
 	active_prot.type = a_dma_prot_type;
 
@@ -194,12 +182,14 @@ enum drtm_retc drtm_dma_prot_disengage(void)
 	 * For PROTECT_MEM_ALL, undo the SMMU configuration for "abort all" mode
 	 * done during engage().
 	 */
+
+	/* Undo GIC DMA restrictions. */
+	gicv3_enable_LPIs();
+	
 	/* Simply enter remediation for now. */
 	(void)smmus;
 	(void)num_smmus;
 	drtm_enter_remediation(1ULL, err_str);
-
-	/* TODO: Undo GIC DMA restrictions. */
 
 	active_prot.type = PROTECT_NONE;
 
