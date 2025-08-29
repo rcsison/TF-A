@@ -34,6 +34,24 @@
       "parentUuid": "440836bd_7b877c99",
       "revId": "e972b67e299572b64259cd338ab54daf2bc904cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f30291_aa41cb35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-29T16:51:05Z",
+      "side": 1,
+      "message": "Abandoning this one as alternate solution posted for review: \n1. https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/42372\n2. https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/39013/9",
+      "parentUuid": "7f867a1e_226406a8",
+      "revId": "e972b67e299572b64259cd338ab54daf2bc904cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
