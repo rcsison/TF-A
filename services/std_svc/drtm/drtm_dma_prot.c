@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier:    BSD-3-Clause
  *
@@ -20,6 +20,7 @@
 #include "drtm_remediation.h"
 #include <plat/common/platform.h>
 #include <smccc_helpers.h>
+#include <lib/xlat_tables/xlat_tables_v2.h>
 
 /*
  *  ________________________  LAUNCH success        ________________________
@@ -35,6 +36,8 @@
 static struct dma_prot active_prot = {
 	.type = PROTECT_NONE,
 };
+
+static uintptr_t smmuv3_cmdq_pa;
 
 /* Version-independent type. */
 typedef struct drtm_dl_dma_prot_args_v1 struct_drtm_dl_dma_prot_args;
@@ -77,6 +80,8 @@ bool drtm_dma_prot_init(void)
 		ERROR("DRTM: could not discover all SMMUs\n");
 		must_init_fail = true;
 	}
+
+	smmuv3_cmdq_pa = PLAT_ARM_DRAM2_BASE;
 
 	return must_init_fail;
 }
@@ -132,20 +137,38 @@ enum drtm_retc drtm_dma_prot_engage(const struct_drtm_dl_dma_prot_args *a,
 	 * Engage SMMUs in accordance with the request we have previously received.
 	 * Only PROTECT_MEM_ALL is implemented currently.
 	 */
+	uintptr_t smmuv3_cmdq_va;
+	size_t smmuv3_cmdq_va_size = ALIGNED_UP(SMMU_CMDQ_SIZE, DRTM_PAGE_SIZE); /* 4KB */
+	int rc = mmap_add_dynamic_region_alloc_va((unsigned long long)smmuv3_cmdq_pa,
+						&smmuv3_cmdq_va, smmuv3_cmdq_va_size,
+						MT_NS | MT_RW | MT_NON_CACHEABLE);
+	if (rc != 0) {
+		ERROR("DRTM: %s: mmap_add_dynamic_region_alloc_va() failed rc=%d\n",
+			__func__, rc);
+		return -1;
+	}
+
 	plat_enumerate_smmus(&smmus, &num_smmus);
 	for (const uintptr_t *smmu = smmus; smmu < smmus+num_smmus; smmu++) {
-		/*
-		 * TODO: Invalidate SMMU's Stage-1 and Stage-2 TLB entries.  This ensures
-		 * that any outstanding device transactions are completed, see Section
-		 * 3.21.1, specification IHI_0070_C_a for an approximate reference.
-		 */
-		int rc = smmuv3_ns_set_abort_all(*smmu);
+
+		rc = smmuv3_invalidate_L1_L2(*smmu, smmuv3_cmdq_pa, smmuv3_cmdq_va);
+		if (rc != 0) {
+			ERROR("DRTM: SMMU at PA 0x%lx failed to invalidate L1 and L2 caches"
+			      " rc=%d\n", *smmu, rc);
+			mmap_remove_dynamic_region(smmuv3_cmdq_va, smmuv3_cmdq_va_size);
+			return INTERNAL_ERROR;
+		}
+
+		rc = smmuv3_ns_set_abort_all(*smmu);
 		if (rc != 0) {
 			ERROR("DRTM: SMMU at PA 0x%lx failed to engage DMA protection"
 			      " rc=%d\n", *smmu, rc);
+			mmap_remove_dynamic_region(smmuv3_cmdq_va, smmuv3_cmdq_va_size);
 			return INTERNAL_ERROR;
 		}
 	}
+
+	mmap_remove_dynamic_region(smmuv3_cmdq_va, smmuv3_cmdq_va_size);
 
 	/*
 	 * TODO: Restrict DMA from the GIC.
