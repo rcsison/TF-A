@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b38767ff_a7c138af",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 30
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-29T15:00:06Z",
+      "side": 1,
+      "message": "I think the decision for where in memory the DT should reside is purely platform dependent, even across Arm platforms. I\u0027m not sure there\u0027s a single consistent address we can assign that would safely apply to all of them.",
+      "parentUuid": "8f281da6_7901fcb1",
+      "revId": "b30bb201c962916c0f19bc0abd0bf0d5b2b77e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6650b57d_38ada379",
         "filename": "plat/arm/common/arm_bl31_setup.c",
         "patchSetId": 30
@@ -48,6 +66,30 @@
       "writtenOn": "2025-08-29T14:35:31Z",
       "side": 1,
       "message": "Why is the check for arg0 required? What is the harm with unconditionally setting it to PLAT_ARM_HW_CONFIG_BASE?",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "b30bb201c962916c0f19bc0abd0bf0d5b2b77e96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8225963e_f989b553",
+        "filename": "plat/arm/common/arm_bl31_setup.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-08-29T15:00:06Z",
+      "side": 1,
+      "message": "The DT address should mostly be determined dynamically e.g. via FCONF or transfer list find. This is only a fail safe in scenarios where TF-A doesn\u0027t for some reason have access to the DT address, for example, RESET_TO_BL31 or RESET_TO_BL2.",
+      "parentUuid": "6650b57d_38ada379",
       "range": {
         "startLine": 334,
         "startChar": 0,
