@@ -22,6 +22,30 @@
       },
       "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768f3ae7_b7ddfed0",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-08-29T13:27:01Z",
+      "side": 1,
+      "message": "Hi Varun,\nYes, please go ahead and provide a patch from your side, and then we can discuss it further. I don’t see any issue with adding image_id. However, I would like to visualize how the RMM LFA gets implemented via HES.\n\nIIUC, you are not planning to use this file [rmmd_rmm_lfa.c]. Is that right?\n\n[rmmd_rmm_lfa.c]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/37332/19/services/std_svc/rmmd/rmmd_rmm_lfa.c",
+      "parentUuid": "7955cfd5_1d7ad1f6",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 19
+      },
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
