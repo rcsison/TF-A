@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7955cfd5_1d7ad1f6",
+        "filename": "services/std_svc/lfa/lfa_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-08-29T12:41:08Z",
+      "side": 1,
+      "message": "We need a platform callback function to inform the HES that LFA_ACTIVATE was received. On our platform, HES participates in the actual activation and needs a way to know that the OS has issues LFA_ACTIVATE call. This is the expectation for all firmware images. So a common callback with the image_id would be helpful.\n\nI can post a commit with this change if there are no concerns.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 19
+      },
+      "revId": "749f680e561276124cdcdb9744ae2cb00c1cedb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
