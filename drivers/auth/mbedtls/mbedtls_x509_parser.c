@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, ARM Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -36,6 +36,7 @@
  * variables are assigned once during the integrity check and used any time an
  * authentication parameter is requested, so we do not have to parse the image
  * again */
+#if CRYPTO_SUPPORT
 static mbedtls_asn1_buf tbs;
 static mbedtls_asn1_buf v3_ext;
 static mbedtls_asn1_buf pk;
@@ -426,7 +427,6 @@ static int cert_parse(void *img, unsigned int img_len)
 
 
 /* Exported functions */
-
 static void init(void)
 {
 	mbedtls_init();
@@ -506,3 +506,4 @@ static int get_auth_param(const auth_param_type_desc_t *type_desc,
 
 REGISTER_IMG_PARSER_LIB(IMG_CERT, LIB_NAME, init,
 		       check_integrity, get_auth_param);
+#endif

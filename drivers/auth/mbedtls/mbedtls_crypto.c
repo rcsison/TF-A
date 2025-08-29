@@ -57,11 +57,13 @@ CASSERT(CRYPTO_MD_MAX_SIZE >= MBEDTLS_MD_MAX_SIZE,
 /*
  * Initialize the library and export the descriptor
  */
+#if CRYPTO_SUPPORT
 static void init(void)
 {
 	/* Initialize mbed TLS */
 	mbedtls_init();
 }
+#endif
 
 #if CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_ONLY || \
 CRYPTO_SUPPORT == CRYPTO_AUTH_VERIFY_AND_HASH_CALC

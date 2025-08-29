@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2023, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2015-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -17,6 +17,7 @@
 
 #include <plat/common/platform.h>
 
+#if CRYPTO_SUPPORT
 static void cleanup(void)
 {
 	ERROR("EXIT from BL2\n");
@@ -55,6 +56,7 @@ void mbedtls_init(void)
 		ready = 1;
 	}
 }
+#endif
 
 /*
  * The following helper function simply returns the default allocated heap.
