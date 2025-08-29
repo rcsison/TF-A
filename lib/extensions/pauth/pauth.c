@@ -29,30 +29,52 @@ void __no_pauth pauth_init_enable_el1(void)
 
 void pauth_init(void)
 {
-	uint128_t keys = plat_init_apkey();
-	uint64_t key_lo = LO_64(keys);
-	uint64_t key_hi = HI_64(keys);
-
-	/* Program instruction key A used by the Trusted Firmware */
-	write_apiakeylo_el1(key_lo);
-	write_apiakeyhi_el1(key_hi);
+	uint64_t key_lo;
+	uint64_t key_hi;
+	uint128_t keys;
 
 #if IMAGE_BL31
 	/*
 	 * Make sure there is no stale value that could be read when caches are
-	 * enabled. Caches are still off so the write later will make it to
-	 * memory.
+	 * enabled later. Caches are still off so the write later will make it
+	 * to memory.
 	 */
 #if !(HW_ASSISTED_COHERENCY || WARMBOOT_ENABLE_DCACHE_EARLY)
 	inv_cpu_data(apiakey);
 #endif
 
+	/*
+	 * Only regenerate the keys if they were not previously generated.
+	 * Generating keys is likely to be a slow operation while gathering
+	 * entropy, reading TRNG devices, etc.
+	 */
+	key_lo = get_cpu_data(apiakey[0]);
+	if (key_lo == 0) {
+		keys = plat_init_apkey();
+		key_lo = LO_64(keys);
+		key_hi = HI_64(keys);
+	} else {
+		key_hi = get_cpu_data(apiakey[1]);
+	}
+
 	set_cpu_data(apiakey[0], key_lo);
 	set_cpu_data(apiakey[1], key_hi);
-#elif IMAGE_BL1
+#else
+	/* all other BLs simply need new keys */
+	keys = plat_init_apkey();
+	key_lo = LO_64(keys);
+	key_hi = HI_64(keys);
+#endif
+
+/* BL1 must save the keys as it will reenter a few times */
+#if IMAGE_BL1
 	bl1_apiakey[0] = key_lo;
 	bl1_apiakey[1] = key_hi;
 #endif
+
+	/* Program instruction key A used by the Trusted Firmware */
+	write_apiakeylo_el1(key_lo);
+	write_apiakeyhi_el1(key_hi);
 }
 
 /*
