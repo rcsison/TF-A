@@ -30,16 +30,17 @@ workaround_runtime_start cortex_a510, ERRATUM(2008766), ERRATA_A510_2008766
 
 	/* Select error record 0 and clear ED bit */
 	msr	ERRSELR_EL1, xzr
-	mrs	x1, ERXCTLR_EL1
-	bfi	x1, xzr, #ERXCTLR_ED_SHIFT, #1
-	msr	ERXCTLR_EL1, x1
+	sysreg_bit_clear ERXCTLR_EL1, ERXCTLR_ED_BIT
 
 	/* Select error record 1 and clear ED bit */
 	mov	x0, #1
 	msr	ERRSELR_EL1, x0
-	mrs	x1, ERXCTLR_EL1
-	bfi	x1, xzr, #ERXCTLR_ED_SHIFT, #1
-	msr	ERXCTLR_EL1, x1
+	sysreg_bit_clear ERXCTLR_EL1, ERXCTLR_ED_BIT
+
+	/* Select error record 2 and clear ED bit */
+	mov	x0, #2
+	msr	ERRSELR_EL1, x0
+	sysreg_bit_clear ERXCTLR_EL1, ERXCTLR_ED_BIT
 
 	/* Restore ERRSELR_EL1 from x2 */
 	msr	ERRSELR_EL1, x2
@@ -215,6 +216,18 @@ check_erratum_ls cortex_a510, ERRATUM(2684597), CPU_REV(1, 2)
 .global check_erratum_cortex_a510_2971420
 add_erratum_entry cortex_a510, ERRATUM(2971420), ERRATA_A510_2971420
 check_erratum_range cortex_a510, ERRATUM(2971420), CPU_REV(0, 1), CPU_REV(1, 3)
+
+workaround_reset_start cortex_a510, ERRATUM(3672349), ERRATA_A510_3672349
+	/* Disable retention control for WFI and WFE. */
+	mrs	x0, CORTEX_A510_CPUPWRCTLR_EL1
+	bfi	x0, xzr, #CORTEX_A510_CPUPWRCTLR_EL1_WFI_RET_CTRL_SHIFT, \
+		#CORTEX_A510_CPUPWRCTLR_EL1_WFI_RET_CTRL_WIDTH
+	bfi	x0, xzr, #CORTEX_A510_CPUPWRCTLR_EL1_WFE_RET_CTRL_SHIFT, \
+		#CORTEX_A510_CPUPWRCTLR_EL1_WFE_RET_CTRL_WIDTH
+	msr	CORTEX_A510_CPUPWRCTLR_EL1, x0
+workaround_reset_end cortex_a510, ERRATUM(3672349)
+
+check_erratum_ls cortex_a510, ERRATUM(3672349), CPU_REV(1, 3)
 
 	/* ----------------------------------------------------
 	 * HW will do the cache maintenance while powering down
