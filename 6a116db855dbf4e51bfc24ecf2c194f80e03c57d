@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8425c72f_ecfdf63e",
+        "filename": "lib/extensions/cpa2/cpa2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-08-29T06:48:12Z",
+      "side": 1,
+      "message": "nit: the rule names are guaranteed to never change so pasting it here is safe.",
+      "parentUuid": "6391d423_fcfb6ef1",
+      "range": {
+        "startLine": 17,
+        "startChar": 62,
+        "endLine": 17,
+        "endChar": 87
+      },
+      "revId": "6a116db855dbf4e51bfc24ecf2c194f80e03c57d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0804891c_e1ec7629",
         "filename": "make_helpers/constraints.mk",
         "patchSetId": 2
