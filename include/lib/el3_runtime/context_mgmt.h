@@ -23,15 +23,15 @@ struct entry_point_info;
  ******************************************************************************/
 void cm_init(void);
 void *cm_get_context_by_index(unsigned int cpu_idx,
-			      size_t security_state);
+			      enum sec_state security_state);
 void cm_set_context_by_index(unsigned int cpu_idx,
 			     void *context,
-			     unsigned int security_state);
-void *cm_get_context(size_t security_state);
-void cm_set_context(void *context, uint32_t security_state);
+			     enum sec_state security_state);
+void *cm_get_context(enum sec_state security_state);
+void cm_set_context(void *context, enum sec_state security_state);
 void cm_init_my_context(const struct entry_point_info *ep);
 void cm_setup_context(cpu_context_t *ctx, const struct entry_point_info *ep);
-void cm_prepare_el3_exit(size_t security_state);
+void cm_prepare_el3_exit(enum sec_state security_state);
 void cm_prepare_el3_exit_ns(void);
 
 #ifdef __aarch64__
@@ -41,21 +41,21 @@ void cm_manage_extensions_per_world(void);
 #endif
 
 #if (CTX_INCLUDE_EL2_REGS && IMAGE_BL31)
-void cm_el2_sysregs_context_save(uint32_t security_state);
-void cm_el2_sysregs_context_restore(uint32_t security_state);
+void cm_el2_sysregs_context_save(enum sec_state security_state);
+void cm_el2_sysregs_context_restore(enum sec_state security_state);
 #else
-void cm_el1_sysregs_context_save(uint32_t security_state);
-void cm_el1_sysregs_context_restore(uint32_t security_state);
+void cm_el1_sysregs_context_save(enum sec_state security_state);
+void cm_el1_sysregs_context_restore(enum sec_state security_state);
 #endif /* (CTX_INCLUDE_EL2_REGS && IMAGE_BL31) */
 
-void cm_set_elr_el3(uint32_t security_state, uintptr_t entrypoint);
-void cm_set_elr_spsr_el3(uint32_t security_state,
+void cm_set_elr_el3(enum sec_state security_state, uintptr_t entrypoint);
+void cm_set_elr_spsr_el3(enum sec_state security_state,
 			uintptr_t entrypoint, uint32_t spsr);
-void cm_write_scr_el3_bit(uint32_t security_state,
+void cm_write_scr_el3_bit(enum sec_state security_state,
 			  uint32_t bit_pos,
 			  uint32_t value);
-void cm_set_next_eret_context(uint32_t security_state);
-u_register_t cm_get_scr_el3(uint32_t security_state);
+void cm_set_next_eret_context(enum sec_state security_state);
+u_register_t cm_get_scr_el3(enum sec_state security_state);
 
 /* Inline definitions */
 

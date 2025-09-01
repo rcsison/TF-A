@@ -351,7 +351,7 @@ system register (in AArch32) for storing these pointers).
 
 ::
 
-    Argument : unsigned int cpu_idx, void *context, unsigned int security_state
+    Argument : unsigned int cpu_idx, void *context, enum sec_state security_state
     Return   : void
 
 This function is called during cold boot when the ``psci_setup()`` PSCI library
@@ -372,7 +372,7 @@ declared in ``sp_min_main.c``.
 
 ::
 
-    Argument : uint32_t security_state
+    Argument : enum sec_state security_state
     Return   : void *
 
 This function must return the pointer to the ``cpu_context_t`` structure for
@@ -386,7 +386,7 @@ is retained for compatibility with BL31.
 
 ::
 
-    Argument : unsigned int cpu_idx, unsigned int security_state
+    Argument : unsigned int cpu_idx, enum sec_state security_state
     Return   : void *
 
 This function must return the pointer to the ``cpu_context_t`` structure for

@@ -16,16 +16,30 @@
 
 #include <export/common/ep_info_exp.h>
 
-#define SECURE		EP_SECURE
-#define NON_SECURE	EP_NON_SECURE
-#define REALM		EP_REALM
-#if ENABLE_RME
-#define sec_state_is_valid(s)	(((s) == SECURE) ||	\
-				((s) == NON_SECURE) ||	\
-				((s) == REALM))
-#else
-#define sec_state_is_valid(s) (((s) == SECURE) || ((s) == NON_SECURE))
-#endif
+#ifdef __ASSEMBLER__
+
+#define SECURE	EP_SECURE
+
+#else	/* __ASSEMBLER__ */
+
+enum sec_state {
+	SECURE	= EP_SECURE,
+	NON_SECURE = EP_NON_SECURE,
+	REALM = EP_REALM
+};
+
+static inline bool sec_state_is_valid(enum sec_state s)
+{
+	switch (s) {
+	case SECURE:
+	case NON_SECURE:
+		return true;
+	case REALM:
+		return ENABLE_RME ? true : false;
+	}
+
+	return false;
+}
 
 #define PARAM_EP_SECURITY_MASK	EP_SECURITY_MASK
 
@@ -36,8 +50,6 @@
 #define GET_SECURITY_STATE(x) ((x) & EP_SECURITY_MASK)
 #define SET_SECURITY_STATE(x, security) \
 			((x) = ((x) & ~EP_SECURITY_MASK) | (security))
-
-#ifndef __ASSEMBLER__
 
 /*
  * Compile time assertions related to the 'entry_point_info' structure to

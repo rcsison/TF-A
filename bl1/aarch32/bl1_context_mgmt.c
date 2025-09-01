@@ -29,13 +29,13 @@ static void *bl1_next_cpu_context_ptr;
 static void *bl1_next_smc_context_ptr;
 
 /* Following functions are used for SMC context handling */
-void *smc_get_ctx(unsigned int security_state)
+void *smc_get_ctx(enum sec_state security_state)
 {
 	assert(sec_state_is_valid(security_state));
 	return &bl1_smc_context[security_state];
 }
 
-void smc_set_next_ctx(unsigned int security_state)
+void smc_set_next_ctx(enum sec_state security_state)
 {
 	assert(sec_state_is_valid(security_state));
 	bl1_next_smc_context_ptr = &bl1_smc_context[security_state];
@@ -47,7 +47,7 @@ void *smc_get_next_ctx(void)
 }
 
 /* Following functions are used for CPU context handling */
-void *cm_get_context(size_t security_state)
+void *cm_get_context(enum sec_state security_state)
 {
 	assert(sec_state_is_valid(security_state));
 	return &bl1_cpu_context[security_state];
@@ -102,7 +102,8 @@ static void flush_smc_and_cpu_ctx(void)
  ******************************************************************************/
 void bl1_prepare_next_image(unsigned int image_id)
 {
-	unsigned int security_state, mode = MODE32_svc;
+	enum sec_state security_state;
+	unsigned int mode = MODE32_svc;
 	image_desc_t *desc;
 	entry_point_info_t *next_bl_ep;
 

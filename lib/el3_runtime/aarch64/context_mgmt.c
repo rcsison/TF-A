@@ -640,7 +640,7 @@ void __init cm_init(void)
  ******************************************************************************/
 void cm_setup_context(cpu_context_t *ctx, const entry_point_info_t *ep)
 {
-	size_t security_state;
+	enum sec_state security_state;
 
 	assert(ctx != NULL);
 
@@ -1110,7 +1110,7 @@ static void init_nonsecure_el2_unused(cpu_context_t *ctx)
  * EL2 then EL2 is disabled by configuring all necessary EL2 registers.
  * For all entries, the EL1 registers are initialized from the cpu_context
  ******************************************************************************/
-void cm_prepare_el3_exit(size_t security_state)
+void cm_prepare_el3_exit(enum sec_state security_state)
 {
 	u_register_t sctlr_el2, scr_el3;
 	cpu_context_t *ctx = cm_get_context(security_state);
@@ -1335,7 +1335,7 @@ static void el2_sysregs_context_restore_mpam(el2_sysregs_t *ctx)
  * SCR_EL3.NS = 1 before accessing this register.
  * ---------------------------------------------------------------------------
  */
-static void el2_sysregs_context_save_gic(el2_sysregs_t *ctx, uint32_t security_state)
+static void el2_sysregs_context_save_gic(el2_sysregs_t *ctx, enum sec_state security_state)
 {
 	u_register_t scr_el3 = read_scr_el3();
 
@@ -1369,7 +1369,7 @@ static void el2_sysregs_context_save_gic(el2_sysregs_t *ctx, uint32_t security_s
 	}
 }
 
-static void el2_sysregs_context_restore_gic(el2_sysregs_t *ctx, uint32_t security_state)
+static void el2_sysregs_context_restore_gic(el2_sysregs_t *ctx, enum sec_state security_state)
 {
 	u_register_t scr_el3 = read_scr_el3();
 
@@ -1481,7 +1481,7 @@ static void el2_sysregs_context_restore_common(el2_sysregs_t *ctx)
 /*******************************************************************************
  * Save EL2 sysreg context
  ******************************************************************************/
-void cm_el2_sysregs_context_save(uint32_t security_state)
+void cm_el2_sysregs_context_save(enum sec_state security_state)
 {
 	cpu_context_t *ctx;
 	el2_sysregs_t *el2_sysregs_ctx;
@@ -1576,7 +1576,7 @@ void cm_el2_sysregs_context_save(uint32_t security_state)
 /*******************************************************************************
  * Restore EL2 sysreg context
  ******************************************************************************/
-void cm_el2_sysregs_context_restore(uint32_t security_state)
+void cm_el2_sysregs_context_restore(enum sec_state security_state)
 {
 	cpu_context_t *ctx;
 	el2_sysregs_t *el2_sysregs_ctx;
@@ -1922,7 +1922,7 @@ static void el1_sysregs_context_restore(el1_sysregs_t *ctx)
  * The next couple of functions are used by runtime services to save and restore
  * EL1 context on the 'cpu_context' structure for the specified security state.
  ******************************************************************************/
-void cm_el1_sysregs_context_save(uint32_t security_state)
+void cm_el1_sysregs_context_save(enum sec_state security_state)
 {
 	cpu_context_t *ctx;
 
@@ -1940,7 +1940,7 @@ void cm_el1_sysregs_context_save(uint32_t security_state)
 #endif
 }
 
-void cm_el1_sysregs_context_restore(uint32_t security_state)
+void cm_el1_sysregs_context_restore(enum sec_state security_state)
 {
 	cpu_context_t *ctx;
 
@@ -1964,7 +1964,7 @@ void cm_el1_sysregs_context_restore(uint32_t security_state)
  * This function populates ELR_EL3 member of 'cpu_context' pertaining to the
  * given security state with the given entrypoint
  ******************************************************************************/
-void cm_set_elr_el3(uint32_t security_state, uintptr_t entrypoint)
+void cm_set_elr_el3(enum sec_state security_state, uintptr_t entrypoint)
 {
 	cpu_context_t *ctx;
 	el3_state_t *state;
@@ -1981,7 +1981,7 @@ void cm_set_elr_el3(uint32_t security_state, uintptr_t entrypoint)
  * This function populates ELR_EL3 and SPSR_EL3 members of 'cpu_context'
  * pertaining to the given security state
  ******************************************************************************/
-void cm_set_elr_spsr_el3(uint32_t security_state,
+void cm_set_elr_spsr_el3(enum sec_state security_state,
 			uintptr_t entrypoint, uint32_t spsr)
 {
 	cpu_context_t *ctx;
@@ -2001,7 +2001,7 @@ void cm_set_elr_spsr_el3(uint32_t security_state,
  * pertaining to the given security state using the value and bit position
  * specified in the parameters. It preserves all other bits.
  ******************************************************************************/
-void cm_write_scr_el3_bit(uint32_t security_state,
+void cm_write_scr_el3_bit(enum sec_state security_state,
 			  uint32_t bit_pos,
 			  uint32_t value)
 {
@@ -2033,7 +2033,7 @@ void cm_write_scr_el3_bit(uint32_t security_state,
  * This function retrieves SCR_EL3 member of 'cpu_context' pertaining to the
  * given security state.
  ******************************************************************************/
-u_register_t cm_get_scr_el3(uint32_t security_state)
+u_register_t cm_get_scr_el3(enum sec_state security_state)
 {
 	const cpu_context_t *ctx;
 	const el3_state_t *state;
@@ -2051,7 +2051,7 @@ u_register_t cm_get_scr_el3(uint32_t security_state)
  * return. This initializes the SP_EL3 to a pointer to a 'cpu_context' set for
  * the required security state
  ******************************************************************************/
-void cm_set_next_eret_context(uint32_t security_state)
+void cm_set_next_eret_context(enum sec_state security_state)
 {
 	cpu_context_t *ctx;
 

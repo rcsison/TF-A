@@ -144,14 +144,14 @@ typedef uint64_t (*interrupt_type_handler_t)(uint32_t id,
 /*******************************************************************************
  * Function & variable prototypes
  ******************************************************************************/
-u_register_t get_scr_el3_from_routing_model(size_t security_state);
+u_register_t get_scr_el3_from_routing_model(enum sec_state security_state);
 int32_t set_routing_model(uint32_t type, uint32_t flags);
 int32_t register_interrupt_type_handler(uint32_t type,
 					interrupt_type_handler_t handler,
 					uint32_t flags);
 interrupt_type_handler_t get_interrupt_type_handler(uint32_t type);
-int disable_intr_rm_local(uint32_t type, uint32_t security_state);
-int enable_intr_rm_local(uint32_t type, uint32_t security_state);
+int disable_intr_rm_local(uint32_t type, enum sec_state security_state);
+int enable_intr_rm_local(uint32_t type, enum sec_state security_state);
 
 #endif /*__ASSEMBLER__*/
 #endif /* INTERRUPT_MGMT_H */

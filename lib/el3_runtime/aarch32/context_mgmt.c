@@ -57,7 +57,7 @@ void cm_init(void)
  ******************************************************************************/
 void cm_setup_context(cpu_context_t *ctx, const entry_point_info_t *ep)
 {
-	unsigned int security_state;
+	enum sec_state security_state;
 	uint32_t scr, sctlr;
 	regs_t *reg_ctx;
 
@@ -175,7 +175,7 @@ void cm_init_my_context(const entry_point_info_t *ep)
  * HYP mode then HYP mode is disabled by configuring all necessary HYP mode
  * registers.
  ******************************************************************************/
-void cm_prepare_el3_exit(size_t security_state)
+void cm_prepare_el3_exit(enum sec_state security_state)
 {
 	uint32_t hsctlr, scr;
 	cpu_context_t *ctx = cm_get_context(security_state);

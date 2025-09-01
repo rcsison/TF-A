@@ -78,7 +78,7 @@ static int32_t validate_routing_model(uint32_t type, uint32_t flags)
  * routing model (expressed through the IRQ and FIQ bits) for a security state
  * which was stored through a call to 'set_routing_model()' earlier.
  ******************************************************************************/
-u_register_t get_scr_el3_from_routing_model(size_t security_state)
+u_register_t get_scr_el3_from_routing_model(enum sec_state security_state)
 {
 	u_register_t scr_el3;
 
@@ -97,7 +97,7 @@ u_register_t get_scr_el3_from_routing_model(size_t security_state)
  ******************************************************************************/
 static void set_scr_el3_from_rm(uint32_t type,
 				uint32_t interrupt_type_flags,
-				uint32_t security_state)
+				enum sec_state security_state)
 {
 	uint32_t flag, bit_pos;
 
@@ -146,7 +146,7 @@ int32_t set_routing_model(uint32_t type, uint32_t flags)
  * till the core powers down or till the next enable for that interrupt
  * type.
  *****************************************************************************/
-int disable_intr_rm_local(uint32_t type, uint32_t security_state)
+int disable_intr_rm_local(uint32_t type, enum sec_state security_state)
 {
 	uint32_t bit_pos, flag;
 
@@ -164,7 +164,7 @@ int disable_intr_rm_local(uint32_t type, uint32_t security_state)
  * This function enables the routing model of interrupt 'type' from the
  * specified 'security_state' on the local core.
  *****************************************************************************/
-int enable_intr_rm_local(uint32_t type, uint32_t security_state)
+int enable_intr_rm_local(uint32_t type, enum sec_state security_state)
 {
 	uint32_t bit_pos, flag;
 

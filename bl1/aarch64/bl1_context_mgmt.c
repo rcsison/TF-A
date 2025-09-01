@@ -19,13 +19,13 @@ static void *bl1_cpu_context_ptr[2];
 entry_point_info_t *bl2_ep_info;
 
 
-void *cm_get_context(size_t security_state)
+void *cm_get_context(enum sec_state security_state)
 {
 	assert(sec_state_is_valid(security_state));
 	return bl1_cpu_context_ptr[security_state];
 }
 
-void cm_set_context(void *context, uint32_t security_state)
+void cm_set_context(void *context, enum sec_state security_state)
 {
 	assert(sec_state_is_valid(security_state));
 	bl1_cpu_context_ptr[security_state] = context;
@@ -78,7 +78,8 @@ void bl1_prepare_next_image(unsigned int image_id)
 	 */
 	static cpu_context_t bl1_cpu_context[2];
 
-	unsigned int security_state, mode = MODE_EL1;
+	enum sec_state security_state;
+	unsigned int mode = MODE_EL1;
 	image_desc_t *desc;
 	entry_point_info_t *next_bl_ep;
 

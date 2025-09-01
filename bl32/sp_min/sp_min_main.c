@@ -45,13 +45,13 @@ static smc_ctx_t sp_min_smc_context[PLATFORM_CORE_COUNT];
 /******************************************************************************
  * Define the smccc helper library APIs
  *****************************************************************************/
-void *smc_get_ctx(unsigned int security_state)
+void *smc_get_ctx(enum sec_state security_state)
 {
 	assert(security_state == NON_SECURE);
 	return &sp_min_smc_context[plat_my_core_pos()];
 }
 
-void smc_set_next_ctx(unsigned int security_state)
+void smc_set_next_ctx(enum sec_state security_state)
 {
 	assert(security_state == NON_SECURE);
 	/* SP_MIN stores only non secure smc context. Nothing to do here */
@@ -67,7 +67,7 @@ void *smc_get_next_ctx(void)
  * for the calling CPU that was set as the context for the specified security
  * state. NULL is returned if no such structure has been specified.
  ******************************************************************************/
-void *cm_get_context(size_t security_state)
+void *cm_get_context(enum sec_state security_state)
 {
 	assert(security_state == NON_SECURE);
 	return sp_min_cpu_ctx_ptr[plat_my_core_pos()];
@@ -77,7 +77,7 @@ void *cm_get_context(size_t security_state)
  * This function sets the pointer to the current 'cpu_context' structure for the
  * specified security state for the calling CPU
  ******************************************************************************/
-void cm_set_context(void *context, uint32_t security_state)
+void cm_set_context(void *context, enum sec_state security_state)
 {
 	assert(security_state == NON_SECURE);
 	sp_min_cpu_ctx_ptr[plat_my_core_pos()] = context;
@@ -90,7 +90,7 @@ void cm_set_context(void *context, uint32_t security_state)
  * specified.
  ******************************************************************************/
 void *cm_get_context_by_index(unsigned int cpu_idx,
-				size_t security_state)
+			      enum sec_state security_state)
 {
 	assert(security_state == NON_SECURE);
 	return sp_min_cpu_ctx_ptr[cpu_idx];
@@ -101,7 +101,7 @@ void *cm_get_context_by_index(unsigned int cpu_idx,
  * specified security state for the CPU identified by CPU index.
  ******************************************************************************/
 void cm_set_context_by_index(unsigned int cpu_idx, void *context,
-				unsigned int security_state)
+			     enum sec_state security_state)
 {
 	assert(security_state == NON_SECURE);
 	sp_min_cpu_ctx_ptr[cpu_idx] = context;
