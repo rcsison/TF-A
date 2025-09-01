@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d511ae20_ec3a3c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-09-01T16:09:52Z",
+      "side": 1,
+      "message": "Reviewers, please note this depends on the following patch: https://review.trustedfirmware.org/c/shared/libEventLog/+/41794/9.",
+      "revId": "7a36d063859a8a1e436f8277876f361090d3aeba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
