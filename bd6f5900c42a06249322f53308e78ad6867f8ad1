@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd50c43_e0eae6db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-01T13:31:15Z",
+      "side": 1,
+      "message": "The above 2 paragraphs are this context. Strictly speaking, this link is irrelevant and could be done away with. The only reason I\u0027ve put it here is to illustrate that this is possible and more importantly we\u0027ve seen it. I feel that justifies the patch a little better.\n\nI can link the thread directly, although I thought that was overkill.",
+      "parentUuid": "ba2074a3_71377a37",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "bd6f5900c42a06249322f53308e78ad6867f8ad1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3395dca5_5ff3405e",
