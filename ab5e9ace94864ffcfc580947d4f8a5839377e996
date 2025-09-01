@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78fb2e7_294393c7",
+        "filename": "bl2/bl2.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-01T10:28:22Z",
+      "side": 1,
+      "message": "I’m thinking we could invoke a macro like this:\n\n```\nNEED_AUTH :\u003d $(if $(filter 1,$(TRUSTED_BOARD_BOOT)),1,)\nNEED_HASH :\u003d $(if $(filter 1,$(MEASURED_BOOT) $(DRTM_SUPPORT)),1,)\nCRYPTO_SUPPORT :\u003d $(call crypto_support,$(NEED_AUTH),$(NEED_HASH))\n```\n\nThen ``crypto_support`` would set ``CRYPTO_SUPPORT`` to the appropriate value. For BL31, we can simply pass ``NEED_AUTH \u003d 0`` so it ignores TBB.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 80
+      },
+      "revId": "ab5e9ace94864ffcfc580947d4f8a5839377e996",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
