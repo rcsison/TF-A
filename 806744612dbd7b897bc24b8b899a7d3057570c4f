@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd4a843_75b371b9",
+        "filename": "lib/cpus/aarch64/cortex_a510.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-01T09:03:25Z",
+      "side": 1,
+      "message": "do the sysreg_bit_xyz helpers not work here?",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 4
+      },
+      "revId": "806744612dbd7b897bc24b8b899a7d3057570c4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
