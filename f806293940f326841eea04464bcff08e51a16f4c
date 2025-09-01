@@ -213,6 +213,23 @@
       "parentUuid": "ec2226d0_ec9341aa",
       "revId": "f806293940f326841eea04464bcff08e51a16f4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22cc99ff_f1f0fd00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-09-01T18:58:24Z",
+      "side": 1,
+      "message": "This patch pending for very long time now, would you please resolve the comments and run CI ?",
+      "revId": "f806293940f326841eea04464bcff08e51a16f4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
