@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcaf1b5_2857225b",
+        "filename": "make_helpers/build_macros.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-01T12:16:14Z",
+      "side": 1,
+      "message": "Instead of introducing a new macro, could we extend the existing ``set_crypto_support`` macro with the following?\n\n```\nMBEDTLS_LIB ?\u003d $(BUILD_PLAT)/lib/libmbedtls.a\nCRYPTO_LIB :\u003d $(if $(filter-out 0,$(CRYPTO_SUPPORT)),$(MBEDTLS_LIB),)\n```\n\nWould that work?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "b7b117d6dd577ba78cf1160e9d3cb5af0699bac1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
