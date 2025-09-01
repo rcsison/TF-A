@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0baba586_b3352d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-01T15:26:40Z",
+      "side": 1,
+      "message": "So I think this is going into the wrong direction. As mentioned, security state is a two bit value, so blowing this up to 64-bit sounds insane, and size_t is definitely not the right type. I think the reason for those MISRA complains comes from:\n\n    #define SECURE      EP_SECURE\n    .....\n    #define EP_SECURE   UL(0x0)\n\nSo this makes SECURE an \"unsigned long\", for no good reason. So if we could just force SECURE to be an \"unsigned int\", we could avoid this 64-bit expansion.\n\nIf we want to do this properly, and actually adhere to the strict type checking that MISRA tells us off about here, it would go something like this:\n\n    enum sec_state {\n        SECURE  \u003d EP_SECURE,\n        NON_SECURE \u003d EP_NON_SECURE,\n        REALM \u003d EP_REALM\n    };\n    \n    static inline bool sec_state_is_valid(enum sec_state s)\n    {\n        switch (s) {\n        ....\n        \nThat puts a proper type on those security states, and we use that consistently everywhere. Being an enum has the added advantage of being checked even more strictly.\n\nI have a proper patch introducing this, let me know if you agree and I would post it.",
+      "revId": "cfa479a2eab22796d355490f6eb2ae9628a5b939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
