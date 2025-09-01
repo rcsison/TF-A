@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8043581a_931fcf67",
+        "filename": "drivers/auth/mbedtls/mbedtls_x509_parser.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-01T12:42:03Z",
+      "side": 1,
+      "message": "I’d like to understand the rationale for using this macro within the mbed TLS files. Could we instead conditionally compile these files based on the CRYPTO_SUPPORT macro?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "fe70b0d32ba353abe9f7f942ec4e19b21d254f2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
