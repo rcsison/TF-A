@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbaf3832_68d312dd",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-09-01T13:22:23Z",
+      "side": 1,
+      "message": "They\u0027re all different, but that\u0027s kind of the point - they shouldn\u0027t be. The only difference between how LLVM Clang and Arm Clang parse the target triplet is in the ABI, where Arm Clang aliases `eabi` to `elf`:\n\n```\nfor triple in \\\n    arm-arm-none-eabi \\\n    arm-none-eabi \\\n    armv8a-none-eabi \\\n    aarch64-arm-none-eabi \\\n    aarch64-elf\ndo\n    flags_common\u003d(\u0027-target\u0027 \"${triple}\" \u0027-Werror\u0027)\n    flags_normalised\u003d(\"${flags_common[@]}\" \u0027-print-target-triple\u0027)\n    flags_effective\u003d(\"${flags_common[@]}\" \u0027-print-effective-triple\u0027)\n\n    llvm_normalised\u003d$(clang \"${flags_normalised[@]}\" 2\u003e/dev/null) ||\n        llvm_normalised\u003d\u0027\u003cinvalid\u003e\u0027\n    llvm_effective\u003d$(clang \"${flags_effective[@]}\" 2\u003e/dev/null) ||\n        llvm_effective\u003d\u0027\u003cinvalid\u003e\u0027\n\n    arm_normalised\u003d$(armclang \"${flags_normalised[@]}\" 2\u003e/dev/null) ||\n        arm_normalised\u003d\u0027\u003cinvalid\u003e\u0027\n    arm_effective\u003d$(armclang \"${flags_effective[@]}\" 2\u003e/dev/null) ||\n        arm_effective\u003d\u0027\u003cinvalid\u003e\u0027\n    \n    echo \"${triple}:\"\n    echo\n    echo \"    LLVM (normalised): ${llvm_normalised}\"\n    echo \"    LLVM (effective) : ${llvm_effective}\"\n    echo\n    echo \"    Arm (normalised) : ${arm_normalised}\"\n    echo \"    Arm (effective)  : ${arm_effective}\"\n    echo\ndone\n\n# arm-arm-none-eabi:\n# \n#     LLVM (normalised): arm-arm-none-eabi\n#     LLVM (effective) : armv5e-arm-none-eabi\n# \n#     Arm (normalised) : arm-arm-none-eabi\n#     Arm (effective)  : armv4t-arm-none-eabi\n# \n# arm-none-eabi:\n# \n#     LLVM (normalised): arm-none-unknown-eabi\n#     LLVM (effective) : armv5e-none-unknown-eabi\n# \n#     Arm (normalised) : arm-none-unknown-eabi\n#     Arm (effective)  : armv4t-none-unknown-eabi\n# \n# armv8a-none-eabi:\n# \n#     LLVM (normalised): armv8a-none-unknown-eabi\n#     LLVM (effective) : armv8a-none-unknown-eabi\n# \n#     Arm (normalised) : armv8a-none-unknown-eabi\n#     Arm (effective)  : armv8a-none-unknown-eabi\n# \n# aarch64-arm-none-eabi:\n# \n#     LLVM (normalised): \u003cinvalid\u003e\n#     LLVM (effective) : \u003cinvalid\u003e\n# \n#     Arm (normalised) : aarch64-arm-none-eabi\n#     Arm (effective)  : aarch64-arm-none-eabi\n# \n# aarch64-elf:\n# \n#     LLVM (normalised): aarch64-unknown-unknown-elf\n#     LLVM (effective) : aarch64-unknown-unknown-elf\n# \n#     Arm (normalised) : aarch64-unknown-unknown-elf\n#     Arm (effective)  : aarch64-unknown-unknown-elf\n```\n\nThe `\u003carch\u003e` part of the triplet is simultaneously controlled/overridden by the `-march` and `-mcpu` flags, which we also specify elsewhere.",
+      "parentUuid": "2ea4ef70_bba328cc",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77430cfd_7d8f9e5a",
         "filename": "make_helpers/cflags.mk",
         "patchSetId": 17
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "The patch that introduced it (4466cf825) says it\u0027s because armds doesn\u0027t understand dwarf5. That was 3 years ago though and I think I\u0027ve seen support since.\n\nAlso I think the reasoning in https://review.trustedfirmware.org/c/TF-A/tf-a-tests/+/33145 - be nice with older toolchains.",
       "parentUuid": "77430cfd_7d8f9e5a",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "564d82c4_4c46c143",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-09-01T13:22:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3180b2b_43936764",
       "range": {
         "startLine": 23,
         "startChar": 0,
