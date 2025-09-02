@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37aa3cb8_da8f2a7d",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-02T09:20:35Z",
+      "side": 1,
+      "message": "This seems specific to the FVP Arm platform, so it may be better to keep that comment in the file where the flag is set to 1 by default. \nHere, simply update mention that this option defaults to 0.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 28,
+        "endLine": 1007,
+        "endChar": 0
+      },
+      "revId": "51f792884406f368be8208dcd9bd578a59b139f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
