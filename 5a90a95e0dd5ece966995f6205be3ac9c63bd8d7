@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda26e46_8537af75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-09-02T08:20:46Z",
+      "side": 1,
+      "message": "nit: missing SDEN? \n\nhttps://documentation-service.arm.com/static/68120d9bbcc5b641dc7489bf",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "5a90a95e0dd5ece966995f6205be3ac9c63bd8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
