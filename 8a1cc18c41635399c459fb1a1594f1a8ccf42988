@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee09ca9_6d2ded56",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06195861_fe9a70f0",
+      "range": {
+        "startLine": 1123,
+        "startChar": 3,
+        "endLine": 1123,
+        "endChar": 21
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74714b7_f2ba7351",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53d5e0f2_da2d10a2",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "tried this patch and the build and boot on FVP seems to be okay",
+      "parentUuid": "b74714b7_f2ba7351",
+      "range": {
+        "startLine": 1127,
+        "startChar": 1,
+        "endLine": 1128,
+        "endChar": 27
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c873e25_cacfc02e",
         "filename": "Makefile",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2025-08-07T10:07:17Z",
       "side": 1,
       "message": "needs a defaults.mk entry",
+      "range": {
+        "startLine": 1333,
+        "startChar": 8,
+        "endLine": 1333,
+        "endChar": 26
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fcf8c5_be80eb2f",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c873e25_cacfc02e",
       "range": {
         "startLine": 1333,
         "startChar": 8,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28f5fbb2_9191b452",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "EDK2 and TFA uses this name for enabling Capability related changes, so I think \"*CAP*\" should be there in the name ?",
+      "parentUuid": "12b41d5e_e3e04462",
+      "range": {
+        "startLine": 1565,
+        "startChar": 8,
+        "endLine": 1565,
+        "endChar": 26
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53f08e64_e1cd1b9d",
         "filename": "docs/getting_started/build-options.rst",
         "patchSetId": 1
@@ -106,6 +202,30 @@
       "writtenOn": "2025-08-07T10:07:17Z",
       "side": 1,
       "message": "might want to say this is experimental\n\nAlso should mention that enabling this won\u0027t work on a regular AARCH64 system (i.e. not ported to the `ENABLE_FEAT` mechanism.)",
+      "range": {
+        "startLine": 615,
+        "startChar": 54,
+        "endLine": 615,
+        "endChar": 55
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65ceb05_e2a6d2b7",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f08e64_e1cd1b9d",
       "range": {
         "startLine": 615,
         "startChar": 54,
@@ -192,6 +312,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1082f1c_020eda97",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be31e80_951121a8",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 6
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccc27fb6_9ffe2263",
@@ -205,6 +349,30 @@
       "writtenOn": "2025-08-07T10:07:17Z",
       "side": 1,
       "message": "should be in el3_arch_init_common",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 270,
+        "endChar": 1
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775f4bea_f4025a51",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccc27fb6_9ffe2263",
       "range": {
         "startLine": 260,
         "startChar": 1,
@@ -238,6 +406,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1d6819_48aa5a46",
+        "filename": "include/arch/aarch64/el3_common_macros.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dde0003_6759648e",
+      "range": {
+        "startLine": 271,
+        "startChar": 1,
+        "endLine": 277,
+        "endChar": 4
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ef7d178_4e157769",
@@ -251,6 +443,30 @@
       "writtenOn": "2025-08-07T10:07:17Z",
       "side": 1,
       "message": "could you make a macro like\n\n```\n.macro msr_cap_reg _sysreg:req, _gp_reg:req\n#if ENABLE_MORELLO_CAP\n        cvtp\tc\\_gp_reg, x\\_gp_reg\n\tmsr\tc\\+sysreg, c\\_gp_reg\n#else\n        msr\t\\+sysreg, x\\_gp_reg\n#endif\n.endm\n```\n\nand then use that for elr_el3. vbrar_el3, and any other registers that have these simple switchovers?",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 6
+      },
+      "revId": "8a1cc18c41635399c459fb1a1594f1a8ccf42988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6820f945_42bb9f6e",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:42:13Z",
+      "side": 1,
+      "message": "so the name msr_cap_reg wouldn\u0027t confuse people who have nothing to do with the morello and cap ? (since it has \"cap\" in the name)",
+      "parentUuid": "8ef7d178_4e157769",
       "range": {
         "startLine": 645,
         "startChar": 0,
