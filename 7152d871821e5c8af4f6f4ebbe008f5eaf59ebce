@@ -94,6 +94,30 @@
       },
       "revId": "7152d871821e5c8af4f6f4ebbe008f5eaf59ebce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbf561c_bade91f2",
+        "filename": "lib/xlat_tables_v2/xlat_tables_utils.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-02T12:49:19Z",
+      "side": 1,
+      "message": "Hi Boyan, both the callers call this function with `ctx-\u003ebase_table` as the second parameter, where `ctx` is a `struct xlat_ctx` (include/lib/xlat_tables/xlat_tables_v2_helpers.h), and base_table is an `uint64_t *`. So for me the patch is OK.",
+      "parentUuid": "86fbe997_5588cf3b",
+      "range": {
+        "startLine": 282,
+        "startChar": 11,
+        "endLine": 282,
+        "endChar": 17
+      },
+      "revId": "7152d871821e5c8af4f6f4ebbe008f5eaf59ebce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
