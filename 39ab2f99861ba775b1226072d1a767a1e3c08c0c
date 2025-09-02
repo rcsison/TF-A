@@ -70,6 +70,30 @@
       },
       "revId": "39ab2f99861ba775b1226072d1a767a1e3c08c0c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a354da1_180097d1",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-02T16:18:07Z",
+      "side": 1,
+      "message": "Ah, okay! In that case, if the update fails, we can trigger a platform call to take the appropriate action. So this flag would still be helpful, right?",
+      "parentUuid": "f5cde231_ce4981eb",
+      "range": {
+        "startLine": 115,
+        "startChar": 25,
+        "endLine": 115,
+        "endChar": 45
+      },
+      "revId": "39ab2f99861ba775b1226072d1a767a1e3c08c0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
