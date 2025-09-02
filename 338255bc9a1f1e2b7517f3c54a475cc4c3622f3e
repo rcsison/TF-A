@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca12c99_8f44025f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-02T09:31:01Z",
+      "side": 1,
+      "message": "This change is not about just a document change. It will require an agreement between TF-A maintainers, and then tooling update (+ other documents update I guess).  It has been discussed in some places: e.g. https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40523/comments/d1725d38_b886d033 or https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/42418/comments/9d62096c_0cb863ea. Adding some maintainers to the discussion.",
+      "revId": "338255bc9a1f1e2b7517f3c54a475cc4c3622f3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
