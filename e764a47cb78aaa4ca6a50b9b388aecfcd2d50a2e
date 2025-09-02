@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b0aa2d_cdb9dccb",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-02T15:09:19Z",
+      "side": 1,
+      "message": "This is also not needed. Instead add a verbose comment in this file [1], mentioning the rational behind enabling this support. Also, I think ideally we should enable this support when PSA_FWU_SUPPORT is available right?\n\n[1]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40034/20/plat/arm/board/fvp/platform.mk#598",
+      "range": {
+        "startLine": 1004,
+        "startChar": 28,
+        "endLine": 1005,
+        "endChar": 13
+      },
+      "revId": "e764a47cb78aaa4ca6a50b9b388aecfcd2d50a2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
