@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "870f981a_bfde5658",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-02T10:29:33Z",
+      "side": 1,
+      "message": "I wonder if not defining DYNAMIC_WORKAROUND_CVE_2018_3639 as a boolean variable was actually an oversight? Is there any reason it\u0027s not set to a default in lib/cpus/cpu-ops.mk, like for instance the closely related WORKAROUND_CVE_2018_3639?\nAfter all we set it to 1 in plat/arm/board/fvp/platform.mk, for instance.",
+      "parentUuid": "b33049dd_8f805a0d",
+      "range": {
+        "startLine": 1145,
+        "startChar": 0,
+        "endLine": 1145,
+        "endChar": 2
+      },
+      "revId": "0de65fdb27d2fbff1739c5c59534822c294d9af7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29794b73_39becc70",
         "filename": "lib/cpus/cpu-ops.mk",
         "patchSetId": 1
