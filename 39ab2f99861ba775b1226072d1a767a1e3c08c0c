@@ -46,6 +46,30 @@
       },
       "revId": "39ab2f99861ba775b1226072d1a767a1e3c08c0c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cde231_ce4981eb",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-09-02T16:04:45Z",
+      "side": 1,
+      "message": "\u003e the thought process is that if the RMM entry for an update fails, we should be able to fall back to the original firmware using this flag\n\nPlease be careful. This assumption is platform specific. For platforms that over-write the RMM image there is nothing to go back to. On our platform, we treat an activation failure as a fatal error and reboot the system.",
+      "parentUuid": "0f868f37_e4afe86d",
+      "range": {
+        "startLine": 115,
+        "startChar": 25,
+        "endLine": 115,
+        "endChar": 45
+      },
+      "revId": "39ab2f99861ba775b1226072d1a767a1e3c08c0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
