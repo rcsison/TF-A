@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6530393c_3d967cd1",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-09-02T12:21:38Z",
+      "side": 1,
+      "message": "For out of band activation, we need a platform hook to allow interaction with HES. The HES will take care of the PRIME.\n\nOr do you propose that such platform write a new file and remove this file from the makefile? Then we can just create another rmm_activator struct.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 4
+      },
+      "revId": "c3de22bf7c7ec4b2c603782893e10a6f64a45e4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
