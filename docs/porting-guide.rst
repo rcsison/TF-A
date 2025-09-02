@@ -1590,6 +1590,39 @@ This is required for MTD devices like NAND.
 The argument is the ID of the image for which we are looking for an alternative
 place. It returns 0 in case of success and a negative errno value otherwise.
 
+Function : plat_setup_log_gpt_corrupted [optional]
+..................................................
+
+::
+
+    Argument : const struct plat_log_gpt_corrupted *
+    Return   : void
+
+This optional function is called to register platform log GPT corrupted functions,
+given as argument.
+
+Function : plat_setup_log_gpt_corrupted.plat_set_gpt_corruption [optional]
+..........................................................................
+
+::
+
+    Argument : uintptr_t primary_gpt_corrupted
+    Return   : void
+
+This optional function will log if the primary GPT is corrupted, by setting
+the value of the address passed by primary_gpt_corrupted to a non-zero value.
+
+Function : plat_setup_log_gpt_corrupted.plat_log_gpt_corruption [optional]
+..........................................................................
+
+::
+
+    Argument : uintptr_t log_address, uint8_t primary_gpt_corrupted
+    Return   : void
+
+This optional function will log if the primary GPT is corrupted, by writting
+the value of primary_gpt_corrupted to the address passed by log_address.
+
 Modifications specific to a Boot Loader stage
 ---------------------------------------------
 
