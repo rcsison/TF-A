@@ -1088,6 +1088,17 @@ Function : plat_get_drtm_error()
 This function reads a 64 bit error code from the non-volatile storage
 into the received address, and returns 0 on success and -1 on failure.
 
+Function : plat_get_external_debug_state()
+..........................................
+
+::
+
+    Argument : void
+    Return   : uint8_t
+
+This function is called to get the external debug state of the platform,
+for DRTM to take Measurement.
+
 Common mandatory function modifications
 ---------------------------------------
 
