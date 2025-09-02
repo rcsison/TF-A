@@ -22,6 +22,30 @@
       },
       "revId": "e764a47cb78aaa4ca6a50b9b388aecfcd2d50a2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbc7316_3d144def",
+        "filename": "docs/getting_started/build-options.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-02T15:11:35Z",
+      "side": 1,
+      "message": "The comment is in the platform.mk file. Please take a look. I will delete this one",
+      "parentUuid": "c6b0aa2d_cdb9dccb",
+      "range": {
+        "startLine": 1004,
+        "startChar": 28,
+        "endLine": 1005,
+        "endChar": 13
+      },
+      "revId": "e764a47cb78aaa4ca6a50b9b388aecfcd2d50a2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
