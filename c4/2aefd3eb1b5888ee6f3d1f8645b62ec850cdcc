@@ -1,0 +1,10 @@
+Maintainer-Review+1: Mark Dykes <mark.dykes@arm.com>
+Allow-CI+2: Arvind Ram Prakash <arvind.ramprakash@arm.com>
+Code-Owner-Review+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Verified+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Submitted-by: Govindraj Raja <govindraj.raja@arm.com>
+Submitted-at: Tue, 02 Sep 2025 18:27:28 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41952
+Comments-Total: 37
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
