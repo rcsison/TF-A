@@ -94,6 +94,53 @@
       },
       "revId": "39ab2f99861ba775b1226072d1a767a1e3c08c0c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179eec07_a9d42f0d",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-09-02T16:42:37Z",
+      "side": 1,
+      "message": "Is it possible to add the platform callback in the LFA service instead? So, it becomes generic and can be used for all images, not just RMM.\n\nIf yes, we wont need this flag.",
+      "parentUuid": "4a354da1_180097d1",
+      "range": {
+        "startLine": 115,
+        "startChar": 25,
+        "endLine": 115,
+        "endChar": 45
+      },
+      "revId": "39ab2f99861ba775b1226072d1a767a1e3c08c0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db92995_f55c642b",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-09-02T16:42:37Z",
+      "side": 1,
+      "message": "I dont see the need for this flag if it is only used for a print message. We can make this print generic and then add explicit prints in the caller functions to indicate that RMM image activation completed/failed.",
+      "range": {
+        "startLine": 217,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 62
+      },
+      "revId": "39ab2f99861ba775b1226072d1a767a1e3c08c0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
