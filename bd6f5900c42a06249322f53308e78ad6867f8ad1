@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e798d3d6_e7a597eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-02T12:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec3eef4_e2615f32",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "bd6f5900c42a06249322f53308e78ad6867f8ad1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f9d4223_25f1715a",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f495bd23_94778de2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-02T12:09:55Z",
+      "side": 1,
+      "message": "I was trying to explain the (incorrect) assumptions prior to this patch. I rephrased a few minutes ago, please have another look.",
+      "parentUuid": "4f9d4223_25f1715a",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "bd6f5900c42a06249322f53308e78ad6867f8ad1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6576994d_0212ce26",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2025-09-02T11:28:26Z",
       "side": 1,
       "message": "I gather the cpu data region is treated as non-cacheable while MMU on and data cache off. Before the cache operation, the PE observes the contents of physical memory not hitting (or bypassing) the cache. The effect of the former clean+inv operation is to transfer the cache contents (which can be garbage as you say) to memory and hence the reason the PE then now observes garbage after the cache operation. Using a sole invalidation (and not clean+invalidate) operation ensures the PE still observes the physical memory and not the contents of the cache, and also that a cache fill happens when turning the cache on later through the psci warm boot routine. All in all I believe this is a real bug deserving the present fix and this change is more than \u0027abundance of caution\u0027 ;)",
+      "range": {
+        "startLine": 13,
+        "startChar": 46,
+        "endLine": 14,
+        "endChar": 69
+      },
+      "revId": "bd6f5900c42a06249322f53308e78ad6867f8ad1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eefbfde_7afa4ac0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-02T12:09:55Z",
+      "side": 1,
+      "message": "yeah pretty much. I\u0027ve change the caution part.",
+      "parentUuid": "6576994d_0212ce26",
       "range": {
         "startLine": 13,
         "startChar": 46,
@@ -171,6 +243,30 @@
       "writtenOn": "2025-09-02T11:28:26Z",
       "side": 1,
       "message": "to be pedantic, at this stage instruction cache is on, data cache is off",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "bd6f5900c42a06249322f53308e78ad6867f8ad1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a971b0f0_1ec466a9",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-02T12:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566704c0_5b833647",
       "range": {
         "startLine": 43,
         "startChar": 13,
