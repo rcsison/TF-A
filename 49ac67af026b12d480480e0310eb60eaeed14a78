@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff1d325_98551d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-02T15:05:30Z",
+      "side": 1,
+      "message": "oh I forgot initially, but please add feature functions in include/arch/aarch64/arch_features.h following the pattern for others. Then use them in C code instead of bare #if please. And you could add assembly equivalents (is_feat_ras_present_asm is an example) which can make the morello code dynamic.",
+      "revId": "49ac67af026b12d480480e0310eb60eaeed14a78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
