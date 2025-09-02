@@ -210,6 +210,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b563ba73_47bc6624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-02T17:06:46Z",
+      "side": 1,
+      "message": "I think integrating custom script is going to take longer to sort out due to Makefile dependencies in TF-A.\n\nFor now, can we maintain a separate per-cpu array in RMMD for this cookie ? The asm offsets can be followed up as a enhancement.",
+      "parentUuid": "11987520_4a9eec6e",
+      "revId": "164bbb247f97d9dc10925924939bb01bc3e4c35c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "669cecf0_7bcb505e",
         "filename": "include/lib/el3_runtime/cpu_data.h",
         "patchSetId": 7
