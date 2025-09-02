@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d756ea_a9ad2a52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-09-02T17:12:50Z",
+      "side": 1,
+      "message": "I am wondering where is it enforced in the fix? My understanding is that the fix is ensuring each word (starting with 0x) has an even number of characters. So if one of the strings is `0xf`, the new helper converts it to `0x0f`. Please let me know if I am mistaken.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "7362ef87e67fd671b3c1bf4e6f3b46287b3f7a07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
