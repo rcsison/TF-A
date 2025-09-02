@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b33049dd_8f805a0d",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-09-02T09:33:51Z",
+      "side": 1,
+      "message": "There is a helper in `utilities.mk` to deal with this more robustly:\n\n```\nifneq ($(call bool,$(DYNAMIC_WORKAROUND_CVE_2018_3639)),)\n```",
+      "range": {
+        "startLine": 1145,
+        "startChar": 0,
+        "endLine": 1145,
+        "endChar": 2
+      },
+      "revId": "0de65fdb27d2fbff1739c5c59534822c294d9af7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29794b73_39becc70",
         "filename": "lib/cpus/cpu-ops.mk",
         "patchSetId": 1
