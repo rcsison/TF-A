@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "007804d6_6b1a19d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-02T08:08:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76fb3107_190327bf",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "5ec5f8f81212367010295f3b5e85e2084fcd164c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "845a8f99_63be3377",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-30T12:22:35Z",
       "side": 1,
       "message": "Hi @Marex, sorry for late reply.\n\nI\u0027ve a minor comment about the commit message.\n\nCould you also click the Done button under the comments for which you\u0027ve done the correction? That eases the review.\n\nUsually, when pushing a new platform, some updates are required in the tf-a-ci-scripts repo to have it compiled, or checked with coverity: https://trustedfirmware-a.readthedocs.io/en/latest/process/contributing.html#add-ci-configurations\nAn example can be found there:\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/35420\n\nThis patch and the one in tf-a-ci-scripts should also have the same topic, to be used together in CI job. This can be done in the gerrit website, or when pushing the patches with `%topic\u003d\u003ctopic\u003e`",
+      "revId": "5ec5f8f81212367010295f3b5e85e2084fcd164c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45d2391_858f760b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-02T08:08:44Z",
+      "side": 1,
+      "message": "CI patch is there:\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/41460",
+      "parentUuid": "845a8f99_63be3377",
       "revId": "5ec5f8f81212367010295f3b5e85e2084fcd164c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
