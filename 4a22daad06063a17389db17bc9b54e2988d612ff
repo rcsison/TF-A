@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3dec02_78e25dbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-02T09:52:09Z",
+      "side": 1,
+      "message": "`assign` to meet conventional commits spec (see https://trustedfirmware-a.readthedocs.io/en/latest/process/commit-style.html for more explanation). See the error reported by tf-a-commitlint checker: https://ci.trustedfirmware.org/job/tf-a-commitlint/803/console",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "4a22daad06063a17389db17bc9b54e2988d612ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
