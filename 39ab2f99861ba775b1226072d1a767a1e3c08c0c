@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10614984_9e10da39",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-09-02T12:13:20Z",
+      "side": 1,
+      "message": "Why unused? Can you please describe how this flag will get used?",
+      "range": {
+        "startLine": 115,
+        "startChar": 25,
+        "endLine": 115,
+        "endChar": 45
+      },
+      "revId": "39ab2f99861ba775b1226072d1a767a1e3c08c0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
