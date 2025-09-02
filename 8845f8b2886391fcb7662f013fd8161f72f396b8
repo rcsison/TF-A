@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd0c518_26204c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-02T12:35:32Z",
+      "side": 1,
+      "message": "The build of docs and platforms was OK on previous CI run. The issue looks network related. Overriding the V+1 vote.",
+      "revId": "8845f8b2886391fcb7662f013fd8161f72f396b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
