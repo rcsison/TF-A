@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be794d4_af5bbf8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000803
+      },
+      "writtenOn": "2025-09-02T21:07:01Z",
+      "side": 1,
+      "message": "Could you clarify how significant this change is? From my perspective, the main improvement in moving cm_manage_extensions_el3 away from warmboot_entrypoint seems to apply when ENABLE_RME is enabled.",
+      "revId": "fd7aa1500569e919426e3155e3585968c26c6243",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
