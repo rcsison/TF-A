@@ -118,6 +118,30 @@
       },
       "revId": "7152d871821e5c8af4f6f4ebbe008f5eaf59ebce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b70b33_f3d683a5",
+        "filename": "lib/xlat_tables_v2/xlat_tables_utils.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-02T12:53:55Z",
+      "side": 1,
+      "message": "oh right, I must have been looking at the wrong member, apologies.",
+      "parentUuid": "6cbf561c_bade91f2",
+      "range": {
+        "startLine": 282,
+        "startChar": 11,
+        "endLine": 282,
+        "endChar": 17
+      },
+      "revId": "7152d871821e5c8af4f6f4ebbe008f5eaf59ebce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
