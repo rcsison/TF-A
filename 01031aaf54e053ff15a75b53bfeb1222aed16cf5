@@ -191,6 +191,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97f68b6_716b9798",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01e7242_0b28b65a",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 74
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93f13bf0_f2a0516d",
@@ -204,6 +228,30 @@
       "writtenOn": "2025-08-07T10:07:26Z",
       "side": 1,
       "message": "please no assembly. Please add appropriate helpers in include/arch/aarch64/arch_helpers.h and do directly from C.",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 6
+      },
+      "revId": "01031aaf54e053ff15a75b53bfeb1222aed16cf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6bb3e1_c70d63cc",
+        "filename": "lib/el3_runtime/aarch64/context.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1001713
+      },
+      "writtenOn": "2025-09-02T14:44:11Z",
+      "side": 1,
+      "message": "I tried to move this to C code, defined helpers and called it from C file (defined the helper function with capability pointers and using capability registers) but I couldn\u0027t make it work, started facing issues with clang. On the other hand I don\u0027t see this copy (of ddc) for safe keeping being used anywhere else. To move forward I\u0027ll just get rid of this at the moment.",
+      "parentUuid": "93f13bf0_f2a0516d",
       "range": {
         "startLine": 677,
         "startChar": 0,
