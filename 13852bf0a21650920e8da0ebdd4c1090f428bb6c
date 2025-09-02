@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c755f73d_308e842f",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-02T08:32:55Z",
+      "side": 1,
+      "message": "right I see, I never knew that. This is extremely out of scope for this patch but I\u0027ll post another one on top. Here it is: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/42394",
+      "parentUuid": "bbaf3832_68d312dd",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "13852bf0a21650920e8da0ebdd4c1090f428bb6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77430cfd_7d8f9e5a",
