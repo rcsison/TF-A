@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b79e564_eeed8111",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-09-02T11:18:40Z",
+      "side": 1,
+      "message": "Entirely probable - we are quite flimsy with variable definition style",
+      "parentUuid": "870f981a_bfde5658",
+      "range": {
+        "startLine": 1145,
+        "startChar": 0,
+        "endLine": 1145,
+        "endChar": 2
+      },
+      "revId": "0de65fdb27d2fbff1739c5c59534822c294d9af7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29794b73_39becc70",
         "filename": "lib/cpus/cpu-ops.mk",
         "patchSetId": 1
