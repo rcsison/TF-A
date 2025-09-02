@@ -34,6 +34,24 @@
       "parentUuid": "1130960a_d576ea83",
       "revId": "8acd3c5af7e18a78473dd8a67ddda49fd514809b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074309b4_4df5e089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-09-02T15:46:13Z",
+      "side": 1,
+      "message": "Are we abandoning this patch?",
+      "parentUuid": "63e9838a_601ba42a",
+      "revId": "8acd3c5af7e18a78473dd8a67ddda49fd514809b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
