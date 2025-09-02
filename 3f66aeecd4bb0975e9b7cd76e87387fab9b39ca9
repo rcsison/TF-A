@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e31ec39_5d05e0b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-02T08:11:04Z",
+      "side": 1,
+      "message": "For the record, I copy/paste here the mail I sent:\n\n\u003e https://ci.trustedfirmware.org/job/tf-a-gerrit-tforg-l2/287/ : OpenCI: build failed\"\nCan someone please clarify to me, what is the current failure about and what to do to fix it ?\n\nHi Marek,\n\nThere are 3 things that make CI fail.\n\nFor the \"Run build tests\", this is because new platforms (imx94 \u0026 imx95) were added to TF-A CI, and TF-A and tf-a-ci-scripts are not aligned.\nA simple rebase of your patch will correct the issue.\n\nFor the \"Build and static checks\", one is quite simple.\nThe order of header files include in TF-A is specified there:\nhttps://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#include-statement-ordering\nA copy/paste of what is proposed in the log (https://ci.trustedfirmware.org/job/tf-a-static-checks/1231/) will correct the problem.\n\nFor the last issue (\"Newly added files detection check for Coverity Scan analysis on patch(es)\"), I\u0027ve seen that you had pushed this patch:\nhttps://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/41460\nBut the script does not properly check this, a maintainer needs to override the Verified+1 vote.\n\n\nCould you correct the order of includes, and rebase your patch?\nI\u0027ll run a new CI build with your tf-a-ci-script patch, and merge the patches.\n\n\nBest regards,\nYann",
+      "revId": "3f66aeecd4bb0975e9b7cd76e87387fab9b39ca9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
