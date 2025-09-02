@@ -1,0 +1,9 @@
+Allow-CI+1: Boyan Karatotev <boyan.karatotev@arm.com>
+Verified+1: ci-bot
+Maintainer-Review+1: Yann Gautier <yann.gautier@st.com>
+Code-Owner-Review+1: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Submitted-by: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Submitted-at: Tue, 02 Sep 2025 13:43:57 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/41941
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
