@@ -104,6 +104,30 @@
       },
       "revId": "63c8db706e0ecec0481d19e58e43a9b188f943a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f88185_f49cbb70",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-03T14:08:06Z",
+      "side": 1,
+      "message": "hmm, I am not sure that is the problem here. Caches are not really off but rather \"caching\" is disabled during warm. They are reset out of warm boot. So unless there is a dirty line in the cache system, the local cache will not be corrupt.",
+      "parentUuid": "43e35b28_63d1395e",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "63c8db706e0ecec0481d19e58e43a9b188f943a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
