@@ -22,6 +22,30 @@
       },
       "revId": "f8e3d799b44bdfb8900cefc4f39bdfaa2993cd7b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9596eff_c53f8942",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 27
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-03T14:50:39Z",
+      "side": 1,
+      "message": "Yes, I didn\u0027t guard it with TRANSFER_LIST\u003d0, which cause the handoff failure. Let me launch CI again",
+      "parentUuid": "fd54352f_012b3878",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 87
+      },
+      "revId": "f8e3d799b44bdfb8900cefc4f39bdfaa2993cd7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
