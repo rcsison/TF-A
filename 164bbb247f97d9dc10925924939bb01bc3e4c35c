@@ -282,6 +282,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a22cf2_ab4d2734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-03T14:59:46Z",
+      "side": 1,
+      "message": "Having reviewed the other implementation, I am fairly confident that per-cpu framework is broken in TF-A. Needs a proper fix. Meanwhile, I can push a temporary solution to get this patch through.",
+      "parentUuid": "edc76cf0_be201fae",
+      "revId": "164bbb247f97d9dc10925924939bb01bc3e4c35c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca51ec13_d1e39072",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-03T14:59:46Z",
+      "side": 1,
+      "message": "Ha",
+      "revId": "164bbb247f97d9dc10925924939bb01bc3e4c35c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "669cecf0_7bcb505e",
         "filename": "include/lib/el3_runtime/cpu_data.h",
         "patchSetId": 7
