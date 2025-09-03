@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64757205_5d53dd2a",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 20
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1000206
+      },
+      "writtenOn": "2025-09-03T12:07:15Z",
+      "side": 1,
+      "message": "I\u0027m having a bit of trouble wrapping my brain around this part... is the `--fix` format supported by gcc/clang/armclang (I think no)? Is the `-mno-fix` format supported by ld.bfd/ld.lld/armlink (I\u0027m almost certain no)?\n\nPerhaps we could use `cc_option` and `ld_option` to handle these?\n\n```\nifneq (${ERRATA_A53_843419},0)\ncflags-aarch64\t\t+\u003d $(call cc_option,-mfix-cortex-a53-843419)\nTF_LDFLAGS_aarch64\t+\u003d $(call ld_option,--fix-cortex-a53-843419)\nelse\n# GCC automatically adds fix-cortex-a53-843419 flag when used to link\n# which breaks some builds, so disable if errata fix is not explicitly enabled\ncflags-aarch64\t\t+\u003d $(call cc_option,-mno-fix-cortex-a53-843419)\nTF_LDFLAGS_aarch64\t+\u003d $(call ld_option,--no-fix-cortex-a53-843419)\nendif\n```",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1167,
+        "endChar": 5
+      },
+      "revId": "dfe24bba6494d6ae17f4fe1158e2bcaee3d36e62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
