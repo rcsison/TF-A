@@ -34,6 +34,24 @@
       "parentUuid": "26a74e59_8ba165b4",
       "revId": "271077c0bbef4e6e4e8cdf6ea43410889ca43eeb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4c69c9_8601c490",
+        "filename": "lib/cpus/aarch64/cortex_a510.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-03T06:33:44Z",
+      "side": 1,
+      "message": "yeah that is a bit obfuscated. Could something like this work:\n```\nsysreg_bit_clear CORTEX_A510_CPUPWRCTLR_EL1, \\\nCORTEX_A510_CPUPWRCTLR_EL1_BIT_1 | CORTEX_A510_CPUPWRCTLR_EL1_BIT_2 | CORTEX_A510_CPUPWRCTLR_EL1_BIT_3\n```\n?\nSeems like best of both worlds to me",
+      "parentUuid": "9e1c2530_7d3164d8",
+      "revId": "271077c0bbef4e6e4e8cdf6ea43410889ca43eeb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
