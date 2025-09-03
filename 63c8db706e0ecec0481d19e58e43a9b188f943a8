@@ -200,6 +200,30 @@
       },
       "revId": "63c8db706e0ecec0481d19e58e43a9b188f943a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21dec248_21a39707",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-03T15:02:53Z",
+      "side": 1,
+      "message": "I am fairly confident by the above problem that TF-A per-cpu framework is broken. Will need a review and proper fix.",
+      "parentUuid": "7809a19d_e4038a82",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "63c8db706e0ecec0481d19e58e43a9b188f943a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
