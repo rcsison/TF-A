@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39045438_b17caea0",
+        "filename": "drivers/scmi-msg/clock.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-03T10:28:53Z",
+      "side": 1,
+      "message": "Here should we add the BIT for supporting the extended fields in set and get cfg of clock",
+      "revId": "de43063490a84a1877a038ab322f718ae5cb2ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226f8ebc_5a49f55f",
+        "filename": "drivers/scmi-msg/clock.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-03T10:28:53Z",
+      "side": 1,
+      "message": "should we use `sizeof(uint32_t)` as the possible parent array is of `uint32_t\u0027",
+      "revId": "de43063490a84a1877a038ab322f718ae5cb2ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1a81e3_c5e091e7",
+        "filename": "drivers/scmi-msg/clock.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-03T10:28:53Z",
+      "side": 1,
+      "message": "Protocol supports upto 255 clock parents, should we add check to see the ret_nb is less than 255\nsame for the rem_nb as well",
+      "revId": "de43063490a84a1877a038ab322f718ae5cb2ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522cd561_17724479",
+        "filename": "drivers/scmi-msg/clock.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-03T10:28:53Z",
+      "side": 1,
+      "message": "we are using the same plat_scmi_clock_get_possible_parents to get the number of clock_parents and its ID. But here since you are passing ret_nb to the plat specific driver, its going to update the variable with the clock max number of parents, with can be greater than the number of parents that can be supported with the PARENTS_ARRAY_SIZE_MAX. So we need to refactor this section to accommodate this",
+      "revId": "de43063490a84a1877a038ab322f718ae5cb2ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7501a35_883afad7",
+        "filename": "drivers/scmi-msg/clock.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-03T10:28:53Z",
+      "side": 1,
+      "message": "Should we check the parent_id similar to the clock id before calling the plat layer?",
+      "revId": "de43063490a84a1877a038ab322f718ae5cb2ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecaee0f_62666afb",
+        "filename": "drivers/scmi-msg/clock.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-03T10:28:53Z",
+      "side": 1,
+      "message": "Should we have a macro to enable this extended fields \nSCMI_CLOCK_EXTENDED_CONFIG_SUPPORT_POS 27?",
+      "revId": "de43063490a84a1877a038ab322f718ae5cb2ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075dc034_e4b54ab2",
+        "filename": "drivers/scmi-msg/clock.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-03T10:28:53Z",
+      "side": 1,
+      "message": "Since this bit is enabling all clock parent identifier, should we rename it something like `SCMI_CLOCK_PARENT_IDENTIFIER_ENABLE_POS` or `SCMI_CLOCK_PARENT_IDENTIFIER_SUPPORT_POS`",
+      "revId": "de43063490a84a1877a038ab322f718ae5cb2ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a4f6a5_3d0aea5c",
+        "filename": "include/drivers/scmi-msg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-03T10:28:53Z",
+      "side": 1,
+      "message": "extended config is a u32 value, treating it as int32_t is wrong",
+      "revId": "de43063490a84a1877a038ab322f718ae5cb2ed7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
