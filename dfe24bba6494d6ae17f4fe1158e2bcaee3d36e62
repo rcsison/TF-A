@@ -22,6 +22,30 @@
       },
       "revId": "dfe24bba6494d6ae17f4fe1158e2bcaee3d36e62",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7a5c47_b260d459",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 20
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-03T14:33:18Z",
+      "side": 1,
+      "message": "frankly, I don\u0027t know, and this is how I found it. Both must have been working for some time otherwise someone would have pointed out a failure. I\u0027m hoping to improve the situation with this patch, although I couldn\u0027t find much documentation on what these flags do on the compiler-linker boundary and even less on the --fix variants (man ld doesn\u0027t show them).\n\nI would prefer to keep the cflags unchecked. Those are correct and have been working. Making them checked opens the door for lazy evaluation to screw make performance.\n\nI can apply the ld one as that one looks incorrect.",
+      "parentUuid": "64757205_5d53dd2a",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1167,
+        "endChar": 5
+      },
+      "revId": "dfe24bba6494d6ae17f4fe1158e2bcaee3d36e62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
