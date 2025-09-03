@@ -671,8 +671,8 @@ a failure. The errors are ordered by condition check.
    ``E_RMM_OK``,No errors detected
 
 
-RMM_MECID_KEY_UPDATE command
-============================
+RMM_MEC_REFRESH command
+=======================
 
 This command updates the tweak for the encryption key/programs a new encryption key
 associated with a given MECID. After the execution of this command, all memory
@@ -687,17 +687,18 @@ FID
 Input values
 ------------
 
-.. csv-table:: Input values for RMM_MECID_KEY_UPDATE
+.. csv-table:: Input values for RMM_MEC_REFRESH
    :header: "Name", "Register", "Field", "Type", "Description"
    :widths: 1 1 1 1 5
 
    fid,x0,[63:0],UInt64,Command FID
-   mecid,x1,[15:0],UInt64,"mecid is a 16-bit value between 0 and 65,535 that identifies the MECID for which the encryption key is to be updated. Value has to be a valid MECID as per field MECIDWidthm1 read from MECIDR_EL2. Bits [63:16] must be 0."
+   mecid,x1,[47:32],UInt64,"mecid is a 16-bit value between 0 and 65,535 that identifies the MECID for which the encryption key is to be updated. Value has to be a valid MECID as per field MECIDWidthm1 read from MECIDR_EL2. Bits [63:16] must be 0."
+   reason,x1,[0],UInt64, "reason is a single bit field used to indicate the reason for the MEC refresh. Values are: 0 (Realm creation), 1 (Realm destruction)."
 
 Output values
 -------------
 
-.. csv-table:: Output values for RMM_MECID_KEY_UPDATE
+.. csv-table:: Output values for RMM_MEC_REFRESH
    :header: "Name", "Register", "Field", "Type", "Description"
    :widths: 1 1 1 1 5
 
@@ -710,11 +711,12 @@ Failure conditions
 The table below shows all the possible error codes returned in ``Result`` upon
 a failure. The errors are ordered by condition check.
 
-.. csv-table:: Failure conditions for RMM_MECID_KEY_UPDATE
+.. csv-table:: Failure conditions for RMM_MEC_REFRESH
    :header: "ID", "Condition"
    :widths: 1 5
 
-   ``E_RMM_INVAL``,"if mecid is invalid (larger than 65,535 or than the maximum MECID width, determined by MECIDR_EL2.MECIDWidthm1)"
+   ``E_RMM_INVAL``,"if a field in the x1 register is incorrectly encoded or if MECID is invalid (larger than the common MECID width, determined by MECIDR_EL2.MECIDWidthm1 + 1 or by other system components, whichever is lower)"
+   ``E_RMM_AGAIN``,"The MEC management interface is busy and the caller must retry the operation"
    ``E_RMM_UNK``,"An unknown error occurred whilst processing the command or the SMC is not present if interface version is <0.5"
    ``E_RMM_OK``,No errors detected
 

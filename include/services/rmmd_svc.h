@@ -169,11 +169,12 @@
  * Function code to support update of MEC keys.
  * The arguments of this SMC are:
  * 	arg0 - Function ID.
- * 	arg1 - MECID
+ * 	arg1 - [63:48]: Res0, [47:32]: MECID, [31:1]: Res0, [0]: MEC refresh
+ * 	       reason
  * The return arguments are:
  * 	ret0 - Status/Error
  */
-#define RMM_MECID_KEY_UPDATE			SMC64_RMMD_EL3_FID(U(6))
+#define RMM_MEC_REFRESH				SMC64_RMMD_EL3_FID(U(6))
 
 /* ECC Curve types for attest key generation */
 #define ATTEST_KEY_CURVE_ECC_SECP384R1		U(0)
