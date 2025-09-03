@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612be03f_ce0b14ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-03T06:43:05Z",
+      "side": 1,
+      "message": "LGTM otherwise",
+      "revId": "2d85cd7fe916e48360de3a197d0bad70f04a5cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb168cf2_7afba182",
+        "filename": "include/lib/extensions/cpa2.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-03T06:43:05Z",
+      "side": 1,
+      "message": "```\n#if ENABLE_FETA_CPA2\nvoid cpa2_enable_el3(void);\n#else\nvoid cpa2_enable_el3(void)\n{\n}\n#endif\n```\n\nOtherwise there will be undefined errors when building without the feature",
+      "revId": "2d85cd7fe916e48360de3a197d0bad70f04a5cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a489ddd2_98116d08",
+        "filename": "lib/extensions/cpa2/cpa2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-03T06:43:05Z",
+      "side": 1,
+      "message": "nit: if you\u0027re posting another patchset, alignment is usually with the bracket above",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 4
+      },
+      "revId": "2d85cd7fe916e48360de3a197d0bad70f04a5cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451544f8_4bc2deb0",
+        "filename": "make_helpers/constraints.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-03T06:43:05Z",
+      "side": 1,
+      "message": "nit: redundant",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 6
+      },
+      "revId": "2d85cd7fe916e48360de3a197d0bad70f04a5cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
