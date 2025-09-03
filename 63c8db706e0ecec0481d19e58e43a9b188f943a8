@@ -128,6 +128,30 @@
       },
       "revId": "63c8db706e0ecec0481d19e58e43a9b188f943a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70c86d4_d197fa8a",
+        "filename": "lib/extensions/pauth/pauth.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-03T14:15:24Z",
+      "side": 1,
+      "message": "\u003e . Caches are not really off but rather \"caching\" is disabled during warm. \n\nSCTLR_EL3.C\u003d0 essentially means data cache off to me even if I admit the Arm ARM is not very clear on this matter\n\n\u003e They are reset out of warm boot. \n\nI assume you mean invalidated\n\n\u003e So unless there is a dirty line in the cache system, the local cache will not be corrupt.\n\nI tend to agree but then that may be a model bug, or simply that the AEM doesn\u0027t implement or handle the data cache invalidation on a warm reset. Alternatively it may invalidate on a cold reset but not warm reset. The issue mentioned here is cleared exhibited by hooking a debugger where the clean(+inv) operation amends the cpu local pauth key value with garbage while MMU on and SCTLR_EL3.C\u003d0.",
+      "parentUuid": "a7f88185_f49cbb70",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "63c8db706e0ecec0481d19e58e43a9b188f943a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
