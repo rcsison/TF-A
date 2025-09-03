@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd54352f_012b3878",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 27
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-03T08:36:06Z",
+      "side": 1,
+      "message": "Initially it was guarded under !TRANSFER_LIST, see [1], we don\u0027t need to pack tb_fw_config and fw_config in the FIP when TRANSFER_LIST is enabled, so better put such guard here too.\n\nAs per offline discussion, this is the cause for the handoff test configs failure [2]. can you please fix it?\n\n\n[1]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40034/27/plat/arm/board/fvp/platform.mk#b394\n[2]: https://ci.trustedfirmware.org/job/tf-a-builder/464055/artifact/artefacts/build.log/*view*/",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 87
+      },
+      "revId": "f8e3d799b44bdfb8900cefc4f39bdfaa2993cd7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
