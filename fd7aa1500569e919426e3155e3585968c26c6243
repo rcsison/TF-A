@@ -34,6 +34,24 @@
       "parentUuid": "4be794d4_af5bbf8e",
       "revId": "fd7aa1500569e919426e3155e3585968c26c6243",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838ff15d_bbf7c37a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-03T06:32:04Z",
+      "side": 1,
+      "message": "this isn\u0027t that significant, it just puts some things together and brings them forwards a bit, so a few functions will have pauth enabled and the feature detection will run right before the feature enablement. This applies with or without RME, just like before",
+      "parentUuid": "bf0bafc5_8802e12e",
+      "revId": "fd7aa1500569e919426e3155e3585968c26c6243",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
