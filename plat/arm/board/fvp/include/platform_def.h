@@ -109,9 +109,6 @@
 
 #if SPMC_AT_EL3
 
-/* Define maximum size of sp manifest file. */
-#define PLAT_ARM_SPMC_SP_MANIFEST_SIZE	U(0x1000)
-
 /*
  * Number of Secure Partitions supported.
  * SPMC at EL3, uses this count to configure the maximum number of supported
@@ -133,11 +130,6 @@
  */
 #define MAX_EL3_LP_DESCS_COUNT		1
 
-#else /* !SPMC_AT_EL3 */
-
-/* Define maximum size of sp manifest file. */
-#define PLAT_ARM_SPMC_SP_MANIFEST_SIZE	U(0x0)
-
 #endif /* SPMC_AT_EL3 */
 
 /*
@@ -146,10 +138,25 @@
 #define PLAT_ARM_NS_IMAGE_BASE		(ARM_DRAM1_BASE + UL(0x8000000))
 
 #if TRANSFER_LIST
-#if SPMC_AT_EL3
-#define PLAT_ARM_FW_HANDOFF_SIZE	U(0x6000)
+
+/* Define maximum size of sp manifest file. */
+#define PLAT_ARM_SPMC_SP_MANIFEST_SIZE	SZ_4K
+
+#if defined(SPD_spmd)
+/*
+ * PLAT_ARM_FW_HANDOFF_SIZE should be page-aligned to ensure proper xlat mapping.
+ * If it is not, generating the page table mapping for FW_HANDOFF will fail.
+ * Because PLAT_ARM_EVENT_LOG_MAX_SIZE is not guaranteed to be aligned,
+ * PLAT_ARM_FW_HANDOFF_SIZE must be explicitly aligned.
+ */
+#define PLAT_ARM_FW_HANDOFF_SIZE	((((PLAT_ARM_HW_CONFIG_SIZE +		\
+					    PLAT_ARM_EVENT_LOG_MAX_SIZE +	\
+					    PLAT_ARM_SPMC_SP_MANIFEST_SIZE) +	\
+					    PAGE_SIZE_MASK) >>			\
+					    PAGE_SIZE_SHIFT) << PAGE_SIZE_SHIFT)
 #else
-#define PLAT_ARM_FW_HANDOFF_SIZE	U(0x5000)
+#define PLAT_ARM_FW_HANDOFF_SIZE	(PLAT_ARM_HW_CONFIG_SIZE +		\
+					 PLAT_ARM_SPMC_SP_MANIFEST_SIZE)
 #endif
 
 #define FW_NS_HANDOFF_BASE		(PLAT_ARM_NS_IMAGE_BASE - PLAT_ARM_FW_HANDOFF_SIZE)
@@ -416,7 +423,6 @@ FVP_TRUSTED_SRAM_SIZE == 512
 
 /* Mailbox base address */
 #define PLAT_ARM_TRUSTED_MAILBOX_BASE	ARM_TRUSTED_SRAM_BASE
-
 /* PCIe memory region 1 (Base Platform RevC only) */
 #define PLAT_ARM_PCI_MEM_1_BASE		(ULL(0x50000000))
 #define PLAT_ARM_PCI_MEM_1_SIZE		(SZ_256M) /* 256MB */
