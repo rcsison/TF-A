@@ -16,6 +16,24 @@
       "message": "Is this patch still valid? @Niklausliu8, you\u0027ve put -1 vote, could you comment on that? Or if the patch is no more needed, could you abandon it?",
       "revId": "f687007ebdf214a71aa6753d8f382dd258f968cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d57468b_30f5dd67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001782
+      },
+      "writtenOn": "2025-09-03T01:42:05Z",
+      "side": 1,
+      "message": "This commit may cause USB issues. We are currently waiting for the USB module to resolve them. abandon now.",
+      "parentUuid": "25fec936_8e260a18",
+      "revId": "f687007ebdf214a71aa6753d8f382dd258f968cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
