@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "076c96a5_7e1dfa8d",
+        "filename": "include/lib/extensions/cpa2.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-09-03T20:47:02Z",
+      "side": 1,
+      "message": "In my testing it builds with the flag set to 0, 1, or 2. The only use of that function has a is_feat_cpa2_supported() check around it so doesn\u0027t that call just get optimized away by the compiler when ENABLE_FEAT_CPA2\u003d0? Or is the extra inline function definition in the header just for the case where this function ends up getting used elsewhere?",
+      "parentUuid": "fb168cf2_7afba182",
+      "revId": "2d85cd7fe916e48360de3a197d0bad70f04a5cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a489ddd2_98116d08",
         "filename": "lib/extensions/cpa2/cpa2.c",
         "patchSetId": 5
@@ -48,6 +66,30 @@
       "writtenOn": "2025-09-03T06:43:05Z",
       "side": 1,
       "message": "nit: if you\u0027re posting another patchset, alignment is usually with the bracket above",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 4
+      },
+      "revId": "2d85cd7fe916e48360de3a197d0bad70f04a5cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a2320f_3afa78b9",
+        "filename": "lib/extensions/cpa2/cpa2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-09-03T20:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a489ddd2_98116d08",
       "range": {
         "startLine": 23,
         "startChar": 3,
@@ -71,6 +113,30 @@
       "writtenOn": "2025-09-03T06:43:05Z",
       "side": 1,
       "message": "nit: redundant",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 6
+      },
+      "revId": "2d85cd7fe916e48360de3a197d0bad70f04a5cab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9dbbb87_7cbf548f",
+        "filename": "make_helpers/constraints.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-09-03T20:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451544f8_4bc2deb0",
       "range": {
         "startLine": 287,
         "startChar": 1,
