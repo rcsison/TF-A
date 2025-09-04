@@ -52,6 +52,24 @@
       "parentUuid": "3f67b49e_3654cb71",
       "revId": "3f66aeecd4bb0975e9b7cd76e87387fab9b39ca9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028585fc_2165d79c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-04T07:37:46Z",
+      "side": 1,
+      "message": "The only CI failure remaining was about the new added files. This is solved with the tf-a-ci-scripts patch here: https://review.trustedfirmware.org/c/ci/tf-a-ci-scripts/+/41460. And I\u0027ve run a new CI build with the 2 patches here, that passes:\nhttps://ci.trustedfirmware.org/job/tf-a-ci-gateway/9703/\nI can then override the Verified+1 vote.",
+      "parentUuid": "06547af9_858bd901",
+      "revId": "3f66aeecd4bb0975e9b7cd76e87387fab9b39ca9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

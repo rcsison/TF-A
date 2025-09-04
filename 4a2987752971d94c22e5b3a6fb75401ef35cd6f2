@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b85de0_1341a961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-04T07:37:46Z",
+      "side": 1,
+      "message": "The last remaining issues were solved. @bijucdas could you provide the Code-Owner-Review+1 vote?",
+      "revId": "4a2987752971d94c22e5b3a6fb75401ef35cd6f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
