@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78f1b2d2_17f60611",
+        "filename": "drivers/ti/ti_sci/ti_sci_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-09-04T19:38:26Z",
+      "side": 1,
+      "message": "you\u0027re right, I omitted the extboot stuff because it was anyway unused, but for consistency I should include.",
+      "parentUuid": "89f46870_8b2e3be1",
+      "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "457485b5_21f6b21c",
         "filename": "drivers/ti/ti_sci/ti_sci_protocol.h",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "457485b5_21f6b21c",
+      "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f80ae3_5b54daa3",
+        "filename": "drivers/ti/ti_sci/ti_sci_protocol.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-09-04T19:38:26Z",
+      "side": 1,
+      "message": "okay will rename it in next rev",
+      "parentUuid": "ba072e4e_27c52d3c",
       "revId": "f6a21e3b3f832ab895094e7af075db6420a63df0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
