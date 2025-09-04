@@ -156,6 +156,24 @@
       "parentUuid": "51957b8b_dc2e1676",
       "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7a8b1b_cee77f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001443
+      },
+      "writtenOn": "2025-09-04T11:57:12Z",
+      "side": 1,
+      "message": "I\u0027m quite sure that to move the current \u0027PR\u0027 forward, thus without any optimizations, the CI needs to succeed first. So can you please submit a new version with my patches integrated and then trigger the CI? If there are still problems according to the CI, please fix them ASAP.",
+      "parentUuid": "c1b499df_18878a07",
+      "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
