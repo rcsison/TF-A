@@ -16,6 +16,24 @@
       "message": "What\u0027s the next action after you log the corrupted primary GPT?",
       "revId": "32b78329477260748b0c279ed289a11256489918",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092348a6_a0d0330e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-04T09:20:46Z",
+      "side": 1,
+      "message": "We believe this information will be useful for the attestation service when the system is running in degraded mode. \nWe are thinking falling back to the secondary GPT due to corruption of the primary GPT is a significant event that affects trust decisions and might alter how the system’s boot state is perceived externally. \nIt is intended solely to provide status updates to the secure service or any other component that the platform deems necessary to inform. For this reason, a platform call has been introduced here. \nPlease let me know what do you think?",
+      "parentUuid": "de1fe541_43652a9a",
+      "revId": "32b78329477260748b0c279ed289a11256489918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
