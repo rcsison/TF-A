@@ -174,6 +174,24 @@
       "parentUuid": "c1b499df_18878a07",
       "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39b8e98_50d04bd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000917
+      },
+      "writtenOn": "2025-09-04T16:58:05Z",
+      "side": 1,
+      "message": "Yes, I\u0027m fine with that. Better to get it out and increment than wait for it to be \"perfect\".",
+      "parentUuid": "5d7a8b1b_cee77f35",
+      "revId": "c0860c83944a56dfe24a19c106aa36184b225cd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
