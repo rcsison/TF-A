@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb0bc7b_56844f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-04T10:45:43Z",
+      "side": 1,
+      "message": "Unrelated mtk board failures, hence overriding Verified vote to +1.",
+      "revId": "cb0a4e9d55d49e3679bc3e3db0105ba05bb1c5b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
