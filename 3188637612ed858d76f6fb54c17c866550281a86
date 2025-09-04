@@ -34,6 +34,24 @@
       "parentUuid": "6d25b549_a6805ba8",
       "revId": "3188637612ed858d76f6fb54c17c866550281a86",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702d03da_a99ff8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-09-04T19:21:53Z",
+      "side": 1,
+      "message": "Marking resolved due to the same reason stated here: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40410/8",
+      "parentUuid": "631b529f_6ac12291",
+      "revId": "3188637612ed858d76f6fb54c17c866550281a86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
