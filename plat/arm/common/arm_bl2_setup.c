@@ -35,6 +35,38 @@ static meminfo_t bl2_tzram_layout __aligned(CACHE_WRITEBACK_GRANULE);
 /* Base address of fw_config received from BL1 */
 static uintptr_t config_base __unused;
 
+#if ARM_GPT_SUPPORT
+/*
+ * Inform the GPT corruption to Trusted Service.
+ * This is a stub platform hook.
+ */
+static void arm_set_gpt_corruption(uintptr_t primary_gpt_corrupted)
+{
+	*(uint8_t *)primary_gpt_corrupted = 1U;
+}
+
+static void arm_get_gpt_corruption(uintptr_t log_address, uint8_t primary_gpt_corrupted)
+{
+#if TRANSFER_LIST
+	/* Convey this information to BL2 via its TL. */
+	struct transfer_list_header *transfer_l = (struct transfer_list_header *)log_address;
+	struct transfer_list_entry *transfer_e = transfer_list_add(transfer_l, TL_TAG_GPT_INFO,
+			       sizeof(primary_gpt_corrupted),
+			       (void *)&primary_gpt_corrupted);
+	assert(transfer_e != NULL);
+
+	transfer_list_update_checksum(transfer_l);
+	flush_dcache_range((uintptr_t)transfer_l, transfer_l->size);
+#endif /* TRANSFER_LIST */
+}
+
+static struct plat_log_gpt_corrupted arm_log_gpt_corruption = {
+	.primary_gpt_corrupted = 0U,
+	.plat_set_gpt_corruption = arm_set_gpt_corruption,
+	.plat_log_gpt_corruption = arm_get_gpt_corruption,
+};
+#endif /* ARM_GPT_SUPPORT */
+
 /*
  * Check that BL2_BASE is above ARM_FW_CONFIG_LIMIT. This reserved page is
  * for `meminfo_t` data structure and fw_configs passed from BL1.
@@ -95,11 +127,15 @@ void arm_bl2_early_platform_setup(u_register_t arg0, u_register_t arg1,
 
 	/* Load partition table */
 #if ARM_GPT_SUPPORT
+	plat_setup_log_gpt_corrupted(&arm_log_gpt_corruption);
+
 	ret = gpt_partition_init();
 	if (ret != 0) {
 		ERROR("GPT partition initialisation failed!\n");
 		panic();
 	}
+
+	plat_log_gpt_ptr->plat_log_gpt_corruption(arg3, plat_log_gpt_ptr->primary_gpt_corrupted);
 #endif /* ARM_GPT_SUPPORT */
 }
 
