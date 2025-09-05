@@ -523,6 +523,24 @@
       "parentUuid": "af9b6a8e_67a8e728",
       "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55674039_d434c70d",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-05T16:18:07Z",
+      "side": 1,
+      "message": "Acknowledged. From what I see above, it will be removed soon, so I’m fine with this. I agree it may not be useful in the LFA context, particularly for BL31’s LFA.\nJFYI, on ST platforms and within Arm, we have followed this function pointer pattern in some cases. During measured boot development, for example, we created stub functions to resolve the build.",
+      "parentUuid": "a780f507_522c7cba",
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
