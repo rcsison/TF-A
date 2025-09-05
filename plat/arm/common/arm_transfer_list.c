@@ -3,11 +3,15 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
+#include <common/desc_image_load.h>
 
 #if CRYPTO_SUPPORT
 #include <mbedtls/version.h>
 #endif /* CRYPTO_SUPPORT */
 
+#if BL2_ENABLE_SP_LOAD
+#include <plat/arm/common/fconf_arm_sp_getter.h>
+#endif /* BL2_ENABLE_SP_LOAD */
 #include <plat/arm/common/plat_arm.h>
 #include <platform_def.h>
 
@@ -48,6 +52,7 @@ int __init arm_get_mbedtls_heap(void **heap_addr, size_t *heap_size)
 
 void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *tl)
 {
+	int err __maybe_unused;
 	struct transfer_list_entry *te;
 	bl_mem_params_node_t *next_param_node =
 		get_bl_mem_params_node(HW_CONFIG_ID);
@@ -58,8 +63,27 @@ void arm_transfer_list_dyn_cfg_init(struct transfer_list_header *tl)
 	 * mechanism. Pre-allocate a TE for the configuration and update the
 	 * load information so the configuration is loaded directly into the TE.
 	 */
-	te = transfer_list_add(tl, TL_TAG_FDT, PLAT_ARM_HW_CONFIG_SIZE, NULL);
-	assert(te != NULL);
+	te = transfer_list_find(tl, TL_TAG_FDT);
+	if (te == NULL) {
+		te = transfer_list_add(tl, TL_TAG_FDT, PLAT_ARM_HW_CONFIG_SIZE, NULL);
+		assert(te != NULL);
+	}
+
+#if BL2_ENABLE_SP_LOAD
+	/*
+	 * TB_FW_CONFIG is loaded in the TL_TAG_FDT entry at
+	 * arm_bl31_platform_setup().
+	 * This data will be clear after loading SP_PKGs information.
+	 *
+	 * Later, TL_TAG_FDT data will be loaded with HW_CONFIG at
+	 * arm_bl31_platform_setup().
+	 */
+	err = fconf_populate_arm_sp((uintptr_t)transfer_list_entry_data(te));
+	if (err) {
+		ERROR("Failed to populate SP information. err: %d\n", err);
+	}
+	memset(transfer_list_entry_data(te), 0, te->data_size);
+#endif
 
 	next_param_node->image_info.h.attr &= ~IMAGE_ATTRIB_SKIP_LOADING;
 	next_param_node->image_info.image_max_size = PLAT_ARM_HW_CONFIG_SIZE;

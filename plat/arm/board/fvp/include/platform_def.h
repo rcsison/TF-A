@@ -66,6 +66,10 @@
 #if defined(SPD_spmd)
 #define PLAT_ARM_SPMC_BASE		PLAT_ARM_TRUSTED_DRAM_BASE
 #define PLAT_ARM_SPMC_SIZE		SZ_16M
+
+#if BL2_ENABLE_SP_LOAD
+#define PLAT_ARM_SP_MAX_SIZE		(3 * SZ_1M)
+#endif /* BL2_ENABLE_SP_LOAD */
 #endif
 
 /* Virtual address used by dynamic mem_protect for chunk_base */
