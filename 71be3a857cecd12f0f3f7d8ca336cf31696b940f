@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5e568a_3eddc7e6",
+        "filename": "drivers/ti/ti_sci/ti_sci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-09-05T09:28:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a3dc05e9_8152f0cc",
+      "revId": "71be3a857cecd12f0f3f7d8ca336cf31696b940f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de1c56df_3c57c685",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-04T20:19:41Z",
       "side": 1,
       "message": "You are still using \"Command to Notify\" in this header, this function does not notify anything, it \"waits for a boot notification\".",
+      "revId": "71be3a857cecd12f0f3f7d8ca336cf31696b940f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9bcf2e_0ecfefde",
+        "filename": "drivers/ti/ti_sci/ti_sci.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-09-05T09:28:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "de1c56df_3c57c685",
       "revId": "71be3a857cecd12f0f3f7d8ca336cf31696b940f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
