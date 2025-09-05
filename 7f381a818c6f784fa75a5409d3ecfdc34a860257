@@ -205,6 +205,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a040376d_5f81f44e",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-05T18:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7542b738_3330f856",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 2
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a45bb1d3_763385f7",
@@ -528,6 +552,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "197365be_94b360ea",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-05T18:57:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "730a8bc7_19cd8fa0",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82eb76a3_4fa8b9f0",
@@ -565,6 +613,30 @@
       "side": 1,
       "message": "Sure, can fix that. But just wanted to point out the earlier year is actually more important in a copyright statement, since it signals the beginning of the protected period. People turning up with a copy of that code from 2024 could now claim that this is prior art, and not covered by the legal framework of this project.\nAnd we definitely had this code last year already.",
       "parentUuid": "82eb76a3_4fa8b9f0",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5202979e_d27001e1",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-05T18:57:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf565952_93f1c8fb",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -660,6 +732,30 @@
       "side": 1,
       "message": "I actually had this without a weak function before, and it had its own problems. Plus QEMU is one platform that would need touching ...",
       "parentUuid": "5bcda5ec_e7c4acef",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c90c57_9885d9e9",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-05T18:57:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a9e91a40_e89eca36",
       "range": {
         "startLine": 22,
         "startChar": 0,
