@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9258a838_a85588f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-09-05T08:56:12Z",
+      "side": 1,
+      "message": "typo: TRANSFER_LIST",
+      "range": {
+        "startLine": 10,
+        "startChar": 24,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "4a6e1edf38c84b9c4b8843341939d07162bbce28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be789bba_46f5b1df",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-09-05T08:56:12Z",
+      "side": 1,
+      "message": "I\u0027ve been wondering whether we should calculate PLAT_ARM_FW_HANDOFF_SIZE based on the DT sizes. At the moment this relationship is implicit, and quite prone to error. I think `PLAT_ARM_FW_HANDOFF_SIZE` should be defined such that changes to `PLAT_ARM_SPMC_SP_MANIFEST_SIZE` are automatically reflected e.g.:\n\n``` c\n#define PLAT_ARM_FW_HANDOFF_SIZE  PLAT_ARM_SPMC_SP_MANIFEST_SIZE + PLAT_ARM_HW_CONFIG_SIZE + ...\n```",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 6
+      },
+      "revId": "4a6e1edf38c84b9c4b8843341939d07162bbce28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
