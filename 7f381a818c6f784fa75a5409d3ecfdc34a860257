@@ -158,6 +158,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4712e13_1b5e9291",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-05T16:39:00Z",
+      "side": 1,
+      "message": "Yeah, I also prefer contiguous register usage.",
+      "parentUuid": "e003c621_31d8b794",
+      "range": {
+        "startLine": 146,
+        "startChar": 3,
+        "endLine": 146,
+        "endChar": 24
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7542b738_3330f856",
@@ -292,6 +316,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "195f8794_5ebca562",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-05T16:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0965bf4_dd6427ad",
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "389e7268_5022cc4f",
@@ -315,6 +357,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cc6794_a66555a2",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-05T16:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389e7268_5022cc4f",
+      "range": {
+        "startLine": 1015,
+        "startChar": 33,
+        "endLine": 1015,
+        "endChar": 42
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb01e709_fb72ee7d",
@@ -328,6 +394,30 @@
       "writtenOn": "2025-09-05T15:11:21Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 1041,
+        "startChar": 50,
+        "endLine": 1041,
+        "endChar": 54
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5d5f01_8884d126",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-05T16:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb01e709_fb72ee7d",
       "range": {
         "startLine": 1041,
         "startChar": 50,
@@ -373,6 +463,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b750c28e_20c89935",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-05T16:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27613411_e6325ffa",
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071e5722_fa4a4d64",
@@ -398,6 +506,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "730a8bc7_19cd8fa0",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-05T16:39:00Z",
+      "side": 1,
+      "message": "No, that\u0027s the part that is reserved for the two RMM images, the *rest* of the carveout is the heap size. At least that\u0027s how the FVP implements this, other platforms are free to use a different algorithm.",
+      "parentUuid": "071e5722_fa4a4d64",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82eb76a3_4fa8b9f0",
         "filename": "services/std_svc/rmmd/rmmd_mem.c",
         "patchSetId": 12
@@ -409,6 +541,30 @@
       "writtenOn": "2025-09-05T15:11:21Z",
       "side": 1,
       "message": "nitpick: 2025 as this is a new file",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf565952_93f1c8fb",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-05T16:39:00Z",
+      "side": 1,
+      "message": "Sure, can fix that. But just wanted to point out the earlier year is actually more important in a copyright statement, since it signals the beginning of the protected period. People turning up with a copy of that code from 2024 could now claim that this is prior art, and not covered by the legal framework of this project.\nAnd we definitely had this code last year already.",
+      "parentUuid": "82eb76a3_4fa8b9f0",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -480,6 +636,30 @@
       "side": 1,
       "message": "Just stressing this is clearly stated as strongly discouraged use in the coding guidelines https://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/master/docs/process/coding-guidelines.rst#467 in particular for the case of common/non-plat code. I recall you demonstrated it as a way to mount supply chain attacks. I guess it\u0027s ok to accept as is in order to avoid blocking the patch although I\u0027d suggest not waiting too long fixing on top of this patch stack. For other modules in the similar situation, the approach has been to define the missing platform function even if empty for each platform requiring it.",
       "parentUuid": "7dd61fc3_c0acd9ee",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e91a40_e89eca36",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000118
+      },
+      "writtenOn": "2025-09-05T16:39:00Z",
+      "side": 1,
+      "message": "I actually had this without a weak function before, and it had its own problems. Plus QEMU is one platform that would need touching ...",
+      "parentUuid": "5bcda5ec_e7c4acef",
       "range": {
         "startLine": 22,
         "startChar": 0,
