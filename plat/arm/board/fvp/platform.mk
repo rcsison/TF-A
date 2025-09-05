@@ -416,6 +416,20 @@ endif
 $(eval $(call TOOL_ADD_PAYLOAD,${FVP_SOC_FW_CONFIG},--soc-fw-config,${FVP_SOC_FW_CONFIG}))
 # Add the NT_FW_CONFIG to FIP and specify the same to certtool
 $(eval $(call TOOL_ADD_PAYLOAD,${FVP_NT_FW_CONFIG},--nt-fw-config,${FVP_NT_FW_CONFIG}))
+else
+    #
+    # To load SP_PKGs with TRANSFER_LIST, FVP_TB_FW_CONFIG is required.
+    #
+    ifeq (${BL2_ENABLE_SP_LOAD}, 1)
+        FDT_SOURCES		+=	$(addprefix plat/arm/board/fvp/fdts/,	\
+        					${PLAT}_tb_fw_config.dts	\
+        				)
+
+        FVP_TB_FW_CONFIG	:=	${BUILD_PLAT}/fdts/${PLAT}_tb_fw_config.dtb
+
+        # Add the TB_FW_CONFIG to FIP and specify the same to certtool
+        $(eval $(call TOOL_ADD_PAYLOAD,${FVP_TB_FW_CONFIG},--tb-fw-config,${FVP_TB_FW_CONFIG}))
+    endif
 endif
 
 ifeq (${SPD},spmd)
