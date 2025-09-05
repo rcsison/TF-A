@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9267f9f9_3baecfbf",
+        "filename": "plat/common/aarch32/plat_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-05T14:31:54Z",
+      "side": 1,
+      "message": "This looks like duplication in aarch32 and aarch64 files. Can\u0027t you use plat_bl_common.c for this function\u0027s implementation?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "fda19d4ac8b5e85356ac2bae97bcc8128ed88543",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
