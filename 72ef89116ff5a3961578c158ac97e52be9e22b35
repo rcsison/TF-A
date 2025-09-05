@@ -93,6 +93,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9f539b_51831c19",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-05T09:10:00Z",
+      "side": 1,
+      "message": "Right. Thanks!",
+      "parentUuid": "10b29c07_4ae6e496",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "72ef89116ff5a3961578c158ac97e52be9e22b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f13cc21_dee3f1b4",
@@ -106,6 +130,30 @@
       "writtenOn": "2025-09-05T09:04:01Z",
       "side": 1,
       "message": "What\u0027s the point of finding the DT_SPMC manifest here? It looks like the only thing we do is check that there is a manifest in the TL, and then discard the result of the search at line 198.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 2
+      },
+      "revId": "72ef89116ff5a3961578c158ac97e52be9e22b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4689106_a3f8ed79",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-05T09:10:00Z",
+      "side": 1,
+      "message": "If TL_TAG_DT_SPMC_MANIFEST and there is \"event log\" place holder,\nIt updates the event log.\n\nThe reason why do this for SPMC_AT_EL3.\nIn this case, to load StandaloneMm, \nthe StadnaloneMm\u0027s manifest is passed by  TL_TAG_DT_FFA_MANIFEST and \nthere is no \"TL_TAG_DT_SPMC_MANIFEST\". \nSo we don\u0027t need to update \"event log\" entry on \"TL_TAG_DT_SPMC_MANIFEST\".",
+      "parentUuid": "7f13cc21_dee3f1b4",
       "range": {
         "startLine": 196,
         "startChar": 0,
