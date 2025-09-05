@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90def660_a5e71620",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-09-05T18:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf5d4fe_f0ac46c6",
+      "revId": "46bdbcc2105a1ba6bb013945b7081cffe5d847fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "781fa9cf_a0773285",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa3ba1f_6e55c454",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-09-05T18:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "781fa9cf_a0773285",
+      "revId": "46bdbcc2105a1ba6bb013945b7081cffe5d847fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbd226a2_feea898e",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-30T13:14:17Z",
       "side": 1,
       "message": "this includes only one buffer also i think the wrong macro is used for the size\nshould this be `MAILBOX_RX_SLOT_SZ * MAILBOX_RX_NUM_SLOTS`",
+      "revId": "46bdbcc2105a1ba6bb013945b7081cffe5d847fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0deaab17_522b96e2",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-09-05T18:00:17Z",
+      "side": 1,
+      "message": "Based on Hari\u0027s comment to make it 4K aligned, I have added a whole MAILBOX_SHMEM_REGION_SZ which is like 8K long.",
+      "parentUuid": "fbd226a2_feea898e",
       "revId": "46bdbcc2105a1ba6bb013945b7081cffe5d847fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
