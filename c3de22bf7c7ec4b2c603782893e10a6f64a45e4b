@@ -96,6 +96,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eca88ee_fbf362e6",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-09-05T14:19:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "72434c43_d2e1ce86",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 4
+      },
+      "revId": "c3de22bf7c7ec4b2c603782893e10a6f64a45e4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ceef165_56738f2c",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "@Varun, could you briefly elaborate on what role HES plays in the activation process? I’m particularly curious about how context saving, restoring, and CPU synchronization, RMM init will be handled as part of HES. Can you elaborate a bit more on how HES will handle the RMM activation process?",
       "parentUuid": "0ce1c349_01ded60b",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "c3de22bf7c7ec4b2c603782893e10a6f64a45e4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3464f56_3afdc328",
+        "filename": "services/std_svc/rmmd/rmmd_rmm_lfa.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000162
+      },
+      "writtenOn": "2025-09-05T14:19:00Z",
+      "side": 1,
+      "message": "This is mainly for the out of band activations.\n\nThe HES loads the image to the firmware store and notifies the OS for any housekeeping (e.g. CPU rendezvous) and waits. Once the OS issues the LFA_ACTIVATE SMC, the HES needs to be notified to proceed with the next steps. After completing these steps, it will notify TF-A to proceed with RMM activation. For RMM activation, HES will rely on TF-A flow that is being written in this commit.\n\nIn short, most of the code from this patch can be re-used, but we need a platform callback to notify the HES.\n\nFor other firmware, we can place that call within the activator-\u003eactivate function, but RMM being a generic component needs an implicit callback. I propose that we should unify the approach for all activations and design a common platform callback instead.",
+      "parentUuid": "7fd924b7_ae409a07",
       "range": {
         "startLine": 23,
         "startChar": 15,
