@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8d3b18_6f6451e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-05T09:31:18Z",
+      "side": 1,
+      "message": "Sorry I missed that when I asked about the update of the commit header line. `Add` should be changed to `add`, see CI commitlint issue.",
+      "revId": "c55c6f0e075fb2608c9f36f1ac04df257814b26f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
