@@ -292,6 +292,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67ba0e3f_2797fd6e",
+        "filename": "include/plat/common/platform.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-05T15:54:03Z",
+      "side": 1,
+      "message": "Can we document this function in the porting guide?",
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "071e5722_fa4a4d64",
         "filename": "plat/arm/board/fvp/include/platform_def.h",
         "patchSetId": 12
@@ -379,6 +396,23 @@
         "endLine": 22,
         "endChar": 37
       },
+      "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9b6a8e_67a8e728",
+        "filename": "services/std_svc/rmmd/rmmd_mem.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-05T15:54:03Z",
+      "side": 1,
+      "message": "Can the platform register a platform function, and should this function itself verify whether it has been registered before calling it? for example [1].\nAlternatively, since it is currently being used only for LFA, we could return E_RMM_NOMEM in all other cases until the function is getting used in other cases.\n\nThis will avoid using the weak function.\n\n[1]: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/40818/8/drivers/partition/partition.c#427",
       "revId": "7f381a818c6f784fa75a5409d3ecfdc34a860257",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
