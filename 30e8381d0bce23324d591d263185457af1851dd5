@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1473e2f4_4456d4bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-05T16:30:44Z",
+      "side": 1,
+      "message": "Also, before going ahead with Arm specific changes, we need to update handoff lib with the new entry.\nso, it will be good if you can split this patch -\n1. Introduce a new platform function and its call in GPT driver\n2. Arm specific change. (which is blocked on handoff changes)",
+      "revId": "30e8381d0bce23324d591d263185457af1851dd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
