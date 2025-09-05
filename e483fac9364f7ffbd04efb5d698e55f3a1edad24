@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff102e5_2b96a470",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-09-05T18:31:59Z",
+      "side": 1,
+      "message": "Why only map the TX mailbox? `TI_MAILBOX_SIZE` looks to only be the size of one of the two mailboxes.",
+      "revId": "e483fac9364f7ffbd04efb5d698e55f3a1edad24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b817bead_46e75816",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-09-05T18:31:59Z",
+      "side": 1,
+      "message": "This name seem needlessly long and specific, maybe just map the whole WKUP_CTRL_MMR region and keep the name just that.",
+      "revId": "e483fac9364f7ffbd04efb5d698e55f3a1edad24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e769f63_7788f868",
+        "filename": "plat/ti/k3low/common/am62l_bl31_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000106
+      },
+      "writtenOn": "2025-09-05T18:31:59Z",
+      "side": 1,
+      "message": "So we have `TI_MAILBOX_TX_BASE` and `MAILBOX_TX_START_REGION`, this seems confusing. If one is the mailbox IP, and the other is the backing memory, you might want to pick a better name for one of them. Maybe `MAILBOX_SHMEM_REGION_BASE`.",
+      "revId": "e483fac9364f7ffbd04efb5d698e55f3a1edad24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
