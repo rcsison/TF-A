@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bca110ed_bc1ba0a9",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-09-06T08:57:11Z",
+      "side": 1,
+      "message": "Hi Chris, \n\nThis is different from the current approach. The current C struct is further utilised to create an array of cache aligned objects. However, in the current framework, we break the array down - so per-cpu objects are no longer arrays. We create a per-cpu region for each CPU and move these individual units of different objects (spm, rmm, amu etc) into the first CPUs space. The first CPUs space is utilised to create space for rest of the CPUs. This has multiple advantages:\n\n1. We don\u0027t need individually align objects. They can just use the DEFINE macro and they are per-cpu - everything is abstracted for the user.\n2. We don\u0027t need to move everything into cpu_data_t. This is not clean as we have bunch of unrelated objects in that struct and its a maintenance nightmare.\n3. The linker takes care of sorting by alignment, so utilisation of memory within a CPUs space is made optimal by the linker.",
+      "parentUuid": "b78a381e_9d3b0930",
+      "revId": "9fda76a0f9c59cbd1fceb584e28a821b49efa957",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f166dcf_32f43cc6",
         "filename": "make_helpers/constraints.mk",
         "patchSetId": 8
