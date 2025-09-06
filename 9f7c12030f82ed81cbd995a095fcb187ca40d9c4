@@ -124,6 +124,24 @@
       "parentUuid": "bef364d5_e9ab8529",
       "revId": "9f7c12030f82ed81cbd995a095fcb187ca40d9c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905e1515_81cb3bf3",
+        "filename": "include/common/bl_common.ld.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000774
+      },
+      "writtenOn": "2025-09-06T09:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "158cfe66_055b55a1",
+      "revId": "9f7c12030f82ed81cbd995a095fcb187ca40d9c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
