@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683d5f70_9106f8ac",
+        "filename": "drivers/ti/ti_sci/ti_sci_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1001574
+      },
+      "writtenOn": "2025-09-08T12:23:20Z",
+      "side": 1,
+      "message": "Can you update this comment as well",
+      "revId": "fb597d6ec4084df2fcbf57d19300df59c53afda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
