@@ -1,0 +1,10 @@
+Allow-CI+2: Joao Alves <joao.alves@arm.com>
+Maintainer-Review+1: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Code-Owner-Review+1: jayanthchidanand-arm <jayanthdodderi.chidanand@arm.com>
+Verified+1: ci-bot
+Submitted-by: Madhukar Pappireddy <madhukar.pappireddy@arm.com>
+Submitted-at: Mon, 08 Sep 2025 14:19:52 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36849
+Comments-Total: 5
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
