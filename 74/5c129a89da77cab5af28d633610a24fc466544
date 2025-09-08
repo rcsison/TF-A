@@ -1,0 +1,11 @@
+Code-Review+1: Olivier Deprez <olivier.deprez@arm.com>
+Code-Owner-Review+1: Soby Mathew <soby.mathew@arm.com>
+Maintainer-Review+1: Manish V Badarkhe <manish.badarkhe@arm.com>
+Verified+1: Soby Mathew <soby.mathew@arm.com>
+Allow-CI+1: Soby Mathew <soby.mathew@arm.com>
+Submitted-by: Soby Mathew <soby.mathew@arm.com>
+Submitted-at: Mon, 08 Sep 2025 11:28:20 +0000
+Reviewed-on: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/36616
+Comments-Total: 109
+Project: TF-A/trusted-firmware-a
+Branch: refs/heads/integration
