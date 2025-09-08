@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69b1ce84_075fa046",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-08T10:56:35Z",
+      "side": 1,
+      "message": "Makes sense. rmmd_primary_activate fits better with the LFA terminology. We had gone with warm_reset just from a functional perspective.",
+      "parentUuid": "3b46c408_a3df9275",
+      "range": {
+        "startLine": 641,
+        "startChar": 4,
+        "endLine": 641,
+        "endChar": 27
+      },
+      "revId": "6543e969a2bac9ee53ce9a610e315ed98b54e487",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9501afeb_e8ed57b4",
         "filename": "services/std_svc/rmmd/rmmd_main.c",
         "patchSetId": 18
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-08T10:30:02Z",
       "side": 1,
       "message": "rmmd_secondary_activate() as name ?",
+      "range": {
+        "startLine": 656,
+        "startChar": 4,
+        "endLine": 656,
+        "endChar": 29
+      },
+      "revId": "6543e969a2bac9ee53ce9a610e315ed98b54e487",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3417bb76_f6f92ec9",
+        "filename": "services/std_svc/rmmd/rmmd_main.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-08T10:56:35Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "9501afeb_e8ed57b4",
       "range": {
         "startLine": 656,
         "startChar": 4,
