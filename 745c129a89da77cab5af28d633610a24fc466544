@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2146952a_a5dc5442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-08T10:48:19Z",
+      "side": 1,
+      "message": "The coverity related error is supposed to be resolved on merge of this patch.",
+      "revId": "745c129a89da77cab5af28d633610a24fc466544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
