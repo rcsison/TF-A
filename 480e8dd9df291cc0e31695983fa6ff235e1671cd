@@ -16,6 +16,24 @@
       "message": "this change should be in the 3rd patch of this series",
       "revId": "480e8dd9df291cc0e31695983fa6ff235e1671cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ba920b_0416ee27",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-08T14:55:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b0e6d349_b624d4a3",
+      "revId": "480e8dd9df291cc0e31695983fa6ff235e1671cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
