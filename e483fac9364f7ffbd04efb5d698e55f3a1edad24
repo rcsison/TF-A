@@ -73,6 +73,30 @@
       },
       "revId": "e483fac9364f7ffbd04efb5d698e55f3a1edad24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91483103_89a2da8e",
+        "filename": "plat/ti/k3low/include/platform_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001115
+      },
+      "writtenOn": "2025-09-08T12:18:29Z",
+      "side": 1,
+      "message": "Yes you and @Andrew are both right, however I didn\u0027t catch this because of some kind of rounding up done by TF-A:\n```\nVERBOSE: Region: 0x80000000 - 0x80020000 has attributes 0xa                                                                                                                                                        \nVERBOSE: Region: 0x80000000 - 0x80009000 has attributes 0x2                                                                                                                                                        \nVERBOSE: Region: 0x80009000 - 0x8000b000 has attributes 0x42                                                                                                                                                       \nmmap:                                                                                                                                                                                                              \n VA:0xa00000  PA:0xa00000  size:0x200000  attr:0x8  granularity:0x40000000                                                                                                                                         \n VA:0x1800000  PA:0x1800000  size:0x200000  attr:0x8  granularity:0x40000000                                                                                                                                       \n VA:0x2800000  PA:0x2800000  size:0x200000  attr:0x8  granularity:0x40000000                                                                                                                                       \n VA:0x43000000  PA:0x43000000  size:0x200000  attr:0x8  granularity:0x40000000                                                                                                                                     \n VA:0x44200000  PA:0x44200000  size:0x200000  attr:0x8  granularity:0x40000000                                                                                                                                     \n VA:0x70800000  PA:0x70800000  size:0x200000  attr:0x8  granularity:0x40000000                                                                                                                                     \n VA:0x80000000  PA:0x80000000  size:0x9000  attr:0x2  granularity:0x40000000                                                                                                                                       \n VA:0x80009000  PA:0x80009000  size:0x2000  attr:0x42  granularity:0x40000000                                                                                                                                      \n VA:0x80000000  PA:0x80000000  size:0x20000  attr:0xa  granularity:0x40000000                                                                                                                                      \n                                                                                                                                                                                                                   \n```\n\nI think this is because of\n```\nSIZE_UP(_adr, _sz) (round_up((_adr + _sz), XLAT_BLOCK_SIZE(2U)) - ADDR_DOWN(_adr))\n```\n\nHere XLAT_BLOCK_SIZE is Level 2: 2MB regions. In general I think I will do a bit of renaming and introducing new #define base regions to fit in larger spaces.",
+      "parentUuid": "e01e29f4_a57a623c",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "e483fac9364f7ffbd04efb5d698e55f3a1edad24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
