@@ -28,7 +28,6 @@ static void opteed_cpu_on_handler(u_register_t target_cpu)
  ******************************************************************************/
 static int32_t opteed_cpu_off_handler(u_register_t unused)
 {
-	int32_t rc = 0;
 	uint32_t linear_id = plat_my_core_pos();
 	optee_context_t *optee_ctx = &opteed_sp_context[linear_id];
 
@@ -40,15 +39,15 @@ static int32_t opteed_cpu_off_handler(u_register_t unused)
 	assert(get_optee_pstate(optee_ctx->state) == OPTEE_PSTATE_ON);
 
 	/* Program the entry point and enter OPTEE */
-	cm_set_elr_el3(SECURE, (uint64_t) &optee_vector_table->cpu_off_entry);
-	rc = opteed_synchronous_sp_entry(optee_ctx);
+	cm_set_elr_el3((uint32_t)SECURE, (uint64_t) &optee_vector_table->cpu_off_entry);
 
 	/*
 	 * Read the response from OPTEE. A non-zero return means that
 	 * something went wrong while communicating with OPTEE.
 	 */
-	if (rc != 0)
+	if (opteed_synchronous_sp_entry(optee_ctx) != 0U) {
 		panic();
+	}
 
 	/*
 	 * Reset OPTEE's context for a fresh start when this cpu is turned on
@@ -65,7 +64,6 @@ static int32_t opteed_cpu_off_handler(u_register_t unused)
  ******************************************************************************/
 static void opteed_cpu_suspend_handler(u_register_t max_off_pwrlvl)
 {
-	int32_t rc = 0;
 	uint32_t linear_id = plat_my_core_pos();
 	optee_context_t *optee_ctx = &opteed_sp_context[linear_id];
 
@@ -80,15 +78,15 @@ static void opteed_cpu_suspend_handler(u_register_t max_off_pwrlvl)
 		      max_off_pwrlvl);
 
 	/* Program the entry point and enter OPTEE */
-	cm_set_elr_el3(SECURE, (uint64_t) &optee_vector_table->cpu_suspend_entry);
-	rc = opteed_synchronous_sp_entry(optee_ctx);
+	cm_set_elr_el3((uint32_t)SECURE, (uint64_t) &optee_vector_table->cpu_suspend_entry);
 
 	/*
 	 * Read the response from OPTEE. A non-zero return means that
 	 * something went wrong while communicating with OPTEE.
 	 */
-	if (rc != 0)
+	if (opteed_synchronous_sp_entry(optee_ctx) != 0U) {
 		panic();
+	}
 
 	/* Update its context to reflect the state OPTEE is in */
 	set_optee_pstate(optee_ctx->state, OPTEE_PSTATE_SUSPEND);
@@ -102,7 +100,6 @@ static void opteed_cpu_suspend_handler(u_register_t max_off_pwrlvl)
  ******************************************************************************/
 void opteed_cpu_on_finish_handler(u_register_t unused)
 {
-	int32_t rc = 0;
 	uint32_t linear_id = plat_my_core_pos();
 	optee_context_t *optee_ctx = &opteed_sp_context[linear_id];
 	entry_point_info_t optee_on_entrypoint;
@@ -118,15 +115,14 @@ void opteed_cpu_on_finish_handler(u_register_t unused)
 	/* Initialise this cpu's secure context */
 	cm_init_my_context(&optee_on_entrypoint);
 
-	/* Enter OPTEE */
-	rc = opteed_synchronous_sp_entry(optee_ctx);
-
 	/*
 	 * Read the response from OPTEE. A non-zero return means that
 	 * something went wrong while communicating with OPTEE.
 	 */
-	if (rc != 0)
+
+	if (opteed_synchronous_sp_entry(optee_ctx) != 0U) {
 		panic();
+	}
 
 	/* Update its context to reflect the state OPTEE is in */
 	set_optee_pstate(optee_ctx->state, OPTEE_PSTATE_ON);
@@ -139,7 +135,6 @@ void opteed_cpu_on_finish_handler(u_register_t unused)
  ******************************************************************************/
 static void opteed_cpu_suspend_finish_handler(u_register_t max_off_pwrlvl, bool abandon)
 {
-	int32_t rc = 0;
 	uint32_t linear_id = plat_my_core_pos();
 	optee_context_t *optee_ctx = &opteed_sp_context[linear_id];
 
@@ -158,14 +153,14 @@ static void opteed_cpu_suspend_finish_handler(u_register_t max_off_pwrlvl, bool 
 		      CTX_GPREG_X0,
 		      max_off_pwrlvl);
 	cm_set_elr_el3(SECURE, (uint64_t) &optee_vector_table->cpu_resume_entry);
-	rc = opteed_synchronous_sp_entry(optee_ctx);
 
 	/*
 	 * Read the response from OPTEE. A non-zero return means that
 	 * something went wrong while communicating with OPTEE.
 	 */
-	if (rc != 0)
+	if (opteed_synchronous_sp_entry(optee_ctx) != 0U) {
 		panic();
+	}
 
 	/* Update its context to reflect the state OPTEE is in */
 	set_optee_pstate(optee_ctx->state, OPTEE_PSTATE_ON);
@@ -201,7 +196,7 @@ static void opteed_system_off(void)
 	assert(get_optee_pstate(optee_ctx->state) == OPTEE_PSTATE_ON);
 
 	/* Program the entry point */
-	cm_set_elr_el3(SECURE, (uint64_t) &optee_vector_table->system_off_entry);
+	cm_set_elr_el3((uint32_t)SECURE, (uint64_t) &optee_vector_table->system_off_entry);
 
 	/* Enter OPTEE. We do not care about the return value because we
 	 * must continue the shutdown anyway */
@@ -229,7 +224,7 @@ static void opteed_system_reset(void)
 	assert(get_optee_pstate(optee_ctx->state) == OPTEE_PSTATE_ON);
 
 	/* Program the entry point */
-	cm_set_elr_el3(SECURE, (uint64_t) &optee_vector_table->system_reset_entry);
+	cm_set_elr_el3((uint32_t)SECURE, (uint64_t) &optee_vector_table->system_reset_entry);
 
 	/* Enter OPTEE. We do not care about the return value because we
 	 * must continue the reset anyway */

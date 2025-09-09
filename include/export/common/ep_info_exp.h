@@ -54,7 +54,7 @@
 #define EP_ST_MASK		U(0x4)
 #define EP_ST_SHIFT		U(2)
 #define EP_ST_DISABLE		U(0x0)
-#define EP_ST_ENABLE		U(0x4)
+#define EP_ST_ENABLE		UL(0x4)
 #define EP_GET_ST(x)		((x) & EP_ST_MASK)
 #define EP_SET_ST(x, ee)	((x) = ((x) & ~EP_ST_MASK) | (ee))
 

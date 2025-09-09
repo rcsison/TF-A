@@ -102,16 +102,16 @@ static uint64_t opteed_sel1_interrupt_handler(uint32_t id,
 	assert(handle == cm_get_context(NON_SECURE));
 
 	/* Save the non-secure context before entering the OPTEE */
-	cm_el1_sysregs_context_save(NON_SECURE);
+	cm_el1_sysregs_context_save((uint32_t)NON_SECURE);
 
 	/* Get a reference to this cpu's OPTEE context */
 	linear_id = plat_my_core_pos();
 	optee_ctx = &opteed_sp_context[linear_id];
 	assert(&optee_ctx->cpu_ctx == cm_get_context(SECURE));
 
-	cm_set_elr_el3(SECURE, (uint64_t)&optee_vector_table->fiq_entry);
-	cm_el1_sysregs_context_restore(SECURE);
-	cm_set_next_eret_context(SECURE);
+	cm_set_elr_el3((uint32_t)SECURE, (uint64_t)&optee_vector_table->fiq_entry);
+	cm_el1_sysregs_context_restore((uint32_t)SECURE);
+	cm_set_next_eret_context((uint32_t)SECURE);
 
 	/*
 	 * Tell the OPTEE that it has to handle an FIQ (synchronously).
@@ -175,7 +175,7 @@ static int32_t opteed_setup(void)
 	 * absence is a critical failure.  TODO: Add support to
 	 * conditionally include the SPD service
 	 */
-	optee_ep_info = bl31_plat_get_next_image_ep_info(SECURE);
+	optee_ep_info = bl31_plat_get_next_image_ep_info((uint32_t)SECURE);
 	if (optee_ep_info == NULL) {
 		WARN("No OPTEE provided by BL2 boot loader, Booting device"
 			" without OPTEE initialization. SMC`s destined for OPTEE"
@@ -196,7 +196,7 @@ static int32_t opteed_setup(void)
 	tl = (void *)optee_ep_info->args.arg3;
 
 	if (transfer_list_check_header(tl)) {
-		te = transfer_list_find(tl, TL_TAG_FDT);
+		te = transfer_list_find(tl, (uint32_t)TL_TAG_FDT);
 		dt = transfer_list_entry_data(te);
 
 		opteed_rw = GET_RW(optee_ep_info->spsr);
@@ -225,7 +225,7 @@ static int32_t opteed_setup(void)
 #endif /* TRANSFER_LIST */
 	{
 		/* Default handoff arguments */
-		opteed_rw = optee_ep_info->args.arg0;
+		opteed_rw = (uint32_t)optee_ep_info->args.arg0;
 		arg0 = optee_ep_info->args.arg1; /* opteed_pageable_part */
 		arg1 = optee_ep_info->args.arg2; /* opteed_mem_limit */
 		arg2 = optee_ep_info->args.arg3; /* dt_addr */
@@ -273,7 +273,7 @@ opteed_init_with_entry_point(entry_point_info_t *optee_entry_point)
 	rc = opteed_synchronous_sp_entry(optee_ctx);
 	assert(rc != 0);
 
-	return rc;
+	return (int32_t)rc;
 }
 
 #if !OPTEE_ALLOW_SMC_LOAD
@@ -284,7 +284,7 @@ static int32_t opteed_init(void)
 	 * Get information about the OP-TEE (BL32) image. Its
 	 * absence is a critical failure.
 	 */
-	optee_entry_point = bl31_plat_get_next_image_ep_info(SECURE);
+	optee_entry_point = bl31_plat_get_next_image_ep_info((uint32_t)SECURE);
 	return opteed_init_with_entry_point(optee_entry_point);
 }
 #endif  /* !OPTEE_ALLOW_SMC_LOAD */
@@ -663,7 +663,7 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		 */
 		assert(handle == cm_get_context(NON_SECURE));
 
-		cm_el1_sysregs_context_save(NON_SECURE);
+		cm_el1_sysregs_context_save((uint32_t)NON_SECURE);
 
 		/*
 		 * We are done stashing the non-secure context. Ask the
@@ -694,15 +694,15 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		 * flags as appropriate.
 		 */
 		if (GET_SMC_TYPE(smc_fid) == (uint32_t)SMC_TYPE_FAST) {
-			cm_set_elr_el3(SECURE, (uint64_t)
+			cm_set_elr_el3((uint32_t)SECURE, (uint64_t)
 					&optee_vector_table->fast_smc_entry);
 		} else {
-			cm_set_elr_el3(SECURE, (uint64_t)
+			cm_set_elr_el3((uint32_t)SECURE, (uint64_t)
 					&optee_vector_table->yield_smc_entry);
 		}
 
-		cm_el1_sysregs_context_restore(SECURE);
-		cm_set_next_eret_context(SECURE);
+		cm_el1_sysregs_context_restore((uint32_t)SECURE);
+		cm_set_next_eret_context((uint32_t)SECURE);
 
 		write_ctx_reg(get_gpregs_ctx(&optee_ctx->cpu_ctx),
 			      CTX_GPREG_X4,
@@ -810,15 +810,15 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		 * and return to the non-secure state.
 		 */
 		assert(handle == cm_get_context(SECURE));
-		cm_el1_sysregs_context_save(SECURE);
+		cm_el1_sysregs_context_save((uint32_t)SECURE);
 
 		/* Get a reference to the non-secure context */
-		ns_cpu_context = cm_get_context(NON_SECURE);
+		ns_cpu_context = cm_get_context((uint32_t)NON_SECURE);
 		assert(ns_cpu_context);
 
 		/* Restore non-secure state */
-		cm_el1_sysregs_context_restore(NON_SECURE);
-		cm_set_next_eret_context(NON_SECURE);
+		cm_el1_sysregs_context_restore((uint32_t)NON_SECURE);
+		cm_set_next_eret_context((uint32_t)NON_SECURE);
 
 		SMC_RET4(ns_cpu_context, x1, x2, x3, x4);
 
@@ -828,7 +828,7 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 	 */
 	case TEESMC_OPTEED_RETURN_FIQ_DONE:
 		/* Get a reference to the non-secure context */
-		ns_cpu_context = cm_get_context(NON_SECURE);
+		ns_cpu_context = cm_get_context((uint32_t)NON_SECURE);
 		assert(ns_cpu_context);
 
 		/*
@@ -836,8 +836,8 @@ static uintptr_t opteed_smc_handler(uint32_t smc_fid,
 		 * secure system register context since OPTEE was supposed
 		 * to preserve it during S-EL1 interrupt handling.
 		 */
-		cm_el1_sysregs_context_restore(NON_SECURE);
-		cm_set_next_eret_context(NON_SECURE);
+		cm_el1_sysregs_context_restore((uint32_t)NON_SECURE);
+		cm_set_next_eret_context((uint32_t)NON_SECURE);
 
 		SMC_RET0((uint64_t) ns_cpu_context);
 

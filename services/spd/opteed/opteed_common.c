@@ -24,7 +24,7 @@ void opteed_init_optee_ep_state(struct entry_point_info *optee_entry_point,
 				uint64_t arg1, uint64_t arg2, uint64_t arg3,
 				optee_context_t *optee_ctx)
 {
-	uint32_t ep_attr;
+	u_register_t ep_attr;
 
 	/* Passing a NULL context is a critical programming error */
 	assert(optee_ctx);
@@ -36,7 +36,7 @@ void opteed_init_optee_ep_state(struct entry_point_info *optee_entry_point,
 	optee_ctx->state = 0;
 	set_optee_pstate(optee_ctx->state, OPTEE_PSTATE_OFF);
 
-	cm_set_context(&optee_ctx->cpu_ctx, SECURE);
+	cm_set_context(&optee_ctx->cpu_ctx, (uint32_t)SECURE);
 
 	/* initialise an entrypoint to set up the CPU context */
 	ep_attr = SECURE | EP_ST_ENABLE;
@@ -80,8 +80,8 @@ uint64_t opteed_synchronous_sp_entry(optee_context_t *optee_ctx)
 
 	/* Apply the Secure EL1 system register context and switch to it */
 	assert(cm_get_context(SECURE) == &optee_ctx->cpu_ctx);
-	cm_el1_sysregs_context_restore(SECURE);
-	cm_set_next_eret_context(SECURE);
+	cm_el1_sysregs_context_restore((uint32_t)SECURE);
+	cm_set_next_eret_context((uint32_t)SECURE);
 
 	rc = opteed_enter_sp(&optee_ctx->c_rt_ctx);
 #if ENABLE_ASSERTIONS
@@ -105,7 +105,7 @@ void opteed_synchronous_sp_exit(optee_context_t *optee_ctx, uint64_t ret)
 	assert(optee_ctx != NULL);
 	/* Save the Secure EL1 system register context */
 	assert(cm_get_context(SECURE) == &optee_ctx->cpu_ctx);
-	cm_el1_sysregs_context_save(SECURE);
+	cm_el1_sysregs_context_save((uint32_t)SECURE);
 
 	assert(optee_ctx->c_rt_ctx != 0);
 	opteed_exit_sp(optee_ctx->c_rt_ctx, ret);
