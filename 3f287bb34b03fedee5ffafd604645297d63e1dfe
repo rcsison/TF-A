@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a794e114_47a665b3",
+        "filename": "drivers/arm/gic/v3/gicv3_helpers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-09T16:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec310123_c7a40872",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 1
+      },
+      "revId": "3f287bb34b03fedee5ffafd604645297d63e1dfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7acb7211_009d9204",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54cc9dc1_d32e7a7d",
+        "filename": "drivers/arm/gic/v3/gicv3_helpers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-09T16:23:27Z",
+      "side": 1,
+      "message": "For enabling the vlpi_base, it will first read the register and only set for the specific bit, so the other config will be left intact.",
+      "parentUuid": "3ad5513e_bb54e16a",
+      "range": {
+        "startLine": 526,
+        "startChar": 28,
+        "endLine": 526,
+        "endChar": 37
+      },
+      "revId": "3f287bb34b03fedee5ffafd604645297d63e1dfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f6a6d0a_95c66ae3",
         "filename": "drivers/arm/gic/v3/gits_helpers.c",
         "patchSetId": 3
@@ -77,6 +125,24 @@
       "writtenOn": "2025-09-09T05:55:47Z",
       "side": 1,
       "message": "redundant assert. This failing can only mean hardware failure and this out of our control",
+      "revId": "3f287bb34b03fedee5ffafd604645297d63e1dfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fc1332_57535ac6",
+        "filename": "drivers/arm/gic/v3/gits_helpers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-09T16:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6a6d0a_95c66ae3",
       "revId": "3f287bb34b03fedee5ffafd604645297d63e1dfe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -94,6 +160,24 @@
       "writtenOn": "2025-09-09T05:55:47Z",
       "side": 1,
       "message": "ditto",
+      "revId": "3f287bb34b03fedee5ffafd604645297d63e1dfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2d8382_ca405fe6",
+        "filename": "drivers/arm/gic/v3/gits_helpers.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-09T16:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44855610_d0f3f76a",
       "revId": "3f287bb34b03fedee5ffafd604645297d63e1dfe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
