@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3553fe69_bb0ca02b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-09T12:59:57Z",
+      "side": 1,
+      "message": "Thanks for the change, Juan did a similar change : https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/42474\n\nBoth are doing the similar change",
+      "revId": "5f7a926d755da6ae0ef69cfb26cca18c10dca0aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
