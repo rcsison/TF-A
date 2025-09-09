@@ -16,6 +16,24 @@
       "message": "nit: lines are too long and gerrit wraps them. They should be 72 characters",
       "revId": "4f10f3dad4ab0ab5d6c40a527371ddfe5bd344ed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af350178_70699a8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001591
+      },
+      "writtenOn": "2025-09-09T17:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a247c8_b7930063",
+      "revId": "4f10f3dad4ab0ab5d6c40a527371ddfe5bd344ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
