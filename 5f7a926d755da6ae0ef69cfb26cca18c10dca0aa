@@ -16,6 +16,23 @@
       "message": "Thanks for the change, Juan did a similar change : https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/42474\n\nBoth are doing the similar change",
       "revId": "5f7a926d755da6ae0ef69cfb26cca18c10dca0aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45f1231_8fd6ef62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-09T13:38:02Z",
+      "side": 1,
+      "message": "Does backward compatibility of this SMC call matter ? ie, does an older version of TF-A implementing the old interface will need to work with an RMM using the latest version of this call ?",
+      "revId": "5f7a926d755da6ae0ef69cfb26cca18c10dca0aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
