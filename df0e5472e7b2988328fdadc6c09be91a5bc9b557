@@ -39,6 +39,30 @@
       },
       "revId": "df0e5472e7b2988328fdadc6c09be91a5bc9b557",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3710ca23_af07e811",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-09T13:36:34Z",
+      "side": 1,
+      "message": "realized that MEC_REFRESH call modified in this patch is not backward compatible.\n\nbut backward compatibility may not matter since RMM does not make use of this call. Just a version bump may be sufficient.",
+      "parentUuid": "33bdfed6_62daa206",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "df0e5472e7b2988328fdadc6c09be91a5bc9b557",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
