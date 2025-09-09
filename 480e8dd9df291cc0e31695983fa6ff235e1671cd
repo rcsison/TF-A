@@ -51,6 +51,24 @@
       "message": "Unrelated change for this patch.",
       "revId": "480e8dd9df291cc0e31695983fa6ff235e1671cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a964f5_52ab1ea8",
+        "filename": "plat/arm/common/arm_bl2_setup.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-09T15:47:33Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "faf8cbb1_ae1cbbdb",
+      "revId": "480e8dd9df291cc0e31695983fa6ff235e1671cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
