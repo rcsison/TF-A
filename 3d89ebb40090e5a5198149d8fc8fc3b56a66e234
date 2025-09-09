@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8379a8a0_44b8eee1",
+        "filename": "plat/ti/k3low/common/am62l_bl1_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-09-09T20:00:16Z",
+      "side": 1,
+      "message": "Yes, will include \u0027plat_private.h\u0027 instead.",
+      "parentUuid": "f5966d28_44c3b3b4",
+      "revId": "3d89ebb40090e5a5198149d8fc8fc3b56a66e234",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99bed9e0_f0fcac97",
         "filename": "plat/ti/k3low/common/am62l_bl1_setup.c",
         "patchSetId": 4
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fa6b4f8_e636af3f",
+        "filename": "plat/ti/k3low/common/am62l_bl1_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-09-09T20:00:16Z",
+      "side": 1,
+      "message": "Well, the symbols \u0027BL1_RO_BASE\u0027 etc are typically populated after linking phase. So, moving this const structure to outside of the function means compile time initialization, which is incorrect in this scenario.",
+      "parentUuid": "99bed9e0_f0fcac97",
+      "revId": "3d89ebb40090e5a5198149d8fc8fc3b56a66e234",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f5a221d_384ac997",
         "filename": "plat/ti/k3low/common/am62l_bl1_setup.c",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2025-08-18T16:31:29Z",
       "side": 1,
       "message": "__func__ is fine for debugging, don\u0027t leave them in the final printouts.",
+      "revId": "3d89ebb40090e5a5198149d8fc8fc3b56a66e234",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42cca516_5444e65a",
+        "filename": "plat/ti/k3low/common/am62l_bl1_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000876
+      },
+      "writtenOn": "2025-09-09T20:00:16Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "2f5a221d_384ac997",
       "revId": "3d89ebb40090e5a5198149d8fc8fc3b56a66e234",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
