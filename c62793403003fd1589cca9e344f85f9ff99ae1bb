@@ -39,6 +39,24 @@
       "message": "https://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a.git/+/refs/heads/master/plat/arm/board/fvp/fdts/fvp_spmc_optee_sp_manifest.dts#24\n\nShould we update this as well?",
       "revId": "c62793403003fd1589cca9e344f85f9ff99ae1bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "447ded41_a0d0d09e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-09-09T17:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "526d0922_41c3aeb6",
+      "revId": "c62793403003fd1589cca9e344f85f9ff99ae1bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
