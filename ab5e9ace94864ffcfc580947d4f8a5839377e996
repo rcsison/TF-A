@@ -22,6 +22,30 @@
       },
       "revId": "ab5e9ace94864ffcfc580947d4f8a5839377e996",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d94938_9743ff8e",
+        "filename": "bl2/bl2.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000101
+      },
+      "writtenOn": "2025-09-09T16:28:43Z",
+      "side": 1,
+      "message": "Yes much simpler, done!",
+      "parentUuid": "d78fb2e7_294393c7",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 80
+      },
+      "revId": "ab5e9ace94864ffcfc580947d4f8a5839377e996",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
