@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bdfed6_62daa206",
+        "filename": "docs/components/rmm-el3-comms-spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2025-09-09T13:01:31Z",
+      "side": 1,
+      "message": "This number needs to be bumped up. RMM will probably ignore this for the MEC_REFRESH call as it is a trivial backward compatible change but this is to stick to the versioning scheme.",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "df0e5472e7b2988328fdadc6c09be91a5bc9b557",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
