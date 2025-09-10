@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0c794b_4c7a12ab",
+        "filename": "docs/components/ffa-manifest-binding.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-09-10T08:57:18Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 194,
+        "startChar": 28,
+        "endLine": 194,
+        "endChar": 29
+      },
+      "revId": "729a66a1ad16557d5748691eb5c21129503399b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
