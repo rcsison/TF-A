@@ -16,6 +16,23 @@
       "message": "Apply Verified+1 from top patch",
       "revId": "d5a757594a828cd595bcb5ca7767f8b72e4ba271",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65c14d8_a23705b6",
+        "filename": "drivers/st/uart/aarch64/stm32_console.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-10T09:40:39Z",
+      "side": 1,
+      "message": "Just wondering - since this function now returns void, should we also update the return value of ``console_stm32_flush`` accordingly?",
+      "revId": "d5a757594a828cd595bcb5ca7767f8b72e4ba271",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
