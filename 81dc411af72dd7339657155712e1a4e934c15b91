@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bbc7186_430f82fb",
+        "filename": "include/services/ffa_svc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-09-10T08:56:17Z",
+      "side": 1,
+      "message": "This is now part of FF-A v1.3 ALP2?",
+      "range": {
+        "startLine": 210,
+        "startChar": 9,
+        "endLine": 210,
+        "endChar": 39
+      },
+      "revId": "81dc411af72dd7339657155712e1a4e934c15b91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
