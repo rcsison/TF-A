@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f33b07c_8abe99b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-10T08:53:39Z",
+      "side": 1,
+      "message": "The previous CI build was OK, and the only change compared to previous version is a typo correction in a commit message. The CI issue is not related to the patch. Override V+1 vote.",
+      "revId": "3b319f0efb187ebc51a3f77699e8f6cf2d4c1c31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
