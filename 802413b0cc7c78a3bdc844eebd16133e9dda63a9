@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36321944_159842ed",
+        "filename": "plat/common/plat_spmd_manifest.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-10T09:32:59Z",
+      "side": 1,
+      "message": "It\u0027s same. However, for the readbility, it would be good to reduce the use of amount of #ifdef.\n\nIt can do #ifdef by wrapping mapping/unmapping logic.\nBut, to use of #ifdef block, I\u0027m afraid of readability.\n\nSo, I prefer to remain just as it is by separating the block for implmentation.",
+      "parentUuid": "751509ec_c91b39b2",
+      "revId": "802413b0cc7c78a3bdc844eebd16133e9dda63a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ab58793_74af6b23",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31bbe49_35269928",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-10T09:32:59Z",
+      "side": 1,
+      "message": "okay. Thanks!",
+      "parentUuid": "6ab58793_74af6b23",
+      "range": {
+        "startLine": 649,
+        "startChar": 21,
+        "endLine": 653,
+        "endChar": 6
+      },
+      "revId": "802413b0cc7c78a3bdc844eebd16133e9dda63a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b409aad_d52df289",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-09-10T09:02:46Z",
       "side": 1,
       "message": "Won\u0027t this always evaluate to true since (at least in the context of AArch64), the entry point args are always uint64_t? \n\n``` c\ntypedef struct aapcs64_params {\n\tuint64_t arg0;\n\tuint64_t arg0;\n\tuint64_t arg1;\n\tuint64_t arg2;\n\tuint64_t arg3;\n        ...\n}\n```",
+      "range": {
+        "startLine": 691,
+        "startChar": 0,
+        "endLine": 691,
+        "endChar": 2
+      },
+      "revId": "802413b0cc7c78a3bdc844eebd16133e9dda63a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c11d900_0e6b970c",
+        "filename": "services/std_svc/spmd/spmd_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-10T09:32:59Z",
+      "side": 1,
+      "message": "This is to discern the 32bit architecture since the manifest\u0027s target args is different.\nSince I don\u0027t want to add ifdef __aarch64__. I\u0027ve used this.",
+      "parentUuid": "8b409aad_d52df289",
       "range": {
         "startLine": 691,
         "startChar": 0,
