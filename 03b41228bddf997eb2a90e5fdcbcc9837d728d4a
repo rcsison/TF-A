@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec25441_2f3375a1",
+        "filename": "bl31/bl31.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-10T11:14:52Z",
+      "side": 1,
+      "message": "AFAIK, this option seems specific to the Arm platform. Would it be possible instead to set the CRYPTO_SUPPORT macro to 1 within the TC platform file?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 20
+      },
+      "revId": "03b41228bddf997eb2a90e5fdcbcc9837d728d4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
