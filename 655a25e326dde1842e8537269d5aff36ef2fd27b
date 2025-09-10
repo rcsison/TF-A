@@ -39,6 +39,30 @@
       },
       "revId": "655a25e326dde1842e8537269d5aff36ef2fd27b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a47ef9b_d84fbb89",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-10T06:04:46Z",
+      "side": 1,
+      "message": "Nope. the above \"te\" is for TL_TAG_DT_SPMC_MANIFEST\nand this te is for \"TPM event log\"",
+      "parentUuid": "85863fc4_f6d84f0a",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 19
+      },
+      "revId": "655a25e326dde1842e8537269d5aff36ef2fd27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
