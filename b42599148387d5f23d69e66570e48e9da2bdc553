@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d83d86_6b1a2e9c",
+        "filename": "make_helpers/toolchain.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T13:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ed38509_866ce445",
+      "revId": "b42599148387d5f23d69e66570e48e9da2bdc553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32293fc4_9ec01c59",
@@ -82,6 +100,78 @@
         "startChar": 72,
         "endLine": 357,
         "endChar": 83
+      },
+      "revId": "b42599148387d5f23d69e66570e48e9da2bdc553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e82fd3b_098cfe8b",
+        "filename": "make_helpers/toolchain.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T13:15:37Z",
+      "side": 1,
+      "message": "ah we only talked about the external interface, this is separate. I\u0027ve added a helper.",
+      "parentUuid": "32293fc4_9ec01c59",
+      "range": {
+        "startLine": 357,
+        "startChar": 60,
+        "endLine": 357,
+        "endChar": 89
+      },
+      "revId": "b42599148387d5f23d69e66570e48e9da2bdc553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c8e3a9_3688cb45",
+        "filename": "make_helpers/toolchain.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T13:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a2a594_dfa23310",
+      "range": {
+        "startLine": 357,
+        "startChar": 72,
+        "endLine": 357,
+        "endChar": 83
+      },
+      "revId": "b42599148387d5f23d69e66570e48e9da2bdc553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477eac85_de320791",
+        "filename": "make_helpers/toolchain.mk",
+        "patchSetId": 13
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T13:15:37Z",
+      "side": 1,
+      "message": "There are 2 problems with this\na) I don\u0027t understand how would the top level `ld_option` communicate this? Would every call need an argument?\nb) I can\u0027t for the life of me make it work :D",
+      "parentUuid": "5c0fd852_27145a26",
+      "range": {
+        "startLine": 357,
+        "startChar": 48,
+        "endLine": 357,
+        "endChar": 54
       },
       "revId": "b42599148387d5f23d69e66570e48e9da2bdc553",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
