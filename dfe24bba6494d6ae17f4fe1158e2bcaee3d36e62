@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8270a54_eeb0e761",
+        "filename": "lib/cpus/cpu-ops.mk",
+        "patchSetId": 20
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T13:15:32Z",
+      "side": 1,
+      "message": "I see, I\u0027ve you\u0027ve convinced me. I even tried it with clang:aarch64-none-elf-ld.bfd and it works for all.",
+      "parentUuid": "ed00e367_c92164fc",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1167,
+        "endChar": 5
+      },
+      "revId": "dfe24bba6494d6ae17f4fe1158e2bcaee3d36e62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d74a798_73ecbaef",
@@ -89,6 +113,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ba35b2_667bb03a",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 20
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T13:15:32Z",
+      "side": 1,
+      "message": "done, I\u0027ve tried making the spacing more consistent elsewhere too.",
+      "parentUuid": "1d74a798_73ecbaef",
+      "revId": "dfe24bba6494d6ae17f4fe1158e2bcaee3d36e62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9e5d793_6da5b528",
@@ -102,6 +144,24 @@
       "writtenOn": "2025-09-05T14:09:22Z",
       "side": 1,
       "message": "Missing indentation (8 spaces)",
+      "revId": "dfe24bba6494d6ae17f4fe1158e2bcaee3d36e62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fe6fbb_dd60f6a5",
+        "filename": "make_helpers/cflags.mk",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T13:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e5d793_6da5b528",
       "revId": "dfe24bba6494d6ae17f4fe1158e2bcaee3d36e62",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
