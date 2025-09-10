@@ -343,6 +343,13 @@ ifndef toolchain-mk
 
         toolchain-derive = $(if $3,$(call toolchain-derive-$1-$2,$3))
 
+        #
+        # Compiler configuration for the correct ARCH
+        #
+        target-aarch32-arm-clang  := -target arm-arm-none-eabi
+        target-aarch64-arm-clang  := -target aarch64-arm-none-eabi
+        target-aarch32-llvm-clang := -target arm-arm-none-eabi
+        target-aarch64-llvm-clang := -target aarch64-arm-none-elf
 
         #
         # Discover whether a linker supports any given option (passed in $(1))

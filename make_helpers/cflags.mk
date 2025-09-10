@@ -7,14 +7,6 @@
 GCC_V_OUTPUT		:=	$(if $($(ARCH)-cc),$(shell $($(ARCH)-cc) -v 2>&1))
 PIE_FOUND		:=	$(findstring --enable-default-pie,${GCC_V_OUTPUT})
 
-################################################################################
-# Compiler Configuration for the correct ARCH
-################################################################################
-target-aarch32-arm-clang	:=	-target arm-arm-none-eabi
-target-aarch64-arm-clang	:=	-target aarch64-arm-none-eabi
-target-aarch32-llvm-clang	:=	-target arm-arm-none-eabi
-target-aarch64-llvm-clang	:=	-target aarch64-arm-none-elf
-
 ifneq (${DEBUG}, 0)
 	cflags-common		+=	-g -gdwarf-4
 endif #(Debug)
