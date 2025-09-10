@@ -33,6 +33,24 @@
       "message": "I don\u0027t think the TODO here is coming out very clearly. What is todo?\nIs there a cleaner implementation expected to come in future?",
       "revId": "c4babc4fd0b0939c23063343a875edf94ad9fd52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8063a9_f421ec98",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T06:46:19Z",
+      "side": 1,
+      "message": "yes, there are a number of competing efforts to make these structures more performant with many cores. This is a reminder to consider it alongside them.",
+      "parentUuid": "201d6a9f_0c2b5076",
+      "revId": "c4babc4fd0b0939c23063343a875edf94ad9fd52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
