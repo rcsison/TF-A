@@ -22,6 +22,30 @@
       },
       "revId": "68b28e9c191f300ae1b460dfd9a770940771c4c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e860096_df8479b9",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-10T21:09:40Z",
+      "side": 1,
+      "message": "We discussed that the FVP platform can always attach the debug software to it.",
+      "parentUuid": "68af2b23_8ca06e5c",
+      "range": {
+        "startLine": 595,
+        "startChar": 3,
+        "endLine": 596,
+        "endChar": 37
+      },
+      "revId": "68b28e9c191f300ae1b460dfd9a770940771c4c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
