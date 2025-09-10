@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d363b4ca_a5f3d8ab",
+        "filename": "services/std_svc/drtm/drtm_dma_prot.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-10T18:53:44Z",
+      "side": 1,
+      "message": "Trying to think of a better way of doing this",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "7643e4c05c582f9a3afed368892f8c4b1bfd8203",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
