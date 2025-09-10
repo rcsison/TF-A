@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68af2b23_8ca06e5c",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-10T05:24:04Z",
+      "side": 1,
+      "message": "what is FVP debug and is that the same as architectural debug? Why is it always enabled?",
+      "range": {
+        "startLine": 595,
+        "startChar": 3,
+        "endLine": 596,
+        "endChar": 37
+      },
+      "revId": "68b28e9c191f300ae1b460dfd9a770940771c4c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
