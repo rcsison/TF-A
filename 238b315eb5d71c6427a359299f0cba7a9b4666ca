@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d62a0ef_df84f213",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2025-09-10T13:33:33Z",
+      "side": 1,
+      "message": "Rearrangement is leading to static checks failure. Please let us know if you have some way to resolve it.",
+      "parentUuid": "4377df72_ec826176",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a841676b_4538db79",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-28T15:56:38Z",
       "side": 1,
       "message": "what does this file have to do with ep_info?",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b351a6_1ca07328",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2025-09-10T13:33:33Z",
+      "side": 1,
+      "message": "1. there are macros like SECURE. if we remove ep_info from include it leads to build error.  \n\n2. simd_ctx.h has two direct dependencies:\n- \u003clib/utils_def.h\u003e for U()/UL()/ULL() used by CTX_SIMD_* constants\n- \u003cstdbool.h\u003e for the \u0027bool\u0027 used in the SIMD save/restore hint\n\nThese used to arrive transitively (e.g. context.h → cpu_data.h), but that path no longer applies, exposing build errors. \nep_info.h is fixing it.\n\n3.Rearrangement of includes are leading to static checks failure. Please let us know if you have some way to resolve it.",
+      "parentUuid": "a841676b_4538db79",
       "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0556193_c11394ad",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2025-09-10T13:33:33Z",
+      "side": 1,
+      "message": "1. Required for spd_pm_ops_t used by services/std_svc/rmmd/rmmd_private.h.\n  This used to come in transitively via context.h -\u003e cpu_data.h -\u003e  \u003clib/psci/psci.h\u003e,\n  which is no longer the case, so include it explicitly here.\n\n2.Rearrangement of includes are leading to static checks failure. Please let us know if you have some way to resolve it.",
+      "parentUuid": "250af588_4b7cf18b",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3939a4c8_e7b18b33",
@@ -69,6 +123,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47d6ee6_718b63bb",
+        "filename": "include/lib/el3_runtime/aarch64/context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2025-09-10T13:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3939a4c8_e7b18b33",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf47324_ea2c4d0e",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-08-28T15:56:38Z",
       "side": 1,
       "message": "this should be on line 102 as it avoids the extra #if",
+      "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b403bb_70444056",
+        "filename": "include/lib/el3_runtime/cpu_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2025-09-10T13:33:33Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "1cf47324_ea2c4d0e",
       "revId": "238b315eb5d71c6427a359299f0cba7a9b4666ca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
