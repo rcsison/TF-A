@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4cc70c_0e69dc6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-10T07:38:47Z",
+      "side": 1,
+      "message": "Hi Clément, thanks for the update. The Code-Owner-Review+1 vote is reverved for Code owners as listed here: https://trustedfirmware-a.readthedocs.io/en/latest/about/maintainers.html#code-owners. I\u0027ll then remove your vote and put mine instead. The Code-Review+1 vote is also not really necessary for your own patches, but I\u0027ll leave it as-is.",
+      "revId": "8ad5ea03b5aebbfb275e347857e93f0bd6035eb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
