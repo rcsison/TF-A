@@ -397,3 +397,10 @@ ifneq (${ENABLE_FEAT_MPAM_PE_BW_CTRL},0)
                 $(error "ENABLE_FEAT_MPAM_PW_BW_CTRL requires ENABLE_FEAT_MPAM")
         endif
 endif #(ENABLE_FEAT_MPAM_PE_BW_CTRL)
+
+ifneq (${DYNAMIC_WORKAROUND_CVE_2018_3639},0)
+        ifeq (${WORKAROUND_CVE_2018_3639},0)
+                $(error "Error: WORKAROUND_CVE_2018_3639 must be 1 if DYNAMIC_WORKAROUND_CVE_2018_3639 is 1")
+        endif
+endif
+
