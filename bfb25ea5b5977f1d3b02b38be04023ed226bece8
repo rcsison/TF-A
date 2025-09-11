@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4870c5ad_3cca8a5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-09-11T06:49:54Z",
+      "side": 1,
+      "message": "There\u0027s not a single typecast in the patch. Please improve the summary.",
+      "revId": "bfb25ea5b5977f1d3b02b38be04023ed226bece8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
