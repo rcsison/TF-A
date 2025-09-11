@@ -234,6 +234,30 @@
       },
       "revId": "72ef89116ff5a3961578c158ac97e52be9e22b35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207d7db6_6de7c81e",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-09-11T09:19:46Z",
+      "side": 1,
+      "message": "I see - I\u0027m a little uneasy with using the transfer list in this way. I know it\u0027s a a little ugly but is there any reason we couldn\u0027t just use SPMC_spmd to avoid this check?",
+      "parentUuid": "c4689106_a3f8ed79",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 2
+      },
+      "revId": "72ef89116ff5a3961578c158ac97e52be9e22b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
