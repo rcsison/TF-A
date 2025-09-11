@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35d514cf_ed70f61e",
+        "filename": "Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-11T10:04:40Z",
+      "side": 1,
+      "message": "Should it be added to the list from line 668?",
+      "range": {
+        "startLine": 819,
+        "startChar": 1,
+        "endLine": 819,
+        "endChar": 32
+      },
+      "revId": "d7a2621a0748b275d77a3976125a5a2cd67438b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b96fd71_5bbe0494",
         "filename": "services/std_svc/spm/el3_spmc/spmc.h",
         "patchSetId": 7
