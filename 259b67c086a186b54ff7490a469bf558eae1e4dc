@@ -16,6 +16,29 @@
       "message": "CI ran on top",
       "revId": "259b67c086a186b54ff7490a469bf558eae1e4dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34615626_6851760c",
+        "filename": "bl2/bl2_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-09-11T08:55:23Z",
+      "side": 1,
+      "message": "is this true for RESET_TO_BL2/BL2_RUNS_AT_EL3 cases ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 71,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "259b67c086a186b54ff7490a469bf558eae1e4dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
