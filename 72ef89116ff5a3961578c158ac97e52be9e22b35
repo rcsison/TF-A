@@ -258,6 +258,30 @@
       },
       "revId": "72ef89116ff5a3961578c158ac97e52be9e22b35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2ac1b4_28bab87b",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-11T09:26:57Z",
+      "side": 1,
+      "message": "Well. with SPMC_AT_EL3 ifdef, we can do. However I think it would be better to use check the \"TL_TAG_DT_SPMC_MANIFEST\" entry as it is since it seems more general to check the existence of that entry.\n\nI think this ugly for compatibility with SPMC who doesn\u0027t understand transfer list\nand uses the \"unspec\" event log placeholder.\nBecause of \"this awful unspec placeholder\", this situation come :\\",
+      "parentUuid": "207d7db6_6de7c81e",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 2
+      },
+      "revId": "72ef89116ff5a3961578c158ac97e52be9e22b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
