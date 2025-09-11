@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa77d376_b1d9dcec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-11T10:46:26Z",
+      "side": 1,
+      "message": "Propagating Verified+1 from the top patch.",
+      "revId": "e7660fd84d3c905edc0fde2280090d555ec12689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
