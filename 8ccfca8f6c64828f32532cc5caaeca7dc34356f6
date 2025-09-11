@@ -22,6 +22,30 @@
       },
       "revId": "8ccfca8f6c64828f32532cc5caaeca7dc34356f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c5bf01_6e180424",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1001739
+      },
+      "writtenOn": "2025-09-11T07:56:39Z",
+      "side": 1,
+      "message": "Hi Jens Wiklander,\nNo, it is not essentially the same type(unsigned int) on both sides. GET_SMC_TYPE is of type unsigned int, while SMC_TYPE_FAST is of type unsigned long. Therefore, I have typecasted SMC_TYPE_FAST.",
+      "parentUuid": "b635f59a_4318a526",
+      "range": {
+        "startLine": 696,
+        "startChar": 32,
+        "endLine": 696,
+        "endChar": 40
+      },
+      "revId": "8ccfca8f6c64828f32532cc5caaeca7dc34356f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
