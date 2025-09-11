@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5964131a_aa0ae426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-09-11T16:16:52Z",
+      "side": 1,
+      "message": "Adding Marc and Olivier as reviewers for their inputs.",
+      "revId": "0488dcd8118d7974a74be49d8ce59926cc7e3339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa256d3_c9b2f88c",
+        "filename": "include/services/ffa_svc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-09-11T16:16:52Z",
+      "side": 1,
+      "message": "I have two concerns:\n\n1. FFA_VERSION_MINOR is used by both EL3 SPMC and SPMD. If we proceed with this, will tftf tests work with EL3 SPMC? Shouldn\u0027t SPMD be always v1.3 moving forward? Did you check if L3 tests pass?\n\n2. I believe this is very confusing. It would be better to use explicit macros. Can we declare these macros and use them directly at the instances where we use version attribute?\n\n#define FFA_VERSION_MINOR_2 U(2)\n#define FFA_VERSION_MINOR_3 U(3)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "0488dcd8118d7974a74be49d8ce59926cc7e3339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
