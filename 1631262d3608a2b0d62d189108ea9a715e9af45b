@@ -16,6 +16,24 @@
       "message": "this macro is used by EL3 SPMC as well. Is it intentional to bump the ff-a version of EL3 SPMC which may not implement v1.3 features on par with hafnium?",
       "revId": "1631262d3608a2b0d62d189108ea9a715e9af45b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c58fa0_cb5d4e7f",
+        "filename": "include/services/ffa_svc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-09-11T14:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fde3a81_6419a29e",
+      "revId": "1631262d3608a2b0d62d189108ea9a715e9af45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
