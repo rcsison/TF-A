@@ -80,6 +80,30 @@
       },
       "revId": "0488dcd8118d7974a74be49d8ce59926cc7e3339",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe66326_282e6b9d",
+        "filename": "include/services/ffa_svc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000098
+      },
+      "writtenOn": "2025-09-11T16:59:31Z",
+      "side": 1,
+      "message": "So tftf (nwd endpoint) shall be v1.3 but SWd (SPMC and SPMD) shall be v1.2. Is this a compatible choice?",
+      "parentUuid": "beb9c989_1a297398",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "0488dcd8118d7974a74be49d8ce59926cc7e3339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
