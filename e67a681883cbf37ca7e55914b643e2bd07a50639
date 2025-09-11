@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "021a2656_5b27e65e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-09-11T02:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e211551e_41d35ca1",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "e67a681883cbf37ca7e55914b643e2bd07a50639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb50dbcc_ce1d3281",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-04T20:22:48Z",
       "side": 1,
       "message": "arch.h and arch_helpers.h are redundant since they are internally included within arch_features.h.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "e67a681883cbf37ca7e55914b643e2bd07a50639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0d0e4b_f99e8ddc",
+        "filename": "lib/extensions/cpa2/cpa2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000340
+      },
+      "writtenOn": "2025-09-11T02:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb50dbcc_ce1d3281",
       "range": {
         "startLine": 9,
         "startChar": 0,
