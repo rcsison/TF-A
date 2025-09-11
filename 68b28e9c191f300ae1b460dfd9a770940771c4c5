@@ -70,6 +70,30 @@
       },
       "revId": "68b28e9c191f300ae1b460dfd9a770940771c4c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3617fa07_c0005523",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-11T14:39:27Z",
+      "side": 1,
+      "message": "The debug software is armDS, I discussed it with Manish B and Stuart Yoder. The FVP always allow to attach the armDS to it, and also the FVP does not an explicit bit in the register to indicate debug state. So in this case, we thought is it appropriate to always return 1 for FVP platform.\n\nhttps://gerrit.oss.arm.com/c/pdcs-platforms/ap/tf-topics/+/326122/1",
+      "parentUuid": "52cabe67_dfdce3b3",
+      "range": {
+        "startLine": 595,
+        "startChar": 3,
+        "endLine": 596,
+        "endChar": 37
+      },
+      "revId": "68b28e9c191f300ae1b460dfd9a770940771c4c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
