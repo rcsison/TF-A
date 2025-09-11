@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f87be6c_c35fb596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-09-11T09:24:34Z",
+      "side": 1,
+      "message": "Failures in the previous run don\u0027t seem related.\nretriggering CI+1 in case.",
+      "revId": "217a8ef72cc2baf0c2808746e0a68a8d0dd597c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
