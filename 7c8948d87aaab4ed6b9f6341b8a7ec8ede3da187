@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b8bf3b_51318f9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-09-11T06:33:54Z",
+      "side": 1,
+      "message": "Is this part of the quote from MISRA or a description of the patch?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "7c8948d87aaab4ed6b9f6341b8a7ec8ede3da187",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc99fdb_835f2373",
+        "filename": "include/export/common/ep_info_exp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-09-11T06:33:54Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "7c8948d87aaab4ed6b9f6341b8a7ec8ede3da187",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a19cf4_d8a30908",
+        "filename": "services/spd/opteed/opteed_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-09-11T06:33:54Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make more sense to fix cm_set_context() and all the other functions taking SECURE as an argument?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "7c8948d87aaab4ed6b9f6341b8a7ec8ede3da187",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8e28e7_0e7eba55",
+        "filename": "services/spd/opteed/opteed_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-09-11T06:33:54Z",
+      "side": 1,
+      "message": "Is there a way of avoiding casting the argument for transfer_list_find()?\nIt doesn\u0027t make sense to define an enum that always must be cast when used.",
+      "revId": "7c8948d87aaab4ed6b9f6341b8a7ec8ede3da187",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
