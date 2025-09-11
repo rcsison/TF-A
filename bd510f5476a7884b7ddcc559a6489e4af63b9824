@@ -142,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0085e6_bb7ef9ba",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2025-09-11T14:49:23Z",
+      "side": 1,
+      "message": "Closing this thread as discussion happening on other thread below b/w Soby and Boyan, where in there seems to be an agreement on how to handle this issue. Closing this bit.",
+      "parentUuid": "38f56cf6_bd83478b",
+      "range": {
+        "startLine": 787,
+        "startChar": 15,
+        "endLine": 787,
+        "endChar": 93
+      },
+      "revId": "bd510f5476a7884b7ddcc559a6489e4af63b9824",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00a4cda4_02f1e1cc",
