@@ -25,29 +25,55 @@ void __no_pauth pauth_init_enable_el1(void)
 
 void pauth_init(void)
 {
-	uint128_t keys = plat_init_apkey();
-	uint64_t key_lo = LO_64(keys);
-	uint64_t key_hi = HI_64(keys);
+	uint64_t key_lo;
+	uint64_t key_hi;
+	uint128_t keys;
+
+#if IMAGE_BL31
+	/*
+	 * Flush the keys to memory in case they are left somewhere in caches
+	 * from last power on. MMU is on, but caching isn't so we can't rely on
+	 * the cached value to be picked up. HW_ASSISTED_COHERENCY cores will
+	 * have both MMU and Caching enabled so cached values will be picked up.
+	 */
+#if HW_ASSISTED_COHERENCY || WARMBOOT_ENABLE_DCACHE_EARLY
+	flush_cpu_data(apiakey);
+#endif
+
+	/*
+	 * Only regenerate the keys if they were not previously generated.
+	 * Generating keys is likely to be a slow operation while gathering
+	 * entropy, reading TRNG devices, etc.
+	 */
+	key_lo = get_cpu_data(apiakey[0]);
+	if (key_lo == 0) {
+		keys = plat_init_apkey();
+		key_lo = LO_64(keys);
+		key_hi = HI_64(keys);
+	} else {
+		key_hi = get_cpu_data(apiakey[1]);
+	}
+#else
+	/* all other BLs simply need new keys */
+	keys = plat_init_apkey();
+	key_lo = LO_64(keys);
+	key_hi = HI_64(keys);
+#endif
+
+	/*
+	 * Save BL1 keys now as MMU and caching are on.
+	 *
+	 * BL31 may not have caching enabled yet (!HW_ASSISTED_COHERENCY) so do
+	 * the saving later to avoid having to fiddle with coherency.
+	 */
+#if IMAGE_BL1
+	bl1_apiakey[0] = key_lo;
+	bl1_apiakey[1] = key_hi;
+#endif
 
 	/* Program instruction key A used by the Trusted Firmware */
 	write_apiakeylo_el1(key_lo);
 	write_apiakeyhi_el1(key_hi);
-
-#if IMAGE_BL31
-	set_cpu_data(apiakey[0], key_lo);
-	set_cpu_data(apiakey[1], key_hi);
-
-	/*
-	 * In the warmboot entrypoint, cpu_data may have been written before
-	 * data caching was enabled. Flush the caches so nothing stale is read.
-	 */
-#if !(HW_ASSISTED_COHERENCY || WARMBOOT_ENABLE_DCACHE_EARLY)
-	flush_cpu_data(apiakey);
-#endif
-#elif IMAGE_BL1
-	bl1_apiakey[0] = key_lo;
-	bl1_apiakey[1] = key_hi;
-#endif
 }
 
 /*
