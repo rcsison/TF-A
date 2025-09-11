@@ -16,6 +16,23 @@
       "message": "CI ran on top patch",
       "revId": "eff659d29de19ea65a68f3d2a71ff6b1ad3406f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3002f47b_d5496cdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-09-11T14:15:42Z",
+      "side": 1,
+      "message": "Ping platform owners and get it reviewed",
+      "revId": "eff659d29de19ea65a68f3d2a71ff6b1ad3406f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
