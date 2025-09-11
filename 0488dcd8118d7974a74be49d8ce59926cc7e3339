@@ -39,6 +39,30 @@
       },
       "revId": "0488dcd8118d7974a74be49d8ce59926cc7e3339",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb9c989_1a297398",
+        "filename": "include/services/ffa_svc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000341
+      },
+      "writtenOn": "2025-09-11T16:40:24Z",
+      "side": 1,
+      "message": "Everything should work the same because the version for EL3 SPMC is preserved.\n\nDefining the macros you mentioned doesn\u0027t bring much value. Might as well use hard-coded values 2 and 3.\n\nThe point of the macro is to avoid having to redefine it in all places. Right? Unless I am missing something...\n\nSPMD can be v1.2 for EL3 SPMC. What is the trouble with this?",
+      "parentUuid": "1fa256d3_c9b2f88c",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "0488dcd8118d7974a74be49d8ce59926cc7e3339",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
