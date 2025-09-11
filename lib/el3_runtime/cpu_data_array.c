@@ -34,3 +34,14 @@ void cpu_data_init_cpu_ops(void)
 		set_cpu_data(cpu_ops_ptr, ops);
 	}
 }
+
+void cpu_data_init_apiakey(void)
+{
+#if ENABLE_PAUTH
+	uint64_t key_lo = read_apiakeylo_el1();
+	uint64_t key_hi = read_apiakeyhi_el1();
+
+	set_cpu_data(apiakey[0], key_lo);
+	set_cpu_data(apiakey[1], key_hi);
+#endif
+}
