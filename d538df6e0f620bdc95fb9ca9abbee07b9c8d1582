@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14f3fb13_f5283ddf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001739
+      },
+      "writtenOn": "2025-09-11T11:53:40Z",
+      "side": 1,
+      "message": "Hi @Jens Wiklander\nI will update the subject for this patch and include it in next patchset series",
+      "parentUuid": "585c566e_03ad191e",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "d538df6e0f620bdc95fb9ca9abbee07b9c8d1582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3731c7dc_f9633355",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-11T06:41:57Z",
       "side": 1,
       "message": "Please separate the quote from MISRA from the description of the patch with an empty line.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "d538df6e0f620bdc95fb9ca9abbee07b9c8d1582",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162b0563_99b86924",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001739
+      },
+      "writtenOn": "2025-09-11T11:53:40Z",
+      "side": 1,
+      "message": "Hi @Jens Wiklander \nSure, I’ll add an empty line before that sentence to separate it from the MISRA quote. I’ll make the change and include it in the next patchset series.",
+      "parentUuid": "3731c7dc_f9633355",
       "range": {
         "startLine": 10,
         "startChar": 0,
