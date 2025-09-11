@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "608a6b3e_8bbb5d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-11T15:52:30Z",
+      "side": 1,
+      "message": "Going to add platform hook for each platform. If the BL1 NV ctr is shared among all components, then skip the update of the nv ctr in BL1. But if the NV ctr is not shared, then the BL1 should update its nv ctr.",
+      "revId": "af90f0aa928898b9fe6542e0d9e02991022f571f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cbe618_056eec22",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-09-08T15:34:33Z",
       "side": 1,
       "message": "I didn\u0027t get significance of this change. It should be !IMAGE_BL1 instead right?\nBut anyways we need to look into all cases as mentioned earlier (by introducing platform call). I will think more about it and provide my opinion.",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 15
+      },
+      "revId": "af90f0aa928898b9fe6542e0d9e02991022f571f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88110204_3dfbd106",
+        "filename": "drivers/auth/auth_mod.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-11T15:52:30Z",
+      "side": 1,
+      "message": "It should be !IMAGE_BL1. But You mentioned before the BL1 counter need to be correct too, so the update should happen in BL1.",
+      "parentUuid": "11cbe618_056eec22",
       "range": {
         "startLine": 398,
         "startChar": 0,

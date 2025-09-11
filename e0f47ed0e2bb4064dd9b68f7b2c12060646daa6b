@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba63da5e_b2b9dae2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-11T15:52:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d1bcd2_efb7d8df",
+      "revId": "e0f47ed0e2bb4064dd9b68f7b2c12060646daa6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d0b2bf9_70ca5b6d",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-15T17:02:26Z",
       "side": 1,
       "message": "I understand the intent behind adding this check for !IMAGE_BL1, but it seems problematic - it completely bypasses NV counter upgrade during the BL1 stage. This is not always correct.\n\nOn Arm platforms that generally follow the TBBR CoT, a single Trusted NV counter is shared across all secure images. However, this is not a common rule. Some platforms may implement per-component NV counters. In such cases, this blanket check becomes inappropriate and may prevent legitimate upgrades.\n\nIf the goal is to skip NV counter upgrades during a trial run, it\u0027s better to query the platform to determine whether it uses a common NV counter or per-component counters, and proceed accordingly.\n\nAlso, this check is only relevant when PSA_FWU_SUPPORT is enabled. Without it, BL1 should be allowed to upgrade the NV counter as needed.\n\nIt\u0027s also worth noting that most external platforms follow a RESET_TO_BL2 model. That\u0027s why this logic was kept as-is without introducing platform-specific hooks. However, I agree it’s better to refine this for BL1-to-BL2 flows to ensure broader platform compatibility.",
+      "range": {
+        "startLine": 398,
+        "startChar": 6,
+        "endLine": 398,
+        "endChar": 16
+      },
+      "revId": "e0f47ed0e2bb4064dd9b68f7b2c12060646daa6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3decaf3a_13637074",
+        "filename": "drivers/auth/auth_mod.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1001312
+      },
+      "writtenOn": "2025-09-11T15:52:30Z",
+      "side": 1,
+      "message": "I changed it because of the NV ctr update test. The NV ctr should not be upgraded in trial run, but bl1 does not know if it is trial run or not as it does not parse the GPT table. So the nv ctr upgrade even in trial run. Do you know any of the api for query the platform for the CoT type? Thank you.",
+      "parentUuid": "2d0b2bf9_70ca5b6d",
       "range": {
         "startLine": 398,
         "startChar": 6,
