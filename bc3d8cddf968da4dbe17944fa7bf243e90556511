@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc00cd8_06dc1c57",
+        "filename": "plat/arm/board/fvp/fvp_gicv3.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-09-11T12:49:25Z",
+      "side": 1,
+      "message": "nit: RESET_TO_BL2 implies BL2_RUNS_AT_EL3 (only this macro would have been sufficient",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "bc3d8cddf968da4dbe17944fa7bf243e90556511",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
