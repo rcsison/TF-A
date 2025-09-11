@@ -8,6 +8,7 @@
 #include <stddef.h>
 
 #include <arch.h>
+#include <arch_features.h>
 #include <arch_helpers.h>
 #include <common/bl_common.h>
 #include <context.h>
@@ -313,8 +314,11 @@ void psci_arch_setup(void)
 	write_cntfrq_el0(plat_get_syscnt_freq2());
 #endif
 
-	/* Initialize the cpu_ops pointer. */
+	/* Do one time cpu_data initialisation. */
 	cpu_data_init_cpu_ops();
+	if (is_feat_pauth_supported()) {
+		cpu_data_init_apiakey();
+	}
 
 	/* Having initialized cpu_ops, we can now print errata status */
 	print_errata_status();
