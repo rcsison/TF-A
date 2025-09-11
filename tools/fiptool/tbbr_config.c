@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2022, ARM Limited and Contributors. All rights reserved.
+ * Copyright (c) 2016-2025, Arm Limited and Contributors. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -102,6 +102,11 @@ toc_entry_t toc_entries[] = {
 		.name = "NT_FW_CONFIG",
 		.uuid = UUID_NT_FW_CONFIG,
 		.cmdline_name = "nt-fw-config"
+	},
+	{
+		.name = "Transfer List Blob",
+		.uuid = UUID_TL_BLOB,
+		.cmdline_name = "tl-blob"
 	},
 	/* Key Certificates */
 	{
