@@ -16,6 +16,24 @@
       "message": "One minor nit, otherwise LGTM.",
       "revId": "c283e25038764ebeb2c3ee1505ac49c50568741a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6239f1c_b84a48be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-11T09:27:24Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "c4ad5879_5f9d5d06",
+      "revId": "c283e25038764ebeb2c3ee1505ac49c50568741a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
