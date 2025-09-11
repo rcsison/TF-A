@@ -87,6 +87,23 @@
       "parentUuid": "c1841f0a_55f6d5d2",
       "revId": "404001972ee7e18a7a1758ca0e98cc761ea7b5ce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10dd162_62984fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-09-11T14:27:36Z",
+      "side": 1,
+      "message": "@Alexander, it looks like no maintainers are active (on gerrit) from nxp. Would it be possible for you to reach out to them directly",
+      "revId": "404001972ee7e18a7a1758ca0e98cc761ea7b5ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
