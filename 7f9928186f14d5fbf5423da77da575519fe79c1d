@@ -22,6 +22,30 @@
       },
       "revId": "7f9928186f14d5fbf5423da77da575519fe79c1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c4bde5_aaf2498f",
+        "filename": "drivers/auth/mbedtls/mbedtls_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000328
+      },
+      "writtenOn": "2025-09-11T10:13:12Z",
+      "side": 1,
+      "message": "As discussed offline, we don\u0027t need this patch. Can we remove this from the series?",
+      "parentUuid": "6682da5d_b535d44b",
+      "range": {
+        "startLine": 604,
+        "startChar": 30,
+        "endLine": 604,
+        "endChar": 34
+      },
+      "revId": "7f9928186f14d5fbf5423da77da575519fe79c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
