@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43662db5_f2cfea3d",
+        "filename": "plat/arm/board/fvp/include/platform_def.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-09-11T09:12:06Z",
+      "side": 0,
+      "message": "nit: accidental deletion",
+      "revId": "55fd56d7abece6c14607f03899fe94ac47b0fcae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
