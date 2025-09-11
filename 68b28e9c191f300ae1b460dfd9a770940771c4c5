@@ -46,6 +46,30 @@
       },
       "revId": "68b28e9c191f300ae1b460dfd9a770940771c4c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52cabe67_dfdce3b3",
+        "filename": "plat/arm/board/fvp/fvp_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-11T04:53:41Z",
+      "side": 1,
+      "message": "discussed with whom? What\u0027s debug software? Do you mean armds? I\u0027m an outsider for this and I am missing the context you have.",
+      "parentUuid": "8e860096_df8479b9",
+      "range": {
+        "startLine": 595,
+        "startChar": 3,
+        "endLine": 596,
+        "endChar": 37
+      },
+      "revId": "68b28e9c191f300ae1b460dfd9a770940771c4c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
