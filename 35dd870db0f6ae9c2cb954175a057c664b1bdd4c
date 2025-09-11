@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9a14a5_93cfb84b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001667
+      },
+      "writtenOn": "2025-09-11T15:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfda6873_a9947d0e",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "35dd870db0f6ae9c2cb954175a057c664b1bdd4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7855c03c_6921148c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-11T10:36:59Z",
       "side": 1,
       "message": "Can you provide reference of below change in the commit message\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/26917?",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "35dd870db0f6ae9c2cb954175a057c664b1bdd4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33222c20_9b303274",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001667
+      },
+      "writtenOn": "2025-09-11T15:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7855c03c_6921148c",
       "range": {
         "startLine": 10,
         "startChar": 20,
