@@ -16,6 +16,23 @@
       "message": "Minor: State that you\u0027re updating license.rst, not just TI platform documentation.",
       "revId": "6532533e6f37960c0055ed44e92bf14d19a7a9b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c71ee4_500c149c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2025-09-11T14:14:03Z",
+      "side": 1,
+      "message": "Please resolve merge conflicts and progress this patch",
+      "revId": "6532533e6f37960c0055ed44e92bf14d19a7a9b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
