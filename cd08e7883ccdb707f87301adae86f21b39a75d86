@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e19aa4d_a26becc6",
+        "filename": "plat/arm/board/fvp/platform.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-12T10:55:48Z",
+      "side": 0,
+      "message": "This suggests only C1-Pro and C1-Ultra need this erratum. However per inclusions below all those cores are affected.",
+      "range": {
+        "startLine": 250,
+        "startChar": 3,
+        "endLine": 250,
+        "endChar": 26
+      },
+      "revId": "cd08e7883ccdb707f87301adae86f21b39a75d86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

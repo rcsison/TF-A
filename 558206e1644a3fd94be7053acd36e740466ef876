@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798e0195_3f92bf8e",
+        "filename": "include/lib/cpus/aarch64/c1_pro.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-12T10:55:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t sound great.\nThey should probably be renamed C1_PRO_IMP_CPUECTLR2_EL1 and C1_PRO_IMP_CPUECTLR2_EL1_EXTLLC_BIT",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "558206e1644a3fd94be7053acd36e740466ef876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40e26e6_118abeab",
+        "filename": "lib/cpus/aarch64/c1_nano.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000228
+      },
+      "writtenOn": "2025-09-12T10:55:48Z",
+      "side": 1,
+      "message": "This is added by this change, but it did not exist with Nevis. Tbd if required.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "558206e1644a3fd94be7053acd36e740466ef876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
