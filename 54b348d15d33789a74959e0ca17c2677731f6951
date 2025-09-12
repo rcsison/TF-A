@@ -16,6 +16,24 @@
       "message": "What\u0027s happening with this patch?",
       "revId": "54b348d15d33789a74959e0ca17c2677731f6951",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d5063a_b2937b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000132
+      },
+      "writtenOn": "2025-09-12T07:20:28Z",
+      "side": 1,
+      "message": "Kindly abandon this patch as Qcom teams have been working to move away from usage of arbitrary SMC calls for PIL framework in the kernel. With that we will be compatible with FF-A based SPMD dispatcher too.",
+      "parentUuid": "3156ccbb_7552fc47",
+      "revId": "54b348d15d33789a74959e0ca17c2677731f6951",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
