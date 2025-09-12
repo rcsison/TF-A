@@ -69,6 +69,24 @@
       "message": "@Jens, are we carrying this patch forward or want it to abandoned ?",
       "revId": "8be089b51eb187b9af669a53de13bf81eb9c6f65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d56a2a_56fd2683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-09-12T07:48:20Z",
+      "side": 1,
+      "message": "The discussion has stalled. @Manish, please abandon this patch.",
+      "parentUuid": "d1bce84d_8800851d",
+      "revId": "8be089b51eb187b9af669a53de13bf81eb9c6f65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
