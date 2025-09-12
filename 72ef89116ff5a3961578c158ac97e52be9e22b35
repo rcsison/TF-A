@@ -282,6 +282,30 @@
       },
       "revId": "72ef89116ff5a3961578c158ac97e52be9e22b35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101979e7_0d4d27c4",
+        "filename": "plat/arm/board/fvp/fvp_bl2_measured_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-09-12T09:12:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d2ac1b4_28bab87b",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 2
+      },
+      "revId": "72ef89116ff5a3961578c158ac97e52be9e22b35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
