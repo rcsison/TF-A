@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8d8d9e_3cc44da6",
+        "filename": "Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-09-12T00:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d514cf_ed70f61e",
+      "range": {
+        "startLine": 819,
+        "startChar": 1,
+        "endLine": 819,
+        "endChar": 32
+      },
+      "revId": "d7a2621a0748b275d77a3976125a5a2cd67438b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b96fd71_5bbe0494",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-11T10:02:37Z",
       "side": 1,
       "message": "preferably use unsigned",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 4
+      },
+      "revId": "d7a2621a0748b275d77a3976125a5a2cd67438b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125721d1_3b4eb61d",
+        "filename": "services/std_svc/spm/el3_spmc/spmc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001064
+      },
+      "writtenOn": "2025-09-12T00:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b96fd71_5bbe0494",
       "range": {
         "startLine": 167,
         "startChar": 1,
