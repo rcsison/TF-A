@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96047fba_1517803d",
+        "filename": "lib/extensions/sve/sve.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000883
+      },
+      "writtenOn": "2025-09-12T10:52:41Z",
+      "side": 1,
+      "message": "nit: redundant, it gets written to all 1s next",
+      "revId": "884bc516d099199a774a6050af86dadc68d0b3fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
