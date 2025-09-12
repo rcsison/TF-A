@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0e4568_150dfb34",
+        "filename": "plat/arm/common/arm_bl1_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000744
+      },
+      "writtenOn": "2025-09-12T09:40:22Z",
+      "side": 1,
+      "message": "I agree that TB_FW_CONFIG currently only has a single consumer, but in past discussions the general consensus has been that TE entries should accurately reflect the type of data they hold. From that perspective, repurposing an unrelated TE type here doesn’t seem appropriate. It could introduce ambiguity or mislead future readers, especially when reasoning about platform behavior or debugging integration issues.\n\nThe main concern, in my view, is that since this is common Arm code, all platforms would have to adopt this workaround. And because the code that handles the config is invoked later in the boot process, there’s a window during which platforms are forced to carry and account for this inconsistency. That feels fragile and difficult to justify long-term.",
+      "parentUuid": "f72a6689_7fa2bb06",
+      "range": {
+        "startLine": 190,
+        "startChar": 22,
+        "endLine": 195,
+        "endChar": 41
+      },
+      "revId": "03081833d60c06ca0e307f86263573ef52d8efaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62e727de_437e1651",
