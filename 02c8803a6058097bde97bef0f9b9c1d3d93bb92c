@@ -16,6 +16,29 @@
       "message": "@Etienne, could you provide a Code-Owner-Review+1 vote for this patch?",
       "revId": "02c8803a6058097bde97bef0f9b9c1d3d93bb92c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dddd960_bfbda303",
+        "filename": "lib/optee/optee_utils.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-09-12T12:03:11Z",
+      "side": 1,
+      "message": "TF-A coding style would rather expect:\n\n    if (paged_image_info !\u003d NULL \u0026\u0026 paged_image_info-\u003eimage_size !\u003d 0) {\n    \nOtherwise, the change looks all good to me.",
+      "range": {
+        "startLine": 193,
+        "startChar": 33,
+        "endLine": 193,
+        "endChar": 61
+      },
+      "revId": "02c8803a6058097bde97bef0f9b9c1d3d93bb92c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
