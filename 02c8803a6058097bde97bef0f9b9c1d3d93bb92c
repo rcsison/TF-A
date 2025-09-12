@@ -39,6 +39,30 @@
       },
       "revId": "02c8803a6058097bde97bef0f9b9c1d3d93bb92c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19e5cb1_995b4983",
+        "filename": "lib/optee/optee_utils.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000120
+      },
+      "writtenOn": "2025-09-12T12:42:55Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll update.",
+      "parentUuid": "9dddd960_bfbda303",
+      "range": {
+        "startLine": 193,
+        "startChar": 33,
+        "endLine": 193,
+        "endChar": 61
+      },
+      "revId": "02c8803a6058097bde97bef0f9b9c1d3d93bb92c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
