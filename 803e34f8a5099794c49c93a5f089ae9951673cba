@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb267f8_51730f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000103
+      },
+      "writtenOn": "2025-09-12T11:45:05Z",
+      "side": 1,
+      "message": "@Mathieu, @Jean-Philippe, could you provide a Code-Owner-Review+1 vote for this patch?",
+      "revId": "803e34f8a5099794c49c93a5f089ae9951673cba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
