@@ -16,6 +16,24 @@
       "message": "patch is so small so it probably doesn\u0027t matter, but I don\u0027t think this belongs on lts branches. Everything functions just as well without this patch",
       "revId": "2ba365611f882de3fcdfe029f0e23de4697eb694",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4ed7ef_07dbb733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000923
+      },
+      "writtenOn": "2025-09-12T14:50:25Z",
+      "side": 1,
+      "message": "yes, but this is to avoid any future conflicts due to changes in these areas.\nsince its a small change cherry-pick is easier now.",
+      "parentUuid": "bdd47ceb_cedd73cb",
+      "revId": "2ba365611f882de3fcdfe029f0e23de4697eb694",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
