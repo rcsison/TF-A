@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a353b1_c2d00104",
+        "filename": "plat/arm/common/arm_bl1_setup.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2025-09-12T10:11:09Z",
+      "side": 1,
+      "message": "But I think to specify the TB_FW_CONFIG, we need to think about it would be worthwhile to passing other component who receive transfer list according firmware handoff specification.\n\nFWIW is TB_FW_CONFIG entry seems not necessary for general \"secure partition\"\nand this is meaningful for only BL components.\nadding the TB_FW_CONFIG means it increases the memory for boot information for useless information to the other components.\n\nThat\u0027s why I\u0027m not sure whether it is really required to be specified for unused and occupy memory.\n\nThat\u0027s why I think it\u0027s enough to pass the information via TL_TAG_FDT\n-- as a temporary information to pass for BL2 only.",
+      "parentUuid": "6f0e4568_150dfb34",
+      "range": {
+        "startLine": 190,
+        "startChar": 22,
+        "endLine": 195,
+        "endChar": 41
+      },
+      "revId": "03081833d60c06ca0e307f86263573ef52d8efaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62e727de_437e1651",
