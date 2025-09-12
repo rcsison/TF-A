@@ -16,6 +16,24 @@
       "message": "There\u0027s not a single typecast in the patch. Please improve the summary.",
       "revId": "bfb25ea5b5977f1d3b02b38be04023ed226bece8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b21b8a_2131eb75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001739
+      },
+      "writtenOn": "2025-09-12T11:05:31Z",
+      "side": 1,
+      "message": "Hi @Jens Wiklander\nSure I will update the summary and send the updated patch in the next patchset series",
+      "parentUuid": "4870c5ad_3cca8a5c",
+      "revId": "bfb25ea5b5977f1d3b02b38be04023ed226bece8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
